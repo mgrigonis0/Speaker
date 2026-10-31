@@ -82,14 +82,14 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - Only 2 of 6 presets ported to the tube; reference clips don't match the target style (2 of 3 are ornamented).
 
 ## Next step
-**Step 1 (1/f micro-fluctuation) is built and waiting for the user's ears** (`renders/step1_shimmer_listen.mp3`: baritone v2 / gentle / medium / strong, then woman, dry, loudness-matched). Details in `research/performance-dynamics.md` section D.
-- Engine: `prototype/tube_engine3.py` (v2 + 1/f period/amplitude/Rd drift, independent Rk/Rg pulse-shape drift with the excitation held on the beat). Driver: `prototype/shimmer_ab.py` (variants, calibration as tube_ab2, measures). `tube_ab2.BOB`/`TREM` expose the vibrato pharynx bob and the tremor.
-- Measured pick: woman gentle (wf1), baritone medium (wf2). The user picks by ear.
-- References: `tools/fetch_references.sh` (VocalSet subset from Zenodo via HTTP range reads, needs zenodo.org allowed; vocobox from GitHub) → `prototype/refs/`; `ref_analysis.py` → `renders/ref_analysis.json` (targets per technique and sex, section C).
-- **Then steps 2 + 3 in one go** (one listening check after):
-  - effort curve per note (in-note level swells, std ~2–2.7 dB in VocalSet excerpts; phrase arch), driving AV, Rd and aspiration;
-  - brightness knob (VocalSet excerpts 0.75–0.99 dB per dB, breathy ~0.1);
-  - vowel level compensation;
-  - pitch drives the larynx/body with a lag (replace the in-phase BOB), measured against vocobox D2–A4 and VocalSet.
-- Then style presets (one listen per style).
-- If the user still hears it as static after all this, propose resynthesis from a real singer's recordings.
+**Anatomy audit done (2026-11-01, `research/anatomy-audit.md`, tests `prototype/audit_tests.py` → `renders/audit_tests.json`).** The user heard step 1 as "still plastic, no body". The audit finds:
+- every loss in the tube is a fixed constant: glottal reflection 0.75 (real swings 1.0 closed → about −0.1 open, every cycle), lip reflection −0.85 regardless of mouth size (real ≈ 0.99 at F1/F2), uniform FADE (≈ 28 Hz on every resonance) instead of walls;
+- result: formant bandwidths median 172 Hz (real 35–90), no ringing between pulses, and the closed-lips resonance at ~1 kHz instead of 150–200 Hz;
+- also missing: source-tract interaction (Level 1/2), lung pressure, subglottal tract, nasal tract (no m/n/ng), glottal chink, ventricular folds, variable tract length, R1:f0 tuning in the tube;
+- the singer's formant cannot form even with epilarynx ratio 6–8.6.
+
+**Proposed order, waiting for the user's "go":**
+1. Lossy-boundary rebuild: glottis follows the glottal area every sample, wall-impedance branches replace FADE, frequency-dependent radiation from the lip area. Pass: bandwidths 35–90 / 50–90 Hz, closed-lips 150–200 Hz, LTAS within ±3 dB of VocalSet at matched pitch.
+2. Interactive glottal flow from lung pressure (Level 1), chink, flow-driven aspiration.
+3. Subglottal tract. 4. Nasal tract + velum. 5. Lower-tract shape freedom + variable length (singer's formant, larynx height). 6. Fold model/registers, ventricular folds. 7. R1:f0 tuning.
+- Steps 2–3 of the performance plan (swells, body moving with pitch) wait for 1–2. Step 1 (1/f shimmer, `tube_engine3`) stays.
