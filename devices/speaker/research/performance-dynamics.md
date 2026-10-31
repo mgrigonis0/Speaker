@@ -117,6 +117,31 @@ What did *not* work, and why:
 - The woman's coherence rises at medium/strong. The baritone at strong adds three borderline clicks (12.0–12.2 dB; v2 has only the stop releases).
 - **Measured pick:** woman gentle, baritone medium. The final choice is by ear.
 
+## E. User verdict on step 1: "still pretty plastic, no body" (2026-11-01). Diagnosis
+
+Measured right after (1/3-octave long-term spectrum, dB re loudest band, sung excerpts vs our wf2 renders):
+
+| band, Hz | 80–160 | 160–315 | 315–630 | **630–1250** | **1250–2500** | 2500–5000 | 5000–10000 | H1–H2 |
+|---|---|---|---|---|---|---|---|---|
+| VocalSet male (straight / vibrato) | −22 | −9 / −10 | 0 | **−1.6 / −1.2** | **−8.9 / −5.5** | −11.7 / −8.6 | −27.6 | −1.3 / −3.8 |
+| ours baritone | −43 | −6 | 0 | **−12.6** | **−12.7** | −16.3 | −31.1 | −4.2 |
+| VocalSet female (straight / vibrato) | −45 | −16 | 0 | **−1.2 / −3.3** | **−7.4 / −6.3** | −13.4 / −11.8 | −28.4 / −26.1 | 2.7 / 5.6 |
+| ours woman | −53 | −44 | 0 | **−10.9** | **−15.0** | −19.1 | −30.4 | **19.9** |
+
+- **The middle (630–2500 Hz) is 7–12 dB too weak in both voices.** The real voice is nearly flat from 315 to 1250 Hz. Ours has nearly all its energy in one band, so it sounds hollow and thin, like plastic.
+- Our phrase also sits higher than the references (F0 median: baritone 258 vs male refs 194 Hz; woman 513 vs female refs 395 Hz), but that doesn't explain a 10 dB hole.
+- **Cause 1, the source (mainly the woman):** Rd 1.4 (soft, breathy pulse). Rd sweep, woman 630–1250 / 1250–2500 / 2500–5000: Rd 1.4 −11.4/−16.7/−21.8; 1.0 −7.9/−12.6/−16.2; 0.8 −5.5/−8.9/−12.5; 0.6 −3.6/−5.5/−8.6 (H1–H2 20.5 → 12.9). A firmer pulse brings back most of her middle. For the baritone, Rd barely helps (630–1250 stays at −10 to −13).
+- **Cause 2, the tube (both voices): formants are 2–3× too wide.** −3 dB bandwidths of the fitted tube vowels (male tract), F1/F2/F3: AH 200/202/120 Hz, AX 161/167/152, UH 237/158/166, EY 97/170/236, AY 201/174/135, UW 223/122/221. Closed-glottis vocal-tract bandwidths are usually put at roughly 50–100 Hz for F1–F2 (Fant's classic values). So our resonances barely ring, and the peaks are only 6–18 dB above DC. The losses are fixed: `GLOT_REFL = 0.75` (the glottis is treated as half-open all the time), `FADE = 0.999` per section per sample, lip reflection −0.85 plus a 5 kHz lip lowpass.
+- In reality the glottal end closes once per cycle. During the closed phase the tract rings with narrow formants; during the open phase F1 is damped and shifts up (source-filter interaction: [Birkholz et al. 2019](https://www.vocaltractlab.de/publications/birkholz-2019-jasa.pdf); [Barney et al., Southampton](https://eprints.soton.ac.uk/50429)). Ours is a fixed average, so it never rings and never changes within the cycle.
+
+**Proposed fix ("body"), before steps 2–3:**
+1. Glottal reflection follows the glottal opening every cycle (closed ≈ 0.97, open lower). The tract rings between pulses and is damped while open: real source-tract interaction.
+2. Retune the losses (FADE, lips) so the closed-glottis bandwidths land at about 50–100 Hz, measured on the fitted vowels.
+3. A firmer default source (Rd about 0.8–1.0), checked against the VocalSet spectrum per band and H1–H2.
+4. Put the test phrase at the references' pitch (or measure at matched pitch).
+
+Pass criterion: per-band long-term spectrum within ±3 dB of VocalSet (same sex, same technique), H1–H2 within the reference IQR.
+
 ## What the literature says
 
 **Per-cycle fluctuations are 1/f, not white.**
