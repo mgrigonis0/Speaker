@@ -3,55 +3,80 @@
 _Last updated: 2026-10-31_
 
 ## What it does
-A Max for Live instrument that sings: the user writes lyrics, plays/sequences MIDI notes, and the device sings them. The voice is built from anatomy (vocal folds, throat, mouth) rather than samples or neural models, so age, sex and timbre are settings of one engine. Right now it exists only as an offline Python prototype.
+A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (vocal folds, throat, mouth), not samples or neural models, so age, sex and timbre are settings of one engine. Goal: organic and life-like, aiming towards realism rather than fully reaching it. It exists only as an offline Python prototype so far.
 
 ## Current state
-- Working (offline Python): formant singing engine that renders lyrics + notes to audio; 6 anatomy presets (young baritone, deep bass, older man, young woman, older woman, child); C-minor demo song "what a good day, what a nice time to smoke a rolley".
-- Working: real-vs-synthetic analysis (Praat via parselmouth) against 3 real a cappella clips.
-- User verdict: v1 male "way better than imagined"; v2 lineup "not bad" but still robotic.
+- **Formant engine (v1, v2)**: renders lyrics and notes; 6 presets (baritone, bass, old_man, woman, old_woman, child).
+  - User verdicts: v1 "way better than imagined"; v2 "not bad, still robotic".
+- **Throat-tube engine (tube v2)**, current lead, test phrase "what a good day" (baritone, woman):
+  - passes the measured tests against 3 real clips: clicks, clean harmonics to ~6 kHz, 4–6 kHz dips, vibrato-linked harmonic loudness, jitter/shimmer/HNR (`renders/tube_tests.json`);
+  - **user verdict (spectrogram): "still not as dynamic as the real voice"**, which is correct: the timbre is static over time.
+- Measured gap: frame-to-frame envelope change is real 1.12–1.19 dB vs ours 0.77–0.92. The real voice gets brighter with each loudness swell, formants wander within a vowel, and vibrato depth and rate change. Ours stays fixed. Baritone harmonics above 4 kHz are fuzzier than the real male's, which stay sharp to 7–8 kHz.
 - Not started: Max for Live device, C++ engine, UI, lyrics input, MIDI handling.
 
-## Structure
-- `research/voice-research.md`: full research (anatomy, acoustics, variation, synthesis mapping, physical modelling, real-vs-synth comparison). Live doc with charts: https://claude.ai/artifact/PGdcF4AbX9myYBN6CDSL1e
-- `prototype/voice_engine.py`: v1 engine. Klatt-style cascade/parallel formant synth: KLGLOTT-type pulse (open quotient, tilt), jitter/shimmer, flow-gated aspiration, nasal pole/zero, parallel frication; phoneme tables (`VOWELS`, `CONS`), score → segments → parameter tracks; Saitou F0 model (`second_order`).
-- `prototype/voice_engine2.py`: v2 on top of v1: `PRESETS`, breath intakes, phrase-start scoops, phrase-end creak, open-phase F1/B1 shift, formant tuning (F1 ≥ 1.05·F0), smoothed coarticulation, formant drift, tremor. `render_voice2(..., ah_scale, breath_k)`.
-- `prototype/song.py`: v1 full song → `out/rolley_*`. `prototype/song2.py`: v2 six-voice lineup of "what a good day" → `out/good_day_lineup_*`; calibrates noise on the full lyric, then breathiness per preset to an HNR target. `prototype/backing.py`: backing band (from song.py).
-- `prototype/analyze.py`: jitter, shimmer, HNR, pitch micro-variation bands, vibrato stats, loudness/tilt dynamics, formant steadiness → `out/compare.json`.
-- `renders/`: the delivered mp3s, spectrograms, `compare.json`.
-- Run: `pip install -r prototype/requirements.txt` (+ ffmpeg), `tools/fetch_reference_sounds.sh`, then from `prototype/`: `python3 song.py`, `python3 song2.py`, `python3 analyze.py`.
-- Flow: lyrics/notes → syllables (onset, vowel, coda, notes) → timed segments → per-sample tracks (F1–F3, B1–B3, AV, AH, AF, OQ, tilt, FNZ) + F0 contour → numba synth core → mix.
+## Structure (`devices/speaker/`)
+- `research/voice-research.md`: full research (anatomy, acoustics, variation, synthesis mapping, physical modelling, real-vs-synth). Live doc: https://claude.ai/artifact/PGdcF4AbX9myYBN6CDSL1e
+- `prototype/voice_engine.py` (v1): Klatt-style cascade/parallel formant synth, KLGLOTT pulse, phoneme tables `VOWELS` / `CONS`, Saitou F0 overshoot model.
+- `prototype/voice_engine2.py` (v2): `PRESETS`, breaths, scoops, phrase-end creak, `build_segments2`, `tracks2`, `f0_track2`, `render_voice2`.
+- `prototype/tube_engine.py` (step A): LF source (`lf_params(Rd)`, `lf_value`), Kelly-Lochbaum tube at 2× sample rate (section length 0.397 cm; 43 sections ≈ 17 cm male, 36 ≈ 14 cm female), area shapes fitted to formant targets (`shape_from_params`, `fit_shape`), `PLACE` / `constrict` for stops.
+- `prototype/tube_engine2.py` (current):
+  - same tube with two piriform side branches (1.98 / 1.59 cm, areas 0.8 / 0.6 cm², reflection 0.95) on an N-way junction at the epilarynx top;
+  - no harmonic lowpass;
+  - `synth_tube2`, `fit_shape2` (cached to `out/shape_cache2.pkl`), `constrict2`, `sinus_spec`.
+- `prototype/tube_ab2.py` (current render):
+  - `build` makes per-segment shapes;
+  - stop closures 18 ms down to 0.01 cm², bursts 4 ms;
+  - grey closing bridges builder gaps under 30 ms;
+  - S-shaped smoothing of AV (8 ms), AH (10 ms), AF;
+  - onset pulse softness from a 35 ms lagged AV;
+  - pharynx areas move ±10% in log area with the vibrato;
+  - `make` calibrates bursts to −18 dB and breaths to −28 dB re vowel, and HNR to target via Praat (baritone 24, woman 23);
+  - writes `out/tube2_ab_good_day.mp3` and `out/tube2_*.npy`.
+- `prototype/tube_tests.py`: the same tests on real clips and every engine version:
+  - `clicks_hf`: >4 kHz burst vs 30 ms median, audible only, 12 dB;
+  - `harmonic_tests` (in `tube_ab2`): harmonic-vs-gap contrast per band, dip depth, vibrato-synchronous harmonic AM;
+  - Praat jitter/shimmer/HNR.
+- `prototype/song.py`, `song2.py`, `backing.py`, `analyze.py`: v1 song, v2 lineup, backing band, v2 analysis (`out/compare.json`).
+- `renders/`: delivered mp3s, spectrograms (`tube2_vs_real_spectrogram.png` = real vs every engine, same zoom), test JSONs.
+- Run:
+  1. `pip install -r prototype/requirements.txt` (+ ffmpeg), then `tools/fetch_reference_sounds.sh` (MTG sms-tools clips, pinned commit).
+  2. From `prototype/`: `python3 song2.py` (makes `out/dry_*.npy`), `python3 tube_ab.py`, `python3 tube_ab2.py`, `python3 tube_tests.py`.
+  3. A first run of `tube_ab2.py` fits shapes for about 5 min; after that they come from the cache.
 
-## Parameters (preset fields in `PRESETS`)
-| Name | Range used | Purpose |
-|------|-------|---------|
-| transpose | −12 / 0 / +12 st | octave vs the baritone melody (key stays C minor) |
-| fscale | 0.93–1.40 per F1/F2/F3 | non-uniform tract scaling (Peterson & Barney ratios) |
-| F4, F5 | 3250–5600 Hz | upper resonances (tract length) |
-| oq, tilt | 0.55–0.70, 0.34–0.50 | pulse shape: pressed ↔ breathy, brightness |
-| breath | 0.9–2.6 | breathiness (voiced segments only) |
-| jitter, shimmer | 0.4–1.2 %, 3–6 % | cycle-to-cycle irregularity |
-| vib_rate, vib_depth | 4.5–6.0 Hz, 12–80 cents | vibrato |
-| tremor | (cents, amp, Hz) | older voices |
-| creak, cscale, sf_boost | 0–0.5, 1–1.15, 0–4 dB | phrase-end period doubling, consonant tempo, singer's formant |
+## Key reference numbers (3 real clips: soprano E4, female pop, male Indian classical)
+- **Irregularity:** jitter 0.25–0.99 %, shimmer 1.7–6.1 %, HNR 18.8–27 dB.
+- **Spectrum:** 8–16 kHz band 28–33 dB below the loudest band; harmonic lines to 7–8 kHz; 4–6 kHz dip 19–32 dB deep.
+- **Dynamics:** louder means brighter (positive correlation); vibrato-synchronous harmonic AM 0.97–2.5 dB.
 
 ## Decisions (and why)
-- Source-filter formant synthesis first: controllable, real-time-cheap, intelligible; physical tube model is a later option (research shows real-time is feasible).
-- Onset consonants end on the note-on; vowel gets the rest (singing beat alignment research).
-- Noise levels are calibrated against measured vowel level, never fixed numbers: phrases without /s/ or /t/ broke a per-phrase calibration (v2 bug), so calibrate on the full lyric.
-- Breathiness scaling applies only while voicing; breaths and consonants keep their calibrated level (v2 bug: breaths became loud hiss).
-- Stop bursts set explicitly to −18 dB re vowel (`song2.py`).
+- Anatomy-based synthesis, not neural or sampled: the user wants one engine where age, sex and timbre are physical settings.
+- The tube replaced the formant filter as the lead engine: the side branches and length give real 4–6 kHz dips and high harmonics that the formant engine cut off.
+- Never low-pass the harmonics: real singers keep clean lines to 7–8 kHz.
+- Noise levels are always calibrated against the measured vowel level, on the full lyric (per-phrase calibration exploded on phrases without /s/ or /t/).
+- Use Praat's measures for calibration: my own HNR estimator was about 6 dB off.
+- Judge against real vocals in time-frequency (spectrograms, per-frame metrics), not just averages. The user insists on this, and averages passed while the sound was still static.
+- The click test uses >4 kHz bursts at an audible level: the old 2nd-difference test flagged every onset from silence, the real singer included.
 
 ## Rejected approaches
-- Neural singing (DiffSinger etc.) inside M4L: not real-time in Max; user wants the anatomy-based engine.
-- Fixed per-preset noise gains: levels drift with tract/pitch; always measure.
-- My own HNR estimator for calibration: disagrees with Praat by ~6 dB; use Praat's measure (published norms use it).
+- Neural singing (DiffSinger etc.) in M4L: not real-time in Max, and not what the user wants.
+- Harmonic lowpass on the source (step A): contradicts real spectra.
+- More throat-model patching to get dynamics: the stillness comes from the hand-written controls, not the tube.
+- Full WORLD-style resynthesis of a real singer: the fallback only if the step below fails, since it gives up the anatomy engine.
 
-## Known issues (measured, see research "Why it still sounds robotic")
-- No "air": 8–16 kHz is 20–26 dB below real singers (v2 worse than v1).
-- Brightness falls with loudness (real: rises); timbre varies 2–4× more than real.
-- v2 roughness past clinical thresholds (woman: shimmer 10.6 %, jitter 1.4 %; Praat HNR 15.5 dB).
-- KLGLOTT pulse rated least natural in listening tests; pitch randomness too fast, too little slow drift.
-- Consonants are the weakest part (t, k especially).
+## Known issues
+- Timbre static over time (see Current state). This is the main problem.
+- Baritone harmonics above 4 kHz fuzzy; woman 6–8 kHz contrast at the bottom of the real range.
+- Consonants weak (t, k especially); the "d" burst is the loudest transient.
+- The score builder (`build_segments2`) emits 2–7 ms SIL gaps inside phrases; `tube_ab2` hides them with grey closing, but they should be fixed at the source.
+- Only 2 of 6 presets ported to the tube; reference clips don't match the target style (2 of 3 are ornamented).
 
 ## Next step
-Wait for the user's "go" on the ranked plan in `research/voice-research.md` → "Design changes": (1) air as shaped noise above ~4 kHz + F6–F8, (2) one "effort" control coupling loudness, tilt, open quotient, aspiration, (3) LF pulse with per-cycle variation, (4) recalibrate with Praat (young: jitter 0.3–0.6 %, shimmer 2–4 %, HNR 20–27 dB). Files: `prototype/voice_engine2.py`, `prototype/song2.py`, verify with `prototype/analyze.py`. Open question for the user: a cappella reference recordings of the target voice style would give firmer targets than the 3 clips used.
+**Data-driven performance controls, waiting for the user's "go"** (proposed 2026-10-31). Keep the tube engine, but replace the hand-written control curves with ones learned from real singing:
+1. Analyse the real clips frame by frame (`real/*.wav`): F0, loudness, spectral tilt (brightness), F1–F3 tracks, and how they co-vary (loudness↔tilt, vibrato↔amplitude, drift spectra).
+2. Build a performance model from those statistics: an effort curve per note (swells) driving AV, Rd, tilt and aspiration together; formant wander within a vowel; vibrato with varying depth and rate.
+3. Drive `tube_ab2.build` with it, then re-render "what a good day".
+4. Verify per-frame: envelope flux in 1.12–1.19 dB, a positive loudness↔brightness correlation, and a spectrogram side by side with the real clips (same zoom as `renders/tube2_vs_real_spectrogram.png`).
+
+- Files: `prototype/tube_ab2.py` (`build`), new `prototype/performance.py`, `prototype/tube_tests.py` (add envelope flux and loudness↔tilt).
+- Ask the user for an a cappella reference in their target style: the current clips are mostly ornamented.
+- If the user still hears it as static after this, propose resynthesis from a real singer's recordings.
