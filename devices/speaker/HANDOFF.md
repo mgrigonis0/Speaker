@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-10-31_
+_Last updated: 2026-10-31 (evening: performance analysis done)_
 
 ## What it does
 A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (vocal folds, throat, mouth), not samples or neural models, so age, sex and timbre are settings of one engine. Goal: organic and life-like, aiming towards realism rather than fully reaching it. It exists only as an offline Python prototype so far.
@@ -11,7 +11,13 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - **Throat-tube engine (tube v2)**, current lead, test phrase "what a good day" (baritone, woman):
   - passes the measured tests against 3 real clips: clicks, clean harmonics to ~6 kHz, 4–6 kHz dips, vibrato-linked harmonic loudness, jitter/shimmer/HNR (`renders/tube_tests.json`);
   - **user verdict (spectrogram): "still not as dynamic as the real voice"**, which is correct: the timbre is static over time.
-- Measured gap: frame-to-frame envelope change is real 1.12–1.19 dB vs ours 0.77–0.92. The real voice gets brighter with each loudness swell, formants wander within a vowel, and vibrato depth and rate change. Ours stays fixed. Baritone harmonics above 4 kHz are fuzzier than the real male's, which stay sharp to 7–8 kHz.
+- **Performance analysis done** (`research/performance-dynamics.md`, `renders/perf_analysis.json`, `renders/perf_level_vs_brightness.png`):
+  - pitch micro-movement (vibrato rate/extent/irregularity, drift, fine fluctuation) is already inside the real range: don't add more wobble;
+  - **the gap is dynamics:** our notes peak at the onset and only fall (AV is a flat step per syllable), while real notes swell and peak 35–59% through;
+  - our brightness doesn't follow loudness (corr ~0); the classical soprano gets +1.4 dB brighter per dB louder (corr +0.68), the pop clip shows no link (style-dependent);
+  - baritone envelope flux is the lowest of all (1.05 vs real 1.27–1.69, new definition); woman is in range;
+  - formant wander can't be measured from these clips (needs a low, plain a cappella reference).
+- Baritone harmonics above 4 kHz are fuzzier than the real male's, which stay sharp to 7–8 kHz.
 - Not started: Max for Live device, C++ engine, UI, lyrics input, MIDI handling.
 
 ## Structure (`devices/speaker/`)
@@ -36,10 +42,13 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
   - `clicks_hf`: >4 kHz burst vs 30 ms median, audible only, 12 dB;
   - `harmonic_tests` (in `tube_ab2`): harmonic-vs-gap contrast per band, dip depth, vibrato-synchronous harmonic AM;
   - Praat jitter/shimmer/HNR.
+- `prototype/perf_analysis.py`: numpy/scipy-only frame analysis (YIN F0, level, tilt, flux, LPC formants, steady-note segmentation, vibrato/drift/swell stats); measures our renders from the A/B mp3 and the real clips through the same reverb + mp3 to size the bias. `perf_figure.py` draws the figure.
+- `research/performance-dynamics.md`: measurements, literature (effort↔tilt, note/phrase shaping, vibrato), proposed effort model, pass criteria.
 - `prototype/song.py`, `song2.py`, `backing.py`, `analyze.py`: v1 song, v2 lineup, backing band, v2 analysis (`out/compare.json`).
 - `renders/`: delivered mp3s, spectrograms (`tube2_vs_real_spectrogram.png` = real vs every engine, same zoom), test JSONs.
 - Run:
-  1. `pip install -r prototype/requirements.txt` (+ ffmpeg), then `tools/fetch_reference_sounds.sh` (MTG sms-tools clips, pinned commit).
+  1. `pip install -r prototype/requirements.txt` (+ ffmpeg), then `tools/fetch_reference_sounds.sh` (MTG sms-tools clips, pinned commit; falls back to a git fetch if raw.githubusercontent is blocked).
+     - In the claude.ai cloud sandbox PyPI is blocked: only numpy/scipy/matplotlib exist, so the tube engines (numba) and Praat tests don't run; `perf_analysis.py` does.
   2. From `prototype/`: `python3 song2.py` (makes `out/dry_*.npy`), `python3 tube_ab.py`, `python3 tube_ab2.py`, `python3 tube_tests.py`.
   3. A first run of `tube_ab2.py` fits shapes for about 5 min; after that they come from the cache.
 
@@ -71,12 +80,13 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - Only 2 of 6 presets ported to the tube; reference clips don't match the target style (2 of 3 are ornamented).
 
 ## Next step
-**Data-driven performance controls, waiting for the user's "go"** (proposed 2026-10-31). Keep the tube engine, but replace the hand-written control curves with ones learned from real singing:
-1. Analyse the real clips frame by frame (`real/*.wav`): F0, loudness, spectral tilt (brightness), F1–F3 tracks, and how they co-vary (loudness↔tilt, vibrato↔amplitude, drift spectra).
-2. Build a performance model from those statistics: an effort curve per note (swells) driving AV, Rd, tilt and aspiration together; formant wander within a vowel; vibrato with varying depth and rate.
-3. Drive `tube_ab2.build` with it, then re-render "what a good day".
-4. Verify per-frame: envelope flux in 1.12–1.19 dB, a positive loudness↔brightness correlation, and a spectrogram side by side with the real clips (same zoom as `renders/tube2_vs_real_spectrogram.png`).
-
-- Files: `prototype/tube_ab2.py` (`build`), new `prototype/performance.py`, `prototype/tube_tests.py` (add envelope flux and loudness↔tilt).
-- Ask the user for an a cappella reference in their target style: the current clips are mostly ornamented.
+**Build the effort model, waiting for the user's "go"** (step 1, analysis, done 2026-10-31). The proposal is in `research/performance-dynamics.md`:
+1. Add one effort curve per note: a quick rise, a swell peaking 35–60% through (±1–3 dB), a shorter fall, and a longer arch per phrase. Keep the final decrescendo, shorter than the crescendo.
+2. Effort drives AV, Rd (brighter when higher) and aspiration together. Coupling strength is a style setting (classical ≈ +1.4 dB tilt per dB, pop ≈ 0).
+3. Vowel level compensation: divide the tube's per-vowel gain out of AV.
+4. Leave pitch movement alone.
+- Files: new `prototype/performance.py`, `prototype/tube_ab2.py` (`build`), `voice_engine2.build_segments2` (AV step).
+- Pass: note peak 30–60% through; in-note level↔tilt corr > +0.5, slope 1–1.5 (classical); baritone flux ≥ 1.27; no new clicks. Rerun `perf_analysis.py` on dry renders.
+- Needs a machine with numba + Praat to render (not the claude.ai sandbox).
+- **Open questions for the user:** classical vs pop brightness behaviour (or a knob); a plain a cappella reference in the target style.
 - If the user still hears it as static after this, propose resynthesis from a real singer's recordings.
