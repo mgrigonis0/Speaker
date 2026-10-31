@@ -82,11 +82,14 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - Only 2 of 6 presets ported to the tube; reference clips don't match the target style (2 of 3 are ornamented).
 
 ## Next step
-**Build the fixes, waiting for the user's "go"** (analysis done 2026-10-31). In order (details and pass criteria in `research/performance-dynamics.md`):
-1. 1/f (not white) per-pulse fluctuation of period, amplitude and pulse shape (Rd) in `synth_tube2`, maybe a tiny 1/f tract wander. Keep the Praat jitter/shimmer/HNR in range.
-2. An effort curve per note (±1–3 dB swells, phrase arch) driving AV, Rd and aspiration together; brightness coupling is a style setting; vowel level compensation.
-3. Pitch drives larynx height with a lag (body moves with vibrato), plus a little effort-linked source AM.
-- Verify with `perf_analysis.py` + `harm_analysis.py` on the dry `out/tube2_*.npy`, then a listening A/B.
-- **Decided 2026-10-31:** brightness↔loudness coupling is a user knob (0 = pop, steady brightness; 1 ≈ classical, +1.4 dB per dB). Target: every style, so style = a set of physical/performance settings (coupling, swell size, vibrato, breathiness, ornaments), not a separate engine; measure each against a reference in that style.
-- Still open: a cappella references per style (optional), one vowel at several pitches.
-- If the user still hears it as static after this, propose resynthesis from a real singer's recordings.
+**Step 1 (1/f micro-fluctuation) is built and waiting for the user's ears** (`renders/step1_shimmer_listen.mp3`: baritone v2 / gentle / medium / strong, then woman, dry, loudness-matched). Details in `research/performance-dynamics.md` section D.
+- Engine: `prototype/tube_engine3.py` (v2 + 1/f period/amplitude/Rd drift, independent Rk/Rg pulse-shape drift with the excitation held on the beat). Driver: `prototype/shimmer_ab.py` (variants, calibration as tube_ab2, measures). `tube_ab2.BOB`/`TREM` expose the vibrato pharynx bob and the tremor.
+- Measured pick: woman gentle (wf1), baritone medium (wf2). The user picks by ear.
+- References: `tools/fetch_references.sh` (VocalSet subset from Zenodo via HTTP range reads, needs zenodo.org allowed; vocobox from GitHub) → `prototype/refs/`; `ref_analysis.py` → `renders/ref_analysis.json` (targets per technique and sex, section C).
+- **Then steps 2 + 3 in one go** (one listening check after):
+  - effort curve per note (in-note level swells, std ~2–2.7 dB in VocalSet excerpts; phrase arch), driving AV, Rd and aspiration;
+  - brightness knob (VocalSet excerpts 0.75–0.99 dB per dB, breathy ~0.1);
+  - vowel level compensation;
+  - pitch drives the larynx/body with a lag (replace the in-phase BOB), measured against vocobox D2–A4 and VocalSet.
+- Then style presets (one listen per style).
+- If the user still hears it as static after all this, propose resynthesis from a real singer's recordings.

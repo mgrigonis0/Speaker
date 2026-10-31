@@ -7,6 +7,10 @@ interpolation in dB. Between harmonics, the "gap" level is the mean power in ((k
 Measures, per harmonic-frequency band (0-1, 1-2, 2-4, 4-8 kHz):
   flicker_vib_db   RMS level movement of a harmonic at vibrato rate (3.5-9 Hz)
   flicker_fast_db  RMS level movement at 10-20 Hz (mini instability)
+  flicker_resid_db the 10-20 Hz flicker left after removing what the pitch track explains (regression on the
+                   10-20 Hz parts of cents, cents^2 and |d cents|): vibrato harmonics and pitch flutter through
+                   the body are taken out, so this is source/tract instability itself
+  resid_coherence  fast_coherence of that residual
   fast_coherence   mean correlation of the 10-20 Hz movement between harmonics in the band
                    (1 = all move together = source; 0 = each on its own)
   offphase         how far each harmonic's vibrato-rate level movement is from being in phase or anti-phase
@@ -69,25 +73,32 @@ def track_note(x, ft, a, b):
     f0t = f0_at(ft, tc)
     amp = np.full((len(tc), K), np.nan); frq = np.full((len(tc), K), np.nan); gap = np.full((len(tc), K), np.nan)
     df = fq[1]
+    ks = np.arange(1, K + 1)
     for i, c in enumerate(centers):
         seg = x[c - N // 2:c + N // 2]
         if len(seg) < N or np.sum(seg ** 2) < 1e-10 * N:      # outside the clip or digital silence
             continue
         S = 10 * np.log10(np.abs(np.fft.rfft(seg * win, NF)) ** 2 + 1e-20)
         f = f0t[i]
-        for k in range(1, K + 1):
-            lo, hi = int((k - 0.25) * f / df), int((k + 0.25) * f / df)
-            if hi + 1 >= len(S):
-                break
-            j = lo + int(np.argmax(S[lo:hi]))
-            y0, y1, y2 = S[j - 1], S[j], S[j + 1]
-            den = y0 - 2 * y1 + y2
-            d = 0.5 * (y0 - y2) / den if den != 0 else 0.0
-            amp[i, k - 1] = y1 - 0.25 * (y0 - y2) * d
-            frq[i, k - 1] = (j + d) * df
-            g0, g1 = int((k + 0.35) * f / df), int((k + 0.65) * f / df)
-            if g1 < len(S):
-                gap[i, k - 1] = 10 * np.log10(np.mean(10 ** (S[g0:g1] / 10)) + 1e-20)
+        lo = ((ks - 0.25) * f / df).astype(int); hi = ((ks + 0.25) * f / df).astype(int)
+        ok = hi + 1 < len(S)
+        w = int(np.max(hi[ok] - lo[ok])) if ok.any() else 0
+        if w <= 0:
+            continue
+        cand = lo[ok, None] + np.arange(w)[None, :]
+        seg_s = np.where(cand < hi[ok, None], S[np.minimum(cand, len(S) - 2)], -np.inf)
+        j = np.maximum(lo[ok] + np.argmax(seg_s, 1), 1)
+        y0, y1, y2 = S[j - 1], S[j], S[j + 1]
+        den = y0 - 2 * y1 + y2
+        d = np.where(den != 0, 0.5 * (y0 - y2) / np.where(den != 0, den, 1), 0.0)
+        d = np.clip(d, -0.5, 0.5)                               # a flat-topped peak must not extrapolate
+        nk = int(ok.sum())
+        amp[i, :nk] = y1 - 0.25 * (y0 - y2) * d
+        frq[i, :nk] = (j + d) * df
+        cs = np.concatenate([[0], np.cumsum(10 ** (S / 10))])
+        g0 = ((ks + 0.35) * f / df).astype(int); g1 = ((ks + 0.65) * f / df).astype(int)
+        gok = g1 < len(S)
+        gap[i, gok] = 10 * np.log10((cs[g1[gok]] - cs[g0[gok]]) / np.maximum(g1[gok] - g0[gok], 1) + 1e-20)
     cents = 1200 * np.log2(f0t / 440)
     return dict(t=tc, amp=amp, frq=frq, gap=gap, cents=cents, fmed=fmed)
 
@@ -130,7 +141,7 @@ def corr(a, b):
 
 def analyse(x, ft):
     per_band = {f'{lo // 1000}-{hi // 1000}k': dict(vib=[], fast=[], coh=[], offph=[], ratio=[], depth=[],
-                                                     gfast=[], gcs=[], gcv=[]) for lo, hi in BANDS}
+                                                     gfast=[], gcs=[], gcv=[], res=[], rcoh=[]) for lo, hi in BANDS}
     n_notes = 0
     for a, b in P.notes(ft['f0'], ft['voiced']):
         tr = track_note(x, ft, a, b)
@@ -143,6 +154,11 @@ def analyse(x, ft):
         menv_f = np.nanmean(Fq, 0); menv_a = np.nanmean(A, 0)
         loud = np.nanmax(menv_a)
         fast_tracks = {k: [] for k in per_band}
+        res_tracks = {k: [] for k in per_band}
+        # what pitch movement alone can explain at 10-20 Hz (vibrato harmonics, pitch flutter through the body):
+        cz = C - np.mean(C)
+        Xp = np.stack([bp(cz, 10, 20), bp(cz ** 2 - np.mean(cz ** 2), 10, 20),
+                       bp(np.abs(np.gradient(cz)), 10, 20), np.ones(len(C))], 1)
         for k in range(A.shape[1]):
             ak, fk, gk = A[:, k], Fq[:, k], G[:, k]
             if not (np.isfinite(ak).all() and np.isfinite(fk).all()) or ak.min() < -150:
@@ -157,6 +173,9 @@ def analyse(x, ft):
             av, af = bp(ak, 3.5, 9), bp(ak, 10, 20)
             d['vib'].append(np.std(av)); d['fast'].append(np.std(af))
             fast_tracks[band].append(af)
+            beta = np.linalg.lstsq(Xp, af, rcond=None)[0]
+            ar = af - Xp @ beta                                  # flicker pitch movement doesn't explain
+            d['res'].append(np.std(ar)); res_tracks[band].append(ar)
             if has_vib:
                 hv = hilbert(av) * np.conj(hilbert(cv))
                 d['offph'].append(abs(np.sin(np.angle(np.mean(hv[10:-10])))))
@@ -177,11 +196,14 @@ def analyse(x, ft):
             if len(tracks) >= 2:
                 M = np.corrcoef(np.array(tracks))
                 per_band[band]['coh'].append(np.mean(M[np.triu_indices(len(tracks), 1)]))
+                M = np.corrcoef(np.array(res_tracks[band]))
+                per_band[band]['rcoh'].append(np.mean(M[np.triu_indices(len(tracks), 1)]))
     out = {'n_notes': n_notes}
     for band, d in per_band.items():
         med = lambda v, n=2: (round(float(np.nanmedian(v)), n) if len(v) and np.isfinite(np.nanmedian(v)) else None)
         out[band] = dict(n_harm=len(d['vib']), flicker_vib_db=med(d['vib']), flicker_fast_db=med(d['fast']),
-                         fast_coherence=med(d['coh']), offphase=med(d['offph']), slope_ratio=med(d['ratio']),
+                         fast_coherence=med(d['coh']), flicker_resid_db=med(d['res']),
+                         resid_coherence=med(d['rcoh']), offphase=med(d['offph']), slope_ratio=med(d['ratio']),
                          gap_depth_db=med(d['depth'], 1), gap_fast_db=med(d['gfast']),
                          gap_vs_harm_corr_slow=med(d['gcs']), gap_vs_harm_corr_vib=med(d['gcv']))
     return out

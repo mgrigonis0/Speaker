@@ -1,0 +1,2602 @@
+{
+ "baritone v2": {
+  "depths": {
+   "jit": 0.0,
+   "shim": 0.0,
+   "rd": 0.0,
+   "tract": 0.0
+  },
+  "praat": {
+   "jitter": 0.79,
+   "shimmer": 3.05,
+   "hnr": 23.2
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.66,
+    "flicker_fast_db": 0.12,
+    "fast_coherence": 0.43,
+    "flicker_resid_db": 0.09,
+    "resid_coherence": 0.31,
+    "offphase": 0.19,
+    "slope_ratio": 3.86,
+    "gap_depth_db": 27.4,
+    "gap_fast_db": 1.74,
+    "gap_vs_harm_corr_slow": 0.96,
+    "gap_vs_harm_corr_vib": 0.43
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.33,
+    "flicker_fast_db": 0.24,
+    "fast_coherence": 0.61,
+    "flicker_resid_db": 0.18,
+    "resid_coherence": 0.46,
+    "offphase": 0.2,
+    "slope_ratio": 0.89,
+    "gap_depth_db": 19.9,
+    "gap_fast_db": 2.01,
+    "gap_vs_harm_corr_slow": 0.89,
+    "gap_vs_harm_corr_vib": 0.09
+   },
+   "2-4k": {
+    "n_harm": 25,
+    "flicker_vib_db": 0.94,
+    "flicker_fast_db": 0.56,
+    "fast_coherence": 0.42,
+    "flicker_resid_db": 0.46,
+    "resid_coherence": 0.47,
+    "offphase": 0.14,
+    "slope_ratio": 0.6,
+    "gap_depth_db": 12.7,
+    "gap_fast_db": 2.01,
+    "gap_vs_harm_corr_slow": 0.85,
+    "gap_vs_harm_corr_vib": -0.03
+   },
+   "4-8k": {
+    "n_harm": 27,
+    "flicker_vib_db": 1.52,
+    "flicker_fast_db": 1.08,
+    "fast_coherence": 0.6,
+    "flicker_resid_db": 0.92,
+    "resid_coherence": 0.24,
+    "offphase": 0.12,
+    "slope_ratio": 1.05,
+    "gap_depth_db": 8.1,
+    "gap_fast_db": 1.86,
+    "gap_vs_harm_corr_slow": 0.79,
+    "gap_vs_harm_corr_vib": 0.26
+   }
+  },
+  "perf": {
+   "flux_db": 1.03,
+   "flux_shape_db": 0.87,
+   "tilt_frame_std_db": 2.14,
+   "drift_below3hz_cents": 4.6,
+   "fine_above12hz_cents": 2.3,
+   "swell_level_std_db": 5.86
+  }
+ },
+ "woman v2": {
+  "depths": {
+   "jit": 0.0,
+   "shim": 0.0,
+   "rd": 0.0,
+   "tract": 0.0
+  },
+  "praat": {
+   "jitter": 0.52,
+   "shimmer": 1.8,
+   "hnr": 23.6
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.49,
+    "flicker_fast_db": 0.39,
+    "fast_coherence": 0.3,
+    "flicker_resid_db": 0.2,
+    "resid_coherence": 0.18,
+    "offphase": 0.03,
+    "slope_ratio": null,
+    "gap_depth_db": 32.1,
+    "gap_fast_db": 0.99,
+    "gap_vs_harm_corr_slow": 0.94,
+    "gap_vs_harm_corr_vib": 0.88
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 0.77,
+    "flicker_fast_db": 0.35,
+    "fast_coherence": 0.63,
+    "flicker_resid_db": 0.27,
+    "resid_coherence": 0.16,
+    "offphase": 0.36,
+    "slope_ratio": 0.7,
+    "gap_depth_db": 23.7,
+    "gap_fast_db": 1.23,
+    "gap_vs_harm_corr_slow": 0.66,
+    "gap_vs_harm_corr_vib": 0.71
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.89,
+    "flicker_fast_db": 0.55,
+    "fast_coherence": 0.06,
+    "flicker_resid_db": 0.43,
+    "resid_coherence": 0.09,
+    "offphase": 0.15,
+    "slope_ratio": null,
+    "gap_depth_db": 14.4,
+    "gap_fast_db": 1.72,
+    "gap_vs_harm_corr_slow": 0.71,
+    "gap_vs_harm_corr_vib": 0.34
+   },
+   "4-8k": {
+    "n_harm": 22,
+    "flicker_vib_db": 1.96,
+    "flicker_fast_db": 1.4,
+    "fast_coherence": 0.07,
+    "flicker_resid_db": 1.01,
+    "resid_coherence": 0.1,
+    "offphase": 0.09,
+    "slope_ratio": 0.93,
+    "gap_depth_db": 5.9,
+    "gap_fast_db": 1.87,
+    "gap_vs_harm_corr_slow": 0.7,
+    "gap_vs_harm_corr_vib": 0.75
+   }
+  },
+  "perf": {
+   "flux_db": 1.63,
+   "flux_shape_db": 1.47,
+   "tilt_frame_std_db": 1.58,
+   "drift_below3hz_cents": 4.6,
+   "fine_above12hz_cents": 2.3,
+   "swell_level_std_db": 4.72
+  }
+ },
+ "baritone low": {
+  "depths": {
+   "jit": 0.002,
+   "shim": 0.03,
+   "rd": 0.04,
+   "tract": 0.015
+  },
+  "praat": {
+   "jitter": 0.95,
+   "shimmer": 3.29,
+   "hnr": 22.2
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.61,
+    "flicker_fast_db": 0.21,
+    "fast_coherence": 0.35,
+    "flicker_resid_db": 0.19,
+    "resid_coherence": 0.36,
+    "offphase": 0.26,
+    "slope_ratio": 3.8,
+    "gap_depth_db": 27.3,
+    "gap_fast_db": 1.22,
+    "gap_vs_harm_corr_slow": 0.93,
+    "gap_vs_harm_corr_vib": 0.79
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.39,
+    "flicker_fast_db": 0.32,
+    "fast_coherence": 0.43,
+    "flicker_resid_db": 0.23,
+    "resid_coherence": 0.38,
+    "offphase": 0.21,
+    "slope_ratio": 0.89,
+    "gap_depth_db": 20.0,
+    "gap_fast_db": 1.56,
+    "gap_vs_harm_corr_slow": 0.9,
+    "gap_vs_harm_corr_vib": 0.03
+   },
+   "2-4k": {
+    "n_harm": 25,
+    "flicker_vib_db": 0.72,
+    "flicker_fast_db": 0.66,
+    "fast_coherence": 0.16,
+    "flicker_resid_db": 0.42,
+    "resid_coherence": 0.27,
+    "offphase": 0.26,
+    "slope_ratio": 0.56,
+    "gap_depth_db": 13.1,
+    "gap_fast_db": 1.63,
+    "gap_vs_harm_corr_slow": 0.82,
+    "gap_vs_harm_corr_vib": -0.32
+   },
+   "4-8k": {
+    "n_harm": 26,
+    "flicker_vib_db": 1.27,
+    "flicker_fast_db": 0.87,
+    "fast_coherence": 0.23,
+    "flicker_resid_db": 0.72,
+    "resid_coherence": 0.25,
+    "offphase": 0.14,
+    "slope_ratio": 1.06,
+    "gap_depth_db": 8.4,
+    "gap_fast_db": 1.61,
+    "gap_vs_harm_corr_slow": 0.83,
+    "gap_vs_harm_corr_vib": 0.16
+   }
+  },
+  "perf": {
+   "flux_db": 1.08,
+   "flux_shape_db": 0.9,
+   "tilt_frame_std_db": 2.17,
+   "drift_below3hz_cents": 5.1,
+   "fine_above12hz_cents": 2.9,
+   "swell_level_std_db": 5.92
+  }
+ },
+ "baritone mid": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.05,
+   "rd": 0.07,
+   "tract": 0.03
+  },
+  "praat": {
+   "jitter": 0.94,
+   "shimmer": 4.09,
+   "hnr": 20.7
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.61,
+    "flicker_fast_db": 0.34,
+    "fast_coherence": 0.42,
+    "flicker_resid_db": 0.3,
+    "resid_coherence": 0.44,
+    "offphase": 0.33,
+    "slope_ratio": 3.61,
+    "gap_depth_db": 26.2,
+    "gap_fast_db": 1.54,
+    "gap_vs_harm_corr_slow": 0.89,
+    "gap_vs_harm_corr_vib": 0.72
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.57,
+    "flicker_fast_db": 0.44,
+    "fast_coherence": 0.56,
+    "flicker_resid_db": 0.36,
+    "resid_coherence": 0.6,
+    "offphase": 0.34,
+    "slope_ratio": 0.95,
+    "gap_depth_db": 18.2,
+    "gap_fast_db": 1.56,
+    "gap_vs_harm_corr_slow": 0.88,
+    "gap_vs_harm_corr_vib": 0.52
+   },
+   "2-4k": {
+    "n_harm": 25,
+    "flicker_vib_db": 0.9,
+    "flicker_fast_db": 0.71,
+    "fast_coherence": 0.32,
+    "flicker_resid_db": 0.61,
+    "resid_coherence": 0.4,
+    "offphase": 0.35,
+    "slope_ratio": 0.71,
+    "gap_depth_db": 11.0,
+    "gap_fast_db": 1.6,
+    "gap_vs_harm_corr_slow": 0.63,
+    "gap_vs_harm_corr_vib": 0.04
+   },
+   "4-8k": {
+    "n_harm": 22,
+    "flicker_vib_db": 1.15,
+    "flicker_fast_db": 0.97,
+    "fast_coherence": 0.29,
+    "flicker_resid_db": 0.87,
+    "resid_coherence": 0.39,
+    "offphase": 0.09,
+    "slope_ratio": 1.02,
+    "gap_depth_db": 7.0,
+    "gap_fast_db": 1.68,
+    "gap_vs_harm_corr_slow": 0.81,
+    "gap_vs_harm_corr_vib": 0.01
+   }
+  },
+  "perf": {
+   "flux_db": 1.17,
+   "flux_shape_db": 0.97,
+   "tilt_frame_std_db": 2.2,
+   "drift_below3hz_cents": 5.6,
+   "fine_above12hz_cents": 3.8,
+   "swell_level_std_db": 6.14
+  }
+ },
+ "baritone high": {
+  "depths": {
+   "jit": 0.004,
+   "shim": 0.07,
+   "rd": 0.1,
+   "tract": 0.05
+  },
+  "praat": {
+   "jitter": 1.16,
+   "shimmer": 5.02,
+   "hnr": 18.9
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.71,
+    "flicker_fast_db": 0.51,
+    "fast_coherence": 0.5,
+    "flicker_resid_db": 0.4,
+    "resid_coherence": 0.5,
+    "offphase": 0.58,
+    "slope_ratio": -3.23,
+    "gap_depth_db": 25.4,
+    "gap_fast_db": 1.56,
+    "gap_vs_harm_corr_slow": 0.72,
+    "gap_vs_harm_corr_vib": 0.68
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.76,
+    "flicker_fast_db": 0.54,
+    "fast_coherence": 0.71,
+    "flicker_resid_db": 0.38,
+    "resid_coherence": 0.62,
+    "offphase": 0.53,
+    "slope_ratio": 0.46,
+    "gap_depth_db": 17.4,
+    "gap_fast_db": 1.84,
+    "gap_vs_harm_corr_slow": 0.38,
+    "gap_vs_harm_corr_vib": 0.43
+   },
+   "2-4k": {
+    "n_harm": 24,
+    "flicker_vib_db": 1.01,
+    "flicker_fast_db": 0.86,
+    "fast_coherence": 0.45,
+    "flicker_resid_db": 0.65,
+    "resid_coherence": 0.5,
+    "offphase": 0.38,
+    "slope_ratio": 0.5,
+    "gap_depth_db": 10.1,
+    "gap_fast_db": 1.74,
+    "gap_vs_harm_corr_slow": 0.67,
+    "gap_vs_harm_corr_vib": -0.23
+   },
+   "4-8k": {
+    "n_harm": 20,
+    "flicker_vib_db": 1.24,
+    "flicker_fast_db": 0.97,
+    "fast_coherence": 0.34,
+    "flicker_resid_db": 0.84,
+    "resid_coherence": 0.4,
+    "offphase": 0.48,
+    "slope_ratio": 0.67,
+    "gap_depth_db": 7.0,
+    "gap_fast_db": 1.64,
+    "gap_vs_harm_corr_slow": 0.92,
+    "gap_vs_harm_corr_vib": 0.25
+   }
+  },
+  "perf": {
+   "flux_db": 1.29,
+   "flux_shape_db": 1.06,
+   "tilt_frame_std_db": 2.35,
+   "drift_below3hz_cents": 5.8,
+   "fine_above12hz_cents": 4.6,
+   "swell_level_std_db": 5.45
+  }
+ },
+ "woman low": {
+  "depths": {
+   "jit": 0.002,
+   "shim": 0.03,
+   "rd": 0.04,
+   "tract": 0.015
+  },
+  "praat": {
+   "jitter": 0.58,
+   "shimmer": 1.97,
+   "hnr": 23.2
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.4,
+    "flicker_fast_db": 0.39,
+    "fast_coherence": 0.03,
+    "flicker_resid_db": 0.16,
+    "resid_coherence": -0.11,
+    "offphase": 0.09,
+    "slope_ratio": null,
+    "gap_depth_db": 31.6,
+    "gap_fast_db": 1.11,
+    "gap_vs_harm_corr_slow": 0.86,
+    "gap_vs_harm_corr_vib": 0.83
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 0.8,
+    "flicker_fast_db": 0.33,
+    "fast_coherence": 0.64,
+    "flicker_resid_db": 0.31,
+    "resid_coherence": 0.61,
+    "offphase": 0.28,
+    "slope_ratio": 0.67,
+    "gap_depth_db": 23.8,
+    "gap_fast_db": 1.52,
+    "gap_vs_harm_corr_slow": 0.58,
+    "gap_vs_harm_corr_vib": 0.47
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.01,
+    "flicker_fast_db": 0.59,
+    "fast_coherence": 0.19,
+    "flicker_resid_db": 0.58,
+    "resid_coherence": 0.21,
+    "offphase": 0.28,
+    "slope_ratio": null,
+    "gap_depth_db": 13.7,
+    "gap_fast_db": 1.69,
+    "gap_vs_harm_corr_slow": -0.11,
+    "gap_vs_harm_corr_vib": 0.21
+   },
+   "4-8k": {
+    "n_harm": 22,
+    "flicker_vib_db": 1.94,
+    "flicker_fast_db": 1.26,
+    "fast_coherence": 0.11,
+    "flicker_resid_db": 1.05,
+    "resid_coherence": 0.14,
+    "offphase": 0.14,
+    "slope_ratio": 1.09,
+    "gap_depth_db": 5.9,
+    "gap_fast_db": 1.86,
+    "gap_vs_harm_corr_slow": 0.74,
+    "gap_vs_harm_corr_vib": 0.78
+   }
+  },
+  "perf": {
+   "flux_db": 1.64,
+   "flux_shape_db": 1.48,
+   "tilt_frame_std_db": 1.62,
+   "drift_below3hz_cents": 5.6,
+   "fine_above12hz_cents": 2.2,
+   "swell_level_std_db": 4.76
+  }
+ },
+ "woman mid": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.05,
+   "rd": 0.07,
+   "tract": 0.03
+  },
+  "praat": {
+   "jitter": 0.61,
+   "shimmer": 2.22,
+   "hnr": 23.3
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.42,
+    "flicker_fast_db": 0.35,
+    "fast_coherence": 0.09,
+    "flicker_resid_db": 0.34,
+    "resid_coherence": 0.19,
+    "offphase": 0.14,
+    "slope_ratio": null,
+    "gap_depth_db": 32.0,
+    "gap_fast_db": 0.77,
+    "gap_vs_harm_corr_slow": 0.87,
+    "gap_vs_harm_corr_vib": 0.49
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 1.36,
+    "flicker_fast_db": 0.53,
+    "fast_coherence": 0.85,
+    "flicker_resid_db": 0.36,
+    "resid_coherence": 0.84,
+    "offphase": 0.19,
+    "slope_ratio": 0.44,
+    "gap_depth_db": 23.6,
+    "gap_fast_db": 1.62,
+    "gap_vs_harm_corr_slow": 0.74,
+    "gap_vs_harm_corr_vib": 0.3
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.24,
+    "flicker_fast_db": 0.62,
+    "fast_coherence": -0.02,
+    "flicker_resid_db": 0.54,
+    "resid_coherence": 0.03,
+    "offphase": 0.24,
+    "slope_ratio": null,
+    "gap_depth_db": 14.4,
+    "gap_fast_db": 1.68,
+    "gap_vs_harm_corr_slow": 0.78,
+    "gap_vs_harm_corr_vib": 0.39
+   },
+   "4-8k": {
+    "n_harm": 21,
+    "flicker_vib_db": 2.07,
+    "flicker_fast_db": 1.31,
+    "fast_coherence": 0.17,
+    "flicker_resid_db": 1.05,
+    "resid_coherence": 0.17,
+    "offphase": 0.14,
+    "slope_ratio": 1.08,
+    "gap_depth_db": 6.3,
+    "gap_fast_db": 1.95,
+    "gap_vs_harm_corr_slow": 0.5,
+    "gap_vs_harm_corr_vib": 0.75
+   }
+  },
+  "perf": {
+   "flux_db": 1.7,
+   "flux_shape_db": 1.51,
+   "tilt_frame_std_db": 1.65,
+   "drift_below3hz_cents": 5.9,
+   "fine_above12hz_cents": 2.8,
+   "swell_level_std_db": 4.62
+  }
+ },
+ "woman high": {
+  "depths": {
+   "jit": 0.004,
+   "shim": 0.07,
+   "rd": 0.1,
+   "tract": 0.05
+  },
+  "praat": {
+   "jitter": 0.61,
+   "shimmer": 2.63,
+   "hnr": 23.4
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.52,
+    "flicker_fast_db": 0.45,
+    "fast_coherence": 0.1,
+    "flicker_resid_db": 0.45,
+    "resid_coherence": 0.08,
+    "offphase": 0.19,
+    "slope_ratio": null,
+    "gap_depth_db": 31.9,
+    "gap_fast_db": 1.23,
+    "gap_vs_harm_corr_slow": 0.94,
+    "gap_vs_harm_corr_vib": 0.92
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 1.32,
+    "flicker_fast_db": 0.53,
+    "fast_coherence": 0.89,
+    "flicker_resid_db": 0.47,
+    "resid_coherence": 0.89,
+    "offphase": 0.6,
+    "slope_ratio": -0.26,
+    "gap_depth_db": 24.1,
+    "gap_fast_db": 1.56,
+    "gap_vs_harm_corr_slow": 0.5,
+    "gap_vs_harm_corr_vib": 0.12
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.08,
+    "flicker_fast_db": 0.69,
+    "fast_coherence": 0.25,
+    "flicker_resid_db": 0.62,
+    "resid_coherence": 0.29,
+    "offphase": 0.3,
+    "slope_ratio": null,
+    "gap_depth_db": 14.6,
+    "gap_fast_db": 1.57,
+    "gap_vs_harm_corr_slow": 0.63,
+    "gap_vs_harm_corr_vib": 0.28
+   },
+   "4-8k": {
+    "n_harm": 21,
+    "flicker_vib_db": 2.13,
+    "flicker_fast_db": 1.34,
+    "fast_coherence": 0.27,
+    "flicker_resid_db": 1.2,
+    "resid_coherence": 0.29,
+    "offphase": 0.16,
+    "slope_ratio": 0.92,
+    "gap_depth_db": 7.0,
+    "gap_fast_db": 1.7,
+    "gap_vs_harm_corr_slow": 0.83,
+    "gap_vs_harm_corr_vib": 0.76
+   }
+  },
+  "perf": {
+   "flux_db": 1.72,
+   "flux_shape_db": 1.52,
+   "tilt_frame_std_db": 1.72,
+   "drift_below3hz_cents": 6.2,
+   "fine_above12hz_cents": 3.0,
+   "swell_level_std_db": 4.95
+  }
+ },
+ "baritone tw1": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.05,
+   "tract": 0.08
+  },
+  "praat": {
+   "jitter": 0.93,
+   "shimmer": 5.43,
+   "hnr": 19.4
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.23,
+    "flicker_fast_db": 0.54,
+    "fast_coherence": 0.15,
+    "flicker_resid_db": 0.48,
+    "resid_coherence": 0.22,
+    "offphase": 0.27,
+    "slope_ratio": 3.85,
+    "gap_depth_db": 26.9,
+    "gap_fast_db": 1.64,
+    "gap_vs_harm_corr_slow": 0.94,
+    "gap_vs_harm_corr_vib": 0.71
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 1.02,
+    "flicker_fast_db": 0.85,
+    "fast_coherence": 0.72,
+    "flicker_resid_db": 0.69,
+    "resid_coherence": 0.74,
+    "offphase": 0.29,
+    "slope_ratio": 1.12,
+    "gap_depth_db": 18.9,
+    "gap_fast_db": 1.75,
+    "gap_vs_harm_corr_slow": 0.97,
+    "gap_vs_harm_corr_vib": 0.81
+   },
+   "2-4k": {
+    "n_harm": 25,
+    "flicker_vib_db": 1.07,
+    "flicker_fast_db": 0.72,
+    "fast_coherence": 0.4,
+    "flicker_resid_db": 0.6,
+    "resid_coherence": 0.55,
+    "offphase": 0.4,
+    "slope_ratio": 0.93,
+    "gap_depth_db": 12.0,
+    "gap_fast_db": 1.82,
+    "gap_vs_harm_corr_slow": 0.94,
+    "gap_vs_harm_corr_vib": 0.65
+   },
+   "4-8k": {
+    "n_harm": 24,
+    "flicker_vib_db": 1.61,
+    "flicker_fast_db": 0.93,
+    "fast_coherence": 0.58,
+    "flicker_resid_db": 0.79,
+    "resid_coherence": 0.58,
+    "offphase": 0.24,
+    "slope_ratio": 1.03,
+    "gap_depth_db": 8.4,
+    "gap_fast_db": 1.59,
+    "gap_vs_harm_corr_slow": 0.89,
+    "gap_vs_harm_corr_vib": 0.52
+   }
+  },
+  "perf": {
+   "flux_db": 1.18,
+   "flux_shape_db": 0.99,
+   "tilt_frame_std_db": 1.39,
+   "drift_below3hz_cents": 5.8,
+   "fine_above12hz_cents": 3.3,
+   "swell_level_std_db": 6.03
+  }
+ },
+ "baritone tw2": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.05,
+   "tract": 0.12
+  },
+  "praat": {
+   "jitter": 1.08,
+   "shimmer": 6.38,
+   "hnr": 17.9
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.42,
+    "flicker_fast_db": 0.65,
+    "fast_coherence": 0.1,
+    "flicker_resid_db": 0.59,
+    "resid_coherence": 0.15,
+    "offphase": 0.28,
+    "slope_ratio": 4.25,
+    "gap_depth_db": 26.4,
+    "gap_fast_db": 1.58,
+    "gap_vs_harm_corr_slow": 0.92,
+    "gap_vs_harm_corr_vib": 0.71
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 1.41,
+    "flicker_fast_db": 1.21,
+    "fast_coherence": 0.66,
+    "flicker_resid_db": 1.04,
+    "resid_coherence": 0.65,
+    "offphase": 0.32,
+    "slope_ratio": 1.33,
+    "gap_depth_db": 18.1,
+    "gap_fast_db": 1.96,
+    "gap_vs_harm_corr_slow": 0.97,
+    "gap_vs_harm_corr_vib": 0.77
+   },
+   "2-4k": {
+    "n_harm": 25,
+    "flicker_vib_db": 1.42,
+    "flicker_fast_db": 0.92,
+    "fast_coherence": 0.54,
+    "flicker_resid_db": 0.75,
+    "resid_coherence": 0.67,
+    "offphase": 0.61,
+    "slope_ratio": 0.81,
+    "gap_depth_db": 12.1,
+    "gap_fast_db": 1.82,
+    "gap_vs_harm_corr_slow": 0.95,
+    "gap_vs_harm_corr_vib": 0.54
+   },
+   "4-8k": {
+    "n_harm": 23,
+    "flicker_vib_db": 1.36,
+    "flicker_fast_db": 1.01,
+    "fast_coherence": 0.67,
+    "flicker_resid_db": 0.94,
+    "resid_coherence": 0.66,
+    "offphase": 0.33,
+    "slope_ratio": 0.83,
+    "gap_depth_db": 8.5,
+    "gap_fast_db": 1.53,
+    "gap_vs_harm_corr_slow": 0.92,
+    "gap_vs_harm_corr_vib": 0.49
+   }
+  },
+  "perf": {
+   "flux_db": 1.3,
+   "flux_shape_db": 1.08,
+   "tilt_frame_std_db": 1.49,
+   "drift_below3hz_cents": 6.3,
+   "fine_above12hz_cents": 3.2,
+   "swell_level_std_db": 5.06
+  }
+ },
+ "baritone tw3": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.08,
+   "tract": 0.16
+  },
+  "praat": {
+   "jitter": 1.27,
+   "shimmer": 8.02,
+   "hnr": 15.9
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.62,
+    "flicker_fast_db": 0.86,
+    "fast_coherence": 0.14,
+    "flicker_resid_db": 0.82,
+    "resid_coherence": 0.15,
+    "offphase": 0.33,
+    "slope_ratio": 4.19,
+    "gap_depth_db": 25.0,
+    "gap_fast_db": 1.58,
+    "gap_vs_harm_corr_slow": 0.94,
+    "gap_vs_harm_corr_vib": 0.73
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 2.43,
+    "flicker_fast_db": 1.37,
+    "fast_coherence": 0.6,
+    "flicker_resid_db": 1.26,
+    "resid_coherence": 0.55,
+    "offphase": 0.41,
+    "slope_ratio": 1.34,
+    "gap_depth_db": 15.9,
+    "gap_fast_db": 2.16,
+    "gap_vs_harm_corr_slow": 0.96,
+    "gap_vs_harm_corr_vib": 0.89
+   },
+   "2-4k": {
+    "n_harm": 25,
+    "flicker_vib_db": 1.86,
+    "flicker_fast_db": 1.2,
+    "fast_coherence": 0.51,
+    "flicker_resid_db": 0.89,
+    "resid_coherence": 0.65,
+    "offphase": 0.66,
+    "slope_ratio": 0.97,
+    "gap_depth_db": 10.3,
+    "gap_fast_db": 2.17,
+    "gap_vs_harm_corr_slow": 0.95,
+    "gap_vs_harm_corr_vib": 0.65
+   },
+   "4-8k": {
+    "n_harm": 23,
+    "flicker_vib_db": 1.68,
+    "flicker_fast_db": 1.08,
+    "fast_coherence": 0.81,
+    "flicker_resid_db": 1.0,
+    "resid_coherence": 0.84,
+    "offphase": 0.39,
+    "slope_ratio": 1.21,
+    "gap_depth_db": 6.7,
+    "gap_fast_db": 1.93,
+    "gap_vs_harm_corr_slow": 0.89,
+    "gap_vs_harm_corr_vib": 0.53
+   }
+  },
+  "perf": {
+   "flux_db": 1.47,
+   "flux_shape_db": 1.22,
+   "tilt_frame_std_db": 1.67,
+   "drift_below3hz_cents": 5.6,
+   "fine_above12hz_cents": 4.9,
+   "swell_level_std_db": 5.8
+  }
+ },
+ "woman tw1": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.05,
+   "tract": 0.08
+  },
+  "praat": {
+   "jitter": 0.63,
+   "shimmer": 2.87,
+   "hnr": 23.5
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.53,
+    "flicker_fast_db": 0.57,
+    "fast_coherence": 0.13,
+    "flicker_resid_db": 0.45,
+    "resid_coherence": 0.17,
+    "offphase": 0.19,
+    "slope_ratio": null,
+    "gap_depth_db": 32.1,
+    "gap_fast_db": 0.86,
+    "gap_vs_harm_corr_slow": 0.87,
+    "gap_vs_harm_corr_vib": 0.69
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 1.62,
+    "flicker_fast_db": 0.84,
+    "fast_coherence": 0.92,
+    "flicker_resid_db": 0.68,
+    "resid_coherence": 0.89,
+    "offphase": 0.73,
+    "slope_ratio": 0.37,
+    "gap_depth_db": 24.5,
+    "gap_fast_db": 1.91,
+    "gap_vs_harm_corr_slow": 0.82,
+    "gap_vs_harm_corr_vib": 0.65
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.37,
+    "flicker_fast_db": 0.83,
+    "fast_coherence": 0.19,
+    "flicker_resid_db": 0.65,
+    "resid_coherence": 0.28,
+    "offphase": 0.39,
+    "slope_ratio": null,
+    "gap_depth_db": 15.6,
+    "gap_fast_db": 1.69,
+    "gap_vs_harm_corr_slow": 0.62,
+    "gap_vs_harm_corr_vib": 0.32
+   },
+   "4-8k": {
+    "n_harm": 21,
+    "flicker_vib_db": 2.1,
+    "flicker_fast_db": 1.2,
+    "fast_coherence": 0.28,
+    "flicker_resid_db": 1.02,
+    "resid_coherence": 0.55,
+    "offphase": 0.18,
+    "slope_ratio": 1.01,
+    "gap_depth_db": 7.2,
+    "gap_fast_db": 1.87,
+    "gap_vs_harm_corr_slow": 0.48,
+    "gap_vs_harm_corr_vib": 0.8
+   }
+  },
+  "perf": {
+   "flux_db": 1.78,
+   "flux_shape_db": 1.57,
+   "tilt_frame_std_db": 1.7,
+   "drift_below3hz_cents": 6.0,
+   "fine_above12hz_cents": 3.1,
+   "swell_level_std_db": 4.69
+  }
+ },
+ "woman tw2": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.05,
+   "tract": 0.12
+  },
+  "praat": {
+   "jitter": 0.67,
+   "shimmer": 3.75,
+   "hnr": 23.5
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.75,
+    "flicker_fast_db": 0.84,
+    "fast_coherence": 0.19,
+    "flicker_resid_db": 0.61,
+    "resid_coherence": 0.18,
+    "offphase": 0.28,
+    "slope_ratio": null,
+    "gap_depth_db": 32.0,
+    "gap_fast_db": 1.04,
+    "gap_vs_harm_corr_slow": 0.99,
+    "gap_vs_harm_corr_vib": 0.71
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 1.74,
+    "flicker_fast_db": 1.19,
+    "fast_coherence": 0.93,
+    "flicker_resid_db": 0.82,
+    "resid_coherence": 0.92,
+    "offphase": 0.82,
+    "slope_ratio": 0.29,
+    "gap_depth_db": 25.0,
+    "gap_fast_db": 1.9,
+    "gap_vs_harm_corr_slow": 0.62,
+    "gap_vs_harm_corr_vib": 0.67
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.51,
+    "flicker_fast_db": 1.02,
+    "fast_coherence": 0.28,
+    "flicker_resid_db": 0.86,
+    "resid_coherence": 0.34,
+    "offphase": 0.46,
+    "slope_ratio": null,
+    "gap_depth_db": 16.6,
+    "gap_fast_db": 1.87,
+    "gap_vs_harm_corr_slow": 0.71,
+    "gap_vs_harm_corr_vib": 0.51
+   },
+   "4-8k": {
+    "n_harm": 21,
+    "flicker_vib_db": 2.23,
+    "flicker_fast_db": 1.16,
+    "fast_coherence": 0.36,
+    "flicker_resid_db": 1.01,
+    "resid_coherence": 0.51,
+    "offphase": 0.21,
+    "slope_ratio": 1.02,
+    "gap_depth_db": 8.6,
+    "gap_fast_db": 1.79,
+    "gap_vs_harm_corr_slow": 0.55,
+    "gap_vs_harm_corr_vib": 0.76
+   }
+  },
+  "perf": {
+   "flux_db": 1.91,
+   "flux_shape_db": 1.68,
+   "tilt_frame_std_db": 1.78,
+   "drift_below3hz_cents": 6.5,
+   "fine_above12hz_cents": 3.1,
+   "swell_level_std_db": 4.66
+  }
+ },
+ "woman tw3": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.08,
+   "tract": 0.16
+  },
+  "praat": {
+   "jitter": 0.8,
+   "shimmer": 4.89,
+   "hnr": 22.9
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 1.02,
+    "flicker_fast_db": 1.07,
+    "fast_coherence": 0.19,
+    "flicker_resid_db": 0.98,
+    "resid_coherence": 0.1,
+    "offphase": 0.41,
+    "slope_ratio": null,
+    "gap_depth_db": 31.8,
+    "gap_fast_db": 1.31,
+    "gap_vs_harm_corr_slow": 0.96,
+    "gap_vs_harm_corr_vib": 0.72
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 2.02,
+    "flicker_fast_db": 1.29,
+    "fast_coherence": 0.91,
+    "flicker_resid_db": 1.12,
+    "resid_coherence": 0.91,
+    "offphase": 0.9,
+    "slope_ratio": -0.41,
+    "gap_depth_db": 25.1,
+    "gap_fast_db": 1.88,
+    "gap_vs_harm_corr_slow": 0.84,
+    "gap_vs_harm_corr_vib": 0.83
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.59,
+    "flicker_fast_db": 1.04,
+    "fast_coherence": 0.22,
+    "flicker_resid_db": 0.89,
+    "resid_coherence": 0.24,
+    "offphase": 0.46,
+    "slope_ratio": null,
+    "gap_depth_db": 17.2,
+    "gap_fast_db": 2.09,
+    "gap_vs_harm_corr_slow": 0.7,
+    "gap_vs_harm_corr_vib": 0.4
+   },
+   "4-8k": {
+    "n_harm": 19,
+    "flicker_vib_db": 2.37,
+    "flicker_fast_db": 1.13,
+    "fast_coherence": 0.41,
+    "flicker_resid_db": 1.02,
+    "resid_coherence": 0.46,
+    "offphase": 0.23,
+    "slope_ratio": 0.87,
+    "gap_depth_db": 10.1,
+    "gap_fast_db": 1.95,
+    "gap_vs_harm_corr_slow": 0.55,
+    "gap_vs_harm_corr_vib": 0.78
+   }
+  },
+  "perf": {
+   "flux_db": 2.01,
+   "flux_shape_db": 1.76,
+   "tilt_frame_std_db": 1.89,
+   "drift_below3hz_cents": 5.9,
+   "fine_above12hz_cents": 3.4,
+   "swell_level_std_db": 4.69
+  }
+ },
+ "baritone m6": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.05,
+   "tract": 0.09,
+   "modes": 6
+  },
+  "praat": {
+   "jitter": 1.01,
+   "shimmer": 5.84,
+   "hnr": 18.5
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.2,
+    "flicker_fast_db": 0.65,
+    "fast_coherence": 0.13,
+    "flicker_resid_db": 0.52,
+    "resid_coherence": 0.16,
+    "offphase": 0.21,
+    "slope_ratio": 4.06,
+    "gap_depth_db": 26.7,
+    "gap_fast_db": 1.51,
+    "gap_vs_harm_corr_slow": 0.93,
+    "gap_vs_harm_corr_vib": 0.73
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 1.07,
+    "flicker_fast_db": 1.1,
+    "fast_coherence": 0.74,
+    "flicker_resid_db": 0.9,
+    "resid_coherence": 0.74,
+    "offphase": 0.56,
+    "slope_ratio": 1.17,
+    "gap_depth_db": 18.8,
+    "gap_fast_db": 1.95,
+    "gap_vs_harm_corr_slow": 0.96,
+    "gap_vs_harm_corr_vib": 0.8
+   },
+   "2-4k": {
+    "n_harm": 24,
+    "flicker_vib_db": 2.45,
+    "flicker_fast_db": 1.6,
+    "fast_coherence": 0.3,
+    "flicker_resid_db": 1.22,
+    "resid_coherence": 0.32,
+    "offphase": 0.58,
+    "slope_ratio": 0.54,
+    "gap_depth_db": 12.3,
+    "gap_fast_db": 2.16,
+    "gap_vs_harm_corr_slow": 0.97,
+    "gap_vs_harm_corr_vib": 0.76
+   },
+   "4-8k": {
+    "n_harm": 24,
+    "flicker_vib_db": 1.71,
+    "flicker_fast_db": 1.08,
+    "fast_coherence": 0.4,
+    "flicker_resid_db": 1.02,
+    "resid_coherence": 0.43,
+    "offphase": 0.31,
+    "slope_ratio": 0.53,
+    "gap_depth_db": 8.0,
+    "gap_fast_db": 1.69,
+    "gap_vs_harm_corr_slow": 0.9,
+    "gap_vs_harm_corr_vib": 0.48
+   }
+  },
+  "perf": {
+   "flux_db": 1.36,
+   "flux_shape_db": 1.13,
+   "tilt_frame_std_db": 1.4,
+   "drift_below3hz_cents": 6.3,
+   "fine_above12hz_cents": 3.2,
+   "swell_level_std_db": 5.12
+  }
+ },
+ "baritone m10": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.05,
+   "tract": 0.07,
+   "modes": 10
+  },
+  "praat": {
+   "jitter": 0.97,
+   "shimmer": 5.41,
+   "hnr": 19.4
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.13,
+    "flicker_fast_db": 0.57,
+    "fast_coherence": 0.23,
+    "flicker_resid_db": 0.55,
+    "resid_coherence": 0.23,
+    "offphase": 0.21,
+    "slope_ratio": 3.97,
+    "gap_depth_db": 26.8,
+    "gap_fast_db": 1.57,
+    "gap_vs_harm_corr_slow": 0.92,
+    "gap_vs_harm_corr_vib": 0.43
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.87,
+    "flicker_fast_db": 0.86,
+    "fast_coherence": 0.81,
+    "flicker_resid_db": 0.81,
+    "resid_coherence": 0.84,
+    "offphase": 0.22,
+    "slope_ratio": 0.96,
+    "gap_depth_db": 19.4,
+    "gap_fast_db": 1.94,
+    "gap_vs_harm_corr_slow": 0.96,
+    "gap_vs_harm_corr_vib": 0.76
+   },
+   "2-4k": {
+    "n_harm": 23,
+    "flicker_vib_db": 2.61,
+    "flicker_fast_db": 1.52,
+    "fast_coherence": 0.11,
+    "flicker_resid_db": 1.41,
+    "resid_coherence": 0.12,
+    "offphase": 0.72,
+    "slope_ratio": -0.1,
+    "gap_depth_db": 11.8,
+    "gap_fast_db": 2.38,
+    "gap_vs_harm_corr_slow": 0.96,
+    "gap_vs_harm_corr_vib": 0.7
+   },
+   "4-8k": {
+    "n_harm": 23,
+    "flicker_vib_db": 2.36,
+    "flicker_fast_db": 1.89,
+    "fast_coherence": 0.37,
+    "flicker_resid_db": 1.73,
+    "resid_coherence": 0.39,
+    "offphase": 0.27,
+    "slope_ratio": -0.2,
+    "gap_depth_db": 7.9,
+    "gap_fast_db": 2.42,
+    "gap_vs_harm_corr_slow": 0.95,
+    "gap_vs_harm_corr_vib": 0.75
+   }
+  },
+  "perf": {
+   "flux_db": 1.34,
+   "flux_shape_db": 1.15,
+   "tilt_frame_std_db": 1.35,
+   "drift_below3hz_cents": 5.1,
+   "fine_above12hz_cents": 3.2,
+   "swell_level_std_db": 4.98
+  }
+ },
+ "woman m6": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.05,
+   "tract": 0.09,
+   "modes": 6
+  },
+  "praat": {
+   "jitter": 0.62,
+   "shimmer": 3.24,
+   "hnr": 23.6
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.81,
+    "flicker_fast_db": 0.64,
+    "fast_coherence": 0.28,
+    "flicker_resid_db": 0.52,
+    "resid_coherence": 0.32,
+    "offphase": 0.31,
+    "slope_ratio": null,
+    "gap_depth_db": 32.2,
+    "gap_fast_db": 0.83,
+    "gap_vs_harm_corr_slow": 0.86,
+    "gap_vs_harm_corr_vib": 0.5
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 1.68,
+    "flicker_fast_db": 1.38,
+    "fast_coherence": 0.92,
+    "flicker_resid_db": 1.17,
+    "resid_coherence": 0.92,
+    "offphase": 0.75,
+    "slope_ratio": 0.31,
+    "gap_depth_db": 24.7,
+    "gap_fast_db": 2.1,
+    "gap_vs_harm_corr_slow": 0.91,
+    "gap_vs_harm_corr_vib": 0.78
+   },
+   "2-4k": {
+    "n_harm": 11,
+    "flicker_vib_db": 1.95,
+    "flicker_fast_db": 1.76,
+    "fast_coherence": 0.08,
+    "flicker_resid_db": 1.22,
+    "resid_coherence": 0.09,
+    "offphase": 0.63,
+    "slope_ratio": null,
+    "gap_depth_db": 15.5,
+    "gap_fast_db": 2.02,
+    "gap_vs_harm_corr_slow": 0.85,
+    "gap_vs_harm_corr_vib": 0.51
+   },
+   "4-8k": {
+    "n_harm": 21,
+    "flicker_vib_db": 2.45,
+    "flicker_fast_db": 1.35,
+    "fast_coherence": 0.48,
+    "flicker_resid_db": 1.14,
+    "resid_coherence": 0.46,
+    "offphase": 0.25,
+    "slope_ratio": 1.15,
+    "gap_depth_db": 7.3,
+    "gap_fast_db": 1.71,
+    "gap_vs_harm_corr_slow": 0.69,
+    "gap_vs_harm_corr_vib": 0.85
+   }
+  },
+  "perf": {
+   "flux_db": 1.94,
+   "flux_shape_db": 1.71,
+   "tilt_frame_std_db": 1.88,
+   "drift_below3hz_cents": 6.8,
+   "fine_above12hz_cents": 3.3,
+   "swell_level_std_db": 4.58
+  }
+ },
+ "woman m10": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.05,
+   "tract": 0.07,
+   "modes": 10
+  },
+  "praat": {
+   "jitter": 0.6,
+   "shimmer": 2.76,
+   "hnr": 23.5
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.58,
+    "flicker_fast_db": 0.43,
+    "fast_coherence": 0.35,
+    "flicker_resid_db": 0.42,
+    "resid_coherence": 0.49,
+    "offphase": 0.22,
+    "slope_ratio": null,
+    "gap_depth_db": 32.1,
+    "gap_fast_db": 0.81,
+    "gap_vs_harm_corr_slow": 0.75,
+    "gap_vs_harm_corr_vib": 0.65
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 1.48,
+    "flicker_fast_db": 1.01,
+    "fast_coherence": 0.87,
+    "flicker_resid_db": 0.91,
+    "resid_coherence": 0.96,
+    "offphase": 0.72,
+    "slope_ratio": -0.22,
+    "gap_depth_db": 24.4,
+    "gap_fast_db": 1.79,
+    "gap_vs_harm_corr_slow": 0.86,
+    "gap_vs_harm_corr_vib": 0.74
+   },
+   "2-4k": {
+    "n_harm": 11,
+    "flicker_vib_db": 1.85,
+    "flicker_fast_db": 1.41,
+    "fast_coherence": -0.08,
+    "flicker_resid_db": 1.08,
+    "resid_coherence": -0.07,
+    "offphase": 0.31,
+    "slope_ratio": null,
+    "gap_depth_db": 14.6,
+    "gap_fast_db": 1.78,
+    "gap_vs_harm_corr_slow": 0.81,
+    "gap_vs_harm_corr_vib": 0.69
+   },
+   "4-8k": {
+    "n_harm": 20,
+    "flicker_vib_db": 2.69,
+    "flicker_fast_db": 2.03,
+    "fast_coherence": 0.37,
+    "flicker_resid_db": 1.82,
+    "resid_coherence": 0.36,
+    "offphase": 0.36,
+    "slope_ratio": 1.78,
+    "gap_depth_db": 7.2,
+    "gap_fast_db": 2.29,
+    "gap_vs_harm_corr_slow": 0.69,
+    "gap_vs_harm_corr_vib": 0.85
+   }
+  },
+  "perf": {
+   "flux_db": 1.89,
+   "flux_shape_db": 1.67,
+   "tilt_frame_std_db": 1.79,
+   "drift_below3hz_cents": 5.1,
+   "fine_above12hz_cents": 3.0,
+   "swell_level_std_db": 4.64
+  }
+ },
+ "baritone wf1": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.06,
+   "rg": 0.06
+  },
+  "praat": {
+   "jitter": 0.85,
+   "shimmer": 3.96,
+   "hnr": 21.4
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.75,
+    "flicker_fast_db": 0.43,
+    "fast_coherence": -0.23,
+    "flicker_resid_db": 0.24,
+    "resid_coherence": -0.23,
+    "offphase": 0.29,
+    "slope_ratio": 3.88,
+    "gap_depth_db": 27.3,
+    "gap_fast_db": 1.48,
+    "gap_vs_harm_corr_slow": 0.88,
+    "gap_vs_harm_corr_vib": 0.31
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.49,
+    "flicker_fast_db": 0.54,
+    "fast_coherence": 0.16,
+    "flicker_resid_db": 0.37,
+    "resid_coherence": 0.12,
+    "offphase": 0.21,
+    "slope_ratio": 0.83,
+    "gap_depth_db": 19.8,
+    "gap_fast_db": 1.8,
+    "gap_vs_harm_corr_slow": 0.81,
+    "gap_vs_harm_corr_vib": -0.0
+   },
+   "2-4k": {
+    "n_harm": 25,
+    "flicker_vib_db": 0.75,
+    "flicker_fast_db": 0.82,
+    "fast_coherence": 0.09,
+    "flicker_resid_db": 0.47,
+    "resid_coherence": 0.12,
+    "offphase": 0.17,
+    "slope_ratio": 0.1,
+    "gap_depth_db": 12.8,
+    "gap_fast_db": 2.01,
+    "gap_vs_harm_corr_slow": 0.61,
+    "gap_vs_harm_corr_vib": 0.01
+   },
+   "4-8k": {
+    "n_harm": 27,
+    "flicker_vib_db": 1.17,
+    "flicker_fast_db": 0.95,
+    "fast_coherence": 0.22,
+    "flicker_resid_db": 0.79,
+    "resid_coherence": 0.25,
+    "offphase": 0.12,
+    "slope_ratio": 0.93,
+    "gap_depth_db": 8.5,
+    "gap_fast_db": 1.82,
+    "gap_vs_harm_corr_slow": 0.78,
+    "gap_vs_harm_corr_vib": 0.1
+   }
+  },
+  "perf": {
+   "flux_db": 1.14,
+   "flux_shape_db": 0.96,
+   "tilt_frame_std_db": 2.18,
+   "drift_below3hz_cents": 5.5,
+   "fine_above12hz_cents": 2.6,
+   "swell_level_std_db": 6.05
+  }
+ },
+ "baritone wf2": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.1,
+   "rg": 0.1
+  },
+  "praat": {
+   "jitter": 0.87,
+   "shimmer": 4.61,
+   "hnr": 20.1
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.93,
+    "flicker_fast_db": 0.61,
+    "fast_coherence": -0.28,
+    "flicker_resid_db": 0.36,
+    "resid_coherence": -0.14,
+    "offphase": 0.32,
+    "slope_ratio": 4.29,
+    "gap_depth_db": 27.0,
+    "gap_fast_db": 1.89,
+    "gap_vs_harm_corr_slow": 0.89,
+    "gap_vs_harm_corr_vib": 0.62
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.51,
+    "flicker_fast_db": 0.64,
+    "fast_coherence": 0.26,
+    "flicker_resid_db": 0.36,
+    "resid_coherence": 0.27,
+    "offphase": 0.27,
+    "slope_ratio": 0.92,
+    "gap_depth_db": 20.0,
+    "gap_fast_db": 2.03,
+    "gap_vs_harm_corr_slow": 0.88,
+    "gap_vs_harm_corr_vib": 0.24
+   },
+   "2-4k": {
+    "n_harm": 26,
+    "flicker_vib_db": 0.84,
+    "flicker_fast_db": 0.92,
+    "fast_coherence": 0.12,
+    "flicker_resid_db": 0.57,
+    "resid_coherence": 0.13,
+    "offphase": 0.22,
+    "slope_ratio": 0.1,
+    "gap_depth_db": 13.5,
+    "gap_fast_db": 2.29,
+    "gap_vs_harm_corr_slow": 0.65,
+    "gap_vs_harm_corr_vib": 0.1
+   },
+   "4-8k": {
+    "n_harm": 28,
+    "flicker_vib_db": 1.5,
+    "flicker_fast_db": 1.06,
+    "fast_coherence": 0.19,
+    "flicker_resid_db": 0.81,
+    "resid_coherence": 0.21,
+    "offphase": 0.11,
+    "slope_ratio": 1.01,
+    "gap_depth_db": 9.1,
+    "gap_fast_db": 1.76,
+    "gap_vs_harm_corr_slow": 0.73,
+    "gap_vs_harm_corr_vib": -0.01
+   }
+  },
+  "perf": {
+   "flux_db": 1.22,
+   "flux_shape_db": 1.04,
+   "tilt_frame_std_db": 2.05,
+   "drift_below3hz_cents": 5.2,
+   "fine_above12hz_cents": 2.5,
+   "swell_level_std_db": 5.16
+  }
+ },
+ "baritone wf3": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.03,
+   "rk": 0.15,
+   "rg": 0.15
+  },
+  "praat": {
+   "jitter": 0.96,
+   "shimmer": 6.26,
+   "hnr": 18.2
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.15,
+    "flicker_fast_db": 0.62,
+    "fast_coherence": -0.21,
+    "flicker_resid_db": 0.43,
+    "resid_coherence": -0.09,
+    "offphase": 0.36,
+    "slope_ratio": 4.04,
+    "gap_depth_db": 25.6,
+    "gap_fast_db": 1.9,
+    "gap_vs_harm_corr_slow": 0.94,
+    "gap_vs_harm_corr_vib": 0.71
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.62,
+    "flicker_fast_db": 0.62,
+    "fast_coherence": 0.18,
+    "flicker_resid_db": 0.31,
+    "resid_coherence": 0.16,
+    "offphase": 0.4,
+    "slope_ratio": 0.82,
+    "gap_depth_db": 19.8,
+    "gap_fast_db": 1.73,
+    "gap_vs_harm_corr_slow": 0.91,
+    "gap_vs_harm_corr_vib": 0.04
+   },
+   "2-4k": {
+    "n_harm": 26,
+    "flicker_vib_db": 0.95,
+    "flicker_fast_db": 0.85,
+    "fast_coherence": 0.18,
+    "flicker_resid_db": 0.47,
+    "resid_coherence": 0.26,
+    "offphase": 0.19,
+    "slope_ratio": 0.3,
+    "gap_depth_db": 13.1,
+    "gap_fast_db": 1.95,
+    "gap_vs_harm_corr_slow": 0.73,
+    "gap_vs_harm_corr_vib": 0.09
+   },
+   "4-8k": {
+    "n_harm": 27,
+    "flicker_vib_db": 1.46,
+    "flicker_fast_db": 1.08,
+    "fast_coherence": 0.24,
+    "flicker_resid_db": 0.76,
+    "resid_coherence": 0.3,
+    "offphase": 0.18,
+    "slope_ratio": 1.06,
+    "gap_depth_db": 8.8,
+    "gap_fast_db": 1.82,
+    "gap_vs_harm_corr_slow": 0.66,
+    "gap_vs_harm_corr_vib": 0.12
+   }
+  },
+  "perf": {
+   "flux_db": 1.32,
+   "flux_shape_db": 1.12,
+   "tilt_frame_std_db": 2.11,
+   "drift_below3hz_cents": 5.4,
+   "fine_above12hz_cents": 3.2,
+   "swell_level_std_db": 5.98
+  }
+ },
+ "woman wf1": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.06,
+   "rg": 0.06
+  },
+  "praat": {
+   "jitter": 0.58,
+   "shimmer": 2.26,
+   "hnr": 23.3
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.56,
+    "flicker_fast_db": 0.59,
+    "fast_coherence": 0.22,
+    "flicker_resid_db": 0.31,
+    "resid_coherence": 0.11,
+    "offphase": 0.04,
+    "slope_ratio": null,
+    "gap_depth_db": 32.4,
+    "gap_fast_db": 1.03,
+    "gap_vs_harm_corr_slow": 0.87,
+    "gap_vs_harm_corr_vib": 0.62
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 1.24,
+    "flicker_fast_db": 0.69,
+    "fast_coherence": 0.54,
+    "flicker_resid_db": 0.53,
+    "resid_coherence": 0.36,
+    "offphase": 0.07,
+    "slope_ratio": 0.0,
+    "gap_depth_db": 24.6,
+    "gap_fast_db": 1.54,
+    "gap_vs_harm_corr_slow": 0.11,
+    "gap_vs_harm_corr_vib": -0.02
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.44,
+    "flicker_fast_db": 0.81,
+    "fast_coherence": 0.15,
+    "flicker_resid_db": 0.73,
+    "resid_coherence": 0.19,
+    "offphase": 0.23,
+    "slope_ratio": null,
+    "gap_depth_db": 14.8,
+    "gap_fast_db": 1.49,
+    "gap_vs_harm_corr_slow": 0.42,
+    "gap_vs_harm_corr_vib": 0.35
+   },
+   "4-8k": {
+    "n_harm": 21,
+    "flicker_vib_db": 2.05,
+    "flicker_fast_db": 1.31,
+    "fast_coherence": 0.28,
+    "flicker_resid_db": 0.99,
+    "resid_coherence": 0.21,
+    "offphase": 0.06,
+    "slope_ratio": 0.24,
+    "gap_depth_db": 6.3,
+    "gap_fast_db": 1.92,
+    "gap_vs_harm_corr_slow": 0.72,
+    "gap_vs_harm_corr_vib": 0.8
+   }
+  },
+  "perf": {
+   "flux_db": 1.75,
+   "flux_shape_db": 1.58,
+   "tilt_frame_std_db": 1.51,
+   "drift_below3hz_cents": 6.0,
+   "fine_above12hz_cents": 2.7,
+   "swell_level_std_db": 4.65
+  }
+ },
+ "woman wf2": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.1,
+   "rg": 0.1
+  },
+  "praat": {
+   "jitter": 0.69,
+   "shimmer": 2.64,
+   "hnr": 23.5
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.64,
+    "flicker_fast_db": 0.4,
+    "fast_coherence": 0.58,
+    "flicker_resid_db": 0.31,
+    "resid_coherence": 0.37,
+    "offphase": 0.06,
+    "slope_ratio": null,
+    "gap_depth_db": 32.8,
+    "gap_fast_db": 2.05,
+    "gap_vs_harm_corr_slow": 0.9,
+    "gap_vs_harm_corr_vib": 0.74
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 0.61,
+    "flicker_fast_db": 0.79,
+    "fast_coherence": 0.42,
+    "flicker_resid_db": 0.76,
+    "resid_coherence": 0.45,
+    "offphase": 0.2,
+    "slope_ratio": 0.48,
+    "gap_depth_db": 24.5,
+    "gap_fast_db": 2.56,
+    "gap_vs_harm_corr_slow": 0.87,
+    "gap_vs_harm_corr_vib": 0.34
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.86,
+    "flicker_fast_db": 0.98,
+    "fast_coherence": 0.67,
+    "flicker_resid_db": 0.81,
+    "resid_coherence": 0.49,
+    "offphase": 0.11,
+    "slope_ratio": null,
+    "gap_depth_db": 16.2,
+    "gap_fast_db": 2.27,
+    "gap_vs_harm_corr_slow": 0.66,
+    "gap_vs_harm_corr_vib": 0.35
+   },
+   "4-8k": {
+    "n_harm": 22,
+    "flicker_vib_db": 2.03,
+    "flicker_fast_db": 1.23,
+    "fast_coherence": 0.32,
+    "flicker_resid_db": 1.02,
+    "resid_coherence": 0.31,
+    "offphase": 0.15,
+    "slope_ratio": 0.16,
+    "gap_depth_db": 7.7,
+    "gap_fast_db": 1.91,
+    "gap_vs_harm_corr_slow": 0.8,
+    "gap_vs_harm_corr_vib": 0.69
+   }
+  },
+  "perf": {
+   "flux_db": 1.86,
+   "flux_shape_db": 1.68,
+   "tilt_frame_std_db": 1.52,
+   "drift_below3hz_cents": 5.5,
+   "fine_above12hz_cents": 2.5,
+   "swell_level_std_db": 4.37
+  }
+ },
+ "woman wf3": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.03,
+   "rk": 0.15,
+   "rg": 0.15
+  },
+  "praat": {
+   "jitter": 0.77,
+   "shimmer": 3.23,
+   "hnr": 23.6
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.9,
+    "flicker_fast_db": 0.54,
+    "fast_coherence": 0.38,
+    "flicker_resid_db": 0.46,
+    "resid_coherence": 0.48,
+    "offphase": 0.06,
+    "slope_ratio": null,
+    "gap_depth_db": 31.9,
+    "gap_fast_db": 1.56,
+    "gap_vs_harm_corr_slow": 0.91,
+    "gap_vs_harm_corr_vib": 0.52
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 1.12,
+    "flicker_fast_db": 0.92,
+    "fast_coherence": 0.21,
+    "flicker_resid_db": 0.77,
+    "resid_coherence": 0.45,
+    "offphase": 0.7,
+    "slope_ratio": -0.92,
+    "gap_depth_db": 24.1,
+    "gap_fast_db": 1.62,
+    "gap_vs_harm_corr_slow": 0.8,
+    "gap_vs_harm_corr_vib": 0.31
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.24,
+    "flicker_fast_db": 1.04,
+    "fast_coherence": 0.43,
+    "flicker_resid_db": 0.8,
+    "resid_coherence": 0.5,
+    "offphase": 0.16,
+    "slope_ratio": null,
+    "gap_depth_db": 17.3,
+    "gap_fast_db": 1.81,
+    "gap_vs_harm_corr_slow": 0.85,
+    "gap_vs_harm_corr_vib": 0.43
+   },
+   "4-8k": {
+    "n_harm": 21,
+    "flicker_vib_db": 2.15,
+    "flicker_fast_db": 1.24,
+    "fast_coherence": 0.34,
+    "flicker_resid_db": 1.07,
+    "resid_coherence": 0.67,
+    "offphase": 0.17,
+    "slope_ratio": 1.17,
+    "gap_depth_db": 9.0,
+    "gap_fast_db": 2.02,
+    "gap_vs_harm_corr_slow": 0.79,
+    "gap_vs_harm_corr_vib": 0.72
+   }
+  },
+  "perf": {
+   "flux_db": 1.93,
+   "flux_shape_db": 1.72,
+   "tilt_frame_std_db": 1.67,
+   "drift_below3hz_cents": 5.2,
+   "fine_above12hz_cents": 2.6,
+   "swell_level_std_db": 4.46
+  }
+ },
+ "baritone wf1a3": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.06,
+   "rg": 0.06,
+   "ah": 0.3
+  },
+  "praat": {
+   "jitter": 0.85,
+   "shimmer": 3.88,
+   "hnr": 21.4
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.74,
+    "flicker_fast_db": 0.45,
+    "fast_coherence": -0.17,
+    "flicker_resid_db": 0.25,
+    "resid_coherence": -0.09,
+    "offphase": 0.25,
+    "slope_ratio": 4.15,
+    "gap_depth_db": 27.2,
+    "gap_fast_db": 1.48,
+    "gap_vs_harm_corr_slow": 0.88,
+    "gap_vs_harm_corr_vib": 0.3
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.49,
+    "flicker_fast_db": 0.45,
+    "fast_coherence": 0.2,
+    "flicker_resid_db": 0.31,
+    "resid_coherence": 0.18,
+    "offphase": 0.27,
+    "slope_ratio": 0.81,
+    "gap_depth_db": 19.7,
+    "gap_fast_db": 1.84,
+    "gap_vs_harm_corr_slow": 0.74,
+    "gap_vs_harm_corr_vib": 0.04
+   },
+   "2-4k": {
+    "n_harm": 25,
+    "flicker_vib_db": 0.81,
+    "flicker_fast_db": 0.79,
+    "fast_coherence": 0.14,
+    "flicker_resid_db": 0.45,
+    "resid_coherence": 0.18,
+    "offphase": 0.22,
+    "slope_ratio": 0.37,
+    "gap_depth_db": 13.1,
+    "gap_fast_db": 1.95,
+    "gap_vs_harm_corr_slow": 0.63,
+    "gap_vs_harm_corr_vib": -0.06
+   },
+   "4-8k": {
+    "n_harm": 23,
+    "flicker_vib_db": 1.15,
+    "flicker_fast_db": 0.95,
+    "fast_coherence": 0.32,
+    "flicker_resid_db": 0.76,
+    "resid_coherence": 0.32,
+    "offphase": 0.1,
+    "slope_ratio": 0.89,
+    "gap_depth_db": 8.7,
+    "gap_fast_db": 1.87,
+    "gap_vs_harm_corr_slow": 0.77,
+    "gap_vs_harm_corr_vib": 0.07
+   }
+  },
+  "perf": {
+   "flux_db": 1.15,
+   "flux_shape_db": 0.97,
+   "tilt_frame_std_db": 2.21,
+   "drift_below3hz_cents": 6.1,
+   "fine_above12hz_cents": 2.7,
+   "swell_level_std_db": 4.84
+  }
+ },
+ "baritone wf1a6": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.06,
+   "rg": 0.06,
+   "ah": 0.6
+  },
+  "praat": {
+   "jitter": 0.85,
+   "shimmer": 3.9,
+   "hnr": 21.2
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.72,
+    "flicker_fast_db": 0.45,
+    "fast_coherence": -0.17,
+    "flicker_resid_db": 0.26,
+    "resid_coherence": -0.08,
+    "offphase": 0.25,
+    "slope_ratio": 4.16,
+    "gap_depth_db": 27.2,
+    "gap_fast_db": 1.46,
+    "gap_vs_harm_corr_slow": 0.88,
+    "gap_vs_harm_corr_vib": 0.3
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.49,
+    "flicker_fast_db": 0.45,
+    "fast_coherence": 0.2,
+    "flicker_resid_db": 0.3,
+    "resid_coherence": 0.14,
+    "offphase": 0.27,
+    "slope_ratio": 0.88,
+    "gap_depth_db": 19.6,
+    "gap_fast_db": 1.94,
+    "gap_vs_harm_corr_slow": 0.74,
+    "gap_vs_harm_corr_vib": 0.05
+   },
+   "2-4k": {
+    "n_harm": 25,
+    "flicker_vib_db": 0.78,
+    "flicker_fast_db": 0.78,
+    "fast_coherence": 0.19,
+    "flicker_resid_db": 0.43,
+    "resid_coherence": 0.24,
+    "offphase": 0.18,
+    "slope_ratio": 0.39,
+    "gap_depth_db": 13.1,
+    "gap_fast_db": 1.98,
+    "gap_vs_harm_corr_slow": 0.61,
+    "gap_vs_harm_corr_vib": 0.03
+   },
+   "4-8k": {
+    "n_harm": 23,
+    "flicker_vib_db": 1.19,
+    "flicker_fast_db": 0.97,
+    "fast_coherence": 0.33,
+    "flicker_resid_db": 0.72,
+    "resid_coherence": 0.36,
+    "offphase": 0.12,
+    "slope_ratio": 0.84,
+    "gap_depth_db": 9.0,
+    "gap_fast_db": 1.86,
+    "gap_vs_harm_corr_slow": 0.75,
+    "gap_vs_harm_corr_vib": 0.14
+   }
+  },
+  "perf": {
+   "flux_db": 1.16,
+   "flux_shape_db": 0.98,
+   "tilt_frame_std_db": 2.28,
+   "drift_below3hz_cents": 5.4,
+   "fine_above12hz_cents": 2.5,
+   "swell_level_std_db": 4.16
+  }
+ },
+ "baritone wf2a3": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.1,
+   "rg": 0.1,
+   "ah": 0.3
+  },
+  "praat": {
+   "jitter": 0.87,
+   "shimmer": 4.65,
+   "hnr": 20.1
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.87,
+    "flicker_fast_db": 0.6,
+    "fast_coherence": -0.27,
+    "flicker_resid_db": 0.37,
+    "resid_coherence": -0.11,
+    "offphase": 0.27,
+    "slope_ratio": 4.2,
+    "gap_depth_db": 26.9,
+    "gap_fast_db": 1.58,
+    "gap_vs_harm_corr_slow": 0.9,
+    "gap_vs_harm_corr_vib": 0.49
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.51,
+    "flicker_fast_db": 0.63,
+    "fast_coherence": 0.16,
+    "flicker_resid_db": 0.39,
+    "resid_coherence": 0.1,
+    "offphase": 0.35,
+    "slope_ratio": 0.91,
+    "gap_depth_db": 19.8,
+    "gap_fast_db": 1.88,
+    "gap_vs_harm_corr_slow": 0.75,
+    "gap_vs_harm_corr_vib": 0.04
+   },
+   "2-4k": {
+    "n_harm": 26,
+    "flicker_vib_db": 0.89,
+    "flicker_fast_db": 0.91,
+    "fast_coherence": 0.16,
+    "flicker_resid_db": 0.53,
+    "resid_coherence": 0.18,
+    "offphase": 0.16,
+    "slope_ratio": 0.29,
+    "gap_depth_db": 12.7,
+    "gap_fast_db": 2.12,
+    "gap_vs_harm_corr_slow": 0.67,
+    "gap_vs_harm_corr_vib": 0.06
+   },
+   "4-8k": {
+    "n_harm": 27,
+    "flicker_vib_db": 1.28,
+    "flicker_fast_db": 1.07,
+    "fast_coherence": 0.23,
+    "flicker_resid_db": 0.81,
+    "resid_coherence": 0.25,
+    "offphase": 0.17,
+    "slope_ratio": 1.0,
+    "gap_depth_db": 8.9,
+    "gap_fast_db": 1.87,
+    "gap_vs_harm_corr_slow": 0.8,
+    "gap_vs_harm_corr_vib": 0.1
+   }
+  },
+  "perf": {
+   "flux_db": 1.2,
+   "flux_shape_db": 1.02,
+   "tilt_frame_std_db": 2.05,
+   "drift_below3hz_cents": 5.3,
+   "fine_above12hz_cents": 3.0,
+   "swell_level_std_db": 5.3
+  }
+ },
+ "baritone wf2a6": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.1,
+   "rg": 0.1,
+   "ah": 0.6
+  },
+  "praat": {
+   "jitter": 0.87,
+   "shimmer": 4.66,
+   "hnr": 19.9
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.89,
+    "flicker_fast_db": 0.6,
+    "fast_coherence": -0.27,
+    "flicker_resid_db": 0.38,
+    "resid_coherence": -0.11,
+    "offphase": 0.27,
+    "slope_ratio": 4.26,
+    "gap_depth_db": 26.9,
+    "gap_fast_db": 1.6,
+    "gap_vs_harm_corr_slow": 0.9,
+    "gap_vs_harm_corr_vib": 0.51
+   },
+   "1-2k": {
+    "n_harm": 13,
+    "flicker_vib_db": 0.52,
+    "flicker_fast_db": 0.63,
+    "fast_coherence": 0.24,
+    "flicker_resid_db": 0.41,
+    "resid_coherence": 0.22,
+    "offphase": 0.26,
+    "slope_ratio": 0.93,
+    "gap_depth_db": 19.8,
+    "gap_fast_db": 1.89,
+    "gap_vs_harm_corr_slow": 0.76,
+    "gap_vs_harm_corr_vib": 0.12
+   },
+   "2-4k": {
+    "n_harm": 26,
+    "flicker_vib_db": 0.87,
+    "flicker_fast_db": 0.93,
+    "fast_coherence": 0.26,
+    "flicker_resid_db": 0.56,
+    "resid_coherence": 0.28,
+    "offphase": 0.2,
+    "slope_ratio": 0.22,
+    "gap_depth_db": 12.8,
+    "gap_fast_db": 2.11,
+    "gap_vs_harm_corr_slow": 0.68,
+    "gap_vs_harm_corr_vib": 0.05
+   },
+   "4-8k": {
+    "n_harm": 27,
+    "flicker_vib_db": 1.32,
+    "flicker_fast_db": 1.09,
+    "fast_coherence": 0.29,
+    "flicker_resid_db": 0.81,
+    "resid_coherence": 0.31,
+    "offphase": 0.13,
+    "slope_ratio": 1.1,
+    "gap_depth_db": 9.1,
+    "gap_fast_db": 1.87,
+    "gap_vs_harm_corr_slow": 0.8,
+    "gap_vs_harm_corr_vib": 0.14
+   }
+  },
+  "perf": {
+   "flux_db": 1.21,
+   "flux_shape_db": 1.03,
+   "tilt_frame_std_db": 2.11,
+   "drift_below3hz_cents": 5.5,
+   "fine_above12hz_cents": 2.7,
+   "swell_level_std_db": 4.89
+  }
+ },
+ "woman wf1a3": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.06,
+   "rg": 0.06,
+   "ah": 0.3
+  },
+  "praat": {
+   "jitter": 0.6,
+   "shimmer": 2.26,
+   "hnr": 23.3
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.57,
+    "flicker_fast_db": 0.44,
+    "fast_coherence": 0.2,
+    "flicker_resid_db": 0.26,
+    "resid_coherence": 0.13,
+    "offphase": 0.03,
+    "slope_ratio": null,
+    "gap_depth_db": 32.6,
+    "gap_fast_db": 1.1,
+    "gap_vs_harm_corr_slow": 0.94,
+    "gap_vs_harm_corr_vib": 0.81
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 0.63,
+    "flicker_fast_db": 0.66,
+    "fast_coherence": 0.47,
+    "flicker_resid_db": 0.45,
+    "resid_coherence": 0.28,
+    "offphase": 0.11,
+    "slope_ratio": 0.78,
+    "gap_depth_db": 24.5,
+    "gap_fast_db": 1.22,
+    "gap_vs_harm_corr_slow": 0.86,
+    "gap_vs_harm_corr_vib": 0.19
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.0,
+    "flicker_fast_db": 0.84,
+    "fast_coherence": 0.27,
+    "flicker_resid_db": 0.7,
+    "resid_coherence": 0.26,
+    "offphase": 0.2,
+    "slope_ratio": null,
+    "gap_depth_db": 15.8,
+    "gap_fast_db": 1.52,
+    "gap_vs_harm_corr_slow": 0.67,
+    "gap_vs_harm_corr_vib": 0.36
+   },
+   "4-8k": {
+    "n_harm": 22,
+    "flicker_vib_db": 2.26,
+    "flicker_fast_db": 1.29,
+    "fast_coherence": 0.26,
+    "flicker_resid_db": 0.93,
+    "resid_coherence": 0.3,
+    "offphase": 0.14,
+    "slope_ratio": 0.05,
+    "gap_depth_db": 7.1,
+    "gap_fast_db": 1.87,
+    "gap_vs_harm_corr_slow": 0.65,
+    "gap_vs_harm_corr_vib": 0.81
+   }
+  },
+  "perf": {
+   "flux_db": 1.79,
+   "flux_shape_db": 1.59,
+   "tilt_frame_std_db": 1.53,
+   "drift_below3hz_cents": 5.8,
+   "fine_above12hz_cents": 2.6,
+   "swell_level_std_db": 6.17
+  }
+ },
+ "woman wf1a6": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.06,
+   "rg": 0.06,
+   "ah": 0.6
+  },
+  "praat": {
+   "jitter": 0.58,
+   "shimmer": 2.33,
+   "hnr": 23.5
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.57,
+    "flicker_fast_db": 0.44,
+    "fast_coherence": 0.27,
+    "flicker_resid_db": 0.27,
+    "resid_coherence": 0.14,
+    "offphase": 0.05,
+    "slope_ratio": null,
+    "gap_depth_db": 32.7,
+    "gap_fast_db": 1.1,
+    "gap_vs_harm_corr_slow": 0.95,
+    "gap_vs_harm_corr_vib": 0.81
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 0.59,
+    "flicker_fast_db": 0.73,
+    "fast_coherence": 0.29,
+    "flicker_resid_db": 0.54,
+    "resid_coherence": 0.17,
+    "offphase": 0.02,
+    "slope_ratio": 0.68,
+    "gap_depth_db": 24.5,
+    "gap_fast_db": 1.53,
+    "gap_vs_harm_corr_slow": 0.87,
+    "gap_vs_harm_corr_vib": 0.3
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.04,
+    "flicker_fast_db": 1.01,
+    "fast_coherence": 0.38,
+    "flicker_resid_db": 0.78,
+    "resid_coherence": 0.31,
+    "offphase": 0.32,
+    "slope_ratio": null,
+    "gap_depth_db": 16.6,
+    "gap_fast_db": 1.78,
+    "gap_vs_harm_corr_slow": 0.78,
+    "gap_vs_harm_corr_vib": 0.41
+   },
+   "4-8k": {
+    "n_harm": 22,
+    "flicker_vib_db": 2.38,
+    "flicker_fast_db": 1.48,
+    "fast_coherence": 0.5,
+    "flicker_resid_db": 1.13,
+    "resid_coherence": 0.34,
+    "offphase": 0.19,
+    "slope_ratio": 0.04,
+    "gap_depth_db": 7.9,
+    "gap_fast_db": 2.36,
+    "gap_vs_harm_corr_slow": 0.67,
+    "gap_vs_harm_corr_vib": 0.83
+   }
+  },
+  "perf": {
+   "flux_db": 1.84,
+   "flux_shape_db": 1.61,
+   "tilt_frame_std_db": 1.6,
+   "drift_below3hz_cents": 7.0,
+   "fine_above12hz_cents": 3.0,
+   "swell_level_std_db": 5.05
+  }
+ },
+ "woman wf2a3": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.1,
+   "rg": 0.1,
+   "ah": 0.3
+  },
+  "praat": {
+   "jitter": 0.7,
+   "shimmer": 2.78,
+   "hnr": 23.5
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.65,
+    "flicker_fast_db": 0.47,
+    "fast_coherence": 0.49,
+    "flicker_resid_db": 0.34,
+    "resid_coherence": 0.44,
+    "offphase": 0.04,
+    "slope_ratio": null,
+    "gap_depth_db": 32.9,
+    "gap_fast_db": 1.64,
+    "gap_vs_harm_corr_slow": 0.9,
+    "gap_vs_harm_corr_vib": 0.74
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 0.75,
+    "flicker_fast_db": 0.8,
+    "fast_coherence": 0.33,
+    "flicker_resid_db": 0.79,
+    "resid_coherence": 0.35,
+    "offphase": 0.23,
+    "slope_ratio": 0.55,
+    "gap_depth_db": 24.9,
+    "gap_fast_db": 1.44,
+    "gap_vs_harm_corr_slow": 0.87,
+    "gap_vs_harm_corr_vib": 0.52
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 1.02,
+    "flicker_fast_db": 0.86,
+    "fast_coherence": 0.58,
+    "flicker_resid_db": 0.73,
+    "resid_coherence": 0.49,
+    "offphase": 0.29,
+    "slope_ratio": null,
+    "gap_depth_db": 16.9,
+    "gap_fast_db": 1.56,
+    "gap_vs_harm_corr_slow": 0.79,
+    "gap_vs_harm_corr_vib": 0.22
+   },
+   "4-8k": {
+    "n_harm": 22,
+    "flicker_vib_db": 2.34,
+    "flicker_fast_db": 1.21,
+    "fast_coherence": 0.23,
+    "flicker_resid_db": 1.02,
+    "resid_coherence": 0.29,
+    "offphase": 0.08,
+    "slope_ratio": 0.12,
+    "gap_depth_db": 8.3,
+    "gap_fast_db": 2.0,
+    "gap_vs_harm_corr_slow": 0.81,
+    "gap_vs_harm_corr_vib": 0.7
+   }
+  },
+  "perf": {
+   "flux_db": 1.89,
+   "flux_shape_db": 1.68,
+   "tilt_frame_std_db": 1.57,
+   "drift_below3hz_cents": 5.9,
+   "fine_above12hz_cents": 2.5,
+   "swell_level_std_db": 6.12
+  }
+ },
+ "woman wf2a6": {
+  "depths": {
+   "jit": 0.003,
+   "shim": 0.02,
+   "rd": 0.03,
+   "tract": 0.02,
+   "rk": 0.1,
+   "rg": 0.1,
+   "ah": 0.6
+  },
+  "praat": {
+   "jitter": 0.69,
+   "shimmer": 2.77,
+   "hnr": 23.4
+  },
+  "harm": {
+   "n_notes": 3,
+   "0-1k": {
+    "n_harm": 5,
+    "flicker_vib_db": 0.74,
+    "flicker_fast_db": 0.47,
+    "fast_coherence": 0.78,
+    "flicker_resid_db": 0.36,
+    "resid_coherence": 0.68,
+    "offphase": 0.02,
+    "slope_ratio": null,
+    "gap_depth_db": 32.8,
+    "gap_fast_db": 1.75,
+    "gap_vs_harm_corr_slow": 0.94,
+    "gap_vs_harm_corr_vib": 0.8
+   },
+   "1-2k": {
+    "n_harm": 7,
+    "flicker_vib_db": 0.7,
+    "flicker_fast_db": 0.79,
+    "fast_coherence": 0.21,
+    "flicker_resid_db": 0.78,
+    "resid_coherence": 0.26,
+    "offphase": 0.24,
+    "slope_ratio": 0.51,
+    "gap_depth_db": 25.3,
+    "gap_fast_db": 2.07,
+    "gap_vs_harm_corr_slow": 0.9,
+    "gap_vs_harm_corr_vib": 0.39
+   },
+   "2-4k": {
+    "n_harm": 12,
+    "flicker_vib_db": 0.99,
+    "flicker_fast_db": 0.95,
+    "fast_coherence": 0.37,
+    "flicker_resid_db": 0.71,
+    "resid_coherence": 0.29,
+    "offphase": 0.17,
+    "slope_ratio": null,
+    "gap_depth_db": 17.7,
+    "gap_fast_db": 2.22,
+    "gap_vs_harm_corr_slow": 0.83,
+    "gap_vs_harm_corr_vib": 0.33
+   },
+   "4-8k": {
+    "n_harm": 22,
+    "flicker_vib_db": 2.36,
+    "flicker_fast_db": 1.39,
+    "fast_coherence": 0.43,
+    "flicker_resid_db": 1.04,
+    "resid_coherence": 0.46,
+    "offphase": 0.18,
+    "slope_ratio": 0.07,
+    "gap_depth_db": 9.3,
+    "gap_fast_db": 2.1,
+    "gap_vs_harm_corr_slow": 0.72,
+    "gap_vs_harm_corr_vib": 0.74
+   }
+  },
+  "perf": {
+   "flux_db": 1.95,
+   "flux_shape_db": 1.72,
+   "tilt_frame_std_db": 1.64,
+   "drift_below3hz_cents": 5.9,
+   "fine_above12hz_cents": 3.2,
+   "swell_level_std_db": 6.09
+  }
+ }
+}

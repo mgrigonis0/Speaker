@@ -5,3 +5,4 @@ devices/speaker/prototype/out/
 devices/speaker/prototype/real/
 *.npy
 *.wav
+devices/speaker/prototype/refs/

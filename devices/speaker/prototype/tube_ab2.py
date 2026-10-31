@@ -17,6 +17,8 @@ from tube_engine2 import fit_shape2, constrict2, synth_tube2, sinus_spec
 from tube_ab import (notes, syllables, b2t, N_SAMPLES, HOP, CONS_T, STOPS, praat_measures,
                      seg_rms, peq, wet, ltas, OUT)
 
+BOB = 0.10        # pharynx log-area swing with vibrato (larynx bob)
+TREM = 1.0        # scale of the amplitude tremor from f0_track2
 VOICES = {'baritone': dict(length=16.9, epi=1.2, rd=1.0, hnr=24.0),
           'woman': dict(length=14.1, epi=0.9, rd=1.4, hnr=23.0)}
 
@@ -63,14 +65,14 @@ def build(voice):
     vib = sosfiltfilt(butter(2, [3.5, 9], 'band', fs=SR, output='sos'), cents)
     vib = vib / (np.percentile(np.abs(vib), 99) + 1e-9)
     e = int(round(2.0 / (35000.0 / (2 * SR))))
-    logA[:, e:e + 12] += 0.10 * np.clip(vib[(tf * SR).astype(int).clip(0, N_SAMPLES - 1)], -1, 1)[:, None]
+    logA[:, e:e + 12] += BOB * np.clip(vib[(tf * SR).astype(int).clip(0, N_SAMPLES - 1)], -1, 1)[:, None]
     areas = np.exp(logA)
     rd = V['rd'] + (tr['OQ'] - P['oq']) * 2.5
     tend = b2t(notes[-1][0] + notes[-1][1]); t = np.arange(N_SAMPLES) / SR
     fade = np.clip((tend - t) / 1.4, 0, 1) ** 1.3; fade[t < tend - 1.4] = 1.0
     from scipy.ndimage import grey_closing
     av = grey_closing(tr['AV'], size=int(0.03 * SR))      # bridge 2-7 ms builder gaps: voice must not cut out mid-phrase
-    AV = s_smooth(av * (1 + amp_trem) * fade, 8)          # S-shaped onsets/offsets (~16 ms)
+    AV = s_smooth(av * (1 + TREM * amp_trem) * fade, 8)          # S-shaped onsets/offsets (~16 ms)
     from scipy.signal import lfilter
     a = np.exp(-1 / (0.035 * SR))
     av_lag = lfilter([1 - a], [1, -a], AV)                 # lags the onset by ~35 ms

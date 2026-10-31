@@ -170,7 +170,7 @@ def features(x, lo, hi):
         if f > 0:
             def pk(m):
                 s = (fq > m * f * 0.85) & (fq < m * f * 1.15)
-                return 10 * np.log10(S[i, s].max() + 1e-12)
+                return 10 * np.log10(S[i, s].max() + 1e-12) if s.any() else np.nan
             h12[i] = pk(1) - pk(2)
     voiced = (f0 > 0) & (ap < 0.25) & (level > level.max() - 35)
     # remove isolated voiced frames

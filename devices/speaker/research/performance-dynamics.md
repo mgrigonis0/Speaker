@@ -51,11 +51,11 @@ Per harmonic-frequency band, 0–1 / 1–2 / 2–4 / 4–8 kHz:
 | | flicker 10–20 Hz, dB | pulsing with vibrato, dB | out of step with pitch (0–1) | gap depth, dB |
 |---|---|---|---|---|
 | real soprano | 0.95 / 0.67 / 0.74 / 1.27 | 1.02 / 0.64 / 1.74 / 3.43 | 0.29 / 0.40 / 0.16 / 0.07 | 30 / 27 / 19 / 19 |
-| real female | 0.20 / 0.70 / 1.00 / 1.39 | 0.65 / 0.82 / 1.06 / 1.77 | 0.60 / 0.86 / 0.09 / 0.44 | 35 / 18 / 15 / 6 |
-| real male | 0.95 / 0.86 / 0.99 / 1.40 | 1.22 / 3.76 / 3.05 / 3.05 | 0.92 / 0.95 / 0.85 / 0.54 | 32 / 27 / 25 / 18 |
+| real female | 0.20 / 0.75 / 1.03 / 1.13 | 0.65 / 0.82 / 1.06 / 1.77 | 0.60 / 0.86 / 0.09 / 0.44 | 35 / 18 / 15 / 6 |
+| real male | 0.95 / 0.86 / 0.99 / 1.33 | 1.22 / 3.76 / 3.05 / 3.05 | 0.92 / 0.95 / 0.85 / 0.54 | 32 / 27 / 25 / 18 |
 | ideal copies (range) | 0.01–0.02 / 0.03–0.18 / 0.11–0.16 / 0.11–0.50 | 0.06–0.10 / 0.07–0.98 / 0.29–0.68 / 0.30–1.84 | ≤ 0.03 / ≤ 0.04 / ≤ 0.16 / ≤ 0.30 | 34–37 / 34–36 / 30–36 / 29–36 |
-| **tube v2 woman (dry)** | 0.39 / 0.35 / 0.55 / 1.46 | 0.49 / 0.77 / 0.87 / 2.00 | 0.03 / 0.36 / 0.15 / 0.08 | 32 / 24 / 14 / 6 |
-| **tube v2 baritone (dry)** | 0.12 / 0.24 / 0.62 / 1.02 | 0.66 / 0.33 / 0.99 / 1.44 | 0.19 / 0.20 / 0.22 / 0.07 | 27 / 20 / 13 / 8 |
+| **tube v2 woman (dry)** | 0.39 / 0.35 / 0.55 / 1.40 | 0.49 / 0.77 / 0.87 / 2.00 | 0.03 / 0.36 / 0.15 / 0.08 | 32 / 24 / 14 / 6 |
+| **tube v2 baritone (dry)** | 0.12 / 0.24 / 0.56 / 1.08 | 0.66 / 0.33 / 0.99 / 1.44 | 0.19 / 0.20 / 0.22 / 0.07 | 27 / 20 / 13 / 8 |
 
 Also measured: how far the vibrato-swept slope of each harmonic's level differs from the fixed-body slope (`slope_ratio`; 1 = fixed body). Real 0.04–6.8 (far from 1, few harmonics, noisy); ours baritone 0.85–1.08 at 1–8 kHz, i.e. a fixed filter.
 
@@ -64,6 +64,58 @@ Also measured: how far the vibrato-swept slope of each harmonic's level differs 
 7. **Between the harmonics, ours is fuzzier at 2–8 kHz** (6–14 dB vs soprano 19, male 18–25). The pop clip is as fuzzy (6–15), so this is partly style, but for the baritone it confirms the known "fuzzy highs" issue.
 
 **Not measured:** how the body changes with note height *across* notes. Different notes carry different vowels here, so pitch and vowel can't be separated. That needs a recording of one vowel sung at several pitches.
+
+## C. Reference library (20 singers) and a cleaner flicker measure
+
+**Library** (`tools/fetch_references.sh`, not stored in the repo; `prototype/ref_analysis.py` → `renders/ref_analysis.json`, Praat values in `renders/ref_praat.json`):
+- **VocalSet** (Wilkins et al. 2018, CC BY 4.0): 20 professional singers (9 female, 11 male). Sung song excerpts (straight, vibrato), long tones on "a" (straight, messa di voce, forte, pp), and scales on "a" (straight, vibrato, breathy, belt, vocal fry). 297 files.
+- **vocobox** (MIT): one male singer holding notes from D2 to A4 (for step 3, how the body changes with pitch).
+
+**Cleaner measure: `flicker_resid_db`.** Regular vibrato makes harmonics rise and fall at twice the vibrato rate (11–12 Hz), which falls inside the 10–20 Hz band. The ideal copies showed this as fake, lockstep "flicker". The residual measure first removes everything the pitch track explains (regression on the 10–20 Hz parts of cents, cents² and |Δcents|). On the ideal copies it reads 0.00–0.09 dB, so what remains is real source/tract instability. `resid_coherence` is the same lockstep measure on that residual.
+
+**Targets: sung excerpts, median (IQR), dB, 0–1 / 1–2 / 2–4 / 4–8 kHz**
+
+| | residual flicker | residual coherence | Praat jitter / shimmer / HNR |
+|---|---|---|---|
+| male straight (33) | 0.16 (0.12–0.20) / 0.35 (0.27–0.46) / 0.59 (0.48–0.73) / 1.01 (0.76–1.11) | 0.10 / 0.16 / 0.13 / 0.09 | 0.48 % / 2.8 % / 23.1 dB |
+| male vibrato (32) | 0.32 (0.24–0.36) / 0.52 (0.44–0.63) / 0.88 (0.76–1.04) / 1.25 (1.12–1.39) | 0.01 / 0.08 / 0.09 / 0.04 | 0.74 % / 4.9 % / 16.3 dB |
+| female straight (27) | 0.17 (0.11–0.21) / 0.38 (0.28–0.45) / 0.51 (0.42–0.61) / 0.86 (0.68–0.99) | 0.28 / 0.30 / 0.21 / 0.14 | 0.30 % / 1.8 % / 30.2 dB |
+| female vibrato (27) | 0.35 (0.31–0.43) / 0.56 (0.42–0.62) / 0.82 (0.73–0.97) / 1.41 (1.27–1.59) | 0.20 / 0.08 / 0.12 / 0.01 | 0.45 % / 2.8 % / 25.7 dB |
+
+The library also confirms step 2's targets. In sung excerpts, brightness rises 0.75–0.99 dB per dB of level (every technique except breathy, which is about 0.1). The slow level swells inside notes are 2.1–2.7 dB (std). Flux is 1.1–1.5 for men and 1.4–2.1 for women.
+
+## D. Step 1 built: 1/f micro-fluctuation (tube engine v3)
+
+`prototype/tube_engine3.py` + `prototype/shimmer_ab.py` (results `renders/shimmer_ab.json`, listening file `renders/step1_shimmer_listen.mp3`). Changes to the source, all 1/f between 0.5 and 40 Hz:
+- period, amplitude and Rd get slow 1/f drift on top of v2's white per-pulse terms;
+- **pulse shape:** skew (Rk) and open-phase length (Rg) drift independently. This reshapes the pulse spectrum harmonic by harmonic ("waveform fluctuation"). The main excitation instant is held on the beat (the pulse is shifted by ΔTe); otherwise the reshaping showed up as 2–5 % pitch jitter;
+- a small 1/f drift of the first 3 spatial modes of the tract area.
+
+What did *not* work, and why:
+- More common amplitude, Rd or tract drift alone raises flicker, but moves all harmonics together (coherence 0.5–0.9, real ≈ 0.1).
+- More tract modes (6–10) don't break that lockstep.
+- Breath-noise level drift barely changes the 4–8 kHz flicker, because the HNR calibration compensates.
+
+| variant | rk/rg, rd, shim, tract | residual flicker (dB) | residual coherence | Praat jitter / shimmer / HNR | flux |
+|---|---|---|---|---|---|
+| baritone v2 | – | 0.09 / 0.18 / 0.46 / 0.92 | 0.31 / 0.46 / 0.47 / 0.24 | 0.79 / 3.05 / 23.2 | 1.03 |
+| baritone **gentle** (wf1) | 0.06, 0.03, 0.02, 0.02 | 0.24 / 0.37 / 0.47 / 0.79 | −0.23 / 0.12 / 0.12 / 0.25 | 0.85 / 3.96 / 21.4 | 1.14 |
+| baritone **medium** (wf2) | 0.10, 0.03, 0.02, 0.02 | 0.36 / 0.36 / 0.57 / 0.81 | −0.14 / 0.27 / 0.13 / 0.21 | 0.87 / 4.61 / 20.1 | 1.22 |
+| baritone **strong** (wf3) | 0.15, 0.03, 0.02, 0.03 | 0.43 / 0.31 / 0.47 / 0.76 | −0.09 / 0.16 / 0.26 / 0.30 | 0.96 / 6.26 / 18.2 | 1.32 |
+| woman v2 | – | 0.20 / 0.27 / 0.43 / 1.01 | 0.18 / 0.16 / 0.09 / 0.10 | 0.52 / 1.80 / 23.6 | 1.63 |
+| woman **gentle** (wf1) | 0.06, 0.03, 0.02, 0.02 | 0.31 / 0.53 / 0.73 / 0.99 | 0.11 / 0.36 / 0.19 / 0.21 | 0.58 / 2.26 / 23.3 | 1.75 |
+| woman **medium** (wf2) | 0.10, … | 0.31 / 0.76 / 0.81 / 1.02 | 0.37 / 0.45 / 0.49 / 0.31 | 0.69 / 2.64 / 23.5 | 1.86 |
+| woman **strong** (wf3) | 0.15, … | 0.46 / 0.77 / 0.80 / 1.07 | 0.48 / 0.45 / 0.50 / 0.67 | 0.77 / 3.23 / 23.6 | 1.93 |
+
+(All variants also keep v2's white per-pulse jitter 0.2 %, shimmer 1.5 %, Rd 2 %, plus a 1/f period drift of 0.3 %.)
+
+**Reading it:**
+- Woman gentle sits inside the real female-vibrato range at 0–4 kHz with low coherence.
+- Baritone medium sits between real male straight and vibrato singing, with real-like independence.
+- Jitter, shimmer and HNR stay inside the real ranges.
+- The 4–8 kHz flicker stays at the low end of straight singing (0.8 vs 1.0–1.4).
+- The woman's coherence rises at medium/strong. The baritone at strong adds three borderline clicks (12.0–12.2 dB; v2 has only the stop releases).
+- **Measured pick:** woman gentle, baritone medium. The final choice is by ear.
 
 ## What the literature says
 
@@ -90,11 +142,11 @@ Also measured: how far the vibrato-swept slope of each harmonic's level differs 
 
 **Buzz.** Ternström & Howard proposed that buzziness rises with 5–8 kHz energy and with steadier F0 ([PAS 2004](https://ncvs.org/archive/pas/2004/abstracts/ternstrom1.htm)).
 
-## Proposed changes (not built; waiting for "go")
+## Proposed changes
 
 In order of expected effect:
 
-1. **1/f micro-fluctuation in the source (finding 5):** replace the white per-pulse draws with 1/f sequences (e.g. a sum of a few one-pole filtered noises) for period, amplitude **and pulse shape (Rd)**. Shape changes move high harmonics against low ones, so each harmonic flickers on its own. Optionally add a tiny 1/f wander of the tract areas. Calibrate so the Praat jitter/shimmer/HNR stay in range.
+1. **[built, awaiting the listening check: see D]** **1/f micro-fluctuation in the source (finding 5):** replace the white per-pulse draws with 1/f sequences (e.g. a sum of a few one-pole filtered noises) for period, amplitude **and pulse shape (Rd)**. Shape changes move high harmonics against low ones, so each harmonic flickers on its own. Optionally add a tiny 1/f wander of the tract areas. Calibrate so the Praat jitter/shimmer/HNR stay in range.
    - Pass: 10–20 Hz flicker 0.6–1.0 dB at 0–4 kHz, cross-harmonic coherence < 0.3.
 2. **Effort curve per note (findings 2–3):** swells of ±1–3 dB peaking mid-note, plus a phrase arch. Effort drives AV, Rd and aspiration together; coupling strength is a style setting (classical ≈ +1.4 dB brightness per dB, pop ≈ 0). Vowel level compensation so quiet vowels don't sag.
    - Pass: held-part level std 0.3–1 dB; in-note brightness slope 1–1.5 (classical).
@@ -105,4 +157,4 @@ In order of expected effect:
 ## Open questions for the user
 
 - **Style:** classical (gets brighter as it gets louder), pop (steady brightness), or a knob between them?
-- **Reference recordings:** a plain a cappella take in the target style, a low voice with few ornaments. Ideally also one vowel sung at a few different pitches, to measure how the body changes with note height.
+- **Reference recordings:** now found (VocalSet, vocobox; section C). Still useful: a plain a cappella take in the target style, a low voice with few ornaments. Ideally also one vowel sung at a few different pitches, to measure how the body changes with note height.
