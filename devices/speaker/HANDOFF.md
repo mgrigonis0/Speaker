@@ -59,6 +59,7 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - **Dynamics:** louder means brighter (positive correlation); vibrato-synchronous harmonic AM 0.97–2.5 dB.
 
 ## Decisions (and why)
+- Brightness follows loudness through a knob, and the engine targets every style through settings (user, 2026-10-31).
 - Anatomy-based synthesis, not neural or sampled: the user wants one engine where age, sex and timbre are physical settings.
 - The tube replaced the formant filter as the lead engine: the side branches and length give real 4–6 kHz dips and high harmonics that the formant engine cut off.
 - Never low-pass the harmonics: real singers keep clean lines to 7–8 kHz.
@@ -86,5 +87,6 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 2. An effort curve per note (±1–3 dB swells, phrase arch) driving AV, Rd and aspiration together; brightness coupling is a style setting; vowel level compensation.
 3. Pitch drives larynx height with a lag (body moves with vibrato), plus a little effort-linked source AM.
 - Verify with `perf_analysis.py` + `harm_analysis.py` on the dry `out/tube2_*.npy`, then a listening A/B.
-- **Open questions for the user:** classical vs pop brightness (or a knob); an a cappella reference, ideally also one vowel at several pitches.
+- **Decided 2026-10-31:** brightness↔loudness coupling is a user knob (0 = pop, steady brightness; 1 ≈ classical, +1.4 dB per dB). Target: every style, so style = a set of physical/performance settings (coupling, swell size, vibrato, breathiness, ornaments), not a separate engine; measure each against a reference in that style.
+- Still open: a cappella references per style (optional), one vowel at several pitches.
 - If the user still hears it as static after this, propose resynthesis from a real singer's recordings.
