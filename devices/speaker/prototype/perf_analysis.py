@@ -361,6 +361,13 @@ if __name__ == '__main__':
         ft = features(x, lo, hi)
         out['clips'][name + ' (wet mp3)'] = stats(ft); series[name] = ft
         print(name, 'done', flush=True)
+    for v in ('baritone', 'woman'):                       # dry renders, when tube_ab2.py has been run here
+        f = os.path.join(HERE, 'out', f'tube2_{v}.npy')
+        if os.path.exists(f):
+            x = np.load(f).astype(float); x /= np.max(np.abs(x))
+            ft = features(x, *RANGE[v])
+            out['clips'][f'tube v2 {v} (dry)'] = stats(ft); series[f'tube v2 {v} (dry)'] = ft
+            print(v, 'dry done', flush=True)
     keys = [k for k in next(iter(out['clips'].values())).keys() if k != 'note_level_shapes_db']
     print(f'{"":30s}' + ''.join(f'{k[:14]:>15s}' for k in keys))
     for n, s in out['clips'].items():
