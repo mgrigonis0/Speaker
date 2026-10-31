@@ -1,0 +1,6 @@
+numpy
+scipy
+numba
+matplotlib
+praat-parselmouth
+# ffmpeg (system) is used to write the .mp3 renders

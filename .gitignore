@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# prototype scratch output and downloaded reference clips
+devices/speaker/prototype/out/
+devices/speaker/prototype/real/
+*.npy
+*.wav

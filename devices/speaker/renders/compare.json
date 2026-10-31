@@ -1,0 +1,158 @@
+{
+ "REAL male (Carnatic, vignesh)": {
+  "dur": 3.1,
+  "notes": 2,
+  "drift_c": 12.5,
+  "vib_c": 7.7,
+  "fine_c": 4.14,
+  "vib_rate": null,
+  "vib_ext": null,
+  "jitter": 0.99,
+  "shimmer": 6.08,
+  "hnr": 18.8,
+  "amp_fluct_db": 2.24,
+  "tilt_db": [
+   -18.5,
+   5.3
+  ],
+  "air_db": -24.4,
+  "loud_tilt_corr": 0.29,
+  "f1_cv": 29.3,
+  "f2_cv": 9.5
+ },
+ "REAL female (singing-female)": {
+  "dur": 6.2,
+  "notes": 5,
+  "drift_c": 4.9,
+  "vib_c": 6.4,
+  "fine_c": 2.74,
+  "vib_rate": [
+   5.71,
+   17.2
+  ],
+  "vib_ext": [
+   12.3,
+   73.1
+  ],
+  "jitter": 0.25,
+  "shimmer": 1.66,
+  "hnr": 27.3,
+  "amp_fluct_db": 1.4,
+  "tilt_db": [
+   -34.9,
+   2.6
+  ],
+  "air_db": -33.2,
+  "loud_tilt_corr": -0.06,
+  "f1_cv": 1.6,
+  "f2_cv": 8.8
+ },
+ "REAL soprano E4 note": {
+  "dur": 1.2,
+  "notes": 1,
+  "drift_c": 12.7,
+  "vib_c": 38.1,
+  "fine_c": 5.69,
+  "vib_rate": [
+   6.56,
+   7.4
+  ],
+  "vib_ext": [
+   51.3,
+   21.2
+  ],
+  "jitter": 0.55,
+  "shimmer": 3.86,
+  "hnr": 21.3,
+  "amp_fluct_db": 0.72,
+  "tilt_db": [
+   -12.7,
+   4.3
+  ],
+  "air_db": -34.8,
+  "loud_tilt_corr": 0.81,
+  "f1_cv": 5.0,
+  "f2_cv": 3.4
+ },
+ "SYN v1 baritone (full song)": {
+  "dur": 16.7,
+  "notes": 14,
+  "drift_c": 4.4,
+  "vib_c": 11.9,
+  "fine_c": 4.53,
+  "vib_rate": [
+   5.56,
+   25.7
+  ],
+  "vib_ext": [
+   27.3,
+   52.0
+  ],
+  "jitter": 0.44,
+  "shimmer": 3.48,
+  "hnr": 26.9,
+  "amp_fluct_db": 1.67,
+  "tilt_db": [
+   -22.8,
+   11.9
+  ],
+  "air_db": -95.2,
+  "loud_tilt_corr": -0.31,
+  "f1_cv": 12.1,
+  "f2_cv": 12.4
+ },
+ "SYN v2 baritone": {
+  "dur": 4.7,
+  "notes": 3,
+  "drift_c": 3.6,
+  "vib_c": 12.0,
+  "fine_c": 6.59,
+  "vib_rate": [
+   5.56,
+   52.3
+  ],
+  "vib_ext": [
+   36.6,
+   41.6
+  ],
+  "jitter": 0.72,
+  "shimmer": 6.41,
+  "hnr": 17.5,
+  "amp_fluct_db": 3.25,
+  "tilt_db": [
+   -20.6,
+   8.7
+  ],
+  "air_db": -90.0,
+  "loud_tilt_corr": -0.44,
+  "f1_cv": 19.3,
+  "f2_cv": 13.3
+ },
+ "SYN v2 woman": {
+  "dur": 4.7,
+  "notes": 5,
+  "drift_c": 7.1,
+  "vib_c": 19.7,
+  "fine_c": 11.7,
+  "vib_rate": [
+   6.06,
+   9.9
+  ],
+  "vib_ext": [
+   47.2,
+   53.0
+  ],
+  "jitter": 1.42,
+  "shimmer": 10.59,
+  "hnr": 15.5,
+  "amp_fluct_db": 1.86,
+  "tilt_db": [
+   -11.8,
+   9.7
+  ],
+  "air_db": -58.9,
+  "loud_tilt_corr": -0.21,
+  "f1_cv": 3.9,
+  "f2_cv": 6.4
+ }
+}
