@@ -241,19 +241,24 @@ def act_at_pressure(f_target, P_cm, amap, fmap, iters=3):
     return a1
 
 
+SUNG_KW = {}         # vt_model.sung options (larynx_drop, hypo_widen); default = Mainka 2015 averages
 VOWEL_TRANS = 0.12   # s, vowel-to-vowel movement (CV transitions 25-48 ms are faster; vowel glides ~100-150 ms)
 
 
-def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True, loudness=True, compensate=True):
+def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True, loudness=True, compensate=True,
+         vib_rate=0.0, vib_cents=0.0, vib_delay=0.3, vib_rise=0.4):
     """notes: list of (midi, seconds) or (midi, seconds, vowel). With vowels, the tract follows the vowel
     sequence (vt_model, singer's lower tract), moving between vowels over VOWEL_TRANS.
+    Vibrato (vib_rate Hz, vib_cents = extent, +-): a feed-forward modulation of the CT command, as vibrato is
+    produced by CT activity modulation; each note's vibrato starts vib_delay s after the note and grows over
+    vib_rise s. The pitch reflex expects it (the error is taken against target + planned vibrato).
     Returns 44.1 kHz audio and a log dict."""
     vowels = [n[2] if len(n) > 2 else None for n in notes]
     notes = [(n[0], n[1]) for n in notes]
     tract_areas = None
     if any(v is not None for v in vowels):
         import vt_model as V
-        shapes = {v: V.sung(v) for v in set(vowels) if v is not None}
+        shapes = {v: V.sung(v, **SUNG_KW) for v in set(vowels) if v is not None}
         # one simulation grid per phrase: the vowels' mean length (per-vowel length - lip protrusion,
         # larynx height - needs a moving grid; it comes with the articulator controls)
         Lsing = float(np.mean([shapes[v][1] for v in vowels if v is not None]))
@@ -353,6 +358,19 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         traj = np.stack([smooth_steps(traj[:, j], VOWEL_TRANS * 100) for j in range(traj.shape[1])], 1)
         import phys_tract as PT
         tract_sec = keys['tract']
+    # planned vibrato (cents) at control-row resolution, phase continuous across the phrase
+    nrow = N // CD + 2
+    vib_row = np.zeros(nrow)
+    if vib_rate > 0 and vib_cents > 0:
+        tr = np.arange(nrow) * CD / FS
+        env = np.zeros(nrow); b0 = 0.0
+        for m, d in notes:
+            u = np.clip((tr - b0 - vib_delay) / vib_rise, 0.0, 1.0); u = u * u * (3 - 2 * u)
+            inside = (tr >= b0) & (tr < b0 + d)
+            env[inside] = u[inside]; b0 += d
+        env = smooth_steps(env, 0.05 * FS / CD)
+        vib_row = vib_cents * env * np.sin(2 * np.pi * vib_rate * tr)
+    vib_c = vib_row[(np.arange(nchunk) * CH) // CD]
     for i in range(nchunk):
         if i in starts:
             c = 0.0          # each note starts from its own learned CT setting; the reflex corrects within it
@@ -387,7 +405,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         # onset scoop, expected by the singer), and integrating that error wound the correction up and left
         # the first note ~40 cents sharp (S3g, 0.45 s onset)
         if feedback and j >= 0 and np.isfinite(heard[j]) and j * CH >= ONSET * FS:
-            e = 1200 * np.log2(heard[j] / tgt_c[j])
+            e = 1200 * np.log2(heard[j] / tgt_c[j]) - vib_c[j]
             since = i - max(b0 for b0 in starts if b0 <= i)
             # large errors are left to the feed-forward only right after a note change; afterwards the singer
             # corrects them too (voluntary response, 250-600 ms; Hain et al. 2000), at the capped error rate
@@ -399,7 +417,9 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         a_cmd = max(0.0, ff[i] + c + comp); cmd[i] = a_cmd; corr[i] = c
         r0 = i * CH // CD; r1 = r0 + CH // CD + 1
         ta_now = float(ta_of(float(np.mean(Pchunk)) / G.CMH2O))        # firmness follows the breath pressure
-        prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ta_now * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
+        slope_now = float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], dslope[np.isfinite(fmap)]))   # act per cent
+        ct_rows = np.maximum(0.0, a_cmd + vib_row[r0:r1] * slope_now) * ratio['CT'][r0:r1]
+        prm, ach = rules(ct_rows, ta_now * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
                          addu[np.minimum(np.arange(r0, r1) * CD, N - 1)], ta_post=ta_now)
         A_end = None
         if tract_areas is not None:
