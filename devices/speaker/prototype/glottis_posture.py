@@ -18,7 +18,7 @@ def run(arr, keys, dur, Pl, act, tri=2.0):
     s = fold_setting(act)
     n = int(dur * G.FS_INT); nc = n // 16 + 1
     prm = G.ts_rules(np.full(nc, act.get('CT', 0.0)), np.full(nc, act.get('TA', 0.0)), np.full(nc, act.get('LCA', 0.0)),
-                     s['x0'], eps=np.full(nc, s['eps']))
+                     s['x0'], eps=np.full(nc, s['eps']), p=G.TS_TBCM if tri >= 3.0 else G.TS)
     out = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                          arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'], np.asarray(Pl, float), prm, 16,
                          np.full(n, s["ach"]), 1.0, 1.0, tri)

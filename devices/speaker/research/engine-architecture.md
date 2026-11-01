@@ -522,3 +522,27 @@ The top band now grows with loudness as in real singers. What remains is 3–4.5
 **Reverted** to the last stable posture (`renders/s3e_aa.mp3`: in tune, no snap). The "i" in the vowel phrase is still broken (−217 cents).
 
 **Next (sourced):** replace the approximations in the contact/force/rule chain with the published triangular body-cover implementation (Galindo 2017 / Alzamendi 2022: `modelTBCM`, `modelTBCMforces`, `CalcBodyCoverParameters` in the Zañartu lab's MATLAB code, numbers and equations only). Then re-test closure snap, contact quotient, pitch range and intrinsic vowel pitch against the same measures.
+
+### S3c (2026-11-01): published TBCM tried; pitch range opened
+
+**Published triangular body-cover model** implemented as fold mode `tri = 3` (`phys_glottis._tb_*`):
+- Galindo 2017 / Alzamendi 2022 equations from the Zañartu lab code: block geometry, closed-form collision over the contact length, contact damping continuous in the contact fraction, region-wise pressures, η = 100 / 500 cm⁻², ζ 0.6 / 0.1 / 0.1 + 1, body shear modulus 1000 Pa.
+- Result on /a/, mean over 4 CT levels: modal contact quotient 0.27 (slices 0.25); F1/F2 envelope 7.3 / 11.9 (slices 6.3 / 10.7); envelope RMS error 8.3 dB (slices 7.1); F0 106–191 Hz.
+- The chest setting does not oscillate at all.
+- **It is not better than the slice model,** so the limits are not the slice approximations. It stays in the code for comparison; the singer uses `tri = 2`.
+
+**Pitch ceiling: cause and fix.**
+- The posture model's CTJ limits cap fold strain at ~0.18, so F0 stays below ~190 Hz.
+- With the Titze & Story (2002) elongation rule (eq. 55; the rule these fold models were built and validated with), and adduction and the posterior gap still taken from posture, F0 vs CT 0…0.8 is:
+  - /a/ 128 → 333 Hz (~1.4 octaves);
+  - /i/ 91 → 257 Hz;
+  - /u/ 118 → 265 Hz.
+- The singer now uses this rule. Open: "intrinsic vowel pitch" comes out reversed — /i/ is lower than /a/ at equal CT, while real voices are ~4–5 % higher.
+
+**Singer:**
+- Each note's own breath→pitch and pitch→CT slopes are now used for the pressure compensation; the /a/ value had over-corrected /i/.
+- The reflex correction is limited to ±0.08 CT (anti-windup).
+
+**Renders:**
+- `s3f_aa.mp3`: D3 / E3 / C3 at +3 / +1 / 0 cents. Snap 3.89 (VocalSet 2.3–5.2), with a few spikes at the loudest swell peaks.
+- `s3f_vowels.mp3`: a / e / i / o / u at +5 / −3 / **−41** / −1 / −8 cents (/i/ was −217). Snap 6.8, with spikes at the /i/ transitions, where CT jumps 0.35 → 0.6 within 70 ms.

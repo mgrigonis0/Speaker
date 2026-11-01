@@ -41,6 +41,7 @@ L_DELAY = 0.157; L_TI = 0.25; L_GATE = 12.0; SPL_PER_DOUBLING = 11.7
 # expects F0 to move by the engine's measured 2.0 Hz/cmH2O and offsets CT in advance
 DF0_DP = 2.0
 CT_MARGIN = 0.03
+C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # note-to-note transitions (pressure, CT, posture): trained singers execute pitch intervals in ~60-70 ms
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
@@ -73,7 +74,7 @@ def f0_of(ug, fs=FS):
 _PT = {}
 
 
-def posture_table(cts=np.linspace(0.0, 0.8, 17)):
+def posture_table(cts=np.linspace(0.0, 1.0, 21)):
     """strain, vocal-process gap (cm) and posterior opening (cm^2) vs CT at the fixed POSTURE"""
     key = tuple(sorted(POSTURE.items()))
     if key not in _PT:
@@ -90,13 +91,16 @@ def rules(act_ct, ata, alc):
         return G.ts_rules(act_ct, ata, alc, X0), np.zeros(len(np.atleast_1d(act_ct)))
     c, e, x01, x02, ach = posture_table()
     a = np.clip(act_ct, c[0], c[-1])
-    prm = G.ts_rules(act_ct, ata, alc, (0.0, 0.0), eps=np.interp(a, c, e))
+    # fold strain from the Titze & Story (2002) elongation rule (eq. 55), which keeps the ~2-octave F0 control
+    # these fold models were built for; the posture model's CTJ limits cap strain at ~0.18 and F0 near 180 Hz
+    # (S3c). Adduction (vocal-process gap) and the posterior opening still come from the posture model.
+    prm = G.ts_rules(act_ct, ata, alc, (0.0, 0.0))
     prm[:, 13] = np.interp(a, c, x01); prm[:, 14] = np.interp(a, c, x02)
     return prm, np.interp(a, c, ach)
 
 
-def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.6, 13), cache=os.path.join(HERE, 'out', 'pitch_map.json')):
-    key = f'{TRACT_ID}_{P_cm}_{ATA}_{ALC}_{X0}' + (f'_posture{sorted(POSTURE.items())}_slices' if USE_POSTURE else '')
+def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.85, 18), cache=os.path.join(HERE, 'out', 'pitch_map.json')):
+    key = f'{TRACT_ID}_{P_cm}_{ATA}_{ALC}_{X0}' + (f'_posture{sorted(POSTURE.items())}_slices_TSstrain' if USE_POSTURE else '')
     data = json.load(open(cache)) if os.path.exists(cache) else {}
     if key in data:
         a, f = np.array(data[key]['act']), np.array(data[key]['f0'])
@@ -212,11 +216,16 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     nchunk = N // CH
     tgt_c = tgt[::CH][:nchunk]
     if loudness:
-        note_act = []
+        note_act = []; dfdp = []; dadf = []
         for k, (m, d) in enumerate(notes):
             if tract_areas is not None:
                 set_tract(tract_areas[k], Lsing, 'singer_' + vowels[k])
             note_act.append(act_at_pressure(midi_hz(m), Pn[k], amap, fmap))
+            # this note's own breath->pitch slope (Hz per cmH2O) and pitch->CT slope, for the compensation
+            fa = f0_at(note_act[-1], Pn[k] * 0.85); fb = f0_at(note_act[-1], Pn[k] * 1.15)
+            fc = f0_at(note_act[-1] + 0.03, Pn[k])
+            dfdp.append((fb - fa) / (0.30 * Pn[k]) if np.isfinite(fa) and np.isfinite(fb) else DF0_DP)
+            dadf.append(0.03 / (fc - midi_hz(m)) if np.isfinite(fc) and fc - midi_hz(m) > 1.0 else 0.0)
         if tract_areas is not None:
             set_tract(tract_areas[0], Lsing, 'singer_' + vowels[0])
         bounds = np.cumsum([0] + [int(d * FS) for m, d in notes])[:-1] // CH
@@ -273,13 +282,18 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         dP = float(np.mean(Pchunk)) / G.CMH2O - pnom_c[i]
         comp = 0.0
         if compensate:
-            dact_dhz = float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], np.gradient(amap)[np.isfinite(fmap)] / np.gradient(fmap)[np.isfinite(fmap)]))
-            comp = -DF0_DP * dP * dact_dhz
+            if loudness:
+                kn_now = max(k for k, b0 in enumerate(sorted(starts)) if b0 <= i)
+                comp = -dfdp[kn_now] * dP * dadf[kn_now]
+            else:
+                dact_dhz = float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], np.gradient(amap)[np.isfinite(fmap)] / np.gradient(fmap)[np.isfinite(fmap)]))
+                comp = -DF0_DP * dP * dact_dhz
         j = i - dly
         if feedback and j >= 0 and np.isfinite(heard[j]):
             e = 1200 * np.log2(heard[j] / tgt_c[j])
             if abs(e) < GATE:
                 c -= (0.01 / TI) * e * float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], dslope[np.isfinite(fmap)]))
+                c = float(np.clip(c, -C_MAX, C_MAX))          # anti-windup
         a_cmd = max(0.0, ff[i] + c + comp); cmd[i] = a_cmd; corr[i] = c
         r0 = i * CH // CD; r1 = r0 + CH // CD + 1
         prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1])
@@ -310,7 +324,7 @@ SCORE = [(50, 1.6), (52, 1.6), (48, 2.4)]        # D3, E3, C3
 
 if __name__ == '__main__':
     y, log = sing([(50, 1.6, 'aa'), (52, 1.6, 'aa'), (48, 2.4, 'aa')])
-    save(y, 's3e_aa.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
+    save(y, 's3f_aa.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
     y, log = sing([(50, 1.0, 'aa'), (52, 1.0, 'eh'), (53, 1.0, 'ii'), (52, 1.0, 'oo'), (50, 1.6, 'uu')])
-    save(y, 's3e_vowels.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
+    save(y, 's3f_vowels.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
     print('ok')

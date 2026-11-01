@@ -251,6 +251,9 @@ TS_SIGAM = 1.05e6; TS_DLO = 0.2; TS_DMO = 0.4; TS_DCO = 0.2
 TS = dict(G=0.2, R=3.0, H=0.2, sigam=1.05e6, mub=5000.0, muc=5000.0, rho=1.04,
           L0=1.6, T0=0.3, Dmo=0.4, Dlo=0.2, Dco=0.2, zeta=(0.1, 0.6, 0.1))
 
+# TBCM shear moduli (CalcBodyCoverParameters / MuscleControlModel constants): cover 500 Pa, body 1000 Pa
+TS_TBCM = dict(TS, mub=10000.0, muc=5000.0)
+
 
 def _passive_stress(eps):
     e1 = -0.5
@@ -409,6 +412,98 @@ def _eom(y, f1, f2, pr):
     return d
 
 
+
+# ====================================================================== TBCM (tri = 3)
+# Triangular body-cover model, Galindo et al. 2017 / Alzamendi et al. 2022 (JASA 151:17), following the
+# equations of the Zañartu lab's published implementation (modelTBCM / getConstants / CalcBodyCoverParameters
+# in the Membrane-beam-VF-model repository; equations and numbers only):
+#   rigid upper/lower cover blocks and a body block; each cover block's medial edge is x + z x_d0 / Lg
+#   (z = 0 anterior, opening posteriorly); contact fraction alpha = clip((x_col - x) / x_d0, 0, 1);
+#   collision force integrated over the contact length:
+#     F_col = -h alpha [ (alpha x_d0 / 2 + (x - x_col)) + eta_col ( (alpha x_d0)^3 / 4 + (alpha x_d0)^2 (x - x_col)
+#             + 1.5 (alpha x_d0) (x - x_col)^2 + (x - x_col)^3 ) ],  h = 3 k, eta_col = 500 cm^-2;
+#   contact damping 2 zeta_col sqrt(m k) (v - v_b) alpha, zeta_col = 1 (continuous in alpha);
+#   springs k (D + eta D^3) with eta = 100 cm^-2 for upper, lower and body; damping ratios 0.6 / 0.1 / 0.1;
+#   pressures: F_u = T_u L_ou [Ps - (a_u/a_l)(Ps - Pe)] if convergent else T_u Pe L_ou;
+#              F_l = T_l Ps L_ol - T_l (Ps - Pe) R_el, R_el = sum over open regions of dz (x_u/x_l)^2 if
+#              convergent, dz if divergent;
+#   body rest x_b0 = 0.3 cm; cover rests x_u0 = x02/2, x_l0 = x01/2 (CalcBodyCoverParameters), triangular
+#   displacement x_d0 = x0/2 so the posterior end sits at the vocal process (our reading: the class that sets
+#   x_d0 is not in the repository).
+TB_ETA = 100.0; TB_ETA_COL = 500.0; TB_ZETA = (0.1, 0.6, 0.1); TB_ZETA_COL = 1.0; TB_XB0 = 0.3
+
+
+@njit(cache=True)
+def _tb_col(x, xd0, h):
+    if xd0 <= 1e-9:
+        al = 1.0 if x < 0.0 else 0.0
+    else:
+        al = min(1.0, max(0.0, -x / xd0))
+    if al <= 0.0:
+        return 0.0, 0.0
+    ad = al * xd0
+    F = -h * al * ((0.5 * ad + x) + TB_ETA_COL * (0.25 * ad ** 3 + ad * ad * x + 1.5 * ad * x * x + x ** 3))
+    return F, al
+
+
+@njit(cache=True)
+def _tb_pressure(xu, xl, xdu, xdl, Lg, Tu, Tl, Ps, Pe):
+    """open lengths/areas and the pressure forces, region by region between the crossing/contact points"""
+    zc = 0.0 if abs(xdu - xdl) < 1e-12 else min(Lg, max(0.0, (xl - xu) * Lg / (xdu - xdl)))
+    zu = Lg if xdu <= 1e-12 else min(Lg, max(0.0, -xu * Lg / xdu))
+    zl = Lg if xdl <= 1e-12 else min(Lg, max(0.0, -xl * Lg / xdl))
+    pts = np.sort(np.array([0.0, zc, zu, zl, Lg]))
+    Lou = 0.0; Lol = 0.0; au = 0.0; al = 0.0; am = 0.0; Rel = 0.0
+    for k in range(4):
+        z1 = pts[k]; z2 = pts[k + 1]
+        if z2 - z1 <= 0.0:
+            continue
+        u1 = max(0.0, xu + z1 * xdu / Lg); u2 = max(0.0, xu + z2 * xdu / Lg)
+        l1 = max(0.0, xl + z1 * xdl / Lg); l2 = max(0.0, xl + z2 * xdl / Lg)
+        um = 0.5 * (u1 + u2); lm = 0.5 * (l1 + l2)
+        auz = (u1 + u2) * (z2 - z1); alz = (l1 + l2) * (z2 - z1)
+        if um > 0.0:
+            Lou += z2 - z1; au += auz
+        if lm > 0.0:
+            Lol += z2 - z1; al += alz
+            if um > 0.0:
+                if lm > um:
+                    am += auz; Rel += (z2 - z1) * (um / lm) ** 2
+                else:
+                    am += alz; Rel += (z2 - z1)
+    if au > 0.0:
+        if al > au:
+            Fu = Tu * Lou * (Ps - au / al * (Ps - Pe))
+        else:
+            Fu = Tu * Pe * Lou
+    else:
+        Fu = 0.0
+    Fl = Tl * Ps * Lol - Tl * (Ps - Pe) * Rel
+    return Fu, Fl, am
+
+
+@njit(cache=True)
+def _tb_deriv(y, Fu_p, Fl_p, pr, xdu, xdl):
+    """y: displacements (lower, upper, body) from rest and velocities; pressure forces held over the step"""
+    m1, m2, M, k1, k2, K, kc = pr[0], pr[1], pr[2], pr[3], pr[4], pr[5], pr[6]
+    xl = pr[13] * 0.5 + y[0]; xu = pr[14] * 0.5 + y[1]
+    Dl = y[0] - y[2]; Du = y[1] - y[2]; Db = y[2]
+    Fkl = -k1 * (Dl + TB_ETA * Dl ** 3); Fku = -k2 * (Du + TB_ETA * Du ** 3); Fkb = -K * (Db + TB_ETA * Db ** 3)
+    Fkc = -kc * (y[0] - y[1])
+    bl = 2 * TB_ZETA[0] * np.sqrt(m1 * k1); bu = 2 * TB_ZETA[1] * np.sqrt(m2 * k2); bb = 2 * TB_ZETA[2] * np.sqrt(M * K)
+    Fcl, all_ = _tb_col(xl, xdl, 3 * k1); Fcu, alu = _tb_col(xu, xdu, 3 * k2)
+    Fdl = -bl * (y[3] - y[5]); Fdu = -bu * (y[4] - y[5]); Fdb = -bb * y[5]
+    Fdcl = -2 * TB_ZETA_COL * np.sqrt(m1 * k1) * (y[3] - y[5]) * all_
+    Fdcu = -2 * TB_ZETA_COL * np.sqrt(m2 * k2) * (y[4] - y[5]) * alu
+    Fu = Fku + Fdu - Fkc + Fu_p + Fcu + Fdcu
+    Fl = Fkl + Fdl + Fkc + Fl_p + Fcl + Fdcl
+    Fb = Fkb + Fdb - (Fku + Fdu + Fdcu + Fkl + Fdl + Fdcl)
+    d = np.empty(6)
+    d[0] = y[3]; d[1] = y[4]; d[2] = y[5]
+    d[3] = Fl / m1; d[4] = Fu / m2; d[5] = Fb / M
+    return d
+
+
 @njit(cache=True)
 def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk=1.0, dyn=1.0, tri=0.0, rec_every=1):
     """S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
@@ -445,7 +540,11 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     for t in range(n):
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
-        if tri >= 2.0:
+        if tri >= 3.0:
+            xdl = 0.5 * pr[13]; xdu = 0.5 * pr[14]
+            _fu, _fl, ga_s = _tb_pressure(0.5 * pr[14] + y[1], 0.5 * pr[13] + y[0], xdu, xdl, L, T - zn, zn, P[gsub], P[gsup])
+            xi1 = ga_s / (2 * L); xi2 = xi1; al1 = 0.0; al2 = 0.0; pn1 = 0.0; pn2 = 0.0
+        elif tri >= 2.0:
             sF1, sF2, ga_s, sal1, sal2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
             xi1 = ga_s / (2 * L); xi2 = xi1; al1 = sal1; al2 = sal2; pn1 = 0.0; pn2 = 0.0
         elif tri > 0.0:
@@ -515,33 +614,44 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             kk = pr[19] + 9.8696 * sgc * (pr[16] / L) * T
             pr[3] = kk * aa; pr[4] = kk * (1 - aa)
             pr[5] = pr[20] + 9.8696 * sgb * pr[17] * T / L
-        if tri >= 2.0:
-            # slice forces with the current pressures (dynamic-strain stiffness already in pr)
-            f1, f2, ga_s, al1, al2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
-        else:
-            f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
-        # collision (Ishizaka & Flanagan 1972 convention, also used by Birkholz 2011): when a cover mass
-        # crosses the midline an extra spring of 3 k_i pushes back, and its damping ratio rises by 1.0
-        cz1 = 0.0; cz2 = 0.0
-        if tri >= 2.0:
-            cz1 = al1; cz2 = al2
-        elif colk > 0.0:
-            if tri > 0.0:
-                f1 += colk * 3.0 * pr[3] * pn1; cz1 = al1
-                f2 += colk * 3.0 * pr[4] * pn2; cz2 = al2
+        if tri >= 3.0:
+            xdl = 0.5 * pr[13]; xdu = 0.5 * pr[14]
+            Fu_p, Fl_p, _am = _tb_pressure(0.5 * pr[14] + y[1], 0.5 * pr[13] + y[0], xdu, xdl, L, T - zn, zn, P[gsub], P[gsup])
+            k1v = dt * _tb_deriv(y, Fu_p, Fl_p, pr, xdu, xdl)
+            k2v = dt * _tb_deriv(y + 0.5 * k1v, Fu_p, Fl_p, pr, xdu, xdl)
+            k3v = dt * _tb_deriv(y + 0.5 * k2v, Fu_p, Fl_p, pr, xdu, xdl)
+            k4v = dt * _tb_deriv(y + k3v, Fu_p, Fl_p, pr, xdu, xdl)
+            y[:] = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+            al1 = min(1.0, max(0.0, -(0.5 * pr[13] + y[0]) / max(xdl, 1e-9))) if xdl > 1e-9 else (1.0 if 0.5 * pr[13] + y[0] < 0 else 0.0)
+            al2 = min(1.0, max(0.0, -(0.5 * pr[14] + y[1]) / max(xdu, 1e-9))) if xdu > 1e-9 else (1.0 if 0.5 * pr[14] + y[1] < 0 else 0.0)
+        if tri < 3.0:
+            if tri >= 2.0:
+                # slice forces with the current pressures (dynamic-strain stiffness already in pr)
+                f1, f2, ga_s, al1, al2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
             else:
-                if xi1 < 0.0:
-                    f1 += -colk * 3.0 * pr[3] * xi1; cz1 = 1.0
-                if xi2 < 0.0:
-                    f2 += -colk * 3.0 * pr[4] * xi2; cz2 = 1.0
-        if cz1 > 0.0 or cz2 > 0.0:
-            pr = pr.copy()
-            pr[7] += cz1 * 2.0 * np.sqrt(pr[0] * pr[3]); pr[8] += cz2 * 2.0 * np.sqrt(pr[1] * pr[4])
-        k1v = dt * _eom(y, f1, f2, pr)
-        k2v = dt * _eom(y + 0.5 * k1v, f1, f2, pr)
-        k3v = dt * _eom(y + 0.5 * k2v, f1, f2, pr)
-        k4v = dt * _eom(y + k3v, f1, f2, pr)
-        y = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+                f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
+            # collision (Ishizaka & Flanagan 1972 convention, also used by Birkholz 2011): when a cover mass
+            # crosses the midline an extra spring of 3 k_i pushes back, and its damping ratio rises by 1.0
+            cz1 = 0.0; cz2 = 0.0
+            if tri >= 2.0:
+                cz1 = al1; cz2 = al2
+            elif colk > 0.0:
+                if tri > 0.0:
+                    f1 += colk * 3.0 * pr[3] * pn1; cz1 = al1
+                    f2 += colk * 3.0 * pr[4] * pn2; cz2 = al2
+                else:
+                    if xi1 < 0.0:
+                        f1 += -colk * 3.0 * pr[3] * xi1; cz1 = 1.0
+                    if xi2 < 0.0:
+                        f2 += -colk * 3.0 * pr[4] * xi2; cz2 = 1.0
+            if cz1 > 0.0 or cz2 > 0.0:
+                pr = pr.copy()
+                pr[7] += cz1 * 2.0 * np.sqrt(pr[0] * pr[3]); pr[8] += cz2 * 2.0 * np.sqrt(pr[1] * pr[4])
+            k1v = dt * _eom(y, f1, f2, pr)
+            k2v = dt * _eom(y + 0.5 * k1v, f1, f2, pr)
+            k3v = dt * _eom(y + 0.5 * k2v, f1, f2, pr)
+            k4v = dt * _eom(y + k3v, f1, f2, pr)
+            y = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
         for s in range(ns):
             if wall[s]:
                 k1w = Lw[s] / dt + Rw[s] / 2.0
@@ -604,7 +714,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     for t in range(n):
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
-        if tri >= 2.0:
+        if tri >= 3.0:
+            xdl = 0.5 * pr[13]; xdu = 0.5 * pr[14]
+            _fu, _fl, ga_s = _tb_pressure(0.5 * pr[14] + y[1], 0.5 * pr[13] + y[0], xdu, xdl, L, T - zn, zn, P[gsub], P[gsup])
+            xi1 = ga_s / (2 * L); xi2 = xi1; al1 = 0.0; al2 = 0.0; pn1 = 0.0; pn2 = 0.0
+        elif tri >= 2.0:
             sF1, sF2, ga_s, sal1, sal2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
             xi1 = ga_s / (2 * L); xi2 = xi1; al1 = sal1; al2 = sal2; pn1 = 0.0; pn2 = 0.0
         elif tri > 0.0:
@@ -681,33 +795,44 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             kk = pr[19] + 9.8696 * sgc * (pr[16] / L) * T
             pr[3] = kk * aa; pr[4] = kk * (1 - aa)
             pr[5] = pr[20] + 9.8696 * sgb * pr[17] * T / L
-        if tri >= 2.0:
-            # slice forces with the current pressures (dynamic-strain stiffness already in pr)
-            f1, f2, ga_s, al1, al2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
-        else:
-            f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
-        # collision (Ishizaka & Flanagan 1972 convention, also used by Birkholz 2011): when a cover mass
-        # crosses the midline an extra spring of 3 k_i pushes back, and its damping ratio rises by 1.0
-        cz1 = 0.0; cz2 = 0.0
-        if tri >= 2.0:
-            cz1 = al1; cz2 = al2
-        elif colk > 0.0:
-            if tri > 0.0:
-                f1 += colk * 3.0 * pr[3] * pn1; cz1 = al1
-                f2 += colk * 3.0 * pr[4] * pn2; cz2 = al2
+        if tri >= 3.0:
+            xdl = 0.5 * pr[13]; xdu = 0.5 * pr[14]
+            Fu_p, Fl_p, _am = _tb_pressure(0.5 * pr[14] + y[1], 0.5 * pr[13] + y[0], xdu, xdl, L, T - zn, zn, P[gsub], P[gsup])
+            k1v = dt * _tb_deriv(y, Fu_p, Fl_p, pr, xdu, xdl)
+            k2v = dt * _tb_deriv(y + 0.5 * k1v, Fu_p, Fl_p, pr, xdu, xdl)
+            k3v = dt * _tb_deriv(y + 0.5 * k2v, Fu_p, Fl_p, pr, xdu, xdl)
+            k4v = dt * _tb_deriv(y + k3v, Fu_p, Fl_p, pr, xdu, xdl)
+            y[:] = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+            al1 = min(1.0, max(0.0, -(0.5 * pr[13] + y[0]) / max(xdl, 1e-9))) if xdl > 1e-9 else (1.0 if 0.5 * pr[13] + y[0] < 0 else 0.0)
+            al2 = min(1.0, max(0.0, -(0.5 * pr[14] + y[1]) / max(xdu, 1e-9))) if xdu > 1e-9 else (1.0 if 0.5 * pr[14] + y[1] < 0 else 0.0)
+        if tri < 3.0:
+            if tri >= 2.0:
+                # slice forces with the current pressures (dynamic-strain stiffness already in pr)
+                f1, f2, ga_s, al1, al2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
             else:
-                if xi1 < 0.0:
-                    f1 += -colk * 3.0 * pr[3] * xi1; cz1 = 1.0
-                if xi2 < 0.0:
-                    f2 += -colk * 3.0 * pr[4] * xi2; cz2 = 1.0
-        if cz1 > 0.0 or cz2 > 0.0:
-            pr = pr.copy()
-            pr[7] += cz1 * 2.0 * np.sqrt(pr[0] * pr[3]); pr[8] += cz2 * 2.0 * np.sqrt(pr[1] * pr[4])
-        k1v = dt * _eom(y, f1, f2, pr)
-        k2v = dt * _eom(y + 0.5 * k1v, f1, f2, pr)
-        k3v = dt * _eom(y + 0.5 * k2v, f1, f2, pr)
-        k4v = dt * _eom(y + k3v, f1, f2, pr)
-        y[:] = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+                f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
+            # collision (Ishizaka & Flanagan 1972 convention, also used by Birkholz 2011): when a cover mass
+            # crosses the midline an extra spring of 3 k_i pushes back, and its damping ratio rises by 1.0
+            cz1 = 0.0; cz2 = 0.0
+            if tri >= 2.0:
+                cz1 = al1; cz2 = al2
+            elif colk > 0.0:
+                if tri > 0.0:
+                    f1 += colk * 3.0 * pr[3] * pn1; cz1 = al1
+                    f2 += colk * 3.0 * pr[4] * pn2; cz2 = al2
+                else:
+                    if xi1 < 0.0:
+                        f1 += -colk * 3.0 * pr[3] * xi1; cz1 = 1.0
+                    if xi2 < 0.0:
+                        f2 += -colk * 3.0 * pr[4] * xi2; cz2 = 1.0
+            if cz1 > 0.0 or cz2 > 0.0:
+                pr = pr.copy()
+                pr[7] += cz1 * 2.0 * np.sqrt(pr[0] * pr[3]); pr[8] += cz2 * 2.0 * np.sqrt(pr[1] * pr[4])
+            k1v = dt * _eom(y, f1, f2, pr)
+            k2v = dt * _eom(y + 0.5 * k1v, f1, f2, pr)
+            k3v = dt * _eom(y + 0.5 * k2v, f1, f2, pr)
+            k4v = dt * _eom(y + k3v, f1, f2, pr)
+            y[:] = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
         for s in range(ns):
             if wall[s]:
                 k1w = Lw[s] / dt + Rw[s] / 2.0
