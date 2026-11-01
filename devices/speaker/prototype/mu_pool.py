@@ -14,7 +14,10 @@ Pool structure: Fuglevand, Winter & Patla (1993, J Neurophysiol 70:2470), nomina
   peak rates PFR_1 - PFRD * RTE_i / RTE_n, with PFR_1 35 Hz and PFRD 10 Hz;
   inter-spike interval Gaussian, CV 0.2.
 Laryngeal values replace the limb ones where they are measured:
-  n = 100 per muscle (Titze 1991, "approximately 100");
+  n per muscle: human counts from morphometry (Santo Neto & Marques 2008, Clin Anat 21:301): motor-unit
+  numbers range from 268 (IA) to 431 (CT); TA has the smallest units (9.8 fibres/unit, CT 20.5).
+  CT = 431; TA and LCA set to the lower bound of the range, 268, until their own counts are read
+  (Titze 1991 used ~100);
   longest contraction time: TA 32 ms (canine vocalis twitch 22-32 ms, Alipour-Haghighi, Titze & Durham
   1987); LCA 32 ms (canine LCA 29 +- 1.6 ms; PCA 32, IA 32; Hunter-style excised data, PMC1552101);
   CT 93 ms, scaled from TA by the in-vivo posture response times CT 100.8 / TA 34.5 ms
@@ -31,13 +34,33 @@ pool's.
 """
 import numpy as np
 
+NUNITS = dict(CT=431, TA=268, LCA=268)
 POOL = dict(n=100, RR=30.0, RP=100.0, RCT=3.0, g=1.0, MFR=8.0, PFR1=30.0, PFRD=5.0, cv=0.2)
 TL = dict(CT=0.093, TA=0.032, LCA=0.032)
+# Titze (1996) modified Kelvin fibre model, canine TA constants as tabulated by Hunter, Titze & Alipour
+# (2004, JASA 115:1747, Tables II-III): activation time t_i = 0.01 + 0.05 eps s (eq. 21), series time
+# constant t_s = 0.044 s (eq. 22; parallel t_p = 0.050 s acts on strain rate, not on activation).
+# Driven by a unit impulse per spike, the cascade t_i -> t_s peaks at ~19 ms: the measured TA twitch
+# (22-32 ms, Alipour-Haghighi et al. 1987) follows from the same constants, so the pool uses this
+# cascade as its twitch instead of Fuglevand's limb-muscle spread (RCT = 3 would put the strongest TA
+# units at ~11 ms, faster than any measured TA twitch).
+# LCA: twitch 29 ms (canine, Alipour et al. 2005), close to TA -> TA constants.
+# CT: no Kelvin constants published here; both time constants scaled by the in-vivo posture response
+# ratio CT/TA = 100.8/34.5 ms (Vahabzadeh-Hagh et al. 2019). Matched, not measured.
+KELVIN = dict(TA=(0.010, 0.044), LCA=(0.010, 0.044), CT=(0.010 * 2.92, 0.044 * 2.92))
+
+
+def _lowpass(x, tau, fs):
+    """t dy/dt + y = x, exact for piecewise-constant input"""
+    from scipy.signal import lfilter
+    a = np.exp(-1.0 / (tau * fs))
+    return lfilter([1 - a], [1, -a], x)
 
 
 class Pool:
     def __init__(self, muscle, seed=0, p=POOL):
-        self.p = p; n = p['n']; i = np.arange(1, n + 1)
+        p = dict(p, n=NUNITS.get(muscle, p['n']))
+        self.muscle = muscle; self.p = p; n = p['n']; i = np.arange(1, n + 1)
         self.rte = np.exp(np.log(p['RR']) * i / n)
         self.P = np.exp(np.log(p['RP']) * i / n)
         c = np.log(p['RP']) / np.log(p['RCT'])
@@ -54,7 +77,7 @@ class Pool:
         return np.where(E >= self.rte, fr, 0.0)
 
     def mean_force(self, E):
-        return float(np.sum(self.P * self.T * np.e * self.rates(E)))      # twitch area = P T e
+        return float(np.sum(self.P * self.rates(E)))                     # unit-area twitches
 
     def excitation(self, a):
         return np.interp(np.clip(a, 0, 1) * self.Fmax, self.F_tab, self.E_tab)
@@ -65,25 +88,23 @@ class Pool:
         lead = int(0.5 * fs)                                                # settle the pool first
         a_target = np.concatenate([np.full(lead, a_target[0]), a_target]); N = len(a_target)
         E = self.excitation(a_target)
-        F = np.zeros(N); Fm = np.zeros(N)
-        L = int(8 * TL['CT'] * fs) + 1; tt = np.arange(L) / fs
+        drive = np.zeros(N); Fm = np.zeros(N)
         for k in range(self.p['n']):
             fr = self.p['g'] * (E - self.rte[k]) + self.p['MFR']
             fr = np.where(E >= self.rte[k], np.minimum(fr, self.pfr[k]), 0.0)
             if fr.max() <= 0:
                 continue
-            spikes = np.zeros(N)
             t = self.rng.uniform(0, 1.0 / max(fr.max(), 1.0))              # random phase
             while t < N / fs:
                 j = int(t * fs)
                 r = fr[j]
                 if r <= 0:
                     t += 0.005; continue
-                spikes[j] += 1.0
+                drive[j] += self.P[k] * fs                                  # unit-area impulse, weight P_i
                 t += max(1e-3, self.rng.normal(1.0 / r, self.p['cv'] / r))
-            tw = self.P[k] * tt / self.T[k] * np.exp(1 - tt / self.T[k])
-            F += np.convolve(spikes, tw)[:N]
-            Fm += self.P[k] * self.T[k] * np.e * fr
+            Fm += self.P[k] * fr
+        ti, ts = KELVIN[self.muscle]
+        F = _lowpass(_lowpass(drive, ti, fs), ts, fs)                     # eq. 21 then eq. 22 (isometric)
         Fm = np.maximum(Fm, 1e-12)
         ratio = np.where(Fm > 1e-9, F / Fm, 1.0)
         return (a_target * ratio)[lead:]

@@ -286,3 +286,29 @@ Code: `phys_glottis.py` (`ts_rules`, `simulate_bcm`), `s2b_tests.py` → `render
 **Needed:** Hunter, Titze & Alipour 2004 (PMC1550351) and Titze & Hunter 2007 (PMC6371396) — PMC is behind a captcha from here — or Titze 2006, *The Myoelastic Aerodynamic Theory of Phonation*.
 
 `mu_pool.py` now carries the measured rates. The preview in `renders/` was made with the old rates.
+
+### S2b, step 4 (2026-11-01): tissue twitch and real motor-unit counts
+
+The user supplied Hunter, Titze & Alipour 2004 and Titze & Hunter 2007.
+
+**Twitch:**
+- Titze's (1996) modified Kelvin fibre model, canine TA constants (Hunter 2004 Tables II–III): activation time 0.01 + 0.05ε s, series time constant 0.044 s (parallel 0.050 s acts on strain rate).
+- Driven by an impulse per spike, the cascade peaks at 19 ms, close to the measured TA twitch of 22–32 ms. So it replaces Fuglevand's limb-muscle twitch spread, whose RCT = 3 had put the strongest TA units at ~11 ms — faster than any measured TA twitch. Those fast units made most of the ripple.
+- LCA uses the TA constants (twitch 29 ms). CT is scaled ×2.92 (posture-time ratio).
+
+**Unit counts** (Santo Neto & Marques 2008):
+- Human intrinsic laryngeal muscles have 268 (IA) to 431 (CT) motor units; TA has the smallest units.
+- CT = 431; TA and LCA = 268 (lower bound, pending their own counts).
+
+`renders/s2b_preview2.mp3` (same score as s2b_preview):
+
+| Measure | VocalSet male straight long tones | s2b_preview (old) | **s2b_preview2** |
+|---|---|---|---|
+| jitter | 0.23–0.30 % | 0.29 % | **0.24 %** |
+| shimmer | 1.2–2.4 % (excerpts 2.4–3.7) | 3.8 % | **2.8 %** (slightly high) |
+| HNR | 25.5–29.4 dB | 24.2 | **27.0** |
+| fine pitch > 12 Hz | 1.55–2.3 cents | 1.4 | 2.7 (slightly high) |
+| drift < 3 Hz | 7.8–13.3 cents | 9.0 | 13.2 |
+| harmonic flicker 0–1k / 1–2k / 2–4k | 0.15–0.28 / 0.43–0.60 / 0.61–0.85 dB | 0.05 / 0.16 / 0.31 | **0.13 / 0.31 / 0.58** (near the low end) |
+| residual coherence | ~0.05 | 0.5–0.7 | 0.33–0.86 (still too coherent → aspiration noise) |
+| bands 1–2k / 2–5k / 5–10k re 0–1k | −7.7 / −13.6 / −32.5 dB | −2.5 / −16.7 / −35.4 | −2.6 / −16.6 / −35.3 |
