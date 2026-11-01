@@ -247,6 +247,7 @@ def to44(x):
 #   eps1 -0.5 (all), eps2 -0.35/0/-0.05, sig0 5000/4000/10000, sig2 300000/13930/15000, C 4.4/17/6.5.
 # Prephonatory adduction and convergence rules (Titze & Story 2002 as reported by Avanzini & Maratea 2006):
 #   x02 = 0.25 L0 (1 - 2 aLC),  x01 = x02 + T (0.05 - 0.15 aTA). Can be overridden directly.
+TS_SIGAM = 1.05e6; TS_DLO = 0.2; TS_DMO = 0.4; TS_DCO = 0.2
 TS = dict(G=0.2, R=3.0, H=0.2, sigam=1.05e6, mub=5000.0, muc=5000.0, rho=1.04,
           L0=1.6, T0=0.3, Dmo=0.4, Dlo=0.2, Dco=0.2, zeta=(0.1, 0.6, 0.1))
 
@@ -292,8 +293,25 @@ def ts_rules(act, ata, alc, x0=None, p=TS):
         x01 = x02 + T * (0.05 - 0.15 * ata)
     else:
         x01 = np.broadcast_to(x0[0], eps.shape) * 1.0; x02 = np.broadcast_to(x0[1], eps.shape) * 1.0
-    cols = [m1, m2, M, k1, k2, K, kc, b1, b2, bB, L, T, zn, x01, x02, eps]
+    kshb = 2 * p['mub'] * area / Db
+    cols = [m1, m2, M, k1, k2, K, kc, b1, b2, bB, L, T, zn, x01, x02, eps, Dc, Db, ata, ksh, kshb, a]
     return np.stack([np.broadcast_to(c, eps.shape) for c in cols], -1).astype(float)
+
+
+@njit(cache=True)
+def _fibre_stress(eps, ata, Dc, Db):
+    """same published curves as _passive_stress / ts_rules, scalar, for the dynamic strain"""
+    e1 = -0.5
+    d = eps + 0.35
+    smuc = 10000.0 * (eps - e1) + (300000.0 * (np.exp(4.4 * d) - 1 - 4.4 * d) if d > 0 else 0.0)
+    d = eps
+    slig = 8000.0 * (eps - e1) + (13930.0 * (np.exp(17.0 * d) - 1 - 17.0 * d) if d > 0 else 0.0)
+    d = eps + 0.05
+    smus = 20000.0 * (eps - e1) + (15000.0 * (np.exp(6.5 * d) - 1 - 6.5 * d) if d > 0 else 0.0)
+    sigm = ata * TS_SIGAM * max(0.0, 1 - 1.07 * (eps - 0.4) ** 2) + smus
+    sigb = (0.5 * slig * TS_DLO + sigm * TS_DMO) / Db
+    sigc = (smuc * TS_DCO + 0.5 * slig * TS_DLO) / Dc
+    return sigc, sigb
 
 
 @njit(cache=True)
@@ -347,7 +365,7 @@ def _eom(y, f1, f2, pr):
 
 
 @njit(cache=True)
-def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk=1.0, rec_every=1):
+def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk=1.0, dyn=1.0, tri=0.0, rec_every=1):
     """S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
     Returns out, Ug, Ag, Psub, x1, x2 (absolute half-widths, cm)."""
     dt = 1.0 / FS_INT
@@ -382,7 +400,20 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     for t in range(n):
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
-        xi1 = pr[13] + y[0]; xi2 = pr[14] + y[1]
+        if tri > 0.0:
+            # triangular glottis (Birkholz 2011; TBCM of Galindo 2017 / Alzamendi 2022 eqs. 7a-b): the rest
+            # half-width is x0 at the vocal process and 0 at the anterior commissure, so closure zips
+            # from the front; areas, contact fractions and mean penetration from _fold_geom
+            ar1, al1, pn1 = _fold_geom(y[0], pr[13], L)
+            ar2, al2, pn2 = _fold_geom(y[1], pr[14], L)
+            xi1 = ar1 / (2 * L); xi2 = ar2 / (2 * L)               # area-equivalent half-widths
+            if ar1 <= 0.0:
+                xi1 = -pn1
+            if ar2 <= 0.0:
+                xi2 = -pn2
+        else:
+            xi1 = pr[13] + y[0]; xi2 = pr[14] + y[1]
+            al1 = 0.0; al2 = 0.0; pn1 = 0.0; pn2 = 0.0
         ga = max(0.0, min(2 * L * xi1, 2 * L * xi2))
         for b in range(nb):
             l = bl[b]; r = br[b]
@@ -421,15 +452,34 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
                 k0b = Lb[b] / dt - Rb[b] / 2.0
                 U[b] = (U[b] * k0b + P[l] - P[r]) / k1b
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
+        if dyn > 0.0:
+            # dynamic strain: a fold displaced sideways in its first string mode (half-sine along its
+            # length) is longer by pi^2 w^2 / (4 L): eps_dyn = pi^2/4 (w/L)^2, for the cover (nodal-point
+            # displacement) and the body. The published stress-strain curves then give the tension of the
+            # stretched tissue and the string stiffness terms of eqs. (44), (45), (49) are recomputed.
+            aa = pr[21]
+            wc = (1 - aa) * y[0] + aa * y[1]
+            ec = pr[15] + dyn * 2.4674 * (wc / L) ** 2
+            eb = pr[15] + dyn * 2.4674 * (y[2] / L) ** 2
+            sgc, _ = _fibre_stress(ec, pr[18], pr[16], pr[17])
+            _, sgb = _fibre_stress(eb, pr[18], pr[16], pr[17])
+            pr = pr.copy()
+            kk = pr[19] + 9.8696 * sgc * (pr[16] / L) * T
+            pr[3] = kk * aa; pr[4] = kk * (1 - aa)
+            pr[5] = pr[20] + 9.8696 * sgb * pr[17] * T / L
         f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
         # collision (Ishizaka & Flanagan 1972 convention, also used by Birkholz 2011): when a cover mass
         # crosses the midline an extra spring of 3 k_i pushes back, and its damping ratio rises by 1.0
         cz1 = 0.0; cz2 = 0.0
         if colk > 0.0:
-            if xi1 < 0.0:
-                f1 += -colk * 3.0 * pr[3] * xi1; cz1 = 1.0
-            if xi2 < 0.0:
-                f2 += -colk * 3.0 * pr[4] * xi2; cz2 = 1.0
+            if tri > 0.0:
+                f1 += colk * 3.0 * pr[3] * pn1; cz1 = al1
+                f2 += colk * 3.0 * pr[4] * pn2; cz2 = al2
+            else:
+                if xi1 < 0.0:
+                    f1 += -colk * 3.0 * pr[3] * xi1; cz1 = 1.0
+                if xi2 < 0.0:
+                    f2 += -colk * 3.0 * pr[4] * xi2; cz2 = 1.0
         if cz1 > 0.0 or cz2 > 0.0:
             pr = pr.copy()
             pr[7] += cz1 * 2.0 * np.sqrt(pr[0] * pr[3]); pr[8] += cz2 * 2.0 * np.sqrt(pr[1] * pr[4])
@@ -458,11 +508,15 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     return out, Ugr, Agr, Psr, x1r, x2r
 
 
-def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, x0=None, ach=0.0, cdec=16, colk=1.0, rec_every=1):
+def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, x0=None, ach=0.0, cdec=16, colk=1.0, dyn=1.0, tri=0.0, rec_every=1):
     n = int(dur * FS_INT); nc = n // cdec + 1
     f = lambda v, m: np.broadcast_to(np.asarray(v, float), (m,)).copy() if np.ndim(v) == 0 else np.asarray(v, float)
-    ctl = lambda v: f(v, nc) if np.ndim(v) == 0 else np.asarray(v, float)[::cdec][:nc]
+    def ctl(v):                       # scalars, per-sample arrays, or arrays already at the control rate
+        if np.ndim(v) == 0:
+            return f(v, nc)
+        v = np.asarray(v, float)
+        return v[:nc] if len(v) <= nc + 1 else v[::cdec][:nc]
     prm = ts_rules(ctl(act), ctl(ata), ctl(alc), x0)
     return simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                         arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
-                        f(Pl, n), prm, cdec, f(ach, n), colk, rec_every)
+                        f(Pl, n), prm, cdec, f(ach, n), colk, dyn, tri, rec_every)

@@ -216,3 +216,44 @@ Code: `phys_glottis.py` (`ts_rules`, `simulate_bcm`), `s2b_tests.py` → `render
 **Next:**
 - Feed the dynamic strain of the bowing fold (geometric elongation ≈ (8/3)(x/L)²) into the same published stress-strain curves at every step.
 - Revisit adduction from posture (arXiv 2108.01115 arytenoid kinematics, already read).
+
+### S2b, step 2 (2026-11-01): bowing strain, triangular glottis, neural ripple
+
+**Dynamic strain:**
+- A fold bowed sideways in its first string mode is longer by π²w²/(4L).
+- That strain goes through the same published stress-strain curves, and the string stiffness terms are recomputed every step.
+- Effect: F0 vs P_sub goes from −0.4 to +0.4 Hz/cmH₂O. It now rises, at the low edge of 0.5–6. Amplitude still grows ~linearly.
+
+**Triangular glottis** (Birkholz 2011; TBCM areas, Alzamendi 2022 eqs. 7a–b — the same geometry):
+- Closure zips from the front instead of the whole rectangular slit closing at once.
+- Collision acts on the mean penetration, with the IF72 3k convention.
+- Forces use the Titze 2002 formulas on area-equivalent half-widths. This is an approximation; Galindo 2017's appendix is unread.
+- On the MRI /a/ at 7 cmH₂O, with vocal-process half-widths 0.04/0.03 cm:
+  - MFDR 2.9e6 → 1.1e6 cm³/s²;
+  - tilt −4.6 → −18 dB;
+  - brightness now rises with pressure (−20 → −17 dB over 5–10 cmH₂O).
+
+**Neural ripple** (`mu_pool.py`):
+- Titze 1991's motor-unit model, in the Fuglevand 1993 pool form, for CT/TA/LCA (100 units each).
+- Twitch contraction times: TA 32 ms (Alipour-Haghighi 1987), LCA 32 ms, CT 93 ms (scaled from posture response times, Vahabzadeh-Hagh 2019).
+- Firing rates 30–60 Hz (laryngeal single units). This is a matched choice, not a measured pool constant.
+- ISI CV 0.2.
+- Activation CV: CT ~1–1.4 %, TA/LCA ~3.5 %.
+
+**Preview** `renders/s2b_preview.mp3` (with ripple) vs `s2b_preview_steady.mp3` (no ripple), MRI /a/, VocalSet-like swells:
+
+| Measure | VocalSet male long tones, straight (quartiles) | with ripple | no ripple |
+|---|---|---|---|
+| jitter (Praat, %) | 0.23–0.30 | **0.29** | 0.10 |
+| shimmer (%) | 1.2–2.4 (excerpts 2.4–3.7) | 3.8 (high) | 0.8 |
+| HNR (dB) | 25.5–29.4 | 24.2 | 51.7 |
+| fine pitch movement > 12 Hz (cents) | 1.55–2.3 | **1.4** | 0.3 |
+| drift < 3 Hz (cents) | 7.8–13.3 | 9.0 | 8.4 |
+| harmonic flicker 0–1k / 1–2k / 2–4k (dB) | 0.15–0.28 / 0.43–0.60 / 0.61–0.85 | 0.05 / 0.16 / 0.31 (3–5× low) | ~0.03–0.06 |
+| residual coherence across harmonics | ~0.05 (independent) | 0.5–0.7 (moves together) | ~1.0 |
+| band levels re 0–1 kHz: 1–2k / 2–5k / 5–10k (dB) | −7.7 / −13.6 / −32.5 (5–10k range −40…−26) | −2.5 / −16.7 / −35.4 | same |
+
+**Reading:**
+- Pitch micro-movement and jitter now come from the muscles and sit inside the VocalSet range.
+- Harmonic flicker is still too small and too coherent: one source moves the whole spectrum together, while in real voices each harmonic flickers independently.
+- The documented missing source is turbulent flow noise at the glottis (aspiration) — next.
