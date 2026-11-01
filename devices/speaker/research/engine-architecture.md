@@ -729,3 +729,25 @@ Harmonic-vs-gap contrast is also ~2× VocalSet in these bands (harmonics too cle
 **Ours** (`prototype/s2_collision_speed.py`, the paper's method: closing rate of the glottal area at the fastest contact growth over the peak closing rate; CT 0.3, TA 0.27, 7 cmH₂O, ~88 dB at 30 cm): sectioned fold 0.48 (hard contact) / 0.45 (soft). One-shape fold −0.02 (the area is already shut when contact grows fastest). A per-point measure (a mid-fold mass's velocity at its midline crossing) gives 1.0, but that is not what the paper measured. Peak closing speeds 0.76–1.09 m/s, in range.
 
 **Reading:** at this loudness, ~0.45 lies inside the measured spread, so closure speed is not shown to be the defect. The soft-contact renders are already ~8 dB too bright at 2–3 kHz, i.e. the excess is a broad tilt above ~2 kHz relative to the strongest harmonic, not a narrow closure artefact.
+
+### S2n (2026-11-01): the kazoo is mostly the source
+
+**Method:** separate source from tract. (1) Our glottal flow derivative vs an LF pulse (Fant 1995, Rd regressions; `tube_engine.lf_params`) with the same Rd (Rd = U_ac·F0 / (0.11·MFDR), mask-filtered; human example from S2h: 1.13). (2) The flow the glottal opening alone would pass, A_g·√(2P/ρ), with no tract feedback. (3) An LF source through our sung /a/ tract (S1 transfer function), vs VocalSet. Scripts: `prototype/s2_source_check.py`, `prototype/s2_lf_through_tract.py`.
+
+**Results** (CT 0.3, 7 cmH₂O; bands dB re strongest harmonic below 1 kHz):
+
+| band | 2–3k | 4–5.2k | 5.2–6.6k | 9–11k | 11–13k |
+|---|---|---|---|---|---|
+| LF, same Rd (0.78), flow derivative | −30 | −42 | −46 | −55 | −58 |
+| ours, opening alone | −24 | −30 | −32 | −43 | −49 |
+| ours, actual glottal flow | −15 | −19 | −20 | −29 | −33 |
+| LF through our tract (radiated) | −20…−25 | −34…−43 | −58…−60 | −46…−51 | −48…−51 |
+| VocalSet male /a/ | −17 | −44 | −50 | −54 | −58 |
+| our render s2l_aa_plain | −12 | −27 | −40 | −33 | −36 |
+
+- With an LF source our tract lands near VocalSet: too dull at 3–4 and 5–9 kHz, 6–9 dB too bright at 9–13 kHz (piriform peaks, 1D limit: S5).
+- Our own source is 12–20 dB brighter than that across 4–13 kHz. Of the excess, roughly 9–13 dB is already in the glottal opening (closure sharper than LF's return phase), and 10–15 dB more comes from the tract's acoustic feedback on the glottal flow (interaction ripple at all tract resonances, with the narrow MRI epilarynx).
+- Finer fold sections (24, 48) change nothing: it is not the section count.
+- Caveat: LF's spectrum above ~4–5 kHz is an extrapolation of inverse-filtered data, and LF-through-tract is too dull at 5–9 kHz, so the real source lies between LF and ours there.
+
+**Next decision (source physics):** (a) is our interaction (glottal flow ripple) stronger than measured? Compare with published glottal-flow ripple / interaction measurements, and check the glottis–epilarynx junction (pressure recovery, inertance). (b) the closing phase lacks LF's return phase: what in real folds makes it (vertical contact spread from the lower margin, rounded medial surface, mucosal wave), and add it from published geometry.
