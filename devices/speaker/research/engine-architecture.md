@@ -557,3 +557,28 @@ The top band now grows with loudness as in real singers. What remains is 3–4.5
 - The spikes vanish at constant breath pressure, i.e. when the pressure drop toward the louder /o/ (P 7 → 4.9 cmH₂O) does not coincide with the crossing.
 - Instability at F1–harmonic crossings is documented (Titze 2008). Its strength here, together with /i/ singing 12–18 % lower than /a/ at equal CT (real voices +4–5 %), suggests the coupling is stronger than in real voices.
 - Real singers manage F1 against the harmonics with the jaw, tongue and lips (formant tuning). That belongs in the articulator controls, the next build.
+
+### S3e (2026-11-01): /i/ fixed at the source — the 1996 MRI /i/ was a near-fricative
+
+**Finding:** /i/ was 20–23 dB weaker than /a/ at equal CT and lung pressure, with half the glottal flow (mean 132 vs 262 cm³/s). The cause was the shape itself: the 1996 /i/ palatal constriction is 0.094 cm². At a sung flow of ~250 cm³/s that channel drops ~2–3 cmH₂O, which a real sung vowel does not. Controller patches (more pressure for /i/) could only trade this for pitch errors (−70 c) and spikes.
+
+**Evidence:**
+- Ten VocalSet male singers (straight scales, F0 140–200 Hz) sing /e i o u/ within a few dB of /a/ (medians: e +0.3, i −0.7, o +0.1, u +2.3 dB).
+- The same speaker re-imaged in 2002 (Story 2008, JASA 123:327) has a 0.35 cm² /i/ constriction. Data from the Zañartu/Alzamendi TBCM code (`getMaleVocalTract_Story2008.m`), spot-checked against the paper's Table I.
+
+**Change** (`vt_model.py`):
+- The substrate PCA now uses both sessions (21 shapes; two modes 86 %).
+- Each sung vowel uses the session whose formants are closer to the singers' (Praat, F0 100–165 Hz): /a/ from 1996 (633/1063 vs real 650/1060 Hz); /e/ (2002 /e/), /i/, /o/, /u/ from 2002.
+- `sung(name)` returns the vowel with the singer's lower tract.
+- Bug fixed: the pitch-map cache was keyed by vowel name, so a changed shape reused a stale map. It is now keyed by a hash of the area function.
+- The phrase uses one grid at the vowels' mean length. Per-vowel length (lip protrusion, larynx height) needs a moving grid and comes with the articulator controls.
+
+**Result:**
+- At equal CT and P: /i/ flow 256 vs 258 cm³/s (was 132); level −12 dB (was −23); pitch −3.6 % vs /a/ (was −14 %).
+- `s3f_vowels`: a / e / i / o / u at +5 / −8 / −1 / −2 / −5 cents; levels 45 / 44 / 39 / 49 / 39 dB; snap 3.69 (VocalSet 2.3–5.2).
+- `s3f_aa`: +2 / +1 / 0 cents, snap 3.98, no spikes.
+
+**Open:**
+- One ~80 ms +1 semitone blip at i→o, where F1 crosses 2·F0 (marginal HF spike).
+- Raw /i/, /u/ output is still 12–15 dB below /a/ at equal effort (singers ~0 dB). The loudness plan covers 6 dB of it.
+- Intrinsic pitch is still slightly reversed. The real +4–5 % is largely physiological (tongue/hyoid pull on the larynx), so it belongs in the articulator coupling.
