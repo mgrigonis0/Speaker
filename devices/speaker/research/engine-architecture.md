@@ -991,3 +991,14 @@ Remaining: a ~10–11× burst at 2.91 s (also in 0.5), coinciding with the relea
 - **Fix (physics kept, made continuous):** `simulate_bcm_chunk(..., dV0, dV1, S_end)` ramps the wall flow per section from its value at the chunk's start edge to its end edge, and the perimeter (wall losses) from S to S_end; `sing` computes the edge wall velocities as central differences of the per-chunk area trajectory (`a_all`, `v_edge`). Glottal entry/exit areas now follow the moving tract per sample (no measurable effect).
 - **Check:** same-pitch change HNR 20.7, 100 Hz −63 dB (= wall flow off); the source stays regular through the change (cycle-to-cycle AC 1.2 %, MFDR 1.3 % vs 0.3 / 0.9 % in the note; `prototype/s2z_change_source.py`). A perfectly periodic LF source through the same kind of formant move gives Praat HNR 23.2 in the change window (steady 124), so the remaining HNR dip is the measure itself during any formant transition.
 - **Phrase** (`renders/s2z_wall_mid.mp3`, `s2z_wall_loud.mp3`, `s2z_wall.json`): 100 Hz at the four changes −62 / −65 / −67 / −65 dB (was −46 / −42 / −51 / −63; in-note −66…−76); **no >6 kHz click events at 5.7 or 10** (the 0.92 s and 2.91 s bursts were the same steps); snap max 7.5 / 6.3 (was 11.4 / 6.2), p99 6.6 / 5.3 (≤ 5.2 still not met); cents 10, −1, 0, 12, 7 / −4, 0, −4, 8, −1 (unchanged).
+
+## S2 closed (2026-11-02, user decision after listening to s2z_wall)
+
+**Passing:** onset threshold 3.9 cmH₂O (offset 1.8); F0 +3.2 Hz/cmH₂O; contact quotient 0.32–0.41; NAQ on the singers' curve (S2w/S2x, IAIF-validated); high-band brightening 0.24 dB/dB (VocalSet 0.26; kazoo gone); tuning ±12 cents in the vowel phrase; held notes jitter 0.2–0.4 %, shimmer ~1 %; no click events, no note-change pops, no vowel-change buzz at 5.7 and 10 cmH₂O.
+
+**Left open (carried, not blocking):**
+- Snap p99 6.6 / 5.3 at 5.7 / 10 cmH₂O vs ≤ 5.2 (no isolated events; sustained >6 kHz closure energy).
+- Mean flow 223–345 mL/s from 3 to 10 cmH₂O, 467 at 13 (normal range 60–340; singers' flows unchecked); SPL +7 dB per doubling of excess pressure (singers 8–9).
+- Pitch jump CT 0.7 → 0.85 (189 → 340 Hz), no breathy regime with the MRI epilarynx, firm folds TA ≥ 0.4 lock up.
+- Onset rise 50–70 ms (VocalSet p10 51 ms).
+- The /a/ 1–2 kHz colour is a tract item (S1 bandwidths), next.
