@@ -461,3 +461,33 @@ So the level is far too low to fill the spectrum.
 | Crest factor | – | 7.1 dB | 7.09 dB |
 
 The top band now grows with loudness as in real singers. What remains is 3–4.5 kHz growth and level, and the 1–1.5 kHz excess — both in the tract's frequency region (S3/S5).
+
+### S2g / S3a (2026-11-01): clicks, kazoo, first articulator tier
+
+**User on s2g:** still kazoo-ey; clicks at each note change. Asked that the next step be included in the build.
+
+**Clicks — fixed.** Pressure, CT and the posterior gap all switched in one 10 ms block at note changes. Now each cross-fades over 70 ms (trained singers execute pitch intervals in ~60–70 ms). The high-frequency spike at a note change dropped from 29× to under 6× the median, with tuning unchanged.
+
+**Kazoo — measured, not yet solved.**
+- Formant frequencies match VocalSet male /a/ (LPC medians F1/F2/F3 650/1037/2623 Hz; engine 643–789 / 1044 / 2493).
+- Peak heights over H1 do not. VocalSet A1 15.6 dB (IQR 12.2–17.4), A2 5.7 (1.3–7.1). Engine s3a: A1 7.7, A2 10.2.
+- So F1 is weak and F2 strong and sharp: a nasal/kazoo signature.
+- Documented causes:
+  - a short contact phase (0.26 vs M1 0.4–0.6), so the open glottis damps F1;
+  - F2 bandwidths too narrow (S1 open item: 22–35 vs 50–90 Hz).
+- A TA/LCA sweep moves CQ to 0.43 at TA 0.4 / LCA–IA 0.6. Single-F0 A1/A2 are too sensitive to harmonic alignment (±5 dB) to tune on, so they were not used to pick settings.
+
+**S3 tier 1 — vowel substrate** (`vt_model.py`):
+- Mean diameter plus 2 PCA modes rebuilt from the 10 MRI vowels of Story, Titze & Hoffman 1996 (Story & Titze 1998 method; 2 modes explain 88 %).
+- Singer's lower tract (Mainka et al. 2015, 13 male classical singers): larynx −8 mm, hypopharynx +21.9 % area, epilarynx unchanged.
+- On /a/ this alone moves F3/F4 from 2651/3085 to 2460/2910 Hz: the singer's-formant clustering emerges.
+- Render: `renders/s3a_singer_aa.mp3`. Bands vs VocalSet: 2–3 kHz −16.6 (in range); 3–4 kHz −34.9, now below the IQR (energy moved into the 2–3 kHz cluster); 1–1.5 kHz −6.2 (still 8 dB high).
+
+**S3 next step, built** — moving tract (`singer.sing` with (midi, dur, vowel) notes):
+- The area function is interpolated per 10 ms chunk with 120 ms vowel-to-vowel movement.
+- The pitch map and feed-forward are computed per vowel.
+- Breath pressure equalises loudness only within ±30 % (close vowels are intrinsically quieter).
+- `renders/s3b_vowels.mp3` (a–e–i–o–u):
+  - a, e, o, u sing within 12 cents;
+  - **/i/ fails:** −223 cents, 16 % unvoiced, high-frequency bursts at its transitions.
+  - /i/ is the vowel with F1 lowest and nearest to F0 harmonics and the narrowest oral constriction. That points at the F0–F1 interaction regime (Titze 2008 instabilities) or at the per-chunk area update.

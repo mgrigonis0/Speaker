@@ -50,6 +50,13 @@ def smooth_steps(x, width):
     return np.convolve(np.pad(x, k, mode='edge'), w, 'same')[k:-k]
 arr, keys = G.build(G.STORY96_AA, G.STORY96_LEN)
 NS, NB = len(arr['A']), len(arr['bl'])
+TRACT_ID = 'story96_aa'
+
+
+def set_tract(A, L, tract_id):
+    """use another area function (glottis -> lips, cm^2) of length L (cm)"""
+    global arr, keys, NS, NB, TRACT_ID
+    arr, keys = G.build(A, L); NS, NB = len(arr['A']), len(arr['bl']); TRACT_ID = tract_id
 
 
 def f0_of(ug, fs=FS):
@@ -86,7 +93,7 @@ def rules(act_ct, ata, alc):
 
 
 def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.6, 13), cache=os.path.join(HERE, 'out', 'pitch_map.json')):
-    key = f'{P_cm}_{ATA}_{ALC}_{X0}' + (f'_posture{sorted(POSTURE.items())}_slices' if USE_POSTURE else '')
+    key = f'{TRACT_ID}_{P_cm}_{ATA}_{ALC}_{X0}' + (f'_posture{sorted(POSTURE.items())}_slices' if USE_POSTURE else '')
     data = json.load(open(cache)) if os.path.exists(cache) else {}
     if key in data:
         a, f = np.array(data[key]['act']), np.array(data[key]['f0'])
@@ -150,18 +157,40 @@ def act_at_pressure(f_target, P_cm, amap, fmap, iters=3):
     return a1
 
 
+VOWEL_TRANS = 0.12   # s, vowel-to-vowel movement (CV transitions 25-48 ms are faster; vowel glides ~100-150 ms)
+
+
 def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True, loudness=True, compensate=True):
-    """notes: list of (midi, seconds). Returns 44.1 kHz audio and a log dict."""
+    """notes: list of (midi, seconds) or (midi, seconds, vowel). With vowels, the tract follows the vowel
+    sequence (vt_model, singer's lower tract), moving between vowels over VOWEL_TRANS.
+    Returns 44.1 kHz audio and a log dict."""
+    vowels = [n[2] if len(n) > 2 else None for n in notes]
+    notes = [(n[0], n[1]) for n in notes]
+    tract_areas = None
+    if any(v is not None for v in vowels):
+        import vt_model as V
+        shapes = {v: V.singer(V.vowel(v)) for v in set(vowels) if v is not None}
+        Lsing = list(shapes.values())[0][1]
+        set_tract(shapes[vowels[0]][0], Lsing, 'singer_' + vowels[0])
+        tract_areas = [shapes[v][0] for v in vowels]
     amap, fmap = pitch_map(P0)
     # feed-forward loudness: the pressure each note needs for the same level as the first note
     Pn = [P0] * len(notes); Pwant = list(Pn); Lcap = 0.0
     if loudness:
-        lv = [level_at(act_for(midi_hz(m), amap, fmap), P0) for m, d in notes]
+        lv = []
+        for k, (m, d) in enumerate(notes):
+            if tract_areas is not None:
+                set_tract(tract_areas[k], Lsing, 'singer_' + vowels[k])
+            lv.append(level_at(act_for(midi_hz(m), amap, fmap), P0))
         Pn = [P0 * 2 ** ((lv[0] - l) / SPL_PER_DOUBLING) for l in lv]; Pwant = list(Pn)
-        # low notes cannot be as loud as higher ones (voice range profile): cap the pressure so that the
+        # close vowels are intrinsically quieter (intrinsic vowel intensity; Lehiste & Peterson 1959) and
+        # singers do not double their breath pressure to hide it: equalise only within +-30 % of P0
+        Pn = [float(np.clip(p, 0.7 * P0, 1.3 * P0)) for p in Pn]        # low notes cannot be as loud as higher ones (voice range profile): cap the pressure so that the
         # note's pitch stays reachable with CT >= CT_MARGIN at the swell peak (x1.15) plus loop headroom
         for k, (m, d) in enumerate(notes):
             ftar = midi_hz(m)
+            if tract_areas is not None:
+                set_tract(tract_areas[k], Lsing, 'singer_' + vowels[k])
             while Pn[k] > 3.0 and f0_at(CT_MARGIN, Pn[k] * 1.25) > ftar:
                 Pn[k] *= 0.9
     alpha = np.log(0.5) / np.log(0.7)
@@ -180,7 +209,13 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     nchunk = N // CH
     tgt_c = tgt[::CH][:nchunk]
     if loudness:
-        note_act = [act_at_pressure(midi_hz(m), Pn[k], amap, fmap) for k, (m, d) in enumerate(notes)]
+        note_act = []
+        for k, (m, d) in enumerate(notes):
+            if tract_areas is not None:
+                set_tract(tract_areas[k], Lsing, 'singer_' + vowels[k])
+            note_act.append(act_at_pressure(midi_hz(m), Pn[k], amap, fmap))
+        if tract_areas is not None:
+            set_tract(tract_areas[0], Lsing, 'singer_' + vowels[0])
         bounds = np.cumsum([0] + [int(d * FS) for m, d in notes])[:-1] // CH
         ff = np.zeros(nchunk)
         for k in range(len(notes)):
@@ -204,6 +239,14 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     ldly = int(L_DELAY * 100); cl = 0.0; lev = np.full(nchunk, np.nan); Lref = None
     lplan_c = lplan[::CH][:nchunk]; pnom_c = pnom[::CH][:nchunk]
     starts = set((np.cumsum([0] + [int(d * FS) for m, d in notes])[:-1] // CH).tolist())
+    if tract_areas is not None:
+        idx = np.zeros(nchunk, int); b = sorted(starts)
+        for k, b0 in enumerate(b):
+            idx[b0:] = k
+        traj = np.array([tract_areas[k] for k in idx])                     # (nchunk, nsec) stepped
+        traj = np.stack([smooth_steps(traj[:, j], VOWEL_TRANS * 100) for j in range(traj.shape[1])], 1)
+        import phys_tract as PT
+        tract_sec = keys['tract']
     for i in range(nchunk):
         if i in starts:
             c = 0.0          # each note starts from its own learned CT setting; the reflex corrects within it
@@ -237,6 +280,10 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         a_cmd = max(0.0, ff[i] + c + comp); cmd[i] = a_cmd; corr[i] = c
         r0 = i * CH // CD; r1 = r0 + CH // CD + 1
         prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1])
+        if tract_areas is not None:
+            a_now, _ = PT.resample_area(traj[i], Lsing)
+            arr['A'][tract_sec] = a_now
+            arr['S'][tract_sec] = PT.perimeter(a_now)
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
@@ -259,6 +306,6 @@ SCORE = [(50, 1.6), (52, 1.6), (48, 2.4)]        # D3, E3, C3
 
 
 if __name__ == '__main__':
-    a, f = pitch_map(); print('pitch map', [(round(x, 2), round(v, 1)) for x, v in zip(a, f)])
-    y, log = sing(SCORE); save(y, 's2h_singer.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
+    y, log = sing([(50, 1.0, 'aa'), (52, 1.0, 'eh'), (53, 1.0, 'ii'), (52, 1.0, 'oo'), (50, 1.6, 'uu')])
+    save(y, 's3b_vowels.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
     print('ok')
