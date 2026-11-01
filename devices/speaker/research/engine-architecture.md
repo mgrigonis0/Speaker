@@ -751,3 +751,16 @@ Harmonic-vs-gap contrast is also ~2× VocalSet in these bands (harmonics too cle
 - Caveat: LF's spectrum above ~4–5 kHz is an extrapolation of inverse-filtered data, and LF-through-tract is too dull at 5–9 kHz, so the real source lies between LF and ours there.
 
 **Next decision (source physics):** (a) is our interaction (glottal flow ripple) stronger than measured? Compare with published glottal-flow ripple / interaction measurements, and check the glottis–epilarynx junction (pressure recovery, inertance). (b) the closing phase lacks LF's return phase: what in real folds makes it (vertical contact spread from the lower margin, rounded medial surface, mucosal wave), and add it from published geometry.
+
+### S2o (2026-11-01): listening test and the feedback check
+
+**Listening test** (`prototype/s2_lf_render.py` → `renders/s2n_lf_through_tract.mp3`): an LF source (Rd 1.0) following the pitch and level contour of `s2l_aa_plain`, through the same sung /a/ tract (S1 network, closed glottis, no fold physics). Bands: 2–3k −18.8, 3–4k −26.3, 4–5.2k −33.6, **5.2–6.6k −49.4** (VocalSet −49.7), 6.6–9k −45.4, 9–11k −45.7, **11–13k −45.9** (VocalSet −57.9). With a textbook source the user's first kazoo band is at the singers' level; the ~12 kHz part stays ~12 dB high: that part is the tract (piriform peaks, 1D limit; S5).
+
+**Feedback check** (`prototype/s2_feedback_check.py`; sectioned fold, soft contact, CT 0.3, TA 0.27, 7 cmH₂O): how much the tract's acoustic feedback adds to the glottal flow derivative over the opening-alone flow:
+- MRI /a/, epilarynx 0.2–0.5 cm²: +10…+16 dB at 1–13 kHz;
+- epilarynx widened to 1.0 cm² (first 3 cm): ~+6…+7 dB (+13 at 4–5.2k);
+- uniform 3 cm² tube: ≤ +2 dB, and −11…−25 dB above 6.6 kHz.
+
+**Reading:** the feedback strength is set by the epilarynx width, as source–tract interaction theory says (a narrow epilarynx raises the inertive load and the harmonic energy; Titze 2004/2008; the "twang"/"ring" adjustment). Not a junction bug. Open: whether one speaker's supine-MRI epilarynx (0.21 cm² at its narrowest) is narrower than a classical singer's. Epilarynx width (aryepiglottic narrowing) belongs with the singer-type settings.
+
+**Remaining source item:** the closing phase lacks a return phase (the opening alone is 9–13 dB brighter than LF of the same Rd).

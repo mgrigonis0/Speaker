@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-01 (S2n: kazoo is mostly the source)_
+_Last updated: 2026-11-01 (S2o: feedback set by epilarynx width; return phase next)_
 
 **Start here (new chat):** the lead engine is now the full physical engine in `prototype/singer.py` (see "Next step" at the bottom and `research/engine-architecture.md`, sections S1–S3g). The formant and tube engines below are the older line, kept for reference.
 
@@ -114,7 +114,8 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - **S2l (engine-architecture.md S2l):** sectioned fold built (`tri = 4`, singer `TRI`; same first mode as the one-shape fold, local contact) and sqrt(f) viscous/thermal wall losses above 1.5 kHz (`HF_FC`, `HF_MULT`). In the phrase the kazoo bands improved 2–6 dB but are still 9–22 dB above VocalSet (5.2–6.6 kHz −40 vs −50; 11–13 kHz −36 vs −58). Renders s2l_aa_*.mp3.
 - **S2m:** user on s2l: same or slightly less kazoo, nothing worse. Closure speed checked against DeJonckere & Lebacq 2020: our collision/peak ratio 0.45 is inside the real spread at this loudness, so not the cause (`prototype/s2_collision_speed.py`). The excess is a broad tilt above ~2 kHz.
 - **S2n:** source vs tract separated (`s2_source_check.py`, `s2_lf_through_tract.py`): an LF source through our tract is near VocalSet (9–13 kHz +6–9 dB: piriform / S5); our fold source is 12–20 dB brighter at 4–13 kHz: ~9–13 dB from a closure sharper than LF's return phase, ~10–15 dB from tract feedback on the glottal flow.
-- **NEXT (proposed, user decides):** source physics: (a) check interaction strength against measurements and the glottis–epilarynx junction; (b) the missing return phase (vertical contact spread, rounded medial surface).
+- **S2o:** LF source through our tract (`renders/s2n_lf_through_tract.mp3`): 5.2–6.6 kHz at the singers' level, ~12 kHz still +12 dB (tract, S5). Tract feedback on the glottal flow is set by the epilarynx width (MRI 0.2–0.5 cm²: +10…16 dB; 1 cm²: +6…7): real physics ("twang"), so epilarynx width becomes a singer-type setting. **Waiting for the user's verdict on the listening test.**
+- **NEXT (proposed):** the missing return phase of the closure (real folds' soft closing tail): sources on vertical contact spread / rounded medial surface; then epilarynx width data for singers (MRI) and singer-type presets.
 - Still open from S3g: no breathy regime at 1.5–2 mm with the MRI epilarynx; onset at the fast end of VocalSet; subglottal mean-flow resistance ~0; note-change pitch pulls (19 % of the vowel phrase > 25 cents off).
 - **Then:** articulator controls (S3). Jaw, tongue (q1/q2), lips (aperture + protrusion → per-vowel tract length, needs a moving grid; the phrase now uses the vowels' mean length), larynx height, tongue/hyoid pull on CT (real /i/ is +4–5 % in pitch over /a/; ours −3.6 %), and formant tuning so F1 avoids harmonics (fixes the +1 semitone blip at i→o). After that, S4 consonants (lyrics), S5 3D/HF losses (4 kHz excess), S6 performance/styles, S7, S8 C++/M4L.
 - Other open items: raw /i/, /u/ output 12–15 dB below /a/ at equal effort (singers ~0 dB; the loudness plan covers 6 dB); F2 too strong relative to F1 (kazoo); brightness knob. Push only when the user agrees.
