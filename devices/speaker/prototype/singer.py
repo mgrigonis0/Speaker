@@ -52,7 +52,7 @@ COLK = 0.03
 # S2l: sectioned fold (phys_glottis tri = 4): sections along the fold length with their own masses, coupled by
 # the fold tension, so contact is local and closure spreads along the fold (the one-shape fold, tri = 2,
 # could not pass contact pressure and the 4-13 kHz levels together). Same first-mode frequency as tri = 2.
-TRI = 4.0
+TRI = 5.0
 TA_GRID = (0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5)
 
 
@@ -89,7 +89,7 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
 # engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
-ENGINE_TAG = '_dcfric_colk0.03_lca.5_tri4_hf'
+ENGINE_TAG = '_dcfric_colk0.03_lca.5_tri5_hf'
 
 
 def smooth_steps(x, width):
@@ -356,7 +356,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         ratio = dict(CT=rr['CT'] / max(0.05, float(np.median(ff))), TA=rr['TA'] / ta0, LCA=rr['LCA'] / ALC)
     else:
         ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
-    st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(6 * G.NSLICE), np.zeros(2)]
+    st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(2 * G.NSLICE * (G.NV + 1)), np.zeros(2)]
     ulp = np.zeros(NB)                       # slow (mean) branch flows for the steady-flow friction
     hfs = np.zeros(3 * NB + 3 * NS)          # band states of the sqrt(f) wall losses
     out = np.zeros(N); ug_hist = np.zeros(N)

@@ -247,7 +247,7 @@ def to44(x):
 #   eps1 -0.5 (all), eps2 -0.35/0/-0.05, sig0 5000/4000/10000, sig2 300000/13930/15000, C 4.4/17/6.5.
 # Prephonatory adduction and convergence rules (Titze & Story 2002 as reported by Avanzini & Maratea 2006):
 #   x02 = 0.25 L0 (1 - 2 aLC),  x01 = x02 + T (0.05 - 0.15 aTA). Can be overridden directly.
-TS_SIGAM = 1.05e6; TS_DLO = 0.2; TS_DMO = 0.4; TS_DCO = 0.2
+TS_SIGAM = 1.05e6; TS_DLO = 0.2; TS_DMO = 0.4; TS_DCO = 0.2; TS_MUC = 5000.0
 TS = dict(G=0.2, R=3.0, H=0.2, sigam=1.05e6, mub=5000.0, muc=5000.0, rho=1.04,
           L0=1.6, T0=0.3, Dmo=0.4, Dlo=0.2, Dco=0.2, zeta=(0.1, 0.6, 0.1))
 
@@ -549,6 +549,168 @@ def _ms_step(y, psg, pe, pr, Ae, colk, dyn, dt):
 
 
 
+# ====================================================================== layered cover (tri = 5)
+# S2r: each of the NSLICE sections has NV cover layers through the cover thickness T (inferior -> superior) plus
+# its body mass. Layers share the section's cover mass, shear spring to the body, tension (acting on the
+# layer's displacement relative to the body, as the cover spring of the body-cover model) and damping; adjacent
+# layers are coupled by the cover's shear stiffness mu_c * dz * Dc / (T / NV) (Titze & Story 2002 cover shear
+# modulus), so the medial surface can carry a vertical (mucosal) wave and contact can start at the inferior
+# edge and spread upward (DeJonckere & Lebacq 2020; Jiang & Titze 1994). Rest shape: linear in z from x01
+# (inferior) to x02 (superior), times the triangular taper along the length.
+# Pressures along the channel of each section (quasi-steady, Titze 2002 conventions per point): with the
+# narrowest area a_min, detachment area a_d = min(a_exit, 1.2 a_min); upstream of detachment
+# p(z) = Psub - pkd (a_d / a(z))^2, pkd = (Psub - Pe)/(1 - ke), ke = 2 (a_d/Ae)(1 - a_d/Ae); downstream p = Psub - pkd.
+# Channel blocked (a layer in contact): Psub below the lowest contact, Pe above the highest, (Psub+Pe)/2 in
+# contact (A29). Collision per layer as in tri = 4 (colk law), on its share of the contact height.
+NV = 5
+
+
+@njit(cache=True)
+def _lc_deriv(y, fp, c, x0v, colk):
+    """y: [x(N*NV) cover, xb(N) body, v(N*NV), vb(N)], cover index s*NV + j; fp: pressure force per layer"""
+    n = NSLICE; nv = NV; nc = n * nv
+    mL, mb, kshL, kbl, kv, bL, bb, kfL, TcL, Tb, dz = c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9], c[10]
+    L = dz * n
+    x = y[0:nc]; xb = y[nc:nc + n]; v = y[nc + n:2 * nc + n]; vb = y[2 * nc + n:2 * nc + 2 * n]
+    d = np.empty(2 * nc + 2 * n)
+    d[0:nc + n] = y[nc + n:]
+    fb = np.zeros(n)
+    for s in range(n):
+        r = 1.0 - (s + 0.5) / n
+        for j in range(nv):
+            i = s * nv + j
+            D = x[i] - xb[s]
+            Dl = (x[i - nv] - xb[s - 1]) if s > 0 else -D
+            Dr = (x[i + nv] - xb[s + 1]) if s < n - 1 else -D
+            sp = kshL * D - TcL * (Dl - 2.0 * D + Dr) / dz + kfL * ETA_K * D * D * D
+            cpl = 0.0
+            if j > 0:
+                cpl += kv * (x[i] - x[i - 1])
+            if j < nv - 1:
+                cpl += kv * (x[i] - x[i + 1])
+            F = fp[i]; bbx = bL
+            xi = x0v[j] * r + x[i]
+            if xi < 0.0:
+                p = -xi
+                if colk > 0.0:
+                    F += colk * 3.0 * kfL * (p + ETA_H * p * p * p); bbx += CDAMP * 2.0 * np.sqrt(mL * kfL)
+            d[nc + n + i] = (F - bbx * (v[i] - vb[s]) - sp - cpl) / mL
+            fb[s] += sp + bbx * (v[i] - vb[s])
+    for s in range(n):
+        bl_ = xb[s - 1] if s > 0 else -xb[s]
+        br_ = xb[s + 1] if s < n - 1 else -xb[s]
+        d[2 * nc + n + s] = (fb[s] - kbl * xb[s] - bb * vb[s] + Tb * (bl_ - 2.0 * xb[s] + br_) / dz) / mb
+    return d
+
+
+@njit(cache=True)
+def _lc_area(y, x01, x02, L):
+    n = NSLICE; nv = NV; dz = L / n
+    ga = 0.0; cl = 0.0; cu = 0.0
+    for s in range(n):
+        r = 1.0 - (s + 0.5) / n
+        amin = 1e9
+        for j in range(nv):
+            x0 = x01 + (x02 - x01) * (j + 0.5) / nv
+            xi = x0 * r + y[s * nv + j]
+            amin = min(amin, 2.0 * dz * xi)
+            if xi < 0.0:
+                if j < nv // 2:
+                    cl += 1.0
+                else:
+                    cu += 1.0
+        ga += max(0.0, amin)
+    return ga, cl / (n * (nv // 2)), cu / (n * (nv - nv // 2))
+
+
+@njit(cache=True)
+def _lc_pressures(y, x0v, psg, pe, Ae, dz, T, n, nv):
+    fp = np.zeros(n * nv)
+    h = T / nv
+    ph = 0.5 * (psg + pe)
+    a = np.empty(nv)
+    for s in range(n):
+        r = 1.0 - (s + 0.5) / n
+        lo = -1; hi = -1
+        for j in range(nv):
+            a[j] = 2.0 * dz * (x0v[j] * r + y[s * nv + j])
+            if a[j] <= 1e-9:
+                if lo < 0:
+                    lo = j
+                hi = j
+        if lo >= 0:
+            for j in range(nv):
+                pj = psg if j < lo else (pe if j > hi else ph)
+                fp[s * nv + j] = pj * h * dz
+            continue
+        m = 0
+        for j in range(1, nv):
+            if a[j] < a[m]:
+                m = j
+        ad = min(a[nv - 1], 1.2 * a[m])
+        ke = 2.0 * (ad / Ae) * (1.0 - ad / Ae)
+        pkd = (psg - pe) / (1.0 - ke)
+        det = nv
+        for j in range(m + 1, nv):
+            if a[j] >= ad:
+                det = j
+                break
+        for j in range(nv):
+            if j < det:
+                pj = psg - pkd * (ad / a[j]) ** 2
+            else:
+                pj = psg - pkd
+            fp[s * nv + j] = pj * h * dz
+    return fp
+
+
+@njit(cache=True)
+def _lc_step(y, psg, pe, pr, Ae, colk, dyn, dt):
+    n = NSLICE; nv = NV; nc = n * nv
+    L = pr[10]; T = pr[11]; x01 = pr[13]; x02 = pr[14]
+    dz = L / n
+    ksh = pr[19]; kshb = pr[20]
+    kk = pr[3] + pr[4]; Kt = pr[5]
+    if dyn > 0.0:
+        ec = 0.0; eb = 0.0
+        for k in range(n + 1):
+            wl = 0.0; wr = 0.0
+            if k > 0:
+                for j in range(nv):
+                    wl += y[(k - 1) * nv + j] / nv
+            if k < n:
+                for j in range(nv):
+                    wr += y[k * nv + j] / nv
+            bl_ = y[nc + k - 1] if k > 0 else 0.0
+            br_ = y[nc + k] if k < n else 0.0
+            hh = dz if (k > 0 and k < n) else 0.5 * dz
+            ec += 0.5 * ((wr - wl) / hh) ** 2 * hh
+            eb += 0.5 * ((br_ - bl_) / hh) ** 2 * hh
+        ec = pr[15] + dyn * ec / L; eb = pr[15] + dyn * eb / L
+        sgc, _ = _fibre_stress(ec, pr[18], pr[16], pr[17])
+        _, sgb = _fibre_stress(eb, pr[18], pr[16], pr[17])
+        kk = ksh + 9.8696 * sgc * (pr[16] / L) * T
+        Kt = kshb + 9.8696 * sgb * pr[17] * T / L
+    Tt = max(0.0, kk - ksh) * L / 9.8696; Tbt = max(0.0, Kt - kshb) * L / 9.8696
+    f = dz / L
+    c = np.empty(11)
+    c[0] = (pr[0] + pr[1]) * f / nv; c[1] = pr[2] * f
+    c[2] = ksh * f / nv; c[3] = kshb * f
+    c[4] = TS_MUC * dz * pr[16] / (T / nv)
+    c[5] = (pr[7] + pr[8]) * f / nv; c[6] = pr[9] * f
+    c[7] = kk * f / nv; c[8] = Tt / nv; c[9] = Tbt; c[10] = dz
+    x0v = np.empty(nv)
+    for j in range(nv):
+        x0v[j] = x01 + (x02 - x01) * (j + 0.5) / nv
+    fp = _lc_pressures(y, x0v, psg, pe, Ae, dz, T, n, nv)
+    k1v = dt * _lc_deriv(y, fp, c, x0v, colk)
+    k2v = dt * _lc_deriv(y + 0.5 * k1v, fp, c, x0v, colk)
+    k3v = dt * _lc_deriv(y + 0.5 * k2v, fp, c, x0v, colk)
+    k4v = dt * _lc_deriv(y + k3v, fp, c, x0v, colk)
+    return y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+
+
+
 # ====================================================================== TBCM (tri = 3)
 # Triangular body-cover model, Galindo et al. 2017 / Alzamendi et al. 2022 (JASA 151:17), following the
 # equations of the Zañartu lab's published implementation (modelTBCM / getConstants / CalcBodyCoverParameters
@@ -670,7 +832,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     nrec = n // rec_every
     out = np.zeros(n); Ugr = np.zeros(nrec); Agr = np.zeros(nrec); Psr = np.zeros(nrec)
     x1r = np.zeros(nrec); x2r = np.zeros(nrec)
-    y = np.zeros(6 * NSLICE)
+    y = np.zeros(2 * NSLICE * (NV + 1))
     Uf = 0.0; Uc = 0.0
     delta = 1e-7
     Ulp = np.zeros(1); hfst = np.zeros(1)
@@ -686,7 +848,10 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     for t in range(n):
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
-        if tri >= 4.0:
+        if tri >= 5.0:
+            ga_s, al1, al2 = _lc_area(y, pr[13], pr[14], L)
+            xi1 = ga_s / (2 * L); xi2 = xi1; pn1 = 0.0; pn2 = 0.0
+        elif tri >= 4.0:
             ga_s, al1, al2 = _ms_area(y, pr[13], pr[14], L)
             xi1 = ga_s / (2 * L); xi2 = xi1; pn1 = 0.0; pn2 = 0.0
         elif tri >= 3.0:
@@ -772,8 +937,11 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
-        if tri >= 4.0:
-            y[:] = _ms_step(y, P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
+        if tri >= 5.0:
+            y[:] = _lc_step(y, P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
+            _g, al1, al2 = _lc_area(y, pr[13], pr[14], L)
+        elif tri >= 4.0:
+            y[:6 * NSLICE] = _ms_step(y[:6 * NSLICE].copy(), P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
             _g, al1, al2 = _ms_area(y, pr[13], pr[14], L)
         if dyn > 0.0 and tri < 4.0:
             # dynamic strain: a fold displaced sideways in its first string mode (half-sine along its
@@ -934,7 +1102,10 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
-        if tri >= 4.0:
+        if tri >= 5.0:
+            ga_s, al1, al2 = _lc_area(y, pr[13], pr[14], L)
+            xi1 = ga_s / (2 * L); xi2 = xi1; pn1 = 0.0; pn2 = 0.0
+        elif tri >= 4.0:
             ga_s, al1, al2 = _ms_area(y, pr[13], pr[14], L)
             xi1 = ga_s / (2 * L); xi2 = xi1; pn1 = 0.0; pn2 = 0.0
         elif tri >= 3.0:
@@ -1027,8 +1198,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
-        if tri >= 4.0:
-            y[:] = _ms_step(y, P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
+        if tri >= 5.0:
+            y[:] = _lc_step(y, P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
+            _g, al1, al2 = _lc_area(y, pr[13], pr[14], L)
+        elif tri >= 4.0:
+            y[:6 * NSLICE] = _ms_step(y[:6 * NSLICE].copy(), P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
             _g, al1, al2 = _ms_area(y, pr[13], pr[14], L)
         if dyn > 0.0 and tri < 4.0:
             # dynamic strain: a fold displaced sideways in its first string mode (half-sine along its
