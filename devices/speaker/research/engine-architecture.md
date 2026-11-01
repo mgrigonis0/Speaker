@@ -866,3 +866,23 @@ Soft is inside the VocalSet range in both kazoo bands; the normal phrase still h
 **Caveats:** our F0 rises with Ps (fixed CT), the singers held pitch; the singer study's filtering bandwidth is not stated in the text; the fit-to-F0 assignment is inferred; VocalSet levels are not calibrated, so "same SPL" comparisons are not possible.
 
 **Still needed:** Björkner et al. Fig. 4a values (NAQ at Psen 0.1–2) and Sundberg, Andersson & Hultqvist 1999 JASA equations (MFDR, ClQ, AC vs Ps): full texts from the user.
+
+### S2v (2026-11-01): why the flow falls so fast — split of the pulse skew
+
+**Tool:** `prototype/s2_closure_anatomy.py` runs an instrumented copy of `simulate_bcm` (patched at import; engine file untouched) that also records supraglottal pressure, membranous/chink flow, each section's narrowest half-width and each layer's contact. NAQ is computed three ways per cycle (4 kHz low-pass): *area* = A·√(2·Plung/ρ) (no interaction), *qs* = quasi-steady flow through the same area with the actual transglottal pressure (adds the tract's pressure swing), *flow* = the model's flow (adds the glottis' own air mass). → `renders/s2v_closure_anatomy.json`.
+
+| Ps | F0 | NAQ area | NAQ qs | NAQ flow | MFDR | Psup min | Psub max | ΔP at MFDR / cycle mean | sections closed | closure spread along fold |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4.0 | 112 | 0.234 | 0.135 | 0.103 | 339 | −7.8 | 6.1 | 3.2 | 10/12 | 0.11 ms |
+| 5.7 | 126 | 0.177 | 0.091 | 0.071 | 547 | −12.2 | 8.5 | 3.3 | 11/12 | 0.37 ms |
+| 7.0 | 134 | 0.150 | 0.078 | 0.065 | 691 | −13.6 | 10.3 | 3.0 | 12/12 | 0.04 ms |
+| 10.0 | 134 | 0.155 | 0.072 | 0.056 | 1521 | −29.4 | 16.8 | 3.7 | 12/12 | 0.15 ms |
+
+(pressures cmH₂O, MFDR L/s²; Psub max at the MFDR instant, as Sundberg et al. 2013 J Voice 27:411 report in vivo: the main positive subglottal peak is synchronous with MFDR — abstract only.)
+
+- **Most of the skew is acoustic loading:** at the steepest drop the transglottal pressure is ~3× its cycle mean (above the folds −12 cmH₂O at 5.7 lung pressure, −29 at 10; below +8.5 / +17). That alone halves NAQ (0.18 → 0.09 at 5.7). The glottis' own air mass takes it to 0.07.
+- **The closure is simultaneous along the fold:** all closing sections reach their minimum within 0.04–0.37 ms (≤ 5 % of the period), despite the tapered rest shape. Published closing-zipper durations: not found as numbers (Herbst et al. 2014 JEB, excised canine, quantify only an opening zipper ~2.8 ms; unverified for human closing). Contact starts at the inferior layer in every cycle, as designed.
+- **Epilarynx sweep** (`prototype/s2_epilarynx_naq.py` → `renders/s2v_epilarynx_sweep.json`; first 3 cm widened, MRI narrowest 0.21 cm²): at 5.7 cmH₂O NAQ 0.071 / 0.092 / 0.100 / 0.104 and MFDR 547 / 413 / 364 / 346 for MRI / 0.6 / 1.0 / 1.5 cm²; the supraglottal dip shrinks −12.2 → −5.6 cmH₂O. Widening moves NAQ and MFDR toward the singers (S2u), but **is not a fix**: the singer's formant needs the epilarynx outlet ≤ ~1/6 of the lower pharynx (Sundberg 1974; Titze & Story 1997), i.e. real singers keep it narrow and still show NAQ above ~0.07 except at their loudest.
+
+**Reading:** with a singer-narrow epilarynx our tract loads the glottis harder than the singers' data allow, or the area pulse is itself too abrupt (area-only NAQ 0.15–0.23 with the closure happening at once along the whole fold), or both. Deciding which needs measured pressure swings next to the folds (sub- and supraglottal, in vivo or excised with a tract) for a known Plung, and closing-phase area shapes / zipper durations from high-speed imaging.
+**References still to read (full text):** Sundberg et al. 2013 J Voice 27:411 (subglottal waveform amplitude), plus S2u's list.
