@@ -370,6 +370,15 @@ from phys_tract import DC_FC, HF_FC, HF_MULT, _rdc
 
 NSLICE = 12
 ETA_K = 100.0      # cm^-2, cover spring nonlinearity (Story & Titze 1995; IF72)
+CDAMP = 1.0        # contact damping ratio added while a section is in contact (IF72 convention)
+# In-vivo contact law (colk < 0 selects it, scale |colk|): Diaz-Cadiz, Peterson, Galindo, Espinoza, Motie-Shirazi,
+# Erath & Zanartu 2019 (Appl. Sci. 9:2384), parallel-cylinder Hertz contact fitted to human high-speed video:
+# contact pressure p = 4 alpha E* delta / L_c, alpha = 1.679, E* = 16.5 kPa (human, in vivo), elastic (no contact
+# damping). delta = overlap of the two folds (2 x one fold's crossing), L_c = contact line length (fold length).
+# Force on a section = p x its contact height (zn lower, T - zn upper) x dz. Gives 1.03 / 1.77 / 3.76 kPa
+# at 73 / 82 / 93 dB in their subjects.
+HZ_ALPHA = 1.679
+HZ_ESTAR = 16.5e4  # dyn/cm^2
 ETA_H = 500.0      # cm^-2, collision spring nonlinearity (Story & Titze 1995 eq. 6; IF72)
 
 
@@ -443,6 +452,7 @@ def _ms_deriv(y, f1, f2, c, x01, x02, colk):
     n = f1.shape[0]
     m1, m2, mb, k1l, k2l, kbl, kcs, b1, b2, bb, k1f, k2f, T1, T2, Tb, dz = (c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7],
                                                                          c[8], c[9], c[10], c[11], c[12], c[13], c[14], c[15])
+    zn_ = c[16]; T_ = c[17]
     L = dz * n
     x1 = y[0:n]; x2 = y[n:2 * n]; xb = y[2 * n:3 * n]
     v1 = y[3 * n:4 * n]; v2 = y[4 * n:5 * n]; vb = y[5 * n:6 * n]
@@ -463,9 +473,14 @@ def _ms_deriv(y, f1, f2, c, x01, x02, colk):
         xi1 = x01 * r + x1[k]; xi2 = x02 * r + x2[k]
         if colk > 0.0:
             if xi1 < 0.0:
-                p = -xi1; F1 += colk * 3.0 * k1f * (p + ETA_H * p * p * p); bb1 += 2.0 * np.sqrt(m1 * k1f)
+                p = -xi1; F1 += colk * 3.0 * k1f * (p + ETA_H * p * p * p); bb1 += CDAMP * 2.0 * np.sqrt(m1 * k1f)
             if xi2 < 0.0:
-                p = -xi2; F2 += colk * 3.0 * k2f * (p + ETA_H * p * p * p); bb2 += 2.0 * np.sqrt(m2 * k2f)
+                p = -xi2; F2 += colk * 3.0 * k2f * (p + ETA_H * p * p * p); bb2 += CDAMP * 2.0 * np.sqrt(m2 * k2f)
+        elif colk < 0.0:
+            if xi1 < 0.0:
+                F1 += -colk * 4.0 * HZ_ALPHA * HZ_ESTAR * (-2.0 * xi1) / L * zn_ * dz
+            if xi2 < 0.0:
+                F2 += -colk * 4.0 * HZ_ALPHA * HZ_ESTAR * (-2.0 * xi2) / L * (T_ - zn_) * dz
         cpl = kcs * (x1[k] - x2[k])
         d[3 * n + k] = (F1 - bb1 * (v1[k] - vb[k]) - s1 - cpl + g1) / m1
         d[4 * n + k] = (F2 - bb2 * (v2[k] - vb[k]) - s2 + cpl + g2) / m2
@@ -513,7 +528,8 @@ def _ms_step(y, psg, pe, pr, Ae, colk, dyn, dt):
         Kt = kshb + 9.8696 * sgb * pr[17] * T / L
     Tt = max(0.0, kk - ksh) * L / 9.8696; Tbt = max(0.0, Kt - kshb) * L / 9.8696
     f = dz / L
-    c = np.empty(16)
+    c = np.empty(18)
+    c[16] = zn; c[17] = T
     c[0] = pr[0] * f; c[1] = pr[1] * f; c[2] = pr[2] * f
     c[3] = ksh * a * f; c[4] = ksh * (1 - a) * f; c[5] = kshb * f; c[6] = pr[6] * f
     c[7] = pr[7] * f; c[8] = pr[8] * f; c[9] = pr[9] * f

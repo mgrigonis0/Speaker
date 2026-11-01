@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-01 (S2p: one acoustic model; suites rerun; return phase next)_
+_Last updated: 2026-11-01 (S2q: contact law tested, not the cause; vertical closure next)_
 
 **Start here (new chat):** the lead engine is now the full physical engine in `prototype/singer.py` (see "Next step" at the bottom and `research/engine-architecture.md`, sections S1–S3g). The formant and tube engines below are the older line, kept for reference.
 
@@ -116,7 +116,8 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - **S2n:** source vs tract separated (`s2_source_check.py`, `s2_lf_through_tract.py`): an LF source through our tract is near VocalSet (9–13 kHz +6–9 dB: piriform / S5); our fold source is 12–20 dB brighter at 4–13 kHz: ~9–13 dB from a closure sharper than LF's return phase, ~10–15 dB from tract feedback on the glottal flow.
 - **S2o:** LF source through our tract (`renders/s2n_lf_through_tract.mp3`): 5.2–6.6 kHz at the singers' level, ~12 kHz still +12 dB (tract, S5). Tract feedback on the glottal flow is set by the epilarynx width (MRI 0.2–0.5 cm²: +10…16 dB; 1 cm²: +6…7): real physics ("twang"), so epilarynx width becomes a singer-type setting. **Waiting for the user's verdict on the listening test.**
 - **Routine-1 audit (evening):** `research/routine1-2026-11-01b.md`. **S2p:** loss fixes moved into `phys_tract` (one model for singing and diagnostics); S1 rerun on the MRI vowels (`s1_suite_mri.py`: F2 BW 38 → 46 Hz; fails: closed lips 213 Hz, open-glottis F1 falls 12 %); S2 rerun on the singer's config (`s2_suite.py`: flows, contact, threshold pass; TA ≥ 0.4 silent at 7 cmH₂O); VocalSet loud vs quiet frames differ ≤ 3 dB above 4 kHz, so the kazoo is not a loudness mismatch. User: "diag cut both" (−9 dB at 5.2–6.6 kHz and −11 dB at 10–13.5 kHz) is least kazoo.
-- **NEXT (agreed with the user: go):** the missing return phase of the closure (5.2–6.6 kHz part), then the S5 high-frequency tract (~12 kHz part). Also open: TA ≥ 0.4 silent (no chest/belt), closed-lips and open-glottis S1 fails on the MRI /a/.
+- **S2q:** contact-pressure target corrected to in-vivo values (1.0 / 1.8 / 3.8 kPa soft / normal / loud, Díaz-Cádiz 2019; the engine's 0.5–2.4 kPa is mostly inside). Contact damping and the in-vivo contact law tested: neither is the cause of the 5.2–6.6 kHz excess (in-vivo law option kept as `colk < 0`, not used).
+- **NEXT (proposed, needs the user's go):** finer vertical resolution of the cover (closure spreading from the lower margin upward, as observed), aimed at the 5.2–6.6 kHz part and the silent firm postures; then the S5 high-frequency tract for the ~12 kHz part.
 - Still open from S3g: no breathy regime at 1.5–2 mm with the MRI epilarynx; onset at the fast end of VocalSet; subglottal mean-flow resistance ~0; note-change pitch pulls (19 % of the vowel phrase > 25 cents off).
 - **Then:** articulator controls (S3). Jaw, tongue (q1/q2), lips (aperture + protrusion → per-vowel tract length, needs a moving grid; the phrase now uses the vowels' mean length), larynx height, tongue/hyoid pull on CT (real /i/ is +4–5 % in pitch over /a/; ours −3.6 %), and formant tuning so F1 avoids harmonics (fixes the +1 semitone blip at i→o). After that, S4 consonants (lyrics), S5 3D/HF losses (4 kHz excess), S6 performance/styles, S7, S8 C++/M4L.
 - Other open items: raw /i/, /u/ output 12–15 dB below /a/ at equal effort (singers ~0 dB; the loudness plan covers 6 dB); F2 too strong relative to F1 (kazoo); brightness knob. Push only when the user agrees.

@@ -785,3 +785,14 @@ Following the evening routine-1 audit (`research/routine1-2026-11-01b.md`).
 **Loudness-matched check** (`prototype/vocalset_brightness_vs_level.py`): within the VocalSet male /a/ files, the loudest vs quietest quarter of frames differ by +2…+5 dB at 2–5 kHz and −3…0 dB above 5 kHz (within-file level spread 1–7 dB; S2e measured ~0.26 dB per dB at 4.5–8 kHz). Our 10–20 dB excess in the kazoo bands cannot be a loudness mismatch.
 
 **Effect on S2n/S2o:** those used the S1 simulator before it had the loss bands; with the bands its high-frequency peaks fall a further ~2–4 dB, so "the tract with an LF source is near VocalSet" holds or slightly improves.
+
+### S2q (2026-11-01): contact physics, first tests (no change adopted)
+
+**Contact-pressure target corrected.** In-vivo human contact pressure from high-speed video with a fitted Hertz (parallel-cylinder) contact model: 1.03 / 1.77 / 3.76 kPa at 72.9 / 81.8 / 93.3 dB (Díaz-Cádiz et al. 2019, Appl. Sci. 9:2384; E* = 16.5 kPa, α = 1.679, p = 4αE*δ/L_c); direct probes 0.5–3 kPa normal (Hess/Verdolini). At normal loudness that is ~2.6 × Psub, so the 0.51–0.88 × Psub target (excised larynges) used since S2j does not describe living voices. Current engine: 0.5–2.4 kPa (CT 0–0.3, 7 cmH₂O), mostly inside the in-vivo range.
+
+**Tests** (sectioned fold, 7 cmH₂O, CT 0.3, harmonic bands re strongest harmonic):
+- Contact damping switched off (`CDAMP` 0; the IF72 convention adds 1× critical damping the instant a section touches): 5.2–6.6 kHz −45.1 vs −46.3 dB, 11–13 kHz −47.5 vs −50.8. Not the cause. `CDAMP` kept at 1.0.
+- In-vivo linear contact law (new option, `colk < 0`, `HZ_ALPHA`, `HZ_ESTAR`), TA 0.27: overlap ~0.6 mm per fold, contact pressure ~8 kPa (in vivo ~1.8 at this loudness), F0 rose out of the analysis window. Not adopted. Our folds reach contact with more momentum than the in-vivo law tolerates.
+- Firmness alone moves the band: TA 0.20 → 0.27 with the soft contact gives 5.2–6.6 kHz −46.3 → −42.2 dB.
+
+**Reading:** the 5.2–6.6 kHz excess is not set by the contact law's stiffness or damping. It is in the shape of the last part of the closure. DeJonckere & Lebacq describe contact starting at the lower margin and spreading upward with tissue compression; our cover has only two vertical masses, so the flow is cut when the lower or upper mass crosses, with no vertical spread of contact. Candidate next step: a cover with finer vertical resolution (several masses through the cover thickness per section), so the closure spreads vertically as observed. Not built.
