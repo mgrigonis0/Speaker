@@ -41,6 +41,13 @@ L_DELAY = 0.157; L_TI = 0.25; L_GATE = 12.0; SPL_PER_DOUBLING = 11.7
 # expects F0 to move by the engine's measured 2.0 Hz/cmH2O and offsets CT in advance
 DF0_DP = 2.0
 CT_MARGIN = 0.03
+# phrase onset/release: breath-pressure ramps. A 60 ms ramp gave a 23 ms voice rise (-30 -> -6 dB),
+# a hard attack heard as a click; ten VocalSet male singers rise in 51/119/260/524 ms (p10/25/50/75).
+ONSET = 0.25; RELEASE = 0.25
+# breathing posture the folds adduct from at a phrase onset (and return to at release): vocal processes
+# ~4.8 mm apart in the posture model. Adduction for phonation takes ~100-300 ms; it runs with the
+# pressure ramp, so voicing starts breathy and becomes modal (soft onset) instead of a hard attack.
+BREATH = dict(LCA=0.1, IA=0.1, PCA=0.2, TA=0.2)
 VOWEL_DB_MIN = -6.0   # intrinsic vowel intensity: close vowels ~4-6 dB below /a/ (Lehiste & Peterson 1959)
 C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # note-to-note transitions (pressure, CT, posture): trained singers execute pitch intervals in ~60-70 ms
@@ -89,12 +96,25 @@ def posture_table(cts=np.linspace(0.0, 1.0, 21)):
     return _PT[key]
 
 
-def rules(act_ct, ata, alc):
-    """ts_rules rows; in posture mode the strain, x0 and chink come from the posture table"""
+def rules(act_ct, ata, alc, add=None):
+    """ts_rules rows; in posture mode the strain, x0 and chink come from the posture table.
+    add (0..1, per row): adduction from the breathing posture (BREATH) to the phonation POSTURE."""
     if not USE_POSTURE:
         return G.ts_rules(act_ct, ata, alc, X0), np.zeros(len(np.atleast_1d(act_ct)))
     c, e, x01, x02, ach = posture_table()
     a = np.clip(act_ct, c[0], c[-1])
+    if add is not None and np.min(add) < 1.0:
+        global POSTURE
+        keep = POSTURE; POSTURE = BREATH
+        try:
+            _, _, ox1, ox2, oach = posture_table()
+        finally:
+            POSTURE = keep
+        u = np.clip(add, 0.0, 1.0)
+        prm = G.ts_rules(act_ct, ata, alc, (0.0, 0.0))
+        prm[:, 13] = u * np.interp(a, c, posture_table()[2]) + (1 - u) * np.interp(a, c, ox1)
+        prm[:, 14] = u * np.interp(a, c, posture_table()[3]) + (1 - u) * np.interp(a, c, ox2)
+        return prm, u * np.interp(a, c, ach) + (1 - u) * np.interp(a, c, oach)
     # fold strain from the Titze & Story (2002) elongation rule (eq. 55), which keeps the ~2-octave F0 control
     # these fold models were built for; the posture model's CTJ limits cap strain at ~0.18 and F0 near 180 Hz
     # (S3c). Adduction (vocal-process gap) and the posterior opening still come from the posture model.
@@ -216,10 +236,16 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         shape = 0.85 + 0.30 * np.sin(np.pi * u ** alpha) ** 2
         p = shape.copy()
         r = int(0.06 * FS); w = 0.5 - 0.5 * np.cos(np.pi * np.arange(r) / r)
-        p[:r] *= (DIP + (1 - DIP) * w) if k else w
-        p[-r:] *= (DIP + (1 - DIP) * w[::-1]) if k < len(notes) - 1 else w[::-1]
+        p[:r] *= (DIP + (1 - DIP) * w) if k else 1.0
+        p[-r:] *= (DIP + (1 - DIP) * w[::-1]) if k < len(notes) - 1 else 1.0
+        if k == 0:                   # phrase onset: breath pressure builds over ONSET s
+            ro = min(int(ONSET * FS), n // 2); p[:ro] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(ro) / ro)
+        if k == len(notes) - 1:      # phrase release
+            ro = min(int(RELEASE * FS), n // 2); p[-ro:] *= 0.5 + 0.5 * np.cos(np.pi * np.arange(ro) / ro)
         Pl.append(p); tgt.append(np.full(n, midi_hz(m))); lplan.append(SPL_PER_DOUBLING * np.log2(shape)); pnom.append(np.full(n, Pn[k]))
     Pl = np.concatenate(Pl); tgt = np.concatenate(tgt); N = len(Pl)
+    addu = np.ones(N); ro = min(int(ONSET * FS), N // 2); addu[:ro] = 0.5 - 0.5 * np.cos(np.pi * np.arange(ro) / ro)
+    ro = min(int(RELEASE * FS), N // 2); addu[-ro:] = 0.5 + 0.5 * np.cos(np.pi * np.arange(ro) / ro)
     lplan = np.concatenate(lplan)
     pnom = smooth_steps(np.concatenate(pnom), (VOWEL_TRANS if tract_areas is not None else TRANS) * FS)
     Pl = Pl * pnom * G.CMH2O                     # note pressures cross-faded, swell shape on top
@@ -313,7 +339,8 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 c = float(np.clip(c, -C_MAX, C_MAX))          # anti-windup
         a_cmd = max(0.0, ff[i] + c + comp); cmd[i] = a_cmd; corr[i] = c
         r0 = i * CH // CD; r1 = r0 + CH // CD + 1
-        prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1])
+        prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
+                         addu[np.minimum(np.arange(r0, r1) * CD, N - 1)])
         A_end = None
         if tract_areas is not None:
             a_now, _ = PT.resample_area(traj[i], Lsing)

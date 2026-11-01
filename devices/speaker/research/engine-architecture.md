@@ -582,3 +582,12 @@ The top band now grows with loudness as in real singers. What remains is 3–4.5
 - One ~80 ms +1 semitone blip at i→o, where F1 crosses 2·F0 (marginal HF spike).
 - Raw /i/, /u/ output is still 12–15 dB below /a/ at equal effort (singers ~0 dB). The loudness plan covers 6 dB of it.
 - Intrinsic pitch is still slightly reversed. The real +4–5 % is largely physiological (tongue/hyoid pull on the larynx), so it belongs in the articulator coupling.
+
+### S3f (2026-11-01): onset click traced to the fold model
+
+- Phrase onset rise (-30 → -6 dB): ours 22 ms; ten VocalSet male singers 51/119/260/524 ms (p10/25/50/75). This is a hard attack, heard as a click.
+- Added: breath-pressure onset/release ramps (0.25 s) and pre-phonatory adduction from a breathing posture (`BREATH`). These are physiological, but they do not change the rise. Voicing still switches on within ~25 ms.
+- Cause, measured (/a/, CT 0.3):
+  - The oscillation is strongly subcritical. Onset is at ~3.6 cmH₂O, and at onset the glottal area swing is already half its 7 cmH₂O value, with the level only 10 dB lower. Real voices have ~30 dB between threshold and normal.
+  - Oscillation only exists for vocal-process half-gap < ~0.5 mm. At 0.65 mm it stops even at 7 cmH₂O, so there is no breathy, non-contacting oscillation for a soft onset to start from.
+- Next: the fold model's soft-phonation range (S2 fold geometry/losses). Pass criteria: phonation up to ~1–2 mm half-gap with rising threshold (excised-larynx data), a level range ≥ 25 dB from threshold to normal pressure, and onset rise inside the VocalSet range.
