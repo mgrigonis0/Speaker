@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-01 (S3g: steady-flow friction fixed, adduction-led soft onset)_
+_Last updated: 2026-11-01 (S2h: S2 re-audit; fold contact lock-up is the blocker)_
 
 **Start here (new chat):** the lead engine is now the full physical engine in `prototype/singer.py` (see "Next step" at the bottom and `research/engine-architecture.md`, sections S1–S3g). The formant and tube engines below are the older line, kept for reference.
 
@@ -108,11 +108,9 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
   - bug fixed: the 1 kHz wall-friction resistance also acted on the mean airflow, holding ~4 cmH₂O above the glottis in breathy settings. Now split per branch (`phys_glottis.DC_FC`, `_rdc`): sound keeps the S1 loss, mean flow gets Poiseuille/Blasius friction. Small-motion threshold at 1 mm half-gap 20 → 5.5 cmH₂O; level range threshold → 7 cmH₂O ~44 dB (was ~10);
   - singer: adduction leads (`ADD_ONSET` 0.12 s), breath ramps through threshold (`ONSET` 0.45 s); pitch reflex held during the onset ramp. Pitch-map cache key carries `ENGINE_TAG`;
   - renders/s3g_aa.mp3, s3g_vowels.mp3, A/B s3g_onset_ab.mp3 (old vowels → new): onset −36 → −6 dB in 60–70 ms (was 30), all notes within 6 cents, snap aa 5.3 (max 6.7), vowels 3.7 (max 6.1). **Waiting for the user's listening verdict.**
-- **Open from S3g (proposed next, not agreed):**
-  - fold amplitude ~2× too large: at 7 cmH₂O mean flow 381, AC 786 cm³/s, peak area 0.38 cm² vs ~190 / ~330 / ~0.2 (Holmberg 1988, quoted from memory: verify). Check fold stiffness/mass scaling against measured amplitude (~1 mm) before more onset work, since it sets loudness-vs-pressure and snap;
-  - with the narrow MRI /a/ epilarynx, 1.5–2 mm half-gap still doesn't phonate (it does in a wide tract: 6 / 7.5 cmH₂O), so there is no breathy-voice regime yet. Candidate: low-frequency wall friction (1 kHz value ~2.6× too large at F0);
-  - onset rise is at the fast end of VocalSet and barely follows ramp length (steep level near threshold); slower attacks come with the S6 style controls;
-  - subglottal mean-flow resistance now ~0 (real ~1 cmH₂O at these flows).
+- **S2h (user: "do S2", 2026-11-01; see engine-architecture.md S2h, `prototype/s2_suite.py`):** S2 re-audited on the singer's real fold configuration with human flow references (PMC10497319, PMC3539821). The too-large swing is the lax singer posture (TA 0.2); TA 0.4 matches human flows in steady tones, but firm postures **lock up** (contact 1.0, tiny flutter, dead pockets) and the singer goes semitones off in phrases. Singer still uses LCA/IA 0.5, TA 0.2.
+- **NEXT (blocked on reading sources; user approval needed for web fetches):** contact physics for pressed/firm phonation: Titze 2002 Appendix A closed-glottis pressures (diagnostic: lower mass Psub / upper Pe partly removes the lock-up), Story & Titze 1995 collision, TBCM contact. Then effort-dependent adduction (soft laxer) and re-render. Pass: firm posture stable across CT 0–0.55 and P 3–10 with no lock-up, flows within the human references, phrases in tune.
+- Still open from S3g: no breathy regime at 1.5–2 mm with the MRI epilarynx; onset at the fast end of VocalSet; subglottal mean-flow resistance ~0; note-change pitch pulls (19 % of the vowel phrase > 25 cents off).
 - **Then:** articulator controls (S3). Jaw, tongue (q1/q2), lips (aperture + protrusion → per-vowel tract length, needs a moving grid; the phrase now uses the vowels' mean length), larynx height, tongue/hyoid pull on CT (real /i/ is +4–5 % in pitch over /a/; ours −3.6 %), and formant tuning so F1 avoids harmonics (fixes the +1 semitone blip at i→o). After that, S4 consonants (lyrics), S5 3D/HF losses (4 kHz excess), S6 performance/styles, S7, S8 C++/M4L.
 - Other open items: raw /i/, /u/ output 12–15 dB below /a/ at equal effort (singers ~0 dB; the loudness plan covers 6 dB); F2 too strong relative to F1 (kazoo); brightness knob. Push only when the user agrees.
 - Reference data: run `tools/fetch_references.sh` (VocalSet subset from tools/vocalset_selection.txt, now including the male straight scales on all five vowels used for the S3e level/formant checks). The /tmp/mbvf copy of the Zañartu code may be gone in a new container.

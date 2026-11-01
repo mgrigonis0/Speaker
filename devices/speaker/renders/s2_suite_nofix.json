@@ -1,0 +1,430 @@
+{
+ "config": {
+  "posture": {
+   "LCA": 0.5,
+   "IA": 0.5,
+   "PCA": 0.0,
+   "TA": 0.2
+  },
+  "tract": "vt_model.sung(aa)",
+  "tri": 2,
+  "dcfix": 0.0
+ },
+ "threshold": {
+  "onset": 3.45,
+  "offset": 1.27
+ },
+ "pressure_sweep": {
+  "3": {
+   "oscillates": true,
+   "f0": 152.3,
+   "closed_quotient": 0.0,
+   "mean_flow": 86.3,
+   "ac_flow": 167.8,
+   "mfdr": 293584.0,
+   "speed_quotient": 2.45,
+   "Ag_max": 0.131,
+   "psub_cmH2O": 2.89,
+   "spl_30cm": 71.0,
+   "tilt": -16.8,
+   "h1_h2": 3.6,
+   "contact_quotient": 0.246
+  },
+  "4": {
+   "oscillates": true,
+   "f0": 156.0,
+   "closed_quotient": 0.0,
+   "mean_flow": 128.5,
+   "ac_flow": 253.6,
+   "mfdr": 542136.0,
+   "speed_quotient": 2.29,
+   "Ag_max": 0.174,
+   "psub_cmH2O": 3.84,
+   "spl_30cm": 77.4,
+   "tilt": -14.2,
+   "h1_h2": 3.2,
+   "contact_quotient": 0.243
+  },
+  "5": {
+   "oscillates": true,
+   "f0": 158.8,
+   "closed_quotient": 0.0,
+   "mean_flow": 173.0,
+   "ac_flow": 349.9,
+   "mfdr": 847278.0,
+   "speed_quotient": 2.27,
+   "Ag_max": 0.217,
+   "psub_cmH2O": 4.78,
+   "spl_30cm": 80.8,
+   "tilt": -14.6,
+   "h1_h2": 0.4,
+   "contact_quotient": 0.238
+  },
+  "6": {
+   "oscillates": true,
+   "f0": 161.1,
+   "closed_quotient": 0.0,
+   "mean_flow": 220.5,
+   "ac_flow": 447.5,
+   "mfdr": 1189206.0,
+   "speed_quotient": 2.4,
+   "Ag_max": 0.259,
+   "psub_cmH2O": 5.74,
+   "spl_30cm": 83.0,
+   "tilt": -14.9,
+   "h1_h2": 0.4,
+   "contact_quotient": 0.234
+  },
+  "7": {
+   "oscillates": true,
+   "f0": 163.5,
+   "closed_quotient": 0.0,
+   "mean_flow": 270.9,
+   "ac_flow": 547.4,
+   "mfdr": 1536986.0,
+   "speed_quotient": 2.47,
+   "Ag_max": 0.303,
+   "psub_cmH2O": 6.67,
+   "spl_30cm": 84.8,
+   "tilt": -14.7,
+   "h1_h2": -0.5,
+   "contact_quotient": 0.224
+  },
+  "8": {
+   "oscillates": true,
+   "f0": 165.5,
+   "closed_quotient": 0.0,
+   "mean_flow": 320.3,
+   "ac_flow": 652.7,
+   "mfdr": 1897547.0,
+   "speed_quotient": 2.4,
+   "Ag_max": 0.345,
+   "psub_cmH2O": 7.61,
+   "spl_30cm": 86.8,
+   "tilt": -14.8,
+   "h1_h2": -1.4,
+   "contact_quotient": 0.216
+  },
+  "10": {
+   "oscillates": true,
+   "f0": 168.6,
+   "closed_quotient": 0.0,
+   "mean_flow": 405.3,
+   "ac_flow": 871.0,
+   "mfdr": 2615023.0,
+   "speed_quotient": 1.02,
+   "Ag_max": 0.42,
+   "psub_cmH2O": 9.5,
+   "spl_30cm": 90.3,
+   "tilt": -12.0,
+   "h1_h2": -2.5,
+   "contact_quotient": 0.208
+  },
+  "13": {
+   "oscillates": true,
+   "f0": 171.3,
+   "closed_quotient": 0.0,
+   "mean_flow": 510.5,
+   "ac_flow": 1191.6,
+   "mfdr": 3665075.0,
+   "speed_quotient": 2.13,
+   "Ag_max": 0.505,
+   "psub_cmH2O": 12.37,
+   "spl_30cm": 93.6,
+   "tilt": -12.4,
+   "h1_h2": -1.6,
+   "contact_quotient": 0.199
+  }
+ },
+ "f0_per_cmH2O": 1.99,
+ "spl_per_doubling_psub": 10.41,
+ "spl_per_doubling_excess": 4.75,
+ "area_max_exponent": 0.95,
+ "adduction_sweep_7cmH2O": {
+  "LCA0.2_TA0.1": {
+   "oscillates": false,
+   "f0": null,
+   "contact_quotient": null,
+   "closed_quotient": null,
+   "h1_h2": null,
+   "mean_flow": 730.9980825467553,
+   "ac_flow": null,
+   "spl_30cm": null
+  },
+  "LCA0.2_TA0.2": {
+   "oscillates": false,
+   "f0": null,
+   "contact_quotient": null,
+   "closed_quotient": null,
+   "h1_h2": null,
+   "mean_flow": 723.0116408735647,
+   "ac_flow": null,
+   "spl_30cm": null
+  },
+  "LCA0.2_TA0.4": {
+   "oscillates": false,
+   "f0": null,
+   "contact_quotient": null,
+   "closed_quotient": null,
+   "h1_h2": null,
+   "mean_flow": 664.5698662255344,
+   "ac_flow": null,
+   "spl_30cm": null
+  },
+  "LCA0.2_TA0.6": {
+   "oscillates": false,
+   "f0": null,
+   "contact_quotient": null,
+   "closed_quotient": null,
+   "h1_h2": null,
+   "mean_flow": 582.764959177777,
+   "ac_flow": null,
+   "spl_30cm": null
+  },
+  "LCA0.3_TA0.1": {
+   "oscillates": false,
+   "f0": null,
+   "contact_quotient": null,
+   "closed_quotient": null,
+   "h1_h2": null,
+   "mean_flow": 692.0929463941366,
+   "ac_flow": null,
+   "spl_30cm": null
+  },
+  "LCA0.3_TA0.2": {
+   "oscillates": false,
+   "f0": null,
+   "contact_quotient": null,
+   "closed_quotient": null,
+   "h1_h2": null,
+   "mean_flow": 635.538721963713,
+   "ac_flow": null,
+   "spl_30cm": null
+  },
+  "LCA0.3_TA0.4": {
+   "oscillates": true,
+   "f0": 122.5,
+   "contact_quotient": 0.139,
+   "closed_quotient": 0.0,
+   "h1_h2": 9.4,
+   "mean_flow": 405.8,
+   "ac_flow": 210.7,
+   "spl_30cm": 56.2
+  },
+  "LCA0.3_TA0.6": {
+   "oscillates": true,
+   "f0": 141.7,
+   "contact_quotient": 0.198,
+   "closed_quotient": 0.0,
+   "h1_h2": 14.3,
+   "mean_flow": 260.1,
+   "ac_flow": 113.4,
+   "spl_30cm": 52.7
+  },
+  "LCA0.4_TA0.1": {
+   "oscillates": false,
+   "f0": null,
+   "contact_quotient": null,
+   "closed_quotient": null,
+   "h1_h2": null,
+   "mean_flow": 582.743121779105,
+   "ac_flow": null,
+   "spl_30cm": null
+  },
+  "LCA0.4_TA0.2": {
+   "oscillates": true,
+   "f0": 103.2,
+   "contact_quotient": 0.0,
+   "closed_quotient": 0.0,
+   "h1_h2": 23.9,
+   "mean_flow": 431.7,
+   "ac_flow": 109.6,
+   "spl_30cm": 43.6
+  },
+  "LCA0.4_TA0.4": {
+   "oscillates": false,
+   "f0": null,
+   "contact_quotient": null,
+   "closed_quotient": null,
+   "h1_h2": null,
+   "mean_flow": 82.89509575416061,
+   "ac_flow": null,
+   "spl_30cm": null
+  },
+  "LCA0.4_TA0.6": {
+   "oscillates": true,
+   "f0": 208.5,
+   "contact_quotient": 1.0,
+   "closed_quotient": 0.24,
+   "h1_h2": -1.1,
+   "mean_flow": 106.5,
+   "ac_flow": 43.8,
+   "spl_30cm": 54.9
+  },
+  "LCA0.5_TA0.1": {
+   "oscillates": true,
+   "f0": 136.6,
+   "contact_quotient": 0.193,
+   "closed_quotient": 0.0,
+   "h1_h2": 1.0,
+   "mean_flow": 334.2,
+   "ac_flow": 595.9,
+   "spl_30cm": 80.7
+  },
+  "LCA0.5_TA0.2": {
+   "oscillates": true,
+   "f0": 163.5,
+   "contact_quotient": 0.227,
+   "closed_quotient": 0.0,
+   "h1_h2": -0.4,
+   "mean_flow": 270.8,
+   "ac_flow": 547.4,
+   "spl_30cm": 84.8
+  },
+  "LCA0.5_TA0.4": {
+   "oscillates": true,
+   "f0": 179.1,
+   "contact_quotient": 0.452,
+   "closed_quotient": 0.278,
+   "h1_h2": 3.5,
+   "mean_flow": 140.4,
+   "ac_flow": 275.4,
+   "spl_30cm": 80.4
+  },
+  "LCA0.5_TA0.6": {
+   "oscillates": true,
+   "f0": 204.6,
+   "contact_quotient": 1.0,
+   "closed_quotient": 0.26,
+   "h1_h2": -1.2,
+   "mean_flow": 84.6,
+   "ac_flow": 58.0,
+   "spl_30cm": 58.1
+  },
+  "LCA0.6_TA0.1": {
+   "oscillates": true,
+   "f0": 155.1,
+   "contact_quotient": 0.18,
+   "closed_quotient": 0.143,
+   "h1_h2": -1.4,
+   "mean_flow": 309.1,
+   "ac_flow": 687.7,
+   "spl_30cm": 88.6
+  },
+  "LCA0.6_TA0.2": {
+   "oscillates": true,
+   "f0": 167.5,
+   "contact_quotient": 0.23,
+   "closed_quotient": 0.208,
+   "h1_h2": -2.9,
+   "mean_flow": 255.5,
+   "ac_flow": 526.9,
+   "spl_30cm": 86.7
+  },
+  "LCA0.6_TA0.4": {
+   "oscillates": true,
+   "f0": 176.9,
+   "contact_quotient": 0.439,
+   "closed_quotient": 0.287,
+   "h1_h2": 1.4,
+   "mean_flow": 127.4,
+   "ac_flow": 300.1,
+   "spl_30cm": 82.8
+  },
+  "LCA0.6_TA0.6": {
+   "oscillates": true,
+   "f0": 199.3,
+   "contact_quotient": 1.0,
+   "closed_quotient": 0.274,
+   "h1_h2": -0.7,
+   "mean_flow": 64.6,
+   "ac_flow": 76.4,
+   "spl_30cm": 61.2
+  },
+  "LCA0.7_TA0.1": {
+   "oscillates": true,
+   "f0": 154.2,
+   "contact_quotient": 0.184,
+   "closed_quotient": 0.179,
+   "h1_h2": -0.8,
+   "mean_flow": 313.9,
+   "ac_flow": 672.9,
+   "spl_30cm": 88.1
+  },
+  "LCA0.7_TA0.2": {
+   "oscillates": true,
+   "f0": 165.0,
+   "contact_quotient": 0.232,
+   "closed_quotient": 0.209,
+   "h1_h2": -1.3,
+   "mean_flow": 247.0,
+   "ac_flow": 522.7,
+   "spl_30cm": 86.9
+  },
+  "LCA0.7_TA0.4": {
+   "oscillates": true,
+   "f0": 174.7,
+   "contact_quotient": 0.421,
+   "closed_quotient": 0.288,
+   "h1_h2": 1.5,
+   "mean_flow": 118.5,
+   "ac_flow": 311.7,
+   "spl_30cm": 84.5
+  },
+  "LCA0.7_TA0.6": {
+   "oscillates": true,
+   "f0": 192.4,
+   "contact_quotient": 1.0,
+   "closed_quotient": 0.285,
+   "h1_h2": -2.2,
+   "mean_flow": 46.3,
+   "ac_flow": 97.5,
+   "spl_30cm": 64.4
+  },
+  "LCA0.8_TA0.1": {
+   "oscillates": true,
+   "f0": 152.2,
+   "contact_quotient": 0.187,
+   "closed_quotient": 0.181,
+   "h1_h2": -2.1,
+   "mean_flow": 316.8,
+   "ac_flow": 645.0,
+   "spl_30cm": 87.2
+  },
+  "LCA0.8_TA0.2": {
+   "oscillates": true,
+   "f0": 162.9,
+   "contact_quotient": 0.24,
+   "closed_quotient": 0.215,
+   "h1_h2": -1.8,
+   "mean_flow": 234.8,
+   "ac_flow": 516.6,
+   "spl_30cm": 87.2
+  },
+  "LCA0.8_TA0.4": {
+   "oscillates": true,
+   "f0": 170.9,
+   "contact_quotient": 0.419,
+   "closed_quotient": 0.291,
+   "h1_h2": 2.4,
+   "mean_flow": 118.8,
+   "ac_flow": 315.4,
+   "spl_30cm": 82.8
+  },
+  "LCA0.8_TA0.6": {
+   "oscillates": true,
+   "f0": 182.2,
+   "contact_quotient": 1.0,
+   "closed_quotient": 0.279,
+   "h1_h2": -0.7,
+   "mean_flow": 42.7,
+   "ac_flow": 118.6,
+   "spl_30cm": 69.0
+  }
+ },
+ "adduction_phonates": "20/28",
+ "skewing": {
+  "mri_epilarynx": 2.47,
+  "wide_epilarynx": 2.89
+ }
+}
