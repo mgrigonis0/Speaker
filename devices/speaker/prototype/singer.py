@@ -27,6 +27,9 @@ X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.5
 POSTURE = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)
 USE_POSTURE = True
 DELAY = 0.13; TI = 0.2; GATE = 150.0
+# legato re-articulation: breath pressure dips only slightly between slurred notes (was 0.3, an unsourced
+# test choice that pushed every note boundary to the phonation threshold)
+DIP = 0.85
 arr, keys = G.build(G.STORY96_AA, G.STORY96_LEN)
 NS, NB = len(arr['A']), len(arr['bl'])
 
@@ -103,8 +106,8 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         n = int(d * FS); u = np.arange(n) / n
         p = P0 * (0.85 + 0.30 * np.sin(np.pi * u ** alpha) ** 2)
         r = int(0.06 * FS); w = 0.5 - 0.5 * np.cos(np.pi * np.arange(r) / r)
-        p[:r] *= (0.3 + 0.7 * w) if k else w
-        p[-r:] *= (0.3 + 0.7 * w[::-1]) if k < len(notes) - 1 else w[::-1]
+        p[:r] *= (DIP + (1 - DIP) * w) if k else w
+        p[-r:] *= (DIP + (1 - DIP) * w[::-1]) if k < len(notes) - 1 else w[::-1]
         Pl.append(p); tgt.append(np.full(n, midi_hz(m)))
     Pl = np.concatenate(Pl) * G.CMH2O; tgt = np.concatenate(tgt); N = len(Pl)
     nchunk = N // CH
@@ -156,5 +159,5 @@ SCORE = [(50, 1.6), (52, 1.6), (48, 2.4)]        # D3, E3, C3
 
 if __name__ == '__main__':
     a, f = pitch_map(); print('pitch map', [(round(x, 2), round(v, 1)) for x, v in zip(a, f)])
-    y, log = sing(SCORE); save(y, 's2d_singer.wav')
+    y, log = sing(SCORE); save(y, 's2f_singer.wav')
     print('ok')

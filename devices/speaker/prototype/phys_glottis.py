@@ -362,6 +362,8 @@ def _titze_forces(psg, pe, xi1, xi2, Ae, zn, L, T, delta):
 
 
 NSLICE = 12
+ETA_K = 100.0      # cm^-2, cover spring nonlinearity (Story & Titze 1995; IF72)
+ETA_H = 500.0      # cm^-2, collision spring nonlinearity (Story & Titze 1995 eq. 6; IF72)
 
 
 @njit(cache=True)
@@ -386,9 +388,9 @@ def _slices(psg, pe, y0, y1, x01, x02, L, T, zn, Ae, k1, k2, colk):
         ga += max(0.0, min(2 * dz * xi1, 2 * dz * xi2))
         if colk > 0.0:
             if xi1 < 0.0:
-                F1 += 2.0 * colk * 3.0 * k1 / L * (-xi1) * sn * dz; c1 += 1.0
+                F1 += 2.0 * colk * 3.0 * k1 / L * (-xi1 + ETA_H * (-xi1) ** 3) * sn * dz; c1 += 1.0
             if xi2 < 0.0:
-                F2 += 2.0 * colk * 3.0 * k2 / L * (-xi2) * sn * dz; c2 += 1.0
+                F2 += 2.0 * colk * 3.0 * k2 / L * (-xi2 + ETA_H * (-xi2) ** 3) * sn * dz; c2 += 1.0
     return F1, F2, ga, c1 / NSLICE, c2 / NSLICE
 
 
@@ -397,9 +399,13 @@ def _eom(y, f1, f2, pr):
     m1, m2, M, k1, k2, K, kc, b1, b2, bB = pr[0], pr[1], pr[2], pr[3], pr[4], pr[5], pr[6], pr[7], pr[8], pr[9]
     d = np.empty(6)
     d[0] = y[3]; d[1] = y[4]; d[2] = y[5]
-    d[3] = (f1 - b1 * (y[3] - y[5]) - k1 * (y[0] - y[2]) - kc * (y[0] - y[1])) / m1
-    d[4] = (f2 - b2 * (y[4] - y[5]) - k2 * (y[1] - y[2]) - kc * (y[1] - y[0])) / m2
-    d[5] = (k1 * (y[0] - y[2]) + k2 * (y[1] - y[2]) + b1 * (y[3] - y[5]) + b2 * (y[4] - y[5]) - K * y[2] - bB * y[5]) / M
+    # cover springs nonlinear: k (D + eta D^3), eta = 100 cm^-2 (Story & Titze 1995 eqs. 2-3; also IF72's
+    # eta_k = 100); body spring linear (no body coefficient in the sources read)
+    D1 = y[0] - y[2]; D2 = y[1] - y[2]
+    s1 = k1 * (D1 + ETA_K * D1 * D1 * D1); s2 = k2 * (D2 + ETA_K * D2 * D2 * D2)
+    d[3] = (f1 - b1 * (y[3] - y[5]) - s1 - kc * (y[0] - y[1])) / m1
+    d[4] = (f2 - b2 * (y[4] - y[5]) - s2 - kc * (y[1] - y[0])) / m2
+    d[5] = (s1 + s2 + b1 * (y[3] - y[5]) + b2 * (y[4] - y[5]) - K * y[2] - bB * y[5]) / M
     return d
 
 

@@ -412,3 +412,30 @@ So the level is far too low to fill the spectrum.
 
 - Tuning: +2/+3 cents. Jitter 0.35 %, shimmer 1.8 %.
 - What remains is mostly the tract: 1–1.5 kHz (the speech /ɑ/) and 3–4 kHz (epilarynx/F4 region). These belong to S3 geometry and S5 losses.
+
+### S2e (2026-11-01): "the buzz comes with loudness"
+
+**User:** the buzz comes from loudness, probably louder = brighter.
+
+**Measured:**
+- Band growth per dB of level, re 80–1000 Hz, VocalSet male messa (inside notes): 1–2k 0.43, 2–3k 0.28, 3–4.5k 0.51, 4.5–8k **0.26** (IQR 0.13–0.52).
+- s2d: −0.2 / 0.29 / 0.53 / **0.76**.
+
+**Tissue stiffening added:**
+- Cover springs k(D + ηD³), η = 100 cm⁻²; collision 3k(p + 500p³) (Story & Titze 1995 eqs. 2–6, via a third party's extracted notes; matches IF72's η values).
+- Effect: F0 vs P_sub 1.0 → **2.0 Hz/cmH₂O** (inside 0.5–6). Amplitude per doubling ×1.87: slightly sublinear, still too steep.
+- High-band growth: 0.76 → 0.61, still ~2× the VocalSet median.
+
+**Own error removed:** the legato pressure dip to 30 % between notes was an unsourced test choice. Now 85 %.
+
+**Main finding:** the loudness and brightness jump from note to note.
+- In s2f: D3 ≈ 41–45 dB, E3 ≈ 47–51 dB, C3 ≈ 33–38 dB, at the same breath pressure.
+- Reason: changing pitch with CT also changes the posture. Higher CT means a smaller posterior gap (2.3 → 1.0 → 0.5 mm² over CT 0 / 0.2 / 0.4) and a thinner fold, so high notes come out tighter, louder and brighter, and low notes leaky, quiet and dark.
+- Real singers keep level and timbre steady across notes. They regulate loudness by ear (loudness-shift reflex, latency ~157 ms, Bauer et al. 2006) and scale pressure and adduction with pitch.
+
+**Side effect of the stiffening:** with pitch now more pressure-dependent, notes sag 24–39 cents as the swell falls, because the reflex lags.
+
+**Open:**
+1. Loudness regulation and pitch-pressure compensation in the singer (performance control).
+2. Excess high-band growth at high amplitude.
+3. Pitch range from CT alone is narrow: 104–165 Hz over CT 0–0.6.
