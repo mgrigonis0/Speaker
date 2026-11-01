@@ -1,0 +1,18 @@
+{
+ "radiated": {
+  "change": {
+   "hnr": 20.7,
+   "sub": -36.5
+  },
+  "note2": {
+   "hnr": 30.3,
+   "sub": -48.8
+  }
+ },
+ "hz100_change": -62.6,
+ "hz100_note": -71.3,
+ "peak_var_change": 1.15,
+ "peak_var_note": 0.31,
+ "mfdr_var_change": 1.3,
+ "mfdr_var_note": 0.91
+}

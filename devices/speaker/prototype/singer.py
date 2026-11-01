@@ -396,6 +396,12 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         traj = np.stack([smooth_steps(traj[:, j], VOWEL_TRANS * 100) for j in range(traj.shape[1])], 1)
         import phys_tract as PT
         tract_sec = keys['tract']
+        # S2z: tract areas per chunk edge and the wall velocity there (central difference), so the moving-wall
+        # flow ramps continuously across chunks instead of stepping at every chunk edge
+        a_all = np.array([PT.resample_area(traj[i], Lsing)[0] for i in range(nchunk)])
+        dxt = arr['dx'][tract_sec]
+        v_edge = np.zeros_like(a_all)
+        v_edge[1:-1] = (a_all[2:] - a_all[:-2]) / (2 * CH / FS) * dxt
     # planned vibrato (cents) at control-row resolution, phase continuous across the phrase
     nrow = N // CD + 2
     vib_row = np.zeros(nrow)
@@ -464,19 +470,21 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         ct_rows = np.maximum(0.0, a_cmd + vib_row[r0:r1] * slope_now) * ratio['CT'][r0:r1]
         prm, ach = rules(ct_rows, ta_rows * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
                          addu[np.minimum(np.arange(r0, r1) * CD, N - 1)], ta_post=ta_rows)
-        A_end = None
+        A_end = None; mv = {}
         if tract_areas is not None:
-            a_now, _ = PT.resample_area(traj[i], Lsing)
-            a_next, _ = PT.resample_area(traj[min(i + 1, nchunk - 1)], Lsing)
+            a_now = a_all[i]; a_next = a_all[min(i + 1, nchunk - 1)]
             arr['A'][tract_sec] = a_now
             arr['S'][tract_sec] = PT.perimeter_tract(a_now, Lsing / len(a_now))
             if np.max(np.abs(a_next - a_now)) > 1e-6:
                 A_end = arr['A'].copy(); A_end[tract_sec] = a_next      # move smoothly across the chunk
+                mv = dict(dV0=np.zeros(NS), dV1=np.zeros(NS), S_end=arr['S'].copy())
+                mv['dV0'][tract_sec] = v_edge[i]; mv['dV1'][tract_sec] = v_edge[min(i + 1, nchunk - 1)]
+                mv['S_end'][tract_sec] = PT.perimeter_tract(a_next, Lsing / len(a_next))
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
-                                 Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end)))
+                                 Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         ugm[i] = float(np.mean(o[1])); tal[i] = ta_now
         w0 = max(0, s0 + CH - int(0.04 * FS))

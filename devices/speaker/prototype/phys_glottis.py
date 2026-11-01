@@ -1034,7 +1034,8 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 
 @njit(cache=True)
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
-                       P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0):
+                       P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
+                       dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1)):
     """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
     left updated, so a render can run in chunks with a controller between them (rec_every = 1).
     S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
@@ -1061,7 +1062,12 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
         else:
             Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
     moving = A_end.shape[0] > 1
-    A0 = A.copy()
+    A0 = A.copy(); S0 = S.copy()
+    # S2z: wall-flow ramp (dV0 -> dV1, per section, cm^3/s) and perimeter ramp (S0 -> S_end) across the chunk;
+    # without them the wall flow is constant per chunk and steps at every chunk edge (a 100 Hz buzz while the
+    # tract moves) and the wall losses step with the perimeter
+    ramp_v = dV0.shape[0] > 1; ramp_s = S_end.shape[0] > 1
+    dVdt = np.zeros(A.shape[0])
     if moving:
         dVdt = (A_end - A0) * dx / (n * dt)            # moving walls displace air (Maeda 1982 continuity term)
     gsub = bl[gb]; gsup = br[gb]
@@ -1084,6 +1090,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
         if moving:
             fr = (t + 1.0) / n
             A = A0 + (A_end - A0) * fr
+            if ramp_s:
+                S = S0 + (S_end - S0) * fr
+            if ramp_v:
+                dVdt = dV0 + (dV1 - dV0) * (t + 0.5) / n
+            As = A[gsub]; Ae = A[gsup]                  # S2z: glottal entry/exit areas follow the moving tract
             Cs = A * dx / (RHO * C * C)
             Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
             Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_F * KAPPA / 2.0)

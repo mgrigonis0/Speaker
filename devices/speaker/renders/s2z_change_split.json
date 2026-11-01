@@ -1,0 +1,42 @@
+{
+ "full": {
+  "change": {
+   "hnr": 14.9,
+   "sub": -15.4
+  },
+  "note2": {
+   "hnr": 31.0,
+   "sub": -54.9
+  }
+ },
+ "no_dip": {
+  "change": {
+   "hnr": 15.6,
+   "sub": -21.4
+  },
+  "note2": {
+   "hnr": 31.1,
+   "sub": -54.9
+  }
+ },
+ "same_vowel": {
+  "change": {
+   "hnr": 23.4,
+   "sub": -15.0
+  },
+  "note2": {
+   "hnr": 25.2,
+   "sub": -39.3
+  }
+ },
+ "same_pitch": {
+  "change": {
+   "hnr": 15.6,
+   "sub": -36.0
+  },
+  "note2": {
+   "hnr": 30.3,
+   "sub": -48.8
+  }
+ }
+}

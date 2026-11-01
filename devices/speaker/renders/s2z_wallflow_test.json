@@ -1,0 +1,26 @@
+{
+ "as_is": {
+  "change": {
+   "hnr": 20.7,
+   "sub": -36.8
+  },
+  "note2": {
+   "hnr": 30.3,
+   "sub": -48.9
+  },
+  "100Hz_change_dB": -63.0,
+  "100Hz_note_dB": -71.1
+ },
+ "wallflow_off": {
+  "change": {
+   "hnr": 20.7,
+   "sub": -36.8
+  },
+  "note2": {
+   "hnr": 30.3,
+   "sub": -48.9
+  },
+  "100Hz_change_dB": -63.0,
+  "100Hz_note_dB": -71.1
+ }
+}
