@@ -263,7 +263,7 @@ def _passive_stress(eps):
     return out                                  # cover (mucosa), ligament, passive muscle
 
 
-def ts_rules(act, ata, alc, x0=None, p=TS, ata_shape=None):
+def ts_rules(act, ata, alc, x0=None, p=TS, ata_shape=None, eps=None):
     """muscle activations (arrays, 0..1) -> per-sample mechanical parameters of the three-mass model.
     ata_shape: TA activation used for the fold SHAPE rules (nodal point, body depth). The shape rules
     describe the posture of a muscle bulk that has to move tissue to change shape; the twitch ripple of
@@ -271,7 +271,10 @@ def ts_rules(act, ata, alc, x0=None, p=TS, ata_shape=None):
     Default: same as ata."""
     act, ata, alc = (np.asarray(v, float) for v in (act, ata, alc))
     ats = ata if ata_shape is None else np.asarray(ata_shape, float)
-    eps = p['G'] * (p['R'] * act - ata) - p['H'] * alc                  # strain (55)
+    if eps is None:
+        eps = p['G'] * (p['R'] * act - ata) - p['H'] * alc              # strain (55)
+    else:                                                               # strain from the posture model
+        eps = np.broadcast_to(np.asarray(eps, float), act.shape) * 1.0
     L = p['L0'] * (1 + eps)                                             # length
     T = p['T0'] / (1 + 0.8 * eps)                                       # thickness (59)
     zn = T * (1 + ats) / 3                                              # nodal point (58)
@@ -358,6 +361,37 @@ def _titze_forces(psg, pe, xi1, xi2, Ae, zn, L, T, delta):
     return f1, f2, a1, a2
 
 
+NSLICE = 12
+
+
+@njit(cache=True)
+def _slices(psg, pe, y0, y1, x01, x02, L, T, zn, Ae, k1, k2, colk):
+    """Glottis in NSLICE slices along the fold length. The membranous fold is clamped at the anterior
+    commissure and at the vocal process, so its first longitudinal mode is a half-sine: the half-width
+    at position z (0 = posterior) is the triangular rest shape plus the mid-length displacement times
+    sin(pi z / L). The same mode shape is behind the dynamic-strain term. Each slice gets the Titze (2002)
+    pressures for its own convergent/divergent areas. Forces, collision and contact enter the lumped
+    masses as generalised (modal) forces: 2 * sum f(z) sin(pi z / L).
+    Returns F1, F2 (generalised), total minimal area, contact fractions al1, al2."""
+    dz = L / NSLICE
+    F1 = 0.0; F2 = 0.0; ga = 0.0; c1 = 0.0; c2 = 0.0
+    for k in range(NSLICE):
+        z = (k + 0.5) * dz
+        sn = np.sin(np.pi * z / L)
+        r = 1.0 - z / L
+        xi1 = x01 * r + y0 * sn
+        xi2 = x02 * r + y1 * sn
+        f1, f2, a1, a2 = _titze_forces(psg, pe, xi1, xi2, Ae, zn, dz, T, 1e-9)
+        F1 += 2.0 * f1 * sn; F2 += 2.0 * f2 * sn
+        ga += max(0.0, min(2 * dz * xi1, 2 * dz * xi2))
+        if colk > 0.0:
+            if xi1 < 0.0:
+                F1 += 2.0 * colk * 3.0 * k1 / L * (-xi1) * sn * dz; c1 += 1.0
+            if xi2 < 0.0:
+                F2 += 2.0 * colk * 3.0 * k2 / L * (-xi2) * sn * dz; c2 += 1.0
+    return F1, F2, ga, c1 / NSLICE, c2 / NSLICE
+
+
 @njit(cache=True)
 def _eom(y, f1, f2, pr):
     m1, m2, M, k1, k2, K, kc, b1, b2, bB = pr[0], pr[1], pr[2], pr[3], pr[4], pr[5], pr[6], pr[7], pr[8], pr[9]
@@ -405,7 +439,10 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     for t in range(n):
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
-        if tri > 0.0:
+        if tri >= 2.0:
+            sF1, sF2, ga_s, sal1, sal2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
+            xi1 = ga_s / (2 * L); xi2 = xi1; al1 = sal1; al2 = sal2; pn1 = 0.0; pn2 = 0.0
+        elif tri > 0.0:
             # triangular glottis (Birkholz 2011; TBCM of Galindo 2017 / Alzamendi 2022 eqs. 7a-b): the rest
             # half-width is x0 at the vocal process and 0 at the anterior commissure, so closure zips
             # from the front; areas, contact fractions and mean penetration from _fold_geom
@@ -472,11 +509,17 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             kk = pr[19] + 9.8696 * sgc * (pr[16] / L) * T
             pr[3] = kk * aa; pr[4] = kk * (1 - aa)
             pr[5] = pr[20] + 9.8696 * sgb * pr[17] * T / L
-        f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
+        if tri >= 2.0:
+            # slice forces with the current pressures (dynamic-strain stiffness already in pr)
+            f1, f2, ga_s, al1, al2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
+        else:
+            f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
         # collision (Ishizaka & Flanagan 1972 convention, also used by Birkholz 2011): when a cover mass
         # crosses the midline an extra spring of 3 k_i pushes back, and its damping ratio rises by 1.0
         cz1 = 0.0; cz2 = 0.0
-        if colk > 0.0:
+        if tri >= 2.0:
+            cz1 = al1; cz2 = al2
+        elif colk > 0.0:
             if tri > 0.0:
                 f1 += colk * 3.0 * pr[3] * pn1; cz1 = al1
                 f2 += colk * 3.0 * pr[4] * pn2; cz2 = al2
@@ -509,7 +552,11 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
         if t % rec_every == 0:
             i = t // rec_every
             if i < nrec:
-                Ugr[i] = U[gb]; Agr[i] = ga + ach[t]; Psr[i] = P[gsub]; x1r[i] = xi1; x2r[i] = xi2
+                Ugr[i] = U[gb]; Agr[i] = ga + ach[t]; Psr[i] = P[gsub]
+                if tri >= 2.0:
+                    x1r[i] = al1; x2r[i] = al2          # contact fractions (EGG-like contact)
+                else:
+                    x1r[i] = xi1; x2r[i] = xi2
     return out, Ugr, Agr, Psr, x1r, x2r
 
 
@@ -551,7 +598,10 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     for t in range(n):
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
-        if tri > 0.0:
+        if tri >= 2.0:
+            sF1, sF2, ga_s, sal1, sal2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
+            xi1 = ga_s / (2 * L); xi2 = xi1; al1 = sal1; al2 = sal2; pn1 = 0.0; pn2 = 0.0
+        elif tri > 0.0:
             # triangular glottis (Birkholz 2011; TBCM of Galindo 2017 / Alzamendi 2022 eqs. 7a-b): the rest
             # half-width is x0 at the vocal process and 0 at the anterior commissure, so closure zips
             # from the front; areas, contact fractions and mean penetration from _fold_geom
@@ -625,11 +675,17 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             kk = pr[19] + 9.8696 * sgc * (pr[16] / L) * T
             pr[3] = kk * aa; pr[4] = kk * (1 - aa)
             pr[5] = pr[20] + 9.8696 * sgb * pr[17] * T / L
-        f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
+        if tri >= 2.0:
+            # slice forces with the current pressures (dynamic-strain stiffness already in pr)
+            f1, f2, ga_s, al1, al2 = _slices(P[gsub], P[gsup], y[0], y[1], pr[13], pr[14], L, T, zn, Ae, pr[3], pr[4], colk)
+        else:
+            f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
         # collision (Ishizaka & Flanagan 1972 convention, also used by Birkholz 2011): when a cover mass
         # crosses the midline an extra spring of 3 k_i pushes back, and its damping ratio rises by 1.0
         cz1 = 0.0; cz2 = 0.0
-        if colk > 0.0:
+        if tri >= 2.0:
+            cz1 = al1; cz2 = al2
+        elif colk > 0.0:
             if tri > 0.0:
                 f1 += colk * 3.0 * pr[3] * pn1; cz1 = al1
                 f2 += colk * 3.0 * pr[4] * pn2; cz2 = al2
@@ -662,7 +718,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
         if t % rec_every == 0:
             i = t // rec_every
             if i < nrec:
-                Ugr[i] = U[gb]; Agr[i] = ga + ach[t]; Psr[i] = P[gsub]; x1r[i] = xi1; x2r[i] = xi2
+                Ugr[i] = U[gb]; Agr[i] = ga + ach[t]; Psr[i] = P[gsub]
+                if tri >= 2.0:
+                    x1r[i] = al1; x2r[i] = al2          # contact fractions (EGG-like contact)
+                else:
+                    x1r[i] = xi1; x2r[i] = xi2
     sc[0] = Uf; sc[1] = Uc
     return out, Ugr, Agr, Psr, x1r, x2r
 

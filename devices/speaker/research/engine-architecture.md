@@ -364,3 +364,51 @@ Together: thin, nasal-bright, very pure. That is "buzzy" (kazoo-like).
 - 0–1 kHz flicker: still low.
 
 So the level is far too low to fill the spectrum.
+
+### S2d (2026-11-01): source of the buzz — posture and the bowing fold
+
+**1. Five-muscle posture** (`prototype/posture.py`): Titze & Hunter 2007 CAJ/CTJ dynamics with Kelvin tissue forces.
+- Direction cosines: T&H Table 1. Geometry and masses: Alzamendi Table I.
+- Joint stiffnesses (Titze 2006 eqs. 3.14–3.19, 3.47–3.53) and per-muscle tissue constants: from the Titze 2006 transcription in the Zañartu lab's published MATLAB code; numbers only.
+- Ours: joint damping in the published k(x + t·ẋ) form, and the arytenoid-collision penalty.
+- Checks:
+  - 100 % LCA closes the vocal processes in 66 ms (T&H: 75 ms).
+  - 100 % PCA opens in ~40 ms (50 ms); maximum opening within the published angles.
+  - 100 % CT strain is +0.18 — possibly low, unverified.
+- `glottis_posture.py` feeds the posture's strain, vocal-process gap and posterior glottal opening (as the chink) into the fold rules. This replaces the hand-picked x0.
+
+**2. Bowing fold** (`phys_glottis._slices`, `tri = 2`):
+- The membranous fold is clamped at both ends, so its first mode is a half-sine along the length — the same shape the dynamic-strain term already assumed.
+- The glottis is computed in 12 slices, each with its own Titze 2002 pressures; forces and collision enter as modal forces.
+- Closure now zips from the ends to the middle instead of the whole slit shutting at once.
+
+**3. Contact quotient corrected:** the "closed quotient" compared with Henrich earlier counted only full closure, while Henrich's is an EGG contact quotient (any contact). Measured as contact: 0.26 (LCA/IA 0.5) to 0.41 (0.8). Real M1: 0.4–0.6.
+
+**4. Source spectrum** (glottal flow, 0.5–4 kHz):
+
+| Variant | Slope | Flow H1–H2 |
+|---|---|---|
+| Rigid block, hand x0 | −14.5 dB/oct | 7.6 dB |
+| Slices, LCA/IA 0.5 | −12.8 | 12.6 |
+| Slices, LCA/IA 0.7 | −8.6 | – |
+| Slices, LCA/IA 0.8 | −10.4 | – |
+
+- The classic modal slope is ~ −12 (Fant), so the singer uses LCA = IA = 0.5. This is a performance setting chosen against that documented target.
+- Strong adduction gives a pressed, buzzy source.
+
+**5. `renders/s2d_singer.mp3`** vs VocalSet /a/ at the same pitch (dB re strongest harmonic):
+
+| Band | VocalSet median (IQR) | s2c (rigid block) | **s2d** |
+|---|---|---|---|
+| 100–300 | −13.7 (−16.9…−10.5) | −21.5 | **−16.1** |
+| 300–600 | −7.1 (−10.9…−3.5) | −12.8 | −11.3 |
+| 1000–1500 | −14.4 (−15.4…−10.7) | −2.2 | −7.1 (tract) |
+| 2000–3000 | −18.3 | −20.8 | −17.8 |
+| 3000–4000 | −25.7 (−31.6…−22.2) | −20.3 | −19.7 (tract?) |
+| 4000–6000 | −44.3 (−46.9…−37.3) | −35.4 | **−38.0** |
+| 6000–9000 | −44.4 | −43.2 | −44.6 |
+| noise between harmonics | −20.6 | −28.6 | −26.2 |
+| crest factor | 7.09 dB | 6.65 | **7.08** |
+
+- Tuning: +2/+3 cents. Jitter 0.35 %, shimmer 1.8 %.
+- What remains is mostly the tract: 1–1.5 kHz (the speech /ɑ/) and 3–4 kHz (epilarynx/F4 region). These belong to S3 geometry and S5 losses.

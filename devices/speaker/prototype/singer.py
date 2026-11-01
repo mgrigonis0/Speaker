@@ -21,6 +21,11 @@ import mu_pool as M
 
 FS = G.FS_INT; CD = 16; FC = FS // CD; CH = FS // 100           # 10 ms control chunks
 X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.5
+# posture mode (default): vocal-process gap, strain and posterior opening from the five-muscle posture model
+# (posture.py), glottis in slices with the fold's half-sine mode (phys_glottis._slices). Adduction setting
+# chosen so the glottal-flow spectrum has the classic modal slope (~ -12 dB/oct, Fant): LCA = IA = 0.5.
+POSTURE = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)
+USE_POSTURE = True
 DELAY = 0.13; TI = 0.2; GATE = 150.0
 arr, keys = G.build(G.STORY96_AA, G.STORY96_LEN)
 NS, NB = len(arr['A']), len(arr['bl'])
@@ -34,16 +39,45 @@ def f0_of(ug, fs=FS):
     return fs / np.median(np.diff(z))
 
 
+_PT = {}
+
+
+def posture_table(cts=np.linspace(0.0, 0.8, 17)):
+    """strain, vocal-process gap (cm) and posterior opening (cm^2) vs CT at the fixed POSTURE"""
+    key = tuple(sorted(POSTURE.items()))
+    if key not in _PT:
+        import glottis_posture as GP
+        rows = [GP.fold_setting(dict(POSTURE, CT=float(c))) for c in cts]
+        _PT[key] = (cts, np.array([r['eps'] for r in rows]), np.array([r['x0'][0] for r in rows]),
+                    np.array([r['x0'][1] for r in rows]), np.array([r['ach'] for r in rows]))
+    return _PT[key]
+
+
+def rules(act_ct, ata, alc):
+    """ts_rules rows; in posture mode the strain, x0 and chink come from the posture table"""
+    if not USE_POSTURE:
+        return G.ts_rules(act_ct, ata, alc, X0), 0.0
+    c, e, x01, x02, ach = posture_table()
+    a = np.clip(act_ct, c[0], c[-1])
+    prm = G.ts_rules(act_ct, ata, alc, (0.0, 0.0), eps=np.interp(a, c, e))
+    prm[:, 13] = np.interp(a, c, x01); prm[:, 14] = np.interp(a, c, x02)
+    return prm, float(np.interp(np.median(a), c, ach))
+
+
 def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.6, 13), cache=os.path.join(HERE, 'out', 'pitch_map.json')):
-    key = f'{P_cm}_{ATA}_{ALC}_{X0}'
+    key = f'{P_cm}_{ATA}_{ALC}_{X0}' + (f'_posture{sorted(POSTURE.items())}_slices' if USE_POSTURE else '')
     data = json.load(open(cache)) if os.path.exists(cache) else {}
     if key in data:
         a, f = np.array(data[key]['act']), np.array(data[key]['f0'])
         return a, f
     n = int(0.5 * FS); f0 = []
     for a in acts:
-        out, Ug, Ag, Ps, x1, x2 = G.run_bcm(arr, keys, 0.5, P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000),
-                                            act=a, ata=ATA, alc=ALC, x0=X0, tri=1.0)
+        nc = n // CD + 1
+        prm, ach = rules(np.full(nc, a), np.full(nc, ATA), np.full(nc, ALC))
+        out, Ug, Ag, Ps, x1, x2 = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
+                                                 arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
+                                                 P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, ach),
+                                                 1.0, 1.0, 2.0 if USE_POSTURE else 1.0)
         f0.append(f0_of(Ag[n // 2:]))
     data[key] = dict(act=list(map(float, acts)), f0=list(map(float, f0)))
     json.dump(data, open(cache, 'w'), indent=1)
@@ -98,11 +132,11 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 c -= (0.01 / TI) * e * float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], dslope[np.isfinite(fmap)]))
         a_cmd = max(0.0, ff[i] + c); cmd[i] = a_cmd; corr[i] = c
         r0 = i * CH // CD; r1 = r0 + CH // CD + 1
-        prm = G.ts_rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1], X0)
+        prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1])
         s0 = i * CH
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
-                                 Pl[s0:s0 + CH].copy(), prm, CD, np.zeros(CH), 1.0, 1.0, 1.0, *st,
+                                 Pl[s0:s0 + CH].copy(), prm, CD, np.full(CH, ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         w0 = max(0, s0 + CH - int(0.04 * FS))
@@ -122,6 +156,5 @@ SCORE = [(50, 1.6), (52, 1.6), (48, 2.4)]        # D3, E3, C3
 
 if __name__ == '__main__':
     a, f = pitch_map(); print('pitch map', [(round(x, 2), round(v, 1)) for x, v in zip(a, f)])
-    y, log = sing(SCORE); save(y, 's2c_singer_asp.wav')
-    y0, log0 = sing(SCORE, aspiration=False); save(y0, 's2c_singer.wav')
+    y, log = sing(SCORE); save(y, 's2d_singer.wav')
     print('ok')
