@@ -491,3 +491,34 @@ The top band now grows with loudness as in real singers. What remains is 3–4.5
   - a, e, o, u sing within 12 cents;
   - **/i/ fails:** −223 cents, 16 % unvoiced, high-frequency bursts at its transitions.
   - /i/ is the vowel with F1 lowest and nearest to F0 harmonics and the narrowest oral constriction. That points at the F0–F1 interaction regime (Titze 2008 instabilities) or at the per-chunk area update.
+
+### S3b (2026-11-01): buzz vs kazoo trade-off; pitch ceiling
+
+**User on s3a:** good, but still a bit buzzy.
+
+**New calibrated measure — closure snap.** The 99th-percentile / median ratio of the >6 kHz level in 2 ms frames:
+- VocalSet male scales / messa / forte: 2.3–5.2, and never more than 6× the median.
+- Engine: modal (s3a, s3e) 3.75 — in range; mid (LCA/IA .55, TA .3) 6.0; chest (.6/.4) unstable in performance; Alzamendi Table IV posture set 8.9.
+
+**Pitch-averaged spectral envelope** (dB re H1, singer /a/, mean over 4 CT levels), RMS error vs VocalSet median:
+- chest 5.7–6.4;
+- mid 7.1–7.4;
+- modal 7.4–8.1.
+
+**The trade-off:**
+- More adduction gives a longer contact phase, which strengthens F1 relative to F2 (less kazoo) — but the closures snap (more buzz). The modal setting is the reverse.
+- Real chest voice has long contact *without* the snap. The current fold mechanics cannot produce both. This is the core open problem of the source.
+- The approximations most likely responsible:
+  - Titze 2002 pressures applied per slice;
+  - the IF72 collision convention;
+  - stepwise contact damping. A smooth version was tried and made it worse; reverted.
+
+**Pitch ceiling:**
+- With the current posture, full CT gives about 16–18 % strain, and F0 saturates near 170–176 Hz even in a uniform wide tube. On /i/ it is near 110–116 Hz, which is why /i/ cannot reach F3.
+- Real voices: modal range about 2 octaves, and close vowels slightly *higher* F0 than open ones (intrinsic vowel pitch).
+- Strain is capped by the CTJ joint stops (Titze 2006 eqs. 3.47–3.53: translation 1.5 mm, rotation 0.2 rad) together with stiff passive fold tissue.
+- Alzamendi Table IV's ligament/mucosa ε₂ = −0.3 looks like a sign confusion (their code comments flag it). With the Titze values, strain is still capped at ~0.18.
+
+**Reverted** to the last stable posture (`renders/s3e_aa.mp3`: in tune, no snap). The "i" in the vowel phrase is still broken (−217 cents).
+
+**Next (sourced):** replace the approximations in the contact/force/rule chain with the published triangular body-cover implementation (Galindo 2017 / Alzamendi 2022: `modelTBCM`, `modelTBCMforces`, `CalcBodyCoverParameters` in the Zañartu lab's MATLAB code, numbers and equations only). Then re-test closure snap, contact quotient, pitch range and intrinsic vowel pitch against the same measures.

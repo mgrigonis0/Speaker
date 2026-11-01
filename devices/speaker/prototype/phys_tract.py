@@ -43,6 +43,17 @@ def perimeter(A, width=2.5):
     return np.sqrt(circ ** 2 + (slit * np.exp(-A / 1.5)) ** 2)
 
 
+EPI_LEN = 3.2      # cm, epilaryngeal tube (narrow first ~3 cm of the MRI /a/)
+EPI_WIDTH = 1.0    # cm: the epilarynx is a near-elliptical tube ~1 cm wide, not a 2.5 cm tongue-palate slit;
+                   # an ellipse of 0.3 cm^2 with aspect ~3 has a perimeter ~2.4 cm (circle 1.9, 2.5 cm slit 5+)
+
+
+def perimeter_tract(areas, dxs):
+    """slit-aware perimeter, with the epilaryngeal tube's own width"""
+    areas = np.asarray(areas, float); x = np.cumsum(np.broadcast_to(dxs, areas.shape)) - 0.5 * np.broadcast_to(dxs, areas.shape)
+    return np.where(x < EPI_LEN, perimeter(areas, EPI_WIDTH), perimeter(areas))
+
+
 # thermal conduction (shunt) constants: gamma, thermal diffusivity of air (cm^2/s)
 GAMMA = 1.4
 KAPPA = 0.22
@@ -305,7 +316,7 @@ def build_voice(tract_areas, tract_len, sex='male', glottis=True, vp_area=0.0, l
         sidx = subglottal(net, sex)
         keys['sub_top'] = sidx[-1]
     a, d = resample_area(tract_areas, tract_len)
-    t = net.add_tube('tract', a, d, wall=True)
+    t = net.add_tube('tract', a, d, wall=True, perim=perimeter_tract(a, d))
     keys['tract'] = t
     if sub and glottis:
         keys['glottis_b'] = net.glottis(keys['sub_top'], t[0])

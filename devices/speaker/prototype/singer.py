@@ -23,7 +23,10 @@ FS = G.FS_INT; CD = 16; FC = FS // CD; CH = FS // 100           # 10 ms control 
 X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.5
 # posture mode (default): vocal-process gap, strain and posterior opening from the five-muscle posture model
 # (posture.py), glottis in slices with the fold's half-sine mode (phys_glottis._slices). Adduction setting
-# chosen so the glottal-flow spectrum has the classic modal slope (~ -12 dB/oct, Fant): LCA = IA = 0.5.
+# modal (LCA/IA .5, TA .2): source slope ~ -12 dB/oct (Fant) and closure transients inside the VocalSet range
+# (high-band 2 ms crest p99/median 3.75 vs 2.3-5.2). Chest (LCA/IA .6, TA .4; contact quotient 0.43, M1-like)
+# fits the static spectral envelope best but its closures are too impulsive (crest 6.0) and it destabilises
+# in performance - open problem: long contact without snap (see engine-architecture S3b).
 POSTURE = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)
 USE_POSTURE = True
 DELAY = 0.13; TI = 0.2; GATE = 150.0
@@ -283,7 +286,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         if tract_areas is not None:
             a_now, _ = PT.resample_area(traj[i], Lsing)
             arr['A'][tract_sec] = a_now
-            arr['S'][tract_sec] = PT.perimeter(a_now)
+            arr['S'][tract_sec] = PT.perimeter_tract(a_now, Lsing / len(a_now))
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
@@ -306,6 +309,8 @@ SCORE = [(50, 1.6), (52, 1.6), (48, 2.4)]        # D3, E3, C3
 
 
 if __name__ == '__main__':
+    y, log = sing([(50, 1.6, 'aa'), (52, 1.6, 'aa'), (48, 2.4, 'aa')])
+    save(y, 's3e_aa.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
     y, log = sing([(50, 1.0, 'aa'), (52, 1.0, 'eh'), (53, 1.0, 'ii'), (52, 1.0, 'oo'), (50, 1.6, 'uu')])
-    save(y, 's3b_vowels.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
+    save(y, 's3e_vowels.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
     print('ok')
