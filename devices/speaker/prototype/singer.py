@@ -265,7 +265,7 @@ SUNG_KW = {}         # vt_model.sung options (larynx_drop, hypo_widen); default 
 VOWEL_TRANS = 0.12   # s, vowel-to-vowel movement (CV transitions 25-48 ms are faster; vowel glides ~100-150 ms)
 
 
-def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True, loudness=True, compensate=True,
+def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True, loudness=True, compensate=True,
          vib_rate=0.0, vib_cents=0.0, vib_delay=0.3, vib_rise=0.4):
     """notes: list of (midi, seconds) or (midi, seconds, vowel). With vowels, the tract follows the vowel
     sequence (vt_model, singer's lower tract), moving between vowels over VOWEL_TRANS.
