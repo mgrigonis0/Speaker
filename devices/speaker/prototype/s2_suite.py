@@ -59,7 +59,7 @@ A_SUNG, L_SUNG = V.sung('aa')
 arr, keys = G.build(A_SUNG, L_SUNG)
 DCFIX = 1.0
 import singer as SG     # the singer's configuration: TRI, COLK, ta_of (firmness schedule)
-POST = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)          # singer.POSTURE (TA follows singer.ta_of in sweeps)
+POST = dict(SG.POSTURE)                                # singer.POSTURE (TA follows singer.ta_of in sweeps)
 
 
 def prm_for(n, ct=0.3, post=POST):

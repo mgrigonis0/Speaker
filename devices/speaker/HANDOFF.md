@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-01 (S2x: kazoo fixed by adduction 0.45, pending listening)_
+_Last updated: 2026-11-02 (S2z: adduction 0.45 adopted, note-change pop fixed, /a/ 1–2 kHz located in the tract)_
 
 ## What it does
 A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (lungs, vocal folds, throat, mouth), not samples or neural models, so age, sex, timbre and singer type are physical settings of one engine. Goal: organic and life-like, aiming toward realism. It exists only as an offline Python/numba prototype so far.
@@ -27,7 +27,7 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 |---|---|---|
 | `TRI` | 5.0 | layered-cover fold |
 | `COLK` | 0.03 | collision scale (contact pressure 0.5–2.4 kPa; in vivo 1.0 / 1.8 / 3.8 kPa soft / normal / loud) |
-| `POSTURE` | LCA = IA 0.5, TA 0.2 | phonation posture (LCA 0.6 closed the posterior gap: +10 dB high bands) |
+| `POSTURE` | LCA = IA 0.45, TA 0.2 | phonation posture (S2x: 0.5 closed the folds at once, pressed NAQ + kazoo; 0.6 closed the posterior gap) |
 | `TA_SCHED` | 0.12 / 0.27 / 0.27 at 3.5 / 7 / 10 cmH₂O | firmness follows breath (keeps flow human, Zhang 2015); capped: TA 0.33 at low CT period-doubles |
 | `P0` | 5.7 cmH₂O | default effort (user's choice between soft and normal) |
 | `ONSET`, `ADD_ONSET` | 0.45 s, 0.12 s | adduction leads, breath ramps through threshold |
@@ -60,6 +60,8 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - VocalSet comparisons are male /a/ only, without loudness or microphone matching.
 
 ## Next step
+**S2z done:** 0.45 adopted (user: sounds better); the note-change pop was the firmness stepping the folds' rest gap every 10 ms, now ramped (`sing`: `ta_rows`); compensation gain and reflex reset glide too. Left: small bursts at vowel moves (2.91 s /i/ release; also in 0.5), snap p99 6.3 / 5.3 (≤ 5.2). /a/ 1–2 kHz: source fine, tract formants too narrow (F2 +5.7 dB, F2–F3 valley −6…−11 dB, pitch-averaged): S1 loss physics. Flows now 223–345 mL/s (3–10 cmH₂O). **Proposed:** close S2 here (leftovers listed), then the tract bandwidths (S1 missing parts), then S3.
+
 **S2u done (engine-architecture.md S2u, `prototype/s2_closing_shape.py`):** vs Björkner et al. 2005 baritones our NAQ is 0.06–0.08 from 5.7 cmH₂O (singers reach ~0.07 only at their loudest) and MFDR ~2× theirs; ClQ does not shrink, the flow's fall is 2–2.6× steeper than the area's (inertive skew before closure, not a cut at closure). **S2v done (`prototype/s2_closure_anatomy.py`, `s2_epilarynx_naq.py`):** the skew is mostly tract loading (transglottal pressure ~3× its mean at MFDR; −12 cmH₂O above the folds at 5.7), the rest the glottis' air mass; the fold closes all at once along its length (≤ 0.4 ms). Widening the epilarynx helps but would cost the singer's ring (1/6 rule), so not the fix. Next: decide loading vs area shape from measured near-fold pressure swings and closing-zipper data (PDFs: Sundberg 1999 JASA; Björkner 2006 LPV; Sundberg et al. 2013 J Voice 27:411). **S2w done (`prototype/iaif.py`, `s2_iaif_validate.py`, `s2_vocalset_naq.py`; paid papers not available, so singers measured ourselves):** validated IAIF (±10 %) on VocalSet male /a/ low notes (F0 100–180 Hz, 10 singers): NAQ soft 0.154, loud 0.103, −0.0053/dB. Engine through the same pipeline: 0.099 at its softest (4 cmH₂O) to 0.057 at 10; default 0.074. Engine ~1.5–2× too pressed at every level, half the singers' NAQ change per dB. Target: NAQ ~0.13 at 5.7 cmH₂O, ~0.15–0.19 soft, ~0.10 loud, same pipeline. **S2x done (`s2_lever_test.py`, `s2x_render.py`):** the lever is adduction, not new physics: LCA/IA 0.45 gives NAQ 0.18 / 0.11 / 0.07 (4 / 5.7 / 10), brightening 0.24 dB/dB (VocalSet 0.26; was 0.96), tuning within ±12 c, close vowels off the cap; flow 224–344 mL/s; snap p99 5.3–5.9 (≤ 5.2 not yet) and one isolated click at 5.7. Waiting for the user's listening A/B (`renders/s2x_0.5_*` vs `s2x_0.45_*`); then adopt, fix the click, close S2 and move on (S3). Earlier text below kept for context.
 
 Continue S2, the loud kazoo. Located (engine-architecture.md S2t, `prototype/s2_brightening_split.py`): the fold opening brightens like a singer's (0.3–0.5 dB per dB of level; VocalSet 0.26), but the glottal flow brightens 1.0–1.35 dB per dB: the inertive flow still moving when the area closes is cut off, and that grows with loudness. Epilarynx width does not change the slope. Task: compare the closing-phase flow shape vs loudness (closing quotient, NAQ, MFDR) with published singer inverse-filtering data (Sundberg et al. 1999 JASA baritones; Björkner, Sundberg & Alku 2006 Logop Phoniatr Vocol 31:159: full texts needed, ask the user for PDFs if not open), then fix the too-steep final approach to closure in the layered cover (`phys_glottis` `tri = 5`). Also the clicks/thump at the default 5.7 cmH₂O. Then S5 (~12 kHz), then S3 articulators. Pass: high bands within VocalSet and brightening ≤ ~0.5 dB/dB, snap ≤ 5.2, flows and tuning unchanged; listening check with the user.

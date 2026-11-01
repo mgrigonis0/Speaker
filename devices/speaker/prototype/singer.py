@@ -27,7 +27,9 @@ X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.5
 # (high-band 2 ms crest p99/median 3.75 vs 2.3-5.2). Chest (LCA/IA .6, TA .4; contact quotient 0.43, M1-like)
 # fits the static spectral envelope best but its closures are too impulsive (crest 6.0) and it destabilises
 # in performance - open problem: long contact without snap (see engine-architecture S3b).
-POSTURE = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)
+# S2x: LCA = IA 0.45 (was 0.5): vocal-process gap ~0.3 mm instead of 0.1 mm; the 0.5 posture closed the folds all
+# at once like a pressed voice (NAQ 0.08 at 5.7 cmH2O vs singers' 0.10-0.15, kazoo brightening 0.96 vs VocalSet 0.26)
+POSTURE = dict(LCA=0.45, IA=0.45, PCA=0.0, TA=0.2)
 # S2h: fold firmness follows breath pressure. Real voices hold mean glottal flow near-constant, ~100-200 mL/s
 # (Zhang 2015, JASA 137:898, target 160 mL/s; Holmberg et al. 1988; Isshiki 1964), by tightening approximation
 # and stiffening as subglottal pressure rises. A fixed TA 0.2 gave 378 mL/s at 7 cmH2O; a fixed firm TA 0.4
@@ -92,7 +94,13 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
 # engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
-ENGINE_TAG = '_dcfric_colk0.03_lca.5_tri5_hf_ta27'
+ENGINE_TAG = '_dcfric_colk0.03_lca.45_tri5_hf_ta27'
+
+
+def _fade(k, n=5):
+    """1 -> 0 smoothstep over n control chunks (10 ms each)"""
+    u = min(max(k / float(n), 0.0), 1.0)
+    return 1.0 - u * u * (3.0 - 2.0 * u)
 
 
 def smooth_steps(x, width):
@@ -371,6 +379,15 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     ldly = int(L_DELAY * 100); cl = 0.0; lev = np.full(nchunk, np.nan); Lref = None
     lplan_c = lplan[::CH][:nchunk]; pnom_c = pnom[::CH][:nchunk]
     starts = set((np.cumsum([0] + [int(d * FS) for m, d in notes])[:-1] // CH).tolist())
+    # S2y: the per-note compensation gain (Hz per cmH2O x CT per Hz) glides across note changes with the CT
+    # trajectory; switching it in one 10 ms chunk stepped the CT command (~0.01) at every note start
+    kgain = None
+    if loudness and compensate:
+        kst = np.zeros(nchunk); b_ = sorted(starts)
+        for k, b0 in enumerate(b_):
+            kst[b0:] = dfdp[k] * dadf[k]
+        kgain = smooth_steps(kst, (VOWEL_TRANS if tract_areas is not None else TRANS) * 100)
+    c_off = 0.0; c_t0 = 0; ta_prev = None
     if tract_areas is not None:
         idx = np.zeros(nchunk, int); b = sorted(starts)
         for k, b0 in enumerate(b):
@@ -394,7 +411,9 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     vib_c = vib_row[(np.arange(nchunk) * CH) // CD]
     for i in range(nchunk):
         if i in starts:
-            c = 0.0          # each note starts from its own learned CT setting; the reflex corrects within it
+            # each note starts from its own learned CT setting; the reflex corrects within it. S2y: the old
+            # correction fades out (smoothstep over 50 ms) instead of being dropped in one chunk
+            c_off = c + c_off * _fade(i - c_t0); c_t0 = i; c = 0.0
         # loudness ear: target = reference level (first settled note) + the planned swell
         jl = i - ldly
         # the loudness loop works toward a note's capped target, not past it
@@ -416,8 +435,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         comp = 0.0
         if compensate:
             if loudness:
-                kn_now = max(k for k, b0 in enumerate(sorted(starts)) if b0 <= i)
-                comp = -dfdp[kn_now] * dP * dadf[kn_now]
+                comp = -kgain[i] * dP
             else:
                 dact_dhz = float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], np.gradient(amap)[np.isfinite(fmap)] / np.gradient(fmap)[np.isfinite(fmap)]))
                 comp = -DF0_DP * dP * dact_dhz
@@ -435,13 +453,17 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             if abs(e) <= GATE:
                 c -= (0.01 / TI) * e * float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], dslope[np.isfinite(fmap)]))
                 c = float(np.clip(c, -C_MAX, C_MAX))          # anti-windup
-        a_cmd = max(0.0, ff[i] + c + comp); cmd[i] = a_cmd; corr[i] = c
+        a_cmd = max(0.0, ff[i] + c + c_off * _fade(i - c_t0) + comp); cmd[i] = a_cmd; corr[i] = c
         r0 = i * CH // CD; r1 = r0 + CH // CD + 1
         ta_now = float(ta_of(float(np.mean(Pchunk)) / G.CMH2O))        # firmness follows the breath pressure
+        # S2z: firmness (and with it the posture's rest gaps) ramps across the chunk from the previous chunk's
+        # value; one value per chunk stepped the folds' rest position by up to 0.03 mm every 10 ms when the
+        # breath moved fast (note changes), and each step kicked one cycle into a pop
+        ta_rows = np.linspace(ta_now if ta_prev is None else ta_prev, ta_now, r1 - r0); ta_prev = ta_now
         slope_now = float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], dslope[np.isfinite(fmap)]))   # act per cent
         ct_rows = np.maximum(0.0, a_cmd + vib_row[r0:r1] * slope_now) * ratio['CT'][r0:r1]
-        prm, ach = rules(ct_rows, ta_now * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
-                         addu[np.minimum(np.arange(r0, r1) * CD, N - 1)], ta_post=ta_now)
+        prm, ach = rules(ct_rows, ta_rows * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
+                         addu[np.minimum(np.arange(r0, r1) * CD, N - 1)], ta_post=ta_rows)
         A_end = None
         if tract_areas is not None:
             a_now, _ = PT.resample_area(traj[i], Lsing)

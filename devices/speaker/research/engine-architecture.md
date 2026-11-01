@@ -958,3 +958,26 @@ Tuning better (all notes within ±12 cents), close vowels off the pressure cap a
 - Seen at note starts: the CT command steps by ~0.01 within one 10 ms chunk (per-note pitch-pressure compensation coefficients switch at the boundary), while pressure, vowel and adduction also move. Suspect, not yet proven.
 
 **Remaining odd timbre (/a/, middle of note 1, vs 9 VocalSet singers' low-note /a/, bands re 80–1000 Hz):** 1–2 kHz **+11 dB** (engine +0.8 vs singers −10.4, IQR −13.9…−6.3), 2–3.5 kHz −4 dB (less singer's-formant ring), 6.6–8 kHz −5, 8–13 kHz **+4** (the known 1D-tract fizz, S5), 13–16 kHz −5. The largest difference is in the F2 region of /a/: a tract (vowel shape / formant bandwidth, S1) matter, not the folds.
+
+### S2z (2026-11-02): adduction 0.45 adopted; the pop found and fixed; the /a/ 1–2 kHz excess located
+
+**Adopted:** `singer.POSTURE` LCA = IA 0.45 (user: 0.45 sounds better than 0.5), `ENGINE_TAG` `_lca.45`; `s2_suite.POST` now follows `singer.POSTURE` (it had 0.5 hard-coded).
+
+**The pop (s2x_0.45_mid, 2.044 s, one cycle 2.5× its neighbours, >6 kHz 23× median).** Traced with `prototype/s2z_pop_trace.py` (wraps `simulate_bcm_chunk`, logs inputs/outputs per 10 ms chunk): the firmness `ta_of(P)` was one value per chunk, so the posture's rest gaps (x01, x02, from the TA_GRID tables) jumped by up to 0.03 mm (12 % of the gap) at each chunk edge when the breath moved fast (here the /e/ → /i/ pressure rise, TA 0.17 → 0.23 in 60 ms, crossing TA_GRID's first entry). **Fix:** `sing` ramps TA (and so the rest gaps) linearly across each chunk from the previous chunk's value (`ta_rows`, passed as `ta_post` per row). Also made glide: the per-note pitch-pressure compensation gain (smoothed over VOWEL_TRANS like the CT trajectory; it stepped the CT command ~0.01 at note starts) and the pitch-reflex reset (old correction fades over 50 ms). Those two alone did not remove the pop (`renders/s2z_glide.json`: still 22.9×).
+
+| vowel phrase | cents | snap p99 / max | >6 kHz events > 8× |
+|---|---|---|---|
+| 0.5, 5.7 (s2x) | 10, 1, −8, 8, 1 | 6.99 / 10.2 | 11 |
+| 0.45, 5.7 (s2x) | 9, −2, 0, 12, 6 | 5.92 / 23.4 | 8 (pop 23 at 2.04 s) |
+| 0.45 + glides + TA ramp, 5.7 (`s2z_ramp_mid.mp3`) | 10, −1, 0, 12, 7 | 6.29 / 11.4 | 4 (0.92 s; 2.91–2.93 s) |
+| 0.45 + glides + TA ramp, 10 (`s2z_ramp_loud.mp3`) | −4, 1, −4, 8, −1 | 5.33 / 6.2 | 0 |
+
+Remaining: a ~10–11× burst at 2.91 s (also in 0.5), coinciding with the release of the /i/ palatal constriction (narrowest tract area 0.35 → 0.54 cm² in 30 ms, start of the /i/ → /o/ move); one at 0.92 s (/a/ → /e/ move start). Not located further. Snap p99 still above ≤ 5.2 (6.3 / 5.3).
+
+**/a/ 1–2 kHz (S2y +11 dB):**
+- Source vs tract by the S2w IAIF pipeline (`prototype/s2z_split_1k2k.py` → `renders/s2z_split_1k2k.json`; 9 VocalSet singers vs the engine's first note): source +1.7 dB, **tract +10.2 dB**. Formant frequencies match (F1 640 / F2 1038 Hz vs singers 641 / 1021); Praat bandwidths 91 / 24 Hz vs singers 185 / 296 (Praat on sung tones; indicative only).
+- Half of it is a single-note coincidence: the first note is D3 (147 Hz), its 7th harmonic (1028 Hz) sits on F2. Averaged over pitch (`prototype/s2z_f2_pitch_avg.py`, 9 steady /a/ at F0 111–154 Hz, 5.7 cmH₂O → `renders/s2z_f2_pitch_avg_full.json`): 1000–1150 Hz **+5.7 dB** (just above the singers' IQR), 1450–2200 Hz **−6 … −11 dB** (valley between F2 and F3 too deep).
+- Tract transfer (closed glottis, singer /a/): F1 624 / 73 Hz, F2 1058 / 51 Hz, F3 2447 / 75 Hz; with the glottis open (0.02–0.05 cm²) a subglottal-coupled pole appears at 1.27–1.9 kHz.
+- **Reading:** peaks too tall and valleys too deep = formants too narrow, the S1 open item (F2 bandwidth median 46 Hz vs 50–90). The fix belongs to the tract's loss physics (S1 missing parts: valleculae, ventricle, interdental/sublingual cavities, two nasal passages, wall radiation); no loss factor is tuned here.
+
+**S2 suite with the adopted posture** (`renders/s2_suite_s2z.json` vs `s2_suite_current.json`, LCA/IA 0.5): threshold onset 3.94 / offset 1.76 cmH₂O (was 3.6 / 1.06; pass 3–5); F0 +3.2 Hz/cmH₂O (was 4.3); SPL +16.1 dB per doubling of Psub, +7.0 per doubling of excess pressure (was 10.4; singers 8–9 per doubling of excess, Sundberg, Titze & Scherer 1993 abstract); SPL at 30 cm 55 / 61 / 72 / 83 dB at 3 / 4 / 6 / 10 cmH₂O (was 67 / 74 / 80 / 86: softer at low pressure, wider range); mean flow 223–262 mL/s at 3–8, 345 at 10, 467 at 13 (was 141–198, 257, 376; normal range 60–340); contact quotient 0.32–0.41 above 3 cmH₂O (0.17 at 3); H1–H2 6–10 dB soft → 4 loud (was 7 → 2.5); adduction sweep 23/28 phonate (TA ≥ 0.4 locks as before).
