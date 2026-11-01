@@ -30,6 +30,14 @@ DELAY = 0.13; TI = 0.2; GATE = 150.0
 # legato re-articulation: breath pressure dips only slightly between slurred notes (was 0.3, an unsourced
 # test choice that pushed every note boundary to the phonation threshold)
 DIP = 0.85
+# loudness ear (loudness-shift reflex): latency ~157 ms (Bauer, Mittal, Larson & Hain 2006); same integral
+# structure as the pitch loop. Acts on lung pressure in the dB domain: P x 2^(c / SPL_PER_DOUBLING),
+# with the engine's own SPL slope (11.7 dB per doubling of P_sub, measured in S2e).
+L_DELAY = 0.157; L_TI = 0.25; L_GATE = 12.0; SPL_PER_DOUBLING = 11.7
+# pitch-pressure compensation (feed-forward internal model, as in DIVA-type motor control): the singer
+# expects F0 to move by the engine's measured 2.0 Hz/cmH2O and offsets CT in advance
+DF0_DP = 2.0
+CT_MARGIN = 0.03
 arr, keys = G.build(G.STORY96_AA, G.STORY96_LEN)
 NS, NB = len(arr['A']), len(arr['bl'])
 
@@ -97,22 +105,77 @@ def midi_hz(m):
     return 440.0 * 2 ** ((m - 69) / 12.0)
 
 
-def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True):
+def level_at(a_ct, P_cm, dur=0.4):
+    n = int(dur * FS); nc = n // CD + 1
+    prm, ach = rules(np.full(nc, a_ct), np.full(nc, ATA), np.full(nc, ALC))
+    out = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
+                         arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
+                         P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, ach), 1.0, 1.0,
+                         2.0 if USE_POSTURE else 1.0)[0]
+    return 20 * np.log10(np.sqrt(np.mean(out[n // 2:] ** 2)) + 1e-12)
+
+
+def f0_at(a_ct, P_cm, dur=0.4):
+    n = int(dur * FS); nc = n // CD + 1
+    prm, ach = rules(np.full(nc, a_ct), np.full(nc, ATA), np.full(nc, ALC))
+    Ag = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
+                        arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
+                        P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, ach), 1.0, 1.0,
+                        2.0 if USE_POSTURE else 1.0)[2]
+    return f0_of(Ag[n // 2:])
+
+
+def act_at_pressure(f_target, P_cm, amap, fmap, iters=3):
+    """CT level that sings f_target at pressure P_cm: start from the pitch map (made at P0), then secant
+    steps on short simulations (the singer's learned map for this note and effort)"""
+    a0 = act_for(f_target, amap, fmap); f_a = f0_at(a0, P_cm)
+    a1 = a0 - 0.03 if f_a > f_target else a0 + 0.03; f_b = f0_at(a1, P_cm)
+    for _ in range(iters):
+        if not (np.isfinite(f_a) and np.isfinite(f_b)) or abs(f_b - f_a) < 1e-6:
+            break
+        a2 = a1 + (f_target - f_b) * (a1 - a0) / (f_b - f_a)
+        a0, f_a, a1 = a1, f_b, float(np.clip(a2, 0.0, 0.8)); f_b = f0_at(a1, P_cm)
+        if abs(1200 * np.log2(f_b / f_target)) < 3:
+            break
+    return a1
+
+
+def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True, loudness=True, compensate=True):
     """notes: list of (midi, seconds). Returns 44.1 kHz audio and a log dict."""
     amap, fmap = pitch_map(P0)
+    # feed-forward loudness: the pressure each note needs for the same level as the first note
+    Pn = [P0] * len(notes); Pwant = list(Pn); Lcap = 0.0
+    if loudness:
+        lv = [level_at(act_for(midi_hz(m), amap, fmap), P0) for m, d in notes]
+        Pn = [P0 * 2 ** ((lv[0] - l) / SPL_PER_DOUBLING) for l in lv]; Pwant = list(Pn)
+        # low notes cannot be as loud as higher ones (voice range profile): cap the pressure so that the
+        # note's pitch stays reachable with CT >= CT_MARGIN at the swell peak (x1.15) plus loop headroom
+        for k, (m, d) in enumerate(notes):
+            ftar = midi_hz(m)
+            while Pn[k] > 3.0 and f0_at(CT_MARGIN, Pn[k] * 1.25) > ftar:
+                Pn[k] *= 0.9
     alpha = np.log(0.5) / np.log(0.7)
-    Pl, tgt = [], []
+    Pl, tgt, lplan, pnom = [], [], [], []
     for k, (m, d) in enumerate(notes):
         n = int(d * FS); u = np.arange(n) / n
-        p = P0 * (0.85 + 0.30 * np.sin(np.pi * u ** alpha) ** 2)
+        shape = 0.85 + 0.30 * np.sin(np.pi * u ** alpha) ** 2
+        p = Pn[k] * shape
         r = int(0.06 * FS); w = 0.5 - 0.5 * np.cos(np.pi * np.arange(r) / r)
         p[:r] *= (DIP + (1 - DIP) * w) if k else w
         p[-r:] *= (DIP + (1 - DIP) * w[::-1]) if k < len(notes) - 1 else w[::-1]
-        Pl.append(p); tgt.append(np.full(n, midi_hz(m)))
+        Pl.append(p); tgt.append(np.full(n, midi_hz(m))); lplan.append(SPL_PER_DOUBLING * np.log2(shape)); pnom.append(np.full(n, Pn[k]))
     Pl = np.concatenate(Pl) * G.CMH2O; tgt = np.concatenate(tgt); N = len(Pl)
+    lplan = np.concatenate(lplan); pnom = np.concatenate(pnom)
     nchunk = N // CH
     tgt_c = tgt[::CH][:nchunk]
-    ff = np.array([act_for(f, amap, fmap) for f in tgt_c])
+    if loudness:
+        note_act = [act_at_pressure(midi_hz(m), Pn[k], amap, fmap) for k, (m, d) in enumerate(notes)]
+        bounds = np.cumsum([0] + [int(d * FS) for m, d in notes])[:-1] // CH
+        ff = np.zeros(nchunk)
+        for k in range(len(notes)):
+            ff[bounds[k]:] = note_act[k]
+    else:
+        ff = np.array([act_for(f, amap, fmap) for f in tgt_c])
     k = max(1, int(glide * 100)); ff = np.convolve(np.pad(ff, k, mode='edge'), np.ones(k) / k, 'same')[k:-k]
     # ripple ratios at control rate (FC), per muscle
     nC = N // CD + 1
@@ -127,25 +190,52 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
     dslope = np.gradient(amap) / np.gradient(1200 * np.log2(np.maximum(fmap, 1) / 100.0))     # act per cent
     dly = int(DELAY * 100); c = 0.0
+    ldly = int(L_DELAY * 100); cl = 0.0; lev = np.full(nchunk, np.nan); Lref = None
+    lplan_c = lplan[::CH][:nchunk]; pnom_c = pnom[::CH][:nchunk]
+    starts = set((np.cumsum([0] + [int(d * FS) for m, d in notes])[:-1] // CH).tolist())
     for i in range(nchunk):
+        if i in starts:
+            c = 0.0          # each note starts from its own learned CT setting; the reflex corrects within it
+        # loudness ear: target = reference level (first settled note) + the planned swell
+        jl = i - ldly
+        # the loudness loop works toward a note's capped target, not past it
+        if i in starts:
+            kn = sorted(starts).index(i)
+            Lcap = 0.0 if not loudness else SPL_PER_DOUBLING * np.log2(Pn[kn] / Pwant[kn])
+        if loudness and jl >= 0 and np.isfinite(lev[jl]):
+            if Lref is None and jl * CH > 0.25 * FS:
+                Lref = lev[jl] - lplan_c[jl]
+            if Lref is not None:
+                el = lev[jl] - (Lref + lplan_c[jl] + Lcap)
+                if abs(el) < L_GATE:
+                    cl -= (0.01 / L_TI) * el
+        pmul = 2 ** (cl / SPL_PER_DOUBLING)
+        s0 = i * CH
+        Pchunk = Pl[s0:s0 + CH] * pmul
+        # pitch-pressure compensation: CT offset for the expected F0 shift of the current pressure
+        dP = float(np.mean(Pchunk)) / G.CMH2O - pnom_c[i]
+        comp = 0.0
+        if compensate:
+            dact_dhz = float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], np.gradient(amap)[np.isfinite(fmap)] / np.gradient(fmap)[np.isfinite(fmap)]))
+            comp = -DF0_DP * dP * dact_dhz
         j = i - dly
         if feedback and j >= 0 and np.isfinite(heard[j]):
             e = 1200 * np.log2(heard[j] / tgt_c[j])
             if abs(e) < GATE:
                 c -= (0.01 / TI) * e * float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], dslope[np.isfinite(fmap)]))
-        a_cmd = max(0.0, ff[i] + c); cmd[i] = a_cmd; corr[i] = c
+        a_cmd = max(0.0, ff[i] + c + comp); cmd[i] = a_cmd; corr[i] = c
         r0 = i * CH // CD; r1 = r0 + CH // CD + 1
         prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1])
-        s0 = i * CH
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
-                                 Pl[s0:s0 + CH].copy(), prm, CD, np.full(CH, ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
+                                 Pchunk.copy(), prm, CD, np.full(CH, ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         w0 = max(0, s0 + CH - int(0.04 * FS))
         heard[i] = f0_of(ug_hist[w0:s0 + CH])
+        lev[i] = 20 * np.log10(np.sqrt(np.mean(out[w0:s0 + CH] ** 2)) + 1e-12)
     y = G.to44(out[:nchunk * CH])
-    return y / np.max(np.abs(y)) * 0.8, dict(heard=heard, target=tgt_c, cmd=cmd, corr=corr)
+    return y / np.max(np.abs(y)) * 0.8, dict(heard=heard, target=tgt_c, cmd=cmd, corr=corr, level=lev, Pn=Pn)
 
 
 def save(y, name):
@@ -159,5 +249,5 @@ SCORE = [(50, 1.6), (52, 1.6), (48, 2.4)]        # D3, E3, C3
 
 if __name__ == '__main__':
     a, f = pitch_map(); print('pitch map', [(round(x, 2), round(v, 1)) for x, v in zip(a, f)])
-    y, log = sing(SCORE); save(y, 's2f_singer.wav')
+    y, log = sing(SCORE); save(y, 's2g_singer.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
     print('ok')

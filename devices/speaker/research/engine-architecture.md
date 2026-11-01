@@ -439,3 +439,25 @@ So the level is far too low to fill the spectrum.
 1. Loudness regulation and pitch-pressure compensation in the singer (performance control).
 2. Excess high-band growth at high amplitude.
 3. Pitch range from CT alone is narrow: 104–165 Hz over CT 0–0.6.
+
+### S2f (2026-11-01): the singer's loudness ear
+
+`singer.py`:
+- **Loudness-shift reflex** (latency 157 ms, Bauer et al. 2006): integral correction of lung pressure in the dB domain (engine slope 11.7 dB per doubling of P_sub). The target is the first note's level plus the planned swell.
+- **Feed-forward:** each note's pressure for equal loudness, from short simulations. Each note's CT is found by secant search at the pressure it will actually be sung at.
+- **Voice-range limit:** a note's pressure is capped so its pitch stays reachable with CT ≥ 0.03 at the swell peak. Low notes come out quieter, as in voice range profiles.
+- **Pitch-pressure compensation:** CT is offset for the measured 2 Hz/cmH₂O within a note.
+- The pitch correction resets at each note.
+
+**`renders/s2g_singer.mp3` vs s2f:**
+
+| | s2f | s2g | VocalSet |
+|---|---|---|---|
+| Note levels D3 / E3 / C3 (dB) | 42.4 / 48.8 / 36.0 | 48.2 / 47.8 / 43.0 | – |
+| Tilt per note (dB) | −15.2 / −12.6 / −18.6 | −15.7 / −14.5 / −18.6 | – |
+| Tuning (cents) | +8 / +7 / +11, sags −24…−39 | +3 / 0 / +6, start→end 0 / +1 / −14 | – |
+| Band growth per dB, 1–2k / 2–3k / 3–4.5k / 4.5–8k | −0.11 / 0.39 / 0.64 / 0.60 | −0.38 / 0.39 / 0.78 / **0.31** | IQR 0.16–0.47 / 0.22–0.75 / 0.16–0.62 / **0.13–0.52** |
+| Bands 1–1.5k / 3–4k / 4–6k (dB) | – | −8.0 / −20.9 / −39.5 | −14.4 / −25.7 / −44.3 (IQR −46.9…−37.3) |
+| Crest factor | – | 7.1 dB | 7.09 dB |
+
+The top band now grows with loudness as in real singers. What remains is 3–4.5 kHz growth and level, and the 1–1.5 kHz excess — both in the tract's frequency region (S3/S5).
