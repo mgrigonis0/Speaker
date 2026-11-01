@@ -827,3 +827,13 @@ Following the evening routine-1 audit (`research/routine1-2026-11-01b.md`).
 | 11–13 kHz | −54.6 | −44.1 | −37.9 | −57.9 |
 
 Soft is inside the VocalSet range in both kazoo bands; the normal phrase still has closure spikes. Open: the 4× too steep brightening with loudness (the main remaining kazoo cause), the normal-level spikes.
+
+### S2t (2026-11-01): where the loud kazoo comes from
+
+**User on s2s_mid (5.7 cmH₂O, now the default `P0`):** best balance, but a few clicks and a thump audible.
+
+**Split of the brightening per dB of level** (`prototype/s2_brightening_split.py`; layered cover, CT 0.3, 4 / 5.7 / 7 / 10 cmH₂O, bands re 80–1000 Hz): opening alone 0.48 / 0.48 / 0.30 dB per dB (4.5–8, 5.2–6.6, 11–13 kHz), close to VocalSet's 0.26 (IQR 0.13–0.52); actual glottal flow 1.28 / 1.35 / 1.00; radiated 0.79 / 0.94 / 0.68. The fold opening brightens like a singer's; the glottal flow brightens 2–4× faster.
+
+**Not the epilarynx width:** widening the epilarynx to 0.6 or 1.0 cm² lowers the band levels but leaves the flow's brightening at 1.3–1.6 dB per dB.
+
+**Reading:** the flow lags the area (air inertance), so the flow still moving when the area reaches zero is cut off; that cut grows with flow, i.e. with loudness. Real folds avoid a hard cut because the last part of the closure is gradual. Next: compare our closing-phase flow shape vs loudness (closing quotient, NAQ) with published inverse-filtering data, and find what makes our final approach to closure too steep.
