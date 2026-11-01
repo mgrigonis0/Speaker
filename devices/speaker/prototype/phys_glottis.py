@@ -678,7 +678,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 
 @njit(cache=True)
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
-                       P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0):
+                       P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1)):
     """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
     left updated, so a render can run in chunks with a controller between them (rec_every = 1).
     S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
@@ -704,6 +704,10 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a * a) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
         else:
             Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
+    moving = A_end.shape[0] > 1
+    A0 = A.copy()
+    if moving:
+        dVdt = (A_end - A0) * dx / (n * dt)            # moving walls displace air (Maeda 1982 continuity term)
     gsub = bl[gb]; gsup = br[gb]
     As = A[gsub]; Ae = A[gsup]
     nrec = n // rec_every
@@ -712,6 +716,25 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     Uf = sc[0]; Uc = sc[1]
     delta = 1e-7
     for t in range(n):
+        if moving:
+            fr = (t + 1.0) / n
+            A = A0 + (A_end - A0) * fr
+            Cs = A * dx / (RHO * C * C)
+            Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+            Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_F * KAPPA / 2.0)
+            for b in range(nb):
+                l = bl[b]; r = br[b]
+                if bt[b] == 1 or bt[b] == 4:
+                    Lb[b] = RHO * 0.5 * dx[l] / A[l]; Rb[b] = 0.5 * Rv[l]
+                    Rr[b] = 128.0 * RHO * C / (9.0 * np.pi * np.pi * A[l])
+                    Lr[b] = 8.0 * RHO / (3.0 * np.pi * np.sqrt(np.pi * A[l]))
+                elif bt[b] == 2:
+                    a_ = bA[b]
+                    Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a_ + 0.5 * dx[r] / A[r])
+                    Sp = 2.0 * np.sqrt(np.pi * a_)
+                    Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a_ * a_) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+                else:
+                    Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
         if tri >= 3.0:
@@ -840,6 +863,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 Uw[s] = (Uw[s] * k0w + P[s] - Xw[s]) / k1w
                 Xw[s] += dt * Uw[s] / Cw[s]
         net = -Uw.copy()
+        if moving:
+            net -= dVdt
         for b in range(nb):
             net[bl[b]] -= U[b]
             if br[b] >= 0:

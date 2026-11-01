@@ -211,7 +211,8 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         p[-r:] *= (DIP + (1 - DIP) * w[::-1]) if k < len(notes) - 1 else w[::-1]
         Pl.append(p); tgt.append(np.full(n, midi_hz(m))); lplan.append(SPL_PER_DOUBLING * np.log2(shape)); pnom.append(np.full(n, Pn[k]))
     Pl = np.concatenate(Pl); tgt = np.concatenate(tgt); N = len(Pl)
-    lplan = np.concatenate(lplan); pnom = smooth_steps(np.concatenate(pnom), TRANS * FS)
+    lplan = np.concatenate(lplan)
+    pnom = smooth_steps(np.concatenate(pnom), (VOWEL_TRANS if tract_areas is not None else TRANS) * FS)
     Pl = Pl * pnom * G.CMH2O                     # note pressures cross-faded, swell shape on top
     nchunk = N // CH
     tgt_c = tgt[::CH][:nchunk]
@@ -232,7 +233,9 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         ff = np.zeros(nchunk)
         for k in range(len(notes)):
             ff[bounds[k]:] = note_act[k]
-        ff = smooth_steps(ff, TRANS * 100)
+        # with vowel changes, CT follows the same trajectory as the tract (the vowel sets how much CT a pitch
+        # needs, so a timing mismatch between the two gives pitch and loudness surges)
+        ff = smooth_steps(ff, (VOWEL_TRANS if tract_areas is not None else TRANS) * 100)
     else:
         ff = smooth_steps(np.array([act_for(f, amap, fmap) for f in tgt_c]), TRANS * 100)
     # ripple ratios at control rate (FC), per muscle
@@ -297,14 +300,19 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         a_cmd = max(0.0, ff[i] + c + comp); cmd[i] = a_cmd; corr[i] = c
         r0 = i * CH // CD; r1 = r0 + CH // CD + 1
         prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1])
+        A_end = None
         if tract_areas is not None:
             a_now, _ = PT.resample_area(traj[i], Lsing)
+            a_next, _ = PT.resample_area(traj[min(i + 1, nchunk - 1)], Lsing)
             arr['A'][tract_sec] = a_now
             arr['S'][tract_sec] = PT.perimeter_tract(a_now, Lsing / len(a_now))
+            if np.max(np.abs(a_next - a_now)) > 1e-6:
+                A_end = arr['A'].copy(); A_end[tract_sec] = a_next      # move smoothly across the chunk
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
-                                 *(() if nf is None else (nf[s0:s0 + CH].copy(),)))
+                                 *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
+                                 **({} if A_end is None else dict(A_end=A_end)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         w0 = max(0, s0 + CH - int(0.04 * FS))
         heard[i] = f0_of(ug_hist[w0:s0 + CH])

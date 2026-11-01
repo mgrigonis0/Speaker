@@ -546,3 +546,14 @@ The top band now grows with loudness as in real singers. What remains is 3–4.5
 **Renders:**
 - `s3f_aa.mp3`: D3 / E3 / C3 at +3 / +1 / 0 cents. Snap 3.89 (VocalSet 2.3–5.2), with a few spikes at the loudest swell peaks.
 - `s3f_vowels.mp3`: a / e / i / o / u at +5 / −3 / **−41** / −1 / −8 cents (/i/ was −217). Snap 6.8, with spikes at the /i/ transitions, where CT jumps 0.35 → 0.6 within 70 ms.
+
+### S3d (2026-11-01): vowel transitions
+
+**Moving tract:** the area function now interpolates per sample within each chunk. The wall-motion volume flow (Maeda 1982 continuity term, dV/dt = ΔA·dx/T) is included, instead of stepping the shape every 10 ms. CT feed-forward and note pressure follow the same 120 ms trajectory as the tract.
+
+**Remaining /i/ → /o/ spikes** (high-band snap ~11 vs VocalSet ≤ 5.2) are not a stepping artifact. They come from F0–F1 interaction:
+- Over the first quarter of the movement, F1 rises 293 → 396 Hz and crosses 2·F0 (330 Hz at E3).
+- F0 is pulled from 165 to 188 Hz and the level surges ~10 dB.
+- The spikes vanish at constant breath pressure, i.e. when the pressure drop toward the louder /o/ (P 7 → 4.9 cmH₂O) does not coincide with the crossing.
+- Instability at F1–harmonic crossings is documented (Titze 2008). Its strength here, together with /i/ singing 12–18 % lower than /a/ at equal CT (real voices +4–5 %), suggests the coupling is stronger than in real voices.
+- Real singers manage F1 against the harmonics with the jaw, tongue and lips (formant tuning). That belongs in the articulator controls, the next build.
