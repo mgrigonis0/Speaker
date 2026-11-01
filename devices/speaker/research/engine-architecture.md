@@ -804,3 +804,26 @@ Following the evening routine-1 audit (`research/routine1-2026-11-01b.md`).
 **Steady tone** (7 cmH₂O, CT 0.3, TA 0.27, soft contact), sectioned → layered: 5.2–6.6 kHz −42.2 → −47.2 (VocalSet −49.7, IQR −50.2…−42.2); 6.6–9 kHz −36.5 → −47.6; 9–11 kHz −31.9 → −42.4; 11–13 kHz −33.5 → −50.2 (−57.9); 4–5.2 kHz −27.5 → −30.2 (−44.3). Mean flow 168 → 129 mL/s, AC 463 → 335. Firm postures oscillate again: TA 0.4 (F0 174, contact quotient 0.94, AC 148 mL/s); TA 0.5 drops to a 67 Hz fry-like mode.
 
 **Phrase** (`renders/s2r_aa_plain.mp3`, `s2r_aa_vibthroat.mp3`): bands 5.2–6.6 −46.5, 6.6–9 −46.4, 9–11 −41.2, 11–13 −44.9 (s2l: −40.4 / −39.2 / −33.3 / −35.6). Notes −6 / 0 / −9 cents. **New instabilities at the swell peaks** (highest pressure and TA): closure spikes on notes 1–2 (snap p99 8.0, max 10.3; VocalSet 2.3–5.2, ≤ 6) and period doubling on C3 (65 Hz from 4.65 to 5.2 s). Probable cause: under-damped vertical (layer) modes. Open: the damping of the cover's vertical modes (tissue viscosity), and whether the TA schedule's top end (0.33 at 10 cmH₂O) is too firm for this model.
+
+### S2s (2026-11-01): brightening with loudness; glitches traced to firm folds at low CT
+
+**User on s2r:** glitches sparse and tiny but audible; kazoo better, but louder → brighter → kazoo returns.
+
+**Brightening per dB** (`prototype/s2_brightness_per_db.py`; steady tones 4–13 cmH₂O, CT 0.3, band re 80–1000 Hz vs radiated level): layered cover 1.09 / 1.13 / 1.19 dB per dB at 4.5–8 / 5.2–6.6 / 11–13 kHz (fixed TA 0.2: 1.24 / 1.26 / 1.07). VocalSet messa (S2e): 0.26 dB/dB at 4.5–8 kHz (IQR 0.13–0.52). About 4× too steep; not caused by the firmness schedule.
+
+**Cover viscosity tested, removed:** viscous coupling between adjacent layers at the measured cover damping ratio (ζ ≈ 0.15, range 0.05–0.45, from Chan & Titze 1999 dynamic viscosity ~1.0 f^−0.85 Pa·s and shear modulus 10–100 Pa) changed the bands by < 0.2 dB at both 0.15 and 0.45: the layers' relative motion is already damped by the cover damping. Removed (no measured improvement).
+
+**Glitches:** cycle-to-cycle alternation of peak glottal area (period doubling): TA 0.2 → 0 % at all CT and P; TA 0.33 at CT 0 → 32 / 20 / 6 % at 4 / 7 / 10 cmH₂O (regular at CT 0.3). Firm folds with a slack CT give a fry-like mode. The firmness schedule is capped at TA 0.27 (`singer.TA_SCHED` 0.12 / 0.27 / 0.27).
+
+**Renders** (`renders/s2s_soft.mp3`, `s2s_normal.mp3`, `s2s_loud.mp3`: the /a/ phrase at P0 = 5 / 7 / 10 cmH₂O):
+
+| | soft | normal | loud | VocalSet |
+|---|---|---|---|---|
+| level (re loud) | −10.5 dB | −5.9 | 0 | |
+| mean flow, mL/s | 106 | 171 | 258 | 60–340 |
+| notes, cents | +2 / −7 / −2 | −12 / +1 / 0 | −1 / −1 / −1 | |
+| snap p99 (max) | 4.94 (5.9) | 8.22 (9.7) | 4.43 (5.3) | 2.3–5.2 (≤ 6) |
+| 5.2–6.6 kHz | −52.3 | −44.9 | −42.3 | −49.7 |
+| 11–13 kHz | −54.6 | −44.1 | −37.9 | −57.9 |
+
+Soft is inside the VocalSet range in both kazoo bands; the normal phrase still has closure spikes. Open: the 4× too steep brightening with loudness (the main remaining kazoo cause), the normal-level spikes.

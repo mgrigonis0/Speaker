@@ -35,7 +35,10 @@ POSTURE = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)
 # s2_suite calibration grid (LCA/IA 0.6, CT 0.05/0.3/0.55, out/cal_*.json): the TA holding the mask-filtered
 # mean flow in 120-200 mL/s without leaving the oscillating range (at 10 cmH2O ~230 mL/s, inside the
 # 60-340 normal range; more needs lengthwise stiffening, Zhang 2015). LCA/IA 0.6: LCA 0.5 has dead pockets.
-TA_SCHED_P = (3.5, 7.0, 10.0); TA_SCHED = (0.12, 0.27, 0.33)
+TA_SCHED_P = (3.5, 7.0, 10.0); TA_SCHED = (0.12, 0.27, 0.27)
+# S2s: capped at 0.27. With the layered cover, TA 0.33 at low CT alternates cycle to cycle by 20-32 % (period
+# doubling, fry-like: firm folds with a slack CT) and gave the glitches at swell peaks; TA 0.2-0.27 stays
+# regular. Cost: mean flow at 10 cmH2O rises toward ~250-300 mL/s (normal range 60-340).
 # S2k: back to LCA/IA 0.5. At 0.6 the posterior gap closed (chink 0.0071 -> 0.0006 cm^2), every closure became
 # a total shut-off and the radiated 4-13 kHz rose ~10 dB (user: "kazoo" at 5.2-6.6 and ~12 kHz; VocalSet
 # male /a/: 17-26 dB less there). LCA 0.5 had dead pockets only with the old hard collision; with COLK it
@@ -89,7 +92,7 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
 # engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
-ENGINE_TAG = '_dcfric_colk0.03_lca.5_tri5_hf'
+ENGINE_TAG = '_dcfric_colk0.03_lca.5_tri5_hf_ta27'
 
 
 def smooth_steps(x, width):

@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-01 (S2r: layered cover; kazoo down, swell-peak instabilities)_
+_Last updated: 2026-11-01 (S2s: brightening with loudness 4x too steep; firmness capped)_
 
 **Start here (new chat):** the lead engine is now the full physical engine in `prototype/singer.py` (see "Next step" at the bottom and `research/engine-architecture.md`, sections S1–S3g). The formant and tube engines below are the older line, kept for reference.
 
@@ -118,7 +118,8 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - **Routine-1 audit (evening):** `research/routine1-2026-11-01b.md`. **S2p:** loss fixes moved into `phys_tract` (one model for singing and diagnostics); S1 rerun on the MRI vowels (`s1_suite_mri.py`: F2 BW 38 → 46 Hz; fails: closed lips 213 Hz, open-glottis F1 falls 12 %); S2 rerun on the singer's config (`s2_suite.py`: flows, contact, threshold pass; TA ≥ 0.4 silent at 7 cmH₂O); VocalSet loud vs quiet frames differ ≤ 3 dB above 4 kHz, so the kazoo is not a loudness mismatch. User: "diag cut both" (−9 dB at 5.2–6.6 kHz and −11 dB at 10–13.5 kHz) is least kazoo.
 - **S2q:** contact-pressure target corrected to in-vivo values (1.0 / 1.8 / 3.8 kPa soft / normal / loud, Díaz-Cádiz 2019; the engine's 0.5–2.4 kPa is mostly inside). Contact damping and the in-vivo contact law tested: neither is the cause of the 5.2–6.6 kHz excess (in-vivo law option kept as `colk < 0`, not used).
 - **S2r (engine-architecture.md S2r):** layered cover built (`tri = 5`, 5 layers per section; singer `TRI = 5.0`). Kazoo bands down 6–10 dB in the phrase (5.2–6.6 and 6.6–9 kHz now in the VocalSet range; 11–13 kHz −45 vs −58); firm postures oscillate again. New: closure spikes and period doubling at swell peaks (probably under-damped vertical modes). Renders s2r_aa_*.mp3. **Waiting for the user's verdict.**
-- **NEXT (proposed):** damping of the cover's vertical modes from tissue viscosity data, then the S5 high-frequency tract (~12 kHz part).
+- **S2s:** user on s2r: kazoo better, glitches sparse but audible, louder → kazoo returns. Measured: brightening ~1.1 dB per dB of level vs VocalSet 0.26. Cover viscosity tested, no effect, removed. Glitches = period doubling with firm TA at low CT; firmness capped at TA 0.27. Renders s2s_soft / normal / loud: soft inside the VocalSet range, normal still spiky. **Waiting for the user's comparison.**
+- **NEXT (proposed):** why the closure sharpens with amplitude ~4× faster than in singers (the main remaining kazoo cause); the normal-level spikes; then S5 for ~12 kHz.
 - Still open from S3g: no breathy regime at 1.5–2 mm with the MRI epilarynx; onset at the fast end of VocalSet; subglottal mean-flow resistance ~0; note-change pitch pulls (19 % of the vowel phrase > 25 cents off).
 - **Then:** articulator controls (S3). Jaw, tongue (q1/q2), lips (aperture + protrusion → per-vowel tract length, needs a moving grid; the phrase now uses the vowels' mean length), larynx height, tongue/hyoid pull on CT (real /i/ is +4–5 % in pitch over /a/; ours −3.6 %), and formant tuning so F1 avoids harmonics (fixes the +1 semitone blip at i→o). After that, S4 consonants (lyrics), S5 3D/HF losses (4 kHz excess), S6 performance/styles, S7, S8 C++/M4L.
 - Other open items: raw /i/, /u/ output 12–15 dB below /a/ at equal effort (singers ~0 dB; the loudness plan covers 6 dB); F2 too strong relative to F1 (kazoo); brightness knob. Push only when the user agrees.
