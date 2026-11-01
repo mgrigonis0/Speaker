@@ -312,3 +312,29 @@ The user supplied Hunter, Titze & Alipour 2004 and Titze & Hunter 2007.
 | harmonic flicker 0–1k / 1–2k / 2–4k | 0.15–0.28 / 0.43–0.60 / 0.61–0.85 dB | 0.05 / 0.16 / 0.31 | **0.13 / 0.31 / 0.58** (near the low end) |
 | residual coherence | ~0.05 | 0.5–0.7 | 0.33–0.86 (still too coherent → aspiration noise) |
 | bands 1–2k / 2–5k / 5–10k re 0–1k | −7.7 / −13.6 / −32.5 dB | −2.5 / −16.7 / −35.4 | −2.6 / −16.6 / −35.3 |
+
+### S2c (2026-11-01): the singer's ear (brought forward from S6)
+
+**User verdict on s2b_preview2:** natural but not musical. Measured, the notes were 29–45 cents off the scale, because each note was set by a CT level rather than a pitch, and each note crept up 12–17 cents with its swell.
+
+`prototype/singer.py`:
+- **Pitch map:** the engine's own F0 vs CT activation, measured by simulation (TA 0.2, LCA 0.5, 7 cmH₂O): 0 → 125.7 Hz, 0.3 → 156.7, 0.6 → 189.9. It is monotonic except one point at 0.5.
+- **Feed-forward:** each note starts at the CT level that sings its pitch.
+- **Pitch-shift reflex:**
+  - integral correction of the CT command on the heard F0, delayed 0.13 s (latency 100–150 ms; Burnett et al. 1998; Hain et al. 2001; Larson et al. 2000);
+  - integral time 0.2 s (settles within ~0.5 s; Larson et al. 2001);
+  - errors over 150 cents are left to the feed-forward.
+- **Chunked simulation:** `simulate_bcm_chunk` keeps state between 10 ms chunks and is bit-identical to the single-call simulator. The motor-unit ripple is applied as a ratio to the commanded activation.
+
+**Results:**
+
+| | target | with ear | without ear |
+|---|---|---|---|
+| Tuning, D3 / E3 / C3 | 0 | +2 / +2 / +2 cents | −2 / −2 / −2 |
+| Start → end drift | – | −7 / −15 / −7 | +18 / −2 / +18 |
+| Within-note pitch spread, 5–95 % | VocalSet male straight: 30–73 (long tones), 29–63 (excerpts) | 18–29 | 20–38 |
+| Jitter / shimmer | 0.23–0.30 % / 1.2–2.4 % | 0.26 / 2.1 | 0.26 / 2.2 |
+
+The within-note spread is already narrower than the VocalSet singers'. What was unmusical was the tuning and the creep.
+
+Open: a slight downward sag at the end of each note, because the delayed loop lags the falling swell.

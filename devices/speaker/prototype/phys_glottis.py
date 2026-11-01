@@ -513,6 +513,153 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     return out, Ugr, Agr, Psr, x1r, x2r
 
 
+@njit(cache=True)
+def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
+                       P, U, Uw, Xw, ULr, y, sc):
+    """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
+    left updated, so a render can run in chunks with a controller between them (rec_every = 1).
+    S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
+    Returns out, Ug, Ag, Psub, x1, x2 (absolute half-widths, cm)."""
+    dt = 1.0 / FS_INT
+    ns = A.shape[0]; nb = bl.shape[0]
+    rec_every = 1
+    Cs = A * dx / (RHO * C * C)
+    Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+    Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_F * KAPPA / 2.0)
+    Lw = wm / (S * dx); Rw = wr / (S * dx); Cw = S * dx / wk
+    Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
+    for b in range(nb):
+        l = bl[b]; r = br[b]
+        if bt[b] == 1 or bt[b] == 4:
+            Lb[b] = RHO * 0.5 * dx[l] / A[l]; Rb[b] = 0.5 * Rv[l]
+            Rr[b] = 128.0 * RHO * C / (9.0 * np.pi * np.pi * A[l])
+            Lr[b] = 8.0 * RHO / (3.0 * np.pi * np.sqrt(np.pi * A[l]))
+        elif bt[b] == 2:
+            a = bA[b]
+            Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a + 0.5 * dx[r] / A[r])
+            Sp = 2.0 * np.sqrt(np.pi * a)
+            Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a * a) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+        else:
+            Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
+    gsub = bl[gb]; gsup = br[gb]
+    As = A[gsub]; Ae = A[gsup]
+    nrec = n // rec_every
+    out = np.zeros(n); Ugr = np.zeros(nrec); Agr = np.zeros(nrec); Psr = np.zeros(nrec)
+    x1r = np.zeros(nrec); x2r = np.zeros(nrec)
+    Uf = sc[0]; Uc = sc[1]
+    delta = 1e-7
+    for t in range(n):
+        pr = prm[min(t // cdec, prm.shape[0] - 1)]
+        L = pr[10]; T = pr[11]; zn = pr[12]
+        if tri > 0.0:
+            # triangular glottis (Birkholz 2011; TBCM of Galindo 2017 / Alzamendi 2022 eqs. 7a-b): the rest
+            # half-width is x0 at the vocal process and 0 at the anterior commissure, so closure zips
+            # from the front; areas, contact fractions and mean penetration from _fold_geom
+            ar1, al1, pn1 = _fold_geom(y[0], pr[13], L)
+            ar2, al2, pn2 = _fold_geom(y[1], pr[14], L)
+            xi1 = ar1 / (2 * L); xi2 = ar2 / (2 * L)               # area-equivalent half-widths
+            if ar1 <= 0.0:
+                xi1 = -pn1
+            if ar2 <= 0.0:
+                xi2 = -pn2
+        else:
+            xi1 = pr[13] + y[0]; xi2 = pr[14] + y[1]
+            al1 = 0.0; al2 = 0.0; pn1 = 0.0; pn2 = 0.0
+        ga = max(0.0, min(2 * L * xi1, 2 * L * xi2))
+        for b in range(nb):
+            l = bl[b]; r = br[b]
+            if bt[b] == 1 or bt[b] == 4:
+                old = U[b]
+                drive = P[l] - (Pl[t] if bt[b] == 4 else 0.0)
+                k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
+                k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
+                U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
+                Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
+                ULr[b] += dt * Prad / Lr[b]
+                if bt[b] == 1:
+                    out[t] += (U[b] - old) / dt
+            elif bt[b] == 3:
+                dP = P[l] - P[r]
+                if ga > delta:
+                    ke = 2.0 * (ga / Ae) * (1.0 - ga / Ae)
+                    K = 0.5 * RHO * ((1.0 - ke) / (ga * ga) - 1.0 / (As * As))
+                    Rvf = 12.0 * MU * T * L * L / (ga * ga * ga)
+                    Lf = RHO * T / ga + Lb[b]
+                    Uf = _orifice(Uf, dP, Lf, Rvf + Rb[b], max(K, 0.0), dt)
+                else:
+                    Uf = 0.0
+                ac = ach[t]
+                if ac > 1e-7:
+                    ke = 2.0 * (ac / Ae) * (1.0 - ac / Ae)
+                    K = 0.5 * RHO * ((1.0 - ke) / (ac * ac) - 1.0 / (As * As))
+                    Rvc = 12.0 * MU * 0.3 * 0.3 * 0.3 / (ac * ac * ac)
+                    Lc = RHO * 0.3 / ac + Lb[b]
+                    Uc = _orifice(Uc, dP, Lc, Rvc + Rb[b], max(K, 0.0), dt)
+                else:
+                    Uc = 0.0
+                U[b] = Uf + Uc
+            else:
+                k1b = Lb[b] / dt + Rb[b] / 2.0
+                k0b = Lb[b] / dt - Rb[b] / 2.0
+                U[b] = (U[b] * k0b + P[l] - P[r]) / k1b
+        # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
+        if dyn > 0.0:
+            # dynamic strain: a fold displaced sideways in its first string mode (half-sine along its
+            # length) is longer by pi^2 w^2 / (4 L): eps_dyn = pi^2/4 (w/L)^2, for the cover (nodal-point
+            # displacement) and the body. The published stress-strain curves then give the tension of the
+            # stretched tissue and the string stiffness terms of eqs. (44), (45), (49) are recomputed.
+            aa = pr[21]
+            wc = (1 - aa) * y[0] + aa * y[1]
+            ec = pr[15] + dyn * 2.4674 * (wc / L) ** 2
+            eb = pr[15] + dyn * 2.4674 * (y[2] / L) ** 2
+            sgc, _ = _fibre_stress(ec, pr[18], pr[16], pr[17])
+            _, sgb = _fibre_stress(eb, pr[18], pr[16], pr[17])
+            pr = pr.copy()
+            kk = pr[19] + 9.8696 * sgc * (pr[16] / L) * T
+            pr[3] = kk * aa; pr[4] = kk * (1 - aa)
+            pr[5] = pr[20] + 9.8696 * sgb * pr[17] * T / L
+        f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
+        # collision (Ishizaka & Flanagan 1972 convention, also used by Birkholz 2011): when a cover mass
+        # crosses the midline an extra spring of 3 k_i pushes back, and its damping ratio rises by 1.0
+        cz1 = 0.0; cz2 = 0.0
+        if colk > 0.0:
+            if tri > 0.0:
+                f1 += colk * 3.0 * pr[3] * pn1; cz1 = al1
+                f2 += colk * 3.0 * pr[4] * pn2; cz2 = al2
+            else:
+                if xi1 < 0.0:
+                    f1 += -colk * 3.0 * pr[3] * xi1; cz1 = 1.0
+                if xi2 < 0.0:
+                    f2 += -colk * 3.0 * pr[4] * xi2; cz2 = 1.0
+        if cz1 > 0.0 or cz2 > 0.0:
+            pr = pr.copy()
+            pr[7] += cz1 * 2.0 * np.sqrt(pr[0] * pr[3]); pr[8] += cz2 * 2.0 * np.sqrt(pr[1] * pr[4])
+        k1v = dt * _eom(y, f1, f2, pr)
+        k2v = dt * _eom(y + 0.5 * k1v, f1, f2, pr)
+        k3v = dt * _eom(y + 0.5 * k2v, f1, f2, pr)
+        k4v = dt * _eom(y + k3v, f1, f2, pr)
+        y[:] = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+        for s in range(ns):
+            if wall[s]:
+                k1w = Lw[s] / dt + Rw[s] / 2.0
+                k0w = Lw[s] / dt - Rw[s] / 2.0
+                Uw[s] = (Uw[s] * k0w + P[s] - Xw[s]) / k1w
+                Xw[s] += dt * Uw[s] / Cw[s]
+        net = -Uw.copy()
+        for b in range(nb):
+            net[bl[b]] -= U[b]
+            if br[b] >= 0:
+                net[br[b]] += U[b]
+        for s in range(ns):
+            P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
+        if t % rec_every == 0:
+            i = t // rec_every
+            if i < nrec:
+                Ugr[i] = U[gb]; Agr[i] = ga + ach[t]; Psr[i] = P[gsub]; x1r[i] = xi1; x2r[i] = xi2
+    sc[0] = Uf; sc[1] = Uc
+    return out, Ugr, Agr, Psr, x1r, x2r
+
+
 def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, ata_shape=None, x0=None, ach=0.0, cdec=16, colk=1.0, dyn=1.0, tri=0.0, rec_every=1):
     n = int(dur * FS_INT); nc = n // cdec + 1
     f = lambda v, m: np.broadcast_to(np.asarray(v, float), (m,)).copy() if np.ndim(v) == 0 else np.asarray(v, float)

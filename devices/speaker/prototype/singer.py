@@ -1,0 +1,124 @@
+"""The singer's ear: pitch targets and the audio-vocal feedback loop on top of the physical voice.
+
+1. Pitch map: the engine's own F0 as a function of CT activation, measured by simulation at the
+   working TA/LCA/pressure, so a note starts at the CT level that sings its target (feed-forward).
+2. Pitch-shift reflex (audio-vocal feedback): the singer hears F0 and corrects the CT command.
+   Latency ~100-150 ms (Burnett et al. 1998; Hain et al. 2001; Larson et al. 2000; ~130 ms in Bauer et al.
+   2006); after a step the voice settles in ~500 ms (Larson et al. 2001). Model: integral correction on
+   the delayed error, delay 0.13 s, integral time 0.2 s (settles within ~0.5 s). Errors > 150 cents
+   (note changes) are left to the feed-forward, as the reflex compensates small errors only.
+Perceived F0: period between successive rising crossings of the glottal area through its mean, median
+over the last 40 ms (the radiated sound has the same period; the area gives a clean cycle marker).
+Motor-unit ripple: computed per muscle at the note's nominal level and applied as a ratio to the
+commanded activation (the pool ripple changes little with level: CT CV 1.6-1.8 % over 0.1-0.5).
+"""
+import os, sys, json, wave
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import phys_glottis as G
+import mu_pool as M
+
+FS = G.FS_INT; CD = 16; FC = FS // CD; CH = FS // 100           # 10 ms control chunks
+X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.5
+DELAY = 0.13; TI = 0.2; GATE = 150.0
+arr, keys = G.build(G.STORY96_AA, G.STORY96_LEN)
+NS, NB = len(arr['A']), len(arr['bl'])
+
+
+def f0_of(ug, fs=FS):
+    u = ug - ug.mean()
+    z = np.nonzero((u[:-1] < 0) & (u[1:] >= 0))[0]
+    if len(z) < 3:
+        return np.nan
+    return fs / np.median(np.diff(z))
+
+
+def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.6, 13), cache=os.path.join(HERE, 'out', 'pitch_map.json')):
+    key = f'{P_cm}_{ATA}_{ALC}_{X0}'
+    data = json.load(open(cache)) if os.path.exists(cache) else {}
+    if key in data:
+        a, f = np.array(data[key]['act']), np.array(data[key]['f0'])
+        return a, f
+    n = int(0.5 * FS); f0 = []
+    for a in acts:
+        out, Ug, Ag, Ps, x1, x2 = G.run_bcm(arr, keys, 0.5, P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000),
+                                            act=a, ata=ATA, alc=ALC, x0=X0, tri=1.0)
+        f0.append(f0_of(Ag[n // 2:]))
+    data[key] = dict(act=list(map(float, acts)), f0=list(map(float, f0)))
+    json.dump(data, open(cache, 'w'), indent=1)
+    return np.array(acts), np.array(f0)
+
+
+def act_for(f, amap, fmap):
+    ok = np.isfinite(fmap); a, fm = amap[ok], fmap[ok]
+    keep = np.concatenate([[True], np.diff(fm) > 0])          # monotonic part
+    return float(np.interp(f, fm[keep], a[keep]))
+
+
+def midi_hz(m):
+    return 440.0 * 2 ** ((m - 69) / 12.0)
+
+
+def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04):
+    """notes: list of (midi, seconds). Returns 44.1 kHz audio and a log dict."""
+    amap, fmap = pitch_map(P0)
+    alpha = np.log(0.5) / np.log(0.7)
+    Pl, tgt = [], []
+    for k, (m, d) in enumerate(notes):
+        n = int(d * FS); u = np.arange(n) / n
+        p = P0 * (0.85 + 0.30 * np.sin(np.pi * u ** alpha) ** 2)
+        r = int(0.06 * FS); w = 0.5 - 0.5 * np.cos(np.pi * np.arange(r) / r)
+        p[:r] *= (0.3 + 0.7 * w) if k else w
+        p[-r:] *= (0.3 + 0.7 * w[::-1]) if k < len(notes) - 1 else w[::-1]
+        Pl.append(p); tgt.append(np.full(n, midi_hz(m)))
+    Pl = np.concatenate(Pl) * G.CMH2O; tgt = np.concatenate(tgt); N = len(Pl)
+    nchunk = N // CH
+    tgt_c = tgt[::CH][:nchunk]
+    ff = np.array([act_for(f, amap, fmap) for f in tgt_c])
+    k = max(1, int(glide * 100)); ff = np.convolve(np.pad(ff, k, mode='edge'), np.ones(k) / k, 'same')[k:-k]
+    # ripple ratios at control rate (FC), per muscle
+    nC = N // CD + 1
+    if ripple:
+        rr = M.activations(dict(CT=np.full(nC, max(0.05, float(np.median(ff)))), TA=np.full(nC, ATA), LCA=np.full(nC, ALC)), FC, seed)
+        ratio = dict(CT=rr['CT'] / max(0.05, float(np.median(ff))), TA=rr['TA'] / ATA, LCA=rr['LCA'] / ALC)
+    else:
+        ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
+    st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(6), np.zeros(2)]
+    out = np.zeros(N); ug_hist = np.zeros(N)
+    heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
+    dslope = np.gradient(amap) / np.gradient(1200 * np.log2(np.maximum(fmap, 1) / 100.0))     # act per cent
+    dly = int(DELAY * 100); c = 0.0
+    for i in range(nchunk):
+        j = i - dly
+        if feedback and j >= 0 and np.isfinite(heard[j]):
+            e = 1200 * np.log2(heard[j] / tgt_c[j])
+            if abs(e) < GATE:
+                c -= (0.01 / TI) * e * float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], dslope[np.isfinite(fmap)]))
+        a_cmd = max(0.0, ff[i] + c); cmd[i] = a_cmd; corr[i] = c
+        r0 = i * CH // CD; r1 = r0 + CH // CD + 1
+        prm = G.ts_rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1], X0)
+        s0 = i * CH
+        o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
+                                 arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
+                                 Pl[s0:s0 + CH].copy(), prm, CD, np.zeros(CH), 1.0, 1.0, 1.0, *st)
+        out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
+        w0 = max(0, s0 + CH - int(0.04 * FS))
+        heard[i] = f0_of(ug_hist[w0:s0 + CH])
+    y = G.to44(out[:nchunk * CH])
+    return y / np.max(np.abs(y)) * 0.8, dict(heard=heard, target=tgt_c, cmd=cmd, corr=corr)
+
+
+def save(y, name):
+    w = wave.open(os.path.join(HERE, '..', 'renders', name), 'wb')
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100)
+    w.writeframes((y * 32767).astype('<i2').tobytes()); w.close()
+
+
+SCORE = [(50, 1.6), (52, 1.6), (48, 2.4)]        # D3, E3, C3
+
+
+if __name__ == '__main__':
+    a, f = pitch_map(); print('pitch map', [(round(x, 2), round(v, 1)) for x, v in zip(a, f)])
+    y, log = sing(SCORE); save(y, 's2c_singer.wav')
+    y0, log0 = sing(SCORE, feedback=False); save(y0, 's2c_singer_nofeedback.wav')
+    print('ok')
