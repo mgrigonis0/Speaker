@@ -1,6 +1,8 @@
 # Speaker — Handoff
 
-_Last updated: 2026-10-31 (evening: performance analysis done)_
+_Last updated: 2026-11-01 (S3f: onset click traced to the fold model)_
+
+**Start here (new chat):** the lead engine is now the full physical engine in `prototype/singer.py` (see "Next step" at the bottom and `research/engine-architecture.md`, sections S1–S3f). The formant and tube engines below are the older line, kept for reference.
 
 ## What it does
 A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (vocal folds, throat, mouth), not samples or neural models, so age, sex and timbre are settings of one engine. Goal: organic and life-like, aiming towards realism rather than fully reaching it. It exists only as an offline Python prototype so far.
@@ -100,6 +102,18 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - Clicks fixed (70 ms transitions). S3 tier 1 (vt_model.py: Story 1996 MRI vowels -> mean + 2 modes; singer lower tract per Mainka 2015). Moving tract in singer.sing. s3a_singer_aa.mp3; s3b_vowels.mp3 (/i/ fails).
 - S3b: buzz (closure snap, calibrated vs VocalSet) and kazoo (weak F1) trade off through adduction; current fold mechanics cannot give long contact without snap; F0 ceiling ~175 Hz (/i/ ~115 Hz). Stable baseline renders/s3e_aa.mp3.
 - S3c: published TBCM implemented (tri=3) - not better than the slice model; kept for comparison. Pitch range opened with the Titze & Story strain rule (/a/ 128-333 Hz). Per-note breath->pitch compensation. s3f_aa.mp3 (in tune, snap in range), s3f_vowels.mp3 (/i/ -41 cents, spikes at /i/ transitions).
-- **Now:** /i/ transitions and intrinsic vowel pitch; then articulator controls (S3), then S4 consonants.
+- S3e (commit 5aad57c): /i/ fixed at the source. The 1996 MRI /i/ (0.094 cm² constriction) acted as a near-fricative and halved the glottal flow. Now: Story 2008 shapes (`out/story08_vowels.npy`, taken from the TBCM code's `getMaleVocalTract_Story2008.m`), a joint PCA over both sessions, and per-vowel session by formant match to VocalSet (/a/ from 1996; e ('ey'), i, o, u from 2002). `vt_model.sung(name)`. Pitch-map cache now keyed by a shape hash (it was reusing stale maps). s3f_vowels: a/e/i/o/u within 8 cents, snap 3.7.
+- S3f (commit 7909d9b): phrase onset/release breath ramps (`ONSET`, `RELEASE` 0.25 s) plus pre-phonatory adduction from `BREATH` posture (`rules(..., add=)`). **User heard all 5 vowels (s3g_vowels_check.mp3), but hears a click on note starts.** Measured: voice rise (-30 → -6 dB) is 22 ms; VocalSet male singers 51/119/260/524 ms (p10/25/50/75). Cause is in the fold model:
+  - the oscillation is strongly subcritical (onset ~3.6 cmH₂O at half its full area swing, level only 10 dB below 7 cmH₂O; real voices have ~30 dB);
+  - no oscillation at vocal-process half-gap > ~0.5 mm, so there is no breathy, non-contacting regime to start from.
+  - Test scripts: /tmp/ramp.py, /tmp/addscan.py, /tmp/rise3.py (temporary; recreate from the descriptions in engine-architecture.md S3f).
+- **NEXT (agreed plan, not yet started): fold soft-phonation range** (S2 fold geometry/losses in `phys_glottis.py`, slice model tri=2). Pass criteria:
+  - phonation up to ~1–2 mm half-gap with rising threshold pressure (check against excised-larynx data, e.g. Chan & Titze; Titze 1988 PTP vs ξ0);
+  - ≥ 25 dB level range from threshold to normal pressure;
+  - onset rise inside the VocalSet range;
+  - no regression: s3f_aa / s3f_vowels in tune (±10 c), snap 2.3–5.2, no HF spikes. Checks: /tmp/check.py-style pitch/level per note and the >6 kHz spike/snap test.
+- **Then:** articulator controls (S3). Jaw, tongue (q1/q2), lips (aperture + protrusion → per-vowel tract length, needs a moving grid; the phrase now uses the vowels' mean length), larynx height, tongue/hyoid pull on CT (real /i/ is +4–5 % in pitch over /a/; ours −3.6 %), and formant tuning so F1 avoids harmonics (fixes the +1 semitone blip at i→o). After that, S4 consonants (lyrics), S5 3D/HF losses (4 kHz excess), S6 performance/styles, S7, S8 C++/M4L.
+- Other open items: raw /i/, /u/ output 12–15 dB below /a/ at equal effort (singers ~0 dB; the loudness plan covers 6 dB); F2 too strong relative to F1 (kazoo); brightness knob; nothing pushed to the remote yet (push only when the user agrees).
+- Reference data: VocalSet subset at /home/claude/refs/vocalset (fetch with `refs/tools/fetch_vocalset.py <list> <dest>`; the male straight scales with all vowels are now downloaded). The /tmp/mbvf copy of the Zañartu code may be gone in a new container.
 - Earlier: aspiration (turbulence) noise for independent harmonic flicker; posture-based adduction (Titze & Hunter 2007 now available); amplitude still ~linear with pressure. User heard s2a_preview.mp3 (2026-11-01): definitely better, more lifelike; onsets/offsets have something real. Problems: vibration too uniform/mathematical in rhythm (no fluctuation sources yet); swells too fast/too deep (preview envelope 3->10->3 cmH2O over 1.6 s, a test signal, not singer-like); brightness over the top (check absolute tilt vs VocalSet; abrupt two-mass closure and the old wide epilarynx are suspects).
 - Step-1 1/f patch (tube_engine3) is an F-type stand-in; it is removed once S2 produces flicker physically.
