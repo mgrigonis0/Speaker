@@ -88,5 +88,6 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - Articulator model; 3D layer (multimodal vs 2D mesh vs precomputed, chosen in S5).
 - Stages S1-S8 with fixed pass criteria. Listening after S2, S3 and S5.
 - VocalTractLab is GPL-3.0: only a local measurement reference, never copied.
-- **Now: S1 acoustic core.**
+- **S1 acoustic core done** (see the S1 status in engine-architecture.md): closed-lips 194 Hz (was 974), closed-glottis bandwidths in the measured range (were 3-5x too wide), subglottal Sg1-2 validated on women, piriform zeros. Open: back-vowel F2 bandwidths, Sg3, nasal damping.
+- **Now: S2 living glottis** (body-cover folds + muscles + interactive flow + lungs), then the first listening check.
 - Step-1 1/f patch (tube_engine3) is an F-type stand-in; it is removed once S2 produces flicker physically.

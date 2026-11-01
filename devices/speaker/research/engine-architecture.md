@@ -103,3 +103,34 @@ Everything else (lungs, trachea, glottal flow, tract, walls, losses, nose, side 
 ## Measurement tools carried forward
 
 `perf_analysis.py`, `harm_analysis.py`, `ref_analysis.py` (VocalSet / vocobox references), `audit_tests.py`, plus new per-stage tests. Every stage reports against fixed pass criteria before any listening.
+
+---
+
+## S1 status (2026-11-01): acoustic core built and measured
+
+Code: `prototype/phys_tract.py` (network, simulator, anatomy builders), `prototype/s1_tests.py` → `renders/s1_tests.json`; figures `renders/s1_open_glottis.png`, `renders/s1_nasal_coupling.png`. Internal rate 176.4 kHz, sections ≥ 0.2 cm. All cases below run in seconds in numba.
+
+| Test | Target (source) | Old tube engine | S1 core | Verdict |
+|---|---|---|---|---|
+| Uniform 17.5 cm tube, no walls | 477/1430/2385/3340 Hz (quarter-wave + end correction) | – | 476/1435/2393/3354 | pass |
+| Closed lips, lowest resonance | 150–200 Hz, BW 75–100 (Fant 1972; Fujimura & Lindqvist 1971) | 974 Hz | **194–196 Hz, BW 94** | pass |
+| Closed-glottis F1 bandwidth, half-open vowels | ~35 Hz (F&L 1971) | 140–240 | 27–35 | pass (slightly low) |
+| Same, close vowels at realistic F1 (290–330 Hz, constriction 0.1–0.17 cm²) | ~70 Hz (F&L 1971) | 220–530 | **65–102** | pass |
+| Closed-glottis F2 bandwidth | 50–90 Hz (Hanna 2016) | 120–830 | 22–102 (back vowels ~25–35) | partial: too narrow for back vowels |
+| Opening glottis | F1 up (≤ 13 %) and wider; subglottal pole-zero pairs (Birkholz 2019; Barney; Lulich) | none | F1 +3 %, BW 30 → 51 Hz; pole-zero pairs at ~1270 and ~1950 Hz; F1 of /a/ split next to Sg1 | pass (qualitative) |
+| Subglottal resonances | ♂ 554±42 / 1327±77 / 2179±126; ♀ 660±47 / 1513±69 / 2426±101 (Lulich 2012) | none | ♂ 576 / 1252 / 1914 (wall identified on these); ♀ **635 / 1424 / 2191 (validation, not fitted)** | Sg1–2 pass, Sg3 ~12 % low |
+| Piriform zeros | 4–5 kHz (Dang & Honda 1997) | yes | dips 4.12 and 5.15 kHz | pass |
+| Nasal coupling on /a/ | F1 attenuated; nasal pole-zero pairs; sinus zeros ~450 / 1000 / 1500 Hz (Sundberg 2007; Dang & Honda) | none | pole-zero pairs 950–1300 and 2300–2900 Hz; F1 only ~1 dB weaker; sinus zeros faint | partial: re-test with nasal murmurs in S4 |
+| Laryngeal ventricle (~3 kHz, Honda) | – | – | moved to S3: it comes from the larynx geometry, not a side tube | – |
+
+**Physical parameters and where they come from:**
+- Wall m = 2.0 g/cm², r = 1100 dyn·s/cm³, in-vacuo 30 Hz: derived from Fant's closed-tract resonance and bandwidth, then checked by the closed-lips test.
+- Wetted perimeter: round for wide sections, a slit of 2.5 cm width for constrictions, ~15 cm in the nasal passages (mucosal surface), summed branch perimeters in the lungs (Weibel).
+- Heat conduction included.
+- Tracheal/bronchial wall 0.43 g/cm²: identified on male Sg1–3, validated on female, total wall inertance ~630 kg/m⁴, inside the 500–2000 range fitted by Hanna et al. 2018.
+
+**Open items carried forward:**
+- Back-vowel F2 bandwidths low. Candidates: real cross-section perimeters (from the S3 geometry), cheek/teeth losses, and head-mounted radiation instead of an infinite baffle.
+- Sg3 low: bronchial geometry/wall detail.
+- Nasal F1 damping and sinus zeros: verify against nasal murmurs in S4.
+- The vowel shapes are still the old engine's fitted cosines. S3 replaces them, and their F1s sit higher here because the walls now raise F1, as they do in real tracts.
