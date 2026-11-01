@@ -110,6 +110,39 @@ def engine():
     return rows
 
 
+def low_f0_summary(R, f_lo=100.0, f_hi=180.0):
+    """S2w comparison set: only frames at F0 f_lo..f_hi (the engine's range); per file soft/loud quarter NAQ,
+    slope over files with > 10 dB range, and NAQ pooled by level re each file's loudest low-note frame"""
+    out = {}; soft = []; loud = []; slopes = []; allf = []
+    for k, r in R['vocalset'].items():
+        fr = np.array(r['frames'])                        # level, NAQ, ClQ, F0
+        m = (fr[:, 3] >= f_lo) & (fr[:, 3] <= f_hi)
+        if m.sum() < 8:
+            continue
+        f = fr[m]; lev = f[:, 0] - f[:, 0].max()
+        o = np.argsort(lev); q = max(2, len(o) // 4)
+        sq = float(np.median(f[o[:q], 1])); lq = float(np.median(f[o[-q:], 1]))
+        sl = float(np.polyfit(lev, f[:, 1], 1)[0]) if np.ptp(lev) > 6 else float('nan')
+        out[k] = dict(n=int(m.sum()), range_dB=round(float(np.ptp(lev)), 1), naq_soft=round(sq, 3),
+                      naq_loud=round(lq, 3), slope_per_dB=round(sl, 4), f0=round(float(np.median(f[:, 3])), 1),
+                      clq=round(float(np.median(f[:, 2])), 2))
+        soft.append(sq); loud.append(lq); allf.append(np.c_[lev, f[:, 1]])
+        if np.ptp(lev) > 10:
+            slopes.append(sl)
+    A = np.vstack(allf); pooled = {}
+    for lo, hi in ((-30, -20), (-20, -15), (-15, -10), (-10, -5), (-5, 0.1)):
+        s = (A[:, 0] >= lo) & (A[:, 0] < hi)
+        pooled[f'{lo}..{int(hi)}'] = dict(n=int(s.sum()), naq=round(float(np.median(A[s, 1])), 3))
+    summ = dict(files=out, naq_soft_median=round(float(np.median(soft)), 3),
+                naq_soft_iqr=np.round(np.percentile(soft, [25, 75]), 3).tolist(),
+                naq_loud_median=round(float(np.median(loud)), 3),
+                naq_loud_iqr=np.round(np.percentile(loud, [25, 75]), 3).tolist(),
+                slope_median=round(float(np.median(slopes)), 4), pooled_by_level=pooled)
+    print(json.dumps({k: v for k, v in summ.items() if k != 'files'}))
+    return summ
+
+
 if __name__ == '__main__':
     R = dict(vocalset=vocalset(), engine=engine())
+    R['vocalset_lowF0_summary'] = low_f0_summary(R)
     json.dump(R, open('../renders/s2w_vocalset_naq.json', 'w'), indent=1)
