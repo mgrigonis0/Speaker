@@ -43,7 +43,12 @@ DF0_DP = 2.0
 CT_MARGIN = 0.03
 # phrase onset/release: breath-pressure ramps. A 60 ms ramp gave a 23 ms voice rise (-30 -> -6 dB),
 # a hard attack heard as a click; ten VocalSet male singers rise in 51/119/260/524 ms (p10/25/50/75).
-ONSET = 0.25; RELEASE = 0.25
+ONSET = 0.45; RELEASE = 0.25
+# S3g: adduction leads the breath (prephonatory adduction, ~100-150 ms), then pressure rises through the
+# phonation threshold, so the level grows with the pressure through the soft range (~44 dB from threshold to
+# 7 cmH2O at the modal posture). Adducting and pressurising together kept the glottis too wide to phonate
+# until the pressure was already near full, and voicing snapped on in ~30 ms.
+ADD_ONSET = 0.12
 # breathing posture the folds adduct from at a phrase onset (and return to at release): vocal processes
 # ~4.8 mm apart in the posture model. Adduction for phonation takes ~100-300 ms; it runs with the
 # pressure ramp, so voicing starts breathy and becomes modal (soft onset) instead of a hard attack.
@@ -53,6 +58,8 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # note-to-note transitions (pressure, CT, posture): trained singers execute pitch intervals in ~60-70 ms
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
+# engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
+ENGINE_TAG = '_dcfric'
 
 
 def smooth_steps(x, width):
@@ -124,7 +131,7 @@ def rules(act_ct, ata, alc, add=None):
 
 
 def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.85, 18), cache=os.path.join(HERE, 'out', 'pitch_map.json')):
-    key = f'{TRACT_ID}_{P_cm}_{ATA}_{ALC}_{X0}' + (f'_posture{sorted(POSTURE.items())}_slices_TSstrain' if USE_POSTURE else '')
+    key = f'{TRACT_ID}_{P_cm}_{ATA}_{ALC}_{X0}' + (f'_posture{sorted(POSTURE.items())}_slices_TSstrain' if USE_POSTURE else '') + ENGINE_TAG
     data = json.load(open(cache)) if os.path.exists(cache) else {}
     if key in data:
         a, f = np.array(data[key]['act']), np.array(data[key]['f0'])
@@ -244,7 +251,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             ro = min(int(RELEASE * FS), n // 2); p[-ro:] *= 0.5 + 0.5 * np.cos(np.pi * np.arange(ro) / ro)
         Pl.append(p); tgt.append(np.full(n, midi_hz(m))); lplan.append(SPL_PER_DOUBLING * np.log2(shape)); pnom.append(np.full(n, Pn[k]))
     Pl = np.concatenate(Pl); tgt = np.concatenate(tgt); N = len(Pl)
-    addu = np.ones(N); ro = min(int(ONSET * FS), N // 2); addu[:ro] = 0.5 - 0.5 * np.cos(np.pi * np.arange(ro) / ro)
+    addu = np.ones(N); ro = min(int(ADD_ONSET * FS), N // 2); addu[:ro] = 0.5 - 0.5 * np.cos(np.pi * np.arange(ro) / ro)
     ro = min(int(RELEASE * FS), N // 2); addu[-ro:] = 0.5 + 0.5 * np.cos(np.pi * np.arange(ro) / ro)
     lplan = np.concatenate(lplan)
     pnom = smooth_steps(np.concatenate(pnom), (VOWEL_TRANS if tract_areas is not None else TRANS) * FS)
@@ -281,6 +288,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     else:
         ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
     st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(6), np.zeros(2)]
+    ulp = np.zeros(NB)                       # slow (mean) branch flows for the steady-flow friction
     out = np.zeros(N); ug_hist = np.zeros(N)
     nf = G.aspiration_source(N, seed + 11) if aspiration else None
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
@@ -327,7 +335,10 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 dact_dhz = float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], np.gradient(amap)[np.isfinite(fmap)] / np.gradient(fmap)[np.isfinite(fmap)]))
                 comp = -DF0_DP * dP * dact_dhz
         j = i - dly
-        if feedback and j >= 0 and np.isfinite(heard[j]):
+        # the reflex is held during the phrase-onset breath ramp: the voice starts flat at low pressure (an
+        # onset scoop, expected by the singer), and integrating that error wound the correction up and left
+        # the first note ~40 cents sharp (S3g, 0.45 s onset)
+        if feedback and j >= 0 and np.isfinite(heard[j]) and j * CH >= ONSET * FS:
             e = 1200 * np.log2(heard[j] / tgt_c[j])
             since = i - max(b0 for b0 in starts if b0 <= i)
             # large errors are left to the feed-forward only right after a note change; afterwards the singer
@@ -353,7 +364,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
-                                 **({} if A_end is None else dict(A_end=A_end)))
+                                 Ulp=ulp, **({} if A_end is None else dict(A_end=A_end)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         w0 = max(0, s0 + CH - int(0.04 * FS))
         heard[i] = f0_of(ug_hist[w0:s0 + CH])

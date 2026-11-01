@@ -591,3 +591,32 @@ The top band now grows with loudness as in real singers. What remains is 3–4.5
   - The oscillation is strongly subcritical. Onset is at ~3.6 cmH₂O, and at onset the glottal area swing is already half its 7 cmH₂O value, with the level only 10 dB lower. Real voices have ~30 dB between threshold and normal.
   - Oscillation only exists for vocal-process half-gap < ~0.5 mm. At 0.65 mm it stops even at 7 cmH₂O, so there is no breathy, non-contacting oscillation for a soft onset to start from.
 - Next: the fold model's soft-phonation range (S2 fold geometry/losses). Pass criteria: phonation up to ~1–2 mm half-gap with rising threshold (excised-larynx data), a level range ≥ 25 dB from threshold to normal pressure, and onset rise inside the VocalSet range.
+
+### S3g (2026-11-01): steady-flow friction fixed; adduction-led soft onset
+
+Probe script: `prototype/s3g_soft.py` (replaces the temporary /tmp scripts of S3f): `growth` / `linear_threshold` (small-motion growth rate after a kick at fixed pressure), `ramp` / `scan` (onset/offset on a 0→10→0 cmH₂O ramp), `level_range`, and `report` (per-note cents, closure snap, onset rise).
+
+**Bug found:** the S1 boundary-layer wall resistance (evaluated at 1 kHz for the formant bandwidths) was also applied to the *mean* airflow. In the 0.2–0.3 cm² /a/ epilarynx and lower pharynx that is ~9× the Poiseuille value, in the wide sections ~250×. At a 1 mm vocal-process half-gap and 7 cmH₂O, the mean supraglottal pressure was 4.2 cmH₂O (real open vowels ≈ 0), leaving ~2 cmH₂O across the folds. Wider gap → more flow → less drive, so the threshold climbed roughly with the gap squared.
+
+**Fix** (`phys_glottis.DC_FC`, `_rdc`, both `simulate_bcm` and `simulate_bcm_chunk`, switch `dcfix`): each tube branch's flow is split by a 5 Hz one-pole low-pass. The fast part keeps the 1 kHz boundary-layer resistance (S1 bandwidths unchanged); the slow part gets steady pipe friction, Poiseuille or Blasius turbulent, whichever is larger. The chunked simulator carries the low-pass state (`Ulp`); the singer passes it across chunks. Result at 1 mm / 7 cmH₂O: supraglottal mean 0.77 cmH₂O, and Psub ≈ lung pressure (the subglottal tree's DC drop also vanished; real lower-airway resistance would give ~1 cmH₂O at these flows: not modelled).
+
+**Small-motion threshold vs half-gap** (CT 0.3, /a/):
+
+| half-gap | 0 | 0.25 | 0.5 | 1.0 | 1.5 | 2.0 mm |
+|---|---|---|---|---|---|---|
+| before | 2.6 | 1.9 | ~5 | ~20 | — | — |
+| after | 2.2 | 1.7 | 2.2 | 5.5 | >11 | — |
+| after, uniform 3 cm² tract | | | | ~5 | ~6 | ~7.5 |
+
+Excised larynges phonate with 3 mm vocal-process gaps (Hoffman et al. 2012), and human excised PTP barely depends on posterior gap (Mau et al. 2011); Titze's (1988) threshold rises linearly with half-width. With the narrow MRI /a/ epilarynx, 1.5–2 mm still does not phonate: the narrow tube adds damping at high flow. Not yet explained. Low-frequency boundary-layer friction is one candidate (the fixed 1 kHz value is ~2.6× too large at F0, real friction ∝ √f), but a 300 Hz split test was inconclusive.
+
+**Level range** (modal posture, CT 0.3): 64 dB at 1.5, 84 at 1.75, 100 at 2, 114 at 3, 128 at 7 cmH₂O, i.e. ~44 dB from threshold to normal (was ~10 dB). Pass (≥ 25 dB).
+
+**Onset:** with adduction and pressure ramping together (0.25 s each), the glottis stays too wide to phonate until the pressure is nearly full, and voicing still snapped on. Now adduction leads (`ADD_ONSET` 0.12 s, BREATH → POSTURE), then the breath ramps over `ONSET` 0.45 s through threshold, so the level follows pressure through the soft range. The pitch reflex is held during the onset ramp: the voice starts flat at low pressure (a scoop the singer expects), and integrating that error had left the first note ~40 cents sharp.
+
+**Results** (`renders/s3g_aa.mp3`, `s3g_vowels.mp3`; A/B old→new `s3g_onset_ab.mp3`):
+- Onset, voiced part: −36 → −6 dB in 60–70 ms (was 30 ms); steepest 10 ms step 8 dB (was 12). VocalSet −30 → −6 dB: 51/119/260/524 ms (p10/25/50/75), so inside the range at its fast end. The rise barely changes with a longer breath ramp (0.45 vs 0.6 s): it is set by the steep level-vs-pressure just above threshold.
+- Pitch: aa −0.6 / −0.4 / +1.3 cents; vowels −6 / −2 / −1 / −3 / −3 cents.
+- Snap (`s3g_soft.snap`, same measure on the old mp3s): aa 5.34, max 6.7 (old 5.18 / 5.9); vowels 3.66, max 6.1 (old 5.28 / 7.7). VocalSet 2.3–5.2, max ≤ 6.
+
+**New problem exposed:** with the full transglottal pressure the folds swing too far. At 7 cmH₂O: mean flow 381 cm³/s, AC flow 786, peak area 0.38 cm² (was 262 / 538 / 0.30). Male speakers at normal loudness: ~190 mean, ~330 AC (Holmberg et al. 1988), peak area ~0.2 cm². The fold amplitude is ~2× too large; the S2a note "flows ~2× high" was this, partly masked by the friction bug.

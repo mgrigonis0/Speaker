@@ -364,6 +364,32 @@ def _titze_forces(psg, pe, xi1, xi2, Ae, zn, L, T, delta):
     return f1, f2, a1, a2
 
 
+
+# ---------------------------------------------------------------- steady-flow (DC) wall friction
+# The S1 boundary-layer resistance Rv is evaluated at VISC_F = 1 kHz, which sets the formant bandwidths
+# (validated in S1). Applied to the mean airflow it is far too large: in the 0.2 cm^2 epilarynx about 9x
+# the Poiseuille value, in the wide oral tract ~250x, so a breathy flow of ~570 cm^3/s held ~4 cmH2O above
+# the glottis (real open vowels: ~0) and starved the folds of transglottal pressure (S3g). Each tube
+# branch's flow is split with a one-pole low-pass (DC_FC): the fast part keeps Rv, the slow (mean) part gets
+# steady pipe friction - Poiseuille 8 pi mu dx / A^2, or the Blasius turbulent law (Darcy f = 0.316 Re^-0.25)
+# when that is larger.
+DC_FC = 5.0         # Hz; quasi-steady below this (the mean flow follows breath and posture, > 50 ms)
+
+
+@njit(cache=True)
+def _rdc(A, dx, U):
+    """steady-flow resistance (dyn s/cm^5) of one tube section of area A, length dx, at flow U"""
+    rp = 8.0 * np.pi * MU * dx / (A * A)
+    v = abs(U) / A
+    D = 2.0 * np.sqrt(A / np.pi)
+    re = v * D * RHO / MU
+    if re > 2300.0:
+        f = 0.316 * re ** -0.25
+        rt = f * (dx / D) * 0.5 * RHO * v / A
+        if rt > rp:
+            return rt
+    return rp
+
 NSLICE = 12
 ETA_K = 100.0      # cm^-2, cover spring nonlinearity (Story & Titze 1995; IF72)
 ETA_H = 500.0      # cm^-2, collision spring nonlinearity (Story & Titze 1995 eq. 6; IF72)
@@ -505,7 +531,7 @@ def _tb_deriv(y, Fu_p, Fl_p, pr, xdu, xdl):
 
 
 @njit(cache=True)
-def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk=1.0, dyn=1.0, tri=0.0, rec_every=1):
+def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk=1.0, dyn=1.0, tri=0.0, rec_every=1, dcfix=1.0):
     """S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
     Returns out, Ug, Ag, Psub, x1, x2 (absolute half-widths, cm)."""
     dt = 1.0 / FS_INT
@@ -537,6 +563,11 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     y = np.zeros(6)
     Uf = 0.0; Uc = 0.0
     delta = 1e-7
+    Ulp = np.zeros(1)
+    ulp_ok = Ulp.shape[0] == nb
+    Ul = Ulp if ulp_ok else np.zeros(nb)
+    Rd = np.zeros(nb)
+    alp = 1.0 - np.exp(-2.0 * np.pi * DC_FC * dt)
     for t in range(n):
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
@@ -562,14 +593,26 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             xi1 = pr[13] + y[0]; xi2 = pr[14] + y[1]
             al1 = 0.0; al2 = 0.0; pn1 = 0.0; pn2 = 0.0
         ga = max(0.0, min(2 * L * xi1, 2 * L * xi2))
+        if dcfix > 0.0 and t % 32 == 0:
+            for b in range(nb):
+                l = bl[b]; r = br[b]
+                if bt[b] == 1 or bt[b] == 4:
+                    Rd[b] = 0.5 * _rdc(A[l], dx[l], Ul[b])
+                elif bt[b] == 0:
+                    Rd[b] = 0.5 * (_rdc(A[l], dx[l], Ul[b]) + _rdc(A[r], dx[r], Ul[b]))
+                else:
+                    Rd[b] = Rb[b]
         for b in range(nb):
             l = bl[b]; r = br[b]
             if bt[b] == 1 or bt[b] == 4:
                 old = U[b]
                 drive = P[l] - (Pl[t] if bt[b] == 4 else 0.0)
+                if dcfix > 0.0:
+                    drive -= (Rd[b] - Rb[b]) * Ul[b]
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
+                Ul[b] += alp * (U[b] - Ul[b])
                 Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
                 ULr[b] += dt * Prad / Lr[b]
                 if bt[b] == 1:
@@ -597,7 +640,11 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             else:
                 k1b = Lb[b] / dt + Rb[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0
-                U[b] = (U[b] * k0b + P[l] - P[r]) / k1b
+                dP = P[l] - P[r]
+                if dcfix > 0.0:
+                    dP -= (Rd[b] - Rb[b]) * Ul[b]
+                U[b] = (U[b] * k0b + dP) / k1b
+                Ul[b] += alp * (U[b] - Ul[b])
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
         if dyn > 0.0:
             # dynamic strain: a fold displaced sideways in its first string mode (half-sine along its
@@ -678,7 +725,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 
 @njit(cache=True)
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
-                       P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1)):
+                       P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0):
     """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
     left updated, so a render can run in chunks with a controller between them (rec_every = 1).
     S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
@@ -715,6 +762,10 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     x1r = np.zeros(nrec); x2r = np.zeros(nrec)
     Uf = sc[0]; Uc = sc[1]
     delta = 1e-7
+    ulp_ok = Ulp.shape[0] == nb
+    Ul = Ulp if ulp_ok else np.zeros(nb)
+    Rd = np.zeros(nb)
+    alp = 1.0 - np.exp(-2.0 * np.pi * DC_FC * dt)
     for t in range(n):
         if moving:
             fr = (t + 1.0) / n
@@ -759,14 +810,26 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             xi1 = pr[13] + y[0]; xi2 = pr[14] + y[1]
             al1 = 0.0; al2 = 0.0; pn1 = 0.0; pn2 = 0.0
         ga = max(0.0, min(2 * L * xi1, 2 * L * xi2))
+        if dcfix > 0.0 and t % 32 == 0:
+            for b in range(nb):
+                l = bl[b]; r = br[b]
+                if bt[b] == 1 or bt[b] == 4:
+                    Rd[b] = 0.5 * _rdc(A[l], dx[l], Ul[b])
+                elif bt[b] == 0:
+                    Rd[b] = 0.5 * (_rdc(A[l], dx[l], Ul[b]) + _rdc(A[r], dx[r], Ul[b]))
+                else:
+                    Rd[b] = Rb[b]
         for b in range(nb):
             l = bl[b]; r = br[b]
             if bt[b] == 1 or bt[b] == 4:
                 old = U[b]
                 drive = P[l] - (Pl[t] if bt[b] == 4 else 0.0)
+                if dcfix > 0.0:
+                    drive -= (Rd[b] - Rb[b]) * Ul[b]
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
+                Ul[b] += alp * (U[b] - Ul[b])
                 Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
                 ULr[b] += dt * Prad / Lr[b]
                 if bt[b] == 1:
@@ -801,7 +864,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             else:
                 k1b = Lb[b] / dt + Rb[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0
-                U[b] = (U[b] * k0b + P[l] - P[r]) / k1b
+                dP = P[l] - P[r]
+                if dcfix > 0.0:
+                    dP -= (Rd[b] - Rb[b]) * Ul[b]
+                U[b] = (U[b] * k0b + dP) / k1b
+                Ul[b] += alp * (U[b] - Ul[b])
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
         if dyn > 0.0:
             # dynamic strain: a fold displaced sideways in its first string mode (half-sine along its
@@ -883,7 +950,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     return out, Ugr, Agr, Psr, x1r, x2r
 
 
-def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, ata_shape=None, x0=None, ach=0.0, cdec=16, colk=1.0, dyn=1.0, tri=0.0, rec_every=1):
+def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, ata_shape=None, x0=None, ach=0.0, cdec=16, colk=1.0, dyn=1.0, tri=0.0, rec_every=1, dcfix=1.0):
     n = int(dur * FS_INT); nc = n // cdec + 1
     f = lambda v, m: np.broadcast_to(np.asarray(v, float), (m,)).copy() if np.ndim(v) == 0 else np.asarray(v, float)
     def ctl(v):                       # scalars, per-sample arrays, or arrays already at the control rate
@@ -894,7 +961,7 @@ def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, ata_shape=None, x0=No
     prm = ts_rules(ctl(act), ctl(ata), ctl(alc), x0, ata_shape=None if ata_shape is None else ctl(ata_shape))
     return simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                         arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
-                        f(Pl, n), prm, cdec, f(ach, n), colk, dyn, tri, rec_every)
+                        f(Pl, n), prm, cdec, f(ach, n), colk, dyn, tri, rec_every, dcfix)
 
 
 def aspiration_source(n, seed=0, fs=FS_INT):
