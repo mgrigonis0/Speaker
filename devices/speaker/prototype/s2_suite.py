@@ -58,7 +58,8 @@ def metrics(out, Ug, Ag, Ps, ach=0.0, t0=0.3):
 A_SUNG, L_SUNG = V.sung('aa')
 arr, keys = G.build(A_SUNG, L_SUNG)
 DCFIX = 1.0
-POST = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)          # singer.POSTURE
+import singer as SG     # the singer's configuration: TRI, COLK, ta_of (firmness schedule)
+POST = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)          # singer.POSTURE (TA follows singer.ta_of in sweeps)
 
 
 def prm_for(n, ct=0.3, post=POST):
@@ -69,8 +70,9 @@ def prm_for(n, ct=0.3, post=POST):
     return prm, s['ach']
 
 
-def sim(Pl, ct=0.3, post=POST, a=None, colk=1.0, tri=2.0):
+def sim(Pl, ct=0.3, post=POST, a=None, colk=None, tri=None):
     a = (arr, keys) if a is None else a
+    colk = SG.COLK if colk is None else colk; tri = SG.TRI if tri is None else tri
     n = len(Pl); prm, ach = prm_for(n, ct, post)
     A = a[0]
     r = G.simulate_bcm(A['A'], A['dx'], A['wall'], A['S'], A['wm'], A['wr'], A['wk'], A['bl'], A['br'], A['bt'],
@@ -109,11 +111,12 @@ def slope(x, y):
 
 def main():
     R = dict(config=dict(posture=POST, tract='vt_model.sung(aa)', tri=2, dcfix=DCFIX))
-    R['threshold'] = threshold()
+    R['config'].update(tri=SG.TRI, colk=SG.COLK, ta_schedule=[SG.TA_SCHED_P, SG.TA_SCHED])
+    R['threshold'] = threshold(post=dict(POST, TA=float(SG.ta_of(3.5))))
     print('threshold', R['threshold'], flush=True)
     sw = {}
     for P in (3, 4, 5, 6, 7, 8, 10, 13):
-        sw[P] = steady(P); print('P', P, sw[P], flush=True)
+        sw[P] = steady(P, post=dict(POST, TA=float(SG.ta_of(P)))); print('P', P, sw[P], flush=True)
     R['pressure_sweep'] = sw
     osc = [(P, m) for P, m in sw.items() if m.get('oscillates')]
     Ps = np.array([m['psub_cmH2O'] for P, m in osc]); f0 = np.array([m['f0'] for P, m in osc])
@@ -137,7 +140,8 @@ def main():
     A2 = np.array(A_SUNG, float).copy(); k = int(round(3.0 / (L_SUNG / len(A2))))
     A2[:k] = np.maximum(A2[:k], 1.2)
     wide = G.build(A2, L_SUNG)
-    R['skewing'] = dict(mri_epilarynx=steady(7.0)['speed_quotient'], wide_epilarynx=steady(7.0, a=wide)['speed_quotient'])
+    p7 = dict(POST, TA=float(SG.ta_of(7.0)))
+    R['skewing'] = dict(mri_epilarynx=steady(7.0, post=p7)['speed_quotient'], wide_epilarynx=steady(7.0, post=p7, a=wide)['speed_quotient'])
     print('skewing', R['skewing'])
     return R
 

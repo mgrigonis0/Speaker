@@ -764,3 +764,24 @@ Harmonic-vs-gap contrast is also ~2× VocalSet in these bands (harmonics too cle
 **Reading:** the feedback strength is set by the epilarynx width, as source–tract interaction theory says (a narrow epilarynx raises the inertive load and the harmonic energy; Titze 2004/2008; the "twang"/"ring" adjustment). Not a junction bug. Open: whether one speaker's supine-MRI epilarynx (0.21 cm² at its narrowest) is narrower than a classical singer's. Epilarynx width (aryepiglottic narrowing) belongs with the singer-type settings.
 
 **Remaining source item:** the closing phase lacks a return phase (the opening alone is 9–13 dB brighter than LF of the same Rd).
+
+### S2p (2026-11-01): one acoustic model for singing and diagnostics; suites rerun
+
+Following the evening routine-1 audit (`research/routine1-2026-11-01b.md`).
+
+**One model:** the steady-flow friction (`DC_FC`, `_rdc`) and the sqrt(f) wall-loss bands (`HF_FC`, `HF_MULT`) now live once in `phys_tract` and are used by both the S1 simulator (`phys_tract.simulate`, new switches `dcfix`, `hffix`, default on) and the voice simulators (`phys_glottis` imports them). Diagnostics that use the S1 simulator (`s2_lf_through_tract.py`, `s2_lf_render.py`) now see the same tract losses as the singer.
+
+**S1 on the MRI vowels** (`prototype/s1_suite_mri.py` → `renders/s1_suite_mri.json`, `_nolossfix.json`; the old `s1_tests.py` needs the old engine's shape cache): loss fixes off → on:
+- F1 bandwidth median 59 → 62 Hz (target 35–90); F2 bandwidth median 38 → 46 Hz (target 50–90: the S1 "F2 too narrow" item, improved, not closed); formant frequencies shift < 1 %.
+- Closed lips, /a/: 213 Hz, BW 92 (target 150–200 Hz): **fails** on the MRI /a/ (the old fitted /a/ gave 194). Same with fixes off.
+- Open glottis, /a/: F1 673 → 592 Hz (−12 %) at Ag ≥ 0.05 cm², where the target is a rise of up to ~13 % (Birkholz 2019; Barney). **Fails**; same with fixes off. Probably the lowest peak becomes the Sg1-coupled pole next to the narrow epilarynx: not yet examined.
+- Piriform dips 3.57 / 4.48 kHz (target 4–5 kHz).
+
+**S2 on the singer's configuration** (`prototype/s2_suite.py` now defaults to `singer.TRI`, `singer.COLK`, firmness `singer.ta_of(P)`; → `renders/s2_suite_current.json`):
+- Pass: threshold onset 3.6 / offset 1.06 cmH₂O; F0 +4.3 Hz/cmH₂O; mean flow 141–198 mL/s from 3 to 8 cmH₂O (257 at 10, 376 at 13); contact quotient 0.36–0.45; H1–H2 6.7 → 2.5 dB from soft to loud; peak area now grows sublinearly with pressure (exponent 0.25; was ~0.9: the old "amplitude grows linearly" fail is gone).
+- Near: SPL +10.4 dB per doubling of Psub (8–9 dB of excess pressure).
+- Fail: **TA ≥ 0.4 does not phonate at 7 cmH₂O at any LCA** (14/28 settings phonate): no firm / chest-belt postures with the soft contact. Flow skewing still reversed (1.85 MRI vs 2.04 wide epilarynx).
+
+**Loudness-matched check** (`prototype/vocalset_brightness_vs_level.py`): within the VocalSet male /a/ files, the loudest vs quietest quarter of frames differ by +2…+5 dB at 2–5 kHz and −3…0 dB above 5 kHz (within-file level spread 1–7 dB; S2e measured ~0.26 dB per dB at 4.5–8 kHz). Our 10–20 dB excess in the kazoo bands cannot be a loudness mismatch.
+
+**Effect on S2n/S2o:** those used the S1 simulator before it had the loss bands; with the bands its high-frequency peaks fall a further ~2–4 dB, so "the tract with an LF source is near VocalSet" holds or slightly improves.

@@ -111,9 +111,41 @@ class Network:
                     bA=f(self.bA, float), blen=f(self.bl_len, float))
 
 
+# ---------------------------------------------------------------- steady-flow (DC) wall friction
+# The S1 boundary-layer resistance Rv is evaluated at VISC_F = 1 kHz, which sets the formant bandwidths
+# (validated in S1). Applied to the mean airflow it is far too large: in the 0.2 cm^2 epilarynx about 9x
+# the Poiseuille value, in the wide oral tract ~250x, so a breathy flow of ~570 cm^3/s held ~4 cmH2O above
+# the glottis (real open vowels: ~0) and starved the folds of transglottal pressure (S3g). Each tube
+# branch's flow is split with a one-pole low-pass (DC_FC): the fast part keeps Rv, the slow (mean) part gets
+# steady pipe friction - Poiseuille 8 pi mu dx / A^2, or the Blasius turbulent law (Darcy f = 0.316 Re^-0.25)
+# when that is larger.
+DC_FC = 5.0         # Hz; quasi-steady below this (the mean flow follows breath and posture, > 50 ms)
+# Boundary-layer friction grows with sqrt(frequency); the S1 value is fixed at VISC_F = 1 kHz. Above HF_FC[0]
+# each branch's flow is split into bands by one-pole low-passes at HF_FC; band b gets the friction for its
+# own centre frequency, HF_MULT = sqrt(f_b / VISC_F) (f_b ~2.5, 5.7, 11 kHz). Below 1.5 kHz (F1, F2: the
+# S1-validated bandwidths) nothing changes. S2l: the fixed 1 kHz value left 4-13 kHz resonances too sharp.
+HF_FC = (1500.0, 4000.0, 8000.0)
+HF_MULT = (1.58, 2.38, 3.32)
+
+
+@njit(cache=True)
+def _rdc(A, dx, U):
+    """steady-flow resistance (dyn s/cm^5) of one tube section of area A, length dx, at flow U"""
+    rp = 8.0 * np.pi * MU * dx / (A * A)
+    v = abs(U) / A
+    D = 2.0 * np.sqrt(A / np.pi)
+    re = v * D * RHO / MU
+    if re > 2300.0:
+        f = 0.316 * re ** -0.25
+        rt = f * (dx / D) * 0.5 * RHO * v / A
+        if rt > rp:
+            return rt
+    return rp
+
+
 @njit(cache=True)
 def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, Ag, Ps, rec_sec, rec_b,
-             visc_f=VISC_F, fs=FS_INT):
+             visc_f=VISC_F, fs=FS_INT, dcfix=1.0, hffix=1.0):
     """Run n steps. src: volume-velocity samples injected into section src_sec (for transfer functions).
     Ag (cm^2, per step) and Ps (dyn/cm^2, constant) set the linearised glottis (Ag 0 = closed).
     Returns radiated far-field pressure (sum over openings, /r omitted), pressure in rec_sec, flow at rec_b."""
@@ -144,15 +176,38 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
             Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
     out = np.zeros(n); prec = np.zeros(n); urec = np.zeros(n)
     vg = np.sqrt(2.0 * Ps / RHO) if Ps > 0 else 0.0
+    # steady-flow friction (DC_FC split) and sqrt(f) wall-loss bands (HF_FC / HF_MULT), as in the voice simulators
+    Ul = np.zeros(nb); Rd = np.zeros(nb); Hs = np.zeros(3 * nb + 3 * ns); hp0 = 3 * nb
+    alp = 1.0 - np.exp(-2.0 * np.pi * DC_FC * dt)
+    ah0 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[0] * dt); ah1 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[1] * dt)
+    ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt)
+    m0 = HF_MULT[0] - 1.0; m1 = HF_MULT[1] - 1.0; m2 = HF_MULT[2] - 1.0
     for t in range(n):
+        if dcfix > 0.0 and t % 32 == 0:
+            for b in range(nb):
+                l = bl[b]; r = br[b]
+                if bt[b] == 1:
+                    Rd[b] = 0.5 * _rdc(A[l], dx[l], Ul[b])
+                elif bt[b] == 0:
+                    Rd[b] = 0.5 * (_rdc(A[l], dx[l], Ul[b]) + _rdc(A[r], dx[r], Ul[b]))
+                else:
+                    Rd[b] = Rb[b]
         # ---- flows on boundaries (half step)
         for b in range(nb):
             l = bl[b]; r = br[b]
             if bt[b] == 1:
                 old = U[b]
+                drive = P[l]
+                if dcfix > 0.0:
+                    drive -= (Rd[b] - Rb[b]) * Ul[b]
+                if hffix > 0.0:
+                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
+                    drive -= Rb[b] * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (old - h2))
                 k1 = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0 = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
-                U[b] = (old * k0 + P[l] + Rr[b] * ULr[b]) / k1
+                U[b] = (old * k0 + drive + Rr[b] * ULr[b]) / k1
+                Ul[b] += alp * (U[b] - Ul[b])
+                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
                 Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
                 ULr[b] += dt * Prad / Lr[b]
                 out[t] += (U[b] - old) / dt                              # far field ~ dU/dt at the opening
@@ -172,7 +227,15 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
             else:
                 k1 = Lb[b] / dt + Rb[b] / 2.0
                 k0 = Lb[b] / dt - Rb[b] / 2.0
-                U[b] = (U[b] * k0 + P[l] - P[r]) / k1
+                dP = P[l] - P[r]
+                if dcfix > 0.0:
+                    dP -= (Rd[b] - Rb[b]) * Ul[b]
+                if hffix > 0.0:
+                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
+                    dP -= Rb[b] * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (U[b] - h2))
+                U[b] = (U[b] * k0 + dP) / k1
+                Ul[b] += alp * (U[b] - Ul[b])
+                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
         # ---- walls (half step)
         for s in range(ns):
             if wall[s]:
@@ -187,9 +250,17 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
             if br[b] >= 0:
                 net[br[b]] += U[b]
         net[src_sec] += src[t]
+        if hffix > 0.0:
+            for s in range(ns):
+                j = hp0 + 3 * s
+                net[s] -= Gt[s] * (m0 * (Hs[j + 1] - Hs[j]) + m1 * (Hs[j + 2] - Hs[j + 1]) + m2 * (P[s] - Hs[j + 2]))
         for s in range(ns):
             # C dP/dt + G P = net  (semi-implicit in G)
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
+        if hffix > 0.0:
+            for s in range(ns):
+                j = hp0 + 3 * s
+                Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2])
         prec[t] = P[rec_sec]
         urec[t] = U[rec_b] if rec_b >= 0 else 0.0
     return out, prec, urec

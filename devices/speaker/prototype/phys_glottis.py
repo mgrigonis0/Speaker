@@ -365,36 +365,8 @@ def _titze_forces(psg, pe, xi1, xi2, Ae, zn, L, T, delta):
 
 
 
-# ---------------------------------------------------------------- steady-flow (DC) wall friction
-# The S1 boundary-layer resistance Rv is evaluated at VISC_F = 1 kHz, which sets the formant bandwidths
-# (validated in S1). Applied to the mean airflow it is far too large: in the 0.2 cm^2 epilarynx about 9x
-# the Poiseuille value, in the wide oral tract ~250x, so a breathy flow of ~570 cm^3/s held ~4 cmH2O above
-# the glottis (real open vowels: ~0) and starved the folds of transglottal pressure (S3g). Each tube
-# branch's flow is split with a one-pole low-pass (DC_FC): the fast part keeps Rv, the slow (mean) part gets
-# steady pipe friction - Poiseuille 8 pi mu dx / A^2, or the Blasius turbulent law (Darcy f = 0.316 Re^-0.25)
-# when that is larger.
-DC_FC = 5.0         # Hz; quasi-steady below this (the mean flow follows breath and posture, > 50 ms)
-# Boundary-layer friction grows with sqrt(frequency); the S1 value is fixed at VISC_F = 1 kHz. Above HF_FC[0]
-# each branch's flow is split into bands by one-pole low-passes at HF_FC; band b gets the friction for its
-# own centre frequency, HF_MULT = sqrt(f_b / VISC_F) (f_b ~2.5, 5.7, 11 kHz). Below 1.5 kHz (F1, F2: the
-# S1-validated bandwidths) nothing changes. S2l: the fixed 1 kHz value left 4-13 kHz resonances too sharp.
-HF_FC = (1500.0, 4000.0, 8000.0)
-HF_MULT = (1.58, 2.38, 3.32)
-
-
-@njit(cache=True)
-def _rdc(A, dx, U):
-    """steady-flow resistance (dyn s/cm^5) of one tube section of area A, length dx, at flow U"""
-    rp = 8.0 * np.pi * MU * dx / (A * A)
-    v = abs(U) / A
-    D = 2.0 * np.sqrt(A / np.pi)
-    re = v * D * RHO / MU
-    if re > 2300.0:
-        f = 0.316 * re ** -0.25
-        rt = f * (dx / D) * 0.5 * RHO * v / A
-        if rt > rp:
-            return rt
-    return rp
+# steady-flow friction and sqrt(f) wall-loss bands: defined once in phys_tract (shared with the S1 simulator)
+from phys_tract import DC_FC, HF_FC, HF_MULT, _rdc
 
 NSLICE = 12
 ETA_K = 100.0      # cm^-2, cover spring nonlinearity (Story & Titze 1995; IF72)
