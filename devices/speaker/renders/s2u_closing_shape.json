@@ -1,0 +1,114 @@
+{
+ "4.0": {
+  "P_cmH2O": 4.0,
+  "TA": 0.141,
+  "level_dB": 103.6,
+  "mean_flow": 160.0,
+  "F0": 111.8,
+  "lp1100": {
+   "ac": 311.4,
+   "mfdr_Ls2": 278.0,
+   "naq": 0.125,
+   "clq": 0.319,
+   "oq": 0.71,
+   "sq": 1.93
+  },
+  "lp4000": {
+   "ac": 312.3,
+   "mfdr_Ls2": 315.0,
+   "naq": 0.111,
+   "clq": 0.323,
+   "oq": 0.71,
+   "sq": 1.9
+  },
+  "flow_at_area_min_frac_AC": 0.02,
+  "slope_at_area_min_frac_MFDR": 0.118,
+  "min_area_cm2": 0.0164,
+  "chink_cm2": 0.0087,
+  "mfdr_4k_over_1k": 1.13
+ },
+ "5.7": {
+  "P_cmH2O": 5.7,
+  "TA": 0.214,
+  "level_dB": 110.1,
+  "mean_flow": 136.9,
+  "F0": 126.1,
+  "lp1100": {
+   "ac": 312.4,
+   "mfdr_Ls2": 366.0,
+   "naq": 0.108,
+   "clq": 0.266,
+   "oq": 0.63,
+   "sq": 1.85
+  },
+  "lp4000": {
+   "ac": 315.2,
+   "mfdr_Ls2": 514.0,
+   "naq": 0.077,
+   "clq": 0.266,
+   "oq": 0.62,
+   "sq": 2.52
+  },
+  "flow_at_area_min_frac_AC": 0.055,
+  "slope_at_area_min_frac_MFDR": 0.057,
+  "min_area_cm2": 0.0081,
+  "chink_cm2": 0.0067,
+  "mfdr_4k_over_1k": 1.4
+ },
+ "7.0": {
+  "P_cmH2O": 7.0,
+  "TA": 0.27,
+  "level_dB": 111.9,
+  "mean_flow": 129.7,
+  "F0": 134.6,
+  "lp1100": {
+   "ac": 335.3,
+   "mfdr_Ls2": 453.0,
+   "naq": 0.1,
+   "clq": 0.315,
+   "oq": 0.58,
+   "sq": 1.3
+  },
+  "lp4000": {
+   "ac": 337.6,
+   "mfdr_Ls2": 662.0,
+   "naq": 0.069,
+   "clq": 0.318,
+   "oq": 0.57,
+   "sq": 1.32
+  },
+  "flow_at_area_min_frac_AC": 0.07,
+  "slope_at_area_min_frac_MFDR": 0.061,
+  "min_area_cm2": 0.0055,
+  "chink_cm2": 0.0055,
+  "mfdr_4k_over_1k": 1.46
+ },
+ "10.0": {
+  "P_cmH2O": 10.0,
+  "TA": 0.27,
+  "level_dB": 118.9,
+  "mean_flow": 251.3,
+  "F0": 134.1,
+  "lp1100": {
+   "ac": 639.2,
+   "mfdr_Ls2": 954.0,
+   "naq": 0.09,
+   "clq": 0.331,
+   "oq": 0.6,
+   "sq": 1.23
+  },
+  "lp4000": {
+   "ac": 647.3,
+   "mfdr_Ls2": 1461.0,
+   "naq": 0.059,
+   "clq": 0.341,
+   "oq": 0.58,
+   "sq": 1.75
+  },
+  "flow_at_area_min_frac_AC": 0.076,
+  "slope_at_area_min_frac_MFDR": 0.035,
+  "min_area_cm2": 0.0055,
+  "chink_cm2": 0.0055,
+  "mfdr_4k_over_1k": 1.53
+ }
+}

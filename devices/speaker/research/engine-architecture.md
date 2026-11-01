@@ -837,3 +837,32 @@ Soft is inside the VocalSet range in both kazoo bands; the normal phrase still h
 **Not the epilarynx width:** widening the epilarynx to 0.6 or 1.0 cm² lowers the band levels but leaves the flow's brightening at 1.3–1.6 dB per dB.
 
 **Reading:** the flow lags the area (air inertance), so the flow still moving when the area reaches zero is cut off; that cut grows with flow, i.e. with loudness. Real folds avoid a hard cut because the last part of the closure is gradual. Next: compare our closing-phase flow shape vs loudness (closing quotient, NAQ) with published inverse-filtering data, and find what makes our final approach to closure too steep.
+
+### S2u (2026-11-01): closing-phase flow shape vs loudness, compared with singers
+
+**Measured** (`prototype/s2_closing_shape.py` → `renders/s2u_closing_shape.json`; layered cover, CT 0.3, singer TA schedule, /a/, per-cycle medians on the zero-phase low-passed flow; 4 kHz low-pass shown, 1.1 kHz "mask" values in the JSON):
+
+| Ps (cmH₂O) | Psen* | F0 (Hz) | AC (mL/s) | MFDR (L/s²) | NAQ | ClQ | MFDR 4k/1.1k |
+|---|---|---|---|---|---|---|---|
+| 4.0 | 0.11 | 112 | 312 | 315 | 0.111 | 0.32 | 1.13 |
+| 5.7 | 0.58 | 126 | 315 | 514 | 0.077 | 0.27 | 1.40 |
+| 7.0 | 0.94 | 135 | 338 | 662 | 0.069 | 0.32 | 1.46 |
+| 10.0 | 1.78 | 134 | 647 | 1461 | 0.059 | 0.34 | 1.53 |
+
+*Psen = (Ps − 3.6)/3.6 with our onset threshold 3.6 cmH₂O (S2 status above); whether Björkner et al. define Psen exactly this way is unverified.
+
+**Singer reference** (Björkner, Sundberg & Alku, Interspeech 2005, open text, read via the ISCA archive; the LPV 2006 paper is the journal version, not read): 5 operatic baritones, diminuendo on [pæ:] at ~139 and ~278 Hz, microphone inverse filtering (DeCap), Ps from the [p] occlusion.
+- NAQ starts near the sine value 1/π ≈ 0.32 at the lowest pressures, falls fast, and levels off at ~0.07 (low F0) only towards high excess pressure (axis to Psen 12). Values at Psen 0.1–2 are only in Fig. 4a (not read: figure not extractable as text).
+- MFDR vs Ps, power fits: 20.5·Ps^1.53 and 18.4·Ps^1.35 (the paper's figure does not label which fit is which F0; the steeper one taken as low F0 because the text says low F0 rises more steeply). At low F0 that gives 170 / 293 / 398 / 689 L/s² at 4 / 5.7 / 7 / 10 cmH₂O.
+
+**Comparison:**
+- NAQ: ours is already 0.06–0.08 from 5.7 cmH₂O (Psen ≤ 2), i.e. at or below the singers' *loudest* asymptote. Our pulses close like a pressed or very loud voice at soft-to-normal effort.
+- MFDR: ours is 1.9 / 1.8 / 1.7 / 2.1 × the singers' fit (4 kHz low-pass). The pressure exponent is similar overall (ours ~1.7 vs 1.53), so the excess is mostly a constant factor of ~2.
+- ClQ does not fall with effort (0.27–0.34): the closing phase is not getting shorter. Instead the steepest part of the drop gets narrower: the MFDR ratio between 4 kHz and 1.1 kHz low-pass rises 1.13 → 1.53, and AC flow barely changes from 4 to 7 cmH₂O (312 → 338) while MFDR doubles.
+- Flow vs the area-only flow (A·√(2Ps/ρ)): the flow's derivative peak is 2.1–2.6 × steeper (AC-normalised), its half-width 0.05–0.09 T vs 0.15–0.24 T, and the ratio grows with effort. The steepest drop comes ~0.1 T *before* the area minimum (4 and 5.7 cmH₂O; at 7 and 10 the area sits on the chink floor and the timing measure is not valid), and at the area minimum the flow is already within 2–8 % of AC of its minimum.
+
+**Reading (revises S2t):** the flow is not chopped at the instant of closure. The skew happens during the descent: inertance makes the flow's fall much shorter and steeper than the area's fall, and more so with effort. Some skew is normal (Rothenberg), but ours gives ~2× the singers' MFDR and singer-loudest NAQ at normal effort.
+
+**Caveats:** our F0 rises with Ps (fixed CT), the singers held pitch; the singer study's filtering bandwidth is not stated in the text; the fit-to-F0 assignment is inferred; VocalSet levels are not calibrated, so "same SPL" comparisons are not possible.
+
+**Still needed:** Björkner et al. Fig. 4a values (NAQ at Psen 0.1–2) and Sundberg, Andersson & Hultqvist 1999 JASA equations (MFDR, ClQ, AC vs Ps): full texts from the user.
