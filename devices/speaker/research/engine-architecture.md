@@ -638,3 +638,26 @@ Code: `prototype/s2_suite.py` (the S2 criteria on the configuration the singer u
 **S2 status:** pass: threshold, F0 vs Psub, SPL slope, jitter/fine pitch (S2b), source slope (S2d), brightness per dB in the top band (S2f). Fail: contact quotient/flows at a stable posture (lock-up), adduction operating range, amplitude ~linear in pressure, flow skewing vs epilarynx (speed quotient 1.08 MRI vs 2.32 wide: reversed, metric suspect), harmonic flicker near the low end, F0–F1 crossings stronger than real.
 
 **Next (needs sources):** contact physics, read before building: Titze 2002 Appendix A (closed-glottis pressures), Story & Titze 1995 collision, and published contact models for pressed phonation (e.g. Galindo/Zañartu TBCM contact; Hertz-type tissue contact). Then: effort-dependent adduction (soft voice laxer, as Holmberg reports higher leak flow in soft voice; plan S6 item "effort → P_L and adduction"), and re-render.
+
+### S2i (2026-11-01): fold firmness follows breath pressure
+
+**Source:** Zhang 2015 (JASA 137:898; 3D phonation model): real voices keep mean glottal flow near-constant, ~100–200 mL/s (normal range 60–340, averages 120–200; Hirano 1981, Holmberg et al. 1988, Stathopoulos & Sapienza 1993), by tightening approximation as subglottal pressure rises, plus stiffening at high pressure. Strong medial compression does not phonate at moderate pressure (high threshold). The same paper's contact model is Ishizaka–Flanagan-type, tuned to Jiang & Titze (1994) contact pressures. Titze 2002 Appendix A could not be found open (the baillement.com copy omits it), so the closed-glottis pressure convention stays as it was.
+
+**Reading of S2h:** the lock-up at firm settings and low pressure is largely this physical high threshold. The defect was the singer holding one posture at every pressure.
+
+**Calibration** (`out/cal_*.json`; LCA/IA 0.6, CT 0.05/0.3/0.55, P 2–10 cmH₂O, mask-filtered mean flow): the TA that keeps mean flow in 120–200 mL/s without leaving the oscillating range is TA 0.20 / 0.28 / 0.37 / 0.47 at 3.5 / 5 / 7 / 10 cmH₂O (`singer.TA_SCHED`). At 10 cmH₂O flow stays ~230 mL/s even at TA 0.5 (Zhang: lengthwise stiffening needed). LCA/IA 0.6 instead of 0.5: LCA 0.5 has dead pockets (e.g. TA 0.35, CT 0.05).
+
+**Singer:** the posture TA follows the actual breath pressure each 10 ms chunk (`ta_of`), with posture tables interpolated over `TA_GRID`; motor-unit ripple stays on top. Pitch map, note pressures and pitch-pressure slopes use the same rule. The log now carries mean glottal flow and TA per chunk.
+
+**Results** (`renders/s2h_aa.mp3`, `s2h_vowels.mp3`; A/B vowels S3g → S2h `s2h_vowels_ab.mp3`):
+
+| | S3g (fixed TA 0.2, LCA 0.5) | S2h | target |
+|---|---|---|---|
+| mean glottal flow per note, mL/s | ~380 at 7 cmH₂O (steady) | aa 115 / 142 / 44; vowels 91 / 181 / 242 / 163 / 118 | 60–340, avg 120–200 |
+| snap p99 (max), aa / vowels | 5.34 (6.7) / 3.66 (6.1) | 4.51 (5.1) / 4.12 (5.3) | 2.3–5.2 (≤ 6) |
+| note medians, cents | within 6 | aa −1 / −1 / +4; vowels −10 / −9 / −1 / +4 / −15 | ±10 |
+| within-note pitch spread p5–p95, cents | 18–29 (S2c) | 25–98 (aa 30–44) | VocalSet 30–73 |
+| vowel phrase time > 25 / > 50 cents off | 0.19 / 0.10 | 0.34 / 0.08 | – |
+| onset rise (−30 → −6 dB) | 50–60 ms | 40–50 ms | 51–524 (p10–p75) |
+
+**Open:** the soft low C3 (pressure capped at 3 cmH₂O) runs at 44 mL/s, below the normal range; /uu/ median −15 cents; onset rise slipped just below the VocalSet p10; firmness-on-pressure makes pitch follow the swell (more within-note movement, mostly inside the VocalSet spread); the closed-glottis pressure convention is unverified (Titze 2002 App. A unread).

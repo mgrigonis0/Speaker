@@ -20,14 +20,27 @@ import phys_glottis as G
 import mu_pool as M
 
 FS = G.FS_INT; CD = 16; FC = FS // CD; CH = FS // 100           # 10 ms control chunks
-X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.5
+X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.6
 # posture mode (default): vocal-process gap, strain and posterior opening from the five-muscle posture model
 # (posture.py), glottis in slices with the fold's half-sine mode (phys_glottis._slices). Adduction setting
 # modal (LCA/IA .5, TA .2): source slope ~ -12 dB/oct (Fant) and closure transients inside the VocalSet range
 # (high-band 2 ms crest p99/median 3.75 vs 2.3-5.2). Chest (LCA/IA .6, TA .4; contact quotient 0.43, M1-like)
 # fits the static spectral envelope best but its closures are too impulsive (crest 6.0) and it destabilises
 # in performance - open problem: long contact without snap (see engine-architecture S3b).
-POSTURE = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)
+POSTURE = dict(LCA=0.6, IA=0.6, PCA=0.0, TA=0.2)
+# S2h: fold firmness follows breath pressure. Real voices hold mean glottal flow near-constant, ~100-200 mL/s
+# (Zhang 2015, JASA 137:898, target 160 mL/s; Holmberg et al. 1988; Isshiki 1964), by tightening approximation
+# and stiffening as subglottal pressure rises. A fixed TA 0.2 gave 378 mL/s at 7 cmH2O; a fixed firm TA 0.4
+# does not phonate at soft pressures and the singer fell through it in phrases. Schedule from the
+# s2_suite calibration grid (LCA/IA 0.6, CT 0.05/0.3/0.55, out/cal_*.json): the TA holding the mask-filtered
+# mean flow in 120-200 mL/s without leaving the oscillating range (at 10 cmH2O ~230 mL/s, inside the
+# 60-340 normal range; more needs lengthwise stiffening, Zhang 2015). LCA/IA 0.6: LCA 0.5 has dead pockets.
+TA_SCHED_P = (3.5, 5.0, 7.0, 10.0); TA_SCHED = (0.20, 0.28, 0.37, 0.47)
+TA_GRID = (0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5)
+
+
+def ta_of(P_cm):
+    return np.interp(P_cm, TA_SCHED_P, TA_SCHED)
 USE_POSTURE = True
 DELAY = 0.13; TI = 0.2; GATE = 150.0
 # legato re-articulation: breath pressure dips only slightly between slurred notes (was 0.3, an unsourced
@@ -92,26 +105,59 @@ def f0_of(ug, fs=FS):
 _PT = {}
 
 
-def posture_table(cts=np.linspace(0.0, 1.0, 21)):
-    """strain, vocal-process gap (cm) and posterior opening (cm^2) vs CT at the fixed POSTURE"""
-    key = tuple(sorted(POSTURE.items()))
+def posture_table(cts=np.linspace(0.0, 1.0, 21), ta=None):
+    """strain, vocal-process gap (cm) and posterior opening (cm^2) vs CT at the fixed POSTURE (TA = ta if given)"""
+    post = POSTURE if ta is None else dict(POSTURE, TA=float(ta))
+    key = tuple(sorted(post.items()))
     if key not in _PT:
         import glottis_posture as GP
-        rows = [GP.fold_setting(dict(POSTURE, CT=float(c))) for c in cts]
+        rows = [GP.fold_setting(dict(post, CT=float(c))) for c in cts]
         _PT[key] = (cts, np.array([r['eps'] for r in rows]), np.array([r['x0'][0] for r in rows]),
                     np.array([r['x0'][1] for r in rows]), np.array([r['ach'] for r in rows]))
     return _PT[key]
 
 
-def rules(act_ct, ata, alc, add=None):
+def _posture_at(a, ta_post):
+    """x01, x02, chink per row, interpolated in CT (a) and in TA between the TA_GRID posture tables"""
+    tg = np.asarray(TA_GRID); t = np.clip(np.broadcast_to(np.asarray(ta_post, float), np.shape(a)), tg[0], tg[-1])
+    vals = []
+    for g in tg:
+        c, e, x1, x2, ac = posture_table(ta=g)
+        vals.append((np.interp(a, c, x1), np.interp(a, c, x2), np.interp(a, c, ac)))
+    vals = np.array(vals)                                   # (ngrid, 3, nrow)
+    j = np.clip(np.searchsorted(tg, t) - 1, 0, len(tg) - 2); w = (t - tg[j]) / (tg[j + 1] - tg[j])
+    r = np.arange(len(t))
+    out = vals[j, :, r] * (1 - w)[:, None] + vals[j + 1, :, r] * w[:, None]
+    return out[:, 0], out[:, 1], out[:, 2]
+
+
+def rules(act_ct, ata, alc, add=None, ta_post=None):
     """ts_rules rows; in posture mode the strain, x0 and chink come from the posture table.
-    add (0..1, per row): adduction from the breathing posture (BREATH) to the phonation POSTURE."""
+    add (0..1, per row): adduction from the breathing posture (BREATH) to the phonation POSTURE.
+    ta_post: TA level of the posture (per row or scalar; the slow muscle bulk, without motor-unit ripple);
+    None = POSTURE['TA']."""
+    global POSTURE
     if not USE_POSTURE:
         return G.ts_rules(act_ct, ata, alc, X0), np.zeros(len(np.atleast_1d(act_ct)))
+    if ta_post is not None:
+        a = np.clip(act_ct, 0.0, 1.0)
+        px1, px2, pach = _posture_at(a, ta_post)
+        prm = G.ts_rules(act_ct, ata, alc, (0.0, 0.0))
+        if add is not None and np.min(add) < 1.0:
+            keep = POSTURE; POSTURE = BREATH
+            try:
+                c, _, ox1, ox2, oach = posture_table()
+            finally:
+                POSTURE = keep
+            u = np.clip(add, 0.0, 1.0)
+            prm[:, 13] = u * px1 + (1 - u) * np.interp(a, c, ox1)
+            prm[:, 14] = u * px2 + (1 - u) * np.interp(a, c, ox2)
+            return prm, u * pach + (1 - u) * np.interp(a, c, oach)
+        prm[:, 13] = px1; prm[:, 14] = px2
+        return prm, pach
     c, e, x01, x02, ach = posture_table()
     a = np.clip(act_ct, c[0], c[-1])
     if add is not None and np.min(add) < 1.0:
-        global POSTURE
         keep = POSTURE; POSTURE = BREATH
         try:
             _, _, ox1, ox2, oach = posture_table()
@@ -131,7 +177,7 @@ def rules(act_ct, ata, alc, add=None):
 
 
 def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.85, 18), cache=os.path.join(HERE, 'out', 'pitch_map.json')):
-    key = f'{TRACT_ID}_{P_cm}_{ATA}_{ALC}_{X0}' + (f'_posture{sorted(POSTURE.items())}_slices_TSstrain' if USE_POSTURE else '') + ENGINE_TAG
+    key = f'{TRACT_ID}_{P_cm}_{ATA}_{ALC}_{X0}' + (f'_posture{sorted(POSTURE.items())}_slices_TSstrain' if USE_POSTURE else '') + ENGINE_TAG + f'_ta{TA_SCHED_P}{TA_SCHED}'
     data = json.load(open(cache)) if os.path.exists(cache) else {}
     if key in data:
         a, f = np.array(data[key]['act']), np.array(data[key]['f0'])
@@ -139,7 +185,7 @@ def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.85, 18), cache=os.path.join(HERE
     n = int(0.5 * FS); f0 = []
     for a in acts:
         nc = n // CD + 1
-        prm, ach = rules(np.full(nc, a), np.full(nc, ATA), np.full(nc, ALC))
+        prm, ach = rules(np.full(nc, a), np.full(nc, ta_of(P_cm)), np.full(nc, ALC), ta_post=ta_of(P_cm))
         out, Ug, Ag, Ps, x1, x2 = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
                                                  P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))),
@@ -162,7 +208,7 @@ def midi_hz(m):
 
 def level_at(a_ct, P_cm, dur=0.4):
     n = int(dur * FS); nc = n // CD + 1
-    prm, ach = rules(np.full(nc, a_ct), np.full(nc, ATA), np.full(nc, ALC))
+    prm, ach = rules(np.full(nc, a_ct), np.full(nc, ta_of(P_cm)), np.full(nc, ALC), ta_post=ta_of(P_cm))
     out = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                          arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
                          P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), 1.0, 1.0,
@@ -172,7 +218,7 @@ def level_at(a_ct, P_cm, dur=0.4):
 
 def f0_at(a_ct, P_cm, dur=0.4):
     n = int(dur * FS); nc = n // CD + 1
-    prm, ach = rules(np.full(nc, a_ct), np.full(nc, ATA), np.full(nc, ALC))
+    prm, ach = rules(np.full(nc, a_ct), np.full(nc, ta_of(P_cm)), np.full(nc, ALC), ta_post=ta_of(P_cm))
     Ag = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                         arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
                         P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), 1.0, 1.0,
@@ -283,8 +329,9 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     # ripple ratios at control rate (FC), per muscle
     nC = N // CD + 1
     if ripple:
-        rr = M.activations(dict(CT=np.full(nC, max(0.05, float(np.median(ff)))), TA=np.full(nC, ATA), LCA=np.full(nC, ALC)), FC, seed)
-        ratio = dict(CT=rr['CT'] / max(0.05, float(np.median(ff))), TA=rr['TA'] / ATA, LCA=rr['LCA'] / ALC)
+        ta0 = float(ta_of(P0))
+        rr = M.activations(dict(CT=np.full(nC, max(0.05, float(np.median(ff)))), TA=np.full(nC, ta0), LCA=np.full(nC, ALC)), FC, seed)
+        ratio = dict(CT=rr['CT'] / max(0.05, float(np.median(ff))), TA=rr['TA'] / ta0, LCA=rr['LCA'] / ALC)
     else:
         ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
     st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(6), np.zeros(2)]
@@ -292,6 +339,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     out = np.zeros(N); ug_hist = np.zeros(N)
     nf = G.aspiration_source(N, seed + 11) if aspiration else None
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
+    ugm = np.zeros(nchunk); tal = np.zeros(nchunk)                  # mean glottal flow, posture TA per chunk
     dslope = np.gradient(amap) / np.gradient(1200 * np.log2(np.maximum(fmap, 1) / 100.0))     # act per cent
     dly = int(DELAY * 100); c = 0.0
     ldly = int(L_DELAY * 100); cl = 0.0; lev = np.full(nchunk, np.nan); Lref = None
@@ -350,8 +398,9 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 c = float(np.clip(c, -C_MAX, C_MAX))          # anti-windup
         a_cmd = max(0.0, ff[i] + c + comp); cmd[i] = a_cmd; corr[i] = c
         r0 = i * CH // CD; r1 = r0 + CH // CD + 1
-        prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
-                         addu[np.minimum(np.arange(r0, r1) * CD, N - 1)])
+        ta_now = float(ta_of(float(np.mean(Pchunk)) / G.CMH2O))        # firmness follows the breath pressure
+        prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ta_now * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
+                         addu[np.minimum(np.arange(r0, r1) * CD, N - 1)], ta_post=ta_now)
         A_end = None
         if tract_areas is not None:
             a_now, _ = PT.resample_area(traj[i], Lsing)
@@ -366,11 +415,12 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, **({} if A_end is None else dict(A_end=A_end)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
+        ugm[i] = float(np.mean(o[1])); tal[i] = ta_now
         w0 = max(0, s0 + CH - int(0.04 * FS))
         heard[i] = f0_of(ug_hist[w0:s0 + CH])
         lev[i] = 20 * np.log10(np.sqrt(np.mean(out[w0:s0 + CH] ** 2)) + 1e-12)
     y = G.to44(out[:nchunk * CH])
-    return y / np.max(np.abs(y)) * 0.8, dict(heard=heard, target=tgt_c, cmd=cmd, corr=corr, level=lev, Pn=Pn)
+    return y / np.max(np.abs(y)) * 0.8, dict(heard=heard, target=tgt_c, cmd=cmd, corr=corr, level=lev, Pn=Pn, ug=ugm, ta=tal)
 
 
 def save(y, name):
