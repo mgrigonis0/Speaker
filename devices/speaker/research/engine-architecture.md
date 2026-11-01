@@ -661,3 +661,23 @@ Code: `prototype/s2_suite.py` (the S2 criteria on the configuration the singer u
 | onset rise (−30 → −6 dB) | 50–60 ms | 40–50 ms | 51–524 (p10–p75) |
 
 **Open:** the soft low C3 (pressure capped at 3 cmH₂O) runs at 44 mL/s, below the normal range; /uu/ median −15 cents; onset rise slipped just below the VocalSet p10; firmness-on-pressure makes pitch follow the swell (more within-note movement, mostly inside the VocalSet spread); the closed-glottis pressure convention is unverified (Titze 2002 App. A unread).
+
+### S2j (2026-11-01): collision stiffness set by measured contact pressure
+
+**User on the S2i tests:** vibrato better; open throat better ("throat open a bit more"); looser folds maybe a bit better; all three together "in the right direction" but the kazoo buzz remains. The last note of the /a/ phrase started ~25 dB low and rose: an engine limit, not a performance choice.
+
+**Cause of the low-note dip:** the pitch floor. With CT fully relaxed, F0 was 124–149 Hz (TA 0.2, 3–7 cmH₂O); C3 (131 Hz) could only be reached by dropping the breath to ~3 cmH₂O, just above threshold, and the loudness ear then pulled the level back up. Turning collision off brought the floor to 104–109 Hz, at the folds' lowest natural mode (96 Hz): the contact was acting as a hard bounce.
+
+**Measurement:** peak mid-fold contact pressure (collision force over contact height, at the mid-membranous point where in-vivo sensors sit) was 8–26 × Psub, 3–25 kPa. Measured: excised human larynges 0.51–0.88 × Psub up to ~60 cmH₂O (Mehta et al., as cited by Lebacq et al.); live humans ~0.4–3.2 kPa (Hess et al. 1998; Verdolini et al. 1999), 1–5 kPa in other in-vivo studies.
+
+**Change:** the IF72 / Story & Titze collision law 3k(pen + 500 pen³) is scaled by `singer.COLK` = 0.03 (the existing `colk` argument): 0.16 / 0.79 / 1.40 × Psub at 4 / 7 / 10 cmH₂O (CT 0, TA 0.2). The ratio still grows with pressure (the cubic term), where the measured ratio is roughly constant: the law's shape is an open item.
+
+**Effect at TA 0.2, 7 cmH₂O** (`s2_suite.sim(..., colk=)`): pitch floor 149 → 113 Hz; contact quotient 0.22 → ~0.4; mean flow 376 → 151–216 mL/s; AC 787 → 450–594 mL/s. Human flows now come at the plain posture, so the S2i firmness schedule (which had compensated for the hard contact) is reduced to TA 0.12 / 0.20 / 0.30 at 3.5 / 7 / 10 cmH₂O. Firm postures (TA ≥ 0.37 at CT 0.3) no longer oscillate with the soft contact: they had been sustained by the bounce.
+
+**Renders** (`renders/s2j_*.mp3`; plain, and with vibrato 5.8 Hz ±65 c plus open throat = larynx −16 mm, hypopharynx +45 %):
+- /a/ plain: notes +2 / +1 / +4 cents; levels −2.3 / −2.8 / −4.0 dB, last note starts at −3.8 dB (was ~−25); flows 192 / 164 / 197 mL/s; snap 2.89 (max 3.3; was 4.5 / 5.1).
+- /a/ vibrato + open throat: −8 / −4 / +5 cents; snap 2.67.
+- vowels plain: +5 / −1 / −8 / −1 / +1 cents; snap 4.28; /i/ and /u/ run at the pressure cap (11.2 cmH₂O), flows 310 mL/s, /u/ 11 dB below /a/.
+- vowels vibrato + open throat: /o/ −26 cents, /a/ −16.
+
+**Open:** pitch ceiling ~180–210 Hz at LCA/IA 0.6 (no oscillation above CT ~0.7); contact-pressure growth with Psub; close vowels weak (pressure cap, high flow); median pitch with vibrato off by up to −26 cents on /o/.

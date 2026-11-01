@@ -35,7 +35,15 @@ POSTURE = dict(LCA=0.6, IA=0.6, PCA=0.0, TA=0.2)
 # s2_suite calibration grid (LCA/IA 0.6, CT 0.05/0.3/0.55, out/cal_*.json): the TA holding the mask-filtered
 # mean flow in 120-200 mL/s without leaving the oscillating range (at 10 cmH2O ~230 mL/s, inside the
 # 60-340 normal range; more needs lengthwise stiffening, Zhang 2015). LCA/IA 0.6: LCA 0.5 has dead pockets.
-TA_SCHED_P = (3.5, 5.0, 7.0, 10.0); TA_SCHED = (0.20, 0.28, 0.37, 0.47)
+TA_SCHED_P = (3.5, 7.0, 10.0); TA_SCHED = (0.12, 0.20, 0.30)
+# S2j: collision stiffness scaled to measured contact pressure. The IF72 / Story & Titze collision spring
+# 3k (pen + 500 pen^3) gave peak mid-fold contact pressure 8-26 x Psub (3-25 kPa); excised human larynges
+# give 0.51-0.88 x Psub (Mehta et al., as cited by Lebacq et al.), live humans ~0.4-3.2 kPa (Hess et al. 1998;
+# Verdolini et al. 1999). COLK 0.03 gives 0.16 / 0.79 / 1.40 x Psub at 4 / 7 / 10 cmH2O (CT 0, TA 0.2).
+# The hard contact had raised the pitch floor ~35 % (bounce), shortened contact (CQ 0.22) and forced the
+# S2i firmness schedule; with it, TA 0.2 already gives human flows at 7 cmH2O (mean 151-216, AC 450-594,
+# CQ ~0.4), so the schedule above only adds stiffening for loud voice (Zhang 2015) and relaxes soft voice.
+COLK = 0.03
 TA_GRID = (0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5)
 
 
@@ -72,7 +80,7 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
 # engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
-ENGINE_TAG = '_dcfric'
+ENGINE_TAG = '_dcfric_colk0.03'
 
 
 def smooth_steps(x, width):
@@ -189,7 +197,7 @@ def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.85, 18), cache=os.path.join(HERE
         out, Ug, Ag, Ps, x1, x2 = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
                                                  P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))),
-                                                 1.0, 1.0, 2.0 if USE_POSTURE else 1.0)
+                                                 COLK, 1.0, 2.0 if USE_POSTURE else 1.0)
         f0.append(f0_of(Ag[n // 2:]))
     data[key] = dict(act=list(map(float, acts)), f0=list(map(float, f0)))
     json.dump(data, open(cache, 'w'), indent=1)
@@ -211,7 +219,7 @@ def level_at(a_ct, P_cm, dur=0.4):
     prm, ach = rules(np.full(nc, a_ct), np.full(nc, ta_of(P_cm)), np.full(nc, ALC), ta_post=ta_of(P_cm))
     out = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                          arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
-                         P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), 1.0, 1.0,
+                         P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), COLK, 1.0,
                          2.0 if USE_POSTURE else 1.0)[0]
     return 20 * np.log10(np.sqrt(np.mean(out[n // 2:] ** 2)) + 1e-12)
 
@@ -221,7 +229,7 @@ def f0_at(a_ct, P_cm, dur=0.4):
     prm, ach = rules(np.full(nc, a_ct), np.full(nc, ta_of(P_cm)), np.full(nc, ALC), ta_post=ta_of(P_cm))
     Ag = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                         arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
-                        P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), 1.0, 1.0,
+                        P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), COLK, 1.0,
                         2.0 if USE_POSTURE else 1.0)[2]
     return f0_of(Ag[n // 2:])
 
@@ -431,7 +439,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 A_end = arr['A'].copy(); A_end[tract_sec] = a_next      # move smoothly across the chunk
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
-                                 Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
+                                 Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, **({} if A_end is None else dict(A_end=A_end)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
