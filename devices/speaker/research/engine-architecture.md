@@ -719,3 +719,13 @@ Harmonic-vs-gap contrast is also ~2× VocalSet in these bands (harmonics too cle
 **Tract contribution:** the S1 transfer function of the sung /a/ has piriform-made peaks at 4.13 kHz (+10 dB re F1) and 9.1–12.8 kHz (+16…+22 dB) between their zeros (3.58, 4.50, 10.8 kHz). A diagnostic phrase without the piriform sinuses: 9–13 kHz −6…−9 dB, but 3–9 kHz +8…+14 dB. Above ~5 kHz the 1D tube is outside its validity (S5).
 
 **Reading:** the broad 4–13 kHz excess is the closure: with soft, measured-pressure contact the sections still shut at full speed. With the hard contact the same tract gave VocalSet-like bands, so a smooth enough closure can pass through this tract. Next: measure the closing (collision) speed against published values and find what sets it.
+
+### S2m (2026-11-01): closure speed checked; not the cause
+
+**User on s2l:** nothing worse, nothing really better ("same or slightly less"), as measured.
+
+**Reference:** DeJonckere & Lebacq 2020 (J Voice, one trained male, F0 95–125 Hz, PGG + EGG): peak closing velocity 0.5–2.5 m/s; collision speed 0.01–1.08 m/s; collision / peak ratio ~0.1–0.3 up to ~78 dB, up to ~0.7 louder; the braking happens in the last 0.2–2 ms; contact starts at the lower margins and spreads upward. Horáček et al. (high-speed video, physical model) agree that the area declination rate just before collision is well below its maximum.
+
+**Ours** (`prototype/s2_collision_speed.py`, the paper's method: closing rate of the glottal area at the fastest contact growth over the peak closing rate; CT 0.3, TA 0.27, 7 cmH₂O, ~88 dB at 30 cm): sectioned fold 0.48 (hard contact) / 0.45 (soft). One-shape fold −0.02 (the area is already shut when contact grows fastest). A per-point measure (a mid-fold mass's velocity at its midline crossing) gives 1.0, but that is not what the paper measured. Peak closing speeds 0.76–1.09 m/s, in range.
+
+**Reading:** at this loudness, ~0.45 lies inside the measured spread, so closure speed is not shown to be the defect. The soft-contact renders are already ~8 dB too bright at 2–3 kHz, i.e. the excess is a broad tilt above ~2 kHz relative to the strongest harmonic, not a narrow closure artefact.
