@@ -1,6 +1,6 @@
 # Anatomy audit: what the human voice does vs what the Speaker engine reproduces
 
-_2026-11-01. Strict audit, requested by the user after "still plastic, no body"._
+_2026-11-01. Strict audit, requested by the user after "still plastic, no body". Part 2 (items the first pass compressed or left out) added the same night after the user asked whether anything was left out (it was)._
 
 **Scope.** The engine audited is the current lead: the tube engine v3 render path:
 - `prototype/tube_engine.py`: LF source, Kelly-Lochbaum tube, shape model, constants;
@@ -304,7 +304,76 @@ The real boundary swings every cycle from total reflection to near-total absorpt
 
 ---
 
-## What this means: the plan, in order (each step measured, then listened to)
+## Part 2: items the first pass left out or compressed
+
+The user asked whether the first pass compressed anything. It did. These items were missing or folded into one line. Two items are excluded by the user's decision: microphone/recording effects (not critical) and breath intakes (not wanted).
+
+### 19. Higher-order (3D) acoustic modes — **M**
+
+**Physiology and acoustics.**
+- Plane-wave (1D) models are accurate to about 4–5 kHz. Above that, transverse modes create resonances and anti-resonances that 1D cannot predict, and they strongly change the high spectrum ([Freixes et al. 2019](https://recercat.cat/bitstream/handle/2072/374722/applsci-09-04535-v3.pdf?sequence=9)).
+- These modes depend on the tract's curvature and cross-sectional shape; below 4–5 kHz those details matter little ([Arnela et al. 2016](https://dau.url.edu/handle/20.500.14342/5729?show=full)).
+- Higher-order modes can add resonances and anti-resonances and strongly affect the radiated sound ([Blandin et al. 2015](https://hal.archives-ouvertes.fr/hal-01146708)).
+- **Perceptually:** listeners preferred 3D high frequencies, but only for /o/ and /u/, where transverse resonances in the front of the tract matter ([Blandin et al., 1D vs 3D study](https://fis.tu-dresden.de/portal/en/publications/a-comparative-study-of-3d-and-1d-acoustic-simulations-of-the-higher-frequencies-of-speech(751967bc-4def-4b7e-8f03-3ce5bc46d9c0).html)). The modes matter more for tense phonation and high F0 ([Freixes et al. 2019](https://www.salleurl.edu/en/node/18948)).
+
+**Ways to imitate it without full 3D:**
+- **Multimodal method** (a few transverse modes per section, modes from 2D finite elements): about 1 % resonance accuracy vs 3D FEM at about 1/10 of the cost ([Blandin et al. 2022](https://merit.url.edu/en/publications/efficient-3d-acoustic-simulation-of-the-vocal-tract-by-combining--4/)).
+- **2D waveguide mesh** with impedance mapping: real-time and dynamic ([Mullen, Howard & Murphy 2007](https://eprints.whiterose.ac.uk/3710/)).
+- **Precomputed 3D transfer corrections** interpolated by articulation.
+
+**Engine:** 1D only. Priority: medium (see the architecture document for the choice).
+
+### 20. Small side cavities: laryngeal ventricle, interdental spaces, sublingual cavity, teeth — **M**
+
+**Physiology.**
+- MRI shows that the laryngeal cavity acts as a Helmholtz resonator, adding an extra formant near 3 kHz. The bilateral interdental spaces form side branches in non-low vowels, with an anti-resonance below 2 kHz in /i/ that rises toward /a/ and crosses F2 ([Honda, Takemoto & Kitamura](https://halshs.archives-ouvertes.fr/halshs-00687203)). This bears directly on the failed singer's-formant test (section 8).
+- Including teeth in 3D tract models introduced pole-zero pairs in configurations with side cavities, and the authors conclude teeth should be modelled ([Traser et al. 2017](https://figshare.com/articles/Teeth_in_3D_vocal_tract_models_Traser_et_al_2017_/5386771)).
+- The sublingual cavity lowers F3 in /r/ ([Zhang & Espy-Wilson 2005](https://www.surgery.medsch.ucla.edu/spl/papers/2005ICASSP.pdf)).
+
+**Engine:** none of these. Priority: ventricle high (singer's formant); interdental/sublingual medium.
+
+### 21. Turbulence: the physics of noise — **M** (section 7 compressed it)
+
+**Physiology.**
+- Turbulence noise is set by aerodynamics and geometry near the constriction: volume velocity, pressure drop and constriction area ([Birkholz, DFG project](https://gepris.dfg.de/gepris/projekt/572918001)).
+- Dipole sources arise where the jet hits an obstacle or wall downstream, and they are much louder with an obstacle ([Shadle](https://www.ioa.org.uk/system/files/publications/CH%20SHADLE%20MODELS%20OF%20TURBULENT%20NOISE%20SOURCES%20IN%20THE%20VOCAL%20TRACT.pdf)).
+- Noise sound pressure has been reported to rise with the square of the Reynolds number above a critical value (Meyer-Eppler, discussed in [Zhang et al. 2004](https://www.surgery.medsch.ucla.edu/spl/papers/2004JASA09.pdf)).
+
+**Engine:** noise amplitudes are free controls (AH, AF) at a chosen position. They are not derived from flow, area, Reynolds number or obstacle location. Priority: high for consonants, medium for breathy voice.
+
+### 22. Vocal fold control and tissue: muscles, layers, wave, asymmetry — **M** (section 3 compressed it)
+
+**Physiology.**
+- A low-dimensional self-oscillating body-cover model controlled by normalised activations of CT, TA, LCA and PCA plus lung pressure, with empirical rules converting these into strain, adduction, convergence, mass, thickness, depth and stiffness ([Titze & Story 2002](https://experts.arizona.edu/en/publications/rules-for-controlling-low-dimensional-vocal-fold-models-with-musc/)).
+- CT/TA activation shapes F0 and the aerodynamics in a three-mass model ([Lowell & Story 2006](https://sites.arizona.edu/sapl/files/2023/10/Lowell_Story-1.pdf)). A later scheme adds independent co-contraction of all five intrinsic muscles ([Alzamendi et al., triangular body-cover](https://ar5iv.labs.arxiv.org/html/2108.01115)).
+- The cover's vertical phase difference (the mucosal wave), left/right asymmetry, and collision are part of these models.
+
+**Engine:** no tissue, no muscles. Pitch is a target track; voice quality is one Rd number. Priority: highest after the acoustic core: this is the "real folds" the user asked for.
+
+### 23. Breath over a phrase: lung volume and pressure regulation — **M**
+
+**Physiology.** Subglottal pressure comes from muscular, elastic and gravity forces that change with lung volume. Singers must compensate for elastic recoil as the lungs empty, and some co-contract the diaphragm through the phrase ([Sundberg 1992](https://www.speech.kth.se/qpsr/1992/1992_33_1_049-064.pdf)).
+
+**Engine:** none (no pressure at all, section 1). Priority: medium. It comes with the lungs model (sections 1 and 23). Breath intakes themselves stay out (user's decision).
+
+### 24. Subglottal geometry (detail for section 2)
+
+- The trachea is about 12 cm long ([Häsner et al. 2021](https://www.vocaltractlab.de/publications/haesner-2021-jasa.pdf)), 10–12 cm with about 2.5 cm² cross-section in adults ([lecture summary of Stevens](https://www.cp.eng.chula.ac.th/~atiwong/2110432/docs/ASR-2008-1-L04-SpeechProduction.pdf)).
+- Fitting simple models gives effective acoustic lengths of 19.5 cm (men) and 16.0 cm (women) ([Hanna et al. 2018](https://www.phys.unsw.edu.au/jw/reprints/Hanna-Subglottal.pdf)).
+- For the first subglottal resonance, a single tube of about 17–20 cm (trachea plus main bronchi) ending in the lossy lung compliance is adequate ([Zhang et al. 2006](https://www.surgery.medsch.ucla.edu/spl/papers/2006JASA09.pdf)).
+
+### 25. Nasal geometry (detail for section 12)
+
+- Nasal cavity: about 11 cm long, about 23 cm³, narrowest at the nostrils (1–2 cm²); velopharyngeal opening up to about 1 cm² ([lecture summary of Stevens](https://www.cp.eng.chula.ac.th/~atiwong/2110432/docs/ASR-2008-1-L04-SpeechProduction.pdf)).
+- MRI area functions differ from older cadaver data, especially mid-nose ([Dang, Honda & Suzuki 1993](https://results.atr.jp/35th/techreport/TR-H-0030/index.html)). Each of the sphenoidal, maxillary and frontal sinuses adds its own zeros and can be modelled as Helmholtz resonators ([Dang & Honda 1995](https://results.atr.jp/35th/techreport/TR-H-0179/index.html)).
+- Each sinus can add one pole-zero pair, and left/right asymmetry matters ([Pruthi et al. 2007](https://sites.arizona.edu/sapl/files/2023/10/Pruthi_2007-1.pdf)).
+
+### 26. What the first-pass rebuild plan compressed
+
+- It kept the LF pulse as the source until "step 6", which contradicts sections 5 and 22: in a real voice the fold vibration and the tract shape each other.
+- The step-1 "1/f micro-fluctuation" (tube engine v3) is itself an **F**: a statistical stand-in for flicker that a physical model produces from turbulence, tissue and flow. It stays only as a reference until the physical model replaces it.
+
+## First-pass plan (superseded by `research/engine-architecture.md`)
 
 1. **The lossy-boundary rebuild (sections 4, 14, 15, 16).**
    - Glottal end driven by the glottal area every sample;

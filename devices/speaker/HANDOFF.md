@@ -82,14 +82,11 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - Only 2 of 6 presets ported to the tube; reference clips don't match the target style (2 of 3 are ornamented).
 
 ## Next step
-**Anatomy audit done (2026-11-01, `research/anatomy-audit.md`, tests `prototype/audit_tests.py` → `renders/audit_tests.json`).** The user heard step 1 as "still plastic, no body". The audit finds:
-- every loss in the tube is a fixed constant: glottal reflection 0.75 (real swings 1.0 closed → about −0.1 open, every cycle), lip reflection −0.85 regardless of mouth size (real ≈ 0.99 at F1/F2), uniform FADE (≈ 28 Hz on every resonance) instead of walls;
-- result: formant bandwidths median 172 Hz (real 35–90), no ringing between pulses, and the closed-lips resonance at ~1 kHz instead of 150–200 Hz;
-- also missing: source-tract interaction (Level 1/2), lung pressure, subglottal tract, nasal tract (no m/n/ng), glottal chink, ventricular folds, variable tract length, R1:f0 tuning in the tube;
-- the singer's formant cannot form even with epilarynx ratio 6–8.6.
-
-**Proposed order, waiting for the user's "go":**
-1. Lossy-boundary rebuild: glottis follows the glottal area every sample, wall-impedance branches replace FADE, frequency-dependent radiation from the lip area. Pass: bandwidths 35–90 / 50–90 Hz, closed-lips 150–200 Hz, LTAS within ±3 dB of VocalSet at matched pitch.
-2. Interactive glottal flow from lung pressure (Level 1), chink, flow-driven aspiration.
-3. Subglottal tract. 4. Nasal tract + velum. 5. Lower-tract shape freedom + variable length (singer's formant, larynx height). 6. Fold model/registers, ventricular folds. 7. R1:f0 tuning.
-- Steps 2–3 of the performance plan (swells, body moving with pitch) wait for 1–2. Step 1 (1/f shimmer, `tube_engine3`) stays.
+**Full physical engine, user said "go" (2026-11-01).** Design: `research/engine-architecture.md`. Audit (parts 1 + 2): `research/anatomy-audit.md`. The user excluded microphone modelling and breath intakes.
+- Branched time-domain transmission line (not Kelly-Lochbaum): walls, losses, radiation from lip area, subglottal tract, nasal tract + sinuses, piriform/valleculae/ventricle/interdental branches.
+- Body-cover folds with muscle rules, interactive flow from lung pressure, chink, flow-driven noise.
+- Articulator model; 3D layer (multimodal vs 2D mesh vs precomputed, chosen in S5).
+- Stages S1-S8 with fixed pass criteria. Listening after S2, S3 and S5.
+- VocalTractLab is GPL-3.0: only a local measurement reference, never copied.
+- **Now: S1 acoustic core.**
+- Step-1 1/f patch (tube_engine3) is an F-type stand-in; it is removed once S2 produces flicker physically.

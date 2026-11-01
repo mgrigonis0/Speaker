@@ -1,0 +1,105 @@
+# Speaker engine architecture: the full physical model
+
+_2026-11-01. Replaces the "upgrade the tube" plan. User decision: "go with the full version"; no microphone modelling, no breath intakes. Basis: `research/anatomy-audit.md` (parts 1 and 2)._
+
+## Principle
+
+Every sound property comes from a modelled body part obeying physics, with parameters taken from published anatomy and physiology, and every stage is checked against published measurements before it is listened to. No pre-shaped pulses, no statistical patches, no fitted constants standing in for a process.
+
+**What still has to be approximated.** Named up front, each with the method, its accuracy, and how we check it:
+
+| Where | Why not exact | Method | Check |
+|---|---|---|---|
+| Sound above 4–5 kHz (3D modes) | Full 3D simulation isn't real-time | A 3D layer on the 1D core (option chosen in stage S5 by measuring cost vs accuracy) | Against 3D results/data for /a, i, u, o/ (Blandin, Arnela) |
+| Fold tissue | Continuum (FEM) folds aren't real-time | Lumped body-cover model (three-mass / triangular body-cover) with muscle rules | Published F0/CQ/MFDR/threshold-pressure behaviour |
+| Turbulence | CFD isn't real-time | Noise sources driven by computed flow, area, Reynolds number and obstacle position | Published fricative/aspiration spectra and level laws |
+| Articulators | Real tongue is a muscular hydrostat | Geometric articulator model → area function + length | Published area functions (MRI) and formants |
+
+Everything else (lungs, trachea, glottal flow, tract, walls, losses, nose, side cavities, radiation) is modelled directly.
+
+**Licensing.** VocalTractLab (the nearest existing full system) is GPL-3.0 ([PyPI](https://pypi.org/project/VocalTractLab/)). We implement from the published papers; VTL may be installed locally only as a **measurement reference** (compare transfer functions and outputs), never copied into the device.
+
+## Signal chain (one voice, every sample)
+
+```
+ lungs (pressure P_L, volume V_L, elastic recoil)          <- breath/effort control
+   │
+ subglottal tract: trachea ~12 cm ≈2.5 cm² + bronchial horn to the lungs' compliance
+   │           (effective length ~19.5 cm men / 16.0 cm women; Sg1-3 must emerge)
+ GLOTTIS: body-cover vocal folds (3-mass or triangular), muscle-driven (CT, TA, LCA, IA, PCA)
+   │      glottal area A_g(t) incl. posterior chink;  flow U_g from P_sub, P_supra, A_g
+   │      (kinetic + viscous terms, collision), aspiration from flow/Reynolds
+ epilarynx tube (+ laryngeal ventricle cavity, false folds as a constriction / later oscillator)
+   │
+ pharynx ── piriform sinuses (2), valleculae
+   │
+ velopharyngeal port (area set by velum) ──► nasal tract (two passages, asymmetric)
+   │                                              + paranasal sinuses (Helmholtz resonators)
+   │                                              + nostril radiation
+ oral tract (area function from articulators; length varies with larynx height and lip protrusion)
+   ├─ interdental spaces (side branches, articulation-dependent)
+   ├─ sublingual cavity (side branch when present)
+   └─ noise sources at constrictions/obstacles (teeth, lips) from local flow
+   │
+ lips: radiation load from the current lip area and frequency
+   │
+ + 3D high-frequency layer   + wall vibration (every section: mass-spring-damper) radiating weakly
+   │
+ output pressure (mouth + nose)
+```
+
+## Numerical method
+
+- **Time-domain transmission-line / finite-difference model** of the branched tube (Maeda 1982; Birkholz 2004–2007 style), not Kelly-Lochbaum. Why:
+  - it supports per-section wall impedance, frequency-dependent viscous/thermal losses ([Birkholz & Jackèl 2004](https://tu-dresden.de/ing/elektrotechnik/ias/stks/ressourcen/dateien/forschung/publikationen/birkholz-2004-eusipco.pdf?lang=en)), kinetic losses at constrictions, and branching;
+  - it allows a time-varying section count and length, which Kelly-Lochbaum handles badly;
+  - glottal flow solved in the same equations gives Level-1 interaction for free.
+- **Rate:** internal oversampling as needed for stability (target 2–4× 44.1/48 kHz). The fold model uses its own sub-steps.
+- **Size and cost (estimate):** about 40 tract + 20 subglottal + 25 nasal sections + about 8 side-branch/resonator elements ≈ 100 elements × a few dozen operations × 2–4× oversampling ≈ 10–40 M operations per second per voice. Real-time in C++ on one core (prototype first in Python/numba as before, then the same algorithm in C++ per CONVENTIONS).
+
+## Stages, each with pass criteria fixed before building
+
+**S1 — Acoustic core** (no voice yet; measured with impulses).
+- Branched transmission line; walls (Ishizaka 1975 / Fant 1972 / Hanna 2016 values); viscous/thermal losses; radiation from lip area; subglottal tract; nasal tract with velum and sinuses; piriform, valleculae, ventricle, interdental branches; glottal boundary from A_g(t) (driven by a test area waveform).
+- Pass:
+  - closed-glottis bandwidths F1 35–90 Hz, F2 50–90 Hz (Fujimura & Lindqvist; Hanna);
+  - closed-lips resonance 150–200 Hz (Fant 1972);
+  - open-glottis F1 up-shift and widening of the right size (Birkholz 2019; Barney: up to 13 %);
+  - Sg1–3 near 550/1330/2180 Hz (male) and 660/1510/2430 Hz (female), visible as pole-zero pairs with an open glottis (Lulich 2012);
+  - nasal coupling: F1 attenuation and zeros in the published ranges (Sundberg 2007; Dang & Honda);
+  - side-branch zeros: piriform 4–5 kHz (Dang & Honda 1997), interdental below 2 kHz in /i/ (Honda et al.).
+
+**S2 — Living glottis** (first listen).
+- Lungs (P_L, volume, recoil); body-cover folds with muscle rules (Titze & Story 2002; five-muscle scheme); interactive flow; collision; chink; flow-driven aspiration.
+- Pass:
+  - self-oscillation with a realistic phonation threshold;
+  - F0 rises with CT and with P_sub (theory 0.5–6 Hz/cmH₂O);
+  - SPL +8–9 dB per doubling of excess pressure (Titze & Sundberg 1992);
+  - contact/closed quotient: M1 up to ≈70 %, M2 < 50 % (Henrich);
+  - flow skewing that grows with epilarynx narrowing (Titze 2004);
+  - brightness-per-dB inside the VocalSet range (0.75–0.99 dB/dB) emerging, not imposed;
+  - harmonic flicker and coherence in the VocalSet ranges emerging from the physics (the 1/f patch removed);
+  - F0–F1 crossing produces audible instabilities only where the literature reports them.
+- **Listening check.**
+
+**S3 — Articulators.**
+- Geometric model: jaw, tongue body/tip/root, lips (rounding/protrusion), velum, larynx height → area function, length and side-cavity sizes. Coarticulation and kinematics with transition durations in the published range (CV transitions ≈25–48 ms; two-stage release).
+- Pass: vowel formants vs published MRI area functions/formants; R1:f0 tuning reachable (Joliveau); a singer's formant cluster reachable with low larynx + ventricle + pharynx widening.
+- Listening check (lyrics).
+
+**S4 — Noise sources for consonants.** Flow- and geometry-driven sources (Stevens; Shadle; Birkholz 2014). Pass: published fricative/burst spectra and levels. Adds m/n/ng through the velum, and the full consonant set.
+
+**S5 — 3D layer.** Compare multimodal (few modes), 2D waveguide mesh and precomputed-3D options on accuracy and cost; implement the winner. Pass: high-frequency transfer functions vs published 3D results for /a, i, u, o/. Listening check (1D vs 3D A/B).
+
+**S6 — Performance control on the physical controls.**
+- Effort → P_L and adduction; vibrato as CT activation modulation, with larynx height following physically; phrase/note shaping (Sundberg/KTH rules, messa di voce data).
+- Style presets as physiological settings (registers, adduction, larynx height, velum, false-fold constriction).
+- Pass against VocalSet per style.
+
+**S7 — Extended phonation.** Ventricular-fold oscillator (distortion/growl), vocal fry, register breaks.
+
+**S8 — Real-time C++ engine and the Max for Live device** (CONVENTIONS: header-only C++17, offline tests on Linux, UI mockup first).
+
+## Measurement tools carried forward
+
+`perf_analysis.py`, `harm_analysis.py`, `ref_analysis.py` (VocalSet / vocobox references), `audit_tests.py`, plus new per-stage tests. Every stage reports against fixed pass criteria before any listening.
