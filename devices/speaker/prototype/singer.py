@@ -38,6 +38,16 @@ L_DELAY = 0.157; L_TI = 0.25; L_GATE = 12.0; SPL_PER_DOUBLING = 11.7
 # expects F0 to move by the engine's measured 2.0 Hz/cmH2O and offsets CT in advance
 DF0_DP = 2.0
 CT_MARGIN = 0.03
+# note-to-note transitions (pressure, CT, posture): trained singers execute pitch intervals in ~60-70 ms
+# (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
+TRANS = 0.07
+
+
+def smooth_steps(x, width):
+    """raised-cosine smoothing of a stepped control signal (width in samples of x)"""
+    k = max(1, int(width))
+    w = np.hanning(2 * k + 1); w /= w.sum()
+    return np.convolve(np.pad(x, k, mode='edge'), w, 'same')[k:-k]
 arr, keys = G.build(G.STORY96_AA, G.STORY96_LEN)
 NS, NB = len(arr['A']), len(arr['bl'])
 
@@ -67,12 +77,12 @@ def posture_table(cts=np.linspace(0.0, 0.8, 17)):
 def rules(act_ct, ata, alc):
     """ts_rules rows; in posture mode the strain, x0 and chink come from the posture table"""
     if not USE_POSTURE:
-        return G.ts_rules(act_ct, ata, alc, X0), 0.0
+        return G.ts_rules(act_ct, ata, alc, X0), np.zeros(len(np.atleast_1d(act_ct)))
     c, e, x01, x02, ach = posture_table()
     a = np.clip(act_ct, c[0], c[-1])
     prm = G.ts_rules(act_ct, ata, alc, (0.0, 0.0), eps=np.interp(a, c, e))
     prm[:, 13] = np.interp(a, c, x01); prm[:, 14] = np.interp(a, c, x02)
-    return prm, float(np.interp(np.median(a), c, ach))
+    return prm, np.interp(a, c, ach)
 
 
 def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.6, 13), cache=os.path.join(HERE, 'out', 'pitch_map.json')):
@@ -87,7 +97,7 @@ def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.6, 13), cache=os.path.join(HERE,
         prm, ach = rules(np.full(nc, a), np.full(nc, ATA), np.full(nc, ALC))
         out, Ug, Ag, Ps, x1, x2 = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
-                                                 P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, ach),
+                                                 P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))),
                                                  1.0, 1.0, 2.0 if USE_POSTURE else 1.0)
         f0.append(f0_of(Ag[n // 2:]))
     data[key] = dict(act=list(map(float, acts)), f0=list(map(float, f0)))
@@ -110,7 +120,7 @@ def level_at(a_ct, P_cm, dur=0.4):
     prm, ach = rules(np.full(nc, a_ct), np.full(nc, ATA), np.full(nc, ALC))
     out = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                          arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
-                         P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, ach), 1.0, 1.0,
+                         P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), 1.0, 1.0,
                          2.0 if USE_POSTURE else 1.0)[0]
     return 20 * np.log10(np.sqrt(np.mean(out[n // 2:] ** 2)) + 1e-12)
 
@@ -120,7 +130,7 @@ def f0_at(a_ct, P_cm, dur=0.4):
     prm, ach = rules(np.full(nc, a_ct), np.full(nc, ATA), np.full(nc, ALC))
     Ag = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                         arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
-                        P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, ach), 1.0, 1.0,
+                        P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), 1.0, 1.0,
                         2.0 if USE_POSTURE else 1.0)[2]
     return f0_of(Ag[n // 2:])
 
@@ -159,13 +169,14 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     for k, (m, d) in enumerate(notes):
         n = int(d * FS); u = np.arange(n) / n
         shape = 0.85 + 0.30 * np.sin(np.pi * u ** alpha) ** 2
-        p = Pn[k] * shape
+        p = shape.copy()
         r = int(0.06 * FS); w = 0.5 - 0.5 * np.cos(np.pi * np.arange(r) / r)
         p[:r] *= (DIP + (1 - DIP) * w) if k else w
         p[-r:] *= (DIP + (1 - DIP) * w[::-1]) if k < len(notes) - 1 else w[::-1]
         Pl.append(p); tgt.append(np.full(n, midi_hz(m))); lplan.append(SPL_PER_DOUBLING * np.log2(shape)); pnom.append(np.full(n, Pn[k]))
-    Pl = np.concatenate(Pl) * G.CMH2O; tgt = np.concatenate(tgt); N = len(Pl)
-    lplan = np.concatenate(lplan); pnom = np.concatenate(pnom)
+    Pl = np.concatenate(Pl); tgt = np.concatenate(tgt); N = len(Pl)
+    lplan = np.concatenate(lplan); pnom = smooth_steps(np.concatenate(pnom), TRANS * FS)
+    Pl = Pl * pnom * G.CMH2O                     # note pressures cross-faded, swell shape on top
     nchunk = N // CH
     tgt_c = tgt[::CH][:nchunk]
     if loudness:
@@ -174,9 +185,9 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         ff = np.zeros(nchunk)
         for k in range(len(notes)):
             ff[bounds[k]:] = note_act[k]
+        ff = smooth_steps(ff, TRANS * 100)
     else:
-        ff = np.array([act_for(f, amap, fmap) for f in tgt_c])
-    k = max(1, int(glide * 100)); ff = np.convolve(np.pad(ff, k, mode='edge'), np.ones(k) / k, 'same')[k:-k]
+        ff = smooth_steps(np.array([act_for(f, amap, fmap) for f in tgt_c]), TRANS * 100)
     # ripple ratios at control rate (FC), per muscle
     nC = N // CD + 1
     if ripple:
@@ -228,7 +239,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         prm, ach = rules(a_cmd * ratio['CT'][r0:r1], ATA * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1])
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
-                                 Pchunk.copy(), prm, CD, np.full(CH, ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
+                                 Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), 1.0, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         w0 = max(0, s0 + CH - int(0.04 * FS))
@@ -249,5 +260,5 @@ SCORE = [(50, 1.6), (52, 1.6), (48, 2.4)]        # D3, E3, C3
 
 if __name__ == '__main__':
     a, f = pitch_map(); print('pitch map', [(round(x, 2), round(v, 1)) for x, v in zip(a, f)])
-    y, log = sing(SCORE); save(y, 's2g_singer.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
+    y, log = sing(SCORE); save(y, 's2h_singer.wav'); print('note pressures', [round(p, 2) for p in log['Pn']])
     print('ok')
