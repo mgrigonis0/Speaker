@@ -1,0 +1,338 @@
+{
+ "add0.5": {
+  "rows": {
+   "4.0": {
+    "oscillates": true,
+    "F0": 111.8,
+    "naq": 0.111,
+    "mfdr": 315,
+    "mean_flow": 160,
+    "level": 103.6,
+    "bands": [
+     -46.4,
+     -52.1
+    ],
+    "cq": 0.36
+   },
+   "5.0": {
+    "oscillates": true,
+    "F0": 120.2,
+    "naq": 0.086,
+    "mfdr": 460,
+    "mean_flow": 150,
+    "level": 109.0,
+    "bands": [
+     -51.5,
+     -55.7
+    ],
+    "cq": 0.38
+   },
+   "5.7": {
+    "oscillates": true,
+    "F0": 126.1,
+    "naq": 0.077,
+    "mfdr": 515,
+    "mean_flow": 137,
+    "level": 110.1,
+    "bands": [
+     -41.9,
+     -46.4
+    ],
+    "cq": 0.39
+   },
+   "7.0": {
+    "oscillates": true,
+    "F0": 134.6,
+    "naq": 0.069,
+    "mfdr": 662,
+    "mean_flow": 130,
+    "level": 111.9,
+    "bands": [
+     -39.3,
+     -43.6
+    ],
+    "cq": 0.43
+   },
+   "8.5": {
+    "oscillates": true,
+    "F0": 133.8,
+    "naq": 0.063,
+    "mfdr": 1024,
+    "mean_flow": 186,
+    "level": 115.6,
+    "bands": [
+     -36.8,
+     -40.4
+    ],
+    "cq": 0.43
+   },
+   "10.0": {
+    "oscillates": true,
+    "F0": 134.1,
+    "naq": 0.059,
+    "mfdr": 1462,
+    "mean_flow": 251,
+    "level": 118.9,
+    "bands": [
+     -34.5,
+     -37.9
+    ],
+    "cq": 0.43
+   }
+  },
+  "bright_4k5_8k": 0.96,
+  "bright_5k2_6k6": 1.1
+ },
+ "add0.45": {
+  "rows": {
+   "4.0": {
+    "oscillates": true,
+    "F0": 108.7,
+    "naq": 0.183,
+    "mfdr": 212,
+    "mean_flow": 251,
+    "level": 97.6,
+    "bands": [
+     -42.8,
+     -45.6
+    ],
+    "cq": 0.33
+   },
+   "5.0": {
+    "oscillates": true,
+    "F0": 116.3,
+    "naq": 0.14,
+    "mfdr": 338,
+    "mean_flow": 242,
+    "level": 102.5,
+    "bands": [
+     -44.9,
+     -47.3
+    ],
+    "cq": 0.36
+   },
+   "5.7": {
+    "oscillates": true,
+    "F0": 121.3,
+    "naq": 0.114,
+    "mfdr": 459,
+    "mean_flow": 236,
+    "level": 107.4,
+    "bands": [
+     -45.3,
+     -47.2
+    ],
+    "cq": 0.38
+   },
+   "7.0": {
+    "oscillates": true,
+    "F0": 130.5,
+    "naq": 0.086,
+    "mfdr": 683,
+    "mean_flow": 224,
+    "level": 112.9,
+    "bands": [
+     -48.0,
+     -50.9
+    ],
+    "cq": 0.4
+   },
+   "8.5": {
+    "oscillates": true,
+    "F0": 130.8,
+    "naq": 0.077,
+    "mfdr": 1028,
+    "mean_flow": 283,
+    "level": 116.6,
+    "bands": [
+     -41.6,
+     -44.2
+    ],
+    "cq": 0.4
+   },
+   "10.0": {
+    "oscillates": true,
+    "F0": 131.6,
+    "naq": 0.07,
+    "mfdr": 1443,
+    "mean_flow": 344,
+    "level": 119.8,
+    "bands": [
+     -35.4,
+     -38.9
+    ],
+    "cq": 0.39
+   }
+  },
+  "bright_4k5_8k": 0.24,
+  "bright_5k2_6k6": 0.21
+ },
+ "add0.44": {
+  "rows": {
+   "4.0": {
+    "oscillates": true,
+    "F0": 108.2,
+    "naq": 0.201,
+    "mfdr": 212,
+    "mean_flow": 275,
+    "level": 97.2,
+    "bands": [
+     -43.7,
+     -47.1
+    ],
+    "cq": 0.31
+   },
+   "5.0": {
+    "oscillates": true,
+    "F0": 115.7,
+    "naq": 0.152,
+    "mfdr": 314,
+    "mean_flow": 264,
+    "level": 101.2,
+    "bands": [
+     -43.2,
+     -46.6
+    ],
+    "cq": 0.35
+   },
+   "5.7": {
+    "oscillates": true,
+    "F0": 120.7,
+    "naq": 0.127,
+    "mfdr": 422,
+    "mean_flow": 258,
+    "level": 105.7,
+    "bands": [
+     -44.6,
+     -52.5
+    ],
+    "cq": 0.37
+   },
+   "7.0": {
+    "oscillates": true,
+    "F0": 129.5,
+    "naq": 0.094,
+    "mfdr": 657,
+    "mean_flow": 244,
+    "level": 112.0,
+    "bands": [
+     -47.4,
+     -50.1
+    ],
+    "cq": 0.4
+   },
+   "8.5": {
+    "oscillates": true,
+    "F0": 130.2,
+    "naq": 0.085,
+    "mfdr": 958,
+    "mean_flow": 305,
+    "level": 115.8,
+    "bands": [
+     -47.2,
+     -50.3
+    ],
+    "cq": 0.4
+   },
+   "10.0": {
+    "oscillates": true,
+    "F0": 131.2,
+    "naq": 0.077,
+    "mfdr": 1345,
+    "mean_flow": 366,
+    "level": 119.1,
+    "bands": [
+     -42.1,
+     -46.3
+    ],
+    "cq": 0.39
+   }
+  },
+  "bright_4k5_8k": -0.06,
+  "bright_5k2_6k6": -0.04
+ },
+ "add0.43": {
+  "rows": {
+   "4.0": {
+    "oscillates": true,
+    "F0": 107.9,
+    "naq": 0.209,
+    "mfdr": 184,
+    "mean_flow": 298,
+    "level": 96.8,
+    "bands": [
+     -43.7,
+     -49.7
+    ],
+    "cq": 0.31
+   },
+   "5.0": {
+    "oscillates": true,
+    "F0": 115.0,
+    "naq": 0.166,
+    "mfdr": 292,
+    "mean_flow": 287,
+    "level": 100.2,
+    "bands": [
+     -42.1,
+     -46.6
+    ],
+    "cq": 0.33
+   },
+   "5.7": {
+    "oscillates": true,
+    "F0": 119.9,
+    "naq": 0.14,
+    "mfdr": 388,
+    "mean_flow": 279,
+    "level": 104.1,
+    "bands": [
+     -44.3,
+     -48.6
+    ],
+    "cq": 0.36
+   },
+   "7.0": {
+    "oscillates": true,
+    "F0": 128.6,
+    "naq": 0.102,
+    "mfdr": 624,
+    "mean_flow": 266,
+    "level": 110.7,
+    "bands": [
+     -45.2,
+     -49.0
+    ],
+    "cq": 0.39
+   },
+   "8.5": {
+    "oscillates": true,
+    "F0": 129.5,
+    "naq": 0.093,
+    "mfdr": 901,
+    "mean_flow": 328,
+    "level": 114.7,
+    "bands": [
+     -44.0,
+     -46.5
+    ],
+    "cq": 0.39
+   },
+   "10.0": {
+    "oscillates": true,
+    "F0": 130.8,
+    "naq": 0.086,
+    "mfdr": 1220,
+    "mean_flow": 389,
+    "level": 117.9,
+    "bands": [
+     -42.9,
+     -46.4
+    ],
+    "cq": 0.39
+   }
+  },
+  "bright_4k5_8k": -0.02,
+  "bright_5k2_6k6": 0.1
+ }
+}

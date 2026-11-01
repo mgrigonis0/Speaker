@@ -904,3 +904,45 @@ Soft is inside the VocalSet range in both kazoo bands; the normal phrase still h
 **Engine, same pipeline:** NAQ 0.099 / 0.074 / 0.071 / 0.057 at 4 / 5.7 / 7 / 10 cmH₂O (levels −15.3 / −8.9 / −7.0 / 0 dB re 10 cmH₂O), slope −0.0027 per dB; ClQ 0.26–0.32 (singers' median ~0.45, wide spread, tentative).
 
 **Verdict (does not depend on how the levels are aligned):** the engine's *softest* note (4 cmH₂O, just above threshold) already has the NAQ of the singers' *loudest* quarter (0.099 vs 0.103), and the default 5.7 cmH₂O (0.074) is below the singers' loud IQR. Across its range the engine is ~1.5–2× too low in NAQ (too pressed / too abrupt a closing), and its NAQ changes with level at about half the singers' rate. Target for the fix: NAQ ~0.15–0.19 at soft, ~0.13 at the default, ~0.10 at loud (−0.005 per dB), measured with this same pipeline.
+
+### S2x (2026-11-01): lever test — phonation adduction is the lever
+
+**One-at-a-time test** (`prototype/s2_lever_test.py` → `renders/s2x_lever_test.json`; 4 / 5.7 / 10 cmH₂O; NAQ on the model flow, = IAIF ±10 %; brightening = radiated 4.5–8 kHz re 80–1000 Hz per dB of level):
+
+| variant | NAQ 4 / 5.7 / 10 | mean flow 5.7 (mL/s) | brightening (5.7→10) |
+|---|---|---|---|
+| base (LCA = IA 0.5) | 0.111 / 0.077 / 0.059 | 137 | 0.84 |
+| adduction 0.4 | 0.244 / 0.179 / 0.109 | 351 | 0.09 |
+| adduction 0.3 | no oscillation below 10 | — | — |
+| TA × 0.5 | 0.118 / 0.083 / 0.056 | 278 | 0.73 |
+| collision × 0.5 | 0.113 / 0.077 / 0.061 | 136 | 1.21 |
+| convergence × 2 | 0.134 / 0.094 / 0.063 | 135 | 1.57 |
+| no exit pressure recovery (ke = 0) | 0.119 / 0.083 / 0.061 | 122 | 1.15 |
+
+Only adduction moves NAQ to the singers (S2w) and removes the kazoo; firmness, collision, surface shape and the jet's pressure recovery each move NAQ by < 0.02.
+
+**Adduction sweep, brightening fitted over 4 / 5 / 5.7 / 7 / 8.5 / 10 cmH₂O** (`renders/s2x_adduction_sweep.json`, `s2x_brightening_fit.json`):
+
+| LCA = IA | NAQ 4 / 5.7 / 10 | NAQ slope per dB | mean flow 4–10 (mL/s) | brightening 4.5–8k / 5.2–6.6k | vocal-process gap x02 (mm) / chink (mm²) |
+|---|---|---|---|---|---|
+| 0.50 | 0.111 / 0.077 / 0.059 | −0.0033 | 130–251 | 0.96 / 1.10 | 0.10 / 0.68 |
+| 0.45 | 0.183 / 0.114 / 0.070 | ≈ −0.005 | 224–344 | **0.24 / 0.21** | ≈ 0.30 / 1.5 |
+| 0.44 | 0.201 / 0.127 / 0.077 | −0.0055 | 244–366 | −0.06 / −0.04 | 0.34 / 1.65 |
+| 0.43 | 0.209 / 0.140 / 0.086 | — | 266–389 | −0.02 / 0.10 | — |
+
+Targets: singers' NAQ soft 0.154 / loud 0.103, −0.0053 per dB (S2w); VocalSet brightening 0.26 (S2k). **0.45 meets the brightening target almost exactly and the NAQ slope; NAQ at the default 0.114** (singers 0.10–0.15 over their range). Mean flow rises to 224–344 mL/s: inside the normal range 60–340 (Zhang 2015 summary of Holmberg 1988 et al.), above the speech averages 120–200 that the TA schedule was calibrated to (S3-era calibration); singers' flows not checked.
+
+**Reading:** the kazoo was a posture problem, not missing physics. At LCA/IA 0.5 the vocal processes sit 0.1 mm apart, so the folds close fully and at once, like a pressed voice; ~0.3 mm (0.45) leaves the gap a breathy-free classical "flow phonation" keeps, and the closure is no longer a slam.
+
+**Phrase check** (`prototype/s2x_render.py` → `renders/s2x_<add>_<mid|loud>.mp3`, `s2x_render.json`; vowel phrase /a e i o u/):
+
+| | cents per note | snap p99 / max | onset rise | note pressures (cmH₂O) |
+|---|---|---|---|---|
+| 0.5, 5.7 | 10, 1, −8, 8, 1 | 6.99 / 10.2 | 40 ms | 5.7 … 9.12 (cap on /i/, /u/) |
+| 0.5, 10 | 0, −19, −14, −13, −7 | 9.12 / 10.8 | 120 ms | 10 … 16.0 (cap) |
+| 0.45, 5.7 | 9, −2, 0, 12, 6 | 5.92 / 23.4 | 50 ms | 5.7 … 7.8 |
+| 0.45, 10 | −4, 0, −3, 8, −1 | 5.32 / 6.2 | 70 ms | 10 … 16.0 |
+| 0.44, 5.7 | 8, 0, 6, 1, 2 | 6.04 / 17.5 | 50 ms | 5.7 … 7.3 |
+| 0.44, 10 | −5, 3, 3, −5, 2 | 5.25 / 6.3 | 70 ms | 10 … 15.3 |
+
+Tuning better (all notes within ±12 cents), close vowels off the pressure cap at the default effort. Snap p99 improves (7.0 → 5.9 at 5.7, 9.1 → 5.3 at 10) but still above ≤ 5.2, and one isolated click at the default effort (max 23 at 0.45, 17 at 0.44; not yet located). Not adopted yet: waiting for the listening check.

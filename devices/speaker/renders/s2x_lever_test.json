@@ -1,0 +1,281 @@
+{
+ "base": {
+  "4.0": {
+   "oscillates": true,
+   "F0": 111.8,
+   "naq": 0.111,
+   "mfdr": 315,
+   "mean_flow": 160,
+   "level": 103.6,
+   "bands": [
+    -46.4,
+    -52.1
+   ],
+   "cq": 0.36
+  },
+  "5.7": {
+   "oscillates": true,
+   "F0": 126.1,
+   "naq": 0.077,
+   "mfdr": 515,
+   "mean_flow": 137,
+   "level": 110.1,
+   "bands": [
+    -41.9,
+    -46.4
+   ],
+   "cq": 0.39
+  },
+  "10.0": {
+   "oscillates": true,
+   "F0": 134.1,
+   "naq": 0.059,
+   "mfdr": 1462,
+   "mean_flow": 251,
+   "level": 118.9,
+   "bands": [
+    -34.5,
+    -37.9
+   ],
+   "cq": 0.43
+  },
+  "brightening_dB_per_dB": 0.84,
+  "naq_slope_per_dB": -0.0033
+ },
+ "add0.4": {
+  "4.0": {
+   "oscillates": true,
+   "F0": 101.7,
+   "naq": 0.244,
+   "mfdr": 106,
+   "mean_flow": 421,
+   "level": 91.1,
+   "bands": [
+    -58.9,
+    -61.2
+   ],
+   "cq": 0.05
+  },
+  "5.7": {
+   "oscillates": true,
+   "F0": 117.9,
+   "naq": 0.179,
+   "mfdr": 312,
+   "mean_flow": 351,
+   "level": 101.0,
+   "bands": [
+    -42.3,
+    -49.3
+   ],
+   "cq": 0.33
+  },
+  "10.0": {
+   "oscillates": true,
+   "F0": 128.7,
+   "naq": 0.109,
+   "mfdr": 975,
+   "mean_flow": 461,
+   "level": 113.8,
+   "bands": [
+    -41.2,
+    -48.2
+   ],
+   "cq": 0.38
+  },
+  "brightening_dB_per_dB": 0.09,
+  "naq_slope_per_dB": -0.0059
+ },
+ "add0.3": {
+  "4.0": {
+   "oscillates": false
+  },
+  "5.7": {
+   "oscillates": false
+  },
+  "10.0": {
+   "oscillates": true,
+   "F0": 121.7,
+   "naq": 0.189,
+   "mfdr": 516,
+   "mean_flow": 806,
+   "level": 105.7,
+   "bands": [
+    -43.2,
+    -50.4
+   ],
+   "cq": 0.3
+  }
+ },
+ "ta_half": {
+  "4.0": {
+   "oscillates": true,
+   "F0": 99.2,
+   "naq": 0.118,
+   "mfdr": 360,
+   "mean_flow": 238,
+   "level": 102.8,
+   "bands": [
+    -44.8,
+    -48.7
+   ],
+   "cq": 0.33
+  },
+  "5.7": {
+   "oscillates": true,
+   "F0": 107.4,
+   "naq": 0.083,
+   "mfdr": 741,
+   "mean_flow": 278,
+   "level": 112.1,
+   "bands": [
+    -47.5,
+    -49.5
+   ],
+   "cq": 0.35
+  },
+  "10.0": {
+   "oscillates": true,
+   "F0": 119.1,
+   "naq": 0.056,
+   "mfdr": 2141,
+   "mean_flow": 449,
+   "level": 122.8,
+   "bands": [
+    -39.7,
+    -44.0
+   ],
+   "cq": 0.35
+  },
+  "brightening_dB_per_dB": 0.73,
+  "naq_slope_per_dB": -0.0031
+ },
+ "colk_half": {
+  "4.0": {
+   "oscillates": true,
+   "F0": 110.9,
+   "naq": 0.113,
+   "mfdr": 305,
+   "mean_flow": 159,
+   "level": 103.4,
+   "bands": [
+    -48.2,
+    -52.5
+   ],
+   "cq": 0.37
+  },
+  "5.7": {
+   "oscillates": true,
+   "F0": 124.8,
+   "naq": 0.077,
+   "mfdr": 514,
+   "mean_flow": 136,
+   "level": 110.1,
+   "bands": [
+    -44.9,
+    -48.7
+   ],
+   "cq": 0.4
+  },
+  "10.0": {
+   "oscillates": true,
+   "F0": 131.2,
+   "naq": 0.061,
+   "mfdr": 1314,
+   "mean_flow": 234,
+   "level": 118.1,
+   "bands": [
+    -35.2,
+    -39.8
+   ],
+   "cq": 0.45
+  },
+  "brightening_dB_per_dB": 1.21,
+  "naq_slope_per_dB": -0.0035
+ },
+ "conv2": {
+  "4.0": {
+   "oscillates": true,
+   "F0": 114.4,
+   "naq": 0.134,
+   "mfdr": 253,
+   "mean_flow": 166,
+   "level": 100.2,
+   "bands": [
+    -48.2,
+    -50.9
+   ],
+   "cq": 0.3
+  },
+  "5.7": {
+   "oscillates": true,
+   "F0": 129.3,
+   "naq": 0.094,
+   "mfdr": 425,
+   "mean_flow": 135,
+   "level": 107.7,
+   "bands": [
+    -51.3,
+    -55.9
+   ],
+   "cq": 0.35
+  },
+  "10.0": {
+   "oscillates": true,
+   "F0": 133.4,
+   "naq": 0.063,
+   "mfdr": 1231,
+   "mean_flow": 231,
+   "level": 117.4,
+   "bands": [
+    -36.1,
+    -40.6
+   ],
+   "cq": 0.43
+  },
+  "brightening_dB_per_dB": 1.57,
+  "naq_slope_per_dB": -0.0041
+ },
+ "ke0": {
+  "4.0": {
+   "oscillates": true,
+   "F0": 113.5,
+   "naq": 0.119,
+   "mfdr": 255,
+   "mean_flow": 143,
+   "level": 101.3,
+   "bands": [
+    -46.8,
+    -49.6
+   ],
+   "cq": 0.35
+  },
+  "5.7": {
+   "oscillates": true,
+   "F0": 128.3,
+   "naq": 0.083,
+   "mfdr": 417,
+   "mean_flow": 122,
+   "level": 108.3,
+   "bands": [
+    -43.7,
+    -47.6
+   ],
+   "cq": 0.38
+  },
+  "10.0": {
+   "oscillates": true,
+   "F0": 136.2,
+   "naq": 0.061,
+   "mfdr": 1204,
+   "mean_flow": 213,
+   "level": 116.8,
+   "bands": [
+    -33.9,
+    -38.7
+   ],
+   "cq": 0.42
+  },
+  "brightening_dB_per_dB": 1.15,
+  "naq_slope_per_dB": -0.0037
+ }
+}
