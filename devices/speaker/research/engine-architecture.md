@@ -338,3 +338,29 @@ The user supplied Hunter, Titze & Alipour 2004 and Titze & Hunter 2007.
 The within-note spread is already narrower than the VocalSet singers'. What was unmusical was the tuning and the creep.
 
 Open: a slight downward sag at the end of each note, because the delayed loop lags the falling swell.
+
+### S2c, "buzzy" (2026-11-01)
+
+**User verdict on s2c_singer:** in pitch, but a bit buzzy.
+
+**Comparison:** VocalSet male singers on /a/ at the same pitch (frames at 125–170 Hz from `scales/straight/*_a.wav`, 10 singers). Harmonic-peak envelope in dB re the strongest harmonic, medians (IQR):
+
+| band (Hz) | 100–300 | 300–600 | 600–1000 | 1000–1500 | 1500–2000 | 2000–3000 | 3000–4000 | 4000–6000 | 6000–9000 | noise between harmonics 1.2–4 kHz |
+|---|---|---|---|---|---|---|---|---|---|---|
+| VocalSet /a/ | −13.7 (−16.9…−10.5) | −7.1 | 0 | −14.4 (−15.4…−10.7) | −32.7 | −18.3 | −25.7 (−31.6…−22.2) | −44.3 (−46.9…−37.3) | −44.4 | −20.6 dB (−24.5…−13.5) |
+| s2c_singer | −21.5 | −12.8 | 0 | **−2.2** | −37.5 | −20.8 | **−20.2** | **−35.3** | −43.2 | **−28.7** |
+
+**Diagnosis:**
+- Lows ~7 dB weak.
+- 1.0–1.5 kHz **12 dB too strong**: F1 and F2 of the speech MRI /ɑ/ sit close together. Singers' /a/ is darker (lower larynx, more pharynx), which is S3 geometry.
+- 3–6 kHz 5–9 dB too strong: closure too sharp and/or missing high-frequency losses (no head/3D radiation; S5).
+- Too clean between harmonics: 8 dB too little noise.
+
+Together: thin, nasal-bright, very pure. That is "buzzy" (kazoo-like).
+
+**Aspiration noise** (Story's LeTalker model — Reynolds number on the glottal width, Re_c = 1200, band-limited 300–3000 Hz noise flow scaled by Re² − Re_c², LeTalker's level) is now in `phys_glottis.simulate_bcm_chunk` and on in `singer.py`. Its effect:
+- noise between harmonics: none;
+- harmonic flicker coherence 1–4 kHz: 0.48/0.33 → 0.0/0.14, now like VocalSet (~0.05);
+- 0–1 kHz flicker: still low.
+
+So the level is far too low to fill the spectrum.

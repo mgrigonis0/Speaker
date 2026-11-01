@@ -515,7 +515,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 
 @njit(cache=True)
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
-                       P, U, Uw, Xw, ULr, y, sc):
+                       P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0):
     """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
     left updated, so a render can run in chunks with a controller between them (rec_every = 1).
     S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
@@ -598,6 +598,13 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 else:
                     Uc = 0.0
                 U[b] = Uf + Uc
+                if nf.shape[0] > 1:
+                    # aspiration (turbulence) noise as a flow source at the glottis (Story's LeTalker model):
+                    # Re = U rho / (mu L) on the glottal width; above Re_c = 1200 a band-limited noise
+                    # flow (Re^2 - Re_c^2) * nf(t) is added; nf is uniform white noise, passband 300-3000 Hz
+                    Re = abs(Uf) * RHO / (MU * L)
+                    if Re > rec_c:
+                        U[b] += (Re * Re - rec_c * rec_c) * nf[t]
             else:
                 k1b = Lb[b] / dt + Rb[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0
@@ -672,3 +679,13 @@ def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, ata_shape=None, x0=No
     return simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                         arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
                         f(Pl, n), prm, cdec, f(ach, n), colk, dyn, tri, rec_every)
+
+
+def aspiration_source(n, seed=0, fs=FS_INT):
+    """uniform white noise with LeTalker's level (variance (4e-6)^2/12 at 44.1 kHz, scaled to keep the same
+    spectral density at fs), then 2nd-order Butterworth band-pass 300-3000 Hz"""
+    from scipy.signal import butter, lfilter
+    rng = np.random.default_rng(seed)
+    w = rng.uniform(-2e-6, 2e-6, n) * np.sqrt(fs / 44100.0)
+    b, a = butter(2, [300.0, 3000.0], btype='bandpass', fs=fs)
+    return lfilter(b, a, w)

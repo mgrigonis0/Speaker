@@ -9,6 +9,7 @@
    (note changes) are left to the feed-forward, as the reflex compensates small errors only.
 Perceived F0: period between successive rising crossings of the glottal area through its mean, median
 over the last 40 ms (the radiated sound has the same period; the area gives a clean cycle marker).
+Aspiration noise: Story's Reynolds-number turbulence source at the glottis (phys_glottis).
 Motor-unit ripple: computed per muscle at the note's nominal level and applied as a ratio to the
 commanded activation (the pool ripple changes little with level: CT CV 1.6-1.8 % over 0.1-0.5).
 """
@@ -59,7 +60,7 @@ def midi_hz(m):
     return 440.0 * 2 ** ((m - 69) / 12.0)
 
 
-def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04):
+def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True):
     """notes: list of (midi, seconds). Returns 44.1 kHz audio and a log dict."""
     amap, fmap = pitch_map(P0)
     alpha = np.log(0.5) / np.log(0.7)
@@ -85,6 +86,7 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04):
         ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
     st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(6), np.zeros(2)]
     out = np.zeros(N); ug_hist = np.zeros(N)
+    nf = G.aspiration_source(N, seed + 11) if aspiration else None
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
     dslope = np.gradient(amap) / np.gradient(1200 * np.log2(np.maximum(fmap, 1) / 100.0))     # act per cent
     dly = int(DELAY * 100); c = 0.0
@@ -100,7 +102,8 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04):
         s0 = i * CH
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
-                                 Pl[s0:s0 + CH].copy(), prm, CD, np.zeros(CH), 1.0, 1.0, 1.0, *st)
+                                 Pl[s0:s0 + CH].copy(), prm, CD, np.zeros(CH), 1.0, 1.0, 1.0, *st,
+                                 *(() if nf is None else (nf[s0:s0 + CH].copy(),)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         w0 = max(0, s0 + CH - int(0.04 * FS))
         heard[i] = f0_of(ug_hist[w0:s0 + CH])
@@ -119,6 +122,6 @@ SCORE = [(50, 1.6), (52, 1.6), (48, 2.4)]        # D3, E3, C3
 
 if __name__ == '__main__':
     a, f = pitch_map(); print('pitch map', [(round(x, 2), round(v, 1)) for x, v in zip(a, f)])
-    y, log = sing(SCORE); save(y, 's2c_singer.wav')
-    y0, log0 = sing(SCORE, feedback=False); save(y0, 's2c_singer_nofeedback.wav')
+    y, log = sing(SCORE); save(y, 's2c_singer_asp.wav')
+    y0, log0 = sing(SCORE, aspiration=False); save(y0, 's2c_singer.wav')
     print('ok')
