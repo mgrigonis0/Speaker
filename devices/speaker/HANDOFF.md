@@ -89,5 +89,6 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - Stages S1-S8 with fixed pass criteria. Listening after S2, S3 and S5.
 - VocalTractLab is GPL-3.0: only a local measurement reference, never copied.
 - **S1 acoustic core done** (see the S1 status in engine-architecture.md): closed-lips 194 Hz (was 974), closed-glottis bandwidths in the measured range (were 3-5x too wide), subglottal Sg1-2 validated on women, piriform zeros. Open: back-vowel F2 bandwidths, Sg3, nasal damping.
-- **Now: S2 living glottis** (body-cover folds + muscles + interactive flow + lungs), then the first listening check.
+- S2a done (2026-11-01): IF72/Birkholz two-mass folds + nonlinear interactive flow + lungs in the S1 network; results table in research/engine-architecture.md (S2a status). Fails: F0 does not rise with pressure; flows look ~2x high; pressed CQ too low.
+- **Now: S2b**: body layer + Titze & Story muscle rules + amplitude-dependent stiffness + fluctuation sources. Blocked on constants: LeTalker (needs user approval for the wpmucdn redirect), Story & Titze 1995 Table I, IF72 cubic coefficients, Holmberg 1988 tables.
 - Step-1 1/f patch (tube_engine3) is an F-type stand-in; it is removed once S2 produces flicker physically.

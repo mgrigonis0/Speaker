@@ -134,3 +134,47 @@ Code: `prototype/phys_tract.py` (network, simulator, anatomy builders), `prototy
 - Sg3 low: bronchial geometry/wall detail.
 - Nasal F1 damping and sinus zeros: verify against nasal murmurs in S4.
 - The vowel shapes are still the old engine's fitted cosines. S3 replaces them, and their F1s sit higher here because the walls now raise F1, as they do in real tracts.
+
+---
+
+## S2a status (2026-11-01): folds, interactive flow and lungs inside the S1 network
+
+Code: `prototype/phys_glottis.py`, `prototype/s2_tests.py` → `renders/s2_tests.json`; preview `prototype/s2_listen.py` → `renders/s2a_preview.mp3`. Vowel /a/ (male), 176.4 kHz, one 0.6 s case ≈ 2 s.
+
+**What S2a is:**
+- Ishizaka & Flanagan (1972) two-mass folds, with the parameter set and tension scaling q of Birkholz et al. (2011, Table 1):
+  - masses, springs, collision springs (3k);
+  - damping ratio rising with the contact fraction;
+  - triangular prephonatory glottis, so contact closes from the front gradually.
+- A parallel posterior chink.
+- Nonlinear interactive flow (no linearisation): Bernoulli to the minimum area, pressure recovery at the tract entrance (Avanzini & Maratea 2006 eqs. 3–5), van den Berg viscous term, air inertance. Solved implicitly inside the network.
+- Lungs as a pressure source behind the Weibel tree.
+
+**Not yet in it:**
+- The body layer and the Titze & Story (2002) muscle rules (constants not yet read).
+- IF72's cubic spring stiffening.
+- Flow noise.
+- Lung volume and recoil.
+- Physiological fluctuation sources.
+
+| Test | Target (source) | S2a | Verdict |
+|---|---|---|---|
+| Self-oscillation | – | yes, from 3.5 cmH₂O | pass |
+| Phonation threshold | onset ~3–5 cmH₂O, offset lower (Titze 1988; Plant et al. 2004) | onset 3.46, offset 1.69 | pass |
+| SPL vs pressure | +8–9 dB per doubling of excess pressure (Titze & Sundberg 1992) | 11.8 dB per doubling of P_sub; 7.2 dB per doubling of P_sub − 0.8·onset | partial (depends on the excess definition) |
+| F0 vs P_sub | 0.5–6 Hz/cmH₂O | **−0.04** | **fail**: linear springs; needs amplitude-dependent stiffness (IF72 cubic terms / Titze–Story) |
+| F0 vs tension | monotonic | q 0.7/1/1.4/2 → 100/145/196/281 Hz | pass |
+| Closed quotient | M1 up to ~70 %, M2 < 50 % (Henrich) | 0–0.46 over the adduction range, 0.24 at default | partial: the pressed end does not reach heavy M1 |
+| Adduction → H1−H2 | rises from pressed to breathy | −2.7 → +8.5 dB, flow 108 → 548 cm³/s | pass (direction and span) |
+| Brightness per dB over a pressure sweep | 0.75–0.99 dB/dB (VocalSet swells) | 0.80 | pass, emerging (indicative: real swells also change adduction) |
+| Flow magnitudes at 8 cmH₂O | Holmberg et al. 1988 tables (not yet read) | mean 264, AC 697 cm³/s, MFDR 1.0e6 cm³/s² | suspect: AC flow looks ~2× typical adult male; check against Holmberg |
+| Flow skewing | rises with epilarynx narrowing (Titze 2004) | speed quotient ~2.3–2.5 where measurable | not yet tested against epilarynx; metric fails on some pulses |
+| Flicker/coherence | VocalSet ranges | not measured: no fluctuation source yet | open (S2b: neural muscle-activation fluctuation, Manríquez et al. 2019) |
+
+**S2b needs:**
+- Body-cover three-mass constants: Story & Titze 1995 Table I, plus the Titze & Story 2002 rules for body mass and stiffness. Available sources:
+  - LeTalker code and its instructions (Story, free with credit) — the arizona.edu link redirects to a wpmucdn host and needs the user's approval;
+  - Avanzini 2006 (read): G = 0.2, R = 3, H = 0.2, T = T₀/(1+0.8ε), D = D₀/(1+0.2ε), z_n = (1+a_TA)T/3, convergence and mass/stiffness formulas for two masses;
+  - arXiv 2108.01115 (read): posture, Kelvin tissue model, five muscles.
+- IF72 nonlinear spring coefficients.
+- Holmberg 1988 flow tables.
