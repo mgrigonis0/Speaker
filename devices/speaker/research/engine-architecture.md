@@ -681,3 +681,27 @@ Code: `prototype/s2_suite.py` (the S2 criteria on the configuration the singer u
 - vowels vibrato + open throat: /o/ −26 cents, /a/ −16.
 
 **Open:** pitch ceiling ~180–210 Hz at LCA/IA 0.6 (no oscillation above CT ~0.7); contact-pressure growth with Psub; close vowels weak (pressure cap, high flow); median pitch with vibrato off by up to −26 cents on /o/.
+
+### S2k (2026-11-01): the kazoo bands; why one collision law can't pass both tests
+
+**User:** still kazoo, located at ~5.2–6.6 kHz and a harsh part at ~12 kHz.
+
+**Measured** (`/tmp`-style probe kept as the method: harmonic peaks in bands re the strongest harmonic, frames at F0 120–170 Hz; 22 VocalSet male /a/ straight scales and long tones fetched with `tools/fetch_references.sh`'s zip reader):
+
+| band (Hz) | VocalSet median [IQR] | s3g (hard contact, LCA 0.5) | s2j (soft, LCA 0.6) | s2k (soft, LCA 0.5) | s2k with hard contact |
+|---|---|---|---|---|---|
+| 4000–5200 | −44.3 [−46.3…−37.7] | −37.0 | −23.3 | −22.7 | −34.4 |
+| 5200–6600 | −49.7 [−50.2…−42.2] | −49.9 | −33.2 | −38.1 | −50.8 |
+| 9000–11000 | −54.4 [−56.8…−52.9] | −47.3 | −32.1 | −29.4 | −48.5 |
+| 11000–13000 | −57.9 [−63.3…−54.6] | −50.3 | −32.3 | −30.2 | −50.3 |
+
+Harmonic-vs-gap contrast is also ~2× VocalSet in these bands (harmonics too clean).
+
+**Findings:**
+- LCA/IA 0.6 (S2i) closed the posterior gap (chink 0.0071 → 0.0006 cm²): ~+10 dB at 4–13 kHz in steady tones. Reverted to 0.5 (`singer.POSTURE`); with soft contact 0.5 has no dead pockets over CT 0–0.7, TA 0.12–0.3, P 3.5–10, and the ceiling rises to ~190–205 Hz. Firmness schedule re-fitted: TA 0.12 / 0.27 / 0.33 at 3.5 / 7 / 10 cmH₂O.
+- The soft, measured-pressure collision (COLK 0.03) adds 12–20 dB at 4–13 kHz in the phrase. With the hard collision the 5.2–6.6 kHz band matches VocalSet.
+- So contact pressure + pitch floor (want soft) and high-band level (want hard) cannot both pass with one collision law on a fold that moves as one half-sine shape. With soft contact nothing slows the fold as it closes, so every slice shuts at full speed; with hard contact the first slices to touch brake the whole mode and the zipper ends gently, but the bounce raises F0 and contact pressure.
+- Real folds deform locally: the touching part stops while the rest keeps moving, so closure spreads along the length. The model's single longitudinal mode cannot do that.
+- Steady-tone radiated band levels (dB re 80–1000 Hz) did not predict the phrase renders; judge on renders with the harmonic-peak measure.
+
+**Proposed next (not built):** give each slice its own masses, coupled along the length by the fold's tension (a string of body-cover sections, so contact is local), keeping the published per-slice pressures, the posture and muscle rules, and the measured contact pressure. Pass: contact pressure 0.5–0.9 × Psub; 4–13 kHz bands within the VocalSet IQR (+3 dB); pitch floor ≤ ~110 Hz at 7 cmH₂O; contact quotient 0.4–0.6; flows in the human range; phrases in tune.

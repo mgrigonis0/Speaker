@@ -20,14 +20,14 @@ import phys_glottis as G
 import mu_pool as M
 
 FS = G.FS_INT; CD = 16; FC = FS // CD; CH = FS // 100           # 10 ms control chunks
-X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.6
+X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.5
 # posture mode (default): vocal-process gap, strain and posterior opening from the five-muscle posture model
 # (posture.py), glottis in slices with the fold's half-sine mode (phys_glottis._slices). Adduction setting
 # modal (LCA/IA .5, TA .2): source slope ~ -12 dB/oct (Fant) and closure transients inside the VocalSet range
 # (high-band 2 ms crest p99/median 3.75 vs 2.3-5.2). Chest (LCA/IA .6, TA .4; contact quotient 0.43, M1-like)
 # fits the static spectral envelope best but its closures are too impulsive (crest 6.0) and it destabilises
 # in performance - open problem: long contact without snap (see engine-architecture S3b).
-POSTURE = dict(LCA=0.6, IA=0.6, PCA=0.0, TA=0.2)
+POSTURE = dict(LCA=0.5, IA=0.5, PCA=0.0, TA=0.2)
 # S2h: fold firmness follows breath pressure. Real voices hold mean glottal flow near-constant, ~100-200 mL/s
 # (Zhang 2015, JASA 137:898, target 160 mL/s; Holmberg et al. 1988; Isshiki 1964), by tightening approximation
 # and stiffening as subglottal pressure rises. A fixed TA 0.2 gave 378 mL/s at 7 cmH2O; a fixed firm TA 0.4
@@ -35,7 +35,12 @@ POSTURE = dict(LCA=0.6, IA=0.6, PCA=0.0, TA=0.2)
 # s2_suite calibration grid (LCA/IA 0.6, CT 0.05/0.3/0.55, out/cal_*.json): the TA holding the mask-filtered
 # mean flow in 120-200 mL/s without leaving the oscillating range (at 10 cmH2O ~230 mL/s, inside the
 # 60-340 normal range; more needs lengthwise stiffening, Zhang 2015). LCA/IA 0.6: LCA 0.5 has dead pockets.
-TA_SCHED_P = (3.5, 7.0, 10.0); TA_SCHED = (0.12, 0.20, 0.30)
+TA_SCHED_P = (3.5, 7.0, 10.0); TA_SCHED = (0.12, 0.27, 0.33)
+# S2k: back to LCA/IA 0.5. At 0.6 the posterior gap closed (chink 0.0071 -> 0.0006 cm^2), every closure became
+# a total shut-off and the radiated 4-13 kHz rose ~10 dB (user: "kazoo" at 5.2-6.6 and ~12 kHz; VocalSet
+# male /a/: 17-26 dB less there). LCA 0.5 had dead pockets only with the old hard collision; with COLK it
+# oscillates over CT 0-0.7, TA 0.12-0.3, P 3.5-10 (out of s2_suite grid, S2k). Schedule re-fitted for
+# mean flow ~100-200 mL/s at 7 cmH2O.
 # S2j: collision stiffness scaled to measured contact pressure. The IF72 / Story & Titze collision spring
 # 3k (pen + 500 pen^3) gave peak mid-fold contact pressure 8-26 x Psub (3-25 kPa); excised human larynges
 # give 0.51-0.88 x Psub (Mehta et al., as cited by Lebacq et al.), live humans ~0.4-3.2 kPa (Hess et al. 1998;
@@ -80,7 +85,7 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
 # engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
-ENGINE_TAG = '_dcfric_colk0.03'
+ENGINE_TAG = '_dcfric_colk0.03_lca.5'
 
 
 def smooth_steps(x, width):
