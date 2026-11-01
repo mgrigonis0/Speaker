@@ -946,3 +946,15 @@ Targets: singers' NAQ soft 0.154 / loud 0.103, −0.0053 per dB (S2w); VocalSet 
 | 0.44, 10 | −5, 3, 3, −5, 2 | 5.25 / 6.3 | 70 ms | 10 … 15.3 |
 
 Tuning better (all notes within ±12 cents), close vowels off the pressure cap at the default effort. Snap p99 improves (7.0 → 5.9 at 5.7, 9.1 → 5.3 at 10) but still above ≤ 5.2, and one isolated click at the default effort (max 23 at 0.45, 17 at 0.44; not yet located). Not adopted yet: waiting for the listening check.
+
+### S2y (2026-11-02): the "throat crackle" with adduction 0.45, and where the remaining odd timbre is
+
+**User (listening A/B, s2x):** 0.45 sounds better than 0.5, but a throat crackle appeared and the sound is still a bit weird.
+
+**Crackle = sporadic single-cycle pops at note changes**, not a steady roughness: per held note jitter 0.20–0.37 %, shimmer 0.6–3.2 %, HNR 27–37 dB (Praat, middle 60 %), the same as 0.5. In `s2x_0.45_mid` the largest event is one cycle at 2.5× its neighbours' amplitude 44 ms after /e/ → /i/ (>6 kHz level 23× median), with no period change; a 60 ms burst around /i/ → /o/ (2.9 s) is in both 0.5 and 0.45.
+- Not contact onset: slow 4 → 9 cmH₂O ramps on /a/ and /i/ at 0.5 and 0.45 give no pops and regular contact from 4.3 cmH₂O (`prototype/s2y_contact_onset.py` → `renders/s2y_contact_onset.json`).
+- Not the pitch-reflex reset at note starts (correction only −0.002 … −0.003).
+- Context-dependent: a shorter /a e i/ phrase (`prototype/s2y_pop_probe.py`) has no pop at /e/ → /i/ but a 60 ms burst at the phrase release.
+- Seen at note starts: the CT command steps by ~0.01 within one 10 ms chunk (per-note pitch-pressure compensation coefficients switch at the boundary), while pressure, vowel and adduction also move. Suspect, not yet proven.
+
+**Remaining odd timbre (/a/, middle of note 1, vs 9 VocalSet singers' low-note /a/, bands re 80–1000 Hz):** 1–2 kHz **+11 dB** (engine +0.8 vs singers −10.4, IQR −13.9…−6.3), 2–3.5 kHz −4 dB (less singer's-formant ring), 6.6–8 kHz −5, 8–13 kHz **+4** (the known 1D-tract fizz, S5), 13–16 kHz −5. The largest difference is in the F2 region of /a/: a tract (vowel shape / formant bandwidth, S1) matter, not the folds.

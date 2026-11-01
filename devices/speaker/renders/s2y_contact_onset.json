@@ -1,0 +1,30 @@
+{
+ "aa_0.5": {
+  "pops": [],
+  "contact_regular_from_cmH2O": 4.28,
+  "cycles": 281,
+  "cycles_without_contact": 0,
+  "contact_switches": 0
+ },
+ "aa_0.45": {
+  "pops": [],
+  "contact_regular_from_cmH2O": 4.29,
+  "cycles": 271,
+  "cycles_without_contact": 0,
+  "contact_switches": 0
+ },
+ "ii_0.5": {
+  "pops": [],
+  "contact_regular_from_cmH2O": 4.27,
+  "cycles": 298,
+  "cycles_without_contact": 0,
+  "contact_switches": 0
+ },
+ "ii_0.45": {
+  "pops": [],
+  "contact_regular_from_cmH2O": 4.27,
+  "cycles": 288,
+  "cycles_without_contact": 0,
+  "contact_switches": 0
+ }
+}
