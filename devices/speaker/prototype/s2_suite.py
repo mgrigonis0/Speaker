@@ -69,13 +69,13 @@ def prm_for(n, ct=0.3, post=POST):
     return prm, s['ach']
 
 
-def sim(Pl, ct=0.3, post=POST, a=None, colk=1.0):
+def sim(Pl, ct=0.3, post=POST, a=None, colk=1.0, tri=2.0):
     a = (arr, keys) if a is None else a
     n = len(Pl); prm, ach = prm_for(n, ct, post)
     A = a[0]
     r = G.simulate_bcm(A['A'], A['dx'], A['wall'], A['S'], A['wm'], A['wr'], A['wk'], A['bl'], A['br'], A['bt'],
                        A['bA'], A['blen'], n, a[1]['glottis_b'], np.asarray(Pl, float), prm, CD, np.full(n, ach),
-                       colk, 1.0, 2.0, 1, DCFIX)
+                       colk, 1.0, tri, 1, DCFIX)
     return r, ach
 
 

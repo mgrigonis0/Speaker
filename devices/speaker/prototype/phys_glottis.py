@@ -374,6 +374,12 @@ def _titze_forces(psg, pe, xi1, xi2, Ae, zn, L, T, delta):
 # steady pipe friction - Poiseuille 8 pi mu dx / A^2, or the Blasius turbulent law (Darcy f = 0.316 Re^-0.25)
 # when that is larger.
 DC_FC = 5.0         # Hz; quasi-steady below this (the mean flow follows breath and posture, > 50 ms)
+# Boundary-layer friction grows with sqrt(frequency); the S1 value is fixed at VISC_F = 1 kHz. Above HF_FC[0]
+# each branch's flow is split into bands by one-pole low-passes at HF_FC; band b gets the friction for its
+# own centre frequency, HF_MULT = sqrt(f_b / VISC_F) (f_b ~2.5, 5.7, 11 kHz). Below 1.5 kHz (F1, F2: the
+# S1-validated bandwidths) nothing changes. S2l: the fixed 1 kHz value left 4-13 kHz resonances too sharp.
+HF_FC = (1500.0, 4000.0, 8000.0)
+HF_MULT = (1.58, 2.38, 3.32)
 
 
 @njit(cache=True)
@@ -436,6 +442,122 @@ def _eom(y, f1, f2, pr):
     d[4] = (f2 - b2 * (y[4] - y[5]) - s2 - kc * (y[1] - y[0])) / m2
     d[5] = (s1 + s2 + b1 * (y[3] - y[5]) + b2 * (y[4] - y[5]) - K * y[2] - bB * y[5]) / M
     return d
+
+
+
+# ====================================================================== sectioned fold (tri = 4)
+# S2l: each fold is NSLICE sections along its length, each with its own lower/upper cover and body masses,
+# coupled along the length by the fold's tension (a finite-difference string, clamped at the anterior
+# commissure and the vocal process). The tension is the same published fibre stress that ts_rules turns into
+# the pi^2 string-stiffness term: k_total = k_shear + pi^2 T_tension / L, so T_tension = (k - k_shear) L / pi^2.
+# With per-length mass and shear stiffness this reproduces the lumped model's first-mode frequency
+# (Titze & Story 2002 eqs. 25, 44-50), but the shape is free: contact stops only the sections that touch.
+# Per section: Titze (2002) pressures for its own areas, collision 3 k (pen + 500 pen^3) on its own
+# penetration (IF72 / Story & Titze 1995, scaled by colk), contact damping +1 critical ratio while in contact.
+# Dynamic strain from the actual shape: elongation (1/L) int 1/2 (dx/dz)^2 dz.
+
+
+@njit(cache=True)
+def _ms_lap(x, k, n):
+    """second difference along the fold with clamped ends half a section beyond the outer centres"""
+    xl = x[k - 1] if k > 0 else -x[k]
+    xr = x[k + 1] if k < n - 1 else -x[k]
+    return xl - 2.0 * x[k] + xr
+
+
+@njit(cache=True)
+def _ms_deriv(y, f1, f2, c, x01, x02, colk):
+    """y: [x1(N), x2(N), xb(N), v1(N), v2(N), vb(N)]; c: per-section constants"""
+    n = f1.shape[0]
+    m1, m2, mb, k1l, k2l, kbl, kcs, b1, b2, bb, k1f, k2f, T1, T2, Tb, dz = (c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7],
+                                                                         c[8], c[9], c[10], c[11], c[12], c[13], c[14], c[15])
+    L = dz * n
+    x1 = y[0:n]; x2 = y[n:2 * n]; xb = y[2 * n:3 * n]
+    v1 = y[3 * n:4 * n]; v2 = y[4 * n:5 * n]; vb = y[5 * n:6 * n]
+    d = np.empty(6 * n)
+    d[0:3 * n] = y[3 * n:6 * n]
+    # cover tension acts on the cover's displacement relative to the body (the Titze & Story cover spring
+    # k1 = k_shear + pi^2 tension term couples cover to body), the body's own tension on its displacement
+    Dl = x1 - xb; Du = x2 - xb
+    for k in range(n):
+        z = (k + 0.5) * dz; r = 1.0 - z / L
+        D1 = Dl[k]; D2 = Du[k]
+        s1 = k1l * D1 - T1 * _ms_lap(Dl, k, n) / dz + k1f * ETA_K * D1 * D1 * D1
+        s2 = k2l * D2 - T2 * _ms_lap(Du, k, n) / dz + k2f * ETA_K * D2 * D2 * D2
+        g1 = 0.0; g2 = 0.0
+        gb = Tb * _ms_lap(xb, k, n) / dz
+        bb1 = b1; bb2 = b2
+        F1 = f1[k]; F2 = f2[k]
+        xi1 = x01 * r + x1[k]; xi2 = x02 * r + x2[k]
+        if colk > 0.0:
+            if xi1 < 0.0:
+                p = -xi1; F1 += colk * 3.0 * k1f * (p + ETA_H * p * p * p); bb1 += 2.0 * np.sqrt(m1 * k1f)
+            if xi2 < 0.0:
+                p = -xi2; F2 += colk * 3.0 * k2f * (p + ETA_H * p * p * p); bb2 += 2.0 * np.sqrt(m2 * k2f)
+        cpl = kcs * (x1[k] - x2[k])
+        d[3 * n + k] = (F1 - bb1 * (v1[k] - vb[k]) - s1 - cpl + g1) / m1
+        d[4 * n + k] = (F2 - bb2 * (v2[k] - vb[k]) - s2 + cpl + g2) / m2
+        d[5 * n + k] = (s1 + s2 + bb1 * (v1[k] - vb[k]) + bb2 * (v2[k] - vb[k]) - kbl * xb[k] - bb * vb[k] + gb) / mb
+    return d
+
+
+@njit(cache=True)
+def _ms_area(y, x01, x02, L):
+    n = NSLICE; dz = L / n
+    ga = 0.0; c1 = 0.0; c2 = 0.0
+    for k in range(n):
+        r = 1.0 - (k + 0.5) / n
+        xi1 = x01 * r + y[k]; xi2 = x02 * r + y[n + k]
+        ga += max(0.0, min(2.0 * dz * xi1, 2.0 * dz * xi2))
+        if xi1 < 0.0:
+            c1 += 1.0
+        if xi2 < 0.0:
+            c2 += 1.0
+    return ga, c1 / n, c2 / n
+
+
+@njit(cache=True)
+def _ms_step(y, psg, pe, pr, Ae, colk, dyn, dt):
+    """one RK4 step of the sectioned fold; pressure forces held over the step"""
+    n = NSLICE
+    L = pr[10]; T = pr[11]; zn = pr[12]; x01 = pr[13]; x02 = pr[14]; a = pr[21]
+    dz = L / n
+    ksh = pr[19]; kshb = pr[20]
+    kk = pr[3] + pr[4]; Kt = pr[5]
+    if dyn > 0.0:
+        ec = 0.0; eb = 0.0
+        for k in range(n + 1):
+            wl = ((1 - a) * y[k - 1] + a * y[n + k - 1]) if k > 0 else 0.0
+            wr = ((1 - a) * y[k] + a * y[n + k]) if k < n else 0.0
+            bl_ = y[2 * n + k - 1] if k > 0 else 0.0
+            br_ = y[2 * n + k] if k < n else 0.0
+            h = dz if (k > 0 and k < n) else 0.5 * dz
+            ec += 0.5 * ((wr - wl) / h) ** 2 * h
+            eb += 0.5 * ((br_ - bl_) / h) ** 2 * h
+        ec = pr[15] + dyn * ec / L; eb = pr[15] + dyn * eb / L
+        sgc, _ = _fibre_stress(ec, pr[18], pr[16], pr[17])
+        _, sgb = _fibre_stress(eb, pr[18], pr[16], pr[17])
+        kk = ksh + 9.8696 * sgc * (pr[16] / L) * T
+        Kt = kshb + 9.8696 * sgb * pr[17] * T / L
+    Tt = max(0.0, kk - ksh) * L / 9.8696; Tbt = max(0.0, Kt - kshb) * L / 9.8696
+    f = dz / L
+    c = np.empty(16)
+    c[0] = pr[0] * f; c[1] = pr[1] * f; c[2] = pr[2] * f
+    c[3] = ksh * a * f; c[4] = ksh * (1 - a) * f; c[5] = kshb * f; c[6] = pr[6] * f
+    c[7] = pr[7] * f; c[8] = pr[8] * f; c[9] = pr[9] * f
+    c[10] = kk * a * f; c[11] = kk * (1 - a) * f
+    c[12] = Tt * a; c[13] = Tt * (1 - a); c[14] = Tbt; c[15] = dz
+    f1 = np.empty(n); f2 = np.empty(n)
+    for k in range(n):
+        r = 1.0 - (k + 0.5) / n
+        xi1 = x01 * r + y[k]; xi2 = x02 * r + y[n + k]
+        a1_, a2_, _, _ = _titze_forces(psg, pe, xi1, xi2, Ae, zn, dz, T, 1e-9)
+        f1[k] = a1_; f2[k] = a2_
+    k1v = dt * _ms_deriv(y, f1, f2, c, x01, x02, colk)
+    k2v = dt * _ms_deriv(y + 0.5 * k1v, f1, f2, c, x01, x02, colk)
+    k3v = dt * _ms_deriv(y + 0.5 * k2v, f1, f2, c, x01, x02, colk)
+    k4v = dt * _ms_deriv(y + k3v, f1, f2, c, x01, x02, colk)
+    return y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
 
 
 
@@ -531,7 +653,7 @@ def _tb_deriv(y, Fu_p, Fl_p, pr, xdu, xdl):
 
 
 @njit(cache=True)
-def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk=1.0, dyn=1.0, tri=0.0, rec_every=1, dcfix=1.0):
+def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk=1.0, dyn=1.0, tri=0.0, rec_every=1, dcfix=1.0, hffix=1.0):
     """S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
     Returns out, Ug, Ag, Psub, x1, x2 (absolute half-widths, cm)."""
     dt = 1.0 / FS_INT
@@ -560,18 +682,26 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     nrec = n // rec_every
     out = np.zeros(n); Ugr = np.zeros(nrec); Agr = np.zeros(nrec); Psr = np.zeros(nrec)
     x1r = np.zeros(nrec); x2r = np.zeros(nrec)
-    y = np.zeros(6)
+    y = np.zeros(6 * NSLICE)
     Uf = 0.0; Uc = 0.0
     delta = 1e-7
-    Ulp = np.zeros(1)
+    Ulp = np.zeros(1); hfst = np.zeros(1)
     ulp_ok = Ulp.shape[0] == nb
     Ul = Ulp if ulp_ok else np.zeros(nb)
     Rd = np.zeros(nb)
     alp = 1.0 - np.exp(-2.0 * np.pi * DC_FC * dt)
+    hf_ok = hfst.shape[0] == 3 * nb + 3 * ns
+    Hs = hfst if hf_ok else np.zeros(3 * nb + 3 * ns)
+    hp0 = 3 * nb                                     # pressure band states start here
+    ah0 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[0] * dt); ah1 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[1] * dt)
+    ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt)
     for t in range(n):
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
-        if tri >= 3.0:
+        if tri >= 4.0:
+            ga_s, al1, al2 = _ms_area(y, pr[13], pr[14], L)
+            xi1 = ga_s / (2 * L); xi2 = xi1; pn1 = 0.0; pn2 = 0.0
+        elif tri >= 3.0:
             xdl = 0.5 * pr[13]; xdu = 0.5 * pr[14]
             _fu, _fl, ga_s = _tb_pressure(0.5 * pr[14] + y[1], 0.5 * pr[13] + y[0], xdu, xdl, L, T - zn, zn, P[gsub], P[gsup])
             xi1 = ga_s / (2 * L); xi2 = xi1; al1 = 0.0; al2 = 0.0; pn1 = 0.0; pn2 = 0.0
@@ -609,10 +739,14 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
                 drive = P[l] - (Pl[t] if bt[b] == 4 else 0.0)
                 if dcfix > 0.0:
                     drive -= (Rd[b] - Rb[b]) * Ul[b]
+                if hffix > 0.0:
+                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
+                    drive -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (old - h2))
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
+                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
                 Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
                 ULr[b] += dt * Prad / Lr[b]
                 if bt[b] == 1:
@@ -643,10 +777,17 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
                     dP -= (Rd[b] - Rb[b]) * Ul[b]
+                if hffix > 0.0:
+                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
+                    dP -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (U[b] - h2))
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
+                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
-        if dyn > 0.0:
+        if tri >= 4.0:
+            y[:] = _ms_step(y, P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
+            _g, al1, al2 = _ms_area(y, pr[13], pr[14], L)
+        if dyn > 0.0 and tri < 4.0:
             # dynamic strain: a fold displaced sideways in its first string mode (half-sine along its
             # length) is longer by pi^2 w^2 / (4 L): eps_dyn = pi^2/4 (w/L)^2, for the cover (nodal-point
             # displacement) and the body. The published stress-strain curves then give the tension of the
@@ -661,14 +802,15 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             kk = pr[19] + 9.8696 * sgc * (pr[16] / L) * T
             pr[3] = kk * aa; pr[4] = kk * (1 - aa)
             pr[5] = pr[20] + 9.8696 * sgb * pr[17] * T / L
-        if tri >= 3.0:
+        if tri >= 3.0 and tri < 4.0:
             xdl = 0.5 * pr[13]; xdu = 0.5 * pr[14]
             Fu_p, Fl_p, _am = _tb_pressure(0.5 * pr[14] + y[1], 0.5 * pr[13] + y[0], xdu, xdl, L, T - zn, zn, P[gsub], P[gsup])
-            k1v = dt * _tb_deriv(y, Fu_p, Fl_p, pr, xdu, xdl)
-            k2v = dt * _tb_deriv(y + 0.5 * k1v, Fu_p, Fl_p, pr, xdu, xdl)
-            k3v = dt * _tb_deriv(y + 0.5 * k2v, Fu_p, Fl_p, pr, xdu, xdl)
-            k4v = dt * _tb_deriv(y + k3v, Fu_p, Fl_p, pr, xdu, xdl)
-            y[:] = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+            y6 = y[:6].copy()
+            k1v = dt * _tb_deriv(y6, Fu_p, Fl_p, pr, xdu, xdl)
+            k2v = dt * _tb_deriv(y6 + 0.5 * k1v, Fu_p, Fl_p, pr, xdu, xdl)
+            k3v = dt * _tb_deriv(y6 + 0.5 * k2v, Fu_p, Fl_p, pr, xdu, xdl)
+            k4v = dt * _tb_deriv(y6 + k3v, Fu_p, Fl_p, pr, xdu, xdl)
+            y[:6] = y6 + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
             al1 = min(1.0, max(0.0, -(0.5 * pr[13] + y[0]) / max(xdl, 1e-9))) if xdl > 1e-9 else (1.0 if 0.5 * pr[13] + y[0] < 0 else 0.0)
             al2 = min(1.0, max(0.0, -(0.5 * pr[14] + y[1]) / max(xdu, 1e-9))) if xdu > 1e-9 else (1.0 if 0.5 * pr[14] + y[1] < 0 else 0.0)
         if tri < 3.0:
@@ -694,11 +836,12 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             if cz1 > 0.0 or cz2 > 0.0:
                 pr = pr.copy()
                 pr[7] += cz1 * 2.0 * np.sqrt(pr[0] * pr[3]); pr[8] += cz2 * 2.0 * np.sqrt(pr[1] * pr[4])
-            k1v = dt * _eom(y, f1, f2, pr)
-            k2v = dt * _eom(y + 0.5 * k1v, f1, f2, pr)
-            k3v = dt * _eom(y + 0.5 * k2v, f1, f2, pr)
-            k4v = dt * _eom(y + k3v, f1, f2, pr)
-            y = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+            y6 = y[:6].copy()
+            k1v = dt * _eom(y6, f1, f2, pr)
+            k2v = dt * _eom(y6 + 0.5 * k1v, f1, f2, pr)
+            k3v = dt * _eom(y6 + 0.5 * k2v, f1, f2, pr)
+            k4v = dt * _eom(y6 + k3v, f1, f2, pr)
+            y[:6] = y6 + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
         for s in range(ns):
             if wall[s]:
                 k1w = Lw[s] / dt + Rw[s] / 2.0
@@ -710,8 +853,18 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             net[bl[b]] -= U[b]
             if br[b] >= 0:
                 net[br[b]] += U[b]
+        if hffix > 0.0:
+            # thermal (heat-conduction) loss also grows with sqrt(f): same bands on each section's pressure
+            for s in range(ns):
+                j = hp0 + 3 * s
+                q0 = Hs[j]; q1 = Hs[j + 1]; q2 = Hs[j + 2]
+                net[s] -= Gt[s] * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (P[s] - q2))
         for s in range(ns):
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
+        if hffix > 0.0:
+            for s in range(ns):
+                j = hp0 + 3 * s
+                Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2])
         if t % rec_every == 0:
             i = t // rec_every
             if i < nrec:
@@ -725,7 +878,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 
 @njit(cache=True)
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
-                       P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0):
+                       P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0):
     """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
     left updated, so a render can run in chunks with a controller between them (rec_every = 1).
     S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
@@ -766,6 +919,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     Ul = Ulp if ulp_ok else np.zeros(nb)
     Rd = np.zeros(nb)
     alp = 1.0 - np.exp(-2.0 * np.pi * DC_FC * dt)
+    hf_ok = hfst.shape[0] == 3 * nb + 3 * ns
+    Hs = hfst if hf_ok else np.zeros(3 * nb + 3 * ns)
+    hp0 = 3 * nb                                     # pressure band states start here
+    ah0 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[0] * dt); ah1 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[1] * dt)
+    ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt)
     for t in range(n):
         if moving:
             fr = (t + 1.0) / n
@@ -788,7 +946,10 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
-        if tri >= 3.0:
+        if tri >= 4.0:
+            ga_s, al1, al2 = _ms_area(y, pr[13], pr[14], L)
+            xi1 = ga_s / (2 * L); xi2 = xi1; pn1 = 0.0; pn2 = 0.0
+        elif tri >= 3.0:
             xdl = 0.5 * pr[13]; xdu = 0.5 * pr[14]
             _fu, _fl, ga_s = _tb_pressure(0.5 * pr[14] + y[1], 0.5 * pr[13] + y[0], xdu, xdl, L, T - zn, zn, P[gsub], P[gsup])
             xi1 = ga_s / (2 * L); xi2 = xi1; al1 = 0.0; al2 = 0.0; pn1 = 0.0; pn2 = 0.0
@@ -826,10 +987,14 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 drive = P[l] - (Pl[t] if bt[b] == 4 else 0.0)
                 if dcfix > 0.0:
                     drive -= (Rd[b] - Rb[b]) * Ul[b]
+                if hffix > 0.0:
+                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
+                    drive -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (old - h2))
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
+                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
                 Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
                 ULr[b] += dt * Prad / Lr[b]
                 if bt[b] == 1:
@@ -867,10 +1032,17 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
                     dP -= (Rd[b] - Rb[b]) * Ul[b]
+                if hffix > 0.0:
+                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
+                    dP -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (U[b] - h2))
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
+                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
-        if dyn > 0.0:
+        if tri >= 4.0:
+            y[:] = _ms_step(y, P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
+            _g, al1, al2 = _ms_area(y, pr[13], pr[14], L)
+        if dyn > 0.0 and tri < 4.0:
             # dynamic strain: a fold displaced sideways in its first string mode (half-sine along its
             # length) is longer by pi^2 w^2 / (4 L): eps_dyn = pi^2/4 (w/L)^2, for the cover (nodal-point
             # displacement) and the body. The published stress-strain curves then give the tension of the
@@ -885,14 +1057,15 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             kk = pr[19] + 9.8696 * sgc * (pr[16] / L) * T
             pr[3] = kk * aa; pr[4] = kk * (1 - aa)
             pr[5] = pr[20] + 9.8696 * sgb * pr[17] * T / L
-        if tri >= 3.0:
+        if tri >= 3.0 and tri < 4.0:
             xdl = 0.5 * pr[13]; xdu = 0.5 * pr[14]
             Fu_p, Fl_p, _am = _tb_pressure(0.5 * pr[14] + y[1], 0.5 * pr[13] + y[0], xdu, xdl, L, T - zn, zn, P[gsub], P[gsup])
-            k1v = dt * _tb_deriv(y, Fu_p, Fl_p, pr, xdu, xdl)
-            k2v = dt * _tb_deriv(y + 0.5 * k1v, Fu_p, Fl_p, pr, xdu, xdl)
-            k3v = dt * _tb_deriv(y + 0.5 * k2v, Fu_p, Fl_p, pr, xdu, xdl)
-            k4v = dt * _tb_deriv(y + k3v, Fu_p, Fl_p, pr, xdu, xdl)
-            y[:] = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+            y6 = y[:6].copy()
+            k1v = dt * _tb_deriv(y6, Fu_p, Fl_p, pr, xdu, xdl)
+            k2v = dt * _tb_deriv(y6 + 0.5 * k1v, Fu_p, Fl_p, pr, xdu, xdl)
+            k3v = dt * _tb_deriv(y6 + 0.5 * k2v, Fu_p, Fl_p, pr, xdu, xdl)
+            k4v = dt * _tb_deriv(y6 + k3v, Fu_p, Fl_p, pr, xdu, xdl)
+            y[:6] = y6 + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
             al1 = min(1.0, max(0.0, -(0.5 * pr[13] + y[0]) / max(xdl, 1e-9))) if xdl > 1e-9 else (1.0 if 0.5 * pr[13] + y[0] < 0 else 0.0)
             al2 = min(1.0, max(0.0, -(0.5 * pr[14] + y[1]) / max(xdu, 1e-9))) if xdu > 1e-9 else (1.0 if 0.5 * pr[14] + y[1] < 0 else 0.0)
         if tri < 3.0:
@@ -918,11 +1091,12 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             if cz1 > 0.0 or cz2 > 0.0:
                 pr = pr.copy()
                 pr[7] += cz1 * 2.0 * np.sqrt(pr[0] * pr[3]); pr[8] += cz2 * 2.0 * np.sqrt(pr[1] * pr[4])
-            k1v = dt * _eom(y, f1, f2, pr)
-            k2v = dt * _eom(y + 0.5 * k1v, f1, f2, pr)
-            k3v = dt * _eom(y + 0.5 * k2v, f1, f2, pr)
-            k4v = dt * _eom(y + k3v, f1, f2, pr)
-            y[:] = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+            y6 = y[:6].copy()
+            k1v = dt * _eom(y6, f1, f2, pr)
+            k2v = dt * _eom(y6 + 0.5 * k1v, f1, f2, pr)
+            k3v = dt * _eom(y6 + 0.5 * k2v, f1, f2, pr)
+            k4v = dt * _eom(y6 + k3v, f1, f2, pr)
+            y[:6] = y6 + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
         for s in range(ns):
             if wall[s]:
                 k1w = Lw[s] / dt + Rw[s] / 2.0
@@ -936,8 +1110,18 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             net[bl[b]] -= U[b]
             if br[b] >= 0:
                 net[br[b]] += U[b]
+        if hffix > 0.0:
+            # thermal (heat-conduction) loss also grows with sqrt(f): same bands on each section's pressure
+            for s in range(ns):
+                j = hp0 + 3 * s
+                q0 = Hs[j]; q1 = Hs[j + 1]; q2 = Hs[j + 2]
+                net[s] -= Gt[s] * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (P[s] - q2))
         for s in range(ns):
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
+        if hffix > 0.0:
+            for s in range(ns):
+                j = hp0 + 3 * s
+                Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2])
         if t % rec_every == 0:
             i = t // rec_every
             if i < nrec:
@@ -950,7 +1134,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     return out, Ugr, Agr, Psr, x1r, x2r
 
 
-def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, ata_shape=None, x0=None, ach=0.0, cdec=16, colk=1.0, dyn=1.0, tri=0.0, rec_every=1, dcfix=1.0):
+def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, ata_shape=None, x0=None, ach=0.0, cdec=16, colk=1.0, dyn=1.0, tri=0.0, rec_every=1, dcfix=1.0, hffix=1.0):
     n = int(dur * FS_INT); nc = n // cdec + 1
     f = lambda v, m: np.broadcast_to(np.asarray(v, float), (m,)).copy() if np.ndim(v) == 0 else np.asarray(v, float)
     def ctl(v):                       # scalars, per-sample arrays, or arrays already at the control rate
@@ -961,7 +1145,7 @@ def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, ata_shape=None, x0=No
     prm = ts_rules(ctl(act), ctl(ata), ctl(alc), x0, ata_shape=None if ata_shape is None else ctl(ata_shape))
     return simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                         arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
-                        f(Pl, n), prm, cdec, f(ach, n), colk, dyn, tri, rec_every, dcfix)
+                        f(Pl, n), prm, cdec, f(ach, n), colk, dyn, tri, rec_every, dcfix, hffix)
 
 
 def aspiration_source(n, seed=0, fs=FS_INT):

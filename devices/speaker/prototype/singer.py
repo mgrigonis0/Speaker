@@ -49,6 +49,10 @@ TA_SCHED_P = (3.5, 7.0, 10.0); TA_SCHED = (0.12, 0.27, 0.33)
 # S2i firmness schedule; with it, TA 0.2 already gives human flows at 7 cmH2O (mean 151-216, AC 450-594,
 # CQ ~0.4), so the schedule above only adds stiffening for loud voice (Zhang 2015) and relaxes soft voice.
 COLK = 0.03
+# S2l: sectioned fold (phys_glottis tri = 4): sections along the fold length with their own masses, coupled by
+# the fold tension, so contact is local and closure spreads along the fold (the one-shape fold, tri = 2,
+# could not pass contact pressure and the 4-13 kHz levels together). Same first-mode frequency as tri = 2.
+TRI = 4.0
 TA_GRID = (0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5)
 
 
@@ -85,7 +89,7 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
 # engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
-ENGINE_TAG = '_dcfric_colk0.03_lca.5'
+ENGINE_TAG = '_dcfric_colk0.03_lca.5_tri4_hf'
 
 
 def smooth_steps(x, width):
@@ -202,7 +206,7 @@ def pitch_map(P_cm=7.0, acts=np.linspace(0.0, 0.85, 18), cache=os.path.join(HERE
         out, Ug, Ag, Ps, x1, x2 = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
                                                  P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))),
-                                                 COLK, 1.0, 2.0 if USE_POSTURE else 1.0)
+                                                 COLK, 1.0, TRI if USE_POSTURE else 1.0)
         f0.append(f0_of(Ag[n // 2:]))
     data[key] = dict(act=list(map(float, acts)), f0=list(map(float, f0)))
     json.dump(data, open(cache, 'w'), indent=1)
@@ -225,7 +229,7 @@ def level_at(a_ct, P_cm, dur=0.4):
     out = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                          arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
                          P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), COLK, 1.0,
-                         2.0 if USE_POSTURE else 1.0)[0]
+                         TRI if USE_POSTURE else 1.0)[0]
     return 20 * np.log10(np.sqrt(np.mean(out[n // 2:] ** 2)) + 1e-12)
 
 
@@ -235,7 +239,7 @@ def f0_at(a_ct, P_cm, dur=0.4):
     Ag = G.simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                         arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
                         P_cm * G.CMH2O * np.minimum(1, np.arange(n) / 5000), prm, CD, np.full(n, float(np.median(ach))), COLK, 1.0,
-                        2.0 if USE_POSTURE else 1.0)[2]
+                        TRI if USE_POSTURE else 1.0)[2]
     return f0_of(Ag[n // 2:])
 
 
@@ -352,8 +356,9 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         ratio = dict(CT=rr['CT'] / max(0.05, float(np.median(ff))), TA=rr['TA'] / ta0, LCA=rr['LCA'] / ALC)
     else:
         ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
-    st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(6), np.zeros(2)]
+    st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(6 * G.NSLICE), np.zeros(2)]
     ulp = np.zeros(NB)                       # slow (mean) branch flows for the steady-flow friction
+    hfs = np.zeros(3 * NB + 3 * NS)          # band states of the sqrt(f) wall losses
     out = np.zeros(N); ug_hist = np.zeros(N)
     nf = G.aspiration_source(N, seed + 11) if aspiration else None
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
@@ -444,9 +449,9 @@ def sing(notes, P0=7.0, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 A_end = arr['A'].copy(); A_end[tract_sec] = a_next      # move smoothly across the chunk
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
-                                 Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, 2.0 if USE_POSTURE else 1.0, *st,
+                                 Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
-                                 Ulp=ulp, **({} if A_end is None else dict(A_end=A_end)))
+                                 Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         ugm[i] = float(np.mean(o[1])); tal[i] = ta_now
         w0 = max(0, s0 + CH - int(0.04 * FS))

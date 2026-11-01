@@ -705,3 +705,17 @@ Harmonic-vs-gap contrast is also ~2× VocalSet in these bands (harmonics too cle
 - Steady-tone radiated band levels (dB re 80–1000 Hz) did not predict the phrase renders; judge on renders with the harmonic-peak measure.
 
 **Proposed next (not built):** give each slice its own masses, coupled along the length by the fold's tension (a string of body-cover sections, so contact is local), keeping the published per-slice pressures, the posture and muscle rules, and the measured contact pressure. Pass: contact pressure 0.5–0.9 × Psub; 4–13 kHz bands within the VocalSet IQR (+3 dB); pitch floor ≤ ~110 Hz at 7 cmH₂O; contact quotient 0.4–0.6; flows in the human range; phrases in tune.
+
+### S2l (2026-11-01): sectioned fold and sqrt(f) wall losses
+
+**Sectioned fold** (`phys_glottis` `tri = 4`: `_ms_step`, `_ms_deriv`, `_ms_area`; singer `TRI = 4.0`): each fold is NSLICE = 12 sections along its length, each with lower/upper cover and body masses (per-length shares of the Titze & Story masses, shear springs, coupling and damping), coupled along the length by the fold's tension, T = (k − k_shear) L / π² from the same published fibre stresses (cover tension acts on cover-minus-body displacement, as the cover spring does in the body-cover model). Clamped at both ends. Per section: Titze 2002 pressures for its own areas, collision 3k(pen + 500 pen³)·colk on its own penetration, contact damping. Dynamic strain from the actual shape. Checks: lowest natural frequency 119.4 Hz vs 118.6 Hz for the lumped model (extra modes along the length at 222, 262 Hz); with the hard collision the voice matches tri = 2 (172 vs 173 Hz, same flows). ~10× faster than tri = 2.
+
+**sqrt(f) wall losses** (`HF_FC`, `HF_MULT`, `hffix`, state `hfst`): above 1.5 kHz each branch flow and each section pressure is split into bands (one-pole low-passes at 1.5 / 4 / 8 kHz); the viscous resistance and the thermal conductance of each band get √(f/1 kHz) = 1.58 / 2.38 / 3.32 ×. Below 1.5 kHz unchanged (S1 bandwidths). Effect 2–4 dB at 5–13 kHz in steady tones. (A crude test with the 1 kHz value replaced by 5 kHz everywhere gave far more, but also changes the validated low-frequency bandwidths.) The S1 simulator `phys_tract.simulate` does not have these bands.
+
+**Steady tone, CT 0.3, TA 0.2, 7 cmH₂O, soft contact (harmonic-peak bands re strongest harmonic):** 5.2–6.6 kHz −43.7 (tri 2: −40.5) → −46.3 with sqrt(f) losses (VocalSet −49.7, IQR −50.2…−42.2); 11–13 kHz −46.5 → −50.8 (−57.9); 4–5.2 kHz −26 → −28 (−44.3).
+
+**Phrase** (`renders/s2l_aa_plain.mp3`, `s2l_aa_vibthroat.mp3`): notes −5 / +2 / +1 cents, flows 195 / 162 / 240 mL/s, snap 4.37; bands 4–5.2 −26.5, 5.2–6.6 −40.4, 9–11 −33.3, 11–13 −35.6 (s2k: −22.7 / −38.1 / −29.4 / −30.2; s3g with hard contact: −37.0 / −49.9 / −47.3 / −50.3). The phrase runs firmer (TA 0.27–0.33) than the steady test; firmness adds high-band energy.
+
+**Tract contribution:** the S1 transfer function of the sung /a/ has piriform-made peaks at 4.13 kHz (+10 dB re F1) and 9.1–12.8 kHz (+16…+22 dB) between their zeros (3.58, 4.50, 10.8 kHz). A diagnostic phrase without the piriform sinuses: 9–13 kHz −6…−9 dB, but 3–9 kHz +8…+14 dB. Above ~5 kHz the 1D tube is outside its validity (S5).
+
+**Reading:** the broad 4–13 kHz excess is the closure: with soft, measured-pressure contact the sections still shut at full speed. With the hard contact the same tract gave VocalSet-like bands, so a smooth enough closure can pass through this tract. Next: measure the closing (collision) speed against published values and find what sets it.
