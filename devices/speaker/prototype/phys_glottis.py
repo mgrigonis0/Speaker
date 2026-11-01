@@ -36,6 +36,16 @@ import phys_tract as PT
 from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_F
 
 B_LUNG = 4
+
+# /a/ ("aa") area function from MRI, Story, Titze & Hoffman (1996, JASA 100:537), glottis -> lips,
+# 44 sections of 0.397 cm. Kept here because it carries the measured narrow epilarynx (0.2-0.5 cm^2 over
+# the first ~3 cm) that the old engine's fitted shapes lack; the epilarynx sets the glottal load
+# (Titze 2004) and is part of the S3 geometry.
+STORY96_AA = np.array([0.56, 0.46, 0.21, 0.27, 0.21, 0.33, 0.32, 0.38, 1.08, 1.08, 0.77, 0.62, 0.39, 0.29,
+                       0.22, 0.28, 0.30, 0.29, 0.30, 0.50, 0.90, 1.17, 1.25, 1.90, 2.38, 2.70, 2.86, 2.89,
+                       3.44, 4.35, 4.97, 5.68, 6.59, 6.31, 6.29, 6.05, 5.36, 4.82, 3.92, 4.10, 4.25, 4.27,
+                       4.67, 5.03])
+STORY96_LEN = 44 * 0.396825
 CMH2O = 980.665          # dyn/cm^2 per cm H2O
 
 
@@ -222,3 +232,237 @@ def to44(x):
     """176.4 kHz -> 44.1 kHz: windowed-sinc low-pass then decimate by 4"""
     h = np.sinc(np.arange(-64, 65) / 4.0) * np.blackman(129) / 4.0
     return np.convolve(x, h, mode='same')[::4]
+
+
+# ====================================================================== S2b: body-cover folds + muscle rules
+# Story & Titze (1995) three-mass body-cover model, controlled by Titze & Story (2002) muscle rules
+# (equation numbers below are theirs), driven by the Titze (2002, JASA 111:367, Appendix) intraglottal
+# pressure model. Constants as published (cross-checked against B. Story's LeTalker as repackaged in
+# pyLeTalker 0.1.0 - used as a reference for the numbers only, no code taken):
+#   G 0.2 (elongation gain), R 3.0 (CT/TA torque ratio), H 0.2 (adductory strain), sigma_am 1.05e6 dyn/cm^2
+#   (max active TA stress), mu_body = mu_cover = 5000 dyn/cm^2, tissue density 1.04 g/cm^3,
+#   L0 1.6, T0 0.3, Dmuscle0 0.4, Dligament0 0.2, Dcover0 0.2 cm (male); damping ratios 0.1/0.6/0.1.
+# Passive stress-strain (cover, ligament, muscle):  sigma = -sig0/eps1 (eps - eps1)
+#   + sig2 [exp(C (eps - eps2)) - 1 - C (eps - eps2)] for eps > eps2,
+#   eps1 -0.5 (all), eps2 -0.35/0/-0.05, sig0 5000/4000/10000, sig2 300000/13930/15000, C 4.4/17/6.5.
+# Prephonatory adduction and convergence rules (Titze & Story 2002 as reported by Avanzini & Maratea 2006):
+#   x02 = 0.25 L0 (1 - 2 aLC),  x01 = x02 + T (0.05 - 0.15 aTA). Can be overridden directly.
+TS = dict(G=0.2, R=3.0, H=0.2, sigam=1.05e6, mub=5000.0, muc=5000.0, rho=1.04,
+          L0=1.6, T0=0.3, Dmo=0.4, Dlo=0.2, Dco=0.2, zeta=(0.1, 0.6, 0.1))
+
+
+def _passive_stress(eps):
+    e1 = -0.5
+    out = []
+    for e2, s0, s2, Ce in ((-0.35, 5000.0, 300000.0, 4.4), (0.0, 4000.0, 13930.0, 17.0), (-0.05, 10000.0, 15000.0, 6.5)):
+        s = (-s0 / e1) * (eps - e1)
+        d = eps - e2
+        s = s + np.where(d > 0, s2 * (np.exp(Ce * d) - 1 - Ce * d), 0.0)
+        out.append(s)
+    return out                                  # cover (mucosa), ligament, passive muscle
+
+
+def ts_rules(act, ata, alc, x0=None, p=TS):
+    """muscle activations (arrays, 0..1) -> per-sample mechanical parameters of the three-mass model"""
+    act, ata, alc = (np.asarray(v, float) for v in (act, ata, alc))
+    eps = p['G'] * (p['R'] * act - ata) - p['H'] * alc                  # strain (55)
+    L = p['L0'] * (1 + eps)                                             # length
+    T = p['T0'] / (1 + 0.8 * eps)                                       # thickness (59)
+    zn = T * (1 + ata) / 3                                              # nodal point (58)
+    Db = (ata * p['Dmo'] + 0.5 * p['Dlo']) / (1 + 0.2 * eps)            # body depth (60)
+    Dc = (p['Dco'] + 0.5 * p['Dlo']) / (1 + 0.2 * eps)                  # cover depth (61)
+    smuc, slig, smus = _passive_stress(eps)
+    sigm = ata * p['sigam'] * np.maximum(0, 1 - 1.07 * (eps - 0.4) ** 2) + smus
+    sigb = (0.5 * slig * p['Dlo'] + sigm * p['Dmo']) / Db               # body fibre stress
+    sigc = (smuc * p['Dco'] + 0.5 * slig * p['Dlo']) / Dc               # cover fibre stress
+    area = L * T
+    m = p['rho'] * area * Dc                                            # (30)
+    ksh = 2 * p['muc'] * area / Dc                                      # (25)
+    a = zn / T; b = 1 - a
+    kk = ksh + np.pi ** 2 * sigc * (Dc / L) * T
+    k1 = kk * a; k2 = kk * b                                            # (44), (45)
+    K = 2 * p['mub'] * area / Db + np.pi ** 2 * sigb * Db * T / L       # body (49)
+    m1 = m * a; m2 = m * b; M = p['rho'] * area * Db                    # (47), (48), (50)
+    kappa = 0.5 * p['muc'] * L * Dc / T                                 # (29)
+    kc = (kappa / (1.0 / 3.0 - a * b) - ksh) * a * b                    # (46)
+    z = p['zeta']
+    b1 = 2 * z[0] * np.sqrt(m1 * k1); b2 = 2 * z[1] * np.sqrt(m2 * k2); bB = 2 * z[2] * np.sqrt(M * K)
+    if x0 is None:
+        x02 = 0.25 * p['L0'] * (1 - 2 * alc)
+        x01 = x02 + T * (0.05 - 0.15 * ata)
+    else:
+        x01 = np.broadcast_to(x0[0], eps.shape) * 1.0; x02 = np.broadcast_to(x0[1], eps.shape) * 1.0
+    cols = [m1, m2, M, k1, k2, K, kc, b1, b2, bB, L, T, zn, x01, x02, eps]
+    return np.stack([np.broadcast_to(c, eps.shape) for c in cols], -1).astype(float)
+
+
+@njit(cache=True)
+def _titze_forces(psg, pe, xi1, xi2, Ae, zn, L, T, delta):
+    """Titze 2002 appendix: forces on lower/upper cover masses (A14-A38), areas (A5, A6)"""
+    znot = zn / T
+    xin = (1 - znot) * xi1 + znot * xi2
+    tangent = (xi1 - xi2) / T
+    if abs(tangent) < 1e-12:
+        tangent = 1e-12
+    zd = min(T, max(0.0, -0.2 * xi1 / tangent))
+    zc = min(T, max(0.0, zn + xin / tangent))
+    a1 = max(delta, 2 * L * xi1); a2 = max(delta, 2 * L * xi2); an = max(delta, 2 * L * xin)
+    ad = min(a2, 1.2 * a1)
+    ke = 2 * ad / Ae * (1 - ad / Ae)
+    pkd = (psg - pe) / (1 - ke)
+    ph = 0.5 * (psg + pe)
+    if a1 > delta and a2 <= delta:
+        if zc >= zn:
+            f1 = L * zn * psg; f2 = L * ((zc - zn) * psg + (T - zc) * ph)
+        else:
+            f1 = L * (zc * psg + (zn - zc) * ph); f2 = L * (T - zn) * ph
+    elif a1 <= delta and a2 > delta:
+        if zc < zn:
+            f1 = L * (zc * ph + (zn - zc) * pe); f2 = L * (T - zn) * pe
+        else:
+            f1 = L * zn * ph; f2 = L * ((zc - zn) * ph + (T - zc) * pe)
+    elif a1 <= delta and a2 <= delta:
+        f1 = L * zn * ph; f2 = L * (T - zn) * ph
+    else:
+        if a1 < a2:
+            if zd <= zn:
+                f1 = L * (zn * psg - (zn - zd + (ad / a1) * zd) * pkd); f2 = L * (T - zn) * (psg - pkd)
+            else:
+                f1 = L * zn * (psg - (ad * ad / (an * a1)) * pkd)
+                f2 = L * ((T - zn) * psg - ((T - zd) + (ad / an) * (zd - zn)) * pkd)
+        else:
+            f1 = L * zn * (psg - (a2 * a2 / (an * a1)) * pkd); f2 = L * (T - zn) * (psg - (a2 / an) * pkd)
+    return f1, f2, a1, a2
+
+
+@njit(cache=True)
+def _eom(y, f1, f2, pr):
+    m1, m2, M, k1, k2, K, kc, b1, b2, bB = pr[0], pr[1], pr[2], pr[3], pr[4], pr[5], pr[6], pr[7], pr[8], pr[9]
+    d = np.empty(6)
+    d[0] = y[3]; d[1] = y[4]; d[2] = y[5]
+    d[3] = (f1 - b1 * (y[3] - y[5]) - k1 * (y[0] - y[2]) - kc * (y[0] - y[1])) / m1
+    d[4] = (f2 - b2 * (y[4] - y[5]) - k2 * (y[1] - y[2]) - kc * (y[1] - y[0])) / m2
+    d[5] = (k1 * (y[0] - y[2]) + k2 * (y[1] - y[2]) + b1 * (y[3] - y[5]) + b2 * (y[4] - y[5]) - K * y[2] - bB * y[5]) / M
+    return d
+
+
+@njit(cache=True)
+def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk=1.0, rec_every=1):
+    """S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
+    Returns out, Ug, Ag, Psub, x1, x2 (absolute half-widths, cm)."""
+    dt = 1.0 / FS_INT
+    ns = A.shape[0]; nb = bl.shape[0]
+    P = np.zeros(ns); U = np.zeros(nb); Uw = np.zeros(ns); Xw = np.zeros(ns); ULr = np.zeros(nb)
+    Cs = A * dx / (RHO * C * C)
+    Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+    Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_F * KAPPA / 2.0)
+    Lw = wm / (S * dx); Rw = wr / (S * dx); Cw = S * dx / wk
+    Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
+    for b in range(nb):
+        l = bl[b]; r = br[b]
+        if bt[b] == 1 or bt[b] == 4:
+            Lb[b] = RHO * 0.5 * dx[l] / A[l]; Rb[b] = 0.5 * Rv[l]
+            Rr[b] = 128.0 * RHO * C / (9.0 * np.pi * np.pi * A[l])
+            Lr[b] = 8.0 * RHO / (3.0 * np.pi * np.sqrt(np.pi * A[l]))
+        elif bt[b] == 2:
+            a = bA[b]
+            Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a + 0.5 * dx[r] / A[r])
+            Sp = 2.0 * np.sqrt(np.pi * a)
+            Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a * a) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+        else:
+            Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
+    gsub = bl[gb]; gsup = br[gb]
+    As = A[gsub]; Ae = A[gsup]
+    nrec = n // rec_every
+    out = np.zeros(n); Ugr = np.zeros(nrec); Agr = np.zeros(nrec); Psr = np.zeros(nrec)
+    x1r = np.zeros(nrec); x2r = np.zeros(nrec)
+    y = np.zeros(6)
+    Uf = 0.0; Uc = 0.0
+    delta = 1e-7
+    for t in range(n):
+        pr = prm[min(t // cdec, prm.shape[0] - 1)]
+        L = pr[10]; T = pr[11]; zn = pr[12]
+        xi1 = pr[13] + y[0]; xi2 = pr[14] + y[1]
+        ga = max(0.0, min(2 * L * xi1, 2 * L * xi2))
+        for b in range(nb):
+            l = bl[b]; r = br[b]
+            if bt[b] == 1 or bt[b] == 4:
+                old = U[b]
+                drive = P[l] - (Pl[t] if bt[b] == 4 else 0.0)
+                k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
+                k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
+                U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
+                Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
+                ULr[b] += dt * Prad / Lr[b]
+                if bt[b] == 1:
+                    out[t] += (U[b] - old) / dt
+            elif bt[b] == 3:
+                dP = P[l] - P[r]
+                if ga > delta:
+                    ke = 2.0 * (ga / Ae) * (1.0 - ga / Ae)
+                    K = 0.5 * RHO * ((1.0 - ke) / (ga * ga) - 1.0 / (As * As))
+                    Rvf = 12.0 * MU * T * L * L / (ga * ga * ga)
+                    Lf = RHO * T / ga + Lb[b]
+                    Uf = _orifice(Uf, dP, Lf, Rvf + Rb[b], max(K, 0.0), dt)
+                else:
+                    Uf = 0.0
+                ac = ach[t]
+                if ac > 1e-7:
+                    ke = 2.0 * (ac / Ae) * (1.0 - ac / Ae)
+                    K = 0.5 * RHO * ((1.0 - ke) / (ac * ac) - 1.0 / (As * As))
+                    Rvc = 12.0 * MU * 0.3 * 0.3 * 0.3 / (ac * ac * ac)
+                    Lc = RHO * 0.3 / ac + Lb[b]
+                    Uc = _orifice(Uc, dP, Lc, Rvc + Rb[b], max(K, 0.0), dt)
+                else:
+                    Uc = 0.0
+                U[b] = Uf + Uc
+            else:
+                k1b = Lb[b] / dt + Rb[b] / 2.0
+                k0b = Lb[b] / dt - Rb[b] / 2.0
+                U[b] = (U[b] * k0b + P[l] - P[r]) / k1b
+        # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
+        f1, f2, a1, a2 = _titze_forces(P[gsub], P[gsup], xi1, xi2, Ae, zn, L, T, delta)
+        # collision (Ishizaka & Flanagan 1972 convention, also used by Birkholz 2011): when a cover mass
+        # crosses the midline an extra spring of 3 k_i pushes back, and its damping ratio rises by 1.0
+        cz1 = 0.0; cz2 = 0.0
+        if colk > 0.0:
+            if xi1 < 0.0:
+                f1 += -colk * 3.0 * pr[3] * xi1; cz1 = 1.0
+            if xi2 < 0.0:
+                f2 += -colk * 3.0 * pr[4] * xi2; cz2 = 1.0
+        if cz1 > 0.0 or cz2 > 0.0:
+            pr = pr.copy()
+            pr[7] += cz1 * 2.0 * np.sqrt(pr[0] * pr[3]); pr[8] += cz2 * 2.0 * np.sqrt(pr[1] * pr[4])
+        k1v = dt * _eom(y, f1, f2, pr)
+        k2v = dt * _eom(y + 0.5 * k1v, f1, f2, pr)
+        k3v = dt * _eom(y + 0.5 * k2v, f1, f2, pr)
+        k4v = dt * _eom(y + k3v, f1, f2, pr)
+        y = y + (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
+        for s in range(ns):
+            if wall[s]:
+                k1w = Lw[s] / dt + Rw[s] / 2.0
+                k0w = Lw[s] / dt - Rw[s] / 2.0
+                Uw[s] = (Uw[s] * k0w + P[s] - Xw[s]) / k1w
+                Xw[s] += dt * Uw[s] / Cw[s]
+        net = -Uw.copy()
+        for b in range(nb):
+            net[bl[b]] -= U[b]
+            if br[b] >= 0:
+                net[br[b]] += U[b]
+        for s in range(ns):
+            P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
+        if t % rec_every == 0:
+            i = t // rec_every
+            if i < nrec:
+                Ugr[i] = U[gb]; Agr[i] = ga + ach[t]; Psr[i] = P[gsub]; x1r[i] = xi1; x2r[i] = xi2
+    return out, Ugr, Agr, Psr, x1r, x2r
+
+
+def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, x0=None, ach=0.0, cdec=16, colk=1.0, rec_every=1):
+    n = int(dur * FS_INT); nc = n // cdec + 1
+    f = lambda v, m: np.broadcast_to(np.asarray(v, float), (m,)).copy() if np.ndim(v) == 0 else np.asarray(v, float)
+    ctl = lambda v: f(v, nc) if np.ndim(v) == 0 else np.asarray(v, float)[::cdec][:nc]
+    prm = ts_rules(ctl(act), ctl(ata), ctl(alc), x0)
+    return simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
+                        arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
+                        f(Pl, n), prm, cdec, f(ach, n), colk, rec_every)

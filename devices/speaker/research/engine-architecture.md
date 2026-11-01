@@ -178,3 +178,41 @@ Code: `prototype/phys_glottis.py`, `prototype/s2_tests.py` → `renders/s2_tests
   - arXiv 2108.01115 (read): posture, Kelvin tissue model, five muscles.
 - IF72 nonlinear spring coefficients.
 - Holmberg 1988 flow tables.
+
+---
+
+## S2b status (2026-11-01): body-cover folds under muscle control
+
+Code: `phys_glottis.py` (`ts_rules`, `simulate_bcm`), `s2b_tests.py` → `renders/s2b_tests.json` (old fitted /a/) and `renders/s2b_tests_story96.json` (MRI /a/ of Story, Titze & Hoffman 1996). The S2a suite was also rerun on the MRI /a/: `renders/s2_tests_story96.json`.
+
+**Sources for the model:**
+- Story & Titze 1995: three masses, body + cover.
+- Titze & Story 2002: rules from CT/TA/LCA activation to strain, thickness, depth, nodal point, stresses (passive stress-strain curves of cover, ligament and muscle, plus active TA stress), masses, stiffnesses, coupling.
+- Titze 2002 appendix: intraglottal pressures with flow detachment and contact.
+- Constants checked against Story's LeTalker as repackaged in pyLeTalker 0.1.0. That package is GPL-2.0, so it was used for the published numbers only; no code was taken. Running it as a test oracle was blocked in this environment.
+- Collision: LeTalker has none. Added here with the IF72 convention: 3k spring, damping ratio +1 in contact.
+- Prephonatory adduction: the Avanzini-reported rule x02 = 0.25 L0 (1 − 2 aLC). The provenance of this rule is uncertain.
+
+**Finding 1 — epilarynx (new):** the narrow MRI epilarynx (0.2–0.5 cm² over ~3 cm) changes the glottal load a lot.
+- AC flow at 8 cmH₂O: 941 → 599 cm³/s (S2b) and 697 → 514 (S2a).
+- Onset pressure: ~5 cmH₂O in both models.
+- The old fitted shapes have 1.2 cm² there. The epilarynx belongs in the S3 geometry, but S2 must be tested on measured shapes.
+
+| Test (MRI /a/) | Target | S2a two-mass | S2b body-cover | Verdict |
+|---|---|---|---|---|
+| Onset / offset | ~3–5 / lower | 5.1 / 2.0 | 5.3 / 1.8 | edge of range |
+| F0 vs P_sub | +0.5–6 Hz/cmH₂O | −1.0 | −0.4 | **fail, both** |
+| Max area vs pressure | sublinear, ~0.1–0.3 cm² in speech | 0.14 → 0.61 (4–22 cmH₂O) | 0.19 → 0.87 | **fail: amplitude grows ~linearly** |
+| SPL per doubling P_sub | 8–9 dB of excess | 11.3 | 7.6 | definition-sensitive |
+| Brightness per dB | 0.75–0.99 | 0.63 | −0.15 | S2a near, S2b fail |
+| CT → F0 | rises | – | 125 → 153 → 184 → 299 Hz | pass |
+| TA → F0 | rises at low CT (Titze & Story) | – | 87 → 153; no phonation at aTA ≥ 0.4 | partial: operating range too small |
+| LCA | phonation over a wide range | – | only aLC ≈ 0.5 phonates | **fail**: adduction rule or missing contact physics |
+
+**Diagnosis:** two gaps remain.
+1. Tension does not depend on vibration amplitude. The published stress-strain curves are applied only to the static (posture) strain, not to the extra stretch of a fold that bows sideways, so larger swings don't raise stiffness and F0 can't rise with pressure. Titze 1989 explains the 2–6 Hz/cmH₂O rise through this kind of amplitude-dependent tension.
+2. The adduction and contact physics are too crude to give a wide LCA/TA operating range.
+
+**Next:**
+- Feed the dynamic strain of the bowing fold (geometric elongation ≈ (8/3)(x/L)²) into the same published stress-strain curves at every step.
+- Revisit adduction from posture (arXiv 2108.01115 arytenoid kinematics, already read).
