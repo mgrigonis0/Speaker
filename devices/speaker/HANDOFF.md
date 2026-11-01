@@ -109,7 +109,7 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
   - singer: adduction leads (`ADD_ONSET` 0.12 s), breath ramps through threshold (`ONSET` 0.45 s); pitch reflex held during the onset ramp. Pitch-map cache key carries `ENGINE_TAG`;
   - renders/s3g_aa.mp3, s3g_vowels.mp3, A/B s3g_onset_ab.mp3 (old vowels → new): onset −36 → −6 dB in 60–70 ms (was 30), all notes within 6 cents, snap aa 5.3 (max 6.7), vowels 3.7 (max 6.1). **Waiting for the user's listening verdict.**
 - **Open from S3g (proposed next, not agreed):**
-  - fold amplitude ~2× too large: at 7 cmH₂O mean flow 381, AC 786 cm³/s, peak area 0.38 cm² vs ~190 / ~330 / ~0.2 (Holmberg 1988). Check fold stiffness/mass scaling against measured amplitude (~1 mm) before more onset work, since it sets loudness-vs-pressure and snap;
+  - fold amplitude ~2× too large: at 7 cmH₂O mean flow 381, AC 786 cm³/s, peak area 0.38 cm² vs ~190 / ~330 / ~0.2 (Holmberg 1988, quoted from memory: verify). Check fold stiffness/mass scaling against measured amplitude (~1 mm) before more onset work, since it sets loudness-vs-pressure and snap;
   - with the narrow MRI /a/ epilarynx, 1.5–2 mm half-gap still doesn't phonate (it does in a wide tract: 6 / 7.5 cmH₂O), so there is no breathy-voice regime yet. Candidate: low-frequency wall friction (1 kHz value ~2.6× too large at F0);
   - onset rise is at the fast end of VocalSet and barely follows ramp length (steep level near threshold); slower attacks come with the S6 style controls;
   - subglottal mean-flow resistance now ~0 (real ~1 cmH₂O at these flows).
