@@ -886,3 +886,21 @@ Soft is inside the VocalSet range in both kazoo bands; the normal phrase still h
 
 **Reading:** with a singer-narrow epilarynx our tract loads the glottis harder than the singers' data allow, or the area pulse is itself too abrupt (area-only NAQ 0.15–0.23 with the closure happening at once along the whole fold), or both. Deciding which needs measured pressure swings next to the folds (sub- and supraglottal, in vivo or excised with a tract) for a known Plung, and closing-phase area shapes / zipper durations from high-speed imaging.
 **References still to read (full text):** Sundberg et al. 2013 J Voice 27:411 (subglottal waveform amplitude), plus S2u's list.
+
+### S2w (2026-11-01): singers' NAQ measured ourselves (VocalSet + IAIF), same pipeline on the engine
+
+**Pipeline** (`prototype/iaif.py`): IAIF (Alku 1992; COVAREP-style steps), 16 kHz, 40 ms frames with overlap-add of the flow derivative, leaky integrator 0.99, per-cycle NAQ = AC / (MFDR·T) and ClQ (peak → within 2 % AC of the minimum).
+**Validation** (`prototype/s2_iaif_validate.py` → `renders/s2w_iaif_validate.json`):
+- LF pulses (Fant 1995 Rd 0.4–2.0, F0 110/140 Hz) through an all-pole male /a/ + lip radiation + noise: IAIF NAQ / true NAQ 0.94–1.17 (overestimates only the most pressed pulses, Rd 0.4–0.6 at 140 Hz, +10…+17 %).
+- The engine's radiated sound vs its own glottal flow: 0.90 / 0.95 / 1.04 / 1.00 at 4 / 5.7 / 7 / 10 cmH₂O. ClQ less reliable (±0.08).
+- (Bug fixed during validation: the Rd → Rgp formula was inverted at first; true LF NAQ now ≈ 0.11·Rd as it should be.)
+
+**VocalSet** (`prototype/s2_vocalset_naq.py` → `renders/s2w_vocalset_naq.json`): male /a/ long_tones straight + messa di voce, 11 singers; Praat pitch; 100 ms frames on held notes (±1 semitone); **only frames at F0 100–180 Hz** (median 125–134 Hz, same as the engine's 112–134 Hz), because NAQ rises with F0 and the files span 124–370 Hz. Levels are within-file only (VocalSet is not calibrated). 17 files from 10 singers keep low-note frames.
+- NAQ, quietest vs loudest quarter of each file's low-note frames: **soft 0.154 (IQR 0.137–0.165), loud 0.103 (0.094–0.122)**.
+- Slope over files with > 10 dB range: median **−0.0053 per dB** (−0.0016 … −0.0076).
+- Pooled by level re each file's loudest low-note frame: 0.194 (−30…−20 dB), 0.176 (−20…−15), 0.156 (−15…−10), 0.138 (−10…−5), 0.109 (−5…0).
+- Consistent with Björkner et al. 2005 (S2u): NAQ near 0.07 only at the very loudest.
+
+**Engine, same pipeline:** NAQ 0.099 / 0.074 / 0.071 / 0.057 at 4 / 5.7 / 7 / 10 cmH₂O (levels −15.3 / −8.9 / −7.0 / 0 dB re 10 cmH₂O), slope −0.0027 per dB; ClQ 0.26–0.32 (singers' median ~0.45, wide spread, tentative).
+
+**Verdict (does not depend on how the levels are aligned):** the engine's *softest* note (4 cmH₂O, just above threshold) already has the NAQ of the singers' *loudest* quarter (0.099 vs 0.103), and the default 5.7 cmH₂O (0.074) is below the singers' loud IQR. Across its range the engine is ~1.5–2× too low in NAQ (too pressed / too abrupt a closing), and its NAQ changes with level at about half the singers' rate. Target for the fix: NAQ ~0.15–0.19 at soft, ~0.13 at the default, ~0.10 at loud (−0.005 per dB), measured with this same pipeline.
