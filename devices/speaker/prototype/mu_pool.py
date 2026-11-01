@@ -19,10 +19,10 @@ Laryngeal values replace the limb ones where they are measured:
   1987); LCA 32 ms (canine LCA 29 +- 1.6 ms; PCA 32, IA 32; Hunter-style excised data, PMC1552101);
   CT 93 ms, scaled from TA by the in-vivo posture response times CT 100.8 / TA 34.5 ms
   (Vahabzadeh-Hagh et al. 2019);
-  firing rates: laryngeal units fire faster than limb units, ~30-60 Hz (single-unit spectra,
-  J Neurophysiol 2011, PMC3094165). So MFR and PFR are raised to keep the recruited units inside
-  30-60 Hz at phonatory drive: MFR 30 Hz, PFR_1 60 Hz, PFRD 20 Hz. This is a matched choice, not a
-  measured pool constant.
+  firing rates: laryngeal single units during phonation fire at ~24 spikes/s typically, ~30 at maximal
+  phonation, and start near ~6/s at recruitment (Luschei, Ramig, Baker & Smith 1999, J Neurophysiol
+  81:2131). So MFR 8 Hz (Fuglevand's value, close to the ~6/s onset), PFR_1 30 Hz, PFRD 5 Hz.
+  (An earlier version used 30-60 Hz from breathing-related unit spectra; corrected to the phonation data.)
 Not modelled: the force-rate saturation (fusion) gain of Fuglevand; synchronisation; common drive.
 
 Output: activation a(t) = a_target(t) * F(t) / <F>, where F is the summed twitch force of the pool at
@@ -31,7 +31,7 @@ pool's.
 """
 import numpy as np
 
-POOL = dict(n=100, RR=30.0, RP=100.0, RCT=3.0, g=1.0, MFR=30.0, PFR1=60.0, PFRD=20.0, cv=0.2)
+POOL = dict(n=100, RR=30.0, RP=100.0, RCT=3.0, g=1.0, MFR=8.0, PFR1=30.0, PFRD=5.0, cv=0.2)
 TL = dict(CT=0.093, TA=0.032, LCA=0.032)
 
 

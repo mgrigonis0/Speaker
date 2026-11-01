@@ -257,3 +257,32 @@ Code: `phys_glottis.py` (`ts_rules`, `simulate_bcm`), `s2b_tests.py` → `render
 - Pitch micro-movement and jitter now come from the muscles and sit inside the VocalSet range.
 - Harmonic flicker is still too small and too coherent: one source moves the whole spectrum together, while in real voices each harmonic flickers independently.
 - The documented missing source is turbulent flow noise at the glottis (aspiration) — next.
+
+### S2b, step 3 (2026-11-01): the roughness
+
+**User verdict on `s2b_preview`:** the rhythm is better, but "a little rough, like a person who can't sing".
+
+**Diagnosis** (`/tmp` runs, each muscle's ripple alone; Praat jitter / shimmer / HNR):
+
+| Ripple source | Jitter | Shimmer | HNR |
+|---|---|---|---|
+| CT only | 0.07 % | 0.9 % | 46 dB |
+| LCA only | 0.22 % | 1.9 % | 31 dB |
+| TA only | 0.28 % | 3.7 % | 26 dB |
+
+- The TA tension ripple is the cause.
+- Taking the TA ripple out of the fold-shape rules (nodal point, depth) made it worse (shimmer 4.9 %). So it is the tension itself.
+
+**Firing-rate correction:**
+- Measured laryngeal single-unit rates in phonation are ~24/s typical, ~30/s maximal, ~6/s at onset (Luschei et al. 1999). The 30–60 Hz used before came from breathing-related spectra.
+- With the measured rates, the TA activation CV rises to ~9 % and the render becomes rougher: jitter 0.95 %, shimmer 5.2 %, HNR 16 dB.
+- So the pool model with measured rates **overpredicts** perturbation. Titze 1991's own model predicts 0.2–1.2 %, which brackets this.
+
+**What smooths muscle tension in a real larynx, and is missing here:**
+1. The viscoelastic tissue dynamics: the modified Kelvin model with series/parallel/activation time constants (Hunter et al. 2004; Titze 2006; the tissue constants are in 2108.01115 Table IV, but the time constants are only in Titze 2006 / Hunter 2004).
+2. The real number of motor units per muscle (not found yet).
+3. The fold model's oversensitivity to stiffness. This is the same weakness as the narrow TA/LCA operating range and the ~linear amplitude growth.
+
+**Needed:** Hunter, Titze & Alipour 2004 (PMC1550351) and Titze & Hunter 2007 (PMC6371396) — PMC is behind a captcha from here — or Titze 2006, *The Myoelastic Aerodynamic Theory of Phonation*.
+
+`mu_pool.py` now carries the measured rates. The preview in `renders/` was made with the old rates.

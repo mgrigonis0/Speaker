@@ -263,14 +263,19 @@ def _passive_stress(eps):
     return out                                  # cover (mucosa), ligament, passive muscle
 
 
-def ts_rules(act, ata, alc, x0=None, p=TS):
-    """muscle activations (arrays, 0..1) -> per-sample mechanical parameters of the three-mass model"""
+def ts_rules(act, ata, alc, x0=None, p=TS, ata_shape=None):
+    """muscle activations (arrays, 0..1) -> per-sample mechanical parameters of the three-mass model.
+    ata_shape: TA activation used for the fold SHAPE rules (nodal point, body depth). The shape rules
+    describe the posture of a muscle bulk that has to move tissue to change shape; the twitch ripple of
+    single motor units acts as tension (stress, strain), not as an instantaneous change of fold shape.
+    Default: same as ata."""
     act, ata, alc = (np.asarray(v, float) for v in (act, ata, alc))
+    ats = ata if ata_shape is None else np.asarray(ata_shape, float)
     eps = p['G'] * (p['R'] * act - ata) - p['H'] * alc                  # strain (55)
     L = p['L0'] * (1 + eps)                                             # length
     T = p['T0'] / (1 + 0.8 * eps)                                       # thickness (59)
-    zn = T * (1 + ata) / 3                                              # nodal point (58)
-    Db = (ata * p['Dmo'] + 0.5 * p['Dlo']) / (1 + 0.2 * eps)            # body depth (60)
+    zn = T * (1 + ats) / 3                                              # nodal point (58)
+    Db = (ats * p['Dmo'] + 0.5 * p['Dlo']) / (1 + 0.2 * eps)            # body depth (60)
     Dc = (p['Dco'] + 0.5 * p['Dlo']) / (1 + 0.2 * eps)                  # cover depth (61)
     smuc, slig, smus = _passive_stress(eps)
     sigm = ata * p['sigam'] * np.maximum(0, 1 - 1.07 * (eps - 0.4) ** 2) + smus
@@ -508,7 +513,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     return out, Ugr, Agr, Psr, x1r, x2r
 
 
-def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, x0=None, ach=0.0, cdec=16, colk=1.0, dyn=1.0, tri=0.0, rec_every=1):
+def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, ata_shape=None, x0=None, ach=0.0, cdec=16, colk=1.0, dyn=1.0, tri=0.0, rec_every=1):
     n = int(dur * FS_INT); nc = n // cdec + 1
     f = lambda v, m: np.broadcast_to(np.asarray(v, float), (m,)).copy() if np.ndim(v) == 0 else np.asarray(v, float)
     def ctl(v):                       # scalars, per-sample arrays, or arrays already at the control rate
@@ -516,7 +521,7 @@ def run_bcm(arr, keys, dur, Pl, act=0.2, ata=0.2, alc=0.5, x0=None, ach=0.0, cde
             return f(v, nc)
         v = np.asarray(v, float)
         return v[:nc] if len(v) <= nc + 1 else v[::cdec][:nc]
-    prm = ts_rules(ctl(act), ctl(ata), ctl(alc), x0)
+    prm = ts_rules(ctl(act), ctl(ata), ctl(alc), x0, ata_shape=None if ata_shape is None else ctl(ata_shape))
     return simulate_bcm(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                         arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], n, keys['glottis_b'],
                         f(Pl, n), prm, cdec, f(ach, n), colk, dyn, tri, rec_every)
