@@ -23,5 +23,11 @@
  "PH 10 max |cents|": 13.857218925343467,
  "PH 10 click events": 4,
  "PH 10 snap p99 (worst note)": 7.942003524423816,
- "LT sung /a/ bands outside singers IQR+-3 dB": 3
+ "LT sung /a/ bands outside singers IQR+-3 dB": 3,
+ "AR played vowels worst |F1-F3 error| (%)": 7.4,
+ "AR stops/nasals open at mid-hold (count)": 0.0,
+ "AR /r/ F3 in the lyric, worst (Hz)": 1246.0,
+ "AR lyric 5.7 max |cents|": 46.71413801148483,
+ "AR lyric 5.7 click events": 234,
+ "AR lyric 5.7 snap p99 (whole phrase)": 48.65244782812987
 }

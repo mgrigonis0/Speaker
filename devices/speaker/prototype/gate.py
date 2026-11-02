@@ -16,6 +16,10 @@ Checks (criteria fixed here; sources in research/engine-architecture.md):
       pressure, chink, tract areas / perimeters / wall flow at edges)
   LT  sung /a/ (full singer, MIDI 45-51) vs VocalSet low-note /a/, 300 Hz bands 400-4000 Hz: number of bands outside
       the singers' IQR by more than 3 dB (reported; regression = more bands than the baseline)
+  AR  articulated singer (Stage B, Routine 1 2026-11-02): the lyric's vowels as played vs the MRI vowels with the
+      singer's lower tract (worst |F1-F3 error| <= 10 %); stops and nasals closed at mid-hold (frames as played,
+      count of open ones = 0); /r/ F3 in the lyric 1300-1800 Hz (worst); the lyric sung at 5.7 (sb_sing_lyric):
+      |cents| <= 15 per note, click events, snap (same measures as PH)
 Each value is also compared with gate_baseline.json (regression flagged if worse beyond a tolerance).
 Usage (from prototype/): python3 gate.py [--save-baseline] [--quick]   (--quick: S1 + S2 only)
 Writes ../renders/gate_last.json.
@@ -73,6 +77,34 @@ def check_s2():
             ('S2 NAQ at 10 cmH2O', rows[10.0].get('naq', np.nan), (0.06, 0.13), 'higher'),
             ('S2 brightening 4.5-8 kHz (dB/dB)', bright, (-0.2, 0.5), 'lower'),
             ('S2 mean flow at 5.7 (mL/s)', float(rows[5.7].get('mean_flow', np.nan)), (60, 340), 'lower')]
+
+
+# ------------------------------------------------------------------ articulated singer (static)
+def check_ar():
+    import articulate as AR, r1b_sung_vowels as RV, r1b_cons_in_context as RC
+    v = RV.run(save=False)
+    worst_v = max(max(abs(e) for e in r['err_played']) for r in v['vowels'].values())
+    art = AR.build(AR.LYRIC, 100); n_open = 0
+    for k, nm, t0, t1, ph in art['events']:
+        if k in ('stop', 'nasal'):
+            i = min(int(0.5 * (t0 + t1) * 100), art['n_chunks'] - 1)
+            n_open += float(np.min(art['areas'][i])) > 0.01
+    c = RC.run(save=False)
+    f3 = [r['peaks'][2] for r in c.values() if r['phone'] in ('R', 'ER') and len(r['peaks']) > 2]
+    f3w = max(f3, key=lambda x: max(1300 - x, x - 1800, 0)) if f3 else float('nan')
+    return [('AR played vowels worst |F1-F3 error| (%)', float(worst_v), (0, 10), 'lower'),
+            ('AR stops/nasals open at mid-hold (count)', float(n_open), (0, 0), 'lower'),
+            ('AR /r/ F3 in the lyric, worst (Hz)', float(f3w), (1300, 1800), 'higher')]
+
+
+def lyric_job():
+    import singer as S, articulate as AR, s3g_soft as Q
+    from s2z_render import events
+    art = AR.build(AR.LYRIC, S.CPS)
+    y, log = S.sing(None, P0=5.7, art=art)
+    notes = [(m, d, v) for (m, d), v in zip(art['notes'], art['note_vowels'])]
+    r = Q.report(y, notes, 'gate lyric 5.7')
+    return dict(cents=[float(x) for x in r['cents']], snap=float(r['snap']), events=len(events(y)))
 
 
 # ------------------------------------------------------------------ phrase + step detector
@@ -170,6 +202,8 @@ def _worker(job, outpath):
         r = phrase_job(5.7, True); r.update(vc_job())
     elif job == 'ph10':
         r = phrase_job(10.0, False)
+    elif job == 'lyric':
+        r = lyric_job()
     else:
         r = lt_job()
     r['seconds'] = round(time.time() - t)
@@ -184,13 +218,15 @@ def main():
     t0 = time.time()
     procs = []
     if not quick:                         # long jobs in two background processes (2 cores), S1/S2 here meanwhile
+        for f_ in ('/tmp/gate_lyric.json', '/tmp/gate_ph10.json', '/tmp/gate_lt.json'):
+            if os.path.exists(f_): os.remove(f_)
         for job in ('ph57', 'ph10_lt'):
             pth = f'/tmp/gate_{job}.json'
             if os.path.exists(pth): os.remove(pth)
-            cmd = (f'{sys.executable} {__file__} --worker ph57 {pth}' if job == 'ph57' else
+            cmd = (f'{sys.executable} {__file__} --worker ph57 {pth} && {sys.executable} {__file__} --worker lyric /tmp/gate_lyric.json' if job == 'ph57' else
                    f'{sys.executable} {__file__} --worker ph10 /tmp/gate_ph10.json && {sys.executable} {__file__} --worker lt /tmp/gate_lt.json')
             procs.append(subprocess.Popen(cmd, shell=True, cwd=HERE, stdout=subprocess.DEVNULL, stderr=open(f'/tmp/gate_{job}.err', 'w')))
-    checks = check_s1() + check_s2()
+    checks = check_s1() + check_s2() + check_ar()
     for p in procs:
         p.wait()
     if not quick:
@@ -206,6 +242,13 @@ def main():
                            ('VC same-pitch vowel change: HNR (dB)', r['hnr_change'], (18, 99), 'higher')]
             for name, n in r.get('steps', {}).items():
                 checks.append((f'ST chunk-edge jumps: {name}', n, (0, 0), 'lower'))
+        if os.path.exists('/tmp/gate_lyric.json'):
+            r = json.load(open('/tmp/gate_lyric.json'))
+            checks += [('AR lyric 5.7 max |cents|', max(abs(c) for c in r['cents']), (0, 15), 'lower'),
+                       ('AR lyric 5.7 click events', r['events'], (0, 0), 'lower'),
+                       ('AR lyric 5.7 snap p99 (whole phrase)', r['snap'], (0, 5.2), 'lower')]
+        else:
+            checks.append(('AR lyric 5.7 failed to run', float('nan'), (0, 0), 'higher'))
         if os.path.exists('/tmp/gate_lt.json'):
             r = json.load(open('/tmp/gate_lt.json'))
             checks.append(('LT sung /a/ bands outside singers IQR+-3 dB', r['bands_outside'], (0, 99), 'lower'))
@@ -221,6 +264,10 @@ def main():
         reg = False
         if b is not None and np.isfinite(v) and np.isfinite(b):
             tol = max(abs(b) * 0.05, 0.02 if abs(b) < 1 else 1.0)
+            if 'click events' in name:
+                # Routine 1 (2026-11-02): the seeded count is not reproducible across machines (29 vs 39 at the same
+                # code), so only a clear rise counts as a regression
+                tol = max(abs(b) * 0.35, 3.0)
             reg = (v > b + tol) if worse == 'lower' else (v < b - tol)
         nfail += not ok; nreg += reg
         st = ('pass' if ok else 'FAIL') + (' REGRESSED' if reg else '')

@@ -1038,7 +1038,7 @@ The singer's-formant region (2.2–3.1 kHz) is within ±3 dB; the real differenc
 
 **User (listening, s2z_pir vs s2z_wall):** sounds better; the ~3 kHz region is now audible (matches the measured gain at 2.5–3.7 kHz). Piriform change confirmed.
 
-## Stage A (2026-11-02, in progress on branch `stage-a-losses`): tract losses calibrated on in-vivo data
+## Stage A (2026-11-02, merged to main 2026-11-02): tract losses calibrated on in-vivo data
 
 **Changes:** boundary-layer friction follows sqrt(f) from below F1 (4 bands at 0.8 / 2 / 4 / 8 kHz on a 500 Hz base; was a fixed 1 kHz value below 1.5 kHz, over-stating friction at F1 by ~1.3× and at 300 Hz by ~1.8×); a wet-surface loss factor `BL_LOSS`; walls and `BL_LOSS` calibrated together (`prototype/sa_loss_calib.py` → `renders/sa_loss_calib.json`) on the closed-lips resonance (Fant 1972: 150–200 Hz, BW 75–100) and closed-glottis B1–B3 (Hanna et al. 2016 men 45 ± 5 / 60 ± 15 / 65 ± 20 Hz): wall mass ×1.5 (3.0 g/cm²), wall resistance ×1.25 (1375), `BL_LOSS` 1.25.
 **Result:** closed lips 175 Hz / BW 78 (was 211: fail → pass); B1 median 51 (was 62: fail → pass), B2 46 (was 43: at the edge; friction alone cannot widen B2 to 60 without overshooting B3, so B2 is not set by the uniform loss terms), B3 73. Sung /a/ F2 band +7.0 → +5.4 dB vs VocalSet.
@@ -1100,3 +1100,16 @@ Targets (sources read in this session): nasal murmur N1 ~250–300 Hz (Fujimura 
 
 **User listening (2026-11-02):** vowels recognisable; words mostly unintelligible (expected: no frication / bursts yet, short consonants, pitch drift).
 **Decision (user, 2026-11-02): Stage B(b), the geometric jaw / tongue / lips model, is deferred** (a note for later, not built now). Story's model (a) stays the articulator; (b) is revisited only if (a) limits us. Next in Stage B: temporary turbulence source and pitch feed-forward over the articulated shape.
+
+### Stage B: Routine 1 fixes and the pitch feed-forward over the articulated vowels (2026-11-02)
+Audit: `research/routine1-2026-11-02-stageB.md` (the played shapes were not the tested shapes). Fixed:
+- **Each frame keeps its own tract length.** `articulate` gives areas on the simulation grid (`n_grid` sections) and each chunk's length (`lens`); `simulate_bcm_chunk(dx_end, dxv0, dxv1)` moves the section lengths along a cubic Hermite path (continuous rate) and adds the inflow A·d(dx)/dt to the continuity term; notes are planned on their own vowel's length. Vowels as played vs the MRI vowels with the singer's lower tract (`r1b_sung_vowels.py`): worst **7.4 %** (was 23 %: /u/ F3; criterion 10 %).
+- **Closures and constrictions kept**: frames are built on the grid directly; the Story constriction factors are not interpolated, each cell keeps the smallest factor of the Story sections whose centres fall in it. /m/ in "moon's" closed (was 0.09 cm²), fricative constrictions 0.04–0.06 cm² (Story 0.05; were 0.09–0.20).
+- **Consonants in context** (`r1b_cons_in_context.py`, frames as played): /r/ F3 **1246 / 1285 Hz**, F3−F2 2.8–3.1 Bark (was 2274–2301: the blurred constriction; target 1300–1800: 4 % under, accepted as an /r/, carried); /m/ N1 300 Hz (pass), Z1 598 (750–1250); /n/ N1 326–335, /ŋ/ 328 (250–300: the planned nasal step).
+- **Gate** gains AR checks: played vowels, closures closed at mid-hold, /r/ F3 in the lyric, and the lyric sung at 5.7 (cents, click events, snap). Click-count regressions now need +35 % (min 3): the seeded count differs across machines (29 vs 39 at identical code).
+- `sb_story_check.py` no longer refits on import.
+
+**Pitch reflex gated by consonants** (`singer`): like the loudness ear, the reflex integrates only on consonant-free chunks. /ð/ lowers F0 ~130 cents by itself (intrinsic consonant perturbation); the reflex corrected it 130 ms late and overshot "the" by +60…70 cents (now +13).
+**Pitch feed-forward over the articulated vowels** (`singer.FF_ART`): each vowel target inside a note gets its own planned CT for the note's pitch, blended with the articulator's minimum-jerk vowel weights (`art['vw']`). Lyric per-note cents (middle 60 %), same code with / without: without 5, 19, 35, −15, −30, 23, −31, 29, −21, **89**, 9 (8 notes > 15 c); with 2, 13, 38, −47, −6, 42, −10, 16, −11, 42, 10 (**5 notes > 15 c, worst 47**). Kept (measured improvement).
+**Left, located:** with the reflex off the errors stay (27, −37, −22, +45, +52 on moon's / ga / zing / o / ri), so they are in the plan, not the reflex: the steady planning sims (fixed pressure, steady vowel) do not predict the phrase's pitch (swell pressure, consonant loading, moving tract). Next: compare the planned F0 with the phrase's F0 at the same controls, note by note.
+Lyric render events 179 → 234 and snap 22 → 49 (whole phrase), mostly in the voiced constrictions /n z ð/ (now properly narrow, still without frication noise) and at the phrase onset; the length ramp itself added none (Hermite vs linear 252 vs 254; fixed length 230).

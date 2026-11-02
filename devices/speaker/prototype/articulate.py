@@ -14,9 +14,13 @@ Rules (sources in research/engine-architecture.md, Stage B):
 - /h/: glottal abduction dip (adduction factor H_ADD) over the consonant; no oral constriction.
 - voiced fricatives (DH, Z, V) and /h/ need the turbulence source (temporary Stage B addition, to come): until then
   they are their constrictions only.
-- length tier: each frame's own length is mapped onto the fixed phrase grid by relative position (the network
-  keeps one grid per phrase); lip protrusion / larynx changes therefore act through shape, not length (declared
-  simplification).
+- length tier: each frame keeps its own length (larynx height, lip protrusion): the areas are given on a fixed
+  number of sections (the simulation grid) and the frame's length goes to the singer, which ramps the section
+  lengths (Routine 1, 2026-11-02: one phrase length put /u/ F3 23 % and /I/ F3 11 % off).
+- frames are built directly on the simulation grid: the vowel substrate (with the singer's lower tract) is
+  resampled, the constriction factors are not interpolated: each grid cell keeps the smallest factor of the Story
+  sections whose centres fall in it, so a one-section closure (/b m/ at the lips) stays closed (Routine 1: the
+  resampling had left /m/ in "moon's" 0.09 cm^2 open and the fricative constrictions 2x too wide).
 """
 import json, os
 import numpy as np
@@ -32,6 +36,7 @@ VP_NASAL = None       # port area of a nasal: Story's Table I a_np per nasal (1.
 VP_LEAD = 0.04        # s: port opens this much before the oral closure, closes this much after the release
 H_ADD = 0.35          # adduction factor at the middle of /h/
 DUR = dict(stop=0.06, nasal=0.07, fric=0.08, liquid=0.07, h=0.08)   # s, consonant hold (sung, short)
+LARYNX_DROP = 0.8     # cm: vt_model.singer's default larynx lowering (the singer's lower tract, Mainka 2015)
 TAIL = 0.25           # s: the last note is held this long after its coda (singer.RELEASE: the voice fades on it)
 
 Q = json.load(open(os.path.join(HERE, 'story_q.json')))      # vowel -> [q1, q2, pg, pm]
@@ -79,30 +84,59 @@ def timeline(sylls):
     return notes, vt, ev, t + TAIL
 
 
-def frame(q1, q2, pg, pm, cons):
-    A, L = SV.area_function(q1, q2, cons=cons, pg=pg, pm=pm)
-    Au, tot = SV.to_uniform(A, L)
-    return Au, tot
+def grid_n(L):
+    """tract sections of the simulation grid for a phrase of mean length L (as phys_tract.resample_area)"""
+    return max(2, int(round(L / 0.4)))
 
 
-def vowel_area(v):
+def _singer_x(x):
+    """vt_model.singer's coordinate map (larynx lowered by stretching the hypopharynx), x in cm from the glottis"""
+    drop = LARYNX_DROP; e, h = V.EPI_TOP, V.HYPO_TOP
+    return np.where(x < e, x, np.where(x < h, e + (x - e) * (1 + drop / (h - e)), x + drop))
+
+
+def frame(q1, q2, pg, pm, cons, n):
+    """one frame on n equal sections: (areas, length cm). Substrate: Story tier I + III, singer's lower tract;
+    constrictions: Story tier II factors, min-preserving per cell (see module notes)"""
+    Vv = SV.vowel(q1, q2); Ls = SV.lengths(pg=pg, pm=pm)
+    Au, tot = SV.to_uniform(Vv, Ls)
+    A2, L2 = V.singer(Au, dx=tot / len(Au))                    # the singer's lower tract (Mainka 2015)
+    x0 = (np.arange(len(A2)) + 0.5) / len(A2); x1 = (np.arange(n) + 0.5) / n
+    sub = np.interp(x1, x0, A2)
+    if not cons:
+        return sub, L2
+    Cf = np.ones(SV.N)
+    for c in cons:
+        Cf = Cf * SV.constriction(Vv, *c)
+    edges = np.concatenate([[0.0], np.cumsum(Ls)]); xc = 0.5 * (edges[:-1] + edges[1:])
+    rc = _singer_x(xc) / L2                                     # Story section centres, relative, on the sung tract
+    Cg = np.interp(x1, rc, Cf)
+    cell = np.minimum((rc * n).astype(int), n - 1)
+    np.minimum.at(Cg, cell, Cf)
+    return sub * Cg, L2
+
+
+def vowel_area(v, n=44):
     q1, q2, pg, pm = Q[v]
-    Au, tot = frame(q1, q2, pg, pm, [])
-    return V.singer(Au, dx=tot / len(Au))                       # the singer's lower tract (Mainka 2015)
+    return frame(q1, q2, pg, pm, [], n)
 
 
-def build(sylls, cps, n_grid=44):
-    """returns dict: notes (for singer.sing), note_areas, L (phrase grid length), areas (nchunk x n_grid), vp (nchunk),
-    addu (nchunk), events, n_chunks"""
+def build(sylls, cps, n_grid=None):
+    """returns dict: notes (for singer.sing), note_areas + note_lens, L (mean length), n_grid, areas (nchunk x n_grid),
+    lens (nchunk, cm: each frame's own length), vp (nchunk), addu (nchunk), events, n_chunks"""
     notes, vt, ev, T = timeline(sylls)
     nchunk = int(T * cps); tt = np.arange(nchunk) / cps
     # vowel substrate parameters over time: minimum-jerk from each target to the next, VV_TRANS wide, centred on
     # the target time (the first target holds from 0)
     P = np.array([Q[v] for _, v in vt]); tv = np.array([t for t, _ in vt])
     par = np.empty((nchunk, 4)); par[:] = P[0]
+    sj = np.ones((nchunk, len(vt) + 1)); sj[:, len(vt)] = 0.0
     for j in range(1, len(vt)):
-        s = _mj(tt, tv[j] - 0.5 * VV_TRANS, tv[j] + 0.5 * VV_TRANS)
+        s = _mj(tt, tv[j] - 0.5 * VV_TRANS, tv[j] + 0.5 * VV_TRANS); sj[:, j] = s
         par = par + (P[j] - P[j - 1])[None, :] * s[:, None]
+    # weight of each vowel target in the substrate at each chunk (the same minimum-jerk blend as the shape), for the
+    # singer's pitch feed-forward over the articulated vowels
+    vw = np.clip(sj[:, :-1] - sj[:, 1:], 0.0, 1.0)
     mags = []
     vp = np.zeros(nchunk); addu = np.ones(nchunk)
     for k, nm, t_on, t_off, ph in ev:
@@ -129,21 +163,21 @@ def build(sylls, cps, n_grid=44):
     busy = np.zeros(nchunk)
     for c, m in mags: busy = np.maximum(busy, m / max(np.max(m), 1e-9))
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
-    # frames
-    raw = []; lens = []
+    # frames: the grid size is fixed by the phrase's mean length (lengths only, cheap), then every frame is built on it
+    lens = np.array([float(SV.lengths(pg=par[i, 2], pm=par[i, 3]).sum()) + LARYNX_DROP for i in range(nchunk)])
+    L = float(np.mean(lens)); n = n_grid or grid_n(L)
+    areas = np.empty((nchunk, n))
     for i in range(nchunk):
         cons = [(c[0], c[1], c[2], c[3], m[i]) for c, m in mags if m[i] > 1e-4]
-        Au, tot = frame(par[i, 0], par[i, 1], par[i, 2], par[i, 3], cons)
-        A2, L2 = V.singer(Au, dx=tot / len(Au))
-        raw.append(A2); lens.append(L2)
-    L = float(np.mean(lens))
-    areas = np.array([np.interp((np.arange(n_grid) + 0.5) / n_grid, (np.arange(len(a)) + 0.5) / len(a), a) for a in raw])
-    note_areas = []
+        areas[i], lens[i] = frame(par[i, 0], par[i, 1], par[i, 2], par[i, 3], cons, n)
+    note_areas = []; note_lens = []
     for midi, d, v in notes:
-        A2, L2 = vowel_area(v)
-        note_areas.append(np.interp((np.arange(n_grid) + 0.5) / n_grid, (np.arange(len(A2)) + 0.5) / len(A2), A2))
-    return dict(notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes], note_areas=note_areas, L=L,
-                areas=areas, vp=vp, addu=addu, free=free, events=ev, n_chunks=nchunk, vowel_targets=vt)
+        A2, L2 = vowel_area(v, n); note_areas.append(A2); note_lens.append(L2)
+    return dict(notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes], note_areas=note_areas,
+                note_lens=note_lens, L=L, n_grid=n, areas=areas, lens=lens, vp=vp, addu=addu, free=free, events=ev,
+                n_chunks=nchunk, vowel_targets=vt, vw=vw,
+                vowel_shapes={v: vowel_area(v, n) for v in set(v for _, v in vt)})
+
 
 
 # the user's test phrase (Stage B listening check): "Ah, the moon's gazing over the horizon", C# minor

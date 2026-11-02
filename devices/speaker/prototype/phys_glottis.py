@@ -1049,7 +1049,8 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 @njit(cache=True)
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
                        P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
-                       dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1)):
+                       dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1), dx_end=np.zeros(1),
+                       dxv0=np.zeros(1), dxv1=np.zeros(1)):
     """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
     left updated, so a render can run in chunks with a controller between them (rec_every = 1).
     S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
@@ -1084,6 +1085,14 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     # tract moves) and the wall losses step with the perimeter
     ramp_v = dV0.shape[0] > 1; ramp_s = S_end.shape[0] > 1
     ramp_p = bA_end.shape[0] > 1; bA0 = bA.copy()          # Stage B: port areas (velum) ramp across the chunk
+    # Stage B (Routine 1 fix): section lengths ramp across the chunk too (each frame's own tract length: larynx
+    # height, lip protrusion); a section that lengthens takes in air A * d(dx)/dt (continuity, like the wall term)
+    ramp_x = dx_end.shape[0] > 1; dx0 = dx.copy(); dx1 = dx_end if ramp_x else dx0
+    # the length path is a cubic Hermite through the chunk-edge lengths with the edge rates d(dx)/dt (dxv0, dxv1) as
+    # slopes, so the inflow A d(dx)/dt is continuous across chunk edges (a linear path stepped it every chunk: the
+    # S2z-b wall-flow lesson)
+    herm_x = ramp_x and dxv0.shape[0] > 1
+    ddx = np.zeros(A.shape[0])
     dVdt = np.zeros(A.shape[0])
     if moving:
         dVdt = (A_end - A0) * dx / (n * dt)            # moving walls displace air (Maeda 1982 continuity term)
@@ -1106,12 +1115,21 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     for t in range(n):
         if moving:
             fr = (t + 1.0) / n
+            if ramp_x:
+                if herm_x:
+                    ux = (t + 0.5) / n; Tx = n * dt
+                    dx = ((2 * ux ** 3 - 3 * ux ** 2 + 1) * dx0 + (ux ** 3 - 2 * ux ** 2 + ux) * Tx * dxv0
+                          + (-2 * ux ** 3 + 3 * ux ** 2) * dx1 + (ux ** 3 - ux ** 2) * Tx * dxv1)
+                    ddx = ((6 * ux ** 2 - 6 * ux) * dx0 / Tx + (3 * ux ** 2 - 4 * ux + 1) * dxv0
+                           + (-6 * ux ** 2 + 6 * ux) * dx1 / Tx + (3 * ux ** 2 - 2 * ux) * dxv1)
+                else:
+                    dx = dx0 + (dx1 - dx0) * fr; ddx = (dx1 - dx0) / (n * dt)
             if ramp_v:
                 # S2z-c: cubic Hermite area path through the chunk-edge areas with the edge wall velocities as
                 # slopes (dA/dt = dV/dt / dx), and the wall flow its exact derivative: area and its speed both
                 # continuous across chunk edges (the linear path kinked the area every chunk)
                 u = (t + 0.5) / n; Tc = n * dt
-                m0 = dV0 / dx; m1 = dV1 / dx
+                m0 = dV0 / dx0; m1 = dV1 / dx1
                 A = ((2 * u ** 3 - 3 * u ** 2 + 1) * A0 + (u ** 3 - 2 * u ** 2 + u) * Tc * m0
                      + (-2 * u ** 3 + 3 * u ** 2) * A_end + (u ** 3 - u ** 2) * Tc * m1)
                 dVdt = ((6 * u ** 2 - 6 * u) * A0 / Tc + (3 * u ** 2 - 4 * u + 1) * m0
@@ -1121,6 +1139,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 A = np.minimum(np.maximum(A, np.minimum(A0, A_end)), np.maximum(A0, A_end))
             else:
                 A = A0 + (A_end - A0) * fr
+            if ramp_x:
+                dVdt = (dVdt if ramp_v else (A_end - A0) * dx / (n * dt)) + A * ddx
             if ramp_s:
                 S = S0 + (S_end - S0) * fr
             As = A[gsub]; Ae = A[gsup]                  # S2z: glottal entry/exit areas follow the moving tract
