@@ -10,7 +10,8 @@ work fitted numbers instead of modelling parts. **The plan was revised (user, 20
 control.** The geometric articulator model (jaw, tongue, lips, velum, larynx height; earlier deferred) is now the core,
 anatomy scales across sex / age, timing comes from measured singers, every change is tested on whole sung lines against
 real recordings and on data it was not fitted to. **Phase R done (2026-11-03): `research/data-sources.md`; plan
-refined (§5a, §6). Next action: the user's "go" on Phase M** — see "Next step".
+refined (§5a, §6). Phase M done (2026-11-03): `research/control-measurements-2026-11-03.md`,
+`renders/control_measurements.json`. Next: Phase G plan step for the user's "go"** — see "Next step".
 
 ## What it does
 A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (lungs, vocal folds, throat, mouth), not samples or neural models, so age, sex, timbre and singer type are physical settings of one engine. Goal: organic and life-like, aiming toward realism. It exists only as an offline Python/numba prototype so far.
@@ -88,8 +89,12 @@ carried open items). Approval per stage (CONVENTIONS); nothing gets built withou
    read with phone labels; VocalSet + Annotated VocalSet incl. female "row"; Mainka 2015 singer MRI, CC0), GitHub, PyPI.
    Blocked: figshare, huggingface, sail.usc.edu. Open questions for the user: OK to install VocalTractLab (GPL, as a
    yardstick only)? Allow figshare / huggingface (optional)?
-2. **Phase M** — measure the control: NUS-48E durations (sung vs read), VocalSet "row" lines (phone segmentation;
-   /oʊ/ and /r/ trajectories, bursts, frication), Mainka MRI (speech → singing lower tract); female singers held out.
+2. **Phase M — done 2026-11-03** (`research/control-measurements-2026-11-03.md`). Measured: sung consonant lengths
+   (NUS-48E, GTSinger; stops/fricatives/nasals longer than our holds), r as a slow F3 glide (half-depth 0.12 s, whole
+   0.25 s; ours 0.04–0.08 / 0.07–0.12, too deep, 10–13 dB level gap), pitch changes inside the consonant (ours: b 0.28 s
+   late), "row" nearly a pure [o] in classical singing, consonants hardly stretch with the note; Mainka: larynx −0.8 cm,
+   hypopharynx +22 %, epilarynx unchanged (our fit −1.2 / +45 %). Open: Mainka tables (fetch needs user OK), bursts /
+   frication in row, VV and velum timing; figshare files blocked at `s3-eu-west-1.amazonaws.com`.
 3. **Phase G** — geometric articulators + scaling anatomy + gestures + noise placed by geometry; gate on the shipping
    singer; **milestone G1: "Row, row, row your boat…" heard as the words by the user**, within the singers' measured range.
 Working rules agreed 2026-11-02/03: no rushing; judge the whole line against real recordings and the user's ears; no UI

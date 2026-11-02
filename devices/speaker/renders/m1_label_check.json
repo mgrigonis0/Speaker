@@ -1,0 +1,26 @@
+{
+ "fric_on": {
+  "n": 97,
+  "med_ms": 18.2,
+  "abs_p50_ms": 21.2,
+  "abs_p90_ms": 58.1
+ },
+ "fric_off": {
+  "n": 97,
+  "med_ms": 9.6,
+  "abs_p50_ms": 19.8,
+  "abs_p90_ms": 49.5
+ },
+ "stop_on": {
+  "n": 20,
+  "med_ms": 24.9,
+  "abs_p50_ms": 34.4,
+  "abs_p90_ms": 48.6
+ },
+ "stop_off": {
+  "n": 20,
+  "med_ms": 22.6,
+  "abs_p50_ms": 25.6,
+  "abs_p90_ms": 44.5
+ }
+}
