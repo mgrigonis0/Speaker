@@ -125,7 +125,7 @@ def sv_job():
     art = AR.build(LY.parse(text, [(48, 1.2)] * 5), S.CPS)
     y, log = S.sing(None, P0=5.7, art=art)
     T = json.load(open(os.path.join(HERE, '..', 'renders', 'sv_vowel_targets.json')))['summary']
-    fs = 44100; n = int(0.04 * fs); out = 0; per = {}
+    fs = 44100; n = int(0.04 * fs); out = 0; per = {}; levels = {}
     for k, c in enumerate('aeiou'):
         t0 = k * 1.2
         P_ = 0
@@ -136,8 +136,10 @@ def sv_job():
         L = np.array([10 * np.log10(np.sum(P_[(f >= a) & (f < b)]) + 1e-20) for a, b in VT.BANDS]); L = L - L.max()
         lo = np.array(T[c]['bands_q25']) - 3; hi = np.array(T[c]['bands_q75']) + 3
         bad = [(a, round(float(L[j]), 1)) for j, (a, b) in enumerate(VT.BANDS) if a >= 500 and not lo[j] <= L[j] <= hi[j]]
-        per[c] = bad; out += len(bad)
-    return dict(sv_bands_outside=out, sv_detail=per)
+        per[c] = bad; out += len(bad); levels[c] = np.round(L, 1).tolist()
+    sel = [j for j, (a, b) in enumerate(VT.BANDS) if 1000 <= a < 4000]
+    rms = float(np.sqrt(np.mean([(levels[c][j] - T[c]['bands_median'][j]) ** 2 for c in 'aeiou' for j in sel])))
+    return dict(sv_bands_outside=out, sv_detail=per, sv_levels=levels, sv_rms_1_4k=round(rms, 1))
 
 
 def lyric_job():
