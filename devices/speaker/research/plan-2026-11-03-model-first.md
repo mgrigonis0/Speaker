@@ -1,7 +1,7 @@
 # Speaker — revised plan: model first, measured control (2026-11-03)
 
-_Status: **plan only, agreed in outline with the user; nothing built yet.** First action: the research phase (R),
-then this plan is refined with what was found and brought to the user for a "go" before any building._
+_Status: **plan only, agreed in outline with the user; nothing built yet.** Phase R done 2026-11-03
+(`research/data-sources.md`); the plan below is refined with it (§5a). Waiting for the user's "go" on Phase M._
 
 ## 1. The aim (user, 2026-11-03)
 One aim: the most organic and best engine possible — **clear words and a voice as close to real as can be**, across a
@@ -69,11 +69,32 @@ exactly what the model will take from it. Also read the primaries of the claims 
 | Unverified primaries | Stevens U³A^−2.5 and Re_c; Löfqvist & Yoshioka 1980; Sundberg 1974 / Titze & Story 1997; Mainka 2015; Fujimura nasal zeros; Remez 1981 | confirm or correct what the engine already uses |
 Deliverable: `research/data-sources.md` (source, access, licence, what we take) and this plan refined.
 
+## 5a. What Phase R changed (2026-11-03)
+- **Sung timing is measurable now:** NUS-48E (12 singers, the same lyrics sung and read, phone labels) is reachable on
+  Zenodo. Provenance caution: an anonymous re-upload labelled CC BY; we use it for statistics only, never ship it.
+- **Technique from measurement:** Mainka 2015 MRI of 13 male singers, speech vs singing, 5 vowels (CC0, reachable)
+  replaces the fitted `articulate.LOWER` (the epilarynx / hypopharynx change becomes a measured technique setting).
+- **Anatomy scaling recipe:** Story, Vorperian et al. 2018 (length warping + cross-dimension scaling by age and sex);
+  female shape check on Story 1998 area functions.
+- **Gesture dynamics from published EMA fits** (Birkholz 2007 target approximation; Birkholz et al. 2011): no EMA corpus
+  download needed; spot check on Ruthven 2023 rt-MRI (reachable).
+- **Yardstick:** VocalTractLab source and Python package are reachable, but installing them needs the user's OK
+  (GPL-3.0: run as a comparison only, never copied into the engine).
+- **Blocked hosts:** figshare (USC 75-speaker, likely the Dresden measured-tract dataset), huggingface (GTSinger). Only
+  the user can allow them (claude.ai Settings → Capabilities); the plan works without them.
+- **Ring (§9):** Zhang 2023 finds the epilarynx changes the source little; the ring gain is mainly tract acoustics.
+  Supports fixing the ring in the tract / technique model, not in the folds.
+
 ## 6. Phase M — measure the control from singers (after R; no engine change)
-- Segment every phoneme of the 9 VocalSet male "row" lines (and, if reachable, a phoneme-labelled sung corpus): consonant
-  and glide durations, /oʊ/ and /r/ formant trajectories, burst and frication timing, level contour.
-- Same for VocalSet female singers (held out for validation later).
-- Deliverable: `renders/control_measurements.json` + figures; these numbers replace the hand-picked control.
+- **NUS-48E:** for every phone, sung vs read duration by class (stop, fricative, nasal, liquid, glide, vowel) and
+  position (onset / coda); consonant share of the syllable; /r/ and /w j/ durations. Fit on the male singers, keep the
+  female singers held out. Check a sample of the hand labels by eye on the spectrogram (they are known to be rough).
+- **VocalSet "row" lines** (9 male, female held out): our own phone segmentation (forced alignment from the known lyric,
+  corrected by eye); /oʊ/ and /r/ formant trajectories, burst and frication timing, level contour. Note timing from
+  Annotated VocalSet.
+- **Mainka MRI:** epilarynx and hypopharynx areas, speech vs singing, per vowel and subject (subjects split for held-out).
+- Deliverable: `renders/control_measurements.json` + figures; these numbers replace the hand-picked control
+  (`DUR`, `CV_TRANS`, `VV_TRANS`, `VP_LEAD`, `TAIL`, `LOWER`).
 
 ## 7. Phase G — geometric articulators (the core build; after a "go")
 1. **Anatomy model** that scales: tract length, pharynx / oral proportions, larynx size, palate, teeth, lips; male and

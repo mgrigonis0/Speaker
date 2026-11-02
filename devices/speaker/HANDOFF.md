@@ -9,7 +9,8 @@ the whole never against real singing; the control (timing, durations, glides) is
 work fitted numbers instead of modelling parts. **The plan was revised (user, 2026-11-03): model first, measured
 control.** The geometric articulator model (jaw, tongue, lips, velum, larynx height; earlier deferred) is now the core,
 anatomy scales across sex / age, timing comes from measured singers, every change is tested on whole sung lines against
-real recordings and on data it was not fitted to. **Next action: Phase R (research, no building)** — see "Next step".
+real recordings and on data it was not fitted to. **Phase R done (2026-11-03): `research/data-sources.md`; plan
+refined (§5a, §6). Next action: the user's "go" on Phase M** — see "Next step".
 
 ## What it does
 A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (lungs, vocal folds, throat, mouth), not samples or neural models, so age, sex, timbre and singer type are physical settings of one engine. Goal: organic and life-like, aiming toward realism. It exists only as an offline Python/numba prototype so far.
@@ -83,12 +84,12 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 ## Next step
 **Plan: `research/plan-2026-11-03-model-first.md`** (aim, principles, keep / replace list, phases R → M → G, milestone G1,
 carried open items). Approval per stage (CONVENTIONS); nothing gets built without the user's "go".
-1. **Phase R — research, no building (user: "don't start" until asked):** for each gap (reference synthesiser
-   VocalTractLab; anatomy across people; articulator movement; timing in real singing; singers' technique; consonant
-   acoustics; unverified primaries) find the source, check it exists, is reachable from this sandbox and its licence, and
-   note what the model takes from it → `research/data-sources.md`; refine the plan; bring it to the user for a "go".
-2. **Phase M** — measure the control from the VocalSet singers' "row" lines (phoneme segmentation; durations, /oʊ/ and /r/
-   trajectories, bursts, frication); female singers held out.
+1. **Phase R — done 2026-11-03** → `research/data-sources.md`. Reachable from the sandbox: Zenodo (NUS-48E sung +
+   read with phone labels; VocalSet + Annotated VocalSet incl. female "row"; Mainka 2015 singer MRI, CC0), GitHub, PyPI.
+   Blocked: figshare, huggingface, sail.usc.edu. Open questions for the user: OK to install VocalTractLab (GPL, as a
+   yardstick only)? Allow figshare / huggingface (optional)?
+2. **Phase M** — measure the control: NUS-48E durations (sung vs read), VocalSet "row" lines (phone segmentation;
+   /oʊ/ and /r/ trajectories, bursts, frication), Mainka MRI (speech → singing lower tract); female singers held out.
 3. **Phase G** — geometric articulators + scaling anatomy + gestures + noise placed by geometry; gate on the shipping
    singer; **milestone G1: "Row, row, row your boat…" heard as the words by the user**, within the singers' measured range.
 Working rules agreed 2026-11-02/03: no rushing; judge the whole line against real recordings and the user's ears; no UI
