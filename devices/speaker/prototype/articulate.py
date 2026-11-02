@@ -35,7 +35,7 @@ VP_NASAL = None       # port area of a nasal: Story's Table I a_np per nasal (1.
                       # rose to subglottal, voicing collapsed in /m/ and the releases burst like stops
 VP_LEAD = 0.04        # s: port opens this much before the oral closure, closes this much after the release
 H_ADD = 0.35          # adduction factor at the middle of /h/
-DUR = dict(stop=0.06, nasal=0.07, fric=0.08, liquid=0.07, h=0.08)   # s, consonant hold (sung, short)
+DUR = dict(stop=0.06, nasal=0.07, fric=0.08, liquid=0.07, h=0.08, glide=0.07)   # s, consonant hold (sung, short)
 LARYNX_DROP = 0.8     # cm: vt_model.singer's default larynx lowering (the singer's lower tract, Mainka 2015)
 TAIL = 0.25           # s: the last note is held this long after its coda (singer.RELEASE: the voice fades on it)
 
@@ -46,7 +46,16 @@ DIPH = {'AY': ('aa', 'ih'), 'OY': ('aw', 'ih'), 'AW': ('aa', 'uh')}
 CONS = {'B': ('stop', 'b'), 'D': ('stop', 'd'), 'G': ('stop', 'g'), 'P': ('stop', 'b'), 'T': ('stop', 'd'), 'K': ('stop', 'g'),
         'M': ('nasal', 'm'), 'N': ('nasal', 'n'), 'NG': ('nasal', 'ng'),
         'F': ('fric', 'f'), 'V': ('fric', 'f'), 'TH': ('fric', 'th'), 'DH': ('fric', 'th'), 'S': ('fric', 's'), 'Z': ('fric', 's'),
-        'SH': ('fric', 'sh'), 'ZH': ('fric', 'sh'), 'R': ('liquid', 'r'), 'L': ('liquid', 'l'), 'HH': ('h', None)}
+        'SH': ('fric', 'sh'), 'ZH': ('fric', 'sh'), 'R': ('liquid', 'r'), 'L': ('liquid', 'l'), 'HH': ('h', None),
+        'W': ('glide', 'w'), 'Y': ('glide', 'j')}
+# affricates as a stop closure followed by its fricative (alveolar closure, postalveolar release)
+VOICELESS = {'P', 'T', 'K', 'F', 'TH', 'S', 'SH', 'HH'}
+AFFRIC = {'CH': ['T', 'SH'], 'JH': ['D', 'ZH']}
+# glides (Stage B): /w/, /j/ are "extreme /u/, /i/" (Espy-Wilson 1992): the substrate moves to the vowel and a
+# tighter constriction is added at its narrowest place (lips for /u/, palate for /i/). a_c 0.07 cm^2 (r_c 6): /w/ F1
+# 271 / F2 663 Hz (our /u/ 303 / 677: both lower, as published; indicative synthesis targets 250 / 750); /j/ F1 262 /
+# F3 3087 (our /i/ 307 / 2828: F1 lower, F3 higher, as published). `sb_glide_check.py`
+GLIDE = {'w': ('uu', (44, 0.07, 6, 1.0, 1.0)), 'j': ('ii', (32, 0.07, 6, 1.0, 1.0))}
 
 
 def _mj(t, t0, t1):
@@ -56,6 +65,8 @@ def _mj(t, t0, t1):
 def timeline(sylls):
     """-> notes [(midi, dur, vowel)], vowel targets [(t, vowel)], consonant events [(kind, name, t_on, t_off)]"""
     t = 0.0; notes = []; vt = []; ev = []
+    ex = lambda ph: [q for p in ph for q in AFFRIC.get(p, [p])]
+    sylls = [(m, d, ex(o), n, ex(c)) for m, d, o, n, c in sylls]
     for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
         # sung practice: onset consonants come before the beat so the vowel lands on it (the first syllable,
         # with nothing before it, starts its consonants at 0)
@@ -140,6 +151,11 @@ def build(sylls, cps, n_grid=None):
     mags = []
     vp = np.zeros(nchunk); addu = np.ones(nchunk)
     for k, nm, t_on, t_off, ph in ev:
+        if ph in VOICELESS:
+            # voiceless obstruents: a glottal opening gesture over the consonant, as for /h/ (Loefqvist & Yoshioka
+            # 1980: one abduction peak per voiceless obstruent, near its middle for fricatives)
+            mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
+            addu = np.minimum(addu, 1 - (1 - H_ADD) * SV.minjerk(w))
         if k == 'h':
             mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
             addu = np.minimum(addu, 1 - (1 - H_ADD) * SV.minjerk(w)); continue
@@ -147,6 +163,11 @@ def build(sylls, cps, n_grid=None):
         # the phrase-final coda is held to the end (the voice fades on it, no release)
         fall = 1 - _mj(tt, t_off, t_off + CV_TRANS) if t_off < T - TAIL - 1e-6 else np.ones_like(tt)
         env = np.minimum(rise, fall)
+        if k == 'glide':
+            gv, gc = GLIDE[nm]
+            par = par + (np.array(Q[gv])[None, :] - par) * env[:, None]
+            mags.append((gc[:4], gc[4] * env))
+            continue
         if k == 'liquid':
             q1_, q2_, lcs, acs, rcs, scs, mcs = SV.LIQ_TUNED[nm]
             for c in zip(lcs, acs, rcs, scs, mcs):

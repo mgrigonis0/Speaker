@@ -357,9 +357,11 @@ def fit_subglottal_wall(target=(554, 1327, 2179)):
 KIN_LOSS = 1.0       # Stage B: Borda-Carnot loss at a sudden expansion (dP = KIN_LOSS rho/2 U^2 (1/A_up - 1/A_down)^2),
                      # the jet exit of a constriction (Birkholz / Maeda tube models); it keeps flow through a closing
                      # constriction from storing and releasing energy as a click
-KIN_A = 0.1          # cm^2: the loss acts only downstream of constrictions narrower than this, fading in linearly
-                     # below it (a jet separates only after a narrow constriction; applied at every vowel junction it
-                     # modulated the voice during vowel changes: gate VC 100 Hz excess 0.2 -> 7.8 dB)
+KIN_A = 0.3          # cm^2: the loss acts only downstream of constrictions narrower than this (a jet separates only
+                     # after a narrow constriction; applied at every vowel junction it modulated the voice during vowel
+                     # changes: gate VC 100 Hz excess 0.2 -> 7.8 dB). Full loss below KIN_A0, fading out linearly to KIN_A
+KIN_A0 = 0.1         # (Stage B fricatives: the old linear fade from 0 to 0.1 cm^2 gave /S T/ (0.05) half the loss and
+                     # /f/ (0.101) none: 778 cm^3/s through a 0.1 cm^2 gap whose Bernoulli limit is ~316)
 A_WALL = 0.2         # cm^2: below this a section's yielding-wall coupling scales with its area (Stage B: at a
                      # closure the touching walls stop feeding a vanishing volume; keeps the wall-volume
                      # resonance bounded, which otherwise went above Nyquist and unstable)

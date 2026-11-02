@@ -33,7 +33,9 @@ are documented but give a different mass/stiffness scale), IF72's cubic spring n
 import numpy as np
 from numba import njit
 import phys_tract as PT
-from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_EFF, A_WALL, KIN_LOSS, KIN_A
+from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_EFF, A_WALL, KIN_LOSS, KIN_A, KIN_A0
+TURB_A = 1.0         # cm^2: sections wider than this never get a turbulence source (their U^3 A^-2.5 is negligible)
+TURB_REC = 1800.0    # critical Reynolds number for supraglottal turbulence (commonly used value; primary not read)
 
 B_LUNG = 4
 
@@ -940,7 +942,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
                 if bt[b] == 2:                       # velopharyngeal port: the jet leaves the port itself
                     au = Ab[b]
                 if ad > au and au < KIN_A:
-                    k1b += KIN_LOSS * (1.0 - au / KIN_A) * 0.5 * RHO * abs(U[b]) * (1.0 / au - 1.0 / ad) ** 2
+                    k1b += KIN_LOSS * min(1.0, (KIN_A - au) / (KIN_A - KIN_A0)) * 0.5 * RHO * abs(U[b]) * (1.0 / au - 1.0 / ad) ** 2
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
                     dP -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
@@ -1050,7 +1052,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
                        P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
                        dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1), dx_end=np.zeros(1),
-                       dxv0=np.zeros(1), dxv1=np.zeros(1)):
+                       dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0):
     """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
     left updated, so a render can run in chunks with a controller between them (rec_every = 1).
     S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
@@ -1087,6 +1089,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     ramp_p = bA_end.shape[0] > 1; bA0 = bA.copy()          # Stage B: port areas (velum) ramp across the chunk
     # Stage B (Routine 1 fix): section lengths ramp across the chunk too (each frame's own tract length: larynx
     # height, lip protrusion); a section that lengthens takes in air A * d(dx)/dt (continuity, like the wall term)
+    turb = nfs.shape[0] > 1 and tmask.shape[0] == nb and kturb > 0.0
     ramp_x = dx_end.shape[0] > 1; dx0 = dx.copy(); dx1 = dx_end if ramp_x else dx0
     # the length path is a cubic Hermite through the chunk-edge lengths with the edge rates d(dx)/dt (dxv0, dxv1) as
     # slopes, so the inflow A d(dx)/dt is continuous across chunk edges (a linear path stepped it every chunk: the
@@ -1257,13 +1260,22 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 if bt[b] == 2:                       # velopharyngeal port: the jet leaves the port itself
                     au = Ab[b]
                 if ad > au and au < KIN_A:
-                    k1b += KIN_LOSS * (1.0 - au / KIN_A) * 0.5 * RHO * abs(U[b]) * (1.0 / au - 1.0 / ad) ** 2
+                    k1b += KIN_LOSS * min(1.0, (KIN_A - au) / (KIN_A - KIN_A0)) * 0.5 * RHO * abs(U[b]) * (1.0 / au - 1.0 / ad) ** 2
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
                     dP -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
                     dP -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (U[b] - h3))
+                if turb and tmask[b] > 0.0:
+                    # Stage B TEMPORARY turbulence source (replaced in Stage C): a series pressure source at the exit of
+                    # each narrow section, Stevens (1971, 1998) p_s ~ U^3 A^-2.5, switched on smoothly above the
+                    # critical Reynolds number (Re on the section's equivalent diameter)
+                    au_ = A[l] if U[b] >= 0.0 else A[r]
+                    if au_ < TURB_A:
+                        uu_ = abs(U[b]); Re_ = uu_ / au_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
+                        if Re_ > TURB_REC:
+                            dP += kturb * tmask[b] * nfs[t] * uu_ * uu_ * uu_ / au_ ** 2.5 * (1.0 - (TURB_REC / Re_) ** 2)
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])

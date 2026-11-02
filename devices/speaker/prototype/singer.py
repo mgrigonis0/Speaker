@@ -278,6 +278,10 @@ SUNG_KW = {}         # vt_model.sung options (larynx_drop, hypo_widen); default 
 VOWEL_TRANS = 0.12   # s, vowel-to-vowel movement (CV transitions 25-48 ms are faster; vowel glides ~100-150 ms)
 
 
+TURB_TEETH = 1.1  # cm behind the lip opening: jets leaving behind this point meet the teeth (obstacle source); the
+                  # teeth sit at Story's dental place (section 42, ~1.0 cm on our grid): a dental /T/ jet leaves at them
+TURB_FREE = 0.2   # source factor of a jet with no obstacle in front (set by sb_fric_calib.py)
+TURB_K = 3.7e-9      # Stage B TEMPORARY turbulence source constant (cgs; p_s = K U^3 A^-2.5): 0 = off; set by sb_fric_calib.py
 FF_ART = True     # Stage B: pitch feed-forward over the articulated vowels (False: each note's first vowel only)
 A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
 
@@ -421,6 +425,22 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     hfs = np.zeros(4 * NB + 4 * NS)          # band states of the sqrt(f) wall losses
     out = np.zeros(N); ug_hist = np.zeros(N)
     nf = G.aspiration_source(N, seed + 11) if aspiration else None
+    # Stage B: frication noise (unit RMS, 2nd-order band-pass 200 Hz - 10 kHz) and the tract junctions that may carry
+    # it (inside the tract, above the epilarynx: the laryngeal jet has the glottal aspiration source)
+    nfs = None; tmask = None
+    if TURB_K > 0.0 and art is not None:
+        from scipy.signal import butter, lfilter
+        w_ = np.random.default_rng(seed + 23).standard_normal(N)
+        bz, az = butter(2, [200.0, 10000.0], btype='bandpass', fs=FS); nfs = lfilter(bz, az, w_); nfs /= np.std(nfs)
+        ts_ = list(keys['tract']); pos = {nd: j for j, nd in enumerate(ts_)}; ep = int(np.ceil(3.2 / (Lsing / len(ts_))))
+        # obstacle (Stevens 1998; Shadle 1985): a jet leaving more than TURB_TEETH cm behind the lips meets the teeth
+        # (strident /s S/), one leaving in front of them does not (/f T/); the free jet's source is TURB_FREE weaker
+        dxs = Lsing / len(ts_)
+        def _tm(b):
+            if not (arr['bt'][b] == 0 and arr['bl'][b] in pos and arr['br'][b] in pos and pos[arr['bl'][b]] >= ep):
+                return 0.0
+            return 1.0 if Lsing - (pos[arr['bl'][b]] + 0.5) * dxs > TURB_TEETH else TURB_FREE
+        tmask = np.array([_tm(b) for b in range(NB)])
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
     cl_log = np.zeros(nchunk); tgt_log = np.full(nchunk, np.nan)   # loudness loop: correction (dB) and target
     ugm = np.zeros(nchunk); tal = np.zeros(nchunk)                  # mean glottal flow, posture TA per chunk
@@ -585,7 +605,8 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
-                                 Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)))
+                                 Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)),
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=tmask, kturb=TURB_K)))
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         ugm[i] = float(np.mean(o[1])); tal[i] = ta_now
         w0 = max(0, s0 + CH - int(0.04 * FS))

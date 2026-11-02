@@ -1,0 +1,27 @@
+{
+ "K": 3.7e-09,
+ "measured": {
+  "SH": {
+   "norm_amp": -22.9,
+   "peak_hz": 2062
+  },
+  "F": {
+   "norm_amp": -25.0,
+   "peak_hz": 4712
+  },
+  "TH": {
+   "norm_amp": -40.2,
+   "peak_hz": 3862
+  }
+ },
+ "published": {
+  "strident": [
+   -23,
+   5.6
+  ],
+  "nonstrident": [
+   -41,
+   4.7
+  ]
+ }
+}
