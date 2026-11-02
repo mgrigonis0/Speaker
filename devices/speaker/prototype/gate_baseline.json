@@ -24,12 +24,13 @@
  "PH 10 click events": 0,
  "PH 10 snap p99 (worst note)": 6.296290249006821,
  "LT sung /a/ bands outside singers IQR+-3 dB": 3,
- "AR played vowels worst |F1-F3 error| (%)": 7.4,
  "AR stops/nasals open at mid-hold (count)": 0.0,
- "AR /r/ F3 in the lyric, worst (Hz)": 1246.0,
- "AR lyric 5.7 max |cents|": 50.153694666281346,
- "AR lyric 5.7 click events": 208,
- "AR lyric 5.7 snap p99 (whole phrase)": 45.777935618849725,
- "AR nasal murmur N1 in the lyric, worst (Hz)": 308.0,
- "AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing": 0.0
+ "AR /r/ F3 in the lyric, worst (Hz)": 1682.0,
+ "AR lyric 5.7 max |cents|": 23.1982152738983,
+ "AR lyric 5.7 click events": 149,
+ "AR lyric 5.7 snap p99 (whole phrase)": 29.868793231594164,
+ "AR nasal murmur N1 in the lyric, worst (Hz)": 311.0,
+ "AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing": 0.0,
+ "AR cardinal vowels vs VocalSet singers, worst |F1-F4 error| (%)": 7.768924302788838,
+ "AR sung a e i o u: bands outside singers IQR+-3 dB (0.5-5 kHz)": 21
 }

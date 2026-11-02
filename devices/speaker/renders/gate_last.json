@@ -16,7 +16,7 @@
    "hi": 90,
    "ok": true,
    "regressed": false,
-   "baseline": 46.0
+   "baseline": 48.0
   },
   {
    "name": "S1 closed-lips resonance (Hz)",
@@ -52,7 +52,7 @@
    "hi": 0.3,
    "ok": true,
    "regressed": false,
-   "baseline": 0.17
+   "baseline": 0.171
   },
   {
    "name": "S2 NAQ at 5.7 cmH2O",
@@ -70,7 +70,7 @@
    "hi": 0.13,
    "ok": true,
    "regressed": false,
-   "baseline": 0.065
+   "baseline": 0.064
   },
   {
    "name": "S2 brightening 4.5-8 kHz (dB/dB)",
@@ -79,7 +79,7 @@
    "hi": 0.5,
    "ok": true,
    "regressed": false,
-   "baseline": 0.43539140199771126
+   "baseline": 0.42160492498439445
   },
   {
    "name": "S2 mean flow at 5.7 (mL/s)",
@@ -88,16 +88,16 @@
    "hi": 340,
    "ok": true,
    "regressed": false,
-   "baseline": 234.0
+   "baseline": 233.0
   },
   {
-   "name": "AR played vowels worst |F1-F3 error| (%)",
-   "value": 7.4,
+   "name": "AR cardinal vowels vs VocalSet singers, worst |F1-F4 error| (%)",
+   "value": 7.768924302788838,
    "lo": 0,
    "hi": 10,
    "ok": true,
    "regressed": false,
-   "baseline": 7.4
+   "baseline": null
   },
   {
    "name": "AR stops/nasals open at mid-hold (count)",
@@ -110,21 +110,21 @@
   },
   {
    "name": "AR /r/ F3 in the lyric, worst (Hz)",
-   "value": 1246.0,
+   "value": 1682.0,
    "lo": 1300,
    "hi": 1800,
-   "ok": false,
+   "ok": true,
    "regressed": false,
    "baseline": 1246.0
   },
   {
    "name": "AR nasal murmur N1 in the lyric, worst (Hz)",
-   "value": 308.0,
+   "value": 311.0,
    "lo": 250,
    "hi": 300,
    "ok": false,
    "regressed": false,
-   "baseline": null
+   "baseline": 308.0
   },
   {
    "name": "AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing",
@@ -133,7 +133,7 @@
    "hi": 0,
    "ok": true,
    "regressed": false,
-   "baseline": null
+   "baseline": 0.0
   },
   {
    "name": "PH 5.7 max |cents|",
@@ -142,7 +142,7 @@
    "hi": 15,
    "ok": true,
    "regressed": false,
-   "baseline": 14.313619697485473
+   "baseline": 13.797783331807285
   },
   {
    "name": "PH 5.7 click events",
@@ -151,7 +151,7 @@
    "hi": 0,
    "ok": false,
    "regressed": false,
-   "baseline": 39
+   "baseline": 8
   },
   {
    "name": "PH 5.7 snap p99 (worst note)",
@@ -160,7 +160,7 @@
    "hi": 5.2,
    "ok": false,
    "regressed": false,
-   "baseline": 9.987798873628398
+   "baseline": 8.165096866625332
   },
   {
    "name": "VC same-pitch vowel change: 100 Hz re note (dB)",
@@ -168,8 +168,8 @@
    "lo": -99,
    "hi": 6,
    "ok": true,
-   "regressed": true,
-   "baseline": 0.239583712495687
+   "regressed": false,
+   "baseline": 0.8318192842230303
   },
   {
    "name": "VC same-pitch vowel change: HNR (dB)",
@@ -178,7 +178,7 @@
    "hi": 99,
    "ok": true,
    "regressed": false,
-   "baseline": 20.8
+   "baseline": 21.1
   },
   {
    "name": "ST chunk-edge jumps: fold rows (prm)",
@@ -241,7 +241,7 @@
    "hi": 15,
    "ok": true,
    "regressed": false,
-   "baseline": 13.857218925343467
+   "baseline": 8.492023629008743
   },
   {
    "name": "PH 10 click events",
@@ -250,7 +250,7 @@
    "hi": 0,
    "ok": true,
    "regressed": false,
-   "baseline": 4
+   "baseline": 0
   },
   {
    "name": "PH 10 snap p99 (worst note)",
@@ -259,34 +259,43 @@
    "hi": 5.2,
    "ok": false,
    "regressed": false,
-   "baseline": 7.942003524423816
+   "baseline": 6.296290249006821
+  },
+  {
+   "name": "AR sung a e i o u: bands outside singers IQR+-3 dB (0.5-5 kHz)",
+   "value": 21,
+   "lo": 0,
+   "hi": 5,
+   "ok": false,
+   "regressed": false,
+   "baseline": null
   },
   {
    "name": "AR lyric 5.7 max |cents|",
-   "value": 50.153694666281346,
+   "value": 23.1982152738983,
    "lo": 0,
    "hi": 15,
    "ok": false,
-   "regressed": true,
-   "baseline": 46.71413801148483
+   "regressed": false,
+   "baseline": 50.153694666281346
   },
   {
    "name": "AR lyric 5.7 click events",
-   "value": 208,
+   "value": 149,
    "lo": 0,
    "hi": 0,
    "ok": false,
    "regressed": false,
-   "baseline": 234
+   "baseline": 208
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
-   "value": 45.777935618849725,
+   "value": 29.868793231594164,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
    "regressed": false,
-   "baseline": 48.65244782812987
+   "baseline": 45.777935618849725
   },
   {
    "name": "LT sung /a/ failed to run",
@@ -298,5 +307,5 @@
    "baseline": null
   }
  ],
- "when": "2026-11-02 21:19"
+ "when": "2026-11-03 00:16"
 }
