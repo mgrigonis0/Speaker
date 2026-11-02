@@ -2,7 +2,7 @@
  "rows": [
   {
    "name": "S1 F1 bandwidth median (Hz)",
-   "value": 62.0,
+   "value": 51.0,
    "lo": 35,
    "hi": 90,
    "ok": true,
@@ -11,25 +11,25 @@
   },
   {
    "name": "S1 F2 bandwidth median (Hz)",
-   "value": 43.0,
+   "value": 46.0,
    "lo": 45,
    "hi": 90,
-   "ok": false,
+   "ok": true,
    "regressed": false,
    "baseline": 43.0
   },
   {
    "name": "S1 closed-lips resonance (Hz)",
-   "value": 213.0,
+   "value": 175.0,
    "lo": 150,
    "hi": 200,
-   "ok": false,
+   "ok": true,
    "regressed": false,
    "baseline": 213.0
   },
   {
    "name": "S1 piriform zero /a/ (Hz)",
-   "value": 3981.0,
+   "value": 3973.0,
    "lo": 4000,
    "hi": 5000,
    "ok": false,
@@ -38,7 +38,7 @@
   },
   {
    "name": "S2 onset threshold (cmH2O)",
-   "value": 3.98,
+   "value": 3.88,
    "lo": 3.0,
    "hi": 5.0,
    "ok": true,
@@ -47,7 +47,7 @@
   },
   {
    "name": "S2 NAQ at 4 cmH2O",
-   "value": 0.183,
+   "value": 0.17,
    "lo": 0.137,
    "hi": 0.3,
    "ok": true,
@@ -56,7 +56,7 @@
   },
   {
    "name": "S2 NAQ at 5.7 cmH2O",
-   "value": 0.114,
+   "value": 0.106,
    "lo": 0.1,
    "hi": 0.15,
    "ok": true,
@@ -65,7 +65,7 @@
   },
   {
    "name": "S2 NAQ at 10 cmH2O",
-   "value": 0.07,
+   "value": 0.065,
    "lo": 0.06,
    "hi": 0.13,
    "ok": true,
@@ -74,22 +74,171 @@
   },
   {
    "name": "S2 brightening 4.5-8 kHz (dB/dB)",
-   "value": 0.26638145706378724,
+   "value": 0.43539140199771126,
    "lo": -0.2,
    "hi": 0.5,
    "ok": true,
-   "regressed": false,
+   "regressed": true,
    "baseline": 0.26638145706378724
   },
   {
    "name": "S2 mean flow at 5.7 (mL/s)",
-   "value": 235.0,
+   "value": 234.0,
    "lo": 60,
    "hi": 340,
    "ok": true,
    "regressed": false,
    "baseline": 235.0
+  },
+  {
+   "name": "PH 5.7 max |cents|",
+   "value": 14.313619697485473,
+   "lo": 0,
+   "hi": 15,
+   "ok": true,
+   "regressed": true,
+   "baseline": 9.896732429312443
+  },
+  {
+   "name": "PH 5.7 click events",
+   "value": 39,
+   "lo": 0,
+   "hi": 0,
+   "ok": false,
+   "regressed": true,
+   "baseline": 1
+  },
+  {
+   "name": "PH 5.7 snap p99 (worst note)",
+   "value": 9.987798873628398,
+   "lo": 0,
+   "hi": 5.2,
+   "ok": false,
+   "regressed": false,
+   "baseline": null
+  },
+  {
+   "name": "VC same-pitch vowel change: 100 Hz re note (dB)",
+   "value": 0.239583712495687,
+   "lo": -99,
+   "hi": 6,
+   "ok": true,
+   "regressed": false,
+   "baseline": 5.956324160457967
+  },
+  {
+   "name": "VC same-pitch vowel change: HNR (dB)",
+   "value": 20.8,
+   "lo": 18,
+   "hi": 99,
+   "ok": true,
+   "regressed": false,
+   "baseline": 20.8
+  },
+  {
+   "name": "ST chunk-edge jumps: fold rows (prm)",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "ok": true,
+   "regressed": false,
+   "baseline": 0
+  },
+  {
+   "name": "ST chunk-edge jumps: lung pressure",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "ok": true,
+   "regressed": false,
+   "baseline": 0
+  },
+  {
+   "name": "ST chunk-edge jumps: chink area",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "ok": true,
+   "regressed": false,
+   "baseline": 0
+  },
+  {
+   "name": "ST chunk-edge jumps: tract areas",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "ok": true,
+   "regressed": false,
+   "baseline": 0
+  },
+  {
+   "name": "ST chunk-edge jumps: tract perimeters",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "ok": true,
+   "regressed": false,
+   "baseline": 0
+  },
+  {
+   "name": "ST chunk-edge jumps: wall flow",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "ok": true,
+   "regressed": false,
+   "baseline": 0
+  },
+  {
+   "name": "PH 10 max |cents|",
+   "value": 13.857218925343467,
+   "lo": 0,
+   "hi": 15,
+   "ok": true,
+   "regressed": true,
+   "baseline": 1.3293974081387743
+  },
+  {
+   "name": "PH 10 click events",
+   "value": 4,
+   "lo": 0,
+   "hi": 0,
+   "ok": false,
+   "regressed": true,
+   "baseline": 0
+  },
+  {
+   "name": "PH 10 snap p99 (worst note)",
+   "value": 7.942003524423816,
+   "lo": 0,
+   "hi": 5.2,
+   "ok": false,
+   "regressed": false,
+   "baseline": null
+  },
+  {
+   "name": "LT sung /a/ bands outside singers IQR+-3 dB",
+   "value": 3,
+   "lo": 0,
+   "hi": 99,
+   "ok": true,
+   "regressed": false,
+   "baseline": 3
   }
  ],
- "when": "2026-11-02 03:27"
+ "when": "2026-11-02 10:58",
+ "lt_diff": [
+  -1.3,
+  2.7,
+  5.4,
+  2.8,
+  -1.8,
+  -3.2,
+  2.6,
+  -1.2,
+  -1.0,
+  -13.6,
+  -9.2,
+  -10.8
+ ]
 }

@@ -40,7 +40,7 @@ def check_s1():
         src = np.zeros(n); src[0] = P.FS_INT
         out, prec, urec = P.simulate(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'],
                                      arr['br'], arr['bt'], arr['bA'], arr['blen'], n, k['tract'][0], src, np.zeros(n), 8 * 980.0,
-                                     k['tract'][len(k['tract']) // 2], k.get('lip_b', -1), P.VISC_EFF, P.FS_INT, 1.0, 1.0)
+                                     k['tract'][len(k['tract']) // 2], k.get('lip_b', -1), getattr(P, 'VISC_EFF', P.VISC_F), P.FS_INT, 1.0, 1.0)
         x = {'out': out, 'p': prec}[rec]
         return np.fft.rfftfreq(n, 1 / P.FS_INT), 20 * np.log10(np.abs(np.fft.rfft(x)) + 1e-20)
     b1 = []; b2 = []
