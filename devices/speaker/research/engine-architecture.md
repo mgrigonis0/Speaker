@@ -1033,3 +1033,5 @@ The singer's-formant region (2.2–3.1 kHz) is within ±3 dB; the real differenc
 
 **Not done, and why:** the other S1 "missing parts" (valleculae, ventricle, interdental / sublingual spaces, nasal passages, wall radiation) were not added: the measured differences are F2 (bandwidth) and 3–4 kHz, and none of these has a sourced size here yet.
 **Next lever, data-backed:** F2 is ~30 % too narrow vs Hanna's closed-glottis value and F1 too wide: re-check the tract's loss split (boundary-layer loss on the wet, non-circular surface vs yielding-wall loss) against Hanna's B1–B3 on a neutral-vowel shape, then re-run the sung /a/ comparison.
+
+**User (listening, s2z_pir vs s2z_wall):** sounds better; the ~3 kHz region is now audible (matches the measured gain at 2.5–3.7 kHz). Piriform change confirmed.
