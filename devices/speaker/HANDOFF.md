@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-02 (S1b: piriform from MRI data; fair /a/ comparison; next: tract loss split)_
+_Last updated: 2026-11-02 (gate added; plan regrouped A–E; Stage A on branch stage-a-losses)_
 
 ## What it does
 A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (lungs, vocal folds, throat, mouth), not samples or neural models, so age, sex, timbre and singer type are physical settings of one engine. Goal: organic and life-like, aiming toward realism. It exists only as an offline Python/numba prototype so far.
@@ -60,6 +60,10 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - VocalSet comparisons are male /a/ only, without loudness or microphone matching.
 
 ## Next step
+**Plan regrouped (2026-11-02, user):** A tract losses → B articulation (S3 + side cavities + consonant geometry) → C high frequencies + noise (S5 + S4) → D styles (S6 + S7) → E port (S8); UI mockup alongside B. **Approval per stage** (CONVENTIONS).
+**Regression gate:** `prototype/gate.py` (S1, S2, phrases, chunk-step detector, same-pitch vowel change, sung /a/ vs VocalSet), baseline `prototype/gate_baseline.json`; main: 19 / 25 pass, fails = known (S1 F2 width, closed lips, piriform zero; snap; one borderline click).
+**Stage A in progress on branch `stage-a-losses`** (engine-architecture "Stage A"): losses calibrated on Fant 1972 + Hanna 2016 (S1 closed lips and B1 now pass), but the singer's pitch loop hunts on the new tract (loud phrase ±19 cents) and the vowel-change residual rose (8.6 dB): fix those, then merge. Also merge the gate's per-note click measure.
+
 **S1b (in progress):** piriform fossae now Dang & Honda MRI means (1.75 cm × 0.74 cm² each; /a/ zero 3.99 kHz); fair sung /a/ vs VocalSet (`prototype/s1b_sung_ltas.py`): 2.2–3.1 kHz within ±3 dB, F2 band +7 dB, 3.1–4.3 kHz −11…−15 dB. S2z's "valley" claim was an artefact (steady sims without breath noise). Next: tract loss split vs Hanna et al. 2016 bandwidths (B2 ~30 % narrow, B1 too wide), then S3.
 
 S2 closed. Next: S1 tract bandwidths (the /a/ colour: F2 +5.7 dB, F2–F3 valley −6…−11 dB vs VocalSet, pitch-averaged, `prototype/s2z_f2_pitch_avg.py`), then S3 articulators. Older notes below.
