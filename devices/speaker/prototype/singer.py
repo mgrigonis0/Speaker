@@ -19,7 +19,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import phys_glottis as G
 import mu_pool as M
 
-FS = G.FS_INT; CD = 16; FC = FS // CD; CH = FS // 100           # 10 ms control chunks
+FS = G.FS_INT; CD = 16; FC = FS // CD
+# control chunks ~10 ms, a whole number of control rows (S2z-c: FS // 100 = 1764 = 110.25 rows slipped every 4th
+# chunk's fold rows by one row: a 25 Hz glitch pattern, strongest when the controls move fast)
+CH = (FS // 100) // CD * CD; CPS = FS / CH                      # 1760 samples, 100.23 chunks per second
 X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.5
 # posture mode (default): vocal-process gap, strain and posterior opening from the five-muscle posture model
 # (posture.py), glottis in slices with the fold's half-sine mode (phys_glottis._slices). Adduction setting
@@ -356,9 +359,9 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             ff[bounds[k]:] = note_act[k]
         # with vowel changes, CT follows the same trajectory as the tract (the vowel sets how much CT a pitch
         # needs, so a timing mismatch between the two gives pitch and loudness surges)
-        ff = smooth_steps(ff, (VOWEL_TRANS if tract_areas is not None else TRANS) * 100)
+        ff = smooth_steps(ff, (VOWEL_TRANS if tract_areas is not None else TRANS) * CPS)
     else:
-        ff = smooth_steps(np.array([act_for(f, amap, fmap) for f in tgt_c]), TRANS * 100)
+        ff = smooth_steps(np.array([act_for(f, amap, fmap) for f in tgt_c]), TRANS * CPS)
     # ripple ratios at control rate (FC), per muscle
     nC = N // CD + 1
     if ripple:
@@ -375,8 +378,8 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
     ugm = np.zeros(nchunk); tal = np.zeros(nchunk)                  # mean glottal flow, posture TA per chunk
     dslope = np.gradient(amap) / np.gradient(1200 * np.log2(np.maximum(fmap, 1) / 100.0))     # act per cent
-    dly = int(DELAY * 100); c = 0.0
-    ldly = int(L_DELAY * 100); cl = 0.0; lev = np.full(nchunk, np.nan); Lref = None
+    dly = int(DELAY * CPS); c = 0.0
+    ldly = int(L_DELAY * CPS); cl = 0.0; lev = np.full(nchunk, np.nan); Lref = None
     lplan_c = lplan[::CH][:nchunk]; pnom_c = pnom[::CH][:nchunk]
     starts = set((np.cumsum([0] + [int(d * FS) for m, d in notes])[:-1] // CH).tolist())
     # S2y: the per-note compensation gain (Hz per cmH2O x CT per Hz) glides across note changes with the CT
@@ -386,14 +389,14 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         kst = np.zeros(nchunk); b_ = sorted(starts)
         for k, b0 in enumerate(b_):
             kst[b0:] = dfdp[k] * dadf[k]
-        kgain = smooth_steps(kst, (VOWEL_TRANS if tract_areas is not None else TRANS) * 100)
-    c_off = 0.0; c_t0 = 0; ta_prev = None
+        kgain = smooth_steps(kst, (VOWEL_TRANS if tract_areas is not None else TRANS) * CPS)
+    c_off = 0.0; c_t0 = 0; ta_prev = None; a_prev = None; pm_prev = None; sl_prev = None
     if tract_areas is not None:
         idx = np.zeros(nchunk, int); b = sorted(starts)
         for k, b0 in enumerate(b):
             idx[b0:] = k
         traj = np.array([tract_areas[k] for k in idx])                     # (nchunk, nsec) stepped
-        traj = np.stack([smooth_steps(traj[:, j], VOWEL_TRANS * 100) for j in range(traj.shape[1])], 1)
+        traj = np.stack([smooth_steps(traj[:, j], VOWEL_TRANS * CPS) for j in range(traj.shape[1])], 1)
         import phys_tract as PT
         tract_sec = keys['tract']
         # S2z: tract areas per chunk edge and the wall velocity there (central difference), so the moving-wall
@@ -435,7 +438,9 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                     cl -= (0.01 / L_TI) * el
         pmul = 2 ** (cl / SPL_PER_DOUBLING)
         s0 = i * CH
-        Pchunk = Pl[s0:s0 + CH] * pmul
+        # S2z-c (gate step detector): the loudness multiplier and the CT command ramp across each chunk from the
+        # previous chunk's value instead of stepping at the chunk edge
+        Pchunk = Pl[s0:s0 + CH] * np.linspace(pmul if pm_prev is None else pm_prev, pmul, CH); pm_prev = pmul
         # pitch-pressure compensation: CT offset for the expected F0 shift of the current pressure
         dP = float(np.mean(Pchunk)) / G.CMH2O - pnom_c[i]
         comp = 0.0
@@ -454,7 +459,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             since = i - max(b0 for b0 in starts if b0 <= i)
             # large errors are left to the feed-forward only right after a note change; afterwards the singer
             # corrects them too (voluntary response, 250-600 ms; Hain et al. 2000), at the capped error rate
-            if abs(e) >= GATE and since > int(0.25 * 100):
+            if abs(e) >= GATE and since > int(0.25 * CPS):
                 e = float(np.clip(e, -GATE, GATE))
             if abs(e) <= GATE:
                 c -= (0.01 / TI) * e * float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], dslope[np.isfinite(fmap)]))
@@ -467,7 +472,9 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         # breath moved fast (note changes), and each step kicked one cycle into a pop
         ta_rows = np.linspace(ta_now if ta_prev is None else ta_prev, ta_now, r1 - r0); ta_prev = ta_now
         slope_now = float(np.interp(tgt_c[i], fmap[np.isfinite(fmap)], dslope[np.isfinite(fmap)]))   # act per cent
-        ct_rows = np.maximum(0.0, a_cmd + vib_row[r0:r1] * slope_now) * ratio['CT'][r0:r1]
+        a_rows = np.linspace(a_cmd if a_prev is None else a_prev, a_cmd, r1 - r0); a_prev = a_cmd
+        sl_rows = np.linspace(slope_now if sl_prev is None else sl_prev, slope_now, r1 - r0); sl_prev = slope_now
+        ct_rows = np.maximum(0.0, a_rows + vib_row[r0:r1] * sl_rows) * ratio['CT'][r0:r1]
         prm, ach = rules(ct_rows, ta_rows * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
                          addu[np.minimum(np.arange(r0, r1) * CD, N - 1)], ta_post=ta_rows)
         A_end = None; mv = {}
@@ -475,7 +482,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             a_now = a_all[i]; a_next = a_all[min(i + 1, nchunk - 1)]
             arr['A'][tract_sec] = a_now
             arr['S'][tract_sec] = PT.perimeter_tract(a_now, Lsing / len(a_now))
-            if np.max(np.abs(a_next - a_now)) > 1e-6:
+            if np.max(np.abs(a_next - a_now)) > 1e-6 or np.any(v_edge[i]) or np.any(v_edge[min(i + 1, nchunk - 1)]):
                 A_end = arr['A'].copy(); A_end[tract_sec] = a_next      # move smoothly across the chunk
                 mv = dict(dV0=np.zeros(NS), dV1=np.zeros(NS), S_end=arr['S'].copy())
                 mv['dV0'][tract_sec] = v_edge[i]; mv['dV1'][tract_sec] = v_edge[min(i + 1, nchunk - 1)]

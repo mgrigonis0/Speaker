@@ -1089,11 +1089,21 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     for t in range(n):
         if moving:
             fr = (t + 1.0) / n
-            A = A0 + (A_end - A0) * fr
+            if ramp_v:
+                # S2z-c: cubic Hermite area path through the chunk-edge areas with the edge wall velocities as
+                # slopes (dA/dt = dV/dt / dx), and the wall flow its exact derivative: area and its speed both
+                # continuous across chunk edges (the linear path kinked the area every chunk)
+                u = (t + 0.5) / n; Tc = n * dt
+                m0 = dV0 / dx; m1 = dV1 / dx
+                A = ((2 * u ** 3 - 3 * u ** 2 + 1) * A0 + (u ** 3 - 2 * u ** 2 + u) * Tc * m0
+                     + (-2 * u ** 3 + 3 * u ** 2) * A_end + (u ** 3 - u ** 2) * Tc * m1)
+                A = np.maximum(A, 1e-4)
+                dVdt = ((6 * u ** 2 - 6 * u) * A0 / Tc + (3 * u ** 2 - 4 * u + 1) * m0
+                        + (-6 * u ** 2 + 6 * u) * A_end / Tc + (3 * u ** 2 - 2 * u) * m1) * dx
+            else:
+                A = A0 + (A_end - A0) * fr
             if ramp_s:
                 S = S0 + (S_end - S0) * fr
-            if ramp_v:
-                dVdt = dV0 + (dV1 - dV0) * (t + 0.5) / n
             As = A[gsub]; Ae = A[gsup]                  # S2z: glottal entry/exit areas follow the moving tract
             Cs = A * dx / (RHO * C * C)
             Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)

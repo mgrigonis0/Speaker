@@ -46,7 +46,7 @@ def run(P, var):
     global SIM_KE0
     n = int(0.8 * FS)
     ta = float(S.ta_of(P)) * (0.5 if var == 'ta_half' else 1.0)
-    add = float(var[3:]) if var.startswith('add') else 0.5
+    add = float(var[3:]) if var.startswith('add') else float(S.POSTURE['LCA'])     # base = the singer's posture
     post = dict(LCA=add, IA=add, PCA=0.0, TA=ta)
     prm, ach = T.prm_for(n, 0.3, post)
     if var == 'conv2':
