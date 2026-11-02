@@ -89,6 +89,15 @@ def check_ar():
         if k in ('stop', 'nasal'):
             i = min(int(0.5 * (t0 + t1) * 100), art['n_chunks'] - 1)
             n_open += float(np.min(art['areas'][i])) > 0.01
+    import sv_fit as SF
+    T = json.load(open(os.path.join(HERE, '..', 'renders', 'sv_vowel_targets.json')))['summary']
+    sv_worst = 0.0
+    for c, v in SF.CARD.items():
+        Fm = SF.formants4(*AR.vowel_area(v, art_n_grid()))
+        e = 100 * np.abs(Fm / np.array(T[c]['F_median'], float) - 1)
+        if c == 'u':
+            e[1] = 0.0                      # /u/ F2: the singers' spread is too wide to judge (tracker misses)
+        sv_worst = max(sv_worst, float(np.nanmax(e)))
     import sb_glide_check as GC
     gl = GC.run(save=False)
     c = RC.run(save=False)
@@ -96,11 +105,39 @@ def check_ar():
     n1w = max(n1, key=lambda x: max(250 - x, x - 300, 0)) if n1 else float('nan')
     f3 = [r['peaks'][2] for r in c.values() if r['phone'] in ('R', 'ER') and len(r['peaks']) > 2]
     f3w = max(f3, key=lambda x: max(1300 - x, x - 1800, 0)) if f3 else float('nan')
-    return [('AR played vowels worst |F1-F3 error| (%)', float(worst_v), (0, 10), 'lower'),
+    return [('AR cardinal vowels vs VocalSet singers, worst |F1-F4 error| (%)', sv_worst, (0, 10), 'lower'),
             ('AR stops/nasals open at mid-hold (count)', float(n_open), (0, 0), 'lower'),
             ('AR /r/ F3 in the lyric, worst (Hz)', float(f3w), (1300, 1800), 'higher'),
             ('AR nasal murmur N1 in the lyric, worst (Hz)', float(n1w), (250, 300), 'higher'),
             ('AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing', float(sum(not g['pass_'] for g in gl['glides'].values())), (0, 0), 'lower')]
+
+
+def art_n_grid():
+    import articulate as AR
+    return AR.build(AR.LYRIC, 100)['n_grid']
+
+
+def sv_job():
+    """a e i o u sung through the articulated (lyric) path at C3, band levels of each note's middle vs the VocalSet
+    singers' scales (sv_vowel_targets.json): bands outside the singers' IQR by more than 3 dB, 500 Hz-5 kHz"""
+    import singer as S, articulate as AR, lyrics as LY, sv_vowel_targets as VT
+    text = 'ah[AA1] eh[EH1] ee[IY1] oh[OW1] oo[UW1]'
+    art = AR.build(LY.parse(text, [(48, 1.2)] * 5), S.CPS)
+    y, log = S.sing(None, P0=5.7, art=art)
+    T = json.load(open(os.path.join(HERE, '..', 'renders', 'sv_vowel_targets.json')))['summary']
+    fs = 44100; n = int(0.04 * fs); out = 0; per = {}
+    for k, c in enumerate('aeiou'):
+        t0 = k * 1.2
+        P_ = 0
+        for t in np.arange(t0 + 0.35, t0 + 0.95, 0.02):
+            i0 = int(t * fs) - n // 2
+            P_ = P_ + np.abs(np.fft.rfft(y[i0:i0 + n] * np.hanning(n))) ** 2
+        f = np.fft.rfftfreq(n, 1 / fs)
+        L = np.array([10 * np.log10(np.sum(P_[(f >= a) & (f < b)]) + 1e-20) for a, b in VT.BANDS]); L = L - L.max()
+        lo = np.array(T[c]['bands_q25']) - 3; hi = np.array(T[c]['bands_q75']) + 3
+        bad = [(a, round(float(L[j]), 1)) for j, (a, b) in enumerate(VT.BANDS) if a >= 500 and not lo[j] <= L[j] <= hi[j]]
+        per[c] = bad; out += len(bad)
+    return dict(sv_bands_outside=out, sv_detail=per)
 
 
 def lyric_job():
@@ -209,7 +246,7 @@ def _worker(job, outpath):
     elif job == 'ph10':
         r = phrase_job(10.0, False)
     elif job == 'lyric':
-        r = lyric_job()
+        r = lyric_job(); r.update(sv_job())
     else:
         r = lt_job()
     r['seconds'] = round(time.time() - t)
@@ -250,7 +287,8 @@ def main():
                 checks.append((f'ST chunk-edge jumps: {name}', n, (0, 0), 'lower'))
         if os.path.exists('/tmp/gate_lyric.json'):
             r = json.load(open('/tmp/gate_lyric.json'))
-            checks += [('AR lyric 5.7 max |cents|', max(abs(c) for c in r['cents']), (0, 15), 'lower'),
+            checks += [('AR sung a e i o u: bands outside singers IQR+-3 dB (0.5-5 kHz)', r['sv_bands_outside'], (0, 5), 'lower'),
+                       ('AR lyric 5.7 max |cents|', max(abs(c) for c in r['cents']), (0, 15), 'lower'),
                        ('AR lyric 5.7 click events', r['events'], (0, 0), 'lower'),
                        ('AR lyric 5.7 snap p99 (whole phrase)', r['snap'], (0, 5.2), 'lower')]
         else:

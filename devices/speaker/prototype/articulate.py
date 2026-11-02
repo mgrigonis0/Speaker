@@ -100,9 +100,21 @@ def grid_n(L):
     return max(2, int(round(L / 0.4)))
 
 
+# Singer's lower tract (2026-11-02 recalibration to VocalSet singers, sv_fit.py): shared by all vowels.
+# drop: larynx lowering (cm) and widen: hypopharynx widening (fraction), as vt_model.singer (Mainka et al. 2015);
+# epi_area / epi_len: an epilarynx tube (glottis to epi_len cm, area epi_area cm^2) kept on every vowel, blended into
+# the vowel's own shape over the next 0.4 cm. Our speaker's MRI vowels have such a tube only in /a/ (~0.2-0.33 cm^2
+# up to ~3 cm); in /i o u/ it opens after ~1.2 cm. Trained singers keep it narrow on all vowels (the singer's formant,
+# Sundberg 1974; Titze & Story 1997). epi_len 2.8 cm = our speaker's /a/ tube.
+# Fitted (sv_fit.py, renders/sv_fit.json): grid over epi_area 0.2-0.5, drop 0.8-1.6, widen 0.219-0.45; best 0.5 / 1.2 /
+# 0.45 (0.5 / 0.8 / 0.45 within 0.4 %; epi_area at the top of its range: noted). Cardinal vowels within 3.5 % of the
+# singers' F1-F4 except /u/ F2 -9 % (low weight: the singers' spread is too wide to trust).
+LOWER = dict(drop=1.2, widen=0.45, epi_area=0.5, epi_len=2.8, epi_tube=True)
+
+
 def _singer_x(x):
     """vt_model.singer's coordinate map (larynx lowered by stretching the hypopharynx), x in cm from the glottis"""
-    drop = LARYNX_DROP; e, h = V.EPI_TOP, V.HYPO_TOP
+    drop = LOWER['drop']; e, h = V.EPI_TOP, V.HYPO_TOP
     return np.where(x < e, x, np.where(x < h, e + (x - e) * (1 + drop / (h - e)), x + drop))
 
 
@@ -111,7 +123,11 @@ def frame(q1, q2, pg, pm, cons, n):
     constrictions: Story tier II factors, min-preserving per cell (see module notes)"""
     Vv = SV.vowel(q1, q2); Ls = SV.lengths(pg=pg, pm=pm)
     Au, tot = SV.to_uniform(Vv, Ls)
-    A2, L2 = V.singer(Au, dx=tot / len(Au))                    # the singer's lower tract (Mainka 2015)
+    if LOWER['epi_tube']:
+        xu = (np.arange(len(Au)) + 0.5) * tot / len(Au); le = LOWER['epi_len']
+        w = np.clip((xu - le) / 0.4, 0.0, 1.0); w = w * w * (3 - 2 * w)
+        Au = LOWER['epi_area'] * (1 - w) + Au * w
+    A2, L2 = V.singer(Au, larynx_drop=LOWER['drop'], hypo_widen=LOWER['widen'], dx=tot / len(Au))   # Mainka 2015
     x0 = (np.arange(len(A2)) + 0.5) / len(A2); x1 = (np.arange(n) + 0.5) / n
     sub = np.interp(x1, x0, A2)
     if not cons:
@@ -187,7 +203,7 @@ def build(sylls, cps, n_grid=None):
     for c, m in mags: busy = np.maximum(busy, m / max(np.max(m), 1e-9))
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     # frames: the grid size is fixed by the phrase's mean length (lengths only, cheap), then every frame is built on it
-    lens = np.array([float(SV.lengths(pg=par[i, 2], pm=par[i, 3]).sum()) + LARYNX_DROP for i in range(nchunk)])
+    lens = np.array([float(SV.lengths(pg=par[i, 2], pm=par[i, 3]).sum()) + LOWER['drop'] for i in range(nchunk)])
     L = float(np.mean(lens)); n = n_grid or grid_n(L)
     areas = np.empty((nchunk, n))
     for i in range(nchunk):
