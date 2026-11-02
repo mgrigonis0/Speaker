@@ -59,6 +59,8 @@ Everything else (lungs, trachea, glottal flow, tract, walls, losses, nose, side 
 
 ## Stages, each with pass criteria fixed before building
 
+**Grouping (user decision 2026-11-02, `research/plan-review-2026-11-02.md`):** **A** tract losses (S1 remainder, on the fixed MRI shapes) → **B** articulation (S3 + the S1 side cavities + consonant geometry: closures, nasals, sonorants; one listening check with sung words) → **C** high frequencies + noise (S5 + S4) → **D** styles (S6 + S7) → **E** port (S8); the UI mockup runs alongside B. The stage texts below keep their pass criteria.
+
 **S1 — Acoustic core** (no voice yet; measured with impulses).
 - Branched transmission line; walls (Ishizaka 1975 / Fant 1972 / Hanna 2016 values); viscous/thermal losses; radiation from lip area; subglottal tract; nasal tract with velum and sinuses; piriform, valleculae, ventricle, interdental branches; glottal boundary from A_g(t) (driven by a test area waveform).
 - Pass:

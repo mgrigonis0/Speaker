@@ -18,7 +18,9 @@ Stable rules for every device in this repo (copied from `mgrigonis0/MultiFX`, 20
 - The user wants to understand, not be in the dark, but can't take in large amounts at once: give a short plain-language digest per decision (what it does, why, what you'd hear); keep the full detail in the repo docs; explain more when asked.
 - Nothing semi-decided is sacred: redesign whenever it gives a better result, and say so.
 - Discuss and propose first; build only after an explicit "go".
-- Short replies, short bullets. One decision at a time, and settle each step fully before moving to the next: don't rush ahead.
+- **Approval per stage, not per step** (user rule, 2026-11-02): the user agrees a stage's plan and pass criteria once; Claude then runs the stage's steps without a "go" each, and stops only for listening checks, taste decisions, or a failed criterion that needs a design choice. Within that, settle each step fully (its criteria measured) before the next.
+- Short replies, short bullets.
+- **Regression gate** (2026-11-02): after every engine change run the device's gate (Speaker: `devices/speaker/prototype/gate.py`) and fix any failure before asking the user to listen. Comparisons with recordings use the full singer (breath noise, ripple, reflexes), never bare steady simulations.
 - Answer the user's questions before doing anything else.
 - Explain in plain words with small examples.
 - The UI comes first: show a mockup and get it approved before any final build.
