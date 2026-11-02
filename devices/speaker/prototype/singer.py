@@ -94,7 +94,7 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
 # engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
-ENGINE_TAG = '_dcfric_colk0.03_lca.45_tri5_hf_ta27'
+ENGINE_TAG = '_dcfric_colk0.03_lca.45_tri5_hf_ta27_pir175'
 
 
 def _fade(k, n=5):

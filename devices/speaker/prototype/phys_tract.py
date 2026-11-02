@@ -366,6 +366,13 @@ def nasal(net, velum_sec, vp_area, sex='male'):
     return idx
 
 
+# S1b: piriform fossae (left, right): depth (cm), area (cm^2). Dang & Honda 1996/1997 MRI, three men, /a/: depth
+# 1.6-1.9 cm (mean 1.75), volume 1.11-1.48 cm^3 (mean 1.30), no significant left-right asymmetry -> 1.75 cm x
+# 0.74 cm^2 each. Their measured zeros: 4.10-4.36 kHz in replica models (/a/), ~4.3 kHz in natural speech. The
+# old sizes (1.98 x 0.8, 1.59 x 0.6) put the zeros at 3.57 / 4.49 kHz, below the measured range.
+PIRIFORM = ((1.75, 0.74), (1.75, 0.74))
+
+
 def side_tube(net, name, attach_sec, length, area, port_area=None):
     """closed side branch (piriform sinus, laryngeal ventricle); first section joined to attach_sec"""
     n = max(1, int(round(length / 0.4)))
@@ -391,9 +398,10 @@ def build_voice(tract_areas, tract_len, sex='male', glottis=True, vp_area=0.0, l
     keys['tract'] = t
     if sub and glottis:
         keys['glottis_b'] = net.glottis(keys['sub_top'], t[0])
-    if piriform:                     # Dang & Honda 1997 sizes, attached at the epilarynx top (~2 cm)
+    if piriform:                     # attached at the epilarynx top (~2 cm; Dang & Honda 1997)
         e = t[min(len(t) - 1, int(round(2.0 / d[0])))]
-        side_tube(net, 'piriform_L', e, 1.98, 0.8); side_tube(net, 'piriform_R', e, 1.59, 0.6)
+        for nm, (l, a_) in zip(('piriform_L', 'piriform_R'), PIRIFORM):
+            side_tube(net, nm, e, l, a_)
     # laryngeal ventricle / vestibule: part of the main-tract larynx geometry (S3), not a side tube
     if nose:
         vel = t[int(0.55 * (len(t) - 1))]                                  # velum ~ mid tract

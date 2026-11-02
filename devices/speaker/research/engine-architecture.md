@@ -1002,3 +1002,34 @@ Remaining: a ~10–11× burst at 2.91 s (also in 0.5), coinciding with the relea
 - Pitch jump CT 0.7 → 0.85 (189 → 340 Hz), no breathy regime with the MRI epilarynx, firm folds TA ≥ 0.4 lock up.
 - Onset rise 50–70 ms (VocalSet p10 51 ms).
 - The /a/ 1–2 kHz colour is a tract item (S1 bandwidths), next.
+
+## S1b (2026-11-02): tract resonances vs measured bandwidths; piriform fossae from MRI data
+
+**Measured targets** (Hanna, Smith & Wolfe 2016 JASA 139:2924, open reprint, Table II, 10 subjects, neutral vowel, impedance through the lips): men, glottis closed: R1 585 ± 70 Hz / B 45 ± 5, R2 1415 ± 250 / B 60 ± 15, R3 2465 ± 190 / B 65 ± 20; during phonation B 85 ± 30 / 90 ± 25 / 85 ± 20. Tract losses ~5× those of a smooth, dry, rigid cylinder.
+**Ours (closed glottis, S1 suite, MRI vowels):** median B1 62 Hz (too wide vs 45 ± 5), median B2 43 Hz (range 30–67; ~30 % narrow vs 60 ± 15). Sung /a/: 622 / 70, 1058 / 51, 2455 / 75 Hz.
+
+**Correction (mistake in S2z):** the S2z pitch-averaged comparison used steady simulations without the aspiration source, while VocalSet (and the singer) include breath noise; at 1.6–4 kHz, where harmonics are weak, that made the engine read 7–29 dB low. The "F2–F3 valley −6…−11 dB" and an apparent missing singer's-formant band were artefacts. **Fair comparison** (`prototype/s1b_sung_ltas.py`: the full singer sings held /a/ at MIDI 45–51, 110–156 Hz, 5.7 cmH₂O; 300 Hz bands re 80–1000 Hz vs 9 VocalSet singers' low-note /a/ → `renders/s1b_sung_ltas_{old,new}.json`):
+
+| band (Hz) | singers [IQR] | old piriform | new piriform |
+|---|---|---|---|
+| 700–1000 | −7.1 [−11.4, −5.1] | +3.1 | +3.1 |
+| 1000–1300 | −10.5 [−14.3, −6.4] | **+7.1** | **+7.0** |
+| 1600–1900 | −32.7 | −2.2 | −2.1 |
+| 1900–2200 | −30.9 | −4.8 | −4.7 |
+| 2200–2500 | −25.8 | +1.4 | +1.4 |
+| 2500–2800 | −20.5 | −2.5 | −1.5 |
+| 2800–3100 | −23.2 | −3.1 | −1.8 |
+| 3100–3400 | −25.4 | −18.0 | −15.0 |
+| 3400–3700 | −34.4 | −19.3 | −11.2 |
+| 3700–4000 | −43.1 | −4.0 | −11.9 |
+| 4000–4300 | −42.6 [−52.1, −35.6] | +5.0 | −14.9 |
+| 4600–4900 | −46.8 | −10.8 | −7.3 |
+
+The singer's-formant region (2.2–3.1 kHz) is within ±3 dB; the real differences are **F2 +7 dB** and a 3.1–4.3 kHz deficit.
+
+**Piriform fossae (changed):** the model's closed side tube is acoustically right (zeros 3569 / 4490 Hz vs quarter-wave with a 0.85 r end correction 3632 / 4461), but the sizes were off. Dang & Honda (ATR TR-H-0189, 1996, open; JASA 1997) MRI, three men, /a/: depth 1.6–1.9 cm (mean 1.75), volume 1.11–1.48 cm³ (mean 1.30), no significant left–right asymmetry; zeros 4.10–4.36 kHz in replica models (/a/), ~4.3 kHz in natural speech. Now `phys_tract.PIRIFORM` = 1.75 cm × 0.74 cm² each (was 1.98 × 0.8 and 1.59 × 0.6): /a/ zero 3.99 kHz (target 4–5; ~9 % below the replica's 4.36), F5 3.49 kHz no longer swallowed (B 1225 → 108 Hz). Against the singers mixed: 3.1–3.7 kHz +3…+8 dB better, 3.7–4.3 kHz worse (the zero moved there). Kept because the geometry is now the measured one. `ENGINE_TAG` `_pir175`.
+
+**Phrase** (`renders/s2z_pir_mid.mp3`, `s2z_pir_loud.mp3`, `s2z_pir.json`): cents 9, −1, −1, 13, 6 / −2, 0, 0, −3, 1; snap p99 6.9 / **5.05 (loud passes ≤ 5.2)**; one >6 kHz event 8.1× at 2.77 s (mid).
+
+**Not done, and why:** the other S1 "missing parts" (valleculae, ventricle, interdental / sublingual spaces, nasal passages, wall radiation) were not added: the measured differences are F2 (bandwidth) and 3–4 kHz, and none of these has a sourced size here yet.
+**Next lever, data-backed:** F2 is ~30 % too narrow vs Hanna's closed-glottis value and F1 too wide: re-check the tract's loss split (boundary-layer loss on the wet, non-circular surface vs yielding-wall loss) against Hanna's B1–B3 on a neutral-vowel shape, then re-run the sung /a/ comparison.

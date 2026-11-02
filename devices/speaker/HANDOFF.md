@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-02 (S2 closed; next: S1 tract bandwidths)_
+_Last updated: 2026-11-02 (S1b: piriform from MRI data; fair /a/ comparison; next: tract loss split)_
 
 ## What it does
 A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (lungs, vocal folds, throat, mouth), not samples or neural models, so age, sex, timbre and singer type are physical settings of one engine. Goal: organic and life-like, aiming toward realism. It exists only as an offline Python/numba prototype so far.
@@ -60,6 +60,8 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 - VocalSet comparisons are male /a/ only, without loudness or microphone matching.
 
 ## Next step
+**S1b (in progress):** piriform fossae now Dang & Honda MRI means (1.75 cm × 0.74 cm² each; /a/ zero 3.99 kHz); fair sung /a/ vs VocalSet (`prototype/s1b_sung_ltas.py`): 2.2–3.1 kHz within ±3 dB, F2 band +7 dB, 3.1–4.3 kHz −11…−15 dB. S2z's "valley" claim was an artefact (steady sims without breath noise). Next: tract loss split vs Hanna et al. 2016 bandwidths (B2 ~30 % narrow, B1 too wide), then S3.
+
 S2 closed. Next: S1 tract bandwidths (the /a/ colour: F2 +5.7 dB, F2–F3 valley −6…−11 dB vs VocalSet, pitch-averaged, `prototype/s2z_f2_pitch_avg.py`), then S3 articulators. Older notes below.
 
 **S2z done:** 0.45 adopted (user: sounds better); the note-change pop was the firmness stepping the folds' rest gap every 10 ms, now ramped (`sing`: `ta_rows`); compensation gain and reflex reset glide too. **S2z-b:** the vowel-change underlayer and the vowel-move bursts were the moving-wall flow stepping every 10 ms; now ramped (`simulate_bcm_chunk` dV0/dV1/S_end, `sing` a_all/v_edge): buzz at changes −62…−67 dB (in-note level), no click events. Left: snap p99 6.6 / 5.3 (≤ 5.2). /a/ 1–2 kHz: source fine, tract formants too narrow (F2 +5.7 dB, F2–F3 valley −6…−11 dB, pitch-averaged): S1 loss physics. Flows now 223–345 mL/s (3–10 cmH₂O). **Proposed:** close S2 here (leftovers listed), then the tract bandwidths (S1 missing parts), then S3.
