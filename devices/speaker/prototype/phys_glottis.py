@@ -33,7 +33,7 @@ are documented but give a different mass/stiffness scale), IF72's cubic spring n
 import numpy as np
 from numba import njit
 import phys_tract as PT
-from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_EFF
+from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_EFF, A_WALL
 
 B_LUNG = 4
 
@@ -100,7 +100,8 @@ def simulate_voice(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, 
     Cs = A * dx / (RHO * C * C)
     Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
     Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
-    Lw = wm / (S * dx); Rw = wr / (S * dx); Cw = S * dx / wk
+    Sw = S * np.minimum(1.0, A / A_WALL)   # Stage B: wall coupling shrinks with the area near closure (A_WALL)
+    Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
     for b in range(nb):
         l = bl[b]; r = br[b]
@@ -141,8 +142,10 @@ def simulate_voice(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, 
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
-                Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
-                ULr[b] += dt * Prad / Lr[b]
+                # Stage B: radiation-mass flow updated implicitly (trapezoidal): the explicit step went unstable for
+                # lip / nostril openings below ~0.05 cm^2 (dt Rr / Lr > 2), i.e. at a lip closure
+                g_r = dt * Rr[b] / Lr[b]
+                ULr[b] = (ULr[b] * (1.0 - 0.5 * g_r) + g_r * 0.5 * (U[b] + old)) / (1.0 + 0.5 * g_r)   # trapezoidal: A-stable, 2nd order
                 if bt[b] == 1:
                     out[t] += (U[b] - old) / dt
             elif bt[b] == 3:
@@ -812,7 +815,8 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     Cs = A * dx / (RHO * C * C)
     Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
     Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
-    Lw = wm / (S * dx); Rw = wr / (S * dx); Cw = S * dx / wk
+    Sw = S * np.minimum(1.0, A / A_WALL)   # Stage B: wall coupling shrinks with the area near closure (A_WALL)
+    Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
     for b in range(nb):
         l = bl[b]; r = br[b]
@@ -891,17 +895,19 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
                 old = U[b]
                 drive = P[l] - (Pl[t] if bt[b] == 4 else 0.0)
                 if dcfix > 0.0:
-                    drive -= (Rd[b] - Rb[b]) * Ul[b]
+                    drive -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
-                    drive -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (old - h3))
+                    drive -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (old - h3))
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
-                Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
-                ULr[b] += dt * Prad / Lr[b]
+                # Stage B: radiation-mass flow updated implicitly (trapezoidal): the explicit step went unstable for
+                # lip / nostril openings below ~0.05 cm^2 (dt Rr / Lr > 2), i.e. at a lip closure
+                g_r = dt * Rr[b] / Lr[b]
+                ULr[b] = (ULr[b] * (1.0 - 0.5 * g_r) + g_r * 0.5 * (U[b] + old)) / (1.0 + 0.5 * g_r)   # trapezoidal: A-stable, 2nd order
                 if bt[b] == 1:
                     out[t] += (U[b] - old) / dt
             elif bt[b] == 3:
@@ -929,10 +935,10 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
                 k0b = Lb[b] / dt - Rb[b] / 2.0
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
-                    dP -= (Rd[b] - Rb[b]) * Ul[b]
+                    dP -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
-                    dP -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (U[b] - h3))
+                    dP -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (U[b] - h3))
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
@@ -1014,7 +1020,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             for s in range(ns):
                 j = hp0 + 4 * s
                 q0 = Hs[j]; q1 = Hs[j + 1]; q2 = Hs[j + 2]; q3 = Hs[j + 3]
-                net[s] -= Gt[s] * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (q3 - q2) + (HF_MULT[3] - 1.0) * (P[s] - q3))
+                net[s] -= min(Gt[s], 0.2 * Cs[s] / dt) * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (q3 - q2) + (HF_MULT[3] - 1.0) * (P[s] - q3))
         for s in range(ns):
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
         if hffix > 0.0:
@@ -1035,7 +1041,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 @njit(cache=True)
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
                        P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
-                       dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1)):
+                       dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1)):
     """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
     left updated, so a render can run in chunks with a controller between them (rec_every = 1).
     S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
@@ -1046,7 +1052,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     Cs = A * dx / (RHO * C * C)
     Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
     Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
-    Lw = wm / (S * dx); Rw = wr / (S * dx); Cw = S * dx / wk
+    Sw = S * np.minimum(1.0, A / A_WALL)   # Stage B: wall coupling shrinks with the area near closure (A_WALL)
+    Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
     for b in range(nb):
         l = bl[b]; r = br[b]
@@ -1067,6 +1074,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     # without them the wall flow is constant per chunk and steps at every chunk edge (a 100 Hz buzz while the
     # tract moves) and the wall losses step with the perimeter
     ramp_v = dV0.shape[0] > 1; ramp_s = S_end.shape[0] > 1
+    ramp_p = bA_end.shape[0] > 1; bA0 = bA.copy()          # Stage B: port areas (velum) ramp across the chunk
     dVdt = np.zeros(A.shape[0])
     if moving:
         dVdt = (A_end - A0) * dx / (n * dt)            # moving walls displace air (Maeda 1982 continuity term)
@@ -1107,6 +1115,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             As = A[gsub]; Ae = A[gsup]                  # S2z: glottal entry/exit areas follow the moving tract
             Cs = A * dx / (RHO * C * C)
             Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
+            Sw = S * np.minimum(1.0, A / A_WALL); Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
             Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
             for b in range(nb):
                 l = bl[b]; r = br[b]
@@ -1115,7 +1124,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     Rr[b] = 128.0 * RHO * C / (9.0 * np.pi * np.pi * A[l])
                     Lr[b] = 8.0 * RHO / (3.0 * np.pi * np.sqrt(np.pi * A[l]))
                 elif bt[b] == 2:
-                    a_ = bA[b]
+                    a_ = max(bA0[b] + (bA_end[b] - bA0[b]) * fr, 1e-6) if ramp_p else bA[b]
                     Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a_ + 0.5 * dx[r] / A[r])
                     Sp = 2.0 * np.sqrt(np.pi * a_)
                     Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a_ * a_) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
@@ -1166,17 +1175,19 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 old = U[b]
                 drive = P[l] - (Pl[t] if bt[b] == 4 else 0.0)
                 if dcfix > 0.0:
-                    drive -= (Rd[b] - Rb[b]) * Ul[b]
+                    drive -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
-                    drive -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (old - h3))
+                    drive -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (old - h3))
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
-                Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
-                ULr[b] += dt * Prad / Lr[b]
+                # Stage B: radiation-mass flow updated implicitly (trapezoidal): the explicit step went unstable for
+                # lip / nostril openings below ~0.05 cm^2 (dt Rr / Lr > 2), i.e. at a lip closure
+                g_r = dt * Rr[b] / Lr[b]
+                ULr[b] = (ULr[b] * (1.0 - 0.5 * g_r) + g_r * 0.5 * (U[b] + old)) / (1.0 + 0.5 * g_r)   # trapezoidal: A-stable, 2nd order
                 if bt[b] == 1:
                     out[t] += (U[b] - old) / dt
             elif bt[b] == 3:
@@ -1211,10 +1222,10 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 k0b = Lb[b] / dt - Rb[b] / 2.0
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
-                    dP -= (Rd[b] - Rb[b]) * Ul[b]
+                    dP -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
-                    dP -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (U[b] - h3))
+                    dP -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (U[b] - h3))
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
@@ -1298,7 +1309,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             for s in range(ns):
                 j = hp0 + 4 * s
                 q0 = Hs[j]; q1 = Hs[j + 1]; q2 = Hs[j + 2]; q3 = Hs[j + 3]
-                net[s] -= Gt[s] * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (q3 - q2) + (HF_MULT[3] - 1.0) * (P[s] - q3))
+                net[s] -= min(Gt[s], 0.2 * Cs[s] / dt) * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (q3 - q2) + (HF_MULT[3] - 1.0) * (P[s] - q3))
         for s in range(ns):
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
         if hffix > 0.0:

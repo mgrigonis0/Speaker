@@ -133,6 +133,9 @@ DC_FC = 5.0         # Hz; quasi-steady below this (the mean flow follows breath 
 # sharp. Stage A: four bands and a lower base (were 1.5 / 4 / 8 kHz with a 1 kHz base) so F1 (300-700 Hz) and
 # F2 get their own friction: base 500 Hz below 0.8 kHz, bands 0.8-2 (1.26), 2-4 (2.83), 4-8 (5.66), > 8 kHz (11.3);
 # above 4 kHz the same as before (x BL_LOSS). A 3-band layout (> 5 kHz lumped at 10 kHz) over-damped 5-8 kHz.
+# Stage B: the band corrections are explicit; at a near-closure (resistance >> inertance) their scale is capped at
+# 0.2 x the implicit inertive / capacitive term (band multipliers up to ~3.8 -> < 1), which leaves open sections
+# unchanged (R / (L / dt) < 1e-3 there) and keeps closures stable.
 HF_FC = (800.0, 2000.0, 4000.0, 8000.0)
 HF_MULT = (1.591, 2.378, 3.364, 4.757)
 
@@ -165,7 +168,8 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
     Cs = A * dx / (RHO * C * C)
     Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * visc_f * RHO * MU / 2.0)
     Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * visc_f * KAPPA / 2.0)   # heat conduction
-    Lw = wm / (S * dx); Rw = wr / (S * dx); Cw = S * dx / wk
+    Sw = S * np.minimum(1.0, A / A_WALL)   # Stage B: wall coupling shrinks with the area near closure (A_WALL)
+    Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
     # boundary constants
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
     for b in range(nb):
@@ -208,17 +212,19 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
                 old = U[b]
                 drive = P[l]
                 if dcfix > 0.0:
-                    drive -= (Rd[b] - Rb[b]) * Ul[b]
+                    drive -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
-                    drive -= Rb[b] * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (h3 - h2) + m3 * (old - h3))
+                    drive -= min(Rb[b], 0.2 * Lb[b] / dt) * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (h3 - h2) + m3 * (old - h3))
                 k1 = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0 = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0 + drive + Rr[b] * ULr[b]) / k1
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
-                Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
-                ULr[b] += dt * Prad / Lr[b]
+                # Stage B: radiation-mass flow updated implicitly (trapezoidal): the explicit step went unstable for
+                # lip / nostril openings below ~0.05 cm^2 (dt Rr / Lr > 2), i.e. at a lip closure
+                g_r = dt * Rr[b] / Lr[b]
+                ULr[b] = (ULr[b] * (1.0 - 0.5 * g_r) + g_r * 0.5 * (U[b] + old)) / (1.0 + 0.5 * g_r)   # trapezoidal: A-stable, 2nd order
                 out[t] += (U[b] - old) / dt                              # far field ~ dU/dt at the opening
             elif bt[b] == 3:
                 ag = Ag[t]
@@ -238,10 +244,10 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
                 k0 = Lb[b] / dt - Rb[b] / 2.0
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
-                    dP -= (Rd[b] - Rb[b]) * Ul[b]
+                    dP -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
-                    dP -= Rb[b] * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (h3 - h2) + m3 * (U[b] - h3))
+                    dP -= min(Rb[b], 0.2 * Lb[b] / dt) * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (h3 - h2) + m3 * (U[b] - h3))
                 U[b] = (U[b] * k0 + dP) / k1
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
@@ -262,7 +268,7 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
         if hffix > 0.0:
             for s in range(ns):
                 j = hp0 + 4 * s
-                net[s] -= Gt[s] * (m0 * (Hs[j + 1] - Hs[j]) + m1 * (Hs[j + 2] - Hs[j + 1]) + m2 * (Hs[j + 3] - Hs[j + 2]) + m3 * (P[s] - Hs[j + 3]))
+                net[s] -= min(Gt[s], 0.2 * Cs[s] / dt) * (m0 * (Hs[j + 1] - Hs[j]) + m1 * (Hs[j + 2] - Hs[j + 1]) + m2 * (Hs[j + 3] - Hs[j + 2]) + m3 * (P[s] - Hs[j + 3]))
         for s in range(ns):
             # C dP/dt + G P = net  (semi-implicit in G)
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
@@ -348,6 +354,12 @@ def fit_subglottal_wall(target=(554, 1327, 2179)):
     return best
 
 
+A_WALL = 0.2         # cm^2: below this a section's yielding-wall coupling scales with its area (Stage B: at a
+                     # closure the touching walls stop feeding a vanishing volume; keeps the wall-volume
+                     # resonance bounded, which otherwise went above Nyquist and unstable)
+VP_CLOSED = 1e-6     # cm^2: a shut velopharyngeal port (inertance ~5e5 x a 1 cm^2 port: no flow)
+
+
 def nasal(net, velum_sec, vp_area, sex='male'):
     """nasal tract ~11 cm, ~23 cm^3, narrowest at the nostrils 1-2 cm^2 (Stevens); paranasal sinuses as
     Helmholtz resonators (Dang & Honda 1995) with zeros ~400-500 Hz (maxillary), ~1 kHz (frontal),
@@ -360,8 +372,8 @@ def nasal(net, velum_sec, vp_area, sex='male'):
     xp = np.linspace(0, 1, len(a))
     per = 6.0 + 9.0 * np.sin(np.pi * np.clip((xp - 0.1) / 0.75, 0, 1))
     idx = net.add_tube('nasal', a, d, wall=True, perim=per * s)
-    if vp_area > 0:
-        net.port(velum_sec, idx[0], vp_area, 0.5)
+    # Stage B: the velopharyngeal port always exists (area VP_CLOSED when shut) so it can open and close in time
+    net.port(velum_sec, idx[0], max(vp_area, VP_CLOSED), 0.5)
     net.radiate(idx[-1])
     # sinus resonators: (attach fraction along the nasal tract, neck area, neck length, cavity volume)
     # cavity volumes chosen so f = c/(2 pi) sqrt(a/(l V)) lands in the published zero ranges
