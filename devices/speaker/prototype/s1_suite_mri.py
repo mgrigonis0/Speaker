@@ -17,7 +17,7 @@ def transfer(arr, k, rec='out', Ag=0.0, walls=True, n=1 << 16):
     wall = arr['wall'] if walls else np.zeros_like(arr['wall'])
     out, prec, urec = P.simulate(arr['A'], arr['dx'], wall, arr['S'], arr['wm'], arr['wr'], arr['wk'], arr['bl'], arr['br'],
                                  arr['bt'], arr['bA'], arr['blen'], n, k['tract'][0], src, np.full(n, Ag), 8 * 980.0,
-                                 k['tract'][len(k['tract']) // 2], k.get('lip_b', -1), P.VISC_F, P.FS_INT, FIX, FIX)
+                                 k['tract'][len(k['tract']) // 2], k.get('lip_b', -1), P.VISC_EFF, P.FS_INT, FIX, FIX)
     x = {'out': out, 'p': prec}[rec]
     return np.fft.rfftfreq(n, 1 / P.FS_INT), 20 * np.log10(np.abs(np.fft.rfft(x)) + 1e-20)
 

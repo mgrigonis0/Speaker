@@ -97,7 +97,7 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
 # engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
-ENGINE_TAG = '_dcfric_colk0.03_lca.45_tri5_hf_ta27_pir175'
+ENGINE_TAG = '_dcfric_colk0.03_lca.45_tri5_hf_ta27_pir175_sa2'
 
 
 def _fade(k, n=5):
@@ -348,9 +348,11 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             note_act.append(act_at_pressure(midi_hz(m), Pn[k], amap, fmap))
             # this note's own breath->pitch slope (Hz per cmH2O) and pitch->CT slope, for the compensation
             fa = f0_at(note_act[-1], Pn[k] * 0.85); fb = f0_at(note_act[-1], Pn[k] * 1.15)
-            fc = f0_at(note_act[-1] + 0.03, Pn[k])
+            # Stage A: CT-per-Hz from a symmetric difference around the note's own CT (was (CT + 0.03) against the
+            # target pitch, which mixed in the feed-forward's residual pitch error and spread the gain 15x across notes)
+            fc = f0_at(note_act[-1] + 0.03, Pn[k]); fd = f0_at(note_act[-1] - 0.03, Pn[k])
             dfdp.append((fb - fa) / (0.30 * Pn[k]) if np.isfinite(fa) and np.isfinite(fb) else DF0_DP)
-            dadf.append(0.03 / (fc - midi_hz(m)) if np.isfinite(fc) and fc - midi_hz(m) > 1.0 else 0.0)
+            dadf.append(0.06 / (fc - fd) if np.isfinite(fc) and np.isfinite(fd) and fc - fd > 1.0 else 0.0)
         if tract_areas is not None:
             set_tract(tract_areas[0], Lsing, 'singer_' + vowels[0])
         bounds = np.cumsum([0] + [int(d * FS) for m, d in notes])[:-1] // CH
@@ -372,10 +374,11 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
     st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(2 * G.NSLICE * (G.NV + 1)), np.zeros(2)]
     ulp = np.zeros(NB)                       # slow (mean) branch flows for the steady-flow friction
-    hfs = np.zeros(3 * NB + 3 * NS)          # band states of the sqrt(f) wall losses
+    hfs = np.zeros(4 * NB + 4 * NS)          # band states of the sqrt(f) wall losses
     out = np.zeros(N); ug_hist = np.zeros(N)
     nf = G.aspiration_source(N, seed + 11) if aspiration else None
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
+    cl_log = np.zeros(nchunk); tgt_log = np.full(nchunk, np.nan)   # loudness loop: correction (dB) and target
     ugm = np.zeros(nchunk); tal = np.zeros(nchunk)                  # mean glottal flow, posture TA per chunk
     dslope = np.gradient(amap) / np.gradient(1200 * np.log2(np.maximum(fmap, 1) / 100.0))     # act per cent
     dly = int(DELAY * CPS); c = 0.0
@@ -430,13 +433,17 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             kn = sorted(starts).index(i)
             Lcap = Ltgt[kn] if loudness else 0.0
         if loudness and jl >= 0 and np.isfinite(lev[jl]):
-            if Lref is None and jl * CH > 0.25 * FS:
+            # Stage A: the reference level is taken after the phrase onset has settled (ONSET + 0.1 s, at most 80 %
+            # of the first note); at 0.25 s the 0.45 s breath onset was still rising, so the reference sat ~15 dB
+            # low, the loop was mostly gated off, and where the error dipped under L_GATE it drove the pressure down
+            # by up to 22 dB (loud phrase, /o/ -> /u/: the voice nearly stopped and the pitch reflex hunted)
+            if Lref is None and jl * CH > min(ONSET + 0.1, 0.8 * notes[0][1]) * FS:
                 Lref = lev[jl] - lplan_c[jl]
             if Lref is not None:
-                el = lev[jl] - (Lref + lplan_c[jl] + Lcap)
+                el = lev[jl] - (Lref + lplan_c[jl] + Lcap); tgt_log[i] = Lref + lplan_c[jl] + Lcap
                 if abs(el) < L_GATE:
                     cl -= (0.01 / L_TI) * el
-        pmul = 2 ** (cl / SPL_PER_DOUBLING)
+        pmul = 2 ** (cl / SPL_PER_DOUBLING); cl_log[i] = cl
         s0 = i * CH
         # S2z-c (gate step detector): the loudness multiplier and the CT command ramp across each chunk from the
         # previous chunk's value instead of stepping at the chunk edge
@@ -498,7 +505,8 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         heard[i] = f0_of(ug_hist[w0:s0 + CH])
         lev[i] = 20 * np.log10(np.sqrt(np.mean(out[w0:s0 + CH] ** 2)) + 1e-12)
     y = G.to44(out[:nchunk * CH])
-    return y / np.max(np.abs(y)) * 0.8, dict(heard=heard, target=tgt_c, cmd=cmd, corr=corr, level=lev, Pn=Pn, ug=ugm, ta=tal)
+    return y / np.max(np.abs(y)) * 0.8, dict(heard=heard, target=tgt_c, cmd=cmd, corr=corr, level=lev, Pn=Pn, ug=ugm, ta=tal, loud_corr=cl_log, loud_target=tgt_log, Ltgt=Ltgt,
+                                     dfdp=(dfdp if loudness else None), dadf=(dadf if loudness else None), note_act=(note_act if loudness else None))
 
 
 def save(y, name):

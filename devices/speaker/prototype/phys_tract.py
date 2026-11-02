@@ -26,11 +26,18 @@ FS_INT = 176400        # internal rate (4 x 44.1 kHz): Courant c*dt = 0.198 cm, 
 # (150-200 Hz, bandwidth 75-100 Hz, Fant 1972) for a male tract (~50 cm^3, ~105 cm^2 wall):
 #   omega_w^2 = A_wall*rho*c^2/(m_w*V)  ->  m_w ~ 2 g/cm^2 ;  B_w ~ r_w/(2 pi m_w)  ->  r_w ~ 1100 dyn s/cm^3.
 # k_w from the in-vacuo wall resonance ~20-30 Hz (Hanna et al. 2016; Ishizaka et al. 1975 30-70 Hz).
-# These are checked, not tuned, by the S1 tests (closed-lips resonance and bandwidth).
-WALL_M = 2.0
-WALL_R = 1100.0
+# Stage A (2026-11-02): calibrated together with BL_LOSS on in-vivo data with frequency-correct friction
+# (sa_loss_calib.py): closed-lips resonance 150-200 Hz / BW 75-100 (Fant 1972) and closed-glottis B1-B3 (Hanna
+# et al. 2016): m_w x 1.5, r_w x 1.25 of the first estimate -> 175 Hz / 78 Hz, B1 50, B2 44, B3 75 Hz (medians).
+WALL_M = 3.0
+WALL_R = 1375.0
 WALL_K = WALL_M * (2 * np.pi * 30.0) ** 2
-VISC_F = 1000.0        # reference frequency for the boundary-layer resistance
+VISC_F = 500.0         # reference frequency of the base boundary-layer resistance (Stage A: was 1 kHz)
+# Stage A: boundary-layer (viscous + thermal) loss of the wet, non-smooth tract re a smooth dry rigid wall.
+# Hanna, Smith & Wolfe 2016 needed ~5x the rigid-cylinder attenuation to fit their in-vivo bandwidths; the
+# value here is calibrated on their closed-glottis bandwidths (sa_loss_calib.py), see engine-architecture Stage A.
+BL_LOSS = 1.25
+VISC_EFF = VISC_F * BL_LOSS ** 2   # the sqrt(f) law makes a loss factor k equivalent to a reference k^2 x higher
 
 def perimeter(A, width=2.5):
     """Wetted perimeter of a vocal-tract cross-section. Wide sections are near-round; narrow ones are slits
@@ -120,12 +127,14 @@ class Network:
 # steady pipe friction - Poiseuille 8 pi mu dx / A^2, or the Blasius turbulent law (Darcy f = 0.316 Re^-0.25)
 # when that is larger.
 DC_FC = 5.0         # Hz; quasi-steady below this (the mean flow follows breath and posture, > 50 ms)
-# Boundary-layer friction grows with sqrt(frequency); the S1 value is fixed at VISC_F = 1 kHz. Above HF_FC[0]
-# each branch's flow is split into bands by one-pole low-passes at HF_FC; band b gets the friction for its
-# own centre frequency, HF_MULT = sqrt(f_b / VISC_F) (f_b ~2.5, 5.7, 11 kHz). Below 1.5 kHz (F1, F2: the
-# S1-validated bandwidths) nothing changes. S2l: the fixed 1 kHz value left 4-13 kHz resonances too sharp.
-HF_FC = (1500.0, 4000.0, 8000.0)
-HF_MULT = (1.58, 2.38, 3.32)
+# Boundary-layer friction grows with sqrt(frequency). The base value is taken at VISC_F; above HF_FC[0] each
+# branch's flow is split into bands by one-pole low-passes at HF_FC and band b gets the friction of its own
+# (geometric) centre frequency, HF_MULT = sqrt(f_b / VISC_F). S2l: a fixed value left 4-13 kHz resonances too
+# sharp. Stage A: four bands and a lower base (were 1.5 / 4 / 8 kHz with a 1 kHz base) so F1 (300-700 Hz) and
+# F2 get their own friction: base 500 Hz below 0.8 kHz, bands 0.8-2 (1.26), 2-4 (2.83), 4-8 (5.66), > 8 kHz (11.3);
+# above 4 kHz the same as before (x BL_LOSS). A 3-band layout (> 5 kHz lumped at 10 kHz) over-damped 5-8 kHz.
+HF_FC = (800.0, 2000.0, 4000.0, 8000.0)
+HF_MULT = (1.591, 2.378, 3.364, 4.757)
 
 
 @njit(cache=True)
@@ -145,7 +154,7 @@ def _rdc(A, dx, U):
 
 @njit(cache=True)
 def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, Ag, Ps, rec_sec, rec_b,
-             visc_f=VISC_F, fs=FS_INT, dcfix=1.0, hffix=1.0):
+             visc_f=VISC_EFF, fs=FS_INT, dcfix=1.0, hffix=1.0):
     """Run n steps. src: volume-velocity samples injected into section src_sec (for transfer functions).
     Ag (cm^2, per step) and Ps (dyn/cm^2, constant) set the linearised glottis (Ag 0 = closed).
     Returns radiated far-field pressure (sum over openings, /r omitted), pressure in rec_sec, flow at rec_b."""
@@ -177,11 +186,11 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
     out = np.zeros(n); prec = np.zeros(n); urec = np.zeros(n)
     vg = np.sqrt(2.0 * Ps / RHO) if Ps > 0 else 0.0
     # steady-flow friction (DC_FC split) and sqrt(f) wall-loss bands (HF_FC / HF_MULT), as in the voice simulators
-    Ul = np.zeros(nb); Rd = np.zeros(nb); Hs = np.zeros(3 * nb + 3 * ns); hp0 = 3 * nb
+    Ul = np.zeros(nb); Rd = np.zeros(nb); Hs = np.zeros(4 * nb + 4 * ns); hp0 = 4 * nb
     alp = 1.0 - np.exp(-2.0 * np.pi * DC_FC * dt)
     ah0 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[0] * dt); ah1 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[1] * dt)
-    ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt)
-    m0 = HF_MULT[0] - 1.0; m1 = HF_MULT[1] - 1.0; m2 = HF_MULT[2] - 1.0
+    ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt); ah3 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[3] * dt)
+    m0 = HF_MULT[0] - 1.0; m1 = HF_MULT[1] - 1.0; m2 = HF_MULT[2] - 1.0; m3 = HF_MULT[3] - 1.0
     for t in range(n):
         if dcfix > 0.0 and t % 32 == 0:
             for b in range(nb):
@@ -201,13 +210,13 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
                 if dcfix > 0.0:
                     drive -= (Rd[b] - Rb[b]) * Ul[b]
                 if hffix > 0.0:
-                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
-                    drive -= Rb[b] * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (old - h2))
+                    h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
+                    drive -= Rb[b] * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (h3 - h2) + m3 * (old - h3))
                 k1 = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0 = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0 + drive + Rr[b] * ULr[b]) / k1
                 Ul[b] += alp * (U[b] - Ul[b])
-                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
+                Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
                 Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
                 ULr[b] += dt * Prad / Lr[b]
                 out[t] += (U[b] - old) / dt                              # far field ~ dU/dt at the opening
@@ -231,11 +240,11 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
                 if dcfix > 0.0:
                     dP -= (Rd[b] - Rb[b]) * Ul[b]
                 if hffix > 0.0:
-                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
-                    dP -= Rb[b] * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (U[b] - h2))
+                    h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
+                    dP -= Rb[b] * (m0 * (h1 - h0) + m1 * (h2 - h1) + m2 * (h3 - h2) + m3 * (U[b] - h3))
                 U[b] = (U[b] * k0 + dP) / k1
                 Ul[b] += alp * (U[b] - Ul[b])
-                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
+                Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
         # ---- walls (half step)
         for s in range(ns):
             if wall[s]:
@@ -252,15 +261,15 @@ def simulate(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, src_sec, src, 
         net[src_sec] += src[t]
         if hffix > 0.0:
             for s in range(ns):
-                j = hp0 + 3 * s
-                net[s] -= Gt[s] * (m0 * (Hs[j + 1] - Hs[j]) + m1 * (Hs[j + 2] - Hs[j + 1]) + m2 * (P[s] - Hs[j + 2]))
+                j = hp0 + 4 * s
+                net[s] -= Gt[s] * (m0 * (Hs[j + 1] - Hs[j]) + m1 * (Hs[j + 2] - Hs[j + 1]) + m2 * (Hs[j + 3] - Hs[j + 2]) + m3 * (P[s] - Hs[j + 3]))
         for s in range(ns):
             # C dP/dt + G P = net  (semi-implicit in G)
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
         if hffix > 0.0:
             for s in range(ns):
-                j = hp0 + 3 * s
-                Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2])
+                j = hp0 + 4 * s
+                Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2]); Hs[j + 3] += ah3 * (P[s] - Hs[j + 3])
         prec[t] = P[rec_sec]
         urec[t] = U[rec_b] if rec_b >= 0 else 0.0
     return out, prec, urec

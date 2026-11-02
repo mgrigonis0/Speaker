@@ -1,0 +1,50 @@
+{
+ "aa_ct": {
+  "f0_before": 142.78,
+  "change_hz": 2.17,
+  "t63_ms": 7.1,
+  "t90_ms": 7.1,
+  "overshoot_pct": 22.0,
+  "wobble_hz": 0.097
+ },
+ "aa_p": {
+  "f0_before": 142.72,
+  "change_hz": 1.05,
+  "t63_ms": 42.3,
+  "t90_ms": 70.1,
+  "overshoot_pct": 0.0,
+  "wobble_hz": 0.103
+ },
+ "ey_ct": {
+  "f0_before": 144.59,
+  "change_hz": 2.17,
+  "t63_ms": 9.1,
+  "t90_ms": 9.1,
+  "overshoot_pct": 11.3,
+  "wobble_hz": 0.108
+ },
+ "ey_p": {
+  "f0_before": 144.59,
+  "change_hz": 1.07,
+  "t63_ms": 29.9,
+  "t90_ms": 57.4,
+  "overshoot_pct": 11.2,
+  "wobble_hz": 0.099
+ },
+ "oo_ct": {
+  "f0_before": 141.69,
+  "change_hz": 2.43,
+  "t63_ms": 8.6,
+  "t90_ms": 15.6,
+  "overshoot_pct": 0.0,
+  "wobble_hz": 0.078
+ },
+ "oo_p": {
+  "f0_before": 141.69,
+  "change_hz": 0.92,
+  "t63_ms": 44.0,
+  "t90_ms": 65.0,
+  "overshoot_pct": 12.6,
+  "wobble_hz": 0.108
+ }
+}
