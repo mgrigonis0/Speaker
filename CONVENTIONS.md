@@ -28,14 +28,17 @@ Stable rules for every device in this repo (copied from `mgrigonis0/MultiFX`, 20
 - Every processing method must earn its place with a measured improvement in an offline test.
 - Commit every build to GitHub; push when the user agrees.
 - **"Routine 1"** (the user's audit command; user rule, 2026-11-01). When the user says "routine 1", stop building and audit the work against its plan before doing anything else:
+  0. **The aim outranks the plan** (user rule, 2026-11-03): the aim is one, the most organic and best engine possible: clear words and a voice as close to real as can be. The plan is a means: where the data shows a planned part, method or criterion holding the aim back, the audit says so and recommends the change of most value, even if it departs from the agreed plan.
   1. Re-read the plan as it was agreed before building (the design doc's stages, principle, parts list and fixed pass criteria) and the outcome the user asked for, in their words.
   2. Check progress from the code and the measurements, not from the handoff, docs or memory: every planned part and every pass criterion gets "built and passing", "built and failing", "partial" or "not built".
   3. Report four lists, one line per item:
      - **Skipped:** planned but not built, including anything quietly deferred to a later stage;
      - **Compromised:** approximations, shortcuts and hand-picked settings that depart from the plan or its principle;
      - **Unverified / possibly hallucinated:** numbers, sources or claims stated without having read the source or measured them;
-     - **Mistakes:** bugs, wrong measures, stale calibrations, misleading summaries.
-  4. Give a short plain digest with one recommended next step, keep the full audit in the device's `research/` folder, and build nothing until the user says "go".
+     - **Mistakes:** bugs, wrong measures, stale calibrations, misleading summaries;
+     - **Control numbers and their source** (user rule, 2026-11-03): every timing, duration, gesture size and loudness / pitch setting the engine runs on, each marked measured (from what), published (read or cited only) or hand-picked.
+  4. Judge the whole against the aim, not only the parts against their numbers: the user's test (e.g. "does 'row' sound like row") and the comparison with real recordings come first.
+  5. Give a short plain digest with one recommended next step (a plan change if the data begs for it), keep the full audit in the device's `research/` folder, and build nothing until the user says "go".
 
 ## Naming and isolation
 
