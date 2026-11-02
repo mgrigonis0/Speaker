@@ -365,6 +365,7 @@ KIN_A0 = 0.1         # (Stage B fricatives: the old linear fade from 0 to 0.1 cm
 A_WALL = 0.2         # cm^2: below this a section's yielding-wall coupling scales with its area (Stage B: at a
                      # closure the touching walls stop feeding a vanishing volume; keeps the wall-volume
                      # resonance bounded, which otherwise went above Nyquist and unstable)
+_VEL = 0.55          # velopharyngeal port position as a fraction of the tract (glottis -> lips)
 VP_CLOSED = 1e-6     # cm^2: a shut velopharyngeal port (inertance ~5e5 x a 1 cm^2 port: no flow)
 
 
@@ -385,13 +386,16 @@ def nasal(net, velum_sec, vp_area, sex='male'):
     net.radiate(idx[-1])
     # sinus resonators: (attach fraction along the nasal tract, neck area, neck length, cavity volume)
     # cavity volumes chosen so f = c/(2 pi) sqrt(a/(l V)) lands in the published zero ranges
-    for name, pos, a_n, l_n, f_target in (('maxillary', 0.55, 0.05, 0.5, 450.0),
-                                          ('frontal', 0.75, 0.04, 1.0, 1000.0),
-                                          ('sphenoidal', 0.25, 0.06, 0.4, 1500.0)):
+    # Stage B: the maxillary and frontal sinuses are paired (left, right), each with its own ostium; one of each had
+    # left the nasal murmur N1 high (/n/ 335, /N/ 328 Hz vs 250-300); pairs: 308 / 303, /m/ 285 (sb_nasal_scan.py)
+    for name, pos, a_n, l_n, f_target, nside in (('maxillary', 0.55, 0.05, 0.5, 450.0, 2),
+                                                 ('frontal', 0.75, 0.04, 1.0, 1000.0, 2),
+                                                 ('sphenoidal', 0.25, 0.06, 0.4, 1500.0, 1)):
         V = a_n / l_n * (C / (2 * np.pi * f_target)) ** 2
         a_c = V / 1.0                                                     # 1 cm long cavity
-        cav = net.add_tube('sinus_' + name, [a_c, a_c, a_c, a_c, a_c], 0.2, wall=False)
-        net.port(idx[int(pos * (len(idx) - 1))], cav[0], a_n, l_n)
+        for k in range(nside):
+            cav = net.add_tube(f'sinus_{name}{k}', [a_c, a_c, a_c, a_c, a_c], 0.2, wall=False)
+            net.port(idx[int(pos * (len(idx) - 1))], cav[0], a_n, l_n)
     return idx
 
 
@@ -433,7 +437,7 @@ def build_voice(tract_areas, tract_len, sex='male', glottis=True, vp_area=0.0, l
             side_tube(net, nm, e, l, a_)
     # laryngeal ventricle / vestibule: part of the main-tract larynx geometry (S3), not a side tube
     if nose:
-        vel = t[int(0.55 * (len(t) - 1))]                                  # velum ~ mid tract
+        vel = t[int(_VEL * (len(t) - 1))]                                  # velum ~ mid tract
         keys['nasal'] = nasal(net, vel, vp_area, sex)
     if lips_open:
         keys['lip_b'] = net.radiate(t[-1])

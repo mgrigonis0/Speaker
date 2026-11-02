@@ -282,12 +282,13 @@ TURB_TEETH = 1.1  # cm behind the lip opening: jets leaving behind this point me
                   # teeth sit at Story's dental place (section 42, ~1.0 cm on our grid): a dental /T/ jet leaves at them
 TURB_FREE = 0.2   # source factor of a jet with no obstacle in front (set by sb_fric_calib.py)
 TURB_K = 3.7e-9      # Stage B TEMPORARY turbulence source constant (cgs; p_s = K U^3 A^-2.5): 0 = off; set by sb_fric_calib.py
+PT_VPC = 1e-6     # = phys_tract.VP_CLOSED (closed velum port for planning frames)
 FF_ART = True     # Stage B: pitch feed-forward over the articulated vowels (False: each note's first vowel only)
 A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
 
 
 def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True, loudness=True, compensate=True,
-         vib_rate=0.0, vib_cents=0.0, vib_delay=0.3, vib_rise=0.4, art=None):
+         vib_rate=0.0, vib_cents=0.0, vib_delay=0.3, vib_rise=0.4, art=None, plan_only=False):
     """notes: list of (midi, seconds) or (midi, seconds, vowel). With vowels, the tract follows the vowel
     sequence (vt_model, singer's lower tract), moving between vowels over VOWEL_TRANS.
     Vibrato (vib_rate Hz, vib_cents = extent, +-): a feed-forward modulation of the CT command, as vibrato is
@@ -407,11 +408,29 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                             ff_pairs[(k, v)] = act_at_pressure(midi_hz(m), Pn[k], amap, fmap) - note_act[k]
                         dct = ff_pairs[(k, v)]
                     num[rows] += vw[rows, j] * dct; den[rows] += vw[rows, j]
-            ff_vow = smooth_steps(np.where(den > 0, num / np.maximum(den, 1e-9), 0.0), 0.5 * VOWEL_TRANS * CPS)
+            dv = np.where(den > 0, num / np.maximum(den, 1e-9), 0.0)
+            # Stage B: voiced sonorant consonants (nasals, liquids, glides) are sung on pitch too: each gets its own
+            # planned CT at its held shape (with its velum port), blended in by its constriction envelope
+            pb_ = None
+            hit_ = np.nonzero((arr['bt'] == 2) & (arr['br'] == keys['nasal'][0]))[0] if 'nasal' in keys else []
+            for ph, kind, env_, ic in art.get('sonorants', []):
+                e_ = np.asarray(env_)[ia]; ic = min(ic, nchunk - 1); k = int(kidx[ic])
+                set_tract(np.maximum(art['areas'][min(ic, len(art['areas']) - 1)], A_CLOSED), float(art['lens'][min(ic, len(art['lens']) - 1)]), 'son_' + ph)
+                hit_ = np.nonzero((arr['bt'] == 2) & (arr['br'] == keys['nasal'][0]))[0]
+                if len(hit_):
+                    arr['bA'][int(hit_[0])] = max(float(art['vp'][min(ic, len(art['vp']) - 1)]), PT_VPC)
+                m_k = notes[k][0]
+                dct = act_at_pressure(midi_hz(m_k), Pn[k], amap, fmap) - note_act[k]
+                dv = dv * (1 - e_) + dct * e_
+            ff_vow = smooth_steps(dv, 0.5 * VOWEL_TRANS * CPS)
             ff = ff + ff_vow
             set_tract(tract_areas[0], Lsing, 'singer_' + vowels[0])
     else:
         ff = smooth_steps(np.array([act_for(f, amap, fmap) for f in tgt_c]), TRANS * CPS)
+    if plan_only:                              # diagnostics: the feed-forward plan only, no simulation
+        return None, dict(Pn=Pn, ff=ff, note_act=(note_act if loudness else None), dfdp=(dfdp if loudness else None),
+                          dadf=(dadf if loudness else None), Lsing=Lsing, notes=notes, bounds=(bounds if loudness else None),
+                          amap=amap, fmap=fmap, pnom=pnom, Pl=Pl, tgt_c=tgt_c, nchunk=nchunk)
     # ripple ratios at control rate (FC), per muscle
     nC = N // CD + 1
     if ripple:
@@ -446,6 +465,14 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     ugm = np.zeros(nchunk); tal = np.zeros(nchunk)                  # mean glottal flow, posture TA per chunk
     dslope = np.gradient(amap) / np.gradient(1200 * np.log2(np.maximum(fmap, 1) / 100.0))     # act per cent
     dly = int(DELAY * CPS); c = 0.0
+    # Stage B: the ear's windows (level and pitch: the last 40 ms) must be consonant-free as a whole, plus 20 ms for the
+    # voice to settle: a window still holding the end of a consonant hears the note too quiet, and the loudness loop
+    # wound up to its +4 dB limit ("ga-" ... "ri-": +3-4 dB that did not raise the level, and the extra breath pushed
+    # the pitch up to +45 cents)
+    free_w = None
+    if art is not None:
+        fr_ = np.asarray(art['free'], bool); nw = int(round(0.06 * CPS))
+        free_w = np.array([bool(fr_[max(0, j - nw + 1):j + 1].all()) for j in range(len(fr_))])
     ldly = int(L_DELAY * CPS); cl = 0.0; lev = np.full(nchunk, np.nan); Lref = None
     lplan_c = lplan[::CH][:nchunk]; pnom_c = pnom[::CH][:nchunk]
     starts = set((np.cumsum([0] + [int(d * FS) for m, d in notes])[:-1] // CH).tolist())
@@ -457,7 +484,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         for k, b0 in enumerate(b_):
             kst[b0:] = dfdp[k] * dadf[k]
         kgain = smooth_steps(kst, (VOWEL_TRANS if tract_areas is not None else TRANS) * CPS)
-    c_off = 0.0; c_t0 = 0; ta_prev = None; a_prev = None; pm_prev = None; sl_prev = None
+    c_off = 0.0; c_t0 = 0; cl_off = 0.0; ta_prev = None; a_prev = None; pm_prev = None; sl_prev = None
     if tract_areas is not None:
         idx = np.zeros(nchunk, int); b = sorted(starts)
         for k, b0 in enumerate(b):
@@ -514,6 +541,11 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         if i in starts:
             # each note starts from its own learned CT setting; the reflex corrects within it. S2y: the old
             # correction fades out (smoothstep over 50 ms) instead of being dropped in one chunk
+            if art is not None:
+                # Stage B: in running lyrics the loudness correction also starts afresh at each note (fading out over
+                # 50 ms, like the pitch reflex): carried across notes it wound up on the quiet /u/ of "moon's" and kept
+                # pushing the next notes' breath (+3-4 dB, "o-" 5 dB louder than planned, pitch +45 cents)
+                cl_off = cl + cl_off * _fade(i - c_t0); cl = 0.0
             c_off = c + c_off * _fade(i - c_t0); c_t0 = i; c = 0.0
         # loudness ear: target = reference level (first settled note) + the planned swell
         jl = i - ldly
@@ -531,11 +563,12 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             if Lref is not None:
                 el = lev[jl] - (Lref + lplan_c[jl] + Lcap); tgt_log[i] = Lref + lplan_c[jl] + Lcap
                 # Stage B: the ear integrates only over consonant-free stretches of the articulated phrase
-                ok = art is None or bool(art['free'][min(jl, len(art['free']) - 1)])
+                ok = art is None or bool(free_w[min(jl, len(free_w) - 1)])
                 if abs(el) < L_GATE and ok:
                     cl -= (0.01 / L_TI) * el
                     cl = float(np.clip(cl, -L_MAX, L_MAX))   # anti-windup (Stage B)
-        pmul = 2 ** (cl / SPL_PER_DOUBLING); cl_log[i] = cl
+        cl_eff = cl + (cl_off * _fade(i - c_t0) if art is not None else 0.0)
+        pmul = 2 ** (cl_eff / SPL_PER_DOUBLING); cl_log[i] = cl_eff
         s0 = i * CH
         # S2z-c (gate step detector): the loudness multiplier and the CT command ramp across each chunk from the
         # previous chunk's value instead of stepping at the chunk edge
@@ -556,7 +589,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         # Stage B: like the loudness ear, the pitch reflex integrates only over consonant-free stretches: a voiced
         # constriction lowers F0 by itself (~-130 cents in /D/; an intrinsic consonant perturbation that singers do
         # not correct), and integrating it overshot the next short vowel by +60-70 cents ("the")
-        art_ok = art is None or bool(art['free'][min(j, len(art['free']) - 1)]) if j >= 0 else False
+        art_ok = art is None or bool(free_w[min(j, len(free_w) - 1)]) if j >= 0 else False
         if feedback and j >= 0 and np.isfinite(heard[j]) and j * CH >= ONSET * FS and art_ok:
             e = 1200 * np.log2(heard[j] / tgt_c[j]) - vib_c[j]
             since = i - max(b0 for b0 in starts if b0 <= i)

@@ -89,12 +89,18 @@ def check_ar():
         if k in ('stop', 'nasal'):
             i = min(int(0.5 * (t0 + t1) * 100), art['n_chunks'] - 1)
             n_open += float(np.min(art['areas'][i])) > 0.01
+    import sb_glide_check as GC
+    gl = GC.run(save=False)
     c = RC.run(save=False)
+    n1 = [r['peaks'][0] for r in c.values() if r['phone'] in ('M', 'N', 'NG') and r['peaks']]
+    n1w = max(n1, key=lambda x: max(250 - x, x - 300, 0)) if n1 else float('nan')
     f3 = [r['peaks'][2] for r in c.values() if r['phone'] in ('R', 'ER') and len(r['peaks']) > 2]
     f3w = max(f3, key=lambda x: max(1300 - x, x - 1800, 0)) if f3 else float('nan')
     return [('AR played vowels worst |F1-F3 error| (%)', float(worst_v), (0, 10), 'lower'),
             ('AR stops/nasals open at mid-hold (count)', float(n_open), (0, 0), 'lower'),
-            ('AR /r/ F3 in the lyric, worst (Hz)', float(f3w), (1300, 1800), 'higher')]
+            ('AR /r/ F3 in the lyric, worst (Hz)', float(f3w), (1300, 1800), 'higher'),
+            ('AR nasal murmur N1 in the lyric, worst (Hz)', float(n1w), (250, 300), 'higher'),
+            ('AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing', float(sum(not g['pass_'] for g in gl['glides'].values())), (0, 0), 'lower')]
 
 
 def lyric_job():

@@ -47,7 +47,7 @@
   },
   {
    "name": "S2 NAQ at 4 cmH2O",
-   "value": 0.17,
+   "value": 0.171,
    "lo": 0.137,
    "hi": 0.3,
    "ok": true,
@@ -74,7 +74,7 @@
   },
   {
    "name": "S2 brightening 4.5-8 kHz (dB/dB)",
-   "value": 0.43169674034854105,
+   "value": 0.42160492498439445,
    "lo": -0.2,
    "hi": 0.5,
    "ok": true,
@@ -83,7 +83,7 @@
   },
   {
    "name": "S2 mean flow at 5.7 (mL/s)",
-   "value": 234.0,
+   "value": 233.0,
    "lo": 60,
    "hi": 340,
    "ok": true,
@@ -91,8 +91,53 @@
    "baseline": 234.0
   },
   {
+   "name": "AR played vowels worst |F1-F3 error| (%)",
+   "value": 7.4,
+   "lo": 0,
+   "hi": 10,
+   "ok": true,
+   "regressed": false,
+   "baseline": 7.4
+  },
+  {
+   "name": "AR stops/nasals open at mid-hold (count)",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ok": true,
+   "regressed": false,
+   "baseline": 0.0
+  },
+  {
+   "name": "AR /r/ F3 in the lyric, worst (Hz)",
+   "value": 1246.0,
+   "lo": 1300,
+   "hi": 1800,
+   "ok": false,
+   "regressed": false,
+   "baseline": 1246.0
+  },
+  {
+   "name": "AR nasal murmur N1 in the lyric, worst (Hz)",
+   "value": 308.0,
+   "lo": 250,
+   "hi": 300,
+   "ok": false,
+   "regressed": false,
+   "baseline": null
+  },
+  {
+   "name": "AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ok": true,
+   "regressed": false,
+   "baseline": null
+  },
+  {
    "name": "PH 5.7 max |cents|",
-   "value": 13.842790355700474,
+   "value": 13.797783331807285,
    "lo": 0,
    "hi": 15,
    "ok": true,
@@ -101,7 +146,7 @@
   },
   {
    "name": "PH 5.7 click events",
-   "value": 29,
+   "value": 8,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -110,7 +155,7 @@
   },
   {
    "name": "PH 5.7 snap p99 (worst note)",
-   "value": 9.644138389224338,
+   "value": 8.165096866625332,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -119,7 +164,7 @@
   },
   {
    "name": "VC same-pitch vowel change: 100 Hz re note (dB)",
-   "value": 1.1342166970867282,
+   "value": 0.8318192842230303,
    "lo": -99,
    "hi": 6,
    "ok": true,
@@ -191,7 +236,7 @@
   },
   {
    "name": "PH 10 max |cents|",
-   "value": 9.708533633796508,
+   "value": 8.492023629008743,
    "lo": 0,
    "hi": 15,
    "ok": true,
@@ -209,7 +254,7 @@
   },
   {
    "name": "PH 10 snap p99 (worst note)",
-   "value": 6.119868218264784,
+   "value": 6.296290249006821,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -217,28 +262,41 @@
    "baseline": 7.942003524423816
   },
   {
-   "name": "LT sung /a/ bands outside singers IQR+-3 dB",
-   "value": 3,
+   "name": "AR lyric 5.7 max |cents|",
+   "value": 50.153694666281346,
    "lo": 0,
-   "hi": 99,
-   "ok": true,
+   "hi": 15,
+   "ok": false,
+   "regressed": true,
+   "baseline": 46.71413801148483
+  },
+  {
+   "name": "AR lyric 5.7 click events",
+   "value": 208,
+   "lo": 0,
+   "hi": 0,
+   "ok": false,
    "regressed": false,
-   "baseline": 3
+   "baseline": 234
+  },
+  {
+   "name": "AR lyric 5.7 snap p99 (whole phrase)",
+   "value": 45.777935618849725,
+   "lo": 0,
+   "hi": 5.2,
+   "ok": false,
+   "regressed": false,
+   "baseline": 48.65244782812987
+  },
+  {
+   "name": "LT sung /a/ failed to run",
+   "value": NaN,
+   "lo": 0,
+   "hi": 0,
+   "ok": false,
+   "regressed": false,
+   "baseline": null
   }
  ],
- "when": "2026-11-02 17:00",
- "lt_diff": [
-  -1.4,
-  2.9,
-  4.8,
-  2.0,
-  -2.4,
-  -3.9,
-  1.4,
-  -1.5,
-  -2.1,
-  -14.3,
-  -9.9,
-  -11.5
- ]
+ "when": "2026-11-02 21:19"
 }

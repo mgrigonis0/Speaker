@@ -148,7 +148,7 @@ def build(sylls, cps, n_grid=None):
     # weight of each vowel target in the substrate at each chunk (the same minimum-jerk blend as the shape), for the
     # singer's pitch feed-forward over the articulated vowels
     vw = np.clip(sj[:, :-1] - sj[:, 1:], 0.0, 1.0)
-    mags = []
+    mags = []; son = []
     vp = np.zeros(nchunk); addu = np.ones(nchunk)
     for k, nm, t_on, t_off, ph in ev:
         if ph in VOICELESS:
@@ -163,6 +163,8 @@ def build(sylls, cps, n_grid=None):
         # the phrase-final coda is held to the end (the voice fades on it, no release)
         fall = 1 - _mj(tt, t_off, t_off + CV_TRANS) if t_off < T - TAIL - 1e-6 else np.ones_like(tt)
         env = np.minimum(rise, fall)
+        if k in ('nasal', 'liquid', 'glide'):
+            son.append((ph, k, env.copy()))           # voiced sonorants carry the sung pitch: the singer plans them
         if k == 'glide':
             gv, gc = GLIDE[nm]
             par = par + (np.array(Q[gv])[None, :] - par) * env[:, None]
@@ -197,6 +199,7 @@ def build(sylls, cps, n_grid=None):
     return dict(notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes], note_areas=note_areas,
                 note_lens=note_lens, L=L, n_grid=n, areas=areas, lens=lens, vp=vp, addu=addu, free=free, events=ev,
                 n_chunks=nchunk, vowel_targets=vt, vw=vw,
+                sonorants=[(ph, k, e, int(np.argmax(e))) for ph, k, e in son],
                 vowel_shapes={v: vowel_area(v, n) for v in set(v for _, v in vt)})
 
 

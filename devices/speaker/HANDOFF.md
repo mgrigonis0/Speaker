@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-02 (Stage B on branch stage-b: Routine 1 fixes, pitch feed-forward over articulation)_
+_Last updated: 2026-11-02 (Stage B Job 1 done on branch stage-b: preliminary Stage B complete, listening session next)_
 
 ## What it does
 A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (lungs, vocal folds, throat, mouth), not samples or neural models, so age, sex, timbre and singer type are physical settings of one engine. Goal: organic and life-like, aiming toward realism. It exists only as an offline Python/numba prototype so far.
@@ -8,9 +8,9 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 ## Current state
 - **Plan:** `research/engine-architecture.md`: stages A tract losses (merged) → **B articulation (in progress, branch `stage-b`)** → C high frequencies + noise → D styles → E port; UI mockup alongside B. Every step's measurements are in its section. Audits: `research/routine1-2026-11-02-stageB.md` (latest), earlier `routine1-2026-11-01*.md`.
 - **Working (offline):** male voice sings held vowels in tune (gate phrases within 15 cents) and a first lyric ("Ah, the moon's gazing over the horizon") on Story's 2005 area-function model: vowels as played within 7.4 % of the MRI vowels, closures (b d g m n ng) closed, /r/ and /l/ shapes, moving velum, /h/ as an abduction dip, coarticulation timing (CV 35 ms, VV 120 ms).
-- **Lyric now:** per-note cents 2, 13, 38, −47, −6, 42, −10, 16, −11, 42, 10 (5 notes over 15); clicks and snap mostly in voiced constrictions without frication noise. Words mostly unintelligible (user, first draft): no noise sources yet.
+- **Lyric now:** per-note cents 2, 12, 5, −8, 6, −1, −50, 13, −5, 12, −3 (10 of 11 within 15); temporary frication noise on th, z, v, s, sh, f, h.
 - **S1 / S2:** closed (S2 carried items: snap per note, no breathy regime, TA lock-up). S1 left: piriform zero 3973 Hz (4–5 kHz).
-- **Not built:** temporary turbulence source, side cavities, /w j/, text → phonemes, nasal N1 fix, voiceless consonants, UI mockup; stages C–E; female/child/older voices; Max for Live.
+- **Not built:** stages C–E (3D high-frequency layer, real noise sources and bursts, styles, port); female/child/older voices; melisma; Max for Live.
 
 ## Structure (`devices/speaker/prototype/`)
 - `phys_tract.py`: S1 acoustic network (branched transmission line at 176.4 kHz: walls, losses, radiation, subglottal tree, nose + sinuses, piriform), `build_voice`, `transfer`, `simulate`. Holds the shared loss fixes: steady-flow friction (`DC_FC`, `_rdc`) and sqrt(f) wall-loss bands (`HF_FC`, `HF_MULT`).
@@ -64,9 +64,10 @@ A Max for Live instrument that sings: the user writes lyrics, plays or sequences
 **Plan (2026-11-02, user):** A tract losses → B articulation (S3 + side cavities + consonant geometry + a TEMPORARY turbulence source) → C high frequencies + noise (S5 + S4) → D styles (S6 + S7) → E port (S8); UI mockup alongside B. **Approval per stage** (CONVENTIONS). Full history of every step: `research/engine-architecture.md` (S1 … S2z, Stage A, Stage B sections).
 **Regression gate:** `prototype/gate.py`, baseline `prototype/gate_baseline.json` (after Stage A). Run after every engine change.
 **Stage A: merged** (tract losses calibrated on in-vivo data).
-**Stage B in progress on branch `stage-b`** (engine-architecture "Stage B …" sections):
-- Done: Story 2005 model, consonant shapes, stable closures + moving velum, articulation controller and first lyric; **Routine 1 fixes** (own tract length per frame, closures kept on the grid, consonants checked as played, gate AR checks); **pitch reflex gated by consonants; pitch feed-forward over the articulated vowels** (`singer.FF_ART`: worst note 89 → 47 cents, notes over 15 c 8 → 5).
-- Gate: run `prototype/gate.py` (~15 min incl. the lyric). Known fails: piriform zero, PH snap / clicks, AR /r/ F3 1246 (4 % under 1300), AR lyric cents / clicks / snap.
-- **Next:** (1) the lyric's remaining pitch errors are in the plan, not the reflex (reflex off: same errors): compare the planned F0 (steady sims) with the phrase's F0 at the same controls note by note (pressure swell, consonant loading, moving tract); (2) the TEMPORARY turbulence source (th, z, v, h, and voiceless consonants by abduction; validated < 5 kHz; replaced in Stage C); (3) nasal N1 (velum attachment / nasal volume); (4) side cavities; /w j/; lyrics → phonemes; (5) UI mockup.
+**Stage B in progress on branch `stage-b`** (engine-architecture "Stage B …" sections; latest "Stage B, Job 1"):
+- Done (preliminary): Story 2005 articulator; closures, nasals (paired sinuses: N1 285–308 Hz), /l r/, /w j/ glides, affricates; voiceless consonants (abduction); TEMPORARY turbulence source (Stevens U³A^−2.5 + teeth obstacle, calibrated on Wilde 1995: /ʃ θ/ pass, /f/ 16 dB loud); text → phonemes (`lyrics.py`, CMU dict + [override]); pitch feed-forward over vowels and voiced sonorants, consonant-aware loudness/pitch ears (10 of 11 notes within 15 c); jet loss fixed (full below 0.1 cm²). Side cavities evaluated, not built (no measured gain now; Stage C).
+- UI mockup: Design canvas "Speaker — device UI mockup", options A (one strip) / B (compact tabs): **waiting for the user's choice**.
+- Gate: `prototype/gate.py` (~8 min + the lyric job). Known fails: piriform zero, PH snap / clicks, AR /r/ F3 1246, AR N1 308, AR lyric (“-ver” −50 c, clicks, snap), LT (needs `tools/fetch_references.sh`).
+- **Next:** the user's big listening session (`renders/sb_b_lyric.mp3`, `sb_b_second.mp3`, `sb_fric_calib.mp3`); then close Stage B → Stage C (high frequencies + noise: 3D layer, real noise sources, bursts, /f/ level, /s/ above 5 kHz). Carried into C: "-ver" pitch near threshold, /s/+/w/ cluster pitch ("sells", "sweet"), /ʃ/ peak 2.06 kHz, nasal zeros, snap / clicks in voiced constrictions.
 - **Stage B(b) (geometric jaw / tongue / lips model) DEFERRED (user, 2026-11-02):** not built for now, to save time; Story's model (a) is the articulator. Revisit only if (a) limits us (e.g. needs real articulator controls, /ʊ/-type shape problems, style/age physics). Plan kept in engine-architecture "Stage B plan".
 - First listening (user, 2026-11-02): vowels recognisable; words mostly unintelligible as expected without frication noise / bursts.
