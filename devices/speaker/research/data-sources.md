@@ -11,7 +11,11 @@ and what the model takes from it. **Status words:** *checked* = record or paper 
   nature.com, doi.org. Their pages can be read with web fetch, but their data files cannot be downloaded. Allowing a host
   is a claude.ai setting (Settings → Capabilities) that only the user can change.
 - **Installing third-party code** (e.g. `pip install VocalTractLab`) was refused by the session's safety check. It needs
-  the user's explicit OK.
+  the user's explicit OK. **Update 2026-11-03 01:30:** user OK; backend built from source (`tools/vtl/README.md`).
+- **Update 2026-11-03 01:35:** user allowed figshare.com, ndownloader.figshare.com, huggingface.co. **huggingface works**
+  (GTSinger listed). **figshare file downloads do not:** download links answer 202 / 502 (a bot check); the official
+  programmatic route `api.figshare.com` is still blocked. Not worked around. Needs `api.figshare.com` allowed, or the
+  user downloads the files in a browser and attaches them.
 
 ## 1. Reference articulatory synthesiser
 | Source | Access | Licence | What we take |
@@ -48,7 +52,7 @@ and what the model takes from it. **Status words:** *checked* = record or paper 
 |---|---|---|---|
 | **NUS-48E** (Duan et al. 2013, APSIPA): 12 singers, each 4 songs **sung and read**, phone-level time labels (25,474 sung phones) | **Zenodo 19595152 reachable** (1.08 GB; listed: 12 singer folders × sing/read × 4 wav + 4 txt) | **Provenance caution:** a 2026 re-upload with no named creator, labelled CC BY 4.0; the original was distributed by NUS for research. We use it **for measurement only** (statistics, not shipped audio) | sung vs spoken **consonant and glide durations**, by phone and position, across 12 singers (female singers held out). NHSS authors warn manual phone boundaries in singing may be unreliable: check a sample by eye |
 | **VocalSet** (Wilkins et al. 2018) + **Annotated VocalSet** (Faghih & Timoney 2022, Zenodo 7061507, 0.41 GB) | reachable (already used) | CC BY 4.0 | the 9 male + **female "row" lines** (f1–f9 present): the held-out group. The annotations give note onsets/offsets, F0 contours and lyrics, **not phonemes**: phone segmentation is ours (Phase M) |
-| GTSinger (NeurIPS 2024; 20 singers, phoneme alignment, 6 techniques, paired speech) | huggingface: blocked | **CC BY-NC-SA 4.0** | only if allowed; technique labels (breathy, falsetto, pharyngeal, mixed) are useful for stage D |
+| GTSinger (NeurIPS 2024; 20 singers, phoneme alignment, 6 techniques, paired speech) | **huggingface: reachable** (`GTSinger/GTSinger`; English: EN-Alto-1, EN-Alto-2, EN-Tenor-1) | **CC BY-NC-SA 4.0** + an indemnity clause in `dataset_license.md` | measurement only (statistics, nothing shipped): extra sung English phone timing (3 singers) and technique labels (breathy, falsetto, pharyngeal, mixed) for stage D |
 | McCrea & Morris 2007 (J Voice: VOT in trained singers); Falk et al. 2016 (VOT and stop gaps shorter in singing) | abstracts (read) | paper | in singing /p/ VOT is shorter than in speech and /b/ VOT longer; stop gaps shorter |
 | **Vurma et al. 2025**, JASA (voiced consonant duration vs recognition in sung VC/CV) | open PDF (checked) | paper | how long a sung voiced consonant must be to be recognised: **directly our "r barely heard" problem** |
 
