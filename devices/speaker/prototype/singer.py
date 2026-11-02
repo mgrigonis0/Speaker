@@ -75,6 +75,8 @@ DIP = 0.85
 # structure as the pitch loop. Acts on lung pressure in the dB domain: P x 2^(c / SPL_PER_DOUBLING),
 # with the engine's own SPL slope (11.7 dB per doubling of P_sub, measured in S2e).
 L_DELAY = 0.157; L_TI = 0.25; L_GATE = 12.0; SPL_PER_DOUBLING = 11.7
+L_MAX = 4.0       # dB: limit of the loudness loop's correction (anti-windup, Stage B: in running text the quiet
+                  # vowels / consonants wound it to +9 dB and the next open vowel came out loud and ~130 cents sharp)
 # pitch-pressure compensation (feed-forward internal model, as in DIVA-type motor control): the singer
 # expects F0 to move by the engine's measured 2.0 Hz/cmH2O and offsets CT in advance
 DF0_DP = 2.0
@@ -276,14 +278,20 @@ SUNG_KW = {}         # vt_model.sung options (larynx_drop, hypo_widen); default 
 VOWEL_TRANS = 0.12   # s, vowel-to-vowel movement (CV transitions 25-48 ms are faster; vowel glides ~100-150 ms)
 
 
+A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
+
+
 def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True, loudness=True, compensate=True,
-         vib_rate=0.0, vib_cents=0.0, vib_delay=0.3, vib_rise=0.4):
+         vib_rate=0.0, vib_cents=0.0, vib_delay=0.3, vib_rise=0.4, art=None):
     """notes: list of (midi, seconds) or (midi, seconds, vowel). With vowels, the tract follows the vowel
     sequence (vt_model, singer's lower tract), moving between vowels over VOWEL_TRANS.
     Vibrato (vib_rate Hz, vib_cents = extent, +-): a feed-forward modulation of the CT command, as vibrato is
     produced by CT activity modulation; each note's vibrato starts vib_delay s after the note and grows over
     vib_rise s. The pitch reflex expects it (the error is taken against target + planned vibrato).
-    Returns 44.1 kHz audio and a log dict."""
+    art: an articulate.build() result (Stage B): the tract follows its per-chunk areas, the velum its port area and
+    the adduction its /h/ dips; notes come from it. Returns 44.1 kHz audio and a log dict."""
+    if art is not None:
+        notes = [(m, d, 'aa') for m, d in art['notes']]
     vowels = [n[2] if len(n) > 2 else None for n in notes]
     notes = [(n[0], n[1]) for n in notes]
     tract_areas = None
@@ -295,6 +303,9 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         Lsing = float(np.mean([shapes[v][1] for v in vowels if v is not None]))
         set_tract(shapes[vowels[0]][0], Lsing, 'singer_' + vowels[0])
         tract_areas = [shapes[v][0] for v in vowels]
+        if art is not None:                    # Stage B: per-note vowel shapes and the phrase grid from the articulator
+            Lsing = float(art['L']); tract_areas = list(art['note_areas'])
+            set_tract(tract_areas[0], Lsing, 'art_' + art['note_vowels'][0])
     amap, fmap = pitch_map(P0)
     # feed-forward loudness: the pressure each note needs for the same level as the first note
     # loudness plan. Target level of note k = reference (first note) + the vowel's intrinsic level difference
@@ -335,6 +346,8 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     Pl = np.concatenate(Pl); tgt = np.concatenate(tgt); N = len(Pl)
     addu = np.ones(N); ro = min(int(ADD_ONSET * FS), N // 2); addu[:ro] = 0.5 - 0.5 * np.cos(np.pi * np.arange(ro) / ro)
     ro = min(int(RELEASE * FS), N // 2); addu[-ro:] = 0.5 + 0.5 * np.cos(np.pi * np.arange(ro) / ro)
+    if art is not None:                        # /h/: glottal abduction dips from the articulator
+        addu = addu * np.interp(np.arange(N) / FS, np.arange(len(art['addu'])) / CPS, art['addu'])
     lplan = np.concatenate(lplan)
     pnom = smooth_steps(np.concatenate(pnom), (VOWEL_TRANS if tract_areas is not None else TRANS) * FS)
     Pl = Pl * pnom * G.CMH2O                     # note pressures cross-faded, swell shape on top
@@ -400,6 +413,12 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             idx[b0:] = k
         traj = np.array([tract_areas[k] for k in idx])                     # (nchunk, nsec) stepped
         traj = np.stack([smooth_steps(traj[:, j], VOWEL_TRANS * CPS) for j in range(traj.shape[1])], 1)
+        vp_c = np.zeros(nchunk); pb = -1
+        if art is not None:                    # Stage B: the articulator's tract and velum trajectories
+            na = len(art['areas']); ix = np.minimum(np.arange(nchunk), na - 1)
+            traj = np.maximum(np.asarray(art['areas'])[ix], A_CLOSED); vp_c = np.asarray(art['vp'])[ix]
+            hit = np.nonzero((arr['bt'] == 2) & (arr['br'] == keys['nasal'][0]))[0]
+            pb = int(hit[0]) if len(hit) else -1
         import phys_tract as PT
         tract_sec = keys['tract']
         # S2z: tract areas per chunk edge and the wall velocity there (central difference), so the moving-wall
@@ -407,7 +426,14 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         a_all = np.array([PT.resample_area(traj[i], Lsing)[0] for i in range(nchunk)])
         dxt = arr['dx'][tract_sec]
         v_edge = np.zeros_like(a_all)
-        v_edge[1:-1] = (a_all[2:] - a_all[:-2]) / (2 * CH / FS) * dxt
+        # Stage B: central-difference edge slopes, limited for monotonicity (Fritsch-Carlson): zero at a local
+        # extremum, at most 3x the smaller neighbouring chunk slope; the Hermite area path then never leaves the
+        # chunk-edge areas (closures overshot below the closure area, and clipping that stepped the wall flow at
+        # the chunk edges: one-sample clicks). Smooth glides keep the plain central slope.
+        dch = np.diff(a_all, axis=0) / (CH / FS)
+        d0 = dch[:-1]; d1 = dch[1:]; mc = 0.5 * (d0 + d1)
+        lim = 3.0 * np.minimum(np.abs(d0), np.abs(d1))
+        v_edge[1:-1] = np.where(d0 * d1 > 0, np.sign(mc) * np.minimum(np.abs(mc), lim), 0.0) * dxt
     # planned vibrato (cents) at control-row resolution, phase continuous across the phrase
     nrow = N // CD + 2
     vib_row = np.zeros(nrow)
@@ -441,8 +467,11 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 Lref = lev[jl] - lplan_c[jl]
             if Lref is not None:
                 el = lev[jl] - (Lref + lplan_c[jl] + Lcap); tgt_log[i] = Lref + lplan_c[jl] + Lcap
-                if abs(el) < L_GATE:
+                # Stage B: the ear integrates only over consonant-free stretches of the articulated phrase
+                ok = art is None or bool(art['free'][min(jl, len(art['free']) - 1)])
+                if abs(el) < L_GATE and ok:
                     cl -= (0.01 / L_TI) * el
+                    cl = float(np.clip(cl, -L_MAX, L_MAX))   # anti-windup (Stage B)
         pmul = 2 ** (cl / SPL_PER_DOUBLING); cl_log[i] = cl
         s0 = i * CH
         # S2z-c (gate step detector): the loudness multiplier and the CT command ramp across each chunk from the
@@ -489,11 +518,16 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             a_now = a_all[i]; a_next = a_all[min(i + 1, nchunk - 1)]
             arr['A'][tract_sec] = a_now
             arr['S'][tract_sec] = PT.perimeter_tract(a_now, Lsing / len(a_now))
-            if np.max(np.abs(a_next - a_now)) > 1e-6 or np.any(v_edge[i]) or np.any(v_edge[min(i + 1, nchunk - 1)]):
+            vp_now = vp_c[i]; vp_next = vp_c[min(i + 1, nchunk - 1)]
+            if pb >= 0:
+                arr['bA'][pb] = max(vp_now, PT.VP_CLOSED)
+            if np.max(np.abs(a_next - a_now)) > 1e-6 or np.any(v_edge[i]) or np.any(v_edge[min(i + 1, nchunk - 1)]) or vp_now != vp_next:
                 A_end = arr['A'].copy(); A_end[tract_sec] = a_next      # move smoothly across the chunk
                 mv = dict(dV0=np.zeros(NS), dV1=np.zeros(NS), S_end=arr['S'].copy())
                 mv['dV0'][tract_sec] = v_edge[i]; mv['dV1'][tract_sec] = v_edge[min(i + 1, nchunk - 1)]
                 mv['S_end'][tract_sec] = PT.perimeter_tract(a_next, Lsing / len(a_next))
+                if pb >= 0:
+                    mv['bA_end'] = arr['bA'].copy(); mv['bA_end'][pb] = max(vp_next, PT.VP_CLOSED)
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,

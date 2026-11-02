@@ -33,7 +33,7 @@ are documented but give a different mass/stiffness scale), IF72's cubic spring n
 import numpy as np
 from numba import njit
 import phys_tract as PT
-from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_EFF, A_WALL
+from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_EFF, A_WALL, KIN_LOSS, KIN_A
 
 B_LUNG = 4
 
@@ -103,6 +103,7 @@ def simulate_voice(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, 
     Sw = S * np.minimum(1.0, A / A_WALL)   # Stage B: wall coupling shrinks with the area near closure (A_WALL)
     Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
+    Ab = bA.copy()                                   # Stage B: current port areas (Borda-Carnot loss)
     for b in range(nb):
         l = bl[b]; r = br[b]
         if bt[b] == 1 or bt[b] == 4:
@@ -818,6 +819,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     Sw = S * np.minimum(1.0, A / A_WALL)   # Stage B: wall coupling shrinks with the area near closure (A_WALL)
     Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
+    Ab = bA.copy()                                   # Stage B: current port areas (Borda-Carnot loss)
     for b in range(nb):
         l = bl[b]; r = br[b]
         if bt[b] == 1 or bt[b] == 4:
@@ -933,6 +935,12 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             else:
                 k1b = Lb[b] / dt + Rb[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0
+                # Stage B: Borda-Carnot expansion loss (jet exit of a constriction), backward Euler in |U|
+                au = A[l] if U[b] >= 0.0 else A[r]; ad = A[r] if U[b] >= 0.0 else A[l]
+                if bt[b] == 2:                       # velopharyngeal port: the jet leaves the port itself
+                    au = Ab[b]
+                if ad > au and au < KIN_A:
+                    k1b += KIN_LOSS * (1.0 - au / KIN_A) * 0.5 * RHO * abs(U[b]) * (1.0 / au - 1.0 / ad) ** 2
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
                     dP -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
@@ -1055,6 +1063,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     Sw = S * np.minimum(1.0, A / A_WALL)   # Stage B: wall coupling shrinks with the area near closure (A_WALL)
     Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
+    Ab = bA.copy()                                   # Stage B: current port areas (Borda-Carnot loss)
     for b in range(nb):
         l = bl[b]; r = br[b]
         if bt[b] == 1 or bt[b] == 4:
@@ -1105,9 +1114,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 m0 = dV0 / dx; m1 = dV1 / dx
                 A = ((2 * u ** 3 - 3 * u ** 2 + 1) * A0 + (u ** 3 - 2 * u ** 2 + u) * Tc * m0
                      + (-2 * u ** 3 + 3 * u ** 2) * A_end + (u ** 3 - u ** 2) * Tc * m1)
-                A = np.maximum(A, 1e-4)
                 dVdt = ((6 * u ** 2 - 6 * u) * A0 / Tc + (3 * u ** 2 - 4 * u + 1) * m0
                         + (-6 * u ** 2 + 6 * u) * A_end / Tc + (3 * u ** 2 - 2 * u) * m1) * dx
+                # Stage B: the edge slopes are monotone (singer: Fritsch-Butland), so the path stays within the
+                # chunk-edge areas; this clip only guards rounding
+                A = np.minimum(np.maximum(A, np.minimum(A0, A_end)), np.maximum(A0, A_end))
             else:
                 A = A0 + (A_end - A0) * fr
             if ramp_s:
@@ -1125,6 +1136,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     Lr[b] = 8.0 * RHO / (3.0 * np.pi * np.sqrt(np.pi * A[l]))
                 elif bt[b] == 2:
                     a_ = max(bA0[b] + (bA_end[b] - bA0[b]) * fr, 1e-6) if ramp_p else bA[b]
+                    Ab[b] = a_
                     Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a_ + 0.5 * dx[r] / A[r])
                     Sp = 2.0 * np.sqrt(np.pi * a_)
                     Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a_ * a_) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
@@ -1220,6 +1232,12 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             else:
                 k1b = Lb[b] / dt + Rb[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0
+                # Stage B: Borda-Carnot expansion loss (jet exit of a constriction), backward Euler in |U|
+                au = A[l] if U[b] >= 0.0 else A[r]; ad = A[r] if U[b] >= 0.0 else A[l]
+                if bt[b] == 2:                       # velopharyngeal port: the jet leaves the port itself
+                    au = Ab[b]
+                if ad > au and au < KIN_A:
+                    k1b += KIN_LOSS * (1.0 - au / KIN_A) * 0.5 * RHO * abs(U[b]) * (1.0 / au - 1.0 / ad) ** 2
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
                     dP -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
