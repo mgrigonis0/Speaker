@@ -97,7 +97,7 @@ C_MAX = 0.08      # limit of the reflex's CT correction (anti-windup)
 # (Titze-lab twitch/pitch-rise data, Alipour-Haghighi et al. 1987 discussion)
 TRANS = 0.07
 # engine revision in the pitch-map cache key (a physics change makes old maps stale): S3g steady-flow friction
-ENGINE_TAG = '_dcfric_colk0.03_lca.45_tri5_hf_ta27_pir175'
+ENGINE_TAG = '_dcfric_colk0.03_lca.45_tri5_hf_ta27_pir175_sa2'
 
 
 def _fade(k, n=5):
@@ -372,7 +372,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
     st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(2 * G.NSLICE * (G.NV + 1)), np.zeros(2)]
     ulp = np.zeros(NB)                       # slow (mean) branch flows for the steady-flow friction
-    hfs = np.zeros(3 * NB + 3 * NS)          # band states of the sqrt(f) wall losses
+    hfs = np.zeros(4 * NB + 4 * NS)          # band states of the sqrt(f) wall losses
     out = np.zeros(N); ug_hist = np.zeros(N)
     nf = G.aspiration_source(N, seed + 11) if aspiration else None
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)

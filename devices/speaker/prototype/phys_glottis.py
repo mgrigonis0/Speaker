@@ -33,7 +33,7 @@ are documented but give a different mass/stiffness scale), IF72's cubic spring n
 import numpy as np
 from numba import njit
 import phys_tract as PT
-from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_F
+from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_EFF
 
 B_LUNG = 4
 
@@ -98,8 +98,8 @@ def simulate_voice(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, 
     ns = A.shape[0]; nb = bl.shape[0]
     P = np.zeros(ns); U = np.zeros(nb); Uw = np.zeros(ns); Xw = np.zeros(ns); ULr = np.zeros(nb)
     Cs = A * dx / (RHO * C * C)
-    Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
-    Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_F * KAPPA / 2.0)
+    Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
+    Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
     Lw = wm / (S * dx); Rw = wr / (S * dx); Cw = S * dx / wk
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
     for b in range(nb):
@@ -112,7 +112,7 @@ def simulate_voice(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, 
             a = bA[b]
             Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a + 0.5 * dx[r] / A[r])
             Sp = 2.0 * np.sqrt(np.pi * a)
-            Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a * a) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+            Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a * a) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
         else:
             Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
     gsub = bl[gb]; gsup = br[gb]
@@ -810,8 +810,8 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     ns = A.shape[0]; nb = bl.shape[0]
     P = np.zeros(ns); U = np.zeros(nb); Uw = np.zeros(ns); Xw = np.zeros(ns); ULr = np.zeros(nb)
     Cs = A * dx / (RHO * C * C)
-    Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
-    Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_F * KAPPA / 2.0)
+    Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
+    Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
     Lw = wm / (S * dx); Rw = wr / (S * dx); Cw = S * dx / wk
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
     for b in range(nb):
@@ -824,7 +824,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
             a = bA[b]
             Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a + 0.5 * dx[r] / A[r])
             Sp = 2.0 * np.sqrt(np.pi * a)
-            Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a * a) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+            Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a * a) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
         else:
             Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
     gsub = bl[gb]; gsup = br[gb]
@@ -840,11 +840,11 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
     Ul = Ulp if ulp_ok else np.zeros(nb)
     Rd = np.zeros(nb)
     alp = 1.0 - np.exp(-2.0 * np.pi * DC_FC * dt)
-    hf_ok = hfst.shape[0] == 3 * nb + 3 * ns
-    Hs = hfst if hf_ok else np.zeros(3 * nb + 3 * ns)
-    hp0 = 3 * nb                                     # pressure band states start here
+    hf_ok = hfst.shape[0] == 4 * nb + 4 * ns
+    Hs = hfst if hf_ok else np.zeros(4 * nb + 4 * ns)
+    hp0 = 4 * nb                                     # pressure band states start here
     ah0 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[0] * dt); ah1 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[1] * dt)
-    ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt)
+    ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt); ah3 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[3] * dt)
     for t in range(n):
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
         L = pr[10]; T = pr[11]; zn = pr[12]
@@ -893,13 +893,13 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
                 if dcfix > 0.0:
                     drive -= (Rd[b] - Rb[b]) * Ul[b]
                 if hffix > 0.0:
-                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
-                    drive -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (old - h2))
+                    h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
+                    drive -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (old - h3))
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
-                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
+                Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
                 Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
                 ULr[b] += dt * Prad / Lr[b]
                 if bt[b] == 1:
@@ -931,11 +931,11 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
                 if dcfix > 0.0:
                     dP -= (Rd[b] - Rb[b]) * Ul[b]
                 if hffix > 0.0:
-                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
-                    dP -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (U[b] - h2))
+                    h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
+                    dP -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (U[b] - h3))
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
-                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
+                Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
         if tri >= 5.0:
             y[:] = _lc_step(y, P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
@@ -1012,15 +1012,15 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
         if hffix > 0.0:
             # thermal (heat-conduction) loss also grows with sqrt(f): same bands on each section's pressure
             for s in range(ns):
-                j = hp0 + 3 * s
-                q0 = Hs[j]; q1 = Hs[j + 1]; q2 = Hs[j + 2]
-                net[s] -= Gt[s] * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (P[s] - q2))
+                j = hp0 + 4 * s
+                q0 = Hs[j]; q1 = Hs[j + 1]; q2 = Hs[j + 2]; q3 = Hs[j + 3]
+                net[s] -= Gt[s] * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (q3 - q2) + (HF_MULT[3] - 1.0) * (P[s] - q3))
         for s in range(ns):
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
         if hffix > 0.0:
             for s in range(ns):
-                j = hp0 + 3 * s
-                Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2])
+                j = hp0 + 4 * s
+                Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2]); Hs[j + 3] += ah3 * (P[s] - Hs[j + 3])
         if t % rec_every == 0:
             i = t // rec_every
             if i < nrec:
@@ -1044,8 +1044,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     ns = A.shape[0]; nb = bl.shape[0]
     rec_every = 1
     Cs = A * dx / (RHO * C * C)
-    Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
-    Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_F * KAPPA / 2.0)
+    Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
+    Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
     Lw = wm / (S * dx); Rw = wr / (S * dx); Cw = S * dx / wk
     Lb = np.zeros(nb); Rb = np.zeros(nb); Rr = np.zeros(nb); Lr = np.zeros(nb)
     for b in range(nb):
@@ -1058,7 +1058,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             a = bA[b]
             Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a + 0.5 * dx[r] / A[r])
             Sp = 2.0 * np.sqrt(np.pi * a)
-            Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a * a) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+            Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a * a) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
         else:
             Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
     moving = A_end.shape[0] > 1
@@ -1081,11 +1081,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     Ul = Ulp if ulp_ok else np.zeros(nb)
     Rd = np.zeros(nb)
     alp = 1.0 - np.exp(-2.0 * np.pi * DC_FC * dt)
-    hf_ok = hfst.shape[0] == 3 * nb + 3 * ns
-    Hs = hfst if hf_ok else np.zeros(3 * nb + 3 * ns)
-    hp0 = 3 * nb                                     # pressure band states start here
+    hf_ok = hfst.shape[0] == 4 * nb + 4 * ns
+    Hs = hfst if hf_ok else np.zeros(4 * nb + 4 * ns)
+    hp0 = 4 * nb                                     # pressure band states start here
     ah0 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[0] * dt); ah1 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[1] * dt)
-    ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt)
+    ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt); ah3 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[3] * dt)
     for t in range(n):
         if moving:
             fr = (t + 1.0) / n
@@ -1106,8 +1106,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 S = S0 + (S_end - S0) * fr
             As = A[gsub]; Ae = A[gsup]                  # S2z: glottal entry/exit areas follow the moving tract
             Cs = A * dx / (RHO * C * C)
-            Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
-            Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_F * KAPPA / 2.0)
+            Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
+            Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
             for b in range(nb):
                 l = bl[b]; r = br[b]
                 if bt[b] == 1 or bt[b] == 4:
@@ -1118,7 +1118,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     a_ = bA[b]
                     Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a_ + 0.5 * dx[r] / A[r])
                     Sp = 2.0 * np.sqrt(np.pi * a_)
-                    Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a_ * a_) * np.sqrt(2 * np.pi * VISC_F * RHO * MU / 2.0)
+                    Rb[b] = 0.5 * (Rv[l] + Rv[r]) + Sp * blen[b] / (a_ * a_) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
                 else:
                     Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
         pr = prm[min(t // cdec, prm.shape[0] - 1)]
@@ -1168,13 +1168,13 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 if dcfix > 0.0:
                     drive -= (Rd[b] - Rb[b]) * Ul[b]
                 if hffix > 0.0:
-                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
-                    drive -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (old - h2))
+                    h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
+                    drive -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (old - h3))
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
-                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
+                Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
                 Prad = Rr[b] * (0.5 * (U[b] + old) - ULr[b])
                 ULr[b] += dt * Prad / Lr[b]
                 if bt[b] == 1:
@@ -1213,11 +1213,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 if dcfix > 0.0:
                     dP -= (Rd[b] - Rb[b]) * Ul[b]
                 if hffix > 0.0:
-                    h0 = Hs[3 * b]; h1 = Hs[3 * b + 1]; h2 = Hs[3 * b + 2]
-                    dP -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (U[b] - h2))
+                    h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
+                    dP -= Rb[b] * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (U[b] - h3))
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
-                Hs[3 * b] += ah0 * (U[b] - Hs[3 * b]); Hs[3 * b + 1] += ah1 * (U[b] - Hs[3 * b + 1]); Hs[3 * b + 2] += ah2 * (U[b] - Hs[3 * b + 2])
+                Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
         if tri >= 5.0:
             y[:] = _lc_step(y, P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
@@ -1296,15 +1296,15 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
         if hffix > 0.0:
             # thermal (heat-conduction) loss also grows with sqrt(f): same bands on each section's pressure
             for s in range(ns):
-                j = hp0 + 3 * s
-                q0 = Hs[j]; q1 = Hs[j + 1]; q2 = Hs[j + 2]
-                net[s] -= Gt[s] * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (P[s] - q2))
+                j = hp0 + 4 * s
+                q0 = Hs[j]; q1 = Hs[j + 1]; q2 = Hs[j + 2]; q3 = Hs[j + 3]
+                net[s] -= Gt[s] * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (q3 - q2) + (HF_MULT[3] - 1.0) * (P[s] - q3))
         for s in range(ns):
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
         if hffix > 0.0:
             for s in range(ns):
-                j = hp0 + 3 * s
-                Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2])
+                j = hp0 + 4 * s
+                Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2]); Hs[j + 3] += ah3 * (P[s] - Hs[j + 3])
         if t % rec_every == 0:
             i = t // rec_every
             if i < nrec:
