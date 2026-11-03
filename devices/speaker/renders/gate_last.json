@@ -137,7 +137,7 @@
   },
   {
    "name": "PH 5.7 max |cents|",
-   "value": 23.492794887198237,
+   "value": 23.11822356114199,
    "lo": 0,
    "hi": 15,
    "ok": false,
@@ -146,7 +146,7 @@
   },
   {
    "name": "PH 5.7 click events",
-   "value": 1,
+   "value": 3,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -155,7 +155,7 @@
   },
   {
    "name": "PH 5.7 snap p99 (worst note)",
-   "value": 6.571519737687385,
+   "value": 7.546391547674252,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -236,7 +236,7 @@
   },
   {
    "name": "PH 10 max |cents|",
-   "value": 20.655711014440467,
+   "value": 20.450347521300635,
    "lo": 0,
    "hi": 15,
    "ok": false,
@@ -272,7 +272,7 @@
   },
   {
    "name": "AR lyric 5.7 max |cents|",
-   "value": 24.75628590690572,
+   "value": 24.75191280939896,
    "lo": 0,
    "hi": 15,
    "ok": false,
@@ -281,7 +281,7 @@
   },
   {
    "name": "AR lyric 5.7 click events",
-   "value": 181,
+   "value": 91,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -290,11 +290,11 @@
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
-   "value": 50.98356271847363,
+   "value": 14.610977613173402,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
-   "regressed": true,
+   "regressed": false,
    "baseline": 29.868793231594164
   },
   {
@@ -307,5 +307,5 @@
    "baseline": NaN
   }
  ],
- "when": "2026-11-03 18:09"
+ "when": "2026-11-03 19:59"
 }

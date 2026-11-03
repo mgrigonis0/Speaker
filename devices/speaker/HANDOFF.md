@@ -1,6 +1,7 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-03 ~19:30 Vilnius (branch `stage-b`, pushed). Written for a fresh chat._
+_Last updated: 2026-11-03 evening (branch `stage-b`, pushed). Written for a fresh chat. **Next-step 1 (consonant reference
++ side-by-side harness) is DONE: `research/m4-consonant-reference-2026-11-03.md`.** Not yet listened to by the user._
 
 ## Start of a new chat (checklist)
 1. Clone `mgrigonis0/Speaker`, `git checkout stage-b` (a shallow clone has only `main`: `git fetch --depth=1 origin
@@ -31,10 +32,16 @@ sound. Offline Python / numba prototype only (`devices/speaker/prototype/`).
   "the" −44 cents).
 - **Consonant noise is OFF** (`singer.TURB_K = 0`, = the version the user called the cleaner base, "5a"). It was a
   random-noise **stand-in** (not the body's physics) and was heard as static ("tuning a TV antenna"). See Next step.
-- **Gate** (`prototype/gate.py`, baseline = the old singer through the same checks; last run with the stand-in noise
-  on, rerun it first): 19 / 34 pass, 8 regressed (/o/ F4
-  +18 %, PH 5.7 / 10 pitch, PH 10 "ey" clicks, VC buzz at a vowel change, lyric pitch; whole-phrase snap counts
-  fricative noise); LT fails to run (also in the baseline).
+- **Gate** (`prototype/gate.py`, baseline = the old singer through the same checks; rerun 2026-11-03 evening with
+  the noise OFF, 729 s): 19 / 34 pass, 15 fail, **7 regressed** (/o/ F4 error 17.6 % vs 7.8, PH 5.7 pitch 23.1 cents,
+  VC buzz +18.3 dB, PH 10 pitch 20.5 cents / 30 clicks / snap 12.2, lyric pitch 24.8 cents); the whole-phrase snap is no
+  longer a regression (14.6 vs baseline 29.9); LT fails to run (also in the baseline).
+- **Consonant reference (M4, done):** 26,127 NUS-48E consonant tokens (men fit, women held out: 81 % of the men's
+  medians inside the women's IQR; misses are spectral positions, not timing / level). **NUS label clock: the labels of
+  the 44.1 kHz wavs run 0.227 % off the audio (44100 / 44000); `m4_consonant_reference.label_scale` fixes it. Use it for
+  anything that cuts NUS audio by label times.** Harness: `prototype/spectro_compare.py` (ours vs men per consonant /
+  mean spectra / per word), first render: no frication or burst (as expected with noise off), closures much deeper than
+  the men's (t −54 dB vs −30), /s/ keeps voicing (0.86 vs 0.11).
 
 ## Structure (`devices/speaker/prototype/`)
 - **Body / physics:** `phys_tract.py` (1D acoustic network: walls, losses, radiation, subglottis, nose + sinuses,
@@ -78,10 +85,11 @@ sound. Offline Python / numba prototype only (`devices/speaker/prototype/`).
 - The ring (2.5–4 kHz) ~5 dB weak; folds have no sex / age scaling (needed for slice 2, the woman).
 
 ## Next step (propose, then wait for "go")
-1. **Consonant reference from real recordings — measurement only, no model change.** Every consonant of NUS-48E
-   (12 singers, sung + read, phone labels; 6 men fit, 6 women held out) and the VocalSet row line: spectrum over time
-   (peak, moments), envelope (closure silence / voice bar, burst, frication, aspiration), level re the vowel,
-   duration; and a **side-by-side spectrogram harness** (ours vs real, per consonant and per word) for every later step.
+1. **DONE (2026-11-03 evening): consonant reference + harness** (`research/m4-consonant-reference-2026-11-03.md`).
+   NUS-48E only (12 singers, sung + read; 6 men fit, 6 women held out); the VocalSet row line has no phone labels, so it
+   serves only as the real side of the per-word spectrograms (Whisper word times, imprecise for the repeated "row").
+   Open from it: the harness has 1–5 tokens per phone (one render of one line), so add more test lines before judging a
+   phone by its IQR; GTSinger / NHSS (more singers, other labels) are not used yet.
 2. **The body's physics of the hiss and the burst**, before any code: read the primaries (candidates, not yet read:
    Stevens 1998 *Acoustic Phonetics*; Shadle's mechanical-model studies of jets and obstacles; Krane's and Sinder's
    aeroacoustic / vortex-sound work; Narayanan & Alwan's fricative source models) and write down how jet speed, width,
