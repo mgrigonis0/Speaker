@@ -11,7 +11,7 @@ control.** The geometric articulator model (jaw, tongue, lips, velum, larynx hei
 anatomy scales across sex / age, timing comes from measured singers, every change is tested on whole sung lines against
 real recordings and on data it was not fitted to. **Phase R done (2026-11-03): `research/data-sources.md`; plan
 refined (§5a, §6). Phase M done (2026-11-03): `research/control-measurements-2026-11-03.md`,
-`renders/control_measurements.json`. Next: Phase G plan step for the user's "go"** — see "Next step".
+`renders/control_measurements.json`. Next: Phase G step plan `research/plan-G-2026-11-03.md` → the user's "go"** — see "Next step".
 
 ## What it does
 A Max for Live instrument that sings: the user writes lyrics, plays or sequences MIDI notes, and the device sings them. The voice is built from anatomy (lungs, vocal folds, throat, mouth), not samples or neural models, so age, sex, timbre and singer type are physical settings of one engine. Goal: organic and life-like, aiming toward realism. It exists only as an offline Python/numba prototype so far.
