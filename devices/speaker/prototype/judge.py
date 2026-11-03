@@ -17,7 +17,7 @@ ROW_NOTES = [(48, 1.08), (48, 0.90), (48, 0.55), (50, 0.35), (52, 0.90), (52, 0.
 def render(tag, builder):
     import singer as S, lyrics as LY, s3g_soft as Q
     art = builder(LY.parse(ROW_TEXT, ROW_NOTES), S.CPS)
-    y, log = S.sing(None, P0=5.7, art=art)
+    y, log = S.sing(None, P0=float(os.environ.get('JUDGE_P0', '5.7')), art=art)
     r = Q.report(y, [(m, d, v) for (m, d), v in zip(art['notes'], art['note_vowels'])], 'judge_' + tag)
     fn = 'judge_' + tag
     S.save(y, fn + '.wav')
@@ -67,7 +67,8 @@ def criteria(a, b):
 
 if __name__ == '__main__':
     tag = sys.argv[1] if len(sys.argv) > 1 else 'old'
-    if tag == 'old':
+    builder_tag = tag.split('_')[0]
+    if builder_tag == 'old':
         import articulate as AR; builder = AR.build
     else:
         import score as SC; builder = SC.build

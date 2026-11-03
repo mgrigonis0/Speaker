@@ -286,6 +286,7 @@ TURB_K = 1.73e-10     # TEMPORARY turbulence source constant (cgs; p_s = K U^3 A
                      # /T/ -58.6 fails (18 dB quiet). Was 3.7e-9 on the Story singer.
 PT_VPC = 1e-6     # = phys_tract.VP_CLOSED (closed velum port for planning frames)
 FF_ART = True     # Stage B: pitch feed-forward over the articulated vowels (False: each note's first vowel only)
+WALL_RAD = 1.0    # slice 1: wall radiation (phys_glottis.simulate_bcm_chunk wrad): physics on (no free factor)
 A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
 
 
@@ -644,7 +645,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)),
-                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=tmask, kturb=TURB_K)))
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=tmask, kturb=TURB_K)), wrad=WALL_RAD)
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         ugm[i] = float(np.mean(o[1])); tal[i] = ta_now
         w0 = max(0, s0 + CH - int(0.04 * FS))

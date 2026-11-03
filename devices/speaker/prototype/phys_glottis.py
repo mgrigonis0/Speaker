@@ -1052,8 +1052,12 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
                        P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
                        dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1), dx_end=np.zeros(1),
-                       dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0):
-    """Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
+                       dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0):
+    """wrad (slice 1, 2026-11-03): wall radiation. The yielding walls move tissue whose outer skin (neck, cheeks,
+    chest) moves the outside air by the same volume at low frequencies, so their volume velocity radiates like the
+    lips' (far field ~ dU/dt, summed). 1 = that physics, 0 = off (the S1 network had no wall radiation: a closed tract
+    was silent, where a real voiced closure keeps a low "voice bar").
+    Same as simulate_bcm, but the network and fold state (P, U, Uw, Xw, ULr, y, sc=[Uf, Uc]) is passed in and
     left updated, so a render can run in chunks with a controller between them (rec_every = 1).
     S1 network + three-mass body-cover folds. prm: control-rate rows from ts_rules (row t // cdec).
     Returns out, Ug, Ag, Psub, x1, x2 (absolute half-widths, cm)."""
@@ -1345,8 +1349,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             if wall[s]:
                 k1w = Lw[s] / dt + Rw[s] / 2.0
                 k0w = Lw[s] / dt - Rw[s] / 2.0
+                uw_old = Uw[s]
                 Uw[s] = (Uw[s] * k0w + P[s] - Xw[s]) / k1w
                 Xw[s] += dt * Uw[s] / Cw[s]
+                if wrad > 0.0:
+                    out[t] += wrad * (Uw[s] - uw_old) / dt
         net = -Uw.copy()
         if moving:
             net -= dVdt
