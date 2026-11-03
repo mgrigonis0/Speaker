@@ -1284,7 +1284,10 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     # making noise, the singer-calibrated source filled the vowels with hiss up to 8 kHz
                     wj_ = min(1.0, (KIN_A - au_) / (KIN_A - KIN_A0)) if (ad_ > au_ and au_ < KIN_A and au_ > A_SHUT) else 0.0
                     if au_ < TURB_A and wj_ > 0.0:
-                        uu_ = abs(U[b]); Re_ = uu_ / au_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
+                        # slice 1: the source follows the MEAN jet (Ul, the < 5 Hz part of the flow). With the instantaneous
+                        # flow (voicing pulses, formant oscillation) the noise was chopped at the glottal rate: heard as
+                        # static / "tuning a TV antenna" (user, 2026-11-03 18:26); a voiceless jet is steady
+                        uu_ = abs(Ul[b]); Re_ = uu_ / au_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
                         if Re_ > TURB_REC:
                             # slice 1: Flanagan & Cherry (1969) noise source, p_n ~ (Re^2 - Re_c^2) (as Sondhi & Schroeter
                             # 1987, Birkholz's VocalTractLab): ~U^2 / A, where U^3 A^-2.5 exploded at tiny openings
