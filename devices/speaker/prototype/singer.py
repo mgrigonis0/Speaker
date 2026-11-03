@@ -22,7 +22,7 @@ import mu_pool as M
 FS = G.FS_INT; CD = 16; FC = FS // CD
 # control chunks ~10 ms, a whole number of control rows (S2z-c: FS // 100 = 1764 = 110.25 rows slipped every 4th
 # chunk's fold rows by one row: a 25 Hz glitch pattern, strongest when the controls move fast)
-CH = (FS // 100) // CD * CD; CPS = FS / CH                      # 1760 samples, 100.23 chunks per second
+CH = (FS // int(os.environ.get('SPEAKER_CPS', '100'))) // CD * CD; CPS = FS / CH                      # 1760 samples, 100.23 chunks per second
 X0 = (0.04, 0.03); ATA = 0.2; ALC = 0.5
 # posture mode (default): vocal-process gap, strain and posterior opening from the five-muscle posture model
 # (posture.py), glottis in slices with the fold's half-sine mode (phys_glottis._slices). Adduction setting
