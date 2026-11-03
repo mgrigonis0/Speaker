@@ -100,6 +100,7 @@ def fit_acoustic(name, T, w, starts):
 def main():
     G = json.load(open(os.path.join(HERE, '..', 'renders', 'g_vowels.json')))['male']
     res = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    if len(sys.argv) > 2 and sys.argv[2] == 'refit': res = {}
     # r: F2 1005, F3 1605 (mid of the singers' IQR); F1 and F4 not constrained
     if 'r' not in res:
         x, F = fit_acoustic('r', np.array([400.0, 1005.0, 1605.0, 3000.0]), np.array([0.0, 1.0, 1.0, 0.0]),

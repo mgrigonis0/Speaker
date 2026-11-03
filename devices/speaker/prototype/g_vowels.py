@@ -42,17 +42,33 @@ def formants(A, x, R, sing=True, scale=None, lip_th=MALE_LIP, epi=GTR.EPI):
     return sv_fit.formants4(au, L), a, seg
 
 
-def fit(A, T, R, mu, Ci, x0, w=W, lam=1.0):
+# Physical limits of a vowel (slice 1, 2026-11-03), measured on Story's MRI vowels (1996 + 2008, same man): no
+# section between the epilarynx and the lips narrower than 0.09 cm^2 (his narrowest vowel constriction, /i/ 1996), and
+# a lip opening between 0.11 and 5.03 cm^2 (his /u/ and /a/). Without them the fit reached its formants with a tongue-tip
+# near-closure in /o/ and /U/ (0.06 / 0.04 cm^2: voicing stopped in "row") and lips up to 7.8 cm^2.
+V_MIN_A = 0.09
+LIP_A = (0.11, 5.03)
+LIP_H = tuple((a / GTR.LIPS[0]) ** (1 / GTR.LIPS[1]) for a in LIP_A)
+
+
+def phys_penalty(a, seg, x):
+    nl = max(1, int(round((MALE_LIP + x[8]) / GTR.STEP)))
+    m = float(np.min(a[:-nl]))
+    return 100.0 * max(0.0, (V_MIN_A - m) / V_MIN_A) ** 2
+
+
+def fit(A, T, R, mu, Ci, x0, w=W, lam=1.0, phys=True):
     # hard limits +-5 sd of the person's counting postures (sung cardinal vowels are more extreme than counting: at +-3
     # sd, a and i sat on the limits, 2026-11-03); the soft posture penalty is unchanged
-    lo = np.r_[mu - 5 * np.sqrt(np.diag(np.linalg.inv(Ci))), 0.05, 0.0]; hi = np.r_[mu + 5 * np.sqrt(np.diag(np.linalg.inv(Ci))), 2.0, 1.5]
+    lh = LIP_H if phys else (0.05, 2.0)
+    lo = np.r_[mu - 5 * np.sqrt(np.diag(np.linalg.inv(Ci))), lh[0], 0.0]; hi = np.r_[mu + 5 * np.sqrt(np.diag(np.linalg.inv(Ci))), lh[1], 1.5]
     def cost(x):
         x = np.clip(x, lo, hi)
         F, a, seg = formants(A, x, R)
         e = np.where(np.isfinite(F), np.log(F / T), 1.0)
         m = (x[:7] - mu) @ Ci @ (x[:7] - mu)
         loop = max(0.0, GT.span(x[:7], R) - 1.2 * np.pi)
-        return float(np.sum(w * e ** 2) + lam * (np.log(1.025) ** 2 / 4) * m + 10 * loop)
+        return float(np.sum(w * e ** 2) + lam * (np.log(1.025) ** 2 / 4) * m + 10 * loop + (phys_penalty(a, seg, x) if phys else 0.0))
     best = None
     for start in x0:
         o = minimize(cost, np.clip(start, lo, hi), method='Nelder-Mead', options=dict(maxiter=500, xatol=1e-3, fatol=1e-8))
