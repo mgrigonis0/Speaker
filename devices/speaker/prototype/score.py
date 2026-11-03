@@ -22,7 +22,7 @@ import articulate as AR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REN = os.path.join(HERE, '..', 'renders')
-CV_TRANS = 0.035
+CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))   # env override for the click test (default unchanged)
 VV_TRANS = AR.VV_TRANS
 TAIL = AR.TAIL
 H_ADD = AR.H_ADD
