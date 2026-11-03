@@ -196,17 +196,28 @@ def tokens_of(seq):
 
 def measure_file(wavpath, lblpath, singer, cond):
     sr, x = read_wav(wavpath)
+    k = label_scale(sr)
+    seq = [(a * k, b * k, ph) for a, b, ph in load_labels(lblpath)]
+    recs, align = measure_array(x, sr, seq, singer, cond)
+    align['clock_factor'] = round(k, 6)
+    return recs, align
+
+
+def measure_array(x, sr, seq, singer, cond, check_align=True):
+    """Measure every consonant token of audio x (mono float, rate sr) labelled by seq [(t0, t1, phone)] in audio seconds.
+    The side-by-side harness calls this on our own render with the phone times the score gives, so real and synthetic
+    tokens go through the same code. check_align=False for our render (its times are exact, no label clock)."""
     P = frames_power(x, sr)
     Ldb, Hdb, f, tot = frame_tracks(P, sr)
     nfr = P.shape[0]
     voiced = voiced_track(x, sr, nfr)
-    k = label_scale(sr)
-    seq = [(a * k, b * k, ph) for a, b, ph in load_labels(lblpath)]
-    shift, corr = alignment(Ldb, seq)
-    align = dict(shift_ms=round(shift * 1000), corr=round(corr, 2), clock_factor=round(k, 6))
-    if abs(shift) > MAX_SHIFT:          # still misaligned after the clock fix: do not measure on it
-        align['excluded'] = True
-        return [], align
+    align = {}
+    if check_align:
+        shift, corr = alignment(Ldb, seq)
+        align = dict(shift_ms=round(shift * 1000), corr=round(corr, 2))
+        if abs(shift) > MAX_SHIFT:          # still misaligned after the clock fix: do not measure on it
+            align['excluded'] = True
+            return [], align
     toks = tokens_of(seq)
     recs = []
     for t in toks:
