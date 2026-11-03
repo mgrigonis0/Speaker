@@ -298,6 +298,7 @@ TURB_K = 0.0         # OFF (2026-11-03 evening, organism principle in CONVENTION
 # (quadrupole) source, so a dental jet (leaving at the teeth) is a free jet. HAND-PICKED (flagged: no data gives it; replace when /T D/ vs
 # /s/ places are measured); TEETH_REACH 2.0 cm is the earlier hand-picked reach.
 OBS_RAMP = 0.4
+JET_FC = float(os.environ.get('SPEAKER_JETFC', '0'))   # Hz; 0 = jet speed from the < 5 Hz mean flow (old); > 0 = faster state (release bursts)
 JET_AD = float(os.environ.get('SPEAKER_JET_AD', '0'))
 JET_AQ = float(os.environ.get('SPEAKER_JET_AQ', '0'))
 TURB_K_LAST = 1.0e-4 # TEMPORARY noise source constant (cgs): Flanagan & Cherry (1969) p_n = K (Re^2 - Re_c^2) at jet exits
@@ -490,6 +491,9 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     else:
         ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
     st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(2 * G.NSLICE * (G.NV + 1)), np.zeros(2)]
+    from phys_tract import FS_INT as _FSI
+    JETC = np.zeros(3 + 256); JETC[0] = JET_AD; JETC[1] = JET_AQ; JETC[2] = 1.0 - np.exp(-2.0 * np.pi * JET_FC / _FSI)
+    if JET_FC <= 0.0: JETC = JETC[:2].copy()
     MEM = velum_membrane() if VEL_MEM else np.zeros((1, 5)); MEMST = np.zeros(2 * MEM.shape[0] if VEL_MEM else 1)
     MEMREC = np.zeros((CH, 2)) if (VEL_MEM and MEM_REC is not None) else np.zeros((1, 2))
     ulp = np.zeros(NB)                       # slow (mean) branch flows for the steady-flow friction
@@ -709,7 +713,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)),
-                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=np.array([JET_AD, JET_AQ]))
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=JETC)
         if MEM_REC is not None and VEL_MEM:
             MEM_REC.append(MEMREC.copy())
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]

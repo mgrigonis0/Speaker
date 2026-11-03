@@ -1236,7 +1236,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     au_ = A[l]
                     if au_ < KIN_A and au_ > A_SHUT:
                         wj_ = min(1.0, (KIN_A - au_) / (KIN_A - KIN_A0))
-                        vj_ = min(abs(Ul[b]) / au_, np.sqrt(2.0 * max(Pl[t], 0.0) / RHO))
+                        vj_ = min((abs(jetc[3 + b]) if jetc.shape[0] > 3 else abs(Ul[b])) / au_, np.sqrt(2.0 * max(Pl[t], 0.0) / RHO))
                         Re_ = vj_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
                         if Re_ > TURB_REC:
                             gate_ = np.sqrt(max(0.0, 1.0 - (TURB_REC / Re_) ** 2))
@@ -1247,6 +1247,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
+                if jetc.shape[0] > 3:
+                    jetc[3 + b] += jetc[2] * (U[b] - jetc[3 + b])      # 2026-11-04: faster jet-speed state (release transients)
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
                 # Stage B: radiation-mass flow updated implicitly (trapezoidal): the explicit step went unstable for
                 # lip / nostril openings below ~0.05 cm^2 (dt Rr / Lr > 2), i.e. at a lip closure
@@ -1310,7 +1312,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                         # slice 1: the source follows the MEAN jet (Ul, the < 5 Hz part of the flow). With the instantaneous
                         # flow (voicing pulses, formant oscillation) the noise was chopped at the glottal rate: heard as
                         # static / "tuning a TV antenna" (user, 2026-11-03 18:26); a voiceless jet is steady
-                        uu_ = abs(Ul[b]); Re_ = uu_ / au_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
+                        uu_ = abs(jetc[3 + b]) if (jetc.shape[0] > 3 and jetc[0] > 0.0) else abs(Ul[b]); Re_ = uu_ / au_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
                         if jetc[0] > 0.0 and Re_ > TURB_REC:
                             vj_ = min(uu_ / au_, np.sqrt(2.0 * max(Pl[t], 0.0) / RHO))     # no jet is faster than the lung-pressure Bernoulli speed (the mean flow lags at closures)
                             gate_ = np.sqrt(max(0.0, 1.0 - (TURB_REC / Re_) ** 2))
@@ -1332,6 +1334,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                             dP += wj_ * max(-q_, min(q_, ps_))
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
+                if jetc.shape[0] > 3:
+                    jetc[3 + b] += jetc[2] * (U[b] - jetc[3 + b])      # 2026-11-04: faster jet-speed state (release transients)
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
         for k in range(nm):
             ma = int(mem[k, 0]); mb = int(mem[k, 1]); mL = mem[k, 2]; mR = mem[k, 3]; mC = mem[k, 4]
