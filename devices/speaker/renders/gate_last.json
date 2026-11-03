@@ -137,7 +137,7 @@
   },
   {
    "name": "PH 5.7 max |cents|",
-   "value": 23.15386527564883,
+   "value": 23.492794887198237,
    "lo": 0,
    "hi": 15,
    "ok": false,
@@ -146,16 +146,16 @@
   },
   {
    "name": "PH 5.7 click events",
-   "value": 6,
+   "value": 1,
    "lo": 0,
    "hi": 0,
    "ok": false,
-   "regressed": true,
+   "regressed": false,
    "baseline": 2
   },
   {
    "name": "PH 5.7 snap p99 (worst note)",
-   "value": 7.610374668737323,
+   "value": 6.571519737687385,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -164,7 +164,7 @@
   },
   {
    "name": "VC same-pitch vowel change: 100 Hz re note (dB)",
-   "value": 18.248498400763722,
+   "value": 18.318670754726824,
    "lo": -99,
    "hi": 6,
    "ok": false,
@@ -236,7 +236,7 @@
   },
   {
    "name": "PH 10 max |cents|",
-   "value": 20.370456456973486,
+   "value": 20.655711014440467,
    "lo": 0,
    "hi": 15,
    "ok": false,
@@ -245,7 +245,7 @@
   },
   {
    "name": "PH 10 click events",
-   "value": 37,
+   "value": 30,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -254,7 +254,7 @@
   },
   {
    "name": "PH 10 snap p99 (worst note)",
-   "value": 12.271156452875365,
+   "value": 12.191761748031771,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -272,7 +272,7 @@
   },
   {
    "name": "AR lyric 5.7 max |cents|",
-   "value": 24.764178228217183,
+   "value": 24.75628590690572,
    "lo": 0,
    "hi": 15,
    "ok": false,
@@ -281,7 +281,7 @@
   },
   {
    "name": "AR lyric 5.7 click events",
-   "value": 91,
+   "value": 181,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -290,11 +290,11 @@
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
-   "value": 14.388571950454233,
+   "value": 50.98356271847363,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
-   "regressed": false,
+   "regressed": true,
    "baseline": 29.868793231594164
   },
   {
@@ -307,5 +307,5 @@
    "baseline": NaN
   }
  ],
- "when": "2026-11-03 15:25"
+ "when": "2026-11-03 18:09"
 }
