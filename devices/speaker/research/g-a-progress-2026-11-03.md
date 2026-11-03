@@ -36,3 +36,21 @@ before fitting, unchanged).
   Mainka's technique change is measured on men only.
 - **Male shape:** Story's speaker is a different body from the reference person; the check mixes model reach and
   person difference. The width limit is the Baer pharynx rule at the reference person's maximal gap.
+
+## Revision: same-person checks on the Dresden data (user "go" 2026-11-03 12:26; criteria in plan-G "Revision")
+Data: Dresden Vocal Tract Dataset (Fleischer et al. 2020, CC0; paper read: s1 man 39 y phonetician, s2 woman 32 y
+trained choir singer; printed hard-walled models, nose closed, glottis closed; measured U_lips / U_glottis).
+- `g_dvtd.py`: 3D surface → centre line (fastest path with speed = wall distance², so it stays mid-airway and out of
+  the piriform / vallecula pockets; wavefront centroids had wandered into them) → flat cuts every 2.5 mm → areas;
+  midsagittal outline. Lengths: man 17.5–22.0 cm, woman 14.2–17.2 cm; 1D volume within ~5 % of the mesh volume
+  (0.92–1.08). Smoothing window 0.55 cm (chosen on the man only: a 2 cm window cut corners, shorter tract,
+  resonances high; the woman held out).
+- Network checked on a uniform tube: within 1.5 % of the analytic closed–open resonances (slightly low).
+
+### G-a.2 L3 (area → sound): **FAIL** — man 7 / 16, woman 9 / 16 (need 14) — `g_dvtd_l3.py`, `renders/g_dvtd_l3.json`
+- Our resonances lie mostly above the measured ones (man: mean R1 +1.6, R2 +2.0, R3 +3.6 %), worst in front vowels
+  (R2 / R3 of e, i, y up to +10–26 %). Low peaks and overall curve shapes match (fig/g_dvtd_l3_s1/2.png).
+- Not one length error: the stretch that best fits each vowel varies 0.96–1.07 (man), 0.98–1.19 (woman), and after it
+  the residual still reaches 8–20 % in some vowels. So the miss is the straight 1D tube made from flat cuts: in the
+  bends (pharynx → mouth, palate) flat cuts and plane waves misstate the path and the areas.
+- Decision needed (user): how to make the 1D input faithful (curved wavefront cuts) or move the 3D layer earlier.
