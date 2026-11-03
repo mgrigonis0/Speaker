@@ -22,6 +22,8 @@ Checks (criteria fixed here; sources in research/engine-architecture.md):
       |cents| <= 15 per note, click events, snap (same measures as PH)
 Each value is also compared with gate_baseline.json (regression flagged if worse beyond a tolerance).
 Usage (from prototype/): python3 gate.py [--save-baseline] [--quick]   (--quick: S1 + S2 only)
+Slice 1 (2026-11-03): every sung check runs the shipping articulation (shipping.py; SPEAKER_ART=old for the old one,
+which made the baseline).
 Writes ../renders/gate_last.json.
 """
 import sys, os, json, time, subprocess
@@ -81,10 +83,8 @@ def check_s2():
 
 # ------------------------------------------------------------------ articulated singer (static)
 def check_ar():
-    import articulate as AR, r1b_sung_vowels as RV, r1b_cons_in_context as RC
-    v = RV.run(save=False)
-    worst_v = max(max(abs(e) for e in r['err_played']) for r in v['vowels'].values())
-    art = AR.build(AR.LYRIC, 100); n_open = 0
+    import articulate as AR, r1b_cons_in_context as RC, shipping as SH
+    art = SH.build(AR.LYRIC, 100); n_open = 0
     for k, nm, t0, t1, ph in art['events']:
         if k in ('stop', 'nasal'):
             i = min(int(0.5 * (t0 + t1) * 100), art['n_chunks'] - 1)
@@ -93,13 +93,17 @@ def check_ar():
     T = json.load(open(os.path.join(HERE, '..', 'renders', 'sv_vowel_targets.json')))['summary']
     sv_worst = 0.0
     for c, v in SF.CARD.items():
-        Fm = SF.formants4(*AR.vowel_area(v, art_n_grid()))
+        Fm = SF.formants4(*SH.vowel_shape(v, art['n_grid']))
         e = 100 * np.abs(Fm / np.array(T[c]['F_median'], float) - 1)
         if c == 'u':
             e[1] = 0.0                      # /u/ F2: the singers' spread is too wide to judge (tracker misses)
         sv_worst = max(sv_worst, float(np.nanmax(e)))
-    import sb_glide_check as GC
-    gl = GC.run(save=False)
+    if SH.WHICH == 'old':
+        import sb_glide_check as GC
+        n_gl = float(sum(not g['pass_'] for g in GC.run(save=False)['glides'].values()))
+    else:                                   # slice 1: /j/ F2 1575-1817 and /r/ static targets (g_cons.json, C1 / C2)
+        gc = json.load(open(os.path.join(HERE, '..', 'renders', 'g_cons.json')))
+        n_gl = float((not gc['j']['pass_C2']) + (not gc['r']['pass_C1']))
     c = RC.run(save=False)
     n1 = [r['peaks'][0] for r in c.values() if r['phone'] in ('M', 'N', 'NG') and r['peaks']]
     n1w = max(n1, key=lambda x: max(250 - x, x - 300, 0)) if n1 else float('nan')
@@ -109,20 +113,15 @@ def check_ar():
             ('AR stops/nasals open at mid-hold (count)', float(n_open), (0, 0), 'lower'),
             ('AR /r/ F3 in the lyric, worst (Hz)', float(f3w), (1300, 1800), 'higher'),
             ('AR nasal murmur N1 in the lyric, worst (Hz)', float(n1w), (250, 300), 'higher'),
-            ('AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing', float(sum(not g['pass_'] for g in gl['glides'].values())), (0, 0), 'lower')]
-
-
-def art_n_grid():
-    import articulate as AR
-    return AR.build(AR.LYRIC, 100)['n_grid']
+            ('AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing' if SH.WHICH == 'old' else 'AR /r j/ static targets (slice 1 C1 C2), failing', n_gl, (0, 0), 'lower')]
 
 
 def sv_job():
     """a e i o u sung through the articulated (lyric) path at C3, band levels of each note's middle vs the VocalSet
     singers' scales (sv_vowel_targets.json): bands outside the singers' IQR by more than 3 dB, 500 Hz-5 kHz"""
-    import singer as S, articulate as AR, lyrics as LY, sv_vowel_targets as VT
+    import singer as S, shipping as SH, lyrics as LY, sv_vowel_targets as VT
     text = 'ah[AA1] eh[EH1] ee[IY1] oh[OW1] oo[UW1]'
-    art = AR.build(LY.parse(text, [(48, 1.2)] * 5), S.CPS)
+    art = SH.build(LY.parse(text, [(48, 1.2)] * 5), S.CPS)
     y, log = S.sing(None, P0=5.7, art=art)
     T = json.load(open(os.path.join(HERE, '..', 'renders', 'sv_vowel_targets.json')))['summary']
     fs = 44100; n = int(0.04 * fs); out = 0; per = {}; levels = {}
@@ -143,9 +142,9 @@ def sv_job():
 
 
 def lyric_job():
-    import singer as S, articulate as AR, s3g_soft as Q
+    import singer as S, articulate as AR, shipping as SH, s3g_soft as Q
     from s2z_render import events
-    art = AR.build(AR.LYRIC, S.CPS)
+    art = SH.build(AR.LYRIC, S.CPS)
     y, log = S.sing(None, P0=5.7, art=art)
     notes = [(m, d, v) for (m, d), v in zip(art['notes'], art['note_vowels'])]
     r = Q.report(y, notes, 'gate lyric 5.7')
@@ -207,7 +206,8 @@ def phrase_job(P0, detect):
     det = None
     if detect:
         det = StepDetector(G); G.simulate_bcm_chunk = det
-    y, log = S.sing(PHRASE, P0=P0)
+    import shipping as SH                 # slice 1: phrase checks run the shipping articulation (C8)
+    y, log = SH.sing_vowels(PHRASE, P0=P0)
     r = Q.report(y, PHRASE, f'gate {P0}')
     # clicks per note (VocalSet's snap reference comes from single-vowel files): each note's middle 80 %
     snaps = []; nev = 0; t0 = 0.0
@@ -221,19 +221,19 @@ def phrase_job(P0, detect):
 
 
 def vc_job():
-    import singer as S
+    import shipping as SH
     from s2z_change_split import measure
-    y, log = S.sing([(50, 1.0, 'aa'), (50, 1.0, 'ey')], P0=5.7)
+    y, log = SH.sing_vowels([(50, 1.0, 'aa'), (50, 1.0, 'ey')], P0=5.7)
     m = measure(y)
     return dict(buzz_excess=_hz100(y, 0.88, 1.12) - _hz100(y, 1.3, 1.6), hnr_change=m['change']['hnr'])
 
 
 def lt_job():
-    import singer as S, s2z_f2_pitch_avg as M
+    import shipping as SH, s2z_f2_pitch_avg as M
     M.E = np.arange(400, 4300, 300)
     rows = []
     for m in range(45, 52):
-        y, log = S.sing([(m, 1.2, 'aa')], P0=5.7)
+        y, log = SH.sing_vowels([(m, 1.2, 'aa')], P0=5.7)
         f, Pw = M.spec(y[int(0.35 * 44100):int(1.05 * 44100)], 44100); rows.append(M.bands_from(f, Pw))
     em = 10 * np.log10(np.mean(10 ** (np.array(rows) / 10), 0))
     Vs = M.vocalset(); lo, hi = np.percentile(Vs, [25, 75], 0); md = np.median(Vs, 0)

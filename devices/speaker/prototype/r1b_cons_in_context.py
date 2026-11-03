@@ -34,7 +34,8 @@ def bark(f):
 
 
 def run(save=True):
-    art = AR.build(AR.LYRIC, 100); L = float(art['L']); R = {}
+    import shipping as SH
+    art = SH.build(AR.LYRIC, 100); L = float(art['L']); R = {}
     for j, (k, nm, t0, t1, ph) in enumerate(art['events']):
         if k not in ('nasal', 'liquid'):
             continue

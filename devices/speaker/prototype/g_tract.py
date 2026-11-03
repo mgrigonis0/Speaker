@@ -116,6 +116,12 @@ def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, s
         I = np.c_[x0 + (I[:, 0] - x0) * scale['x'], y0 + (I[:, 1] - y0) * scale['y']]
     D = np.hypot(O[:, None, 0] - I[None, :, 0], O[:, None, 1] - I[None, :, 1])
     j = D.argmin(1); d = D[np.arange(len(O)), j]
+    # contact (slice 1): a wall point inside the tongue (tongue pushed against / past the wall) is a closure, gap 0.
+    # The tongue region = its contour closed 4 cm below (the floor of the mouth / the root side).
+    from matplotlib.path import Path
+    poly = np.vstack([I, I[-1] + [0.0, -4.0], I[0] + [0.0, -4.0]])
+    inside = Path(poly).contains_points(O)
+    d = np.where(inside, 0.0, d)
     mid = 0.5 * (O + I[j])
     seg = np.r_[np.hypot(*np.diff(mid, axis=0).T), STEP]
     # region: pharynx = points on the (near-vertical) posterior wall below the velum: x within 1.2 cm of the bottom x

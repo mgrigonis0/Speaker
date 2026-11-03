@@ -1,0 +1,183 @@
+"""Slice 1, control layer: one score on one clock for the whole body (plan-slice1-2026-11-03, step 2).
+
+Input: syllables (midi, seconds, onset phones, nucleus phones, coda phones) as lyrics.parse gives them.
+Output: the same dict as articulate.build (the singer's interface), but every tract frame comes from the geometric
+articulators (g_tract + g_tongue + lips: 9 numbers per frame) instead of Story's area-function model.
+
+Tiers:
+- vowels: articulator targets (g_vowels.json: VocalSet-fitted a e i o u; g_vowels_more.json: mapped ih ey ae ah aw uh);
+  minimum-jerk moves between them (VV_TRANS, not measured: flagged). Diphthongs are two targets, including OW (o -> uh)
+  and EY (ey -> ih), which the old controller held as one vowel ("row" heard as "rah").
+- consonants: g_cons.target(cons, context) laid over the vowel tier with an envelope; the target is recomputed every
+  chunk from the current vowel context (coarticulation: /k/ moves with the dorsum, lips stay rounded in /r/ of "row").
+- larynx: abduction for /h/ and voiceless obstruents (H_ADD, hand-picked: flagged), velum port for nasals (Story's a_np;
+  VP_LEAD not measured: flagged).
+Timing (Phase M, renders/control_measurements.json; men): holds per class from NUS-48E; r from the singers' acoustics
+(half-depth 0.118 s, entry 0.153 s, exit 0.104 s); onset consonants end on the note change (row: b release at +0 ms,
+closure middle -20 ms); stop / fricative / nasal transitions 35 ms (published 25-48 ms, cited not read: flagged)."""
+import os, json
+import numpy as np
+import g_tract as GTR, g_vowels as GV, g_cons as GC, story_vt as SV
+import articulate as AR
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REN = os.path.join(HERE, '..', 'renders')
+CV_TRANS = 0.035
+VV_TRANS = AR.VV_TRANS
+TAIL = AR.TAIL
+H_ADD = AR.H_ADD
+VP_LEAD = AR.VP_LEAD
+# holds (s): NUS-48E men medians (stops / fricatives / nasals / h), VocalSet row acoustics (r), NUS labels (w, y, l)
+HOLD = {'stop_vl': 0.117, 'stop_vd': 0.078, 'fric_vl': 0.131, 'S': 0.177, 'fric_vd': 0.062, 'nasal': 0.090,
+        'nasal_coda': 0.109, 'h': 0.083, 'r': 0.118, 'l': 0.104, 'w': 0.128, 'y': 0.162}
+TRANS = {'r': (0.153, 0.104)}             # (entry, exit) for r; everything else CV_TRANS both ways
+GLIDE_TR = 0.04                           # w / y label durations include their transitions (hand-picked split: flagged)
+MAX_CONS = 0.5                            # share of a note its consonants may take (hand-picked: flagged)
+PH = {'B': 'b', 'P': 'p', 'M': 'm', 'F': 'f', 'V': 'v', 'TH': 'th', 'DH': 'dh', 'T': 't', 'D': 'd', 'N': 'n',
+      'S': 's', 'Z': 'z', 'L': 'l', 'SH': 'sh', 'ZH': 'zh', 'K': 'k', 'G': 'g', 'NG': 'ng', 'R': 'r', 'Y': 'j',
+      'W': 'w', 'HH': 'hh'}
+VOWEL = {'AA': 'aa', 'AH': 'ah', 'UW': 'uu', 'IH': 'ih', 'IY': 'ii', 'EH': 'eh', 'AE': 'ae', 'AO': 'aw', 'UH': 'uh'}
+DIPH = {'OW': ('oo', 'uh'), 'EY': ('ey', 'ih'), 'AY': ('aa', 'ih'), 'OY': ('aw', 'ih'), 'AW': ('aa', 'uh')}
+CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
+_T = {}
+
+
+def targets():
+    if not _T:
+        G = json.load(open(os.path.join(REN, 'g_vowels.json')))['male']
+        M = json.load(open(os.path.join(REN, 'g_vowels_more.json')))
+        C = json.load(open(os.path.join(REN, 'g_cons.json')))
+        for v, c in CARD.items(): _T[v] = np.array(G[c]['x'])
+        for v, r in M.items(): _T[v] = np.array(r['x'])
+        _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
+        w = _T['uu'].copy(); w[7] = GC.h_lips(0.07); _T['w'] = w
+        _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
+        _T['A'] = GTR.anatomy(GV.REF)
+    return _T
+
+
+def kind(ph, coda=False):
+    if ph in ('P', 'T', 'K'): return 'stop', HOLD['stop_vl']
+    if ph in ('B', 'D', 'G'): return 'stop', HOLD['stop_vd']
+    if ph == 'S': return 'fric', HOLD['S']
+    if ph in ('F', 'TH', 'SH'): return 'fric', HOLD['fric_vl']
+    if ph in ('V', 'DH', 'Z', 'ZH'): return 'fric', HOLD['fric_vd']
+    if ph in ('M', 'N', 'NG'): return 'nasal', HOLD['nasal_coda' if coda else 'nasal']
+    if ph == 'HH': return 'h', HOLD['h']
+    if ph == 'R': return 'liquid', HOLD['r']
+    if ph == 'L': return 'liquid', HOLD['l']
+    if ph == 'W': return 'glide', HOLD['w'] - 2 * GLIDE_TR
+    if ph == 'Y': return 'glide', HOLD['y'] - 2 * GLIDE_TR
+    raise KeyError(ph)
+
+
+def trans(ph):
+    if ph == 'R': return TRANS['r']
+    if ph in ('W', 'Y'): return (GLIDE_TR, GLIDE_TR)
+    return (CV_TRANS, CV_TRANS)
+
+
+def timeline(sylls):
+    """-> notes [(midi, dur, first vowel)], vowel targets [(t, vowel)], consonant events [(kind, ph, t_on, t_off)]"""
+    ex = lambda ph: [q for p in ph for q in AR.AFFRIC.get(p, [p])]
+    sylls = [(m, d, ex(o), n, ex(c)) for m, d, o, n, c in sylls]
+    # room: the consonants sung inside a note (its coda + the next onset) take at most MAX_CONS of it; longer ones are
+    # shortened in proportion (singers compress clusters on short notes; "the stream": s t r 0.41 s on a 0.35 s note)
+    sc = []
+    for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
+        nxt = sylls[k_ + 1][2] if k_ + 1 < len(sylls) else []
+        need = sum(kind(p, True)[1] for p in coda) + sum(kind(p)[1] for p in nxt)
+        sc.append(min(1.0, MAX_CONS * d / need) if need > 0 else 1.0)
+    t = 0.0; notes = []; vt = []; ev = []
+    for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
+        # onset consonants end on the note change (the singers' b releases at +0 ms); the first syllable starts at 0
+        f_on = sc[k_ - 1] if k_ else 1.0
+        durs = [kind(p)[1] * f_on for p in onset]
+        tc = (t - sum(durs)) if k_ else 0.0
+        for p, dd in zip(onset, durs):
+            ev.append((kind(p)[0], p, tc, tc + dd)); tc += dd
+        t_end = t + d
+        nxt = sylls[k_ + 1][2] if k_ + 1 < len(sylls) else []
+        coda_d = (sum(kind(p, True)[1] for p in coda) + sum(kind(p)[1] for p in nxt)) * sc[k_]
+        vs = []
+        for p in nucleus:
+            if p in DIPH: vs += list(DIPH[p])
+            elif p == 'ER': vs.append('ah'); ev.append(('liquid', 'R', tc + 0.3 * (t_end - coda_d - tc), t_end - coda_d))
+            else: vs.append(VOWEL[p])
+        tc = max(tc, t)
+        span = (t_end - coda_d) - tc
+        # diphthong: the second target late in the vowel (the glide ends the syllable): at 70 % of the span
+        for j, v in enumerate(vs):
+            vt.append((tc + span * (0.7 if j else 0.0), v))
+        tcc = t_end - coda_d
+        for p in coda:
+            kk, dd = kind(p, True); dd *= sc[k_]; ev.append((kk, p, tcc, tcc + dd)); tcc += dd
+        notes.append((midi, d, vs[0]))
+        t = t_end
+    m_, d_, v_ = notes[-1]; notes[-1] = (m_, d_ + TAIL, v_)
+    return notes, vt, ev, t + TAIL
+
+
+def _mj(t, t0, t1):
+    return SV.minjerk((t - t0) / max(t1 - t0, 1e-9))
+
+
+def frame_areas(x, n):
+    T = targets()
+    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=True)
+    s = np.r_[0, np.cumsum(seg)]; L = s[-1]; c = 0.5 * (s[:-1] + s[1:])
+    g = (np.arange(n) + 0.5) * L / n
+    # min-preserving resample (a closure narrower than a grid cell must stay closed: Routine 1 2026-11-02)
+    A = np.interp(g, c, a)
+    cell = np.minimum((c / L * n).astype(int), n - 1)
+    np.minimum.at(A, cell, a)
+    return A, L
+
+
+def build(sylls, cps, n_grid=None):
+    T = targets()
+    notes, vt, ev, Tend = timeline(sylls)
+    nchunk = int(Tend * cps); tt = np.arange(nchunk) / cps
+    P = np.array([T[v] for _, v in vt]); tv = np.array([t for t, _ in vt])
+    x = np.empty((nchunk, 9)); x[:] = P[0]
+    sj = np.ones((nchunk, len(vt) + 1)); sj[:, len(vt)] = 0.0
+    for j in range(1, len(vt)):
+        s = _mj(tt, tv[j] - 0.5 * VV_TRANS, tv[j] + 0.5 * VV_TRANS); sj[:, j] = s
+        x = x + (P[j] - P[j - 1])[None, :] * s[:, None]
+    vw = np.clip(sj[:, :-1] - sj[:, 1:], 0.0, 1.0)
+    vp = np.zeros(nchunk); addu = np.ones(nchunk); busy = np.zeros(nchunk); son = []
+    final = Tend - TAIL - 1e-6
+    for k, ph, t_on, t_off in sorted(ev, key=lambda e: e[2]):
+        tin, tout = trans(ph)
+        rise = _mj(tt, t_on - tin, t_on)
+        fall = 1 - _mj(tt, t_off, t_off + tout) if t_off < final else np.ones_like(tt)
+        env = np.minimum(rise, fall)
+        if ph in AR.VOICELESS or k == 'h':
+            mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
+            addu = np.minimum(addu, 1 - (1 - H_ADD) * SV.minjerk(w))
+            if k == 'h': continue
+        if k in ('nasal', 'liquid', 'glide'):
+            son.append((ph, k, env.copy()))
+        c = PH[ph]
+        on = env > 1e-4
+        for i in np.where(on)[0]:
+            tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
+            x[i] = x[i] + (tgt - x[i]) * env[i]
+        busy = np.maximum(busy, env)
+        if k == 'nasal':
+            anp = SV.CONS[c][7]
+            pr = _mj(tt, t_on - VP_LEAD - CV_TRANS, t_on - VP_LEAD)
+            pf = 1 - _mj(tt, t_off + VP_LEAD, t_off + VP_LEAD + CV_TRANS) if t_off < final else np.ones_like(tt)
+            vp = np.maximum(vp, anp * np.minimum(pr, pf))
+    free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
+    L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
+    n = n_grid or AR.grid_n(L0)
+    areas = np.empty((nchunk, n)); lens = np.empty(nchunk)
+    for i in range(nchunk):
+        areas[i], lens[i] = frame_areas(x[i], n)
+    shapes = {v: frame_areas(T[v], n) for v in set(v for _, v in vt)}
+    return dict(notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes],
+                note_areas=[shapes[v][0] for m, d, v in notes], note_lens=[shapes[v][1] for m, d, v in notes],
+                L=float(np.mean(lens)), n_grid=n, areas=areas, lens=lens, vp=vp, addu=addu, free=free,
+                events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev], n_chunks=nchunk, vowel_targets=vt, vw=vw,
+                sonorants=[(p, k, e, int(np.argmax(e))) for p, k, e in son], vowel_shapes=shapes, x=x)
