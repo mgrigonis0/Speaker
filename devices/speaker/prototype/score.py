@@ -79,7 +79,16 @@ def trans(ph):
     return (CV_TRANS, CV_TRANS)
 
 
-def timeline(sylls):
+P_ONSET_THR = 3.88        # cmH2O, onset threshold of our folds (gate S2, measured)
+
+
+def t_voice(P0=5.7):
+    import singer as S
+    r = min(P_ONSET_THR / P0, 1.0)
+    return float(S.ONSET / np.pi * np.arccos(1.0 - 2.0 * r))
+
+
+def timeline(sylls, P0=5.7):
     """-> notes [(midi, dur, first vowel)], vowel targets [(t, vowel)], consonant events [(kind, ph, t_on, t_off)]"""
     ex = lambda ph: [q for p in ph for q in AR.AFFRIC.get(p, [p])]
     sylls = [(m, d, ex(o), n, ex(c)) for m, d, o, n, c in sylls]
@@ -95,7 +104,10 @@ def timeline(sylls):
         # onset consonants end on the note change (the singers' b releases at +0 ms); the first syllable starts at 0
         f_on = sc[k_ - 1] if k_ else 1.0
         durs = [kind(p)[1] * f_on for p in onset]
-        tc = (t - sum(durs)) if k_ else 0.0
+        # the first syllable's onset starts when the voice does (singers start voicing on the r of "row"; ours fell
+        # in the breath ramp before phonation, user 15:48 "r in row weak"): breath rises as a raised cosine over
+        # singer.ONSET and phonation starts at the onset threshold (gate S2: 3.88 cmH2O)
+        tc = (t - sum(durs)) if k_ else (t_voice(P0) if onset else 0.0)
         for p, dd in zip(onset, durs):
             ev.append((kind(p)[0], p, tc, tc + dd)); tc += dd
         t_end = t + d
@@ -116,6 +128,15 @@ def timeline(sylls):
             kk, dd = kind(p, True); dd *= sc[k_]; ev.append((kk, p, tcc, tcc + dd)); tcc += dd
         notes.append((midi, d, vs[0]))
         t = t_end
+    # a stop followed by another consonant is released before the next one starts (singers release "boat"'s t before
+    # "gently"; overlapping closures at the same place made one silent 0.18 s closure, user 15:48 "t in boat almost
+    # non-existent"): the stop's hold ends 2 CV_TRANS before the next onset (its release, then the next one's approach)
+    ev.sort(key=lambda e: e[2])
+    for j in range(len(ev) - 1):
+        k, p, a, b = ev[j]
+        affr = p in ('D', 'T') and ev[j + 1][1] in ('ZH', 'SH') and abs(ev[j + 1][2] - b) < 1e-9   # dZ / tS: released into
+        if k == 'stop' and not affr and ev[j + 1][2] - b < 2 * CV_TRANS:                            # its fricative
+            ev[j] = (k, p, a, max(a + 0.02, ev[j + 1][2] - 2 * CV_TRANS))
     m_, d_, v_ = notes[-1]; notes[-1] = (m_, d_ + TAIL, v_)
     return notes, vt, ev, t + TAIL
 
@@ -136,9 +157,9 @@ def frame_areas(x, n):
     return A, L
 
 
-def build(sylls, cps, n_grid=None):
+def build(sylls, cps, n_grid=None, P0=5.7):
     T = targets()
-    notes, vt, ev, Tend = timeline(sylls)
+    notes, vt, ev, Tend = timeline(sylls, P0)
     nchunk = int(Tend * cps); tt = np.arange(nchunk) / cps
     P = np.array([T[v] for _, v in vt]); tv = np.array([t for t, _ in vt])
     x = np.empty((nchunk, 9)); x[:] = P[0]

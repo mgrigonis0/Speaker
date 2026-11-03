@@ -1,66 +1,14 @@
 {
- "singers": [
-  {
-   "file": "m1_row_straight.wav",
-   "text": "Row, row, row your boat, gently down the stream, merrily",
-   "word_score": 1.0
-  },
-  {
-   "file": "m10_row_straight.wav",
-   "text": "Row, row, row your boat, gently down the stream, merrily, merrily, merrily...",
-   "word_score": 1.0
-  },
-  {
-   "file": "m11_row_straight.wav",
-   "text": "Row, row, row, your boat, gently down the stream. Meri-",
-   "word_score": 1.0
-  },
-  {
-   "file": "m2_row_straight.wav",
-   "text": "Row, row, row your boat, gently down the stream.",
-   "word_score": 1.0
-  },
-  {
-   "file": "m3_row_straight.wav",
-   "text": "Row, row, row your boat, gently down the stream, merrily, merrily, mer-",
-   "word_score": 1.0
-  },
-  {
-   "file": "m4_row_straight.wav",
-   "text": "Row, row, row your boat, gently down the stream, merrily, merrily, merrily, merrily, merri-",
-   "word_score": 1.0
-  },
-  {
-   "file": "m5_row_straight.wav",
-   "text": "Row, row, row your boat, gently down the stream, merrily, merrily, merrily, merrily, merrily.",
-   "word_score": 1.0
-  },
-  {
-   "file": "m6_row_straight.wav",
-   "text": "Row, row, row your boat, Gently down the stream.",
-   "word_score": 1.0
-  },
-  {
-   "file": "m7_row_straight.wav",
-   "text": "Row, row, row, your boat, gently down the stream, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily, merrily,",
-   "word_score": 1.0
-  }
- ],
  "ours": [
   {
-   "file": "judge_old.mp3",
-   "text": "Ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, ooh, o",
+   "file": "judge_geo_K5e-05.mp3",
+   "text": "Or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or",
    "word_score": 0.0
   },
   {
-   "file": "judge_geo.mp3",
+   "file": "judge_geo_K1e-04.mp3",
    "text": "Or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or",
    "word_score": 0.0
   }
- ],
- "singers_summary": {
-  "med": 1.0,
-  "min": 1.0,
-  "max": 1.0
- }
+ ]
 }

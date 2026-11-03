@@ -280,13 +280,20 @@ VOWEL_TRANS = 0.12   # s, vowel-to-vowel movement (CV transitions 25-48 ms are f
 
 TURB_TEETH = 1.1  # cm behind the lip opening: jets leaving behind this point meet the teeth (obstacle source); the
                   # teeth sit at Story's dental place (section 42, ~1.0 cm on our grid): a dental /T/ jet leaves at them
-TURB_FREE = 0.2   # source factor of a jet with no obstacle in front (set by sb_fric_calib.py)
-TURB_K = 1.73e-10     # TEMPORARY turbulence source constant (cgs; p_s = K U^3 A^-2.5): 0 = off. Slice 1 (2026-11-03): refitted on the
-                     # geometric singer by sb_fric_calib.py on /S/ (-23.0 dB, Wilde 1995 -23 +- 5.6); check /f/ -42.3 (-41 +- 4.7) passes,
-                     # /T/ -58.6 fails (18 dB quiet). Was 3.7e-9 on the Story singer.
+TURB_FREE = 0.0052  # source factor of a jet with no obstacle in front: /f/ 18 dB below /s/ (Wilde 1995's strident /
+                    # non-strident difference) at the old constant; at 6.5e-7 /f/ is ~2 dB below /s/ (too loud: flagged, slice 3)
+TURB_K = 1.0e-4      # TEMPORARY noise source constant (cgs): Flanagan & Cherry (1969) p_n = K (Re^2 - Re_c^2) at jet exits
+                     # (constrictions < KIN_A into a wider section; none at the closure floor), capped at the mean jet's dynamic
+                     # pressure; 0 = off. Slice 1 (2026-11-03): set by two measured limits from the VocalSet men's row line:
+                     # /s/ 4-8 kHz re the vowels' 0.3-1 kHz band (singers -13.3, range -23.9 .. -3.5; ours -21.6) and the
+                     # line's peak / vowel rms (singers 5.9, range 3.4 .. 12.2; ours 9.5; at 3.8e-4 it was 14.8: crackle).
+                     # /f/ ~18 dB below /s/ (Wilde 1995). The earlier fits read the returning voice, not the noise.
 PT_VPC = 1e-6     # = phys_tract.VP_CLOSED (closed velum port for planning frames)
 FF_ART = True     # Stage B: pitch feed-forward over the articulated vowels (False: each note's first vowel only)
-WALL_RAD = 1.0    # slice 1: wall radiation (phys_glottis.simulate_bcm_chunk wrad): physics on (no free factor)
+TEETH_REACH = 2.0  # cm: a jet leaving this far or less behind the incisors meets them (slice 1, hand-picked: flagged)
+WALL_RAD = 0.0    # slice 1: wall radiation (phys_glottis wrad) OFF: radiating the inner-wall volume velocity unattenuated made
+                  # vowels 4 dB darker and raised snap 4.4 -> 16.8 (subglottal closure pulses). Real wall radiation passes
+                  # thick tissue (neck, cheeks, chest): needs measured skin-vibration data before it is used (to research)
 A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
 
 
@@ -466,6 +473,18 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 return 0.0
             return 1.0 if Lsing - (pos[arr['bl'][b]] + 0.5) * dxs > teeth else TURB_FREE
         tmask = np.array([_tm(b) for b in range(NB)])
+        # slice 1 fix: per chunk, each frame's own teeth and length (the phrase mean put the /s/ of "the stream", lips
+        # not protruded, in front of the mean teeth: a free jet, 30-40 dB weak). frac = junction position / tract.
+        tm_chunks = None
+        if 'teeth' in art:
+            inn = np.array([_tm(b) > 0 for b in range(NB)])
+            frac = np.array([(pos[arr['bl'][b]] + 0.5) / len(ts_) if inn[b] else 0.0 for b in range(NB)])
+            te = np.asarray(art['teeth']); le = np.asarray(art['lens'])
+            # a jet meets the teeth only if it leaves within TEETH_REACH behind them (/s/ ~0.5 cm, /S/ ~1.5 cm by our
+            # anatomy); a palatal jet (/i/, 3+ cm back) spreads before it gets there: free (it had filled /i/ with hiss)
+            def _obs(d, tv): return 1.0 if tv < d < tv + TEETH_REACH else TURB_FREE
+            tm_chunks = [np.where(inn, [_obs(le[min(i, len(le) - 1)] * (1 - fr_), te[min(i, len(te) - 1)]) for fr_ in frac], 0.0)
+                         for i in range(nchunk)]
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
     cl_log = np.zeros(nchunk); tgt_log = np.full(nchunk, np.nan)   # loudness loop: correction (dB) and target
     ugm = np.zeros(nchunk); tal = np.zeros(nchunk)                  # mean glottal flow, posture TA per chunk
@@ -645,7 +664,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)),
-                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=tmask, kturb=TURB_K)), wrad=WALL_RAD)
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD)
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         ugm[i] = float(np.mean(o[1])); tal[i] = ta_now
         w0 = max(0, s0 + CH - int(0.04 * FS))

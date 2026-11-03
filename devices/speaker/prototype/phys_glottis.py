@@ -34,6 +34,8 @@ import numpy as np
 from numba import njit
 import phys_tract as PT
 from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_EFF, A_WALL, KIN_LOSS, KIN_A, KIN_A0
+A_SHUT = 0.02        # cm^2: a section at or below this is a closure (the singer floors closures at 0.01 for the solver):
+                     # no physical flow, no jet noise (the floor's leak jet filled every closure with spikes, slice 1)
 TURB_A = 1.0         # cm^2: sections wider than this never get a turbulence source (their U^3 A^-2.5 is negligible)
 TURB_REC = 1800.0    # critical Reynolds number for supraglottal turbulence (commonly used value; primary not read)
 
@@ -1276,10 +1278,23 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     # each narrow section, Stevens (1971, 1998) p_s ~ U^3 A^-2.5, switched on smoothly above the
                     # critical Reynolds number (Re on the section's equivalent diameter)
                     au_ = A[l] if U[b] >= 0.0 else A[r]
-                    if au_ < TURB_A:
+                    ad_ = A[r] if U[b] >= 0.0 else A[l]
+                    # slice 1: noise only where a jet forms - at the exit of a narrow constriction into a wider section,
+                    # the same rule and range as the jet loss (KIN_A0 full .. KIN_A none); with every section < TURB_A
+                    # making noise, the singer-calibrated source filled the vowels with hiss up to 8 kHz
+                    wj_ = min(1.0, (KIN_A - au_) / (KIN_A - KIN_A0)) if (ad_ > au_ and au_ < KIN_A and au_ > A_SHUT) else 0.0
+                    if au_ < TURB_A and wj_ > 0.0:
                         uu_ = abs(U[b]); Re_ = uu_ / au_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
                         if Re_ > TURB_REC:
-                            dP += kturb * tmask[b] * nfs[t] * uu_ * uu_ * uu_ / au_ ** 2.5 * (1.0 - (TURB_REC / Re_) ** 2)
+                            # slice 1: Flanagan & Cherry (1969) noise source, p_n ~ (Re^2 - Re_c^2) (as Sondhi & Schroeter
+                            # 1987, Birkholz's VocalTractLab): ~U^2 / A, where U^3 A^-2.5 exploded at tiny openings
+                            # (crackle at every r and stop release once loud enough for an audible /s/)
+                            ps_ = kturb * tmask[b] * nfs[t] * (Re_ * Re_ - TURB_REC * TURB_REC)
+                            # slice 1: a turbulent pressure source cannot exceed the mean jet's dynamic pressure
+                            # 0.5 rho v^2 (at the singer-calibrated K an unbounded source ran the solver away)
+                            q_ = 0.5 * RHO * (Ul[b] / au_) ** 2       # of the mean jet (Ul: < 5 Hz part of the flow;
+                                                                       # the instantaneous flow fed back and ran away)
+                            dP += wj_ * max(-q_, min(q_, ps_))
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
