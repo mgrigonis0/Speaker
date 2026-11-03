@@ -294,6 +294,10 @@ TURB_K = 0.0         # OFF (2026-11-03 evening, organism principle in CONVENTION
 # published scaling (Shadle's measured ~2.5 for the obstacle, Zhang 2002 confined jet) - not fitted. Re_c = TURB_REC (published, primary
 # not read). The noise is nfs: unit-rms band-passed Gaussian noise, statistical as in the real jet; its band (200 Hz-10 kHz) is a
 # measurement-free structural choice, the spectrum is shaped by the front cavity of the tract itself.
+# OBS_RAMP: distance behind the incisors (cm) at which a jet is fully an obstacle jet; below it the dipole share falls linearly to the free-jet
+# (quadrupole) source, so a dental jet (leaving at the teeth) is a free jet. HAND-PICKED (flagged: no data gives it; replace when /T D/ vs
+# /s/ places are measured); TEETH_REACH 2.0 cm is the earlier hand-picked reach.
+OBS_RAMP = 0.4
 JET_AD = float(os.environ.get('SPEAKER_JET_AD', '0'))
 JET_AQ = float(os.environ.get('SPEAKER_JET_AQ', '0'))
 TURB_K_LAST = 1.0e-4 # TEMPORARY noise source constant (cgs): Flanagan & Cherry (1969) p_n = K (Re^2 - Re_c^2) at jet exits
@@ -520,7 +524,10 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             te = np.asarray(art['teeth']); le = np.asarray(art['lens'])
             # a jet meets the teeth only if it leaves within TEETH_REACH behind them (/s/ ~0.5 cm, /S/ ~1.5 cm by our
             # anatomy); a palatal jet (/i/, 3+ cm back) spreads before it gets there: free (it had filled /i/ with hiss)
-            def _obs(d, tv): return 1.0 if tv < d < tv + TEETH_REACH else TURB_FREE
+            def _obs(d, tv):
+                if JET_AD > 0.0:      # option B: the obstacle effect grows with the distance behind the teeth (a jet leaving AT the teeth, /T D/,
+                    return 1.0 if False else (TURB_FREE + (1.0 - TURB_FREE) * min(1.0, (d - tv) / OBS_RAMP) if tv < d < tv + TEETH_REACH else TURB_FREE)
+                return 1.0 if tv < d < tv + TEETH_REACH else TURB_FREE
             tm_chunks = [np.where(inn, [_obs(le[min(i, len(le) - 1)] * (1 - fr_), te[min(i, len(te) - 1)]) for fr_ in frac], 0.0)
                          for i in range(nchunk)]
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)

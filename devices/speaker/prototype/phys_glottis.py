@@ -1314,10 +1314,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                         if jetc[0] > 0.0 and Re_ > TURB_REC:
                             vj_ = uu_ / au_
                             gate_ = np.sqrt(max(0.0, 1.0 - (TURB_REC / Re_) ** 2))
-                            if tmask[b] >= 0.5:
-                                ps_ = jetc[0] * RHO * vj_ * vj_ * (vj_ / C) * nfs[t] * gate_
-                            else:
-                                ps_ = jetc[1] * RHO * vj_ * vj_ * (vj_ / C) ** 2 * nfs[t] * gate_
+                            wd_ = tmask[b] if tmask[b] > 0.01 else 0.0          # dipole share (obstacle presence 0..1); free jets ~ TURB_FREE: pure quadrupole
+                            ps_ = (wd_ * jetc[0] * (vj_ / C) + (1.0 - wd_) * jetc[1] * (vj_ / C) ** 2) * RHO * vj_ * vj_ * nfs[t] * gate_
                             q_ = 0.5 * RHO * vj_ * vj_
                             dP += wj_ * max(-q_, min(q_, ps_))
                         elif jetc[0] > 0.0:
