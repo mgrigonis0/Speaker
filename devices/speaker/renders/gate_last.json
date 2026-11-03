@@ -97,7 +97,7 @@
    "hi": 10,
    "ok": true,
    "regressed": false,
-   "baseline": null
+   "baseline": 7.768924302788838
   },
   {
    "name": "AR stops/nasals open at mid-hold (count)",
@@ -115,7 +115,7 @@
    "hi": 1800,
    "ok": true,
    "regressed": false,
-   "baseline": 1246.0
+   "baseline": 1682.0
   },
   {
    "name": "AR nasal murmur N1 in the lyric, worst (Hz)",
@@ -124,7 +124,7 @@
    "hi": 300,
    "ok": false,
    "regressed": false,
-   "baseline": 308.0
+   "baseline": 311.0
   },
   {
    "name": "AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing",
@@ -137,16 +137,16 @@
   },
   {
    "name": "PH 5.7 max |cents|",
-   "value": 13.797783331807285,
+   "value": 18.30879345588848,
    "lo": 0,
    "hi": 15,
-   "ok": true,
-   "regressed": false,
+   "ok": false,
+   "regressed": true,
    "baseline": 13.797783331807285
   },
   {
    "name": "PH 5.7 click events",
-   "value": 8,
+   "value": 2,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -155,7 +155,7 @@
   },
   {
    "name": "PH 5.7 snap p99 (worst note)",
-   "value": 8.165096866625332,
+   "value": 7.639927365829344,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -164,16 +164,16 @@
   },
   {
    "name": "VC same-pitch vowel change: 100 Hz re note (dB)",
-   "value": 0.8318192842230303,
+   "value": 12.690140589552449,
    "lo": -99,
    "hi": 6,
-   "ok": true,
-   "regressed": false,
+   "ok": false,
+   "regressed": true,
    "baseline": 0.8318192842230303
   },
   {
    "name": "VC same-pitch vowel change: HNR (dB)",
-   "value": 21.1,
+   "value": 23.1,
    "lo": 18,
    "hi": 99,
    "ok": true,
@@ -236,7 +236,7 @@
   },
   {
    "name": "PH 10 max |cents|",
-   "value": 8.492023629008743,
+   "value": 8.86959627054155,
    "lo": 0,
    "hi": 15,
    "ok": true,
@@ -254,7 +254,7 @@
   },
   {
    "name": "PH 10 snap p99 (worst note)",
-   "value": 6.296290249006821,
+   "value": 6.172477736700926,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -268,7 +268,7 @@
    "hi": 5,
    "ok": false,
    "regressed": false,
-   "baseline": null
+   "baseline": 21
   },
   {
    "name": "AR lyric 5.7 max |cents|",
@@ -277,7 +277,7 @@
    "hi": 15,
    "ok": false,
    "regressed": false,
-   "baseline": 50.153694666281346
+   "baseline": 23.1982152738983
   },
   {
    "name": "AR lyric 5.7 click events",
@@ -286,7 +286,7 @@
    "hi": 0,
    "ok": false,
    "regressed": false,
-   "baseline": 208
+   "baseline": 149
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
@@ -295,7 +295,7 @@
    "hi": 5.2,
    "ok": false,
    "regressed": false,
-   "baseline": 45.777935618849725
+   "baseline": 29.868793231594164
   },
   {
    "name": "LT sung /a/ failed to run",
@@ -307,5 +307,5 @@
    "baseline": null
   }
  ],
- "when": "2026-11-03 00:16"
+ "when": "2026-11-03 14:25"
 }
