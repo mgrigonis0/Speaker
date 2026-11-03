@@ -49,9 +49,19 @@ def npop(rec, t0, t1, edges=((60, 300), (300, 1000), (1000, 2000), (2000, 3000))
     return {'%d-%d' % e: round(band_db(pn, *e) - band_db(po, *e), 1) for e in edges}
 
 
+def cached_off():
+    """reuse the OFF render of the previous run (same code path, renders/harness_velOFF.*)"""
+    wav = os.path.join(REN, 'judge_harness_velOFF.wav'); meta = json.load(open(os.path.join(REN, 'harness_velOFF.json')))
+    recs, x, sr, ts = SCMP.measure_ours(wav, meta)
+    return wav, meta, recs, x, sr, None
+
+
 def main():
-    off = run('velOFF', False)
-    on = run('velON', True)
+    import pickle
+    CP = '/tmp/m6_on.pkl'
+    off = cached_off() if os.path.exists(os.path.join(REN, 'harness_velOFF.json')) else run('velOFF', False)
+    on = pickle.load(open(CP, 'rb')) if os.path.exists(CP) else run('velON', True)
+    pickle.dump(on, open(CP, 'wb'))
     meta = on[1]
     out = dict(phones={}, npop={})
     print('%-4s %2s | %-26s | %-26s | men sung (median)' % ('ph', 'n', 'min dB re vowel  OFF -> ON', 'level dB re vowel OFF -> ON'))
@@ -63,10 +73,10 @@ def main():
         e = ref['male'].get('%s|all|sung' % ph)
         f = lambda rs, k: float(np.nanmedian([r[k] for r in rs]))
         out['phones'][ph] = dict(n=len(ro), min_off=f(ro, 'min'), min_on=f(rn, 'min'), lev_off=f(ro, 'lev'), lev_on=f(rn, 'lev'),
-                                 ref_min=(e['min']['p50'] if e else None))
+                                 ref_min=(e['min']['med'] if e else None))
         print('%-4s %2d | %8.1f -> %8.1f       | %8.1f -> %8.1f       | min %s lev %s' % (
             ph, len(ro), f(ro, 'min'), f(rn, 'min'), f(ro, 'lev'), f(rn, 'lev'),
-            None if not e else round(e['min']['p50'], 1), None if not e else round(e['lev']['p50'], 1)))
+            None if not e else round(e['min']['med'], 1), None if not e else round(e['lev']['med'], 1)))
     rec = on[5]
     for k, ph, a, b, p in meta['events']:
         if p in ('B', 'D', 'T', 'N', 'M') or p == 'DH':
