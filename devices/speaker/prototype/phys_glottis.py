@@ -1230,6 +1230,19 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
                     drive -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (old - h3))
+                if turb and jetc[1] > 0.0 and bt[b] == 1 and tmask[b] > 0.0:
+                    # option B: a jet leaving at the lip opening itself (/f/ /v/: the constriction is the last tube section, its
+                    # exit is the free field): free-jet (quadrupole) source, same rule and gating as the internal exits
+                    au_ = A[l]
+                    if au_ < KIN_A and au_ > A_SHUT:
+                        wj_ = min(1.0, (KIN_A - au_) / (KIN_A - KIN_A0))
+                        vj_ = abs(Ul[b]) / au_
+                        Re_ = vj_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
+                        if Re_ > TURB_REC:
+                            gate_ = np.sqrt(max(0.0, 1.0 - (TURB_REC / Re_) ** 2))
+                            ps_ = jetc[1] * RHO * vj_ * vj_ * (vj_ / C) ** 2 * nfs[t] * gate_
+                            q_ = 0.5 * RHO * vj_ * vj_
+                            drive += wj_ * max(-q_, min(q_, ps_))
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
                 U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b

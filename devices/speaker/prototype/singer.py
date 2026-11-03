@@ -507,7 +507,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         # starts: lip thickness + protrusion behind the opening; the phrase mean is used, it varies by < 0.3 cm)
         teeth = float(np.mean(art['teeth'])) if 'teeth' in art else TURB_TEETH
         def _tm(b):
-            if not (arr['bt'][b] == 0 and arr['bl'][b] in pos and arr['br'][b] in pos and pos[arr['bl'][b]] >= ep):
+            if not ((arr['bt'][b] == 0 and arr['bl'][b] in pos and arr['br'][b] in pos and pos[arr['bl'][b]] >= ep) or (JET_AQ > 0.0 and arr['bt'][b] == 1 and arr['bl'][b] in pos and pos[arr['bl'][b]] >= ep)):
                 return 0.0
             return 1.0 if Lsing - (pos[arr['bl'][b]] + 0.5) * dxs > teeth else TURB_FREE
         tmask = np.array([_tm(b) for b in range(NB)])
