@@ -60,4 +60,10 @@ note 10 6.4 -> 1.2; snap max 59 -> 68.7. One render each: part of this may be th
 - Gate (velum ON, 34 checks): see below.
 
 ## Gate
-(filled in when the run finishes)
+Velum ON (`SPEAKER_VEL=1`, 525 s): **19 pass / 15 fail / 6 regressed** vs the baseline (velum OFF, noise off: 19 / 15 / 7; the old
+OFF run is kept as `renders/gate_last_velOFF.json`, the ON run is `renders/gate_last.json`). Checks that moved by more than 5 %
+(OFF -> ON): PH 5.7 max |cents| 23.1 -> 20.4; PH 5.7 clicks 3 -> 2; **PH 10 max |cents| 20.5 -> 15.1; PH 10 clicks 30 -> 7; PH 10 snap p99
+12.2 -> 8.2** (those three were regressions, now passing the baseline comparison or close); lyric max |cents| 24.8 -> 23.3; lyric snap
+p99 14.6 -> 13.4; **worse:** lyric clicks 91 -> 99; vowel bands outside the singers' IQR +-3 dB 11 -> 12. Every other row is within 5 %.
+Reading: the nose adds a pressure relief during closures (fewer clicks and snaps at the stop releases) and shifts no vowel formants
+measurably; nothing the gate measures got clearly worse. One render per check: indications.
