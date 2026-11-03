@@ -1,17 +1,17 @@
 {
- "K": 3.7e-09,
+ "K": 1.73e-10,
  "measured": {
   "SH": {
-   "norm_amp": -22.9,
-   "peak_hz": 2062
+   "norm_amp": -23.0,
+   "peak_hz": 3125
   },
   "F": {
-   "norm_amp": -25.0,
+   "norm_amp": -42.3,
    "peak_hz": 4712
   },
   "TH": {
-   "norm_amp": -40.2,
-   "peak_hz": 3862
+   "norm_amp": -58.6,
+   "peak_hz": 3062
   }
  },
  "published": {

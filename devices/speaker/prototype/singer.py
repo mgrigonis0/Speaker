@@ -281,7 +281,9 @@ VOWEL_TRANS = 0.12   # s, vowel-to-vowel movement (CV transitions 25-48 ms are f
 TURB_TEETH = 1.1  # cm behind the lip opening: jets leaving behind this point meet the teeth (obstacle source); the
                   # teeth sit at Story's dental place (section 42, ~1.0 cm on our grid): a dental /T/ jet leaves at them
 TURB_FREE = 0.2   # source factor of a jet with no obstacle in front (set by sb_fric_calib.py)
-TURB_K = 3.7e-9      # Stage B TEMPORARY turbulence source constant (cgs; p_s = K U^3 A^-2.5): 0 = off; set by sb_fric_calib.py
+TURB_K = 1.73e-10     # TEMPORARY turbulence source constant (cgs; p_s = K U^3 A^-2.5): 0 = off. Slice 1 (2026-11-03): refitted on the
+                     # geometric singer by sb_fric_calib.py on /S/ (-23.0 dB, Wilde 1995 -23 +- 5.6); check /f/ -42.3 (-41 +- 4.7) passes,
+                     # /T/ -58.6 fails (18 dB quiet). Was 3.7e-9 on the Story singer.
 PT_VPC = 1e-6     # = phys_tract.VP_CLOSED (closed velum port for planning frames)
 FF_ART = True     # Stage B: pitch feed-forward over the articulated vowels (False: each note's first vowel only)
 A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
