@@ -53,6 +53,13 @@ def criteria(a, b):
     ch = [x['f2_change_pct_20_80'] for x in a['ow']]
     p25 = ref['summary']['ow_f2_change']['p25']          # singers' F2 change (negative = falls); ours must fall at least as much
     c['C7'] = dict(ours=ch, singers_p25=p25, pass_=bool(ch and np.median(ch) <= p25))
+    # C7 as meant (criterion error found 2026-11-03, plan-slice1 "Corrections"): the glide inside the singers'
+    # inter-quartile range of F1 and F2 change (their F2 change spans -6.3 ... +22.8 %; F1 falls -12.1 ... -2.8 %)
+    s = ref['summary']; c1 = [x['f1_change_pct_20_80'] for x in a['ow']]
+    in_ = lambda v, k: s[k]['p25'] <= v <= s[k]['p75']
+    c['C7b'] = dict(f1=c1, f2=ch, f1_iqr=(s['ow_f1_change']['p25'], s['ow_f1_change']['p75']),
+                    f2_iqr=(s['ow_f2_change']['p25'], s['ow_f2_change']['p75']),
+                    pass_=bool(ch and c1 and in_(np.median(c1), 'ow_f1_change') and in_(np.median(ch), 'ow_f2_change')))
     c['C2_row'] = dict(y_f2_peak=b.get('y_f2_peak'), singers=ref['timing_summary'].get('y_f2_peak'))
     c['r_f3_min'] = dict(ours=med('f3_min'), singers=ref['summary']['r_f3_min'])
     return c

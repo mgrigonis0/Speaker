@@ -29,7 +29,9 @@ H_ADD = AR.H_ADD
 VP_LEAD = AR.VP_LEAD
 # holds (s): NUS-48E men medians (stops / fricatives / nasals / h), VocalSet row acoustics (r), NUS labels (w, y, l)
 HOLD = {'stop_vl': 0.117, 'stop_vd': 0.078, 'fric_vl': 0.131, 'S': 0.177, 'fric_vd': 0.062, 'nasal': 0.090,
-        'nasal_coda': 0.109, 'h': 0.083, 'r': 0.118, 'l': 0.104, 'w': 0.128, 'y': 0.162}
+        'nasal_coda': 0.109, 'h': 0.083, 'r': 0.0, 'l': 0.104, 'w': 0.128, 'y': 0.162}
+# r: no hold. The singers' 0.118 s is the acoustic half-depth width; a minimum-jerk entry + exit (0.153 + 0.104 s)
+# already gives a half-depth width of ~(0.153 + 0.104) / 2 = 0.13 s; a 0.118 s hold on top made it 0.25 s (judge_geo)
 TRANS = {'r': (0.153, 0.104)}             # (entry, exit) for r; everything else CV_TRANS both ways
 GLIDE_TR = 0.04                           # w / y label durations include their transitions (hand-picked split: flagged)
 MAX_CONS = 0.5                            # share of a note its consonants may take (hand-picked: flagged)
@@ -37,7 +39,7 @@ PH = {'B': 'b', 'P': 'p', 'M': 'm', 'F': 'f', 'V': 'v', 'TH': 'th', 'DH': 'dh', 
       'S': 's', 'Z': 'z', 'L': 'l', 'SH': 'sh', 'ZH': 'zh', 'K': 'k', 'G': 'g', 'NG': 'ng', 'R': 'r', 'Y': 'j',
       'W': 'w', 'HH': 'hh'}
 VOWEL = {'AA': 'aa', 'AH': 'ah', 'UW': 'uu', 'IH': 'ih', 'IY': 'ii', 'EH': 'eh', 'AE': 'ae', 'AO': 'aw', 'UH': 'uh'}
-DIPH = {'OW': ('oo', 'uh'), 'EY': ('ey', 'ih'), 'AY': ('aa', 'ih'), 'OY': ('aw', 'ih'), 'AW': ('aa', 'uh')}
+DIPH = {'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ih'), 'AY': ('aa', 'ih'), 'OY': ('aw', 'ih'), 'AW': ('aa', 'uh')}
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
 
