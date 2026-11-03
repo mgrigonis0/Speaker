@@ -22,6 +22,7 @@ import articulate as AR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REN = os.path.join(HERE, '..', 'renders')
+HARM_AREA = os.environ.get('SPEAKER_AREA') == 'harm'   # default OFF: continuous cell areas (click fix), see frame_areas
 CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))   # env override for the click test (default unchanged)
 VV_TRANS = AR.VV_TRANS
 TAIL = AR.TAIL
@@ -149,6 +150,16 @@ def frame_areas(x, n):
     T = targets()
     a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=True)
     s = np.r_[0, np.cumsum(seg)]; L = s[-1]; c = 0.5 * (s[:-1] + s[1:])
+    if HARM_AREA:
+        # 2026-11-04 (click root cause): the min-preserving point sampling below is a DISCRETE switch: as the tube length shifts by
+        # 0.001 cm the cell at the incisor boundary flips between the oral value (0.5 cm^2) and the lip tube (4.7): the front cavity of a
+        # stop changes volume by ~1.7 cm^3 in one step = the click at every consonant. Here each cell takes the series-inertance mean
+        # A = dx / integral(ds / A): a narrow constriction still dominates (a closure stays closed) and the value is CONTINUOUS in
+        # position and length. No new number.
+        F = np.r_[0.0, np.cumsum(seg / np.maximum(a, 1e-4))]
+        edges = np.arange(n + 1) * L / n
+        Fe = np.interp(edges, s, F)
+        return np.maximum((L / n) / np.maximum(np.diff(Fe), 1e-12), 1e-3), L
     g = (np.arange(n) + 0.5) * L / n
     # min-preserving resample (a closure narrower than a grid cell must stay closed: Routine 1 2026-11-02)
     A = np.interp(g, c, a)

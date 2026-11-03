@@ -67,3 +67,9 @@ OFF run is kept as `renders/gate_last_velOFF.json`, the ON run is `renders/gate_
 p99 14.6 -> 13.4; **worse:** lyric clicks 91 -> 99; vowel bands outside the singers' IQR +-3 dB 11 -> 12. Every other row is within 5 %.
 Reading: the nose adds a pressure relief during closures (fewer clicks and snaps at the stop releases) and shifts no vowel formants
 measurably; nothing the gate measures got clearly worse. One render per check: indications.
+
+## Addendum 2026-11-04: consonant "cuts + clicks" (not a fix yet)
+- Grid-cell flip at the oral/lip tube boundary was real (one cell jumped 0.5 -> 4.7 cm^2 for a 0.5 % parameter change). Fix behind `SPEAKER_AREA=harm` (series-inertance mean per cell, continuous, default OFF). Result: strong HF impulses 12 -> 12, steps >10 dB/5 ms 3 -> 2: **not the main cause**.
+- Chunk rate (SPEAKER_CPS=200) and slower gestures (SPEAKER_CVT 0.07 / 0.10) did not help either.
+- Waveform look (0.5 ms HF envelope): at a voiceless stop the vowel's last cycles decay in ~3 ms into digital silence (HF 0.0002); the voiced "d" closure before the release is exactly 0.0000, then the release is a 1-2 ms HF burst out of nothing. So the "cut" = the closure is silent (no voice bar when voicing is off, no leak/breath), and the "click" = the release arriving out of silence. Real closures are never at -inf (voice bar, breath, nostril radiation).
+- Open: which body part supplies the real closure floor (wall radiation / closure tissue: no data), and a release burst of real level (~12-16 dB low).
