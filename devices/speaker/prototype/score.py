@@ -147,6 +147,9 @@ def build(sylls, cps, n_grid=None):
     vw = np.clip(sj[:, :-1] - sj[:, 1:], 0.0, 1.0)
     vp = np.zeros(nchunk); addu = np.ones(nchunk); busy = np.zeros(nchunk); son = []
     final = Tend - TAIL - 1e-6
+    overlays = []                         # (envelope, consonant): applied per chunk weakest first, so the consonant
+                                          # nearest its full target wins an overlap (the r entry of "stream" had
+                                          # overwritten s and t when applied last)
     for k, ph, t_on, t_off in sorted(ev, key=lambda e: e[2]):
         tin, tout = trans(ph)
         rise = _mj(tt, t_on - tin, t_on)
@@ -158,17 +161,18 @@ def build(sylls, cps, n_grid=None):
             if k == 'h': continue
         if k in ('nasal', 'liquid', 'glide'):
             son.append((ph, k, env.copy()))
-        c = PH[ph]
-        on = env > 1e-4
-        for i in np.where(on)[0]:
-            tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
-            x[i] = x[i] + (tgt - x[i]) * env[i]
+        overlays.append((env, PH[ph]))
         busy = np.maximum(busy, env)
         if k == 'nasal':
-            anp = SV.CONS[c][7]
+            anp = SV.CONS[PH[ph]][7]
             pr = _mj(tt, t_on - VP_LEAD - CV_TRANS, t_on - VP_LEAD)
             pf = 1 - _mj(tt, t_off + VP_LEAD, t_off + VP_LEAD + CV_TRANS) if t_off < final else np.ones_like(tt)
             vp = np.maximum(vp, anp * np.minimum(pr, pf))
+    for i in range(nchunk):
+        act = sorted(((e[i], c) for e, c in overlays if e[i] > 1e-4), key=lambda z: z[0])
+        for e, c in act:
+            tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
+            x[i] = x[i] + (tgt - x[i]) * e
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
