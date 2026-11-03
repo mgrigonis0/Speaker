@@ -12,6 +12,44 @@ Stable rules for every device in this repo (copied from `mgrigonis0/MultiFX`, 20
 - Every build bumps a version string printed to the Max console at load (`<device>: <part> <YYYY-MM-DD><letter>`), so the user can see which files Live loaded.
 - After replacing an external, the user quits Live completely (Live keeps a loaded external in memory), then loads a fresh copy of the device (a copy saved inside a set keeps the old layout).
 
+## The organism principle (Speaker; user rule, 2026-11-03)
+
+Speaker models **one singing human body**. There are no separate machines ("a consonant engine", "a noise module"): a
+vowel, a consonant, a style or a voice type is the same organs doing different things. And **no part does one job on
+its own**: the parts interact all the time, like in a person. Examples already in the model or the data: the tract's
+shape loads the folds and pulls the pitch (source–tract coupling); larynx height and the epilarynx change the vowels
+and the ring; the same lung airflow feeds voicing and, at a narrow gap, the jet that hisses; the jaw carries the tongue
+and the lips; a closure builds pressure that stops voicing and then releases as a burst; the singer's ear and reflexes
+correct pitch and loudness from what the whole body produces. A change to one part must be checked for what it does to
+the others and to the whole sound.
+
+When modelling anything:
+1. **Start from the body, not the sound.** Name the organs and the physics that make the sound (e.g. lungs → glottis →
+   jet at the tongue / lips → turbulence at the teeth) before any code.
+2. **Data first.** Real recordings of it from many people, and side-by-side spectrograms (ours vs real), before
+   designing anything. A single summary number is never enough to design or to accept a part.
+3. **Derive, don't invent.** Every quantity follows from the body's own state (geometry, flow, pressure, tissue)
+   through published physics. No random generators standing in for a mechanism, no per-sound rules, no fitted fudge
+   factors (the number kinds a / b / c in Routine 1 still apply).
+4. **One body for everything**, with its parts interacting (above).
+5. **If a step cannot be modelled yet, say so and leave it out.** Do not stand in a fake; an honest gap is better than
+   a synthetic artefact (the random-noise "frication" of 2026-11-03 was heard as static).
+6. **Judge the whole sound by ear and spectrogram** against real singers, never by one number.
+7. **Two-patch limit.** If a second fix to the same part has not given an improvement the user can hear, stop, revert
+   to the last version the user approved, and go back to data and physics.
+
+Workflow guards that enforce it:
+- **Every new number declared at birth**, in its code comment and the commit message: measured (from what), published
+  (read or cited), or hand-picked (with one line on why physics / data cannot give it). More than three hand-picked
+  numbers in one slice: stop and report.
+- **Ears before numbers:** after any audible change, render a short before / after and compare its spectrogram with a
+  real singer before calling anything "in range". A number passing never counts if the sound got worse.
+- **Fresh chat per step** (from the handoff): drift grows with session length.
+- **"Duct tape check"** (user's trigger): list every change since the last version the user approved, mark each
+  "models the body" or "patches a symptom", and propose reverting the patches.
+- Say "the model" / "the body" for the simulation, not "engine" (an "engine" invites separate machines); "engine"
+  below means only the C++ code that ships.
+
 ## Working with the user
 
 - Roles: the user is the idea manager (what it's for, how it should feel, what sounds right, yes/no). Claude does the technical heavy lifting: research, measurement, processing design, how controls behave, the build. Bring a concrete recommendation with a one-line reason, not open questions; ask the user only about intent, feel and taste.
@@ -20,7 +58,7 @@ Stable rules for every device in this repo (copied from `mgrigonis0/MultiFX`, 20
 - Discuss and propose first; build only after an explicit "go".
 - **Approval per stage, not per step** (user rule, 2026-11-02): the user agrees a stage's plan and pass criteria once; Claude then runs the stage's steps without a "go" each, and stops only for listening checks, taste decisions, or a failed criterion that needs a design choice. Within that, settle each step fully (its criteria measured) before the next.
 - Short replies, short bullets.
-- **Regression gate** (2026-11-02): after every engine change run the device's gate (Speaker: `devices/speaker/prototype/gate.py`) and fix any failure before asking the user to listen. Comparisons with recordings use the full singer (breath noise, ripple, reflexes), never bare steady simulations.
+- **Regression gate** (2026-11-02): after every model change run the device's gate (Speaker: `devices/speaker/prototype/gate.py`) and fix any failure before asking the user to listen. Comparisons with recordings use the full singer (breath noise, ripple, reflexes), never bare steady simulations.
 - Answer the user's questions before doing anything else.
 - Explain in plain words with small examples.
 - The UI comes first: show a mockup and get it approved before any final build.
@@ -28,7 +66,7 @@ Stable rules for every device in this repo (copied from `mgrigonis0/MultiFX`, 20
 - Every processing method must earn its place with a measured improvement in an offline test.
 - Commit every build to GitHub; push when the user agrees.
 - **"Routine 1"** (the user's audit command; user rule, 2026-11-01). When the user says "routine 1", stop building and audit the work against its plan before doing anything else:
-  0. **The aim outranks the plan** (user rule, 2026-11-03): the aim is one, the most organic and best engine possible: clear words and a voice as close to real as can be. The plan is a means: where the data shows a planned part, method or criterion holding the aim back, the audit says so and recommends the change of most value, even if it departs from the agreed plan.
+  0. **The aim outranks the plan** (user rule, 2026-11-03): the aim is one, the most organic and best singing body possible: clear words and a voice as close to real as can be. The plan is a means: where the data shows a planned part, method or criterion holding the aim back, the audit says so and recommends the change of most value, even if it departs from the agreed plan.
   1. Re-read the plan as it was agreed before building (the design doc's stages, principle, parts list and fixed pass criteria) and the outcome the user asked for, in their words.
   2. Check progress from the code and the measurements, not from the handoff, docs or memory: every planned part and every pass criterion gets "built and passing", "built and failing", "partial" or "not built".
   3. Report four lists, one line per item:
@@ -36,9 +74,15 @@ Stable rules for every device in this repo (copied from `mgrigonis0/MultiFX`, 20
      - **Compromised:** approximations, shortcuts and hand-picked settings that depart from the plan or its principle;
      - **Unverified / possibly hallucinated:** numbers, sources or claims stated without having read the source or measured them;
      - **Mistakes:** bugs, wrong measures, stale calibrations, misleading summaries;
-     - **Control numbers and their source** (user rule, 2026-11-03): every timing, duration, gesture size and loudness / pitch setting the engine runs on, each marked measured (from what), published (read or cited only) or hand-picked.
+     - **Control numbers and their source** (user rule, 2026-11-03): every timing, duration, gesture size and loudness / pitch setting the model runs on, each marked measured (from what), published (read or cited only) or hand-picked.
      - **Modelling or number-picking?** (user rule, 2026-11-03): the structure must be physics and anatomy, so variety (sex, age, style, range) comes from changing the body and the technique, not from refitting. Every number is one of: (a) a physical quantity measured on people (published, with its meaning), (b) control measured from real singers (timing, gestures: a learned skill, not physics), or (c) a declared calibration constant, few, physically meaningful, fitted once and validated on data it was not fitted to (held-out singers, other sex / pitch / style). Anything else is a fudge factor: flag it and replace it with a model change. A fix that only improves the data it was tuned on is rejected.
-  4. Judge the whole against the aim, not only the parts against their numbers: the user's test (e.g. "does 'row' sound like row") and the comparison with real recordings come first.
+     - **Body or add-on?** (user rule, 2026-11-03, the organism principle above): every sound-producing part named by
+       its organs and physics; anything that is a stand-in (a random generator, a rule standing for a mechanism) is
+       listed as such, with what the body would need to produce it instead.
+     - **Interactions:** for each change since the last audit, what it does to the other parts and the whole (pitch,
+       voicing, vowels, ring, timing), measured, not assumed.
+     - **Patch chains:** any part fixed more than twice without an improvement the user heard (the two-patch limit).
+  4. Judge the whole against the aim, not only the parts against their numbers: the user's test (e.g. "does 'row' sound like row") and the comparison with real recordings (spectrograms side by side) come first.
   5. Give a short plain digest with one recommended next step (a plan change if the data begs for it), keep the full audit in the device's `research/` folder, and build nothing until the user says "go".
 
 ## Naming and isolation

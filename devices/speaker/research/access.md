@@ -12,7 +12,10 @@ sandbox with: `for u in <host>; do curl -s -o /dev/null -w "%{http_code} $u\n" -
 | huggingface.co | GTSinger labels (API + resolve) |
 | figshare.com, ndownloader.figshare.com, api.figshare.com | USC 75-speaker MRI, Dresden Vocal Tract Dataset (file listing works) |
 
-## Still needed — please allow
+| s3-eu-west-1.amazonaws.com | figshare file downloads (Dresden Vocal Tract Dataset, USC 75-speaker) — allowed 2026-11-03 |
+| cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, us.aws.cdn.hf.co | huggingface large files (Whisper model for the word judge; GTSinger audio) — allowed 2026-11-03 |
+
+## Still needed — please allow (older list; the hosts above are now allowed)
 | Host | Why | Unlocks |
 |---|---|---|
 | **s3-eu-west-1.amazonaws.com** | every figshare file download redirects there (signed link, 10 s expiry) | **Dresden Vocal Tract Dataset** (CC0, 1.1 GB: male + female 3D tracts, midsagittal + areas + measured acoustics) — the fix for G-a.2 / G-a.3; USC 75-speaker anatomy (T2w 2.5 GB, rt-MRI video 2.6 GB) |

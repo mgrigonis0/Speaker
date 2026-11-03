@@ -282,7 +282,11 @@ TURB_TEETH = 1.1  # cm behind the lip opening: jets leaving behind this point me
                   # teeth sit at Story's dental place (section 42, ~1.0 cm on our grid): a dental /T/ jet leaves at them
 TURB_FREE = 0.0052  # source factor of a jet with no obstacle in front: /f/ 18 dB below /s/ (Wilde 1995's strident /
                     # non-strident difference) at the old constant; at 6.5e-7 /f/ is ~2 dB below /s/ (too loud: flagged, slice 3)
-TURB_K = 1.0e-4      # TEMPORARY noise source constant (cgs): Flanagan & Cherry (1969) p_n = K (Re^2 - Re_c^2) at jet exits
+TURB_K = 0.0         # OFF (2026-11-03 evening, organism principle in CONVENTIONS): the supraglottal "frication" is a
+                     # random-noise STAND-IN, not the body's physics (user heard it as static). It stays off until the jet ->
+                     # turbulence -> sound step is derived from the body's own state (HANDOFF "Next step"). Last stand-in
+                     # value 1.0e-4 (notes below kept as the record of what was tried).
+TURB_K_LAST = 1.0e-4 # TEMPORARY noise source constant (cgs): Flanagan & Cherry (1969) p_n = K (Re^2 - Re_c^2) at jet exits
                      # (constrictions < KIN_A into a wider section; none at the closure floor), capped at the mean jet's dynamic
                      # pressure; 0 = off. Slice 1 (2026-11-03): set by two measured limits from the VocalSet men's row line:
                      # /s/ 4-8 kHz re the vowels' 0.3-1 kHz band (singers -13.3, range -23.9 .. -3.5; ours -21.6) and the

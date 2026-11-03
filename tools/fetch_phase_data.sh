@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 D=/home/claude/data; mkdir -p $D/nus $D/nus_wav $D/gts $D/ruthven $D/mainka
 cd "$ROOT"
-pip install --break-system-packages -q numba praat-parselmouth pydicom openpyxl scipy matplotlib
+pip install --break-system-packages -q numba praat-parselmouth pydicom openpyxl scipy matplotlib cmudict trimesh shapely rtree scikit-fmm faster-whisper
 
 python3 - <<'PY'
 import os, sys, json, urllib.request, urllib.parse, concurrent.futures as cf
@@ -59,4 +59,13 @@ for n in $(seq 1 13); do
   curl -sL -o "$D/mainka/s$n.zip" "https://zenodo.org/records/4954817/files/MRI%20subject%20$n.zip?download=1"
   (cd $D/mainka && unzip -oq "s$n.zip")
 done
+# 6. Dresden Vocal Tract Dataset (Birkholz et al. 2020, CC0, 1.1 GB zip -> 1.9 GB): figshare article 11897187; the download
+#    redirects to s3-eu-west-1.amazonaws.com (see research/access.md). Used by g_dvtd.py (DVTD_DIR).
+mkdir -p $D/dvtd
+if [ ! -d $D/dvtd/subject-1 ]; then
+  curl -sL --retry 3 -o $D/dvtd/dvtd.zip https://ndownloader.figshare.com/files/22817429 && (cd $D/dvtd && unzip -oq dvtd.zip && rm dvtd.zip)
+fi
+# 7. Whisper small.en (faster-whisper, int8) for the word judge (judge_words.py, WHISPER_DIR): huggingface + its storage
+#    hosts cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, us.aws.cdn.hf.co (research/access.md)
+python3 -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='cpu', compute_type='int8', download_root='$D/whisper')"
 echo "all done"
