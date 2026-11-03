@@ -308,7 +308,7 @@ A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 
 # the two layers move together (their coupling Km0, Rm0 was fitted by the authors and not given in mechanical form), i.e. one mass
 # 5.894 g on springs 2 Km and dampers 2 Rm; in volume-velocity form L = M / A^2, R = R_m / A^2, C = A^2 / K. NOT used: the authors'
 # fitted electrical Table III (its La is printed 10x off m/A, its Ca0 exponent contradicts the text). Male only (no sex scaling yet).
-VEL_MEM = False
+VEL_MEM = os.environ.get('SPEAKER_VEL') == '1'   # default OFF; the gate's worker processes read the environment
 MEM_REC = None    # diagnostics: a list -> one (CH, 2) array per chunk of the pressure on each side of the membrane
 VEL_A, VEL_M, VEL_K, VEL_R = 8.77, 5.894, 2 * 2.38e4, 2 * 61.96
 
