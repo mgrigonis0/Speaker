@@ -58,7 +58,7 @@ neck or cheek tissue was found.** Read:
 **What this changes for the body:** in our score the velum port is exactly zero for every oral stop (`score.py`: `vp` only
 for nasals, `PT_VPC = 1e-6` otherwise), so no voice bar can reach the nose, while real closures of b / d / g sit −18…−27 dB
 re the vowel (M4) and ours −41…−55. The nose and its sinuses are already in the network. A velum that transmits (a
-compliant wall with the Dang parameters, or a small measured leak area) is the **derivable candidate** for the closure
+compliant wall with the Dang parameters) is the **derivable candidate** for the closure
 voice bar, instead of the unattenuated wall radiation we rejected. It is a model change and is **not made**: it needs the
 paper read in full, the velum parameters declared (published: Dang Table II), and the user's go.
 
@@ -68,3 +68,14 @@ Nothing here sets a model number. Measurement conventions in §1 are hand-picked
 ## 6. Limits
 Hand labels; found-set bias (34–55 %); 2 usable tokens of ours; ours VC vs real CV; summariser-read sources (not checked
 against PDFs); envelope floor 1–2 ms; the 80–500 Hz "voice already running" flag is a convention.
+
+## 7. Correction after reading Dang 2016 (full PDF, via a summarising tool, same night)
+"A study on transvelar coupling for non-nasalized sounds", JASA 139(1):441-454. The mechanism is **velar vibration** (a core
+mechanism; strongest accelerometer peak ~160 Hz), **not an air leak**: leakage appeared only in one of three subjects (S3) and
+**no residual port area is reported**, so the "small leak area" idea in §4 has no support. Nose vs wall: from the authors' 1993
+data, 76 % of word-initial stop voice bars were stronger at the nostrils, 69 % of word-medial ones stronger at the laryngeal
+wall (no dB comparison for voice bars). So the velum can cover word-initial voiced stops, not the medial ones (most stops in
+singing): the laryngeal-wall path has no data yet. Published velum model, Table II: m 2.95 g, Km 2.38e4 dyn/cm, Rm 61.96 dyn.s/cm,
+area 8.77 cm2 (S1; S2 8.20, S3 9.33), thickness 0.634 cm; Table III Ca 4.15e-4, Ra 8.96, Ca' 4.78e5 (exponent looks like a typo
+for e-4), Ra' 0.90. The text gives Km in different units from Table II. Measured attenuation through the velum ~20 dB below
+1 kHz, just over 30 dB near 2.5 kHz. Check all numbers against the PDF before use. Not built; needs the user's go.

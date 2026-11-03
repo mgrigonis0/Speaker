@@ -109,6 +109,6 @@ sound. Offline Python / numba prototype only (`devices/speaker/prototype/`).
    audio (the NUS labels do not place the burst): real men t rise 9 ms [1–19], level −8.9 dB re vowel; ours (boat t, 1 token)
    rise 19 ms (inside IQR), level ~12–16 dB low. So **no timing change** (the "4× too slow" hypothesis is not supported);
    the level gap is the turbulent part, undecided (A / B). No tissue-transmission data exist in what was found; lead: Dang
-   et al. 2016 (JASA 139) nostril-radiated voice bar + compliant velum; our oral-stop velum port is exactly 0 (candidate,
-   not built). **Open for the user: B or not; velum leak / compliant velum for the closure voice bar (read Dang 2016 fully).**
+   et al. 2016 (JASA 139) nostril-radiated voice bar via a vibrating velum; our oral-stop velum port is exactly 0 (candidate,
+   not built). **Open for the user: B or not; compliant velum (Dang 2016: velar vibration, not a leak; covers word-initial stops, not medial; note §7) for the closure voice bar.**
 3. Only then build it, compare by spectrogram with step 1, run the gate, and let the user listen.
