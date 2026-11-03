@@ -1,3 +1,5 @@
+> **Latest handoff (2026-11-03 ~12:00): on branch `stage-b`, file `devices/speaker/HANDOFF.md`.** This copy on main is older. `git checkout stage-b` and read that one (plus `CONVENTIONS.md`).
+
 # Speaker — Handoff
 
 > **Current work is on branch `stage-b`** (Stage A is merged into main). Check out `stage-b` before continuing: the Stage B files named below (`articulate.py`, `story_vt.py`, `story_q.json`, renders) live there until Stage B is approved and merged.
