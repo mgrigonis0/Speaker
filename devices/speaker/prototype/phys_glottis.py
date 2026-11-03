@@ -1236,7 +1236,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     au_ = A[l]
                     if au_ < KIN_A and au_ > A_SHUT:
                         wj_ = min(1.0, (KIN_A - au_) / (KIN_A - KIN_A0))
-                        vj_ = abs(Ul[b]) / au_
+                        vj_ = min(abs(Ul[b]) / au_, np.sqrt(2.0 * max(Pl[t], 0.0) / RHO))
                         Re_ = vj_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
                         if Re_ > TURB_REC:
                             gate_ = np.sqrt(max(0.0, 1.0 - (TURB_REC / Re_) ** 2))
@@ -1312,7 +1312,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                         # static / "tuning a TV antenna" (user, 2026-11-03 18:26); a voiceless jet is steady
                         uu_ = abs(Ul[b]); Re_ = uu_ / au_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
                         if jetc[0] > 0.0 and Re_ > TURB_REC:
-                            vj_ = uu_ / au_
+                            vj_ = min(uu_ / au_, np.sqrt(2.0 * max(Pl[t], 0.0) / RHO))     # no jet is faster than the lung-pressure Bernoulli speed (the mean flow lags at closures)
                             gate_ = np.sqrt(max(0.0, 1.0 - (TURB_REC / Re_) ** 2))
                             wd_ = tmask[b] if tmask[b] > 0.01 else 0.0          # dipole share (obstacle presence 0..1); free jets ~ TURB_FREE: pure quadrupole
                             ps_ = (wd_ * jetc[0] * (vj_ / C) + (1.0 - wd_) * jetc[1] * (vj_ / C) ** 2) * RHO * vj_ * vj_ * nfs[t] * gate_
