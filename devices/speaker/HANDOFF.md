@@ -95,7 +95,10 @@ carried open items). Approval per stage (CONVENTIONS); nothing gets built withou
    late), "row" nearly a pure [o] in classical singing, consonants hardly stretch with the note; Mainka: larynx −0.8 cm,
    hypopharynx +22 %, epilarynx unchanged (our fit −1.2 / +45 %). Open: Mainka tables (fetch needs user OK), bursts /
    frication in row, VV and velum timing; figshare files blocked at `s3-eu-west-1.amazonaws.com`.
-3. **Phase G** — geometric articulators + scaling anatomy + gestures + noise placed by geometry; gate on the shipping
+3. **Phase G — in progress (2026-11-03): `research/g-a-progress-2026-11-03.md`.** G-a.0 tongue model vs MRI PASS
+   (94 %), G-a.1 men's vowels PASS 5/5; G-a.2 male MRI shape FAIL (0.45 vs 0.35); G-a.3 women by scaling FAIL 2/5
+   (shape PASS). Waiting for the user's design choice (scaling method for women; male shape check). Engine not switched.
+   Phase G (plan) + scaling anatomy + gestures + noise placed by geometry; gate on the shipping
    singer; **milestone G1: "Row, row, row your boat…" heard as the words by the user**, within the singers' measured range.
 Working rules agreed 2026-11-02/03: no rushing; judge the whole line against real recordings and the user's ears; no UI
 until words are understandable; run Routine 1 on request (it now checks the whole vs the aim and modelling vs

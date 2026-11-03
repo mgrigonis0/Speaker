@@ -24,7 +24,8 @@ MALE_LIP = 1.47
 
 def prior(s):
     F = json.load(open(os.path.join(HERE, '..', 'renders', 'g_tongue_fit.json')))['S%d' % s]
-    P = np.array([p for p in F['params'] if p is not None])
+    P = np.array([p for p, e in zip(F['params'], F['rms']) if p is not None and e is not None and e <= 0.20
+                  and GT.span(np.array(p), F['R']) <= 1.2 * np.pi])        # clean fits only (no loops)
     mu = P.mean(0); C = np.cov(P.T) + np.eye(P.shape[1]) * 0.01
     return F['R'], mu, np.linalg.inv(C), P
 
@@ -42,7 +43,9 @@ def formants(A, x, R, sing=True, scale=None, lip_th=MALE_LIP, epi=GTR.EPI):
 
 
 def fit(A, T, R, mu, Ci, x0, w=W, lam=1.0):
-    lo = np.r_[mu - 3 * np.sqrt(np.diag(np.linalg.inv(Ci))), 0.05, 0.0]; hi = np.r_[mu + 3 * np.sqrt(np.diag(np.linalg.inv(Ci))), 2.0, 1.5]
+    # hard limits +-5 sd of the person's counting postures (sung cardinal vowels are more extreme than counting: at +-3
+    # sd, a and i sat on the limits, 2026-11-03); the soft posture penalty is unchanged
+    lo = np.r_[mu - 5 * np.sqrt(np.diag(np.linalg.inv(Ci))), 0.05, 0.0]; hi = np.r_[mu + 5 * np.sqrt(np.diag(np.linalg.inv(Ci))), 2.0, 1.5]
     def cost(x):
         x = np.clip(x, lo, hi)
         F, a, seg = formants(A, x, R)
@@ -52,24 +55,28 @@ def fit(A, T, R, mu, Ci, x0, w=W, lam=1.0):
         return float(np.sum(w * e ** 2) + lam * (np.log(1.025) ** 2 / 4) * m + 10 * loop)
     best = None
     for start in x0:
-        o = minimize(cost, np.clip(start, lo, hi), method='Nelder-Mead', options=dict(maxiter=900, xatol=1e-3, fatol=1e-8))
+        o = minimize(cost, np.clip(start, lo, hi), method='Nelder-Mead', options=dict(maxiter=500, xatol=1e-3, fatol=1e-8))
         if best is None or o.fun < best.fun: best = o
     return np.clip(best.x, lo, hi), best.fun
 
 
-def main():
+def main(only=None):
+    out = os.path.join(HERE, '..', 'renders', 'g_vowels.json')
+    old = json.load(open(out)) if os.path.exists(out) else {}
     A = GTR.anatomy(REF)
     R, mu, Ci, P = prior(REF)
     T = json.load(open(os.path.join(HERE, '..', 'renders', 'sv_vowel_targets.json')))['summary']
     Tf = json.load(open(os.path.join(HERE, '..', 'renders', 'sv_vowel_targets_f.json')))['summary']
-    res = dict(ref=REF, R=R, male={}, female={})
+    res = dict(ref=REF, R=R, male=old.get('male', {}) if old.get('ref') == REF else {}, female={})
     # starts: the person's own MRI postures closest in shape class (all frames, a few spread ones) + mean
-    idx = np.linspace(0, len(P) - 1, 6).astype(int)
+    idx = np.linspace(0, len(P) - 1, 3).astype(int)
     for v in 'aeiou':
+        if (only and v not in only) or (not only and v in res['male']):
+            continue
         t = np.array(T[v]['F_median'], float)
         w = W.copy()
         if v == 'u': w[1] = 0.3
-        starts = [np.r_[P[i], 0.6, 0.3] for i in idx] + [np.r_[mu, 0.3, 0.8], np.r_[mu, 1.2, 0.0]]
+        starts = [np.r_[P[i], 0.6, 0.3] for i in idx] + [np.r_[mu, 0.5, 0.5]]
         x, c = fit(A, t, R, mu, Ci, starts, w)
         F, a, seg = formants(A, x, R)
         err = 100 * (F / t - 1)
@@ -77,6 +84,9 @@ def main():
         res['male'][v] = dict(x=x.round(3).tolist(), F=np.round(F).tolist(), target=t.tolist(), err_pct=np.round(err, 1).tolist(), pass_=ok,
                               length=round(float(seg.sum()), 2), area=np.round(a, 3).tolist())
         print('male %s F %s target %s err %% %s %s L %.2f' % (v, np.round(F), t, np.round(err, 1), 'PASS' if ok else 'FAIL', seg.sum()), flush=True)
+        json.dump(res, open(out, 'w'), indent=1)
+    if any(v not in res['male'] for v in 'aeiou'):
+        return
     # female: scale about the glottis end of the posterior wall (bottom) / incisor x
     O = GTR.outer_wall(A)
     about = (O[-1, 0], O[-1, 1])
@@ -95,8 +105,8 @@ def main():
         res['female'][v] = dict(F=np.round(F).tolist(), target=t.tolist(), err_pct=np.round(err, 1).tolist(), pass_=ok,
                                 f1_used=use[0], length=round(float(seg.sum()), 2))
         print('female %s F %s target %s err %% %s %s L %.2f' % (v, np.round(F), t, np.round(err, 1), 'PASS' if ok else 'FAIL', seg.sum()), flush=True)
-    json.dump(res, open(os.path.join(HERE, '..', 'renders', 'g_vowels.json'), 'w'), indent=1)
+    json.dump(res, open(out, 'w'), indent=1)
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
