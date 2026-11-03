@@ -92,11 +92,11 @@
   },
   {
    "name": "AR cardinal vowels vs VocalSet singers, worst |F1-F4 error| (%)",
-   "value": 7.768924302788838,
+   "value": 17.614738202973502,
    "lo": 0,
    "hi": 10,
-   "ok": true,
-   "regressed": false,
+   "ok": false,
+   "regressed": true,
    "baseline": 7.768924302788838
   },
   {
@@ -110,7 +110,7 @@
   },
   {
    "name": "AR /r/ F3 in the lyric, worst (Hz)",
-   "value": 1682.0,
+   "value": 1639.0,
    "lo": 1300,
    "hi": 1800,
    "ok": true,
@@ -119,7 +119,7 @@
   },
   {
    "name": "AR nasal murmur N1 in the lyric, worst (Hz)",
-   "value": 311.0,
+   "value": 319.0,
    "lo": 250,
    "hi": 300,
    "ok": false,
@@ -127,58 +127,58 @@
    "baseline": 311.0
   },
   {
-   "name": "AR glides /w j/ vs /u i/ (Espy-Wilson 1992), failing",
+   "name": "AR /r j/ static targets (slice 1 C1 C2), failing",
    "value": 0.0,
    "lo": 0,
    "hi": 0,
    "ok": true,
    "regressed": false,
-   "baseline": 0.0
+   "baseline": null
   },
   {
    "name": "PH 5.7 max |cents|",
-   "value": 18.30879345588848,
+   "value": 23.15386527564883,
    "lo": 0,
    "hi": 15,
    "ok": false,
    "regressed": true,
-   "baseline": 13.797783331807285
+   "baseline": 18.30879345588848
   },
   {
    "name": "PH 5.7 click events",
-   "value": 2,
+   "value": 6,
    "lo": 0,
    "hi": 0,
    "ok": false,
-   "regressed": false,
-   "baseline": 8
+   "regressed": true,
+   "baseline": 2
   },
   {
    "name": "PH 5.7 snap p99 (worst note)",
-   "value": 7.639927365829344,
+   "value": 7.610374668737323,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
    "regressed": false,
-   "baseline": 8.165096866625332
+   "baseline": 7.639927365829344
   },
   {
    "name": "VC same-pitch vowel change: 100 Hz re note (dB)",
-   "value": 12.690140589552449,
+   "value": 18.248498400763722,
    "lo": -99,
    "hi": 6,
    "ok": false,
    "regressed": true,
-   "baseline": 0.8318192842230303
+   "baseline": 12.690140589552449
   },
   {
    "name": "VC same-pitch vowel change: HNR (dB)",
-   "value": 23.1,
+   "value": 23.4,
    "lo": 18,
    "hi": 99,
    "ok": true,
    "regressed": false,
-   "baseline": 21.1
+   "baseline": 23.1
   },
   {
    "name": "ST chunk-edge jumps: fold rows (prm)",
@@ -236,34 +236,34 @@
   },
   {
    "name": "PH 10 max |cents|",
-   "value": 8.86959627054155,
+   "value": 20.370456456973486,
    "lo": 0,
    "hi": 15,
-   "ok": true,
-   "regressed": false,
-   "baseline": 8.492023629008743
+   "ok": false,
+   "regressed": true,
+   "baseline": 8.86959627054155
   },
   {
    "name": "PH 10 click events",
-   "value": 0,
+   "value": 37,
    "lo": 0,
    "hi": 0,
-   "ok": true,
-   "regressed": false,
+   "ok": false,
+   "regressed": true,
    "baseline": 0
   },
   {
    "name": "PH 10 snap p99 (worst note)",
-   "value": 6.172477736700926,
+   "value": 12.271156452875365,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
-   "regressed": false,
-   "baseline": 6.296290249006821
+   "regressed": true,
+   "baseline": 6.172477736700926
   },
   {
    "name": "AR sung a e i o u: bands outside singers IQR+-3 dB (0.5-5 kHz)",
-   "value": 21,
+   "value": 11,
    "lo": 0,
    "hi": 5,
    "ok": false,
@@ -272,16 +272,16 @@
   },
   {
    "name": "AR lyric 5.7 max |cents|",
-   "value": 23.1982152738983,
+   "value": 24.764178228217183,
    "lo": 0,
    "hi": 15,
    "ok": false,
-   "regressed": false,
+   "regressed": true,
    "baseline": 23.1982152738983
   },
   {
    "name": "AR lyric 5.7 click events",
-   "value": 149,
+   "value": 91,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -290,7 +290,7 @@
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
-   "value": 29.868793231594164,
+   "value": 14.388571950454233,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -304,8 +304,8 @@
    "hi": 0,
    "ok": false,
    "regressed": false,
-   "baseline": null
+   "baseline": NaN
   }
  ],
- "when": "2026-11-03 14:25"
+ "when": "2026-11-03 15:25"
 }

@@ -1,7 +1,8 @@
 """Slice 1 judge, words: automatic speech recognition (Whisper small.en via faster-whisper, int8 CPU; model in
 WHISPER_DIR, default /home/claude/data/whisper) on our render and on the real singers' same line, scored the same way.
-No prompt, no lyric hint (the recogniser is not told what is sung). Score = share of the reference words recognised
-(order-aware: word-level edit distance -> 1 - WER, floored at 0), plus the raw transcript.
+No prompt, no lyric hint (the recogniser is not told what is sung). Score = share of the reference words heard, in order
+(longest common subsequence of words / reference length; words after the line, e.g. the singers' "merrily", do not
+count against it: 1 - WER did, 2026-11-03), plus the raw transcript.
 A relative yardstick only (ours vs the singers), never a fitting target; the user's ears decide.
 Usage (from prototype/): python3 judge_words.py [wav/mp3 ...]   (no args: VocalSet men + judge_old + judge_geo)"""
 import os, sys, json, re, glob
@@ -34,6 +35,15 @@ def wer(ref, hyp):
     return d[-1, -1] / len(r)
 
 
+def recall(ref, hyp):
+    r, h = words(ref), words(hyp)
+    d = np.zeros((len(r) + 1, len(h) + 1), int)
+    for i in range(1, len(r) + 1):
+        for j in range(1, len(h) + 1):
+            d[i, j] = d[i - 1, j - 1] + 1 if r[i - 1] == h[j - 1] else max(d[i - 1, j], d[i, j - 1])
+    return d[-1, -1] / len(r)
+
+
 def transcribe(path, seconds=None):
     import parselmouth
     snd = parselmouth.Sound(path)
@@ -47,7 +57,25 @@ def transcribe(path, seconds=None):
 
 def score(path, seconds=None):
     t = transcribe(path, seconds)
-    return dict(file=os.path.basename(path), text=t, word_score=round(max(0.0, 1 - wer(REF, t)), 3))
+    return dict(file=os.path.basename(path), text=t, word_score=round(recall(REF, t), 3))
+
+
+def rescore(path=os.path.join(REN, 'judge_words.json')):
+    out = json.load(open(path))
+    for grp in ('singers', 'ours'):
+        for r in out.get(grp, []): r['word_score'] = round(recall(REF, r['text']), 3)
+    if out.get('singers'):
+        s = [r['word_score'] for r in out['singers']]
+        out['singers_summary'] = dict(med=float(np.median(s)), min=float(min(s)), max=float(max(s)))
+    json.dump(out, open(path, 'w'), indent=1)
+    return out
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['rescore']:
+    o = rescore()
+    for g in ('singers', 'ours'):
+        for r in o[g]: print('%-24s %.2f  %s' % (r['file'], r['word_score'], r['text'][:70]))
+    print(o['singers_summary']); sys.exit()
 
 
 if __name__ == '__main__':
