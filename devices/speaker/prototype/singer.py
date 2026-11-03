@@ -455,10 +455,13 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         # obstacle (Stevens 1998; Shadle 1985): a jet leaving more than TURB_TEETH cm behind the lips meets the teeth
         # (strident /s S/), one leaving in front of them does not (/f T/); the free jet's source is TURB_FREE weaker
         dxs = Lsing / len(ts_)
+        # slice 1: the geometric articulators give the teeth from the anatomy (the incisors sit where the lip tube
+        # starts: lip thickness + protrusion behind the opening; the phrase mean is used, it varies by < 0.3 cm)
+        teeth = float(np.mean(art['teeth'])) if 'teeth' in art else TURB_TEETH
         def _tm(b):
             if not (arr['bt'][b] == 0 and arr['bl'][b] in pos and arr['br'][b] in pos and pos[arr['bl'][b]] >= ep):
                 return 0.0
-            return 1.0 if Lsing - (pos[arr['bl'][b]] + 0.5) * dxs > TURB_TEETH else TURB_FREE
+            return 1.0 if Lsing - (pos[arr['bl'][b]] + 0.5) * dxs > teeth else TURB_FREE
         tmask = np.array([_tm(b) for b in range(NB)])
     heard = np.full(nchunk, np.nan); corr = np.zeros(nchunk); cmd = np.zeros(nchunk)
     cl_log = np.zeros(nchunk); tgt_log = np.full(nchunk, np.nan)   # loudness loop: correction (dB) and target

@@ -4,10 +4,11 @@ fricative (window centred 20 ms before vowel onset) minus the F1 amplitude of th
 Published, voiceless, 4 speakers: strident /s, S/ -23 +- 5.6 dB, non-strident /f, T/ -41 +- 4.7 dB.
 Our 1D tract is valid below ~5 kHz (stage C): the peak search is limited to 2-5 kHz, so the calibration uses /S/
 (peak 2.5-4.5 kHz, textbook range: indicative) and /f/, /T/ are the independent check (no further tuning).
+Slice 1: calibrated on the shipping articulation (shipping.py; teeth from the geometry).
 Usage (from prototype/): python3 sb_fric_calib.py [K]   -> ../renders/sb_fric_calib.json, sb_fric_calib.mp3"""
 import sys, os, json, subprocess; sys.path.insert(0, '.')
 import numpy as np
-import singer as S, articulate as AR, lyrics as LY
+import singer as S, shipping as SH, lyrics as LY
 
 TEXT = 'ah sha[SH AA1] ah fa[F AA1] ah tha[TH AA1] ah'
 NOTES = [(50, 0.5)] * 7
@@ -35,7 +36,7 @@ def measure(y, art):
 
 def run(K, save=True):
     S.TURB_K = K
-    art = AR.build(LY.parse(TEXT, NOTES), S.CPS)
+    art = SH.build(LY.parse(TEXT, NOTES), S.CPS)      # slice 1: the shipping articulation (geometric)
     y, log = S.sing(None, P0=5.7, art=art)
     m = measure(y, art)
     print('K', K, m, flush=True)

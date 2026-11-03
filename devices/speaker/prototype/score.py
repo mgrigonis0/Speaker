@@ -184,4 +184,5 @@ def build(sylls, cps, n_grid=None):
                 note_areas=[shapes[v][0] for m, d, v in notes], note_lens=[shapes[v][1] for m, d, v in notes],
                 L=float(np.mean(lens)), n_grid=n, areas=areas, lens=lens, vp=vp, addu=addu, free=free,
                 events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev], n_chunks=nchunk, vowel_targets=vt, vw=vw,
-                sonorants=[(p, k, e, int(np.argmax(e))) for p, k, e in son], vowel_shapes=shapes, x=x)
+                sonorants=[(p, k, e, int(np.argmax(e))) for p, k, e in son], vowel_shapes=shapes, x=x,
+                teeth=1.47 + x[:, 8])           # incisors at the start of the lip tube (g_tract lip_th + protrusion)
