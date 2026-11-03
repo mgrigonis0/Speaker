@@ -1055,11 +1055,15 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                        P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
                        dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1), dx_end=np.zeros(1),
                        dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0,
-                       mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2))):
+                       mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), jetc=np.zeros(2)):
     """mem (velum, 2026-11-03): optional membranes joining two sections, rows [section a, section b, L, R, C] (cgs, volume-velocity
     form: L dyn s^2/cm^5, R dyn s/cm^5, C cm^5/dyn); state memst = [U_0..U_k-1, Q_0..Q_k-1] (flow, displaced volume), left updated.
     The element is a mass-spring-damper whose own volume flow U = A v moves air from a to b (Dang et al. 2016: the velum as a
     drum head: tissue vibration carries the voice bar into the nose). No row = no membrane (identical to before).
+    jetc (2026-11-03, option B): [alpha_dipole, alpha_quadrupole]; > 0 replaces the Flanagan-Cherry stand-in by a source from the jet
+    state: obstacle jets (tmask >= 0.5) p = alpha_d rho v^2 (v/c) (dipole at the obstacle, p ~ v^3), free jets (0 < tmask < 0.5)
+    p = alpha_q rho v^2 (v/c)^2 (quadrupole, p ~ v^4); v = mean jet speed (Ul / A at the exit), noise = nfs (unit rms),
+    switched on smoothly above the critical Reynolds number, capped at the mean jet dynamic pressure.
     wrad (slice 1, 2026-11-03): wall radiation. The yielding walls move tissue whose outer skin (neck, cheeks,
     chest) moves the outside air by the same volume at low frequencies, so their volume velocity radiates like the
     lips' (far field ~ dU/dt, summed). 1 = that physics, 0 = off (the S1 network had no wall radiation: a closed tract
@@ -1100,7 +1104,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     ramp_p = bA_end.shape[0] > 1; bA0 = bA.copy()          # Stage B: port areas (velum) ramp across the chunk
     # Stage B (Routine 1 fix): section lengths ramp across the chunk too (each frame's own tract length: larynx
     # height, lip protrusion); a section that lengthens takes in air A * d(dx)/dt (continuity, like the wall term)
-    turb = nfs.shape[0] > 1 and tmask.shape[0] == nb and kturb > 0.0
+    turb = nfs.shape[0] > 1 and tmask.shape[0] == nb and (kturb > 0.0 or jetc[0] > 0.0)
     ramp_x = dx_end.shape[0] > 1; dx0 = dx.copy(); dx1 = dx_end if ramp_x else dx0
     # the length path is a cubic Hermite through the chunk-edge lengths with the edge rates d(dx)/dt (dxv0, dxv1) as
     # slopes, so the inflow A d(dx)/dt is continuous across chunk edges (a linear path stepped it every chunk: the
@@ -1294,7 +1298,18 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                         # flow (voicing pulses, formant oscillation) the noise was chopped at the glottal rate: heard as
                         # static / "tuning a TV antenna" (user, 2026-11-03 18:26); a voiceless jet is steady
                         uu_ = abs(Ul[b]); Re_ = uu_ / au_ * np.sqrt(4.0 * au_ / np.pi) * RHO / MU
-                        if Re_ > TURB_REC:
+                        if jetc[0] > 0.0 and Re_ > TURB_REC:
+                            vj_ = uu_ / au_
+                            gate_ = np.sqrt(max(0.0, 1.0 - (TURB_REC / Re_) ** 2))
+                            if tmask[b] >= 0.5:
+                                ps_ = jetc[0] * RHO * vj_ * vj_ * (vj_ / C) * nfs[t] * gate_
+                            else:
+                                ps_ = jetc[1] * RHO * vj_ * vj_ * (vj_ / C) ** 2 * nfs[t] * gate_
+                            q_ = 0.5 * RHO * vj_ * vj_
+                            dP += wj_ * max(-q_, min(q_, ps_))
+                        elif jetc[0] > 0.0:
+                            pass
+                        elif Re_ > TURB_REC:
                             # slice 1: Flanagan & Cherry (1969) noise source, p_n ~ (Re^2 - Re_c^2) (as Sondhi & Schroeter
                             # 1987, Birkholz's VocalTractLab): ~U^2 / A, where U^3 A^-2.5 exploded at tiny openings
                             # (crackle at every r and stop release once loud enough for an audible /s/)

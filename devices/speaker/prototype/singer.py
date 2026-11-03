@@ -286,6 +286,16 @@ TURB_K = 0.0         # OFF (2026-11-03 evening, organism principle in CONVENTION
                      # random-noise STAND-IN, not the body's physics (user heard it as static). It stays off until the jet ->
                      # turbulence -> sound step is derived from the body's own state (HANDOFF "Next step"). Last stand-in
                      # value 1.0e-4 (notes below kept as the record of what was tried).
+# Jet source, option B (2026-11-03; physics note research/physics-hiss-burst-2026-11-03.md section 7): turbulence at a jet exit from the
+# body's own jet state. Obstacle jet (dipole, teeth in front: p ~ v^3) p = JET_AD rho v^2 (v/c); free jet (quadrupole: p ~ v^4)
+# p = JET_AQ rho v^2 (v/c)^2, v = Q / A_c of the mean flow. JET_AD, JET_AQ: dimensionless efficiencies, the ONLY calibration constants
+# (one per source class), fitted once on the men's /s/ (obstacle) and /f/ (free) of NUS-48E (M4) and checked on held-out women and the
+# other fricatives (sh, th, z); 0 = off. Set by environment (SPEAKER_JET_AD / SPEAKER_JET_AQ) so gate workers see it. Exponents 3 and 4:
+# published scaling (Shadle's measured ~2.5 for the obstacle, Zhang 2002 confined jet) - not fitted. Re_c = TURB_REC (published, primary
+# not read). The noise is nfs: unit-rms band-passed Gaussian noise, statistical as in the real jet; its band (200 Hz-10 kHz) is a
+# measurement-free structural choice, the spectrum is shaped by the front cavity of the tract itself.
+JET_AD = float(os.environ.get('SPEAKER_JET_AD', '0'))
+JET_AQ = float(os.environ.get('SPEAKER_JET_AQ', '0'))
 TURB_K_LAST = 1.0e-4 # TEMPORARY noise source constant (cgs): Flanagan & Cherry (1969) p_n = K (Re^2 - Re_c^2) at jet exits
                      # (constrictions < KIN_A into a wider section; none at the closure floor), capped at the mean jet's dynamic
                      # pressure; 0 = off. Slice 1 (2026-11-03): set by two measured limits from the VocalSet men's row line:
@@ -485,7 +495,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     # Stage B: frication noise (unit RMS, 2nd-order band-pass 200 Hz - 10 kHz) and the tract junctions that may carry
     # it (inside the tract, above the epilarynx: the laryngeal jet has the glottal aspiration source)
     nfs = None; tmask = None
-    if TURB_K > 0.0 and art is not None:
+    if (TURB_K > 0.0 or JET_AD > 0.0) and art is not None:
         from scipy.signal import butter, lfilter
         w_ = np.random.default_rng(seed + 23).standard_normal(N)
         bz, az = butter(2, [200.0, 10000.0], btype='bandpass', fs=FS); nfs = lfilter(bz, az, w_); nfs /= np.std(nfs)
@@ -692,7 +702,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)),
-                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC)
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=np.array([JET_AD, JET_AQ]))
         if MEM_REC is not None and VEL_MEM:
             MEM_REC.append(MEMREC.copy())
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
