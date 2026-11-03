@@ -1,4 +1,4 @@
-"""Phase G-a.2 / G-a.3 (revised 2026-11-03): the Dresden Vocal Tract Dataset (Fleischer et al. 2020, CC0; data in
+"""Phase G-a.2 / G-a.3 (revised 2026-11-03): the Dresden Vocal Tract Dataset (Birkholz et al. 2020, Sci Data, doi 10.1038/s41597-020-00597-w, CC0; data in
 DVTD_DIR, default /home/claude/data/dvtd, fetched by tools/fetch_phase_data.sh). Subject 1 man, subject 2 woman.
 
 This file: geometry only.

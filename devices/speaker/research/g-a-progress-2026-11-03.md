@@ -38,7 +38,7 @@ before fitting, unchanged).
   person difference. The width limit is the Baer pharynx rule at the reference person's maximal gap.
 
 ## Revision: same-person checks on the Dresden data (user "go" 2026-11-03 12:26; criteria in plan-G "Revision")
-Data: Dresden Vocal Tract Dataset (Fleischer et al. 2020, CC0; paper read: s1 man 39 y phonetician, s2 woman 32 y
+Data: Dresden Vocal Tract Dataset (Birkholz et al. 2020, Sci Data, doi 10.1038/s41597-020-00597-w, CC0; paper read: s1 man 39 y phonetician, s2 woman 32 y
 trained choir singer; printed hard-walled models, nose closed, glottis closed; measured U_lips / U_glottis).
 - `g_dvtd.py`: 3D surface → centre line (fastest path with speed = wall distance², so it stays mid-airway and out of
   the piriform / vallecula pockets; wavefront centroids had wandered into them) → flat cuts every 2.5 mm → areas;
