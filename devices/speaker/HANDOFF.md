@@ -41,7 +41,8 @@ sound. Offline Python / numba prototype only (`devices/speaker/prototype/`).
   the 44.1 kHz wavs run 0.227 % off the audio (44100 / 44000); `m4_consonant_reference.label_scale` fixes it. Use it for
   anything that cuts NUS audio by label times.** Harness: `prototype/spectro_compare.py` (ours vs men per consonant /
   mean spectra / per word), first render: no frication or burst (as expected with noise off), closures much deeper than
-  the men's (t −54 dB vs −30), /s/ keeps voicing (0.86 vs 0.11).
+  the men's (t −54 dB vs −30), /s/ ~42 dB under the vowel (men −13). (An earlier "/s/ keeps voicing 0.86" was a
+  measurement artefact and is retracted: the voiced flag ignores level; the folds do stop at /s/, step-2 note §8.)
 
 ## Structure (`devices/speaker/prototype/`)
 - **Body / physics:** `phys_tract.py` (1D acoustic network: walls, losses, radiation, subglottis, nose + sinuses,
@@ -90,10 +91,18 @@ sound. Offline Python / numba prototype only (`devices/speaker/prototype/`).
    serves only as the real side of the per-word spectrograms (Whisper word times, imprecise for the repeated "row").
    Open from it: the harness has 1–5 tokens per phone (one render of one line), so add more test lines before judging a
    phone by its IQR; GTSinger / NHSS (more singers, other labels) are not used yet.
-2. **The body's physics of the hiss and the burst**, before any code: read the primaries (candidates, not yet read:
-   Stevens 1998 *Acoustic Phonetics*; Shadle's mechanical-model studies of jets and obstacles; Krane's and Sinder's
-   aeroacoustic / vortex-sound work; Narayanan & Alwan's fricative source models) and write down how jet speed, width,
-   distance to the teeth and the pressure behind a closure produce the sound, using only quantities the body already
-   computes (geometry, flow, pressure), including the interactions (shared airflow with voicing, larynx abduction
-   timing, jaw / tongue / lip gestures). If a step cannot be derived yet, say so and leave it out.
+2. **DONE as far as the sources allowed (2026-11-03 evening): `research/physics-hiss-burst-2026-11-03.md`.** Read: Zhang
+   2002, Birkholz 2014, Teixeira 2003, Jesus & Shadle 2002, Massey 1994, Chen 2011, Shadle (IOA), Stromberg (IOA) — through a
+   summarising tool, numbers to be checked against the PDFs. **Abstract only / unread:** Krane 2005, Sinder, Shadle & Oeters
+   1990, Stevens 1998, Narayanan & Alwan 2000 (bot checks / books; the user must attach them). Result: the body already holds
+   the aerodynamics (jet speed v = Q / A_c, pressure behind closures, voicing stopping at /s/) and should already produce the
+   release transient (our stops open at 13–71 cm²/s, median 25, vs ~100 cited for labial / alveolar: hypothesis, not
+   measured); the **turbulent source's absolute level and spectrum cannot be derived from what was read** (published models
+   fit a gain per source type). Read-only probe: `singer.PROBE`, `prototype/probe_consonants.py`.
+   **Open decision for the user (§7 of the note): A, leave the hiss out until a mechanism is derived; B, a statistical jet
+   source whose level, spectrum, place and timing follow the body's jet state, one declared calibration constant per source
+   class, validated on held-out women and other fricatives. Recommendation: B, after reading Krane / Sinder / Narayanan &
+   Alwan / Stevens in full (user attaches them).** Derivable parts to do either way: release opening speed from measured
+   articulatory data; closure voice bar (needs outer-tissue transmission data); a clean transient measure (1 ms envelope,
+   releases located from the audio, not from ±10–20 ms labels).
 3. Only then build it, compare by spectrogram with step 1, run the gate, and let the user listen.

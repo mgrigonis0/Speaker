@@ -67,9 +67,11 @@ Figures: `research/fig/harness_geo_phones.png` (mean spectra), `harness_geo_line
 - **Our closures are much deeper than the men's.** t −54 dB (men −30, IQR −40…−19), d −55 (men −18, IQR −29…−11),
   b −41 (men −26). Real sung stops keep some voice or leak through the closure; ours seal completely. A hypothesis for
   step 2 (what leaks: the glottis, the walls, an incomplete seal), not a finding.
-- **Our /s/ keeps voicing** (voiced share 0.86; men 0.11, IQR 0.06…0.18): the glottis does not abduct enough to stop
-  the voice, so one airflow still drives both voice and (absent) jet. The singers' abduction and our `H_ADD` (0.35,
-  hand-picked) differ: an interaction for step 2, not to be patched alone.
+- ~~Our /s/ keeps voicing (voiced share 0.86 vs men 0.11)~~ — **retracted 2026-11-03 evening.** The voiced flag detects
+  periodicity at any level; our /s/ hold is ~42 dB below the vowel (total −6 dB vs +36), a faint low-frequency residual the
+  flag counted as voiced. The honest comparison is the level (men's /s/ −13 dB re the vowel, ours ~−42 dB). The step-2 probe
+  shows the pressure drop over our glottis collapsing to 0.11 cmH₂O during /s/, i.e. the folds stop as they should
+  (`physics-hiss-burst-2026-11-03.md` §2, §8). With noise off, the voiced share of a consonant is not a valid measure.
 - **Our /m/ is louder than the men's** (+4.1 vs −3.9 dB re the vowel, hf −4 vs −33): one token, check on more.
   n, r are inside the IQR; l is 5 dB high.
 - **Durations:** ours d 0.11 s (men 0.052), dh 0.10 (0.059), m 0.14 (0.093). Our holds are class medians; the men's
@@ -102,5 +104,6 @@ in the baseline).
 The reference now says how loud and how coloured the real thing is (/s/ −13 dB with a 6–8 kHz centroid; /sh/ −10 dB at
 ~4 kHz; t / k hf −22…−26 dB), when voicing stops (voiced share ≤ 0.26 for voiceless fricatives), and how deep real
 closures dip. Any modelled jet or burst must be judged against these curves and the spectrograms, not a single number.
-The three interactions the data point at (leaky closures, abduction that stops voicing, one airflow shared by voice and
-jet) are exactly the organism-principle questions for the reading in step 2.
+The interactions the data point at (leaky closures, voicing that stops when the pressure behind a constriction rises, one
+airflow shared by voice and jet) are the organism-principle questions for step 2; its result is in
+`physics-hiss-burst-2026-11-03.md`.

@@ -299,6 +299,8 @@ WALL_RAD = 0.0    # slice 1: wall radiation (phys_glottis wrad) OFF: radiating t
                   # vowels 4 dB darker and raised snap 4.4 -> 16.8 (subglottal closure pulses). Real wall radiation passes
                   # thick tissue (neck, cheeks, chest): needs measured skin-vibration data before it is used (to research)
 A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
+PROBE = None      # diagnostics only (step 2 physics, 2026-11-03): set to a list and every chunk appends a copy of the network
+                  # state (section pressures, boundary flows, mean branch flows, areas, glottis); None = off, no effect on audio
 
 
 def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspiration=True, loudness=True, compensate=True,
@@ -671,6 +673,11 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD)
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         ugm[i] = float(np.mean(o[1])); tal[i] = ta_now
+        if PROBE is not None:
+            PROBE.append(dict(i=i, P=st[0].copy(), U=st[1].copy(), ulp=ulp.copy(), A=arr['A'].copy(), dx=arr['dx'].copy(),
+                              bl=arr['bl'].copy(), br=arr['br'].copy(), bt=arr['bt'].copy(), gb=int(keys['glottis_b']),
+                              tract=list(keys['tract']), ug=float(np.mean(o[1])), ag=float(np.mean(o[2])),
+                              ps=float(np.mean(o[3]))))
         w0 = max(0, s0 + CH - int(0.04 * FS))
         heard[i] = f0_of(ug_hist[w0:s0 + CH])
         lev[i] = 20 * np.log10(np.sqrt(np.mean(out[w0:s0 + CH] ** 2)) + 1e-12)
