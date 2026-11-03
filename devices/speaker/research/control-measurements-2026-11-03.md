@@ -49,6 +49,23 @@ Other measured control:
 - **r targets (acoustic):** F3 falls ~730 Hz to ~1640 Hz (women ~2160), F2 ~1015 Hz (women ~1270), level dips ~6 dB
   (women ~2.5 dB).
 
+## Mainka et al. 2015, full text (read 2026-11-03, PMC4505946)
+13 male singing students, 3 T MRI (52 sagittal slices × 1.5 mm, in-plane 1.3 mm), 5 German vowels, speech-like vs
+singing. Reference plane = top of the arytenoid closure; epilaryngeal area 1.7 mm below it, hypopharyngeal area 10 mm
+above it (≈ upper piriform sinuses).
+| Measure | Change in singing | p |
+|---|---|---|
+| larynx height | −8 mm (one tenor: +12 mm) | < .01 |
+| epilaryngeal area / volume | +12.1 % / +7.2 % | n.s. |
+| hypopharyngeal area / volume | +21.9 % / +16.8 % | .001 / < .01 |
+| epilarynx / hypopharynx area ratio | 0.29 → 0.26 | .05 |
+| same, volume ratio | 0.27 → 0.24 | .01 |
+| Hammarberg index (low peak − 2–5 kHz peak) | −4.5 dB on average (range −17.6…+4.1 per singer) | — |
+Vowel affects every measure; the vowel × phonation interaction is not significant (the technique change is the same
+across vowels). Absolute sizes are in the paper's S1 Table / the raw MRI (Zenodo 4954817), not in the text.
+**For the model:** technique = larynx −0.8 cm, hypopharynx ×1.22, epilarynx kept (its ratio to the hypopharynx falls
+by ~10 %). Our fit (−1.2 cm, ×1.45) exceeds the measured change; Phase G uses the measured one.
+
 ## Our singer measured the same way (`renders/m3_row_ours.json`, `renders/sb_b_row.mp3`)
 | | Singers (men) | Ours |
 |---|---|---|
@@ -66,8 +83,7 @@ consonants sit after the note change instead of carrying it. These are control a
 Phase G is built to fix.
 
 ## Not done / open
-- Mainka tables (absolute epilarynx / hypopharynx sizes per vowel): the paper page needs the user's OK to fetch; raw MRI
-  is reachable (CC0, 52 × 127 × 146 voxel stacks) but needs airway segmentation.
+- Mainka absolute sizes per vowel: in S1 Table (not fetched) or the raw MRI (reachable, CC0, needs airway segmentation).
 - Stop bursts, frication levels and spectra in the row lines; VV and velum timing.
 - Dresden measured-tract dataset and USC 75-speaker anatomy: figshare files are served from
   `s3-eu-west-1.amazonaws.com` (blocked; links expire in 10 s). Needed in Phase G, not M.
