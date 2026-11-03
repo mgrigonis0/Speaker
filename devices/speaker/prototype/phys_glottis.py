@@ -1054,8 +1054,13 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
                        P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
                        dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1), dx_end=np.zeros(1),
-                       dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0):
-    """wrad (slice 1, 2026-11-03): wall radiation. The yielding walls move tissue whose outer skin (neck, cheeks,
+                       dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0,
+                       mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2))):
+    """mem (velum, 2026-11-03): optional membranes joining two sections, rows [section a, section b, L, R, C] (cgs, volume-velocity
+    form: L dyn s^2/cm^5, R dyn s/cm^5, C cm^5/dyn); state memst = [U_0..U_k-1, Q_0..Q_k-1] (flow, displaced volume), left updated.
+    The element is a mass-spring-damper whose own volume flow U = A v moves air from a to b (Dang et al. 2016: the velum as a
+    drum head: tissue vibration carries the voice bar into the nose). No row = no membrane (identical to before).
+    wrad (slice 1, 2026-11-03): wall radiation. The yielding walls move tissue whose outer skin (neck, cheeks,
     chest) moves the outside air by the same volume at low frequencies, so their volume velocity radiates like the
     lips' (far field ~ dU/dt, summed). 1 = that physics, 0 = off (the S1 network had no wall radiation: a closed tract
     was silent, where a real voiced closure keeps a low "voice bar").
@@ -1121,6 +1126,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     hp0 = 4 * nb                                     # pressure band states start here
     ah0 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[0] * dt); ah1 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[1] * dt)
     ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt); ah3 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[3] * dt)
+    nm = mem.shape[0] if mem.shape[1] == 5 and mem[0, 2] > 0.0 else 0
     for t in range(n):
         if moving:
             fr = (t + 1.0) / n
@@ -1301,6 +1307,13 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
+        for k in range(nm):
+            ma = int(mem[k, 0]); mb = int(mem[k, 1]); mL = mem[k, 2]; mR = mem[k, 3]; mC = mem[k, 4]
+            dPm = P[ma] - P[mb] - memst[nm + k] / mC
+            memst[k] = (memst[k] * (mL / dt - mR / 2.0) + dPm) / (mL / dt + mR / 2.0)
+            memst[nm + k] += dt * memst[k]
+        if nm > 0 and memrec.shape[0] == n:                  # optional record: pressure each side of membrane 0 (validation)
+            memrec[t, 0] = P[int(mem[0, 0])]; memrec[t, 1] = P[int(mem[0, 1])]
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step
         if tri >= 5.0:
             y[:] = _lc_step(y, P[gsub], P[gsup], pr, Ae, colk, dyn, dt)
@@ -1373,6 +1386,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 if wrad > 0.0:
                     out[t] += wrad * (Uw[s] - uw_old) / dt
         net = -Uw.copy()
+        for k in range(nm):
+            net[int(mem[k, 0])] -= memst[k]; net[int(mem[k, 1])] += memst[k]
         if moving:
             net -= dVdt
         for b in range(nb):

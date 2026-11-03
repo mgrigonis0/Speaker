@@ -299,6 +299,26 @@ WALL_RAD = 0.0    # slice 1: wall radiation (phys_glottis wrad) OFF: radiating t
                   # vowels 4 dB darker and raised snap 4.4 -> 16.8 (subglottal closure pulses). Real wall radiation passes
                   # thick tissue (neck, cheeks, chest): needs measured skin-vibration data before it is used (to research)
 A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
+# Velum as a vibrating membrane (2026-11-03; Dang, Wei, Honda & Nakai 2016, JASA 139:441, "A study on transvelar coupling for
+# non-nasalized sounds": the nostril-radiated sound of a voice bar goes through velar VIBRATION, the velum a two-layer drum head).
+# All numbers PUBLISHED (read in the paper, Sec. IV A and Table I / II; three men, MRI): velar area A = 8.77 cm^2 (mean of Table I),
+# thickness 0.634 cm, density 1.06 g/cm^3 (Birch & Srodon 2009) -> total mass 5.894 g (two layers of 2.95 g); stiffness per layer
+# Km = E' Ac / L = 2.38e4 dyn/cm (E' = 25370 dyn/cm^2, Birch & Srodon 2009, Cheng et al. 2011; Table II); damping per layer
+# Rm = 61.96 dyn s/cm (from E'' = 9070 dyn/cm^2 and relaxation time 0.01145 s, Kim et al. 1999; Table II). Our simplification (declared):
+# the two layers move together (their coupling Km0, Rm0 was fitted by the authors and not given in mechanical form), i.e. one mass
+# 5.894 g on springs 2 Km and dampers 2 Rm; in volume-velocity form L = M / A^2, R = R_m / A^2, C = A^2 / K. NOT used: the authors'
+# fitted electrical Table III (its La is printed 10x off m/A, its Ca0 exponent contradicts the text). Male only (no sex scaling yet).
+VEL_MEM = False
+MEM_REC = None    # diagnostics: a list -> one (CH, 2) array per chunk of the pressure on each side of the membrane
+VEL_A, VEL_M, VEL_K, VEL_R = 8.77, 5.894, 2 * 2.38e4, 2 * 61.96
+
+
+def velum_membrane():
+    """rows [section a, section b, L, R, C] joining the velum section (oral side) to the first nasal section"""
+    t = keys['tract']; va = int(t[int(G.PT._VEL * (len(t) - 1))]); vb = int(keys['nasal'][0])
+    return np.array([[va, vb, VEL_M / VEL_A ** 2, VEL_R / VEL_A ** 2, VEL_A ** 2 / VEL_K]])
+
+
 PROBE = None      # diagnostics only (step 2 physics, 2026-11-03): set to a list and every chunk appends a copy of the network
                   # state (section pressures, boundary flows, mean branch flows, areas, glottis); None = off, no effect on audio
 
@@ -456,6 +476,8 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     else:
         ratio = {m: np.ones(nC) for m in ('CT', 'TA', 'LCA')}
     st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(2 * G.NSLICE * (G.NV + 1)), np.zeros(2)]
+    MEM = velum_membrane() if VEL_MEM else np.zeros((1, 5)); MEMST = np.zeros(2 * MEM.shape[0] if VEL_MEM else 1)
+    MEMREC = np.zeros((CH, 2)) if (VEL_MEM and MEM_REC is not None) else np.zeros((1, 2))
     ulp = np.zeros(NB)                       # slow (mean) branch flows for the steady-flow friction
     hfs = np.zeros(4 * NB + 4 * NS)          # band states of the sqrt(f) wall losses
     out = np.zeros(N); ug_hist = np.zeros(N)
@@ -670,7 +692,9 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)),
-                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD)
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC)
+        if MEM_REC is not None and VEL_MEM:
+            MEM_REC.append(MEMREC.copy())
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]
         ugm[i] = float(np.mean(o[1])); tal[i] = ta_now
         if PROBE is not None:
