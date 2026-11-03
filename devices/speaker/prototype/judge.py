@@ -66,6 +66,8 @@ if __name__ == '__main__':
         import score as SC; builder = SC.build
     wav, cents, art = render(tag, builder)
     a, b = measure(wav)
+    fig = os.path.join(M.FIG, 'm3_row_m0.png')
+    if os.path.exists(fig): os.replace(fig, os.path.join(M.FIG, 'judge_%s_tracks.png' % tag))
     c = criteria(a, b)
     out = dict(tag=tag, cents=cents, r=a['r'], ow=a['ow'], timing=b, criteria=c)
     json.dump(out, open(os.path.join(REN, 'judge_%s.json' % tag), 'w'), indent=1)

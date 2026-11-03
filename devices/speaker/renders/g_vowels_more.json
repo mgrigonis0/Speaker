@@ -66,5 +66,39 @@
   "pass_F1F2_5pct": false,
   "length": 19.05,
   "source": "MRI x cardinal ratios"
+ },
+ "ae": {
+  "x": [
+   4.813,
+   1.654,
+   1.204,
+   7.118,
+   3.944,
+   6.439,
+   2.302,
+   2.0,
+   0.0
+  ],
+  "F": [
+   705,
+   1427,
+   2347,
+   3402
+  ],
+  "target": [
+   737.0,
+   1542.0,
+   2441.0,
+   3887.0
+  ],
+  "err_pct": [
+   -4.3,
+   -7.5,
+   -3.9,
+   -12.5
+  ],
+  "pass_F1F2_5pct": false,
+  "length": 17.35,
+  "source": "MRI x cardinal ratios"
  }
 }
