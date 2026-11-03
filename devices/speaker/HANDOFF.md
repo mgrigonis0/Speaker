@@ -24,13 +24,15 @@ sound. Offline Python / numba prototype only (`devices/speaker/prototype/`).
   **its aim is not met**: the user hears no clear words; the word judge (Whisper, no lyric hint) gives the 9 VocalSet
   men 1.00 and us 0.00. User: the new body is "definitely better and more understandable than the old one"; weak words:
   r in "row", t in "boat", dʒ / t in "gently", s t r / m in "stream".
-- **Measured against the singers:** /r/ F3 1559 Hz (singers 1503–1709), /j/ F2 1705 (1575–1817), "b" timing −0.04 s
-  (−0.045 … −0.01), /oʊ/ F2 −3 % (in range), F1 −0.7 % (needs ≤ −2.75); r whole movement 0.20 s (0.22–0.38); vowels
+- **Measured against the singers** (`renders/judge_geo.json`, noise off): /r/ F3 1560 Hz (singers 1503–1709), /j/ F2
+  1705 (1575–1817), "b" timing −0.04 s (−0.045 … −0.01), /oʊ/ F2 −4.4 % (in range), F1 −1.2 % (needs ≤ −2.75); r whole
+  movement 0.21 s (0.22–0.38), entry 0.107 (≥ 0.11); vowels
   5–9 dB too dark at 1.5–4 kHz (part effort 5.7 vs the singers, part the ring); short notes slip in pitch ("your" +59,
   "the" −44 cents).
 - **Consonant noise is OFF** (`singer.TURB_K = 0`, = the version the user called the cleaner base, "5a"). It was a
   random-noise **stand-in** (not the body's physics) and was heard as static ("tuning a TV antenna"). See Next step.
-- **Gate** (`prototype/gate.py`, baseline = the old singer through the same checks): 19 / 34 pass, 8 regressed (/o/ F4
+- **Gate** (`prototype/gate.py`, baseline = the old singer through the same checks; last run with the stand-in noise
+  on, rerun it first): 19 / 34 pass, 8 regressed (/o/ F4
   +18 %, PH 5.7 / 10 pitch, PH 10 "ey" clicks, VC buzz at a vowel change, lyric pitch; whole-phrase snap counts
   fricative noise); LT fails to run (also in the baseline).
 
