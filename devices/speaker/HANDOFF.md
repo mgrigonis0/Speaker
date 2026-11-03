@@ -105,4 +105,10 @@ sound. Offline Python / numba prototype only (`devices/speaker/prototype/`).
    Alwan / Stevens in full (user attaches them).** Derivable parts to do either way: release opening speed from measured
    articulatory data; closure voice bar (needs outer-tissue transmission data); a clean transient measure (1 ms envelope,
    releases located from the audio, not from ±10–20 ms labels).
+   **Option A done (2026-11-03 night), user said "go": `research/m5-release-voicebar-2026-11-03.md`.** Release found from the
+   audio (the NUS labels do not place the burst): real men t rise 9 ms [1–19], level −8.9 dB re vowel; ours (boat t, 1 token)
+   rise 19 ms (inside IQR), level ~12–16 dB low. So **no timing change** (the "4× too slow" hypothesis is not supported);
+   the level gap is the turbulent part, undecided (A / B). No tissue-transmission data exist in what was found; lead: Dang
+   et al. 2016 (JASA 139) nostril-radiated voice bar + compliant velum; our oral-stop velum port is exactly 0 (candidate,
+   not built). **Open for the user: B or not; velum leak / compliant velum for the closure voice bar (read Dang 2016 fully).**
 3. Only then build it, compare by spectrogram with step 1, run the gate, and let the user listen.
