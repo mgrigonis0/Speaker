@@ -79,3 +79,21 @@ singing): the laryngeal-wall path has no data yet. Published velum model, Table 
 area 8.77 cm2 (S1; S2 8.20, S3 9.33), thickness 0.634 cm; Table III Ca 4.15e-4, Ra 8.96, Ca' 4.78e5 (exponent looks like a typo
 for e-4), Ra' 0.90. The text gives Km in different units from Table II. Measured attenuation through the velum ~20 dB below
 1 kHz, just over 30 dB near 2.5 kHz. Check all numbers against the PDF before use. Not built; needs the user's go.
+
+## 8. Why the velum is NOT built yet (conventions check, 2026-11-03 22:10)
+User: "yes, if it is not against our conventions". Checked: building needs every number declared at birth (published = read).
+A second pass over Dang 2016 (still through a summariser: the shell cannot reach the JAIST host, 403) shows the published
+numbers cannot be declared honestly yet:
+- **Table II is internally inconsistent:** La printed 3.43e-2, but the paper's own definition L'a = m/A gives 0.336 (10x off);
+  m/A^2 = 0.038 is close to 3.43e-2, so the label or the formula is wrong; Km is dyn/cm in the table, dyn/cm^2 in the text; the
+  acoustic units (dyn s^2/cm^3, cm^3/dyn) are not the network's (cm^5). A 10x error in the velum mass is the whole result.
+- **La, Ca, Ra, Ca', Ra' (Table III) are fitted values** (Ra to the /i/ oral-nasal difference below 1 kHz, Ca' and Ra' to the
+  2.5 kHz peak, then refined against three subjects' recordings by analysis-by-synthesis): calibration constants of that
+  paper, fitted on three subjects, not measured material properties. Using them is convention class (c) only if validated on
+  data they were not fitted to.
+- **Topology not confirmed:** a T-shaped RLC in a transmission line, series vs shunt placement unclear from the text; our
+  network has no element joining two sections through a mass-spring-damper (a new element type in both `phys_tract.simulate`
+  and `phys_glottis.simulate_bcm_chunk`).
+Needed before building: the PDF itself (open access, JAIST `dspace02.jaist.ac.jp/dspace/bitstream/10119/13706/4/22290.pdf`,
+the user downloads and attaches it): Eqs. 1-3, Tables I-III, Fig. 2 / the circuit figure. Then: declare the numbers, add the
+element, check the closure level against the M4 b / d / g reference (-18...-27 dB) by spectrogram, run the gate.
