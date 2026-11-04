@@ -92,7 +92,7 @@
   },
   {
    "name": "AR cardinal vowels vs VocalSet singers, worst |F1-F4 error| (%)",
-   "value": 9.425287356321842,
+   "value": 9.064039408866996,
    "lo": 0,
    "hi": 10,
    "ok": true,
@@ -110,7 +110,7 @@
   },
   {
    "name": "AR /r/ F3 in the lyric, worst (Hz)",
-   "value": 1630.0,
+   "value": 1628.0,
    "lo": 1300,
    "hi": 1800,
    "ok": true,
@@ -272,7 +272,7 @@
   },
   {
    "name": "AR lyric 5.7 max |cents|",
-   "value": 14.609495173916107,
+   "value": 13.60752792668977,
    "lo": 0,
    "hi": 15,
    "ok": true,
@@ -281,7 +281,7 @@
   },
   {
    "name": "AR lyric 5.7 click events",
-   "value": 89,
+   "value": 45,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -290,7 +290,7 @@
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
-   "value": 11.400716356574348,
+   "value": 9.338840472516223,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -307,5 +307,5 @@
    "baseline": NaN
   }
  ],
- "when": "2026-11-04 03:15"
+ "when": "2026-11-04 03:55"
 }

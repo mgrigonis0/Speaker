@@ -21,3 +21,25 @@ The /t/ closure is made by the **jaw and the whole tongue rising together**; the
   vowels is a ~5 cm jump. No jaw: the tongue alone travels what jaw + tongue share in a real mouth.
 - Reading: the "organs spasming" the user hears is, literally, articulators moving ~10x faster and up to ~4x further
   than tissue does. Not fixed yet.
+
+## M11 — measured kinematics and the change built (2026-11-04, `prototype/m11_rtmri_kinematics.py`, `renders/m11_rtmri_kinematics.json`)
+Method: surface edge along fixed image columns (mid-oral, back, lips) per subject, half-way intensity threshold, sub-pixel,
+3-frame smoothing, jumps > 0.5 cm / frame masked (conventions, measurement only). 3 men (sub004 / 006 / 009), vcv1-3.
+- All movements: amplitude median 1.0-2.3 cm, peak speed median 9-24 cm/s (p75 up to ~58), 10-90 % time 0.1-0.4 s.
+- Into / out of a full constriction (gap < 0.3 cm): closing 1.6 cm, **96 ms 10-90 %** [48-447], 23 cm/s [11-45];
+  opening 1.7 cm, **120 ms** [48-312], 19 cm/s [12-44]. Read speech, not singing (declared).
+Built in `score.py` (`SPEAKER_KIN`, default ON):
+- gesture times = measured / 0.507 (min-jerk 10-90 fraction): 0.189 s closing, 0.237 s opening, glides included
+  (replaces hand-picked CV_TRANS 0.035 / GLIDE_TR 0.04 as gesture times);
+- in a cluster a gesture starts no earlier than the previous consonant's hold end (floor CV_TRANS), so s keeps its groove
+  before t;
+- overlays in a fixed order (closures last, then onset time) instead of weakest-first (that order flip jumped the tip
+  186 cm/s at t -> r); lip aperture: the narrowest request wins;
+- contact anchored on the singers' closure times: the gesture share at which the closure first closes is found by
+  bisection on the geometry, and the paths are shifted so contact = t_on and release = t_off (no new number;
+  `A_CONTACT` = the network's closed area 0.01 cm^2).
+Result: tip peak 240 -> 42 cm/s (p95 30), all closures close inside the score spans; row line HF impulses 8 -> 7;
+gate 23 / 11 / 6 unchanged in count, **lyric clicks 89 -> 45, lyric snap 11.4 -> 9.3, lyric pitch 14.6 -> 13.6 cents,
+vowel worst error 9.4 -> 9.1 %**. Harness "dur" now reads the longer transitions (the measure takes our token window from
+the score): not comparable with before. Not yet listened to. Still no jaw; vowel tip rests unchanged (the Ruthven-posture
+conditional mean keeps /a/ tip low too, so the rest position is not the fit's fault alone).

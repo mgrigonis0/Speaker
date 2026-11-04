@@ -38,6 +38,14 @@ GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t
 REL_FAST = os.environ.get('SPEAKER_REL', '1') == '1'
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
 VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
+# M11 (2026-11-04): consonant gesture times MEASURED on rtMRI (USC 75-speaker, 3 men, all VCV lists, surface of tongue /
+# lips at fixed columns): movements into a full constriction take 96 ms 10-90 % [48-447] (closing), 120 ms [48-312]
+# (opening), peak speed 23 / 19 cm/s. A minimum-jerk path covers 10-90 % in 0.507 of its time, so the whole gesture is
+# 0.096 / 0.507 = 0.189 s closing, 0.120 / 0.507 = 0.237 s opening (was CV_TRANS 0.035 s both ways, hand-picked).
+# Read speech, not singing (declared). SPEAKER_KIN=0 restores CV_TRANS.
+KIN_MRI = os.environ.get('SPEAKER_KIN', '1') == '1'
+KIN_CLOSE, KIN_OPEN = 0.096 / 0.507, 0.120 / 0.507
+A_CONTACT = 0.01   # cm^2: the network's closed area (phys A_CLOSED), used to find the moment of contact
 VV_TRANS = AR.VV_TRANS
 TAIL = AR.TAIL
 H_ADD = AR.H_ADD
@@ -90,7 +98,11 @@ def kind(ph, coda=False):
 
 def trans(ph):
     if ph == 'R': return TRANS['r']
+    if KIN_MRI:                       # measured movement times for every constriction gesture, glides included
+        return (KIN_CLOSE, KIN_OPEN)
     if ph in ('W', 'Y'): return (GLIDE_TR, GLIDE_TR)
+    if False:
+        return (KIN_CLOSE, KIN_OPEN)
     return (CV_TRANS, CV_TRANS)
 
 
@@ -196,13 +208,40 @@ def build(sylls, cps, n_grid=None, P0=5.7):
     vp = np.zeros(nchunk); addu = np.ones(nchunk); busy = np.zeros(nchunk); son = []
     final = Tend - TAIL - 1e-6
     stops = []; nas = []
+    ov_key = []
     overlays = []                         # (envelope, consonant): applied per chunk weakest first, so the consonant
                                           # nearest its full target wins an overlap (the r entry of "stream" had
                                           # overwritten s and t when applied last)
+    prev_off = -1.0
     for k, ph, t_on, t_off in sorted(ev, key=lambda e: e[2]):
         tin, tout = trans(ph)
+        if KIN_MRI and k != 'h' and t_on - prev_off < tin:
+            # M11: in a consonant cluster the next gesture starts from where the previous one holds (s -> t of "stream"):
+            # it may not begin before the previous consonant's hold ends, so each reaches its own target (floor CV_TRANS)
+            tin = max(CV_TRANS, t_on - prev_off)
+        if k != 'h':
+            prev_off = max(prev_off, t_off)
         rise = _mj(tt, t_on - tin, t_on)
         fall = 1 - _mj(tt, t_off, t_off + tout) if t_off < final else np.ones_like(tt)
+        if KIN_MRI and k in ('stop', 'nasal'):
+            # M11: the consonant targets lie beyond the wall (a virtual target), so contact comes before the gesture ends:
+            # with the slower measured gestures the closure began ~50 ms before the score's closure time. Anchor the
+            # CONTACT, not the end of the movement, on the singers' measured closure [t_on, t_off]: e_c = the gesture
+            # share at which the closure first closes (geometry, bisection), and the paths are shifted so that
+            # rise(t_on) = fall(t_off) = e_c. No new number (closed = A_CLOSED of the network).
+            ic = min(int(t_on * cps), nchunk - 1); xc = x[ic].copy(); tg = GC.target(PH[ph], xc)
+            lo_, hi_ = 0.0, 1.0
+            if frame_areas(tg, 40)[0].min() <= A_CONTACT:
+                for _ in range(12):
+                    m_ = 0.5 * (lo_ + hi_)
+                    if frame_areas(xc + (tg - xc) * m_, 40)[0].min() <= A_CONTACT: hi_ = m_
+                    else: lo_ = m_
+                ec = hi_
+                ss = np.linspace(0, 1, 2001); mj_ = SV.minjerk(ss)
+                tau_c = ss[np.searchsorted(mj_, ec)]; tau_o = ss[np.searchsorted(mj_, 1.0 - ec)]
+                rise = _mj(tt, t_on - tin * tau_c, t_on - tin * tau_c + tin)
+                if t_off < final:
+                    fall = 1 - _mj(tt, t_off - tout * tau_o, t_off - tout * tau_o + tout)
         env = np.minimum(rise, fall)
         if GLOT_TIMING and k == 'stop' and ph in AR.VOICELESS:
             tp = max(t_on + 0.005, t_off - GL_PEAK)
@@ -214,7 +253,7 @@ def build(sylls, cps, n_grid=None, P0=5.7):
             if k == 'h': continue
         if k in ('nasal', 'liquid', 'glide'):
             son.append((ph, k, env.copy()))
-        overlays.append((env, PH[ph]))
+        overlays.append((env, PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on))
         busy = np.maximum(busy, env)
         if k == 'nasal':
             anp = SV.CONS[PH[ph]][7]
@@ -225,6 +264,18 @@ def build(sylls, cps, n_grid=None, P0=5.7):
             stops.append((ph, t_on, t_off, env.copy(), rise))
     for i in range(nchunk):
         act = sorted(((e[i], c) for e, c in overlays if e[i] > 1e-4), key=lambda z: z[0])
+        if KIN_MRI:
+            # M11: gestures are laid on in a FIXED order per chunk - first by class (closures last: a stop or nasal is a
+            # contact the tongue / lips hold against the others), then by onset time - instead of weakest-first, which
+            # jumped the tongue between targets in one chunk where two envelopes crossed (t -> r of "stream": 186 cm/s).
+            # A fixed order keeps the path continuous; the closure wins its hold (contact), later gestures take over
+            # from earlier ones as they rise.
+            for j in sorted(range(len(overlays)), key=lambda j: ov_key[j]):
+                e = overlays[j][0][i]; c = overlays[j][1]
+                if e > 1e-4:
+                    tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
+                    x[i] = x[i] + (tgt - x[i]) * e
+            continue
         for e, c in act:
             tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
             x[i] = x[i] + (tgt - x[i]) * e
