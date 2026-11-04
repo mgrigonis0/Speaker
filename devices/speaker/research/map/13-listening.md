@@ -25,4 +25,5 @@ listening note goes here, dated, with the render, the verdict in the user's word
 
 ## Pending
 - No render has been heard with the seal (M14) — its numbers failed before listening.
-- Word judge (machine) last run 2026-11-03 (singers 1.00, ours 0): the user's ear is the only current word measure.
+- Word judge (machine) last run 2026-11-04 (K0.1 / M16, `m16-k01-vtl-edges-2026-11-04.md`): singers 1.00, ours 0.33,
+  VocalTractLab 0.22 (2026-11-03: ours 0). Stage K target K-a: ≥ 0.8 × the singers.

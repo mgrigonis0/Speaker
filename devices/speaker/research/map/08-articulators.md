@@ -12,10 +12,10 @@
 |---|---|---|---|
 | Ruthven et al. 2023 rt-MRI masks (5 adults, 392 hand-labelled frames) | walls + tongue outlines; geometric tongue fits 94 % of frames within 2 mm | `/home/claude/data/ruthven`, `g_anatomy.py`, `g_tongue.py` | verified (measured) |
 | Area rules (Baer et al. 1991) | pharynx 0.865 S^1.81, mouth 1.27 S^1.40, lips 2.0 h^1.97 | `g_tract.py` | verified (published) |
-| USC 75-speaker rtMRI (3 men, VCV) | kinematics (see 01) | `/home/claude/data/usc75`, `renders/m11_rtmri_kinematics.json` | verified (positions not yet measured) |
+| USC 75-speaker rtMRI (2D VCV; M11 3 men, M17 34 men) | kinematics (see 01); jaw share of /t d/ closing (M17 first pass) | `/home/claude/data/usc75`, `renders/m11_rtmri_kinematics.json`, `renders/m17_*.json` | verified (M11); M17 patch tracking plausible, not validated; line measures invalid |
+| Story, Vorperian et al. 2018 (age / sex scaling) | female landmarks, four segments warped | `sources-read-2026-11-04.md` §2 | verified (read 11-04, Arizona copy) |
 | VocalSet singers' vowel targets (men; women lowest notes) | F1-F4 | `sv_vowel_targets*.json` | verified |
 | Story 1996/1998/2008 area functions | shape checks | `story_q*.json`, G-a.2 | verified |
-| Story, Vorperian et al. 2018 (age / sex scaling) | region-by-region warping | — | checked, not read (PMC bot check) |
 
 ## Our model
 - `g_tongue.py` (body circle, root, jointed blade + tip), `g_tract.py` (outline → nearest gap → area; lip tube), vowel
@@ -42,8 +42,9 @@
 - Driven by 01; makes the areas for 06 / 09 / 11; length changes with 05 (larynx) and lip protrusion.
 
 ## Open questions
-- Female / child / older bodies: region-by-region scaling (Story, Vorperian 2018) not read (PMC bot check) — G-a.3 fails.
-- Jaw: positions and speeds from the USC rtMRI (data in hand, not measured); tongue rests per vowel from rtMRI.
+- Female / child / older bodies: region-by-region scaling (Story, Vorperian 2018, read 11-04) not built — G-a.3 fails.
+- Jaw: positions and speeds per vowel and consonant from the USC rtMRI (M17 first pass: share of /t d/ only, not
+  validated); tongue rests per vowel from rtMRI.
 - /l/ side channels; sublingual and interdental side cavities.
 
 ## Full history (from `engine-architecture.md`, read in full 2026-11-04)

@@ -136,6 +136,9 @@ measured here.
   Traser 2014 for the supine bias; velum closure force has no open substitute → rtMRI measurement.
 - 2026-11-04: **Stage K plan drafted** (`plan-stage-k-2026-11-04.md`): K0 measure (VocalTractLab edges first, jaw, expansion,
   velum, /l/ 3D, contexts, front cavity 3D) → K1 shape → K2 air → K3 sources → K4 > 5 kHz decision; criteria K-a…K-k.
+- 2026-11-05 (stale-entry pass at the start of K0 continued): word judge 11-04 (ours 0.33) in 12 / 13; VocalTractLab
+  marked "not a yardstick" in 12; USC holdings and M17 status in 08 / 12; Story & Vorperian marked read in 08; Stage K
+  plan decisions marked answered.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can

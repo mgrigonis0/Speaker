@@ -8,20 +8,23 @@
 | GTSinger English labels | durations | `/home/claude/data/gts` | partial (fetch broke mid-way 2026-11-04) | `fetch_phase_data.sh` step 3 |
 | Ruthven rt-MRI masks | anatomy, tongue | `/home/claude/data/ruthven` | yes | step 4 |
 | Whisper small.en | word judge | `/home/claude/data/whisper` | yes | step 7 |
-| **USC 75-speaker rtMRI (3 men)** | kinematics; jaw / tongue positions (not yet measured) | `/home/claude/data/usc75` | **no** | `tools/fetch_usc75.py` |
+| **USC 75-speaker rtMRI** (2D video all 75; 3D volumes 35 men / 40 women) | kinematics (M11, 3 men); jaw / velum / larynx in stop holds (M17, 34 men, first pass) | `/home/claude/data/usc75` | no (re-fetch each session; see "USC 75 holdings" below) | `tools/fetch_usc75.py`; video figshare 26416990; 3D 26420580 |
 | **Mainka raw MRI** | technique | `/home/claude/data/mainka` | **no (empty)** | step 5 |
 | **Dresden Vocal Tract Dataset** | area → sound | `/home/claude/data/dvtd` | **no** | step 6 |
-| VocalTractLab library | yardstick | `/home/claude/ref/vtl/lib` | yes (built this session) | `tools/vtl/README.md` |
+| VocalTractLab library | read-only reference for published methods (not a yardstick since 2026-11-04 22:53) | `/home/claude/ref/vtl/lib` | built 11-04 (re-build each session) | `tools/vtl/README.md` |
 
 ## Yardstick
-- VocalTractLab (GPL, read / run only): `tools/vtl/README.md`; full line `tools/vtl/row_full.seg` →
-  `renders/vtl_row_full.mp3`; clicks 0; releases inside singers.
+- **Real singers only** (user 2026-11-04 22:53). VocalTractLab is **not** a yardstick any more: K0.1 / M16 measured it
+  spikier than ours (17 / 34 edges over the singers' p90 vs ours 9 / 26), words 0.22 vs ours 0.33, and its clean
+  10-20 kHz is a 12 kHz output filter. Kept (GPL, read / run only, `tools/vtl/README.md`) to see how a published
+  method was implemented. (The earlier note "clicks 0; releases inside singers" came from `click_count.py`, which one big
+  spike can fool; superseded by M16.)
 
 ## Tools
 | Tool | Measures |
 |---|---|
 | `gate.py` (+ `gate_baseline.json`) | 34 regression checks (vowels, pitch, clicks, snap, bands …) |
-| `judge.py`, `judge_words.py` | per-note pitch / snap; Whisper word recognition (last run 2026-11-03: singers 1.00, ours 0) |
+| `judge.py`, `judge_words.py` | per-note pitch / snap; Whisper word recognition (last run 2026-11-04, M16: singers 1.00, ours 0.33, VocalTractLab 0.22) |
 | `spectro_compare.py` | ours vs singers per consonant + spectrograms |
 | `m14_contact_check.py` | contact flow, pressure behind, release shape (any wav with `--wav`) |
 | `m15_release_hf.py` | release 10-20 kHz vs 2-10 kHz |

@@ -110,12 +110,12 @@ gate, measure, map, commit.
 
 ## Results so far
 - K0.1 done (`m16-k01-vtl-edges-2026-11-04.md`): VocalTractLab is not softer (17 / 34 edges over the singers' p90 vs ours 9 / 26) and words 0.22 vs ours
-  0.33; its HF cleanliness is a 12 kHz output filter → K4 option 0 dropped; **K-a threshold to be re-set by the user**.
+  0.33; its HF cleanliness is a 12 kHz output filter → K4 option 0 dropped; K-a threshold re-set by the user (22:53): ≥ 0.8 × singers.
 - K0.2-K0.4 first pass (`m17-rtmri-body-2026-11-04.md`): velum still under pressure (0.2 mm); jaw ~40 % of /t d/ after /a/; larynx / tongue root ≤ 1 mm;
   line measures invalid → edge-based pass next session.
 
 ## Decisions for the user
-1. Approve the stage and its criteria ("go").
-2. K-a threshold: "≥ VocalTractLab" — or aim higher (e.g. ≥ 0.8 of the singers)?
+1. ~~Approve the stage and its criteria~~ — approved ("go", 2026-11-04 22:46).
+2. ~~K-a threshold~~ — decided (user 22:53): ≥ 0.8 × the singers; VocalTractLab dropped as a yardstick.
 3. Still open from 11-03: Dresden flat-cut 1D bias (curved cuts vs earlier 3D) — K4 will bring facts for it; no decision
    needed now.
