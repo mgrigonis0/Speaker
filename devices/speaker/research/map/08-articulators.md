@@ -62,3 +62,14 @@
 ## From M4 first side-by-side (11-03)
 - Our holds were class medians; the men differ by phone (b 0.088, d 0.052, g 0.087 s): pooled classes hide them (ours d 0.11, dh 0.10,
   m 0.14 s at the time).
+
+## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+- Tongue shape sets F1 / F2; the cavity behind the lower incisors affects F3; length and larynx height the higher formants
+  (Sundberg); jaw opening raises F1, rounding lowers all, larynx lowering lengthens and darkens.
+- Tract length 16.9 cm men / 14.1 women (Goldstein 1980), ~8 cm at birth; **female pharynx ~37 % shorter** (Story et al. 1997);
+  female / male formant ratio 1.03-1.30 by vowel and formant (non-uniform; Ananthapadmanabha); Peterson & Barney 1952 formants
+  for men / women / children (in `voice-research.md`).
+- **A voice's identity lives in its neutral tract shape; the two vowel modes are similar across talkers** (Story 2013) — a
+  scaling idea for other bodies.
+- Formant tuning: sopranos R1 ≈ F0 (600-1000 Hz, Joliveau 2004), R2 tuning at extremes; tenors none strong (Henrich 2011).
+- Ancestry effects on tract dimensions small, entangled with language (Xue & Hao 2006): continuous parameters, not categories.

@@ -60,3 +60,21 @@ C1 /r/ F3 1500-1710, F2 960-1050 · C2 /j/ F2 peak 1575-1817 · C3 places and na
 change · C6 holds in NUS IQR · C7 /oʊ/ glide (mis-written; C7b: F1 / F2 change inside the singers' IQR: singers' F2 change
 −6.3…+22.8 %, median −3.8; F1 −12.1…−2.8 %) · C8 gate · C9 whole line vs singers (reported). Milestone: the user hears the words.
 - OW / EY were not diphthongs → "row" heard as "rah" (11-03 mistake).
+
+## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+- **Pitch gestures between notes (Saitou, Unoki & Akagi 2005):** score step + overshoot (2nd-order, ω 0.0348 rad/ms, ζ 0.5422) +
+  preparation (ω 0.0292, ζ 0.6681) + vibrato + fine fluctuation > 10 Hz; **overshoot mattered most** in listening tests.
+- Vibrato: 5.5-6.7 Hz (Prame's opera singers), ±50-60 c (10-100); rate rises ~15 % near the note end; mainly on long notes
+  (predicted, not always on, ExpressiveSing 2022); training widens extent; also modulates partial amplitudes via formants.
+- Timing: sung vowel : consonant ~3 : 1 (speech ~1 : 1); VOT and stop closures shorten (Falk et al. 2016); **the beat lands at
+  the end of the onset consonant / start of the vowel** (Zhang & Slocombe 2020) — matches our "consonants before the beat".
+- Pitch slides need ≥ ~20 ms to be heard; swoops < 300 ms (Wolfe); note changes land late at slow tempi.
+- Vowels are not static: natural formant contours are identified better than flat ones (Hillenbrand 1995).
+- Take-to-take variation: humans never repeat a waveform (NNSVS / Sinsy random modulation) — ours is deterministic (12-measures).
+
+## Data checks (from `control-measurements-2026-11-03.md`)
+- NUS: 12 singers (6 M / 6 F by read F0: men 114-130 Hz, women 215-266); labels ~20 ms from acoustic edges (both edges same way:
+  durations biased ≤ 10 ms). **Timing is sex-independent:** 43 / 43 male medians inside the female IQR; r length is a singer /
+  style choice (row men 0.118 vs women 0.17 s; NUS men 0.120 vs women 0.083: opposite directions).
+- NUS vs GTSinger disagree on liquids / glides (r 0.120 vs 0.060 s): **r / w / y timing from acoustic trajectories**, not labels.
+- NUS provenance: anonymous re-upload labelled CC BY → statistics only, never shipped.

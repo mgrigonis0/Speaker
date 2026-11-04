@@ -1,0 +1,109 @@
+# Open-items register — everything planned, compromised or unverified, with its status now
+
+Built 2026-11-04 from every Routine 1 audit (11-01, 11-01b, 11-02 Stage B, 11-03, 11-03b, 11-04, 11-04b), the self-audit of
+11-01, Routine 2 (11-04 ×2) and the gap audit. Status: **open** · **fixed** (how) · **moot** (superseded) · **partly**.
+Update in the same commit as any work that touches an item. Node in brackets.
+
+## A. Planned parts never built
+| Item | Since | Status |
+|---|---|---|
+| Valleculae (05) | S1 plan | open |
+| Laryngeal ventricle (05) — extra formant ~3 kHz, ring | S1 plan | open |
+| Interdental spaces (08) — zero < 2 kHz in /i/ | S1 plan | open |
+| Sublingual cavity (08) — /r/ F3, /ʃ/ peak | S1 plan | open (evaluated 11-02: no measured gain then) |
+| Two asymmetric nasal passages (10) | S1 plan | open |
+| Wall radiation / voice bar (07) | S1 plan | open (off; needs tissue transmission data) |
+| Lung volume and elastic recoil (03) | S2 plan | open |
+| Jaw (08) | S3 plan | **open — main body gap** |
+| Two-stage release (09) | S3 plan | open |
+| R1:f0 formant tuning (08) | S3 plan | open (needed for high / female voices) |
+| Melisma (01) | 11-03 | open |
+| Larynx height driven by pitch / loudness (05) | S6 plan | open |
+| Registers M1 / M2, falsetto, fry, ventricular folds (04) | S7 plan | open |
+| Female / child / older bodies (08 + 04) | aim | open (tract scaling failed G-a.3; folds not scaled at all) |
+| Active cavity expansion in voiced stops (07 / 09) | 11-04 | open (no data) |
+| Velum static support (10) | 11-04 | open (no data) |
+| /l/ side channels (08) | 11-04 | open |
+| Published turbulence law for every jet incl. glottis (11) | 11-03 | open (500 Hz state built, off; √A, colour, tapers not) |
+| 3D / high-frequency layer (06) | S5 | open (decision on method pending) |
+| UI mockup | 11-02 | dropped for now (user 11-04) |
+
+## B. Pass criteria never met or never tested
+| Item | Status |
+|---|---|
+| Flow skewing grows with epilarynx narrowing (S2) | open — reversed (1.85 MRI vs 2.04 wide), metric suspect |
+| F0-F1 crossings unstable only where the literature says (S2) | open — ours stronger than real (i→o blip) |
+| Contact quotient up to ~0.7 in chest; firm postures (TA ≥ 0.4) | partly — layered cover oscillates at TA 0.4 (CQ 0.94); TA capped 0.27 |
+| Snap p99 ≤ 5.2 at normal effort | open (6.6 / 5.3 at S2 close; gate PH 5.7 snap 8.9 on 11-04) |
+| Brightening with loudness (4× too steep, S2s) | fixed at the S2 test (0.24 dB/dB after adduction 0.45); not re-measured on sung lines |
+| Aspiration noise between harmonics ~6-8 dB weak (S2c) | open |
+| Pitch range / intrinsic vowel pitch reversed (S3) | open |
+| Onset rise at the fast end (50-70 ms vs VocalSet p10 51) | open (borderline) |
+| Closed lips 150-200 Hz on MRI /a/ | fixed in Stage A (175 Hz) |
+| Open glottis should RAISE F1 (ours lowers −12 %) | open, unexplained |
+| Back-vowel F2 bandwidth (B2 46 vs 60 ± 15) | open (friction alone cannot widen it) |
+| Sg3 ~12 % low | open |
+| Nasal F1 damping, sinus zeros, N1 /n ŋ/ 1-3 % high, /m n/ zeros low | partly |
+| Ring 2.4-3.3 kHz (10-25 dB weak 11-03; ~5 dB 11-04) | open, not re-measured with one method |
+| Front vowels F2 8-13 % low; lips at the 5.03 cm² ceiling | open (front-of-mouth anatomy: rough wall, no teeth) |
+| Dresden L3 area → sound (7 / 16, 9 / 16) | open — decision pending since 11-03 (curved cuts vs earlier 3D) |
+| Dresden L2 / L1, G-a.4 technique switch | not run |
+| Release shape / level, clicks (consonant-release stage) | open (stopped at S2) |
+| Gate LT (VocalSet /a/ check) "fails to run" | check: references are on disk now |
+
+## C. Compromises still in the body (hand-picked or approximations)
+- Posture LCA = IA 0.45 / TA schedule: calibrations against sourced targets (flow, NAQ, brightening), refitted several times.
+- Two fold-strain models mixed: Titze & Story elongation rule for pitch, posture CTJ for adduction / gap.
+- COLK one scale on a collision law whose contact-pressure ratio grows with pressure (measured: roughly flat).
+- Titze 2002 pressures per slice / layer through area-equivalent widths; Galindo 2017 appendix unread; IF72 collision grafted.
+- Motor-unit counts TA / LCA at the human lower bound; LCA uses TA's Kelvin constants; CT scaled.
+- Steady-flow friction split at 5 Hz (choice); Blasius on a developing jet; no lower-airway resistance (~1 cmH₂O, unverified).
+- Reflex held during onset; pressure-compensation slopes; anti-windup limits: control patches.
+- One person's anatomy (Ruthven S4) for the geometry; vowel targets ih / ey / ae / ah / aw / uh mapped, not measured.
+- Default effort 5.7 cmH₂O (user's taste) is below VocalSet singers: biases band comparisons (rms 14.2 at 5.7 vs 8.8 at 10).
+- Closure floor A_CLOSED 0.01 (leaks; seal built but off).
+- Hand-picked timing / geometry / gating numbers: see `parameters.md` (kind "hand"), incl. those added below.
+
+## D. Unverified sources and claims (read only via memory, abstracts, summaries or citations)
+| Claim / source | Where used | Status |
+|---|---|---|
+| Holmberg et al. 1988 flow tables | flow targets (04) | **unread** |
+| Titze 2002 Appendix A (closed-glottis pressures) | folds (04) | unread (not found open) |
+| Stevens 1998 U³A^−2.5 and the critical Re 1800 | old noise source (11) | law confirmed second-hand; Re_c unread |
+| Löfqvist & Yoshioka 1980 timing; Ridouane et al. | abduction (04) | summary / garbled OCR |
+| Fujimura 1962 nasal zeros | nasal checks (10) | teaching material only |
+| Espy-Wilson 1992 (/r/, glides) | targets (01 / 08) | abstract only |
+| Kahn 1976 / Selkirk 1982 (syllabification) | lyrics (01) | not read |
+| Sundberg 1974 / Titze & Story 1997 epilarynx rule; "narrow epilarynx = twang / ring" | (05) | abstracts / citations |
+| Fant's Rd formula, "modal male Rd ~1" | S2n diagnostics | memory |
+| Mehta et al. excised contact ratio (via Lebacq) | (04) | secondary |
+| CV transitions 25-48 ms | CV_TRANS floor (01) | cited, not read |
+| Titze 1989 fold sex differences | (04) | cited |
+| Flanagan & Cherry 1969; "used by Sondhi & Schroeter / VTL" | old noise (11) | memory |
+| Story 2005 Tables (read), Story 2008 (data via code, spot-checked) | (08) | read / partly |
+| Birkholz & Zhang 2025 wall model values | wall radiation (07) | summary |
+| Dang 2016 (full PDF via a summarising tool) | velum (10) | read via summary; Table III inconsistent |
+| rtMRI tip estimates (eyeballed, one man) | (08) | superseded by M11 measurement (3 men) |
+| Remez 1981 sine-wave speech; "VTL / TubeTalker sing clear words" | told the user | Krug 2021 found VTL TTS ≈ non-commercial synthesisers; Remez not checked |
+| Monson 2014 (high frequencies) | (06) | abstract |
+| Krane 2005, Sinder 1999, Narayanan & Alwan 2000, Stevens 1998 ch. 2-3 | turbulence (11) | requested from the user (bot checks), unread |
+| Jongman, Wayland & Wong 2000 | fricative reference (11) | **open PDF exists** (core.ac.uk/download/213404718.pdf), unread |
+| Story, Vorperian et al. 2018 | body scaling (08) | PMC bot check; unread |
+| Birkholz 2013 coarticulation (PLoS ONE, open) | (01) | unread |
+
+## E. Data caveats
+- NUS-48E is an anonymous re-upload labelled CC BY: statistics only, never shipped (provenance caution).
+- NUS hand labels sit ~20 ms from acoustic edges (durations biased ≤ 10 ms); bursts misplaced 20-40 ms → releases found in audio.
+- NUS vs GTSinger disagree on liquids / glides (r 0.120 vs 0.060 s): r / w / y timing from acoustic trajectories (row).
+- Timing is sex-independent in NUS (43 / 43 male medians inside the female IQR); r length is a singer / style choice.
+- VocalSet is uncalibrated (within-file levels only); comparisons male /a/ only for many source checks.
+- Release-shape reference small (n 6-17; p, k 1 each); recompute on all 96 NUS files.
+- Measures with known blind spots: see `12-measures.md` and BODY-MAP §9.
+
+## F. Process
+- **Real-time budget:** 2026-11-01 one voice (simpler folds) ran at 0.95× real time in numba; 2026-11-04 the row line renders
+  ~46× slower than real time (7.1 s audio in ~5.5 min; layered cover 12 × 5, network, jet, probes). The C++ device needs
+  headroom for Live and maybe polyphony: cost has grown ~50× and is not tracked. (Precedent: Risse et al. 2025, C++ body-cover
+  + Webster ~100× faster than real time.)
+- Data wiped between sessions (fetch each session); background jobs die at turn end; numba bakes globals.
+- 2 CPU cores: renders ~5.5 min, gate ~10 min.

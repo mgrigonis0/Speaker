@@ -53,3 +53,15 @@
 - **Ring 2.4-3.3 kHz 10-25 dB weak on all vowels (11-03, old articulator); narrower epilarynx made it WORSE in our model**
   (0.2 → rms 21.2 dB, 0.5 → 14.2, 0.7 → 14.1) — against the Sundberg expectation: unexplained. Handoff 11-04: ring ~5 dB weak
   on the geometric body (2.5-4 kHz) — not re-measured with the same method since.
+
+## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+- Singer's formant centre ~2620 Hz bass, ~2800 baritone (ICPhS 1995); **F4 tied mainly to the larynx tube** (KTH 1995); stays put
+  across vowels.
+- Styles are tract shapes: "yawny" (wide mouth, longer tract, F1-F2 close) vs "twangy" (shorter tract, wide lips, narrow mouth,
+  F1-F2 far) (Story, Titze & Hoffman 2001). Belt: high larynx, narrower pharynx, R1 on 2F0, CQ > 50 %; classical: low larynx,
+  wide pharynx.
+
+## Ring: source or tract? (Phase R)
+- Zhang 2023 / UCLA 2025 (epilaryngeal constriction, open PDF, checked): the epilarynx changes the SOURCE little; the ring gain is
+  mainly tract acoustics → fix the ring in the tract / technique, not the folds. (Our S2o finding: epilarynx width sets the
+  tract's feedback on the glottal flow — consistent in direction, magnitude unresolved.)

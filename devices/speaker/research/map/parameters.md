@@ -79,6 +79,31 @@ Update in the same commit as any change. (Created 2026-11-04 from the code; valu
 | 08 | PX (g_anatomy) | 0.117 cm / pixel | meas | Ruthven reconstruction |
 | 08 | Story 2005 OMEGA / PHI1 / PHI2 / tables (story_vt) | Appendix A Table III, Tables I-IV | pub | old articulator (`SPEAKER_ART=old`) |
 
+## Further hand-picked numbers (from the audits, added in the completion pass)
+| Node | Name | Value | Kind | Note |
+|---|---|---|---|---|
+| 01 | diphthong second target | at 70 % of the vowel | hand | slice 1 |
+| 01 | stop-release gap before a following consonant | 2 × CV_TRANS | hand | slice 1 |
+| 01 | first onset | at the computed voice onset | hand | slice 1 |
+| 08 | /S/ lip protrusion | 0.3 cm | hand | g_cons |
+| 08 | velar search window | s 4-6.5 cm | hand | g_cons |
+| 08 | /w/ lips | 0.07 cm² | pub? | old glide relation (Espy-Wilson 1992 abstract) |
+| 09 | REL_FAST "closed" threshold | 0.05 cm² | hand | score.py |
+| 06 | explicit-loss cap at closures | 0.2 × implicit term | num | Stage B stability |
+| 06 | area-path slope limit | 3 × the smaller neighbouring slope | num | Fritsch-Carlson style |
+| 08 | airway-floor weight in vowel fits | 25 % narrower ≙ 5 % formant error | hand | Stage B(a) |
+| 12 | 5-vowel band check limit | ≤ 5 of 40 bands | hand | gate |
+| 12 | M5 release rule | 15 / 12 dB, ±70 ms, 1 kHz | hand | measurement only |
+
+## Nose geometry (phys_tract.nasal, added in the completion pass)
+| Node | Name | Value | Kind | Note |
+|---|---|---|---|---|
+| 10 | nasal area profile, nasopharynx → nostrils | 2.5, 2.8, 2.4, 1.8, 1.6, 1.8, 2.2, 2.4, 2.0, 1.6, 1.4 cm² over 11.0 cm | pub? | Stevens summary: ~11 cm, ~23 cm³, nostrils 1-2 cm² (profile shape: source not recorded) |
+| 10 | female scale of the nose | ×0.9 length, ×0.81 area | hand | not from data |
+| 10 | wetted perimeter | 6 → 15 → 6 cm (mucosal surface ~150-200 cm²) | pub? | turbinates |
+| 10 | sinuses (attach, neck area / length, target zero) | maxillary 0.55, 0.05 cm² / 0.5 cm, 450 Hz ×2; frontal 0.75, 0.04 / 1.0, 1000 Hz ×2; sphenoidal 0.25, 0.06 / 0.4, 1500 Hz ×1 | cal | volumes computed to put the Helmholtz zeros at targets ~450 / 1000 / 1500 Hz (Sundberg 2007; Dang & Honda); pairs from anatomy |
+| 10 | velopharyngeal port position | velum section (`G.PT._VEL`) | pub? | Story; scan 0.55 → 0.45 had small effect |
+
 ## Switches (environment variables; default on `stage-b` 2026-11-04)
 | Switch | Default | Node | What |
 |---|---|---|---|

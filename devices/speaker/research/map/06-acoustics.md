@@ -70,3 +70,10 @@
   error (best stretch 0.96-1.19 varies by vowel). **Cause: flat cuts and plane waves misstate path and areas in the bends.**
 - **Decision pending since 2026-11-03 (user):** make the 1D input faithful (curved wavefront cuts) or move the 3D layer earlier.
   Never taken; relevant to the S5 question now.
+
+## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+- Bandwidth references: Klatt & Klatt defaults B1-B4 60 / 90 / 120 / 150 Hz; Praat 80 / 80 / 100; measured Spanish 84 / 117 /
+  183; breathy phonation widens B1.
+- **High frequencies matter perceptually** (Monson et al. 2014, abstract): real clips had 8-16 kHz at ~−28…−33 dB below the
+  loudest band (MTG clips, 2026-10-31) — "air"; Klatt: aperiodicity rises with frequency (noise replaces high harmonics).
+- Tracheal pole-zero pairs matter for (breathy) women: poles ~1650 / 2350 Hz, zeros ~900 / 1800 / 2200 / 3100 (Klatt & Klatt).

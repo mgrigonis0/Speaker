@@ -46,3 +46,13 @@
 - Velum membrane ON: PH 10 clicks 30 → 7, snap p99 12.2 → 8.2, max cents 20.5 → 15.1; lyric clicks 91 → 99; no vowel formant shift.
   **Reading: the nose acts as a pressure relief at closures** — it softened releases while closures leaked; with a real seal the
   same relief becomes the 2-14 cm³ bulge (coupling to 09).
+
+## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+- Nasal murmur N1 250-300 Hz, second 750-1000 Hz; place in the zero: /m/ ~1000-1200, /n/ 1600-1900, /ŋ/ higher (Stevens via
+  Taperte); nasalised vowels: pole ~250-450 Hz, weaker wider F1.
+
+## Dang 2016 detail (from M5 §7, full PDF via a summarising tool)
+- Mechanism: **velar vibration** (strongest accelerometer peak ~160 Hz), not an air leak (leak in 1 of 3 subjects; no residual
+  port area). From the authors' 1993 data: **76 % of word-initial** stop voice bars stronger at the nostrils; **69 % of
+  word-medial** stronger at the laryngeal wall → the velum covers word-initial voiced stops; medial ones (most stops in singing)
+  need the laryngeal-wall path (no data). Velar area S1 8.77 / S2 8.20 / S3 9.33 cm²; Table III exponent looks like a typo.

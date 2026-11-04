@@ -112,3 +112,34 @@
   vibrato 5.8-6.6 Hz, 16-53 c; drift 5-9 c. (Band definitions differ from S2e's 0.26 dB/dB at 4.5-8 kHz re 80-1000 Hz.)
 - Our physical engine (S2b-4, held /a/): jitter 0.24 %, shimmer 2.8 %, HNR 27, flicker 0.13 / 0.31 / 0.58 (low end),
   coherence 0.33-0.86 (too coherent). Not re-measured on sung lines since.
+
+## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+- Fold length 17-21 mm men / 11-15 mm women (Zhang 2016; Titze wider: 17-25 / 12.5-17.5); F0 scales with membranous length,
+  male / female factor ~1.6 (Titze 1989); speaking F0 ~129 Hz men / ~201 women; children > 300; fold length vs height r 0.76.
+- Layers (Hirano): epithelium + superficial lamina propria = cover (mucosal wave); ligament = transition; TA = body; lamina
+  propria ~1 mm. **Full mid-fold closure needs TA activity, not only arytenoid adduction** (Zhang 2016): weak TA → leakier,
+  breathier (aging).
+- Muscles: CT stretches / thins (pitch up, lighter); TA shortens / thickens (longer closed phase, chest); LCA / IA close the back
+  (less breathy); PCA opens.
+- Phonation types: breathy (high OQ, strong H1, aspiration > 2 kHz), modal, pressed (H2 > H1, flat tilt), falsetto / M2,
+  fry / M0 (20-70 Hz, mean ~50, period doubling). Registers M0-M3; switching = pitch jump + contact change (Roubeau, Henrich &
+  Castellengo 2009); sopranos carry M2 down to ~C4; "mixed" = M1 / M2 with resonance adjustments.
+- Pulse: main excitation = MFDR at closure (loudness, from Psub); OQ shapes the first harmonics; abrupt closure −6 dB/oct in the
+  derivative; return phase Ta = low-pass near 1/Ta.
+- Micro-irregularity: healthy jitter ~0.5 %, MDVP pathology 1.04 % jitter / 3.81 % shimmer; HNR 21-25 dB. Aspiration noise is the
+  strongest breathiness cue (Klatt & Klatt 1990); diplophonia natural at phrase ends; creak where pressure falls at low pitch.
+- Loudness: +6-9 dB per pressure doubling (Titze 2013), 8-9 trained men (Sundberg, Titze & Scherer 1993), ~9 men / 11 women
+  untrained; mouth-output slope −12 dB/oct soft → −3 loud; singers roughly double pressure per octave.
+- Women: fuller closure in men, H1 re F3 peak 9.6 dB lower in men (Hanson & Chuang); women breathier (CPP, H1-H2), aspiration
+  more persistent; Klatt: female voices much harder to synthesise.
+- Life stages: infant single-layer lamina propria, ligament ~age 4, mature after adolescence; boys' F0 falls ~1 octave (12-15 y);
+  older: bowing, leak, tremor, more jitter. Testosterone thickens folds (−6.4 semitones in 12 months); estrogen does not raise
+  an adult's pitch.
+
+## Liveliness measures that only ever ran on the old engine (`performance-dynamics.md`)
+- Real (3 MTG clips + VocalSet): level swells in held notes ±1-3 dB; brightness per dB inside notes +1.44 (classical soprano) to
+  ≈ 0 (pop): style-dependent; vibrato cycle-to-cycle variation rate 4-11 %, extent 18-69 %.
+- **Body moving with pitch** (harmonic pulsing with vibrato out of step with pitch, 0 = fixed body): real 0.29-0.95 below 2 kHz;
+  old engine 0.03-0.36 (≈ fixed filter). On the physical engine this should EMERGE from source-tract interaction and moving
+  formants — never measured. `harm_analysis.py` is the tool.
+- Harmonic flicker 10-20 Hz: real 0.7-1 dB per harmonic, independent (coherence 0-0.3).

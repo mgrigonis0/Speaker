@@ -64,3 +64,8 @@
   whether turbulence is deterministic (vortex-sound: Howe, Krane, Sinder — abstracts only), aspiration's own law.
 - Reading list asked of the user (PDFs, bot checks): Krane 2005, Sinder 1999, Narayanan & Alwan 2000, Stevens 1998 ch. 2-3.
 - Retraction: "/s/ keeps voicing (0.86)" was wrong (the voiced flag counted a faint residual at −42 dB).
+
+## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+- /s z/ peak ~4-8 kHz (studies differ), /ʃ ʒ/ ~2.5-4 kHz (near the vowel F3; rounding lowers it), /f v θ ð/ flat and weak,
+  identified mainly by transitions. **Jongman, Wayland & Wong 2000 has an open PDF: core.ac.uk/download/213404718.pdf**
+  (the map listed it as unreachable) — to read.

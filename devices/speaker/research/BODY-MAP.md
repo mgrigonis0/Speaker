@@ -113,6 +113,12 @@ measured here.
   nodes; physics of hiss and burst; goal / acceptance (§7), shared functions (§8), recurring lessons (§9); couplings tagged
   measured / published / reasoned (§3); register extended to module internals and **all 67 checked values match the code**;
   hxoff / hxseal identified (deterministic renders).
+- 2026-11-04 (completion pass, user: "not completely - you talked about a long review"): read in full what the first pass had
+  skimmed — `voice-research.md` (human layer added to 7 nodes; precedents and ceilings §10), `performance-dynamics.md`, the
+  Skipped / Compromised / Unverified sections of every audit, `audit-2026-11-01`, plan reviews, model-first plan, plan-G and slice-1
+  steps, M5, control measurements, G-a diagnosis → new `map/open-items.md` (everything planned / unmet / compromised / unverified,
+  with status); real-time budget alarm (~50× cost growth); register extended (audit hand-picked numbers, nose geometry); Jongman
+  2000 found open.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can
@@ -156,3 +162,18 @@ From `plan-review-2026-11-03b.md` (user's guess confirmed), still true:
    path, releases) → anything faster than 10 ms runs per sample inside the chunk; check every new per-chunk quantity.
 10. **Process**: background renders die when a turn ends; numba bakes module globals at compile time; data is wiped
     between sessions.
+
+## 10. Precedents and ceilings (from `voice-research.md`)
+- **Real-time precedent for our level:** a C++ body-cover fold model + Webster-equation tube solver runs ~100× faster than real
+  time, with a Max/MSP demo (Risse, Hélie & Silva 2025, Frontiers; summary). Stability of self-oscillating folds in real time is
+  its main subject. Relevant to Stage E and to the 3D question.
+- **Ceiling of the family:** VocalTractLab's fully articulatory TTS reached intelligibility / naturalness on par with
+  non-commercial synthesisers, below commercial ones (Krug, Stone & Birkholz 2021); control is the hard part (expert tuning).
+- 2026-10-31 verdict (old formant engine): "consonant intelligibility, not vowel tone, will be the weakest link" — it was.
+- Levels of realism: formant synth → parametric glottis + tube (Pink Trombone, SPASM) → self-oscillating folds + tube (ours) →
+  full articulatory 3D (offline).
+
+## 11. Open items
+Everything planned and never built, criteria never met, compromises and unverified sources, with status: `map/open-items.md`.
+**Real-time budget alarm:** one voice ran at 0.95× real time on 11-01; the row line now renders ~46× slower than real time
+(cost grew ~50×, untracked) — see open-items F.
