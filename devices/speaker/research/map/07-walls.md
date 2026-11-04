@@ -13,6 +13,7 @@
 |---|---|---|---|
 | Closure depth of real singers (NUS men) | b −26.5 dB re vowel [−36.8..−18.2], d −17.7, g −25.9; voiced share b 0.80, d 0.83 | `renders/m4_consonant_reference.json` | verified |
 | Tissue transmission (neck / cheek) | **no measured attenuation found** | `m5-release-voicebar-2026-11-03.md` §4 | searched, none |
+| Birkholz & Zhang 2025 voice-bar model | unattenuated wall radiation; fitted wall K / M / B per speaker; shape RMSE 2.3-3.8 dB | `sources-read-2026-11-04.md` §6 | read (level untested) |
 | Wall parameters | Fant / Hanna values (Stage A calibration) | `phys_tract.py` | verified |
 
 ## Our model
@@ -26,6 +27,10 @@
 - 2026-11-03 M5: our closures −41..−55 dB vs real −18..−27 → the voice bar is missing; velum transmission is the
   derivable candidate (→ 10).
 - 2026-11-04 M14: with a seal, voiced stops lose pressure drop → voicing stops sooner than real; expansion is the missing part.
+- 2026-11-04 Birkholz & Zhang 2025 read (`sources-read-2026-11-04.md` §6): walls radiate their volume velocity through the mouth radiation with
+  **no tissue attenuation**; voice-bar spectral shape matched (RMSE 2.3-3.8 dB, 0-800 Hz, 6 men); K 65-100 k, M 2.0, B 800-2000
+  (ours in the family). Level relative to the vowel was **not** tested (peak-normalised) — our 11-03 trial failed on level.
+  The "no data" block is lifted for shape; level is checked against M4 closure depths.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

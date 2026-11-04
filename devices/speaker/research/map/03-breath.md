@@ -26,6 +26,8 @@
 - 2026-11-02 Stage A: steady-flow friction on the mean flow fixed starved folds (`DC_FC`, `_rdc`).
 - 2026-11-04 M14: with closures sealed, intraoral pressure reaches lung pressure (t / d 4.6-7.7 cmH₂O at Pl 5.7); with a
   voiceless (abducted) glottis the release is driven by the full lung pressure.
+- 2026-11-04 code-literal audit: every note carries a hand-picked breath arch (0.85 + 0.30 sin², peak at 70 %, ±15 %) and a
+  0.85 dip at note joins; per-note pressure clipped 0.6-1.6 × P0. Not from data; affects per-note level comparisons.
 
 ## Couplings
 - Drives 04 (Psub), 09 (pressure behind closures), 11 (jet speed cap = lung Bernoulli speed).

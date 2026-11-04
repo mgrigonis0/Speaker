@@ -119,6 +119,13 @@ measured here.
   steps, M5, control measurements, G-a diagnosis → new `map/open-items.md` (everything planned / unmet / compromised / unverified,
   with status); real-time budget alarm (~50× cost growth); register extended (audit hand-picked numbers, nose geometry); Jongman
   2000 found open.
+- 2026-11-04 (what was left): **every numeric literal** in the 21 shipping modules read and classified (1 201; `map/code-literals.md`,
+  rerun `prototype/code_literals.py`) — ~25 hand-picked numbers on the sound path added (per-note breath arch, perimeter slit,
+  posterior gap, jet noise band 200 Hz-10 kHz, a duplicate 3.2 cm literal). **Six primary sources read first-hand**
+  (`sources-read-2026-11-04.md`): Jongman 2000 confirms M4 within 2 dB; Birkholz 2013's stop gestures (τ 15 ms → 92 ms) match
+  our rtMRI 96 ms; Birkholz & Zhang 2025 radiate the voice bar with no tissue attenuation (shape fitted, level untested);
+  Monson 2014 puts the 16 kHz octave ~−28 dB; Story & Vorperian 2018 give the female-body recipe; **Risse 2025 is ~600× slower
+  than real time — the map's "100× faster" precedent was a 2026 talk, corrected.** The rest are paywalled / books (listed).
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can
@@ -164,9 +171,10 @@ From `plan-review-2026-11-03b.md` (user's guess confirmed), still true:
     between sessions.
 
 ## 10. Precedents and ceilings (from `voice-research.md`)
-- **Real-time precedent for our level:** a C++ body-cover fold model + Webster-equation tube solver runs ~100× faster than real
-  time, with a Max/MSP demo (Risse, Hélie & Silva 2025, Frontiers; summary). Stability of self-oscillating folds in real time is
-  its main subject. Relevant to Stage E and to the 3D question.
+- **Real-time precedent (corrected 2026-11-04 after reading the paper):** Risse, Hélie & Silva 2025 (Frontiers) is ~600× SLOWER
+  than real time ("10 min for 1 s"; no losses, no nose, no consonants). The ~100× faster-than-real-time C++ solver with a Max/MSP
+  demo is Risse's later talk (LMA, 1 Sept 2026; body-cover + time-varying Webster; no paper yet). It shows the simple fold + tube
+  family can run live, not that our layered cover + branched network + jets can. Relevant to Stage E and to the 3D question.
 - **Ceiling of the family:** VocalTractLab's fully articulatory TTS reached intelligibility / naturalness on par with
   non-commercial synthesisers, below commercial ones (Krug, Stone & Birkholz 2021); control is the hard part (expert tuning).
 - 2026-10-31 verdict (old formant engine): "consonant intelligibility, not vowel tone, will be the weakest link" — it was.

@@ -15,7 +15,7 @@
 | Wilde 1995 fricative amplitudes | strident −23 ± 5.6, non-strident −41 ± 4.7 | slice 1 | verified |
 | Birkholz 2014 | law above | `plan-consonant-releases` S1 | verified (fetch) |
 | VTL source constants | above | `/home/claude/ref/vtl` (GPL, read only) | verified (code read) |
-| Jongman 2000 fricative spectra | — | — | not read |
+| Jongman 2000 fricative spectra (20 speakers, speech) | amplitudes, durations, moments, F2 onsets (`sources-read-2026-11-04.md` §1) | paper | read |
 
 ## Our model
 - Jet source option B (user-approved): statistical noise scaled by the body's jet speed, ρv²(v/c) at obstacles, ρv²(v/c)²
@@ -30,6 +30,10 @@
 - 2026-11-04 M12 / M14: real releases are followed at once by noise; ours arrives ~30 ms late (5 Hz speed starts at 0 after
   a real seal).
 - 2026-11-04 Routine 2: VocalTractLab's noise method read; ours diverges in speed filter, √A, place colour, tapers.
+- 2026-11-04 code-literal audit: the jet noise is band-limited at the source to 200 Hz-10 kHz (Butterworth-2, the old
+  Stevens band) — the 10-20 kHz release excess (M15) cannot come from the source; it is front-cavity ringing.
+- 2026-11-04 Jongman 2000 read (`sources-read-2026-11-04.md` §1): speech normalised amplitude s −11.0, ʃ −9.9, f −20.8, θ −21.9 dB; s 178 ms;
+  s/z mean 6133 Hz (11 kHz low-pass). NUS sung men (M4) agree within 2 dB → M4 reference independently supported.
 
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).

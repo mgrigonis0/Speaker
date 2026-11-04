@@ -33,6 +33,10 @@
 - 2026-11-04 M11: tissue-speed gestures built; tip peak 240 → 42 cm/s; user: "they glide … no artifacts like before".
 - 2026-11-04 M14 / S2: releases fall on 10 ms chunk edges unless run per sample (up to 10 ms late, ~8× slow): fixed for
   releases (`SPEAKER_RELTIME`). General lesson: anything faster than 10 ms must run inside the chunk.
+- 2026-11-04 Birkholz 2013 read (`sources-read-2026-11-04.md` §3): 6th-order critically damped gestures, τ 7 / 15 / 25 ms (l / stops, r / nasals)
+  → 10-90 % 43 / 92 / 153 ms: the 15 ms stops match our rtMRI 96 ms independently. Consonant targets as weighted mixes of
+  three measured shapes (in a / i / u); release halfway between the virtual target and the vowel. F2 onsets of fricatives
+  (Jongman) are a target for the unmeasured transitions.
 
 ## Couplings
 - Drives 08 (articulator targets), 10 (velum), 04 (abduction, CT plan), 03 (breath plan).
@@ -40,7 +44,8 @@
 
 ## Open questions
 - Sung (not spoken) articulator kinematics: no sung rtMRI read yet.
-- Coarticulation from data (Birkholz 2013 dominance model, published) instead of overlay order.
+- Coarticulation from data instead of overlay order: Birkholz 2013 (read) mixes three measured consonant shapes per context
+  (not a dominance model — that is Birkholz et al.'s earlier work); needs consonant shapes in a / i / u (rtMRI VCV, 3 men, held).
 - Vowel-to-vowel and velum timing: not measured (`VV_TRANS`, `VP_LEAD` still hand-picked).
 
 ## Full history (from `engine-architecture.md`, read in full 2026-11-04)

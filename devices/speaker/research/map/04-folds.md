@@ -34,6 +34,8 @@
 - 2026-11-04 M8: abduction peaked mid-closure and cut the aspiration → timing moved to the published shape; /t/ VOT fitted
   (47 ms), /p/ 57-65 vs 24 ms fails.
 - 2026-11-04 M14: a sealed closure stops voicing by pressure (physical) unless the cavity expands (missing, see 07 / 09).
+- 2026-11-04 code-literal audit: posterior-gap flow uses a hand-picked 0.3 × 0.3 cm slit; posture stiffnesses are Titze 2006
+  via the Zañartu MATLAB transcription (book not read).
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).

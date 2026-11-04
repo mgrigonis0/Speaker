@@ -34,6 +34,10 @@
 - 2026-11-04 ear check: removing > 12 kHz removes "a bit, the very high end"; > 8 kHz "softens but doesn't remove" →
   the HF excess sharpens the clicks; the click itself is below 8 kHz.
 - 2026-11-04: VocalTractLab (1D, ~40 sections, 44.1 kHz) has releases inside the singers' range: a 1D model can be clean.
+- 2026-11-04 code-literal audit: the wetted perimeter of narrow sections uses a hand-picked slit (width 2.5 cm, crossover
+  1.5 cm²): every constriction's friction / thermal loss rests on it (source not recorded).
+- 2026-11-04 Monson 2014 read (`sources-read-2026-11-04.md` §4): speech 16 kHz octave ~−28 dB re low band (−16 dB at 6.3 kHz); tenors peak near
+  10 kHz; HFE limens 1-6 dB → our 20-35 dB release excess at 10-20 kHz (M15) is far above audibility.
 
 ## Couplings
 - Every source (04, 11) goes through it; loads the folds (04); front-cavity ring at releases (09); output (sound).

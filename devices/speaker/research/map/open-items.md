@@ -12,7 +12,7 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Interdental spaces (08) — zero < 2 kHz in /i/ | S1 plan | open |
 | Sublingual cavity (08) — /r/ F3, /ʃ/ peak | S1 plan | open (evaluated 11-02: no measured gain then) |
 | Two asymmetric nasal passages (10) | S1 plan | open |
-| Wall radiation / voice bar (07) | S1 plan | open (off; needs tissue transmission data) |
+| Wall radiation / voice bar (07) | S1 plan | open (off). 11-04: Birkholz & Zhang 2025 radiate walls with no tissue attenuation and match voice-bar shape; level vs vowel untested → check against M4 depths |
 | Lung volume and elastic recoil (03) | S2 plan | open |
 | Jaw (08) | S3 plan | **open — main body gap** |
 | Two-stage release (09) | S3 plan | open |
@@ -70,6 +70,9 @@ Update in the same commit as any work that touches an item. Node in brackets.
 - Default effort 5.7 cmH₂O (user's taste) is below VocalSet singers: biases band comparisons (rms 14.2 at 5.7 vs 8.8 at 10).
 - Closure floor A_CLOSED 0.01 (leaks; seal built but off).
 - Hand-picked timing / geometry / gating numbers: see `parameters.md` (kind "hand"), incl. those added below.
+- Code-literal audit (11-04, `code-literals.md`): 1 201 literals read; ~25 hand-picked numbers on the sound path were not on
+  the map — notably the per-note breath arch (±15 %, peak at 70 %), the perimeter slit (2.5 cm, 1.5 cm²), the posterior gap
+  0.3 × 0.3 cm, the jet noise band 200 Hz-10 kHz, and a duplicate 3.2 cm literal of EPI_LEN in singer (should reference it).
 
 ## D. Unverified sources and claims (read only via memory, abstracts, summaries or citations)
 | Claim / source | Where used | Status |
@@ -77,26 +80,29 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Holmberg et al. 1988 flow tables | flow targets (04) | **unread** |
 | Titze 2002 Appendix A (closed-glottis pressures) | folds (04) | unread (not found open) |
 | Stevens 1998 U³A^−2.5 and the critical Re 1800 | old noise source (11) | law confirmed second-hand; Re_c unread |
-| Löfqvist & Yoshioka 1980 timing; Ridouane et al. | abduction (04) | summary / garbled OCR |
+| Löfqvist & Yoshioka 1980 timing; Ridouane et al. | abduction (04) | located (Haskins SR-59/60, DTIC ADA082034 p. 103), tool cannot reach the page: ask the user |
 | Fujimura 1962 nasal zeros | nasal checks (10) | teaching material only |
 | Espy-Wilson 1992 (/r/, glides) | targets (01 / 08) | abstract only |
 | Kahn 1976 / Selkirk 1982 (syllabification) | lyrics (01) | not read |
 | Sundberg 1974 / Titze & Story 1997 epilarynx rule; "narrow epilarynx = twang / ring" | (05) | abstracts / citations |
 | Fant's Rd formula, "modal male Rd ~1" | S2n diagnostics | memory |
 | Mehta et al. excised contact ratio (via Lebacq) | (04) | secondary |
+| Titze 2006 joint stiffnesses and muscle table (posture) | (04) | via the Zañartu lab's MATLAB transcription, book not read |
 | CV transitions 25-48 ms | CV_TRANS floor (01) | cited, not read |
 | Titze 1989 fold sex differences | (04) | cited |
 | Flanagan & Cherry 1969; "used by Sondhi & Schroeter / VTL" | old noise (11) | memory |
 | Story 2005 Tables (read), Story 2008 (data via code, spot-checked) | (08) | read / partly |
-| Birkholz & Zhang 2025 wall model values | wall radiation (07) | summary |
+| Birkholz & Zhang 2025 wall model values | wall radiation (07) | **read 11-04**: no tissue attenuation; shape fitted, level untested |
 | Dang 2016 (full PDF via a summarising tool) | velum (10) | read via summary; Table III inconsistent |
 | rtMRI tip estimates (eyeballed, one man) | (08) | superseded by M11 measurement (3 men) |
 | Remez 1981 sine-wave speech; "VTL / TubeTalker sing clear words" | told the user | Krug 2021 found VTL TTS ≈ non-commercial synthesisers; Remez not checked |
-| Monson 2014 (high frequencies) | (06) | abstract |
+| Monson 2014 (high frequencies) | (06) | **read 11-04**: 16 kHz octave ~−28 dB; HFE limens 1-6 dB |
 | Krane 2005, Sinder 1999, Narayanan & Alwan 2000, Stevens 1998 ch. 2-3 | turbulence (11) | requested from the user (bot checks), unread |
-| Jongman, Wayland & Wong 2000 | fricative reference (11) | **open PDF exists** (core.ac.uk/download/213404718.pdf), unread |
-| Story, Vorperian et al. 2018 | body scaling (08) | PMC bot check; unread |
-| Birkholz 2013 coarticulation (PLoS ONE, open) | (01) | unread |
+| Jongman, Wayland & Wong 2000 | fricative reference (11) | **read 11-04** (`sources-read-2026-11-04.md`): agrees with M4 within 2 dB |
+| Story, Vorperian et al. 2018 | body scaling (08) | **read 11-04** (Arizona copy): segment warping recipe; folds not scaled |
+| Birkholz 2013 coarticulation (PLoS ONE, open) | (01) | **read 11-04**: weighted reference shapes (not dominance); τ 15 ms stops = our 96 ms |
+
+Remaining unread and why: `sources-read-2026-11-04.md` (paywalls, a book, one Haskins report the tool cannot page to).
 
 ## E. Data caveats
 - NUS-48E is an anonymous re-upload labelled CC BY: statistics only, never shipped (provenance caution).
@@ -110,7 +116,7 @@ Update in the same commit as any work that touches an item. Node in brackets.
 ## F. Process
 - **Real-time budget:** 2026-11-01 one voice (simpler folds) ran at 0.95× real time in numba; 2026-11-04 the row line renders
   ~46× slower than real time (7.1 s audio in ~5.5 min; layered cover 12 × 5, network, jet, probes). The C++ device needs
-  headroom for Live and maybe polyphony: cost has grown ~50× and is not tracked. (Precedent: Risse et al. 2025, C++ body-cover
-  + Webster ~100× faster than real time.)
+  headroom for Live and maybe polyphony: cost has grown ~50× and is not tracked. (Precedent: Risse's 2026 talk, C++ body-cover
+  + Webster ~100× faster than real time; the 2025 paper itself is ~600× slower — corrected after reading it.)
 - Data wiped between sessions (fetch each session); background jobs die at turn end; numba bakes globals.
 - 2 CPU cores: renders ~5.5 min, gate ~10 min.

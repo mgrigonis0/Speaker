@@ -29,6 +29,9 @@
 - 2026-11-04 M10: tongue does the jaw's share → too far, too fast; tip rests at the fit floor.
 - 2026-11-04 (continuous areas, `SPEAKER_AREA`): the min-preserving resample flipped a cell 0.5 ↔ 4.7 cm² at the incisor
   boundary (a click at every consonant) → series-inertance mean.
+- 2026-11-04 Story & Vorperian 2018 read (`sources-read-2026-11-04.md` §2): women VTL 15.6 vs men 17.6 cm; four segments warped separately
+  (female landmarks [0 .2412 .5666 .9090 1]); the pharynx shrinks more than the mouth; folds and larynx height not scaled.
+  Published recipe for the female body (our uniform scaling failed G-a.3).
 
 ## Couplings
 - Driven by 01; makes the areas for 06 / 09 / 11; length changes with 05 (larynx) and lip protrusion.

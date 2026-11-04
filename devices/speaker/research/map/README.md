@@ -35,4 +35,5 @@ nodes it touches and their couplings. Routine 1 / 2 check that the map is curren
 | Measures, references, yardsticks | `12-measures.md` |
 | **Listening log (the user's ear)** | `13-listening.md` |
 | **Parameter register (every number, kind, source)** | `parameters.md` |
+| **Code literals (every bare number in the shipping code, classified; rerun `prototype/code_literals.py`)** | `code-literals.md` |
 | **Open-items register (planned / unmet / compromised / unverified)** | `open-items.md` |

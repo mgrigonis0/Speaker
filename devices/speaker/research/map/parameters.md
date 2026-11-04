@@ -104,6 +104,25 @@ Update in the same commit as any change. (Created 2026-11-04 from the code; valu
 | 10 | sinuses (attach, neck area / length, target zero) | maxillary 0.55, 0.05 cm² / 0.5 cm, 450 Hz ×2; frontal 0.75, 0.04 / 1.0, 1000 Hz ×2; sphenoidal 0.25, 0.06 / 0.4, 1500 Hz ×1 | cal | volumes computed to put the Helmholtz zeros at targets ~450 / 1000 / 1500 Hz (Sundberg 2007; Dang & Honda); pairs from anatomy |
 | 10 | velopharyngeal port position | velum section (`G.PT._VEL`) | pub? | Story; scan 0.55 → 0.45 had small effect |
 
+## Bare literals acting on the sound (added from the code-literal audit 2026-11-04; full list `code-literals.md`)
+| Node | Name (file) | Value | Kind | Note |
+|---|---|---|---|---|
+| 04 | posterior (cartilaginous) gap geometry (phys_glottis Rvc, Lc) | depth 0.3 cm × length 0.3 cm | hand | Poiseuille slit + inertance of the posture's posterior opening |
+| 06 | perimeter slit (phys_tract.perimeter) | width 2.5 cm, crossover exp(−A / 1.5 cm²) | hand | "MRI cross-sections", source not recorded; sets narrow-section losses |
+| 03 | note breath arch (singer.sing) | 0.85 + 0.30 sin²(π u^α), peak at 70 % of the note; DIP 0.85 over 60 ms at joins | hand | expressive shape on every note, not from data |
+| 03 | note pressure limits (singer.sing) | 0.6-1.6 × P0; back-off ×0.9 while p > 3 cmH₂O and pitch reachable at 1.25 × p | hand | control patch |
+| 02 | reflex gains / windows (singer.sing) | 0.01 / TI, 0.01 / L_TI; level window 40 ms; reference after ONSET + 0.1 s | hand | auditory loop tuning |
+| 11 | jet base noise band (singer.sing) | Butterworth-2 200 Hz-10 kHz | hand (old Stevens band) | almost no jet source energy above 10 kHz |
+| 11 | aspiration amplitude (phys_glottis.aspiration_source) | ±2e-6 white × √(fs / 44.1 k) | cal | S2c |
+| 05 | `ep` (singer.sing) | 3.2 cm literal | dup | duplicate of phys_tract.EPI_LEN |
+| 09 | closure extent / release start (score.build) | cells < 0.05 cm² open; opening grows from 0.01 cm² | hand | M14 release |
+| 01 | free-chunk gate (score.build) | busy < 0.02, velum < 0.01, adduction > 0.99 | hand | where the ear measures |
+| 01 | /ɝ/ r start; min event (score.timeline) | 30 % of the vowel; 20 ms | hand | |
+| 08 | virtual target depth (g_cons.target) | 0.4 cm beyond the wall | hand | closure pressing depth |
+| 08 | vowel-fit conventions (g_vowels, sv_fit) | /u/ F2 weight 0.3; loop > 1.2π penalised; clean fit rms ≤ 0.20 cm | hand | fitting |
+| 03 / 10 | female scale (phys_tract) | subglottis 0.87, nose 0.9 | hand | no female body yet |
+| 04 | arytenoid collision (posture) | 1e4 N/m penalty | hand (declared) | |
+
 ## Switches (environment variables; default on `stage-b` 2026-11-04)
 | Switch | Default | Node | What |
 |---|---|---|---|
