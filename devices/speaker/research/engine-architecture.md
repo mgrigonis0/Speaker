@@ -1136,3 +1136,10 @@ Stage texts above are history; the stage order C → D → E stays, revisited at
 (1) Stage "consonant releases" (M14 seal + the published hiss source, taken forward from Stage C / S4): plan
 `research/plan-consonant-releases-2026-11-04.md`; (2) finish Stage B (jaw, vowel tongue rests, nasal N1, side cavities);
 (3) rest of Stage C (S5). Reason: the clicks mask every other articulation change by ear, and the seal needs the hiss.
+
+## Consonant-release stage, S0-S2 (2026-11-04)
+Full record: `research/plan-consonant-releases-2026-11-04.md` (Results), `research/m14-contact-element-2026-11-04.md`,
+`research/routine2-2026-11-04.md`, `research/routine1-2026-11-04b-plan-check.md`. Main findings: the seal works (0 flow,
+pressure near lung); releases fail because the tube rings at 14-18 kHz after a release (20-35 dB excess at 10-20 kHz vs
+singers and VocalTractLab, also without the seal; M15); the velum membrane has no static support under a seal; Massey's
+rates and Birkholz's source law verified; VocalTractLab built as a yardstick (`tools/vtl/README.md`).

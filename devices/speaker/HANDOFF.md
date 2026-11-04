@@ -8,7 +8,10 @@ _Last updated: 2026-11-04 ~14:40 (branch `stage-b`, pushed). Written for a fresh
    -b stage-b FETCH_HEAD`).
 2. Read `CONVENTIONS.md` (above all "The organism principle" and the two-patch limit), this file, then
    `research/m10-consonant-kinematics-2026-11-04.md` (M10–M13), `research/routine1-2026-11-04.md`,
-   `research/m8-stop-organs-2026-11-04.md`, `research/m14-contact-element-2026-11-04.md`.
+   `research/m8-stop-organs-2026-11-04.md`, `research/m14-contact-element-2026-11-04.md`, `research/routine2-2026-11-04.md`,
+   `research/routine1-2026-11-04b-plan-check.md`, `research/plan-consonant-releases-2026-11-04.md` (with its Results).
+   Tools added 2026-11-04: `m14_contact_check.py` (seal + release shape), `m15_release_hf.py` (release HF vs singers / VTL),
+   `m15_dbg_render.py` (per-sample record), VocalTractLab yardstick `tools/vtl/README.md`.
 3. Data (not in git): `bash tools/fetch_phase_data.sh` (NUS-48E, VocalSet, GTSinger, Ruthven, Mainka, Dresden, Whisper;
    hosts in `research/access.md`); rtMRI: `pip install --break-system-packages remotezip; python3 tools/fetch_usc75.py`.
 4. Propose the next step below to the user and wait for "go". Keep messages short. Renders take ~4–5 min, the gate ~9–11
@@ -91,13 +94,26 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
 - Single-number acceptance; patch chains.
 
 ## Known issues
+- **Releases carry 20-35 dB too much energy at 10-20 kHz** vs singers and VocalTractLab, seal or not (M15,
+  `prototype/m15_release_hf.py`, `renders/m15_release_hf.json`): the tube in front of a release rings at 14-18 kHz and the
+  sqrt(f) wall losses stop growing above 8 kHz. Most likely the physical content of the user's "clicks".
+- **Velum membrane (Dang 2016) has no static support:** behind a sealed closure it bulges 2-14 cm³ and vents the oral pressure
+  into the nose (flows up to 480 cm³/s); a raised velum pressed on the pharyngeal wall cannot. Fix belongs to "finish B".
+- **Jet source law:** our option B is ρv²(v/c) (∝ v³) without the published sqrt(A) factor (Birkholz 2014 / Stevens 1998:
+  p_s = G |v|³ sqrt(A)), which quietens the hiss at tiny openings. Not changed (user-approved law); a decision if needed.
+- **Click counter caveat:** `click_count.py` counts impulses relative to the local median of a peak-normalised file; one huge
+  spike lowers the whole file and the count drops (rs1: 1). Read it with the release levels (M5) and M15, never alone.
+- Seal + 500 Hz jet + per-sample release are built but OFF (`SPEAKER_CONTACT=1`, `SPEAKER_JETFC=500`; `SPEAKER_RELTIME`
+  acts with the seal); `SPEAKER_IMPBC` (implicit Borda-Carnot everywhere) off, no effect; numba bakes it at compile time.
 - Closures leak (above). No jaw; vowel tongue-tip rests sit at the fit limit in aa / eh / oo / ah / aw (the Ruthven-posture
   conditional mean keeps the /a/ tip low too, so the fit is not the only cause).
 - /p/ VOT too long; voiced releases (b, d) make no post-release noise; bursts weak at 10 ms control.
 - s / sh / z spectra (front-of-mouth geometry); /ð/ ~7 dB loud; /b/ closure too loud with the velum.
 - Glottal aspiration is a filtered-noise stand-in; ring 2.5–4 kHz ~5 dB weak; no sex scaling; speech (not singing)
   kinematics.
-- Unverified (summariser-read): Massey rates, Löfqvist / Ridouane timing, Birkholz values. rtMRI kinematics measured on
+- Verified 2026-11-04: Massey 1994 release rates (100 / 25 cm²/s, §2.3 / §2.6, from Fujimura) and the Birkholz 2014 source
+  law (text read via the fetch tool; the PDF host is blocked for the shell). Still unverified (summariser-read): Löfqvist /
+  Ridouane timing, other Birkholz values. rtMRI kinematics measured on
   3 men with a simple edge tracker (2.4 mm pixels, 12 ms frames).
 
 ## Next step (propose, then wait for "go")
