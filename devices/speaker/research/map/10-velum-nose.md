@@ -1,0 +1,33 @@
+# 10 Velum and nose
+
+## Human
+- Velopharyngeal port opens for nasals; many classical singers open it slightly on [a] (Sundberg 2007).
+- The velum is not an on/off switch: its vibration carries the voice bar into the nose; transvelar attenuation ~20 dB
+  below 1 kHz, > 30 dB near 2.5 kHz (Dang, Wei, Honda & Nakai 2016).
+- For oral sounds the raised velum is pressed against the posterior pharyngeal wall (static support).
+- Nasal cavity ~11 cm, ~23 cm³; sinuses add pole-zero pairs (Dang & Honda 1995; Pruthi 2007).
+
+## Data we hold
+| What | Numbers | Where | Status |
+|---|---|---|---|
+| Dang 2016 velum | area 8.77 cm², thickness 0.634 cm, mass 5.894 g (2 layers), stiffness 2.38e4 dyn/cm per layer, damping 61.96 | `singer.py` VEL_* | verified (Table I / II read); Table III rejected (inconsistent) |
+| Nasal murmur of singers (NUS) | m −3.9 dB, n −4.5, ng −3.5 re vowel; centroid ~460-506 Hz | M4 | verified |
+
+## Our model
+- Port area from the score (nasals; shut at oral stops `SPEAKER_VELSHUT`); membrane (`SPEAKER_VEL`, on): one mass on
+  2 springs / dampers between the velum cell and the nose; nose + paired sinuses; nostril radiation.
+- Status: built; N1 too high; membrane without static support.
+
+## Discoveries
+- 2026-11-03 M6: membrane matches the paper's attenuation below 1 kHz (−19.5..−21 dB); /b/ closure ~16 dB too loud.
+- 2026-11-04 M8: velum still open in the "gently" /t/ after /n/ → no pressure, no burst → `VEL_SHUT`.
+- 2026-11-04 rs1 / rs3: under a sealed closure the membrane bulges 2-14 cm³ (flows to 480 cm³/s), venting the oral
+  pressure into the nose; not the spike's cause, but unphysical: needs the static support of a raised velum.
+
+## Couplings
+- Reads 09 (oral pressure), 01 (port plan); drives the nose (sound), voice bar (07), pitch (nasal coupling changed note
+  errors, M6).
+
+## Open questions
+- Static support (contact with the pharyngeal wall, levator tension): data.
+- Second layer of Dang's model (above 1 kHz 5-15 dB small); N1.

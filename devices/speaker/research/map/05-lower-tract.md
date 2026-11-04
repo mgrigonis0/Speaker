@@ -1,0 +1,34 @@
+# 05 Lower tract — epilarynx, pharynx, piriform, larynx height
+
+## Human
+- Singer's formant (F3-F5 cluster near 2.5-3 kHz) needs the lower pharynx ≥ ~6× the epilarynx outlet (Sundberg 1974).
+- Singing vs speech (Mainka et al. 2015, 13 male singers, MRI, CC0): larynx −8 mm, hypopharynx area +21.9 %, epilarynx
+  n.s.; epilarynx / hypopharynx ratio 0.29 → 0.26.
+- Piriform sinuses add zeros at 4-5 kHz; valleculae, laryngeal ventricle (Helmholtz, extra formant ~3 kHz: Honda et al.).
+- Larynx rises with pitch, lower with loudness (PMC4838265).
+
+## Data we hold
+| What | Numbers | Where | Status |
+|---|---|---|---|
+| Mainka 2015 full text + raw MRI | above | `/home/claude/data/mainka`, `control-measurements-2026-11-03.md` | verified (text read; raw not measured) |
+| Story 1996 epilarynx | 2.4 cm, 0.30 cm² median | `g_tract.EPI` | verified (published table) |
+| Piriform (Dang & Honda MRI means) | — | engine-arch S1b | verified |
+| VocalSet men "row" LTAS / formants | singers F3 ~2490, F4 ~2880 (cluster); 2.5-3 kHz −18 dB re strongest band vs ours −47 (Story path) | `row-comparison-2026-11-02.md` | verified |
+
+## Our model
+- Epilarynx tube 2.4 cm / 0.30 cm² + singer technique (larynx −0.8 cm, hypopharynx ×1.22, Mainka) in `g_tract.py`;
+  piriform branches in `phys_tract.py`; no ventricle, no valleculae.
+- Status: built partially; ring 2.5-4 kHz ~5 dB weak (handoff).
+
+## Discoveries
+- 2026-11-01 (old engine): no F3-F5 cluster forms at any ratio in the 5-cosine tube.
+- 2026-11-02: Story-model /a/ 8-20 dB weaker at 1-3 kHz than the MRI /a/ it was fitted to (short epilarynx); vowel targets
+  were a speaker's, not a singer's → recalibrated to VocalSet singers.
+- 2026-11-03: Mainka's measured technique replaces the fitted one (−1.2 cm, ×1.45 was too much).
+- 2026-11-01 S2n: ~12 kHz part of the kazoo is the tract (piriform resonances, 1D limit → 06 / S5).
+
+## Couplings
+- Loads the folds (04: epilarynx sets interaction strength); sets vowel colour and ring (06); larynx height changes length (08).
+
+## Open questions
+- Ventricle and valleculae (ring); larynx height following pitch and loudness (not driven yet).

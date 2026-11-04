@@ -1,6 +1,9 @@
 # Speaker — the body map (living document; started 2026-11-04)
 
-**Rule (user, 2026-11-04 20:45):** "always keep a mental note of how the whole process works." This file is that note.
+**Rule (user, 2026-11-04 20:45 / 20:53):** "always keep a mental note of how the whole process works" … "every time something
+new gets added or you make a discovery when building something, the map gets populated". This file is the overview; the
+**knowledge lives in the node files `map/01..12`** (human physiology with sources, the data we hold, our model, a dated
+discovery log, couplings, open questions); how to add: `map/README.md`.
 Every proposal names where it sits on this map and which couplings it touches; every result updates the map (status,
 couplings found). Routine 1 and 2 check it. If the map and the code disagree, the code is measured and the map fixed.
 
@@ -76,5 +79,11 @@ flowchart LR
 | /l/, /r/ | tongue shape (side channels for /l/), transitions |
 | Consonant edge softness | all of the above together (see `consonants-whole-view-2026-11-04.md`) |
 
-## 5. Change log of the map
+## 5. Nodes
+01 control · 02 ear · 03 breath · 04 folds · 05 lower tract · 06 acoustics · 07 walls · 08 articulators · 09 closures ·
+10 velum / nose · 11 turbulence · 12 measures — files in `map/`.
+
+## 6. Change log of the map
 - 2026-11-04: created from the code and today's measurements (M14 seal, M15 ringing, rs3 velum, ear check).
+- 2026-11-04: knowledge layer added: 12 node files populated from all research notes since 2026-11-01 (anatomy audit,
+  S1-S2, Stage A / B, Phase M / G, slice 1, M4-M15, Routines), with data sources, status and discoveries.

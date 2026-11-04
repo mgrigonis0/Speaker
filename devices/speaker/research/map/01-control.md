@@ -1,0 +1,44 @@
+# 01 Control — score, timing, gestures
+
+## Human
+- Consonants hardly stretch with the note; the note's extra time goes to the vowel (NUS, GTSinger).
+- Pitch moves during the consonant: the "b" of "boat" closes 20-30 ms before the pitch midpoint (VocalSet row).
+- Gestures overlap (coarticulation); the jaw and tongue move together; tissue speed limits everything (rtMRI).
+- Singing timing differs from speech: shorter VOT for /p/, longer for /b/, shorter stop gaps (McCrea & Morris 2007;
+  Falk et al. 2016 — abstracts).
+
+## Data we hold
+| What | Numbers | Where | Status |
+|---|---|---|---|
+| NUS-48E (12 singers, sung + read, phone labels, 25,474 sung phones) | durations: voiceless stop CV 0.117 s, voiced 0.078; fric 0.131 (/s/ 0.177); nasal 0.090; /h/ 0.083; glides w 0.128, y 0.162 | `/home/claude/data/nus*` (all 96 wavs), `research/control-measurements-2026-11-03.md` | verified (measured); label clock fixed by `M4.label_scale` |
+| GTSinger English (phoneme alignment) | stop 0.080 / 0.050, fric 0.120-0.140, nasal 0.080 | huggingface labels | verified (measured); CC BY-NC-SA |
+| VocalSet men's / women's "row" line | r half-depth 0.118 s (women 0.17), whole 0.245, entry 0.153 / exit 0.104; F3 dip at r ~1640 Hz | `prototype/refs/vocalset`, `renders/m3_row_measure.json` | verified (measured) |
+| Singers' closure / release times | per stop, NUS (anchors for gestures) | `renders/m4_consonant_reference.json` | verified |
+| rtMRI kinematics (USC 75-speaker, 3 men, VCV) | closing 96 ms 10-90 %, opening 120 ms; 23 / 19 cm/s; amplitude 1.0-2.3 cm | `renders/m11_rtmri_kinematics.json`, `/home/claude/data/usc75` | verified (measured; speech, 2.4 mm pixels) |
+| VOT of singers (NUS men) | t 46.9 ms, p 23.9, k 39.4 | `prototype/m8_vot_reference.py` | verified |
+| Vurma et al. 2025 (sung voiced consonant duration vs recognition) | — | — | checked, not read |
+
+## Our model
+- `score.py` (one score): vowel targets, consonant overlays (virtual targets beyond the wall), tissue-speed gestures
+  (`SPEAKER_KIN`, on), contact anchored on singers' closure times, glottal abduction timing (`SPEAKER_GLOT`, fitted to
+  /t/ VOT), velum shut at stops, release per sample (`SPEAKER_RELTIME`, with the seal). Control rate 100 Hz chunks.
+- `lyrics.py`: text → phonemes (CMU dict, maximal onset).
+- Status: built, partial (speech kinematics, overlay rules, no jaw coordination).
+
+## Discoveries
+- 2026-11-03 Phase M: hand-picked durations replaced by NUS / GTS measurements; consonants do not stretch with notes.
+- 2026-11-03: "row" in classical straight takes is nearly pure [o] (F2 −5 %): a strong offglide would be wrong.
+- 2026-11-04 M10: our tongue tip moved ~10× faster and up to ~4× further than tissue ("organs spasming"): gesture times
+  were hand-picked (35 ms), vowel tip rests sat at a fit floor, no jaw.
+- 2026-11-04 M11: tissue-speed gestures built; tip peak 240 → 42 cm/s; user: "they glide … no artifacts like before".
+- 2026-11-04 M14 / S2: releases fall on 10 ms chunk edges unless run per sample (up to 10 ms late, ~8× slow): fixed for
+  releases (`SPEAKER_RELTIME`). General lesson: anything faster than 10 ms must run inside the chunk.
+
+## Couplings
+- Drives 08 (articulator targets), 10 (velum), 04 (abduction, CT plan), 03 (breath plan).
+- Read by 02 (the ear integrates only on consonant-free stretches).
+
+## Open questions
+- Sung (not spoken) articulator kinematics: no sung rtMRI read yet.
+- Coarticulation from data (Birkholz 2013 dominance model, published) instead of overlay order.
+- Vowel-to-vowel and velum timing: not measured (`VV_TRANS`, `VP_LEAD` still hand-picked).

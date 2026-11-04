@@ -1,0 +1,39 @@
+# 09 Closures — contact, pressure, release
+
+## Human
+- A closure is tissue contact (zero area). Pressure behind it builds to about the subglottal pressure (Massey 1994 §2.1;
+  his model uses 9 cmH₂O).
+- Release: area grows ~100 cm²/s labial / alveolar, ~25 velar (Massey 1994 §2.3 / §2.6, from Fujimura; **verified**); the
+  area rises fast, pauses, rises again; the burst is the flow during the pause (Hanson & Stevens 2000); transient 1-3 ms,
+  ~15-20 dB below the following vowel (Massey §3.2).
+- Real releases keep most of their > 2 kHz energy after the first 4 ms (noise follows at once).
+
+## Data we hold
+| What | Numbers | Where | Status |
+|---|---|---|---|
+| Singers' release (NUS men, M5) | t: rise 9 ms, duration 32 ms, level −8.9 dB re vowel [−13.3..−5.9]; k −8.5; p −6.7 | `renders/m5_release_reference.json` | verified |
+| Release shape (share of > 2 kHz energy in first 4 ms of 12) | real medians t .24, d .33, b .38 (n 6-17 per stop; all-96-file recompute pending) | `renders/m14_release_shape_real.json`, `m14_contact_check.py` | verified (small n) |
+| Release HF (10-20 vs 2-10 kHz) | see 06 | M15 | verified |
+| Edge steepness at consonant boundaries (0.3-8 kHz, dB / 5 ms) | real: b fall 3.5, t fall 6.3, r fall 1.9, s rise 10.3, t rise 8.9 | `routine2-2026-11-04b.md` | verified (measured) |
+| VocalTractLab full line | releases b .50 / d .24 / t .00; levels −22 / −18 / −10 dB; clicks 0 | `tools/vtl/`, `renders/vtl_row_full.mp3` | verified (measured) |
+
+## Our model
+- Closure floor `A_CLOSED` 0.01 cm² (leaks 53-142 cm³/s) by default. M14 contact element (`SPEAKER_CONTACT=1`, off):
+  flow 0 at contact, opens continuously (true open area, momentum-form inertance, implicit losses). Release per sample at
+  the published rate (`SPEAKER_RELTIME`). Glottal abduction timing (04), velum shut at stops (10).
+- Status: built behind switches; default leaks.
+
+## Discoveries
+- 2026-11-04 M13: the 0.01 cm² floor is a hole: 40-140 cm³/s through every "closed" stop; pressure stays low.
+- 2026-11-04 M14: seal → 0 flow, pressure near lung; releases become bare bursts ~20 dB too strong (hiss late, 11).
+- 2026-11-04 S2: under a seal the velum membrane bulges (10); the "gently" /t/ after /n/ makes a +44 dB spike.
+- 2026-11-04 edges: several consonant edges 2-6× steeper than singers (b closure, r, t closures, s / t of "stream").
+- Whole view: soft real edges need voice bar + gradual contact + immediate noise together.
+
+## Couplings
+- Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum
+  sealed and supported), 11 (noise at release), 06 (front-cavity ring).
+
+## Open questions
+- Tissue contact that grows / peels gradually (contact area vs force); jaw share of the release.
+- Two-stage release (Hanson & Stevens) from the geometry.
