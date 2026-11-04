@@ -31,6 +31,8 @@
   **no tissue attenuation**; voice-bar spectral shape matched (RMSE 2.3-3.8 dB, 0-800 Hz, 6 men); K 65-100 k, M 2.0, B 800-2000
   (ours in the family). Level relative to the vowel was **not** tested (peak-normalised) — our 11-03 trial failed on level.
   The "no data" block is lifted for shape; level is checked against M4 closure depths.
+- 2026-11-04 Ohala & Riordan 1979 (abstract): without cavity enlargement voicing stops 5-10 ms after closure; longer for /b/
+  and after high vowels (compliance). Expansion to be measured in rtMRI (pharynx width, larynx height; b d g vs p t k) (`stage-k-data-2026-11-04.md`).
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

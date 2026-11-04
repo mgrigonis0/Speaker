@@ -23,6 +23,9 @@
 - 2026-11-04 M8: velum still open in the "gently" /t/ after /n/ → no pressure, no burst → `VEL_SHUT`.
 - 2026-11-04 rs1 / rs3: under a sealed closure the membrane bulges 2-14 cm³ (flows to 480 cm³/s), venting the oral
   pressure into the nose; not the spike's cause, but unphysical: needs the static support of a raised velum.
+- 2026-11-04 Stage K data: our membrane under 6 cmH₂O would bulge ~1 cm (no static support); real velums are held by
+  levator tension and contact. Dang 2016 has an open copy (JAIST); Kuehn & Moon 1998 closure force paywalled. Substitute:
+  measure velum movement during closures in rtMRI (35 men) (`stage-k-data-2026-11-04.md`).
 
 ## Couplings
 - Reads 09 (oral pressure), 01 (port plan); drives the nose (sound), voice bar (07), pitch (nasal coupling changed note

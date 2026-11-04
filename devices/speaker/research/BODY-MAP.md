@@ -126,6 +126,10 @@ measured here.
   our rtMRI 96 ms; Birkholz & Zhang 2025 radiate the voice bar with no tissue attenuation (shape fitted, level untested);
   Monson 2014 puts the 16 kHz octave ~−28 dB; Story & Vorperian 2018 give the female-body recipe; **Risse 2025 is ~600× slower
   than real time — the map's "100× faster" precedent was a 2026 talk, corrected.** The rest are paywalled / books (listed).
+- 2026-11-04 (Stage K data, user: "don't make compromises … find a substitute"): every consonant-body gap checked
+  (`stage-k-data-2026-11-04.md`). USC 75 has **3D volumes** (35 men, 1.25 mm, held consonants incl. /l/, clench, yawn) besides
+  the 2D video (all 75 downloaded): jaw, /l/, contexts, expansion and velum movement become measurable. Asked of the user:
+  Westbury 1983, Kuehn & Moon 1998, Löfqvist & Yoshioka 1980 PDFs; any singing rtMRI.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can

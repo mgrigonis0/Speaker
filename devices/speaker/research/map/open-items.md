@@ -14,16 +14,16 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Two asymmetric nasal passages (10) | S1 plan | open |
 | Wall radiation / voice bar (07) | S1 plan | open (off). 11-04: Birkholz & Zhang 2025 radiate walls with no tissue attenuation and match voice-bar shape; level vs vowel untested → check against M4 depths |
 | Lung volume and elastic recoil (03) | S2 plan | open |
-| Jaw (08) | S3 plan | **open — main body gap** |
+| Jaw (08) | S3 plan | **open — main body gap**; data found 11-04: rtMRI chin edge 35 men + 3D 'clench' (`stage-k-data-2026-11-04.md`) |
 | Two-stage release (09) | S3 plan | open |
 | R1:f0 formant tuning (08) | S3 plan | open (needed for high / female voices) |
 | Melisma (01) | 11-03 | open |
 | Larynx height driven by pitch / loudness (05) | S6 plan | open |
 | Registers M1 / M2, falsetto, fry, ventricular folds (04) | S7 plan | open |
 | Female / child / older bodies (08 + 04) | aim | open (tract scaling failed G-a.3; folds not scaled at all) |
-| Active cavity expansion in voiced stops (07 / 09) | 11-04 | open (no data) |
-| Velum static support (10) | 11-04 | open (no data) |
-| /l/ side channels (08) | 11-04 | open |
+| Active cavity expansion in voiced stops (07 / 09) | 11-04 | open; substitute 11-04: measure pharynx / larynx in b d g vs p t k (rtMRI, 35 men); Ohala & Riordan 1979: voicing dies 5-10 ms without it |
+| Velum static support (10) | 11-04 | open; substitute 11-04: velum displacement in closures from rtMRI (our membrane would bulge ~1 cm) |
+| /l/ side channels (08) | 11-04 | open; data 11-04: 3D /ala/ 35 men; Zhang & Espy-Wilson 2003 lengths / zeros |
 | Published turbulence law for every jet incl. glottis (11) | 11-03 | open (500 Hz state built, off; √A, colour, tapers not) |
 | 3D / high-frequency layer (06) | S5 | open (decision on method pending) |
 | UI mockup | 11-02 | dropped for now (user 11-04) |
@@ -93,7 +93,9 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Flanagan & Cherry 1969; "used by Sondhi & Schroeter / VTL" | old noise (11) | memory |
 | Story 2005 Tables (read), Story 2008 (data via code, spot-checked) | (08) | read / partly |
 | Birkholz & Zhang 2025 wall model values | wall radiation (07) | **read 11-04**: no tissue attenuation; shape fitted, level untested |
-| Dang 2016 (full PDF via a summarising tool) | velum (10) | read via summary; Table III inconsistent |
+| Dang 2016 (full PDF via a summarising tool) | velum (10) | read via summary; Table III inconsistent; open copy at JAIST repository found 11-04 |
+| Westbury 1983 (cavity enlargement); Kuehn & Moon 1998 (velopharyngeal closure force) | (07 / 10) | paywalled — asked of the user 11-04; own rtMRI measurement as substitute |
+| Sung articulator kinematics (rtMRI of singing) | (01 / 08) | no open dataset found 11-04; speech kinematics + singers' timing (declared) |
 | rtMRI tip estimates (eyeballed, one man) | (08) | superseded by M11 measurement (3 men) |
 | Remez 1981 sine-wave speech; "VTL / TubeTalker sing clear words" | told the user | Krug 2021 found VTL TTS ≈ non-commercial synthesisers; Remez not checked |
 | Monson 2014 (high frequencies) | (06) | **read 11-04**: 16 kHz octave ~−28 dB; HFE limens 1-6 dB |
