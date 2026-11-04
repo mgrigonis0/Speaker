@@ -33,6 +33,9 @@
   The "no data" block is lifted for shape; level is checked against M4 closure depths.
 - 2026-11-04 Ohala & Riordan 1979 (abstract): without cavity enlargement voicing stops 5-10 ms after closure; longer for /b/
   and after high vowels (compliance). Expansion to be measured in rtMRI (pharynx width, larynx height; b d g vs p t k) (`stage-k-data-2026-11-04.md`).
+- 2026-11-04 Rothenberg 1968 (read, Westbury substitute): measured wall compliance 0.38-0.68 ml/cmH₂O (lax cheeks up to ~4);
+  passive yielding alone voices ~20-30 ms; active pharyngeal expansion 6-8 ml (to 10), τ ~70-90 ms; tongue base ~0.5 cm
+  forward, larynx < 0.2 cm down. Ours (static, from k_w and the perimeter): ~1.0 ml/cmH₂O → passive part right, active missing.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

@@ -80,7 +80,7 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Holmberg et al. 1988 flow tables | flow targets (04) | **unread** |
 | Titze 2002 Appendix A (closed-glottis pressures) | folds (04) | unread (not found open) |
 | Stevens 1998 U³A^−2.5 and the critical Re 1800 | old noise source (11) | law confirmed second-hand; Re_c unread |
-| Löfqvist & Yoshioka 1980 timing; Ridouane et al. | abduction (04) | located (Haskins SR-59/60, DTIC ADA082034 p. 103), tool cannot reach the page: ask the user |
+| Löfqvist & Yoshioka 1980 timing; Ridouane et al. | abduction (04) | **substituted 11-04**: Ridouane et al. + Hoole & Bombien 2014 read → s + stop = one peak; our per-obstruent rule wrong for /st/ |
 | Fujimura 1962 nasal zeros | nasal checks (10) | teaching material only |
 | Espy-Wilson 1992 (/r/, glides) | targets (01 / 08) | abstract only |
 | Kahn 1976 / Selkirk 1982 (syllabification) | lyrics (01) | not read |
@@ -94,7 +94,8 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Story 2005 Tables (read), Story 2008 (data via code, spot-checked) | (08) | read / partly |
 | Birkholz & Zhang 2025 wall model values | wall radiation (07) | **read 11-04**: no tissue attenuation; shape fitted, level untested |
 | Dang 2016 (full PDF via a summarising tool) | velum (10) | read via summary; Table III inconsistent; open copy at JAIST repository found 11-04 |
-| Westbury 1983 (cavity enlargement); Kuehn & Moon 1998 (velopharyngeal closure force) | (07 / 10) | paywalled — asked of the user 11-04; own rtMRI measurement as substitute |
+| Westbury 1983 (cavity enlargement) | (07) | paywalled → **substituted by Rothenberg 1968 (read)**: passive compliance 0.4-0.7 ml/cmH₂O (ours ~1.0), active expansion 6-10 ml |
+| Kuehn & Moon 1998 (velopharyngeal closure force) | (10) | paywalled, no open substitute with numbers → measure velum movement in rtMRI |
 | Sung articulator kinematics (rtMRI of singing) | (01 / 08) | no open dataset found 11-04; speech kinematics + singers' timing (declared) |
 | rtMRI tip estimates (eyeballed, one man) | (08) | superseded by M11 measurement (3 men) |
 | Remez 1981 sine-wave speech; "VTL / TubeTalker sing clear words" | told the user | Krug 2021 found VTL TTS ≈ non-commercial synthesisers; Remez not checked |

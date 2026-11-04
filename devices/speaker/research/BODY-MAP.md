@@ -130,6 +130,9 @@ measured here.
   (`stage-k-data-2026-11-04.md`). USC 75 has **3D volumes** (35 men, 1.25 mm, held consonants incl. /l/, clench, yawn) besides
   the 2D video (all 75 downloaded): jaw, /l/, contexts, expansion and velum movement become measurable. Asked of the user:
   Westbury 1983, Kuehn & Moon 1998, Löfqvist & Yoshioka 1980 PDFs; any singing rtMRI.
+- 2026-11-04 (paywalls substituted): Rothenberg 1968 for cavity expansion (our passive compliance ~1.0 ml/cmH₂O is in the
+  measured range; active 6-10 ml missing); Ridouane et al. + Hoole & Bombien 2014 for glottal timing (our /st/ rule is wrong);
+  Traser 2014 for the supine bias; velum closure force has no open substitute → rtMRI measurement.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can
