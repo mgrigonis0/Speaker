@@ -34,3 +34,12 @@
 ## Open questions
 - Sg1-3 measured on our tree: not checked against Lulich since S1.
 - Lung volume / recoil over long phrases: not modelled.
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- S2a: SPL vs pressure +11.8 dB per doubling of Psub (+7.2 per doubling of excess); S2z (adopted posture): +16.1 / +7.0
+  (singers 8-9 per doubling of excess, Sundberg, Titze & Scherer 1993). SPL at 30 cm 55 / 61 / 72 / 83 dB at 3 / 4 / 6 /
+  10 cmH₂O.
+- S3g: the 1 kHz boundary-layer resistance was applied to the MEAN flow (~9× Poiseuille in the epilarynx): supraglottal mean
+  4.2 cmH₂O (real ≈ 0), starving the folds → steady-flow friction split at 5 Hz. Psub ≈ lung pressure now; real lower-airway
+  resistance (~1 cmH₂O) not modelled.
+- Mean flow (adopted posture) 223-262 mL/s at 3-8 cmH₂O, 345 at 10, 467 at 13 (normal 60-340).

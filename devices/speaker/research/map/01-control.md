@@ -42,3 +42,14 @@
 - Sung (not spoken) articulator kinematics: no sung rtMRI read yet.
 - Coarticulation from data (Birkholz 2013 dominance model, published) instead of overlay order.
 - Vowel-to-vowel and velum timing: not measured (`VV_TRANS`, `VP_LEAD` still hand-picked).
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- Stage B(a)3 (11-02): articulation controller: syllables (midi, s, onset, nucleus, coda); **onset consonants before the beat
+  (vowel on the beat), phrase-final coda held through a 0.25 s tail**; diphthongs as two targets; /h/ = adduction dip.
+- Job 1: `lyrics.py` CMU dict, per-word overrides (sung diction differs from reduced dictionary forms), maximal onset (Kahn
+  1976; Selkirk 1982); one syllable per note (no melisma yet). Glides /w j/ as extreme /u i/ + a constriction (Espy-Wilson
+  1992: pass). CH = T+SH, JH = D+ZH. Voiceless obstruents: one abduction per obstruent (Löfqvist & Yoshioka 1980, not read).
+- Pitch over the phrase: steady plans within 7 c; errors were dynamic (ear windows, carried corrections, sonorants unplanned).
+  "-ver" −50 c near threshold pressure (unverified regime effect). /s/+/w/ clusters (sells, sweet) −19 / −43 c.
+- Test phrases: "Ah, the moon's gazing over the horizon" (C♯ minor, Stage B), "She sells sweet wine to you", "Row, row, row
+  your boat, gently down the stream" (slice 1 onward).

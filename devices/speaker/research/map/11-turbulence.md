@@ -38,3 +38,14 @@
 ## Open questions
 - One published law for every jet including the glottis; recalibrate (declared) after the speed change; held-out check.
 - Above 5 kHz the noise spectrum also depends on 3D acoustics (06).
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- Stage B Job 1 (11-02): TEMPORARY source p_s = K N(t) U³ A^−2.5 (Stevens) above Re_c 1800, band 200 Hz-10 kHz, teeth obstacle
+  if the jet leaves > 1.1 cm behind the lips; calibrated on Wilde 1995 (/ʃ/ −22.9, /θ/ −40.2; /f/ check −25.0: FAIL 16 dB loud —
+  its jet leaves at the lips with no front cavity); /ʃ/ peak 2.06 kHz (low).
+- **Bug found:** the jet (Borda-Carnot) loss faded linearly 0 → 0.1 cm², so /ʃ θ/ got half and /f/ (0.101) none: 778 cm³/s
+  through a gap whose Bernoulli limit is ~316 → KIN_A0 0.1 full, fade to 0.3. Gate clicks 39 → 8.
+- Slice 1 (11-03): Flanagan & Cherry (Re² − Re_c²) form at jet exits only (U³A^−2.5 exploded at tiny openings: crackle);
+  cap at the mean jet's dynamic pressure; user: "static"; → mean-jet (5 Hz) speed.
+- Aspiration (S2c): LeTalker model (Re on glottal width, Re_c 1200, 300-3000 Hz noise × (Re² − Re_c²)): harmonic-flicker
+  coherence 1-4 kHz now VocalSet-like (0.48 → 0.0-0.14), but noise between harmonics stays ~8 dB too low.

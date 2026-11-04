@@ -34,3 +34,12 @@
 - **Inconsistency:** the loss perimeter treats the first 3.2 cm as epilarynx (`phys_tract.EPI_LEN`, MRI /a/) while the
   geometry's epilarynx is 2.4 cm (`g_tract.EPI`): 0.8 cm of pharynx gets the narrow-tube losses. Small; to align.
 - Ventricle and valleculae (ring); larynx height following pitch and loudness (not driven yet).
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- S3a (11-01): vowel substrate = Story 1996 MRI PCA (2 modes 88 %) + Mainka singer lower tract → **F3 / F4 cluster emerges
+  on /a/ (2651 / 3085 → 2460 / 2910 Hz)**.
+- S2o / S2v: epilarynx width sets the tract's feedback on the folds (interaction); widening moves NAQ / MFDR toward singers
+  but would lose the singer's formant (outlet ≤ 1/6 of lower pharynx, Sundberg 1974): not a fix. Open: whether a supine
+  speaker's MRI epilarynx (0.21 cm²) is narrower than a classical singer's.
+- S1b: piriform sizes from Dang & Honda 1996/97 (3 men: depth 1.6-1.9 cm, volume 1.11-1.48 cm³, zeros 4.10-4.36 kHz replicas):
+  1.75 cm × 0.74 cm² → /a/ zero 3.99 kHz, F5 3.49 kHz freed. User: "~3 kHz region now audible".

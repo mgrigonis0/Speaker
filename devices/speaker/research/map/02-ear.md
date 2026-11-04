@@ -25,3 +25,15 @@
 
 ## Open questions
 - Singers' real correction behaviour on consonants (do they correct intrinsic F0 dips?): not measured.
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- S2c (11-01): pitch map from the engine's own F0 vs CT; feed-forward per note; pitch-shift reflex (latency 0.13 s:
+  Burnett 1998, Hain 2001, Larson 2000; integral 0.2 s, Larson 2001); "natural but not musical" was tuning 29-45 c off and
+  creep, fixed (±2 c). Within-note spread narrower than VocalSet (30-73 c).
+- S2f: **loudness-shift reflex** (latency 157 ms, Bauer et al. 2006) on lung pressure; per-note equal-loudness pressure;
+  voice-range limit (low notes quieter, as in voice range profiles); pitch-pressure compensation 2 Hz/cmH₂O.
+- S2g: note changes cross-fade over 70 ms (trained singers execute intervals in ~60-70 ms) — removed note-change clicks.
+- Stage A: the loudness reference captured inside the 0.45 s onset sat ~15 dB low → the loop drove pressure down 22 dB on
+  /o/ → /u/; the pitch reflex then hunted. Fixed (reference after onset). Same bug was latent on main.
+- Stage B: ears integrate only on consonant-free windows (window + 20 ms); corrections restart per note; voiced sonorants
+  planned on pitch; anti-windup L_MAX 4 dB.

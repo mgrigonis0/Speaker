@@ -37,3 +37,16 @@
 - Female / child / older bodies: region-by-region scaling (Story, Vorperian 2018) not read (PMC bot check) — G-a.3 fails.
 - Jaw: positions and speeds from the USC rtMRI (data in hand, not measured); tongue rests per vowel from rtMRI.
 - /l/ side channels; sublingual and interdental side cavities.
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- S3e (11-01): the 1996 MRI /i/ was a near-fricative (0.094 cm²): /i/ 20-23 dB weak, half the flow → 2002 session /i/
+  (0.35 cm², Story 2008) used. VocalSet singers sing /e i o u/ within a few dB of /a/.
+- Intrinsic vowel pitch comes out reversed (/i/ lower than /a/ at equal CT; real +4-5 %, mostly tongue / hyoid pull on the
+  larynx → an articulator-larynx coupling, not built).
+- S3d: F1 crossing 2·F0 in /i/ → /o/ pulled F0 165 → 188 Hz and surged ~10 dB (F0-F1 interaction; real singers tune F1 with
+  jaw / tongue / lips: formant tuning belongs in the articulators).
+- Stage B(a) (11-02): Story 2005 model implemented from the paper (tiers I-IV, Tables I-III); vowels fitted to our MRI within
+  2.7 % (6.8 % with an airway floor: the formant-only fit had pinched /ʌ/ to 0.058 cm² and choked the phrase); /ʊ/ still
+  pinches. Consonant shapes: liquids pass with tuned rows (/r/ F3 1743 Hz); played-vs-tested mismatch (Routine 1): frames
+  rebuilt on the grid, each frame's own length (worst vowel 7.4 %).
+- Stage B(b) geometric model deferred 11-02 (user), un-deferred 11-03 (model-first plan) → Phase G (`g_*`).

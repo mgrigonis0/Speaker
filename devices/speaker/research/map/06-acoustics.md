@@ -41,3 +41,24 @@
 ## Open questions
 - Why VocalTractLab's 1D does not ring (grid, rate, radiation, losses near the lips) — not yet compared.
 - Which S5 layer is real-time feasible (precomputed 3D, 2D mesh; multimodal is frequency domain).
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- S1 (11-01) acoustic core: uniform tube 476 / 1435 / 2393 / 3354 Hz (pass); closed lips 194-196 Hz BW 94 (pass; old engine
+  974 Hz); closed-glottis F1 BW 27-35 (half-open), 65-102 (close vowels); F2 BW 22-102 (back vowels too narrow); open glottis
+  F1 +3 %, BW 30 → 51; **Sg 576 / 1252 / 1914 Hz (wall fitted), female 635 / 1424 / 2191 (validation)**; piriform dips 4.12 /
+  5.15 kHz; nasal coupling partial. Wall m 2.0 g/cm², r 1100 (S1) → Stage A 3.0 / 1375.
+- S2p: one acoustic model for singing and diagnostics. On MRI vowels: F1 BW median 62, F2 BW 46 (target 50-90); **closed lips
+  213 Hz (fail on MRI /a/)**; **open glottis lowers F1 −12 % (should rise ≤ 13 %: fail, unexplained)**.
+- S2z / S1b: /a/ 1-2 kHz excess is tract (formants too narrow, Praat BW 91 / 24 vs singers 185 / 296, indicative).
+  **Mistake corrected:** pitch-averaged comparison without breath noise read 7-29 dB low at 1.6-4 kHz; fair comparison
+  (full singer, `s1b_sung_ltas.py`): singer's-formant region within ±3 dB; F2 +7 dB; 3.1-4.3 kHz deficit.
+- **Hanna, Smith & Wolfe 2016** (read, Table II): men closed glottis R1 585 ± 70 / B 45 ± 5, R2 1415 / 60 ± 15, R3 2465 /
+  65 ± 20; phonating B 85-90; tract losses ~5× a smooth rigid cylinder.
+- Stage A: friction sqrt(f) from below F1 (4 bands on a 500 Hz base); wall ×1.5 mass, ×1.25 resistance, BL_LOSS 1.25 →
+  closed lips 175 Hz / BW 78 (pass), B1 51 (pass), B2 46 (edge: friction alone cannot widen B2 without overshooting B3), B3 73.
+  3-band layout over-damped 5-8 kHz (/u/ > 6 kHz −46 vs −37). VocalSet /a o u/ > 6 kHz −37 dB; ours −28.5 / −25.2 / −21.0
+  (too bright: part of the fizz).
+- Stage B engine: radiation implicit (trapezoidal; explicit NaN at lip closure); wall coupling scales below A_WALL 0.2 cm²;
+  explicit loss terms capped at closures; Borda-Carnot only downstream of constrictions < KIN_A (at every junction it
+  modulated vowel changes).
+- S2z-b: vowel-change "underlayer" = moving-wall flow stepping per chunk → ramped (Hermite area path, monotone slopes).

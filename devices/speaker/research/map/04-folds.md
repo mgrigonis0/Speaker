@@ -46,3 +46,57 @@
   (`performance-dynamics.md`, 2026-10-31); `perf_analysis.py` / `harm_analysis.py` should be rerun on the physical singer.
 - Breathy / female regimes; registers M1 / M2 and transitions; ventricular folds (styles).
 - Aspiration from the glottal jet with the published turbulence law (replace the stand-in).
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+**Fold model lineage (why it is what it is)**
+- S2a (11-01): IF72 two-mass (Birkholz 2011 Table 1), triangular glottis, chink, Bernoulli + pressure recovery (Avanzini 2006),
+  implicit inside the network. Threshold onset 3.46 / offset 1.69 cmH₂O (pass); **F0 vs Psub −0.04 Hz/cmH₂O (fail: linear
+  springs)**; CQ 0-0.46; H1-H2 −2.7 → +8.5 dB with adduction; brightness 0.80 dB/dB; AC flow ~2× typical.
+- S2b: body-cover (Story & Titze 1995; Titze & Story 2002 rules; constants checked against pyLeTalker GPL — numbers only).
+  **Epilarynx finding:** the narrow MRI epilarynx (0.2-0.5 cm² over ~3 cm) changes the glottal load a lot (AC 941 → 599).
+  Fails: F0 vs Psub, amplitude ~linear in pressure, narrow LCA range.
+- S2b-2: **dynamic (bowing) strain** π²w²/(4L) through the published stress-strain curves → F0 vs Psub −0.4 → +0.4.
+  Triangular glottis: MFDR 2.9e6 → 1.1e6, tilt −4.6 → −18 dB. **Neural ripple** (`mu_pool.py`, Titze 1991 / Fuglevand 1993):
+  jitter 0.29 % (VocalSet 0.23-0.30) — pitch micro-movement now from the muscles.
+- S2b-3/4: "rough, like a person who can't sing" = TA tension ripple; measured firing rates (Luschei 1999: ~24/s) made it
+  worse; fixed with the **Kelvin fibre twitch** (Titze 1996, canine TA constants, Hunter 2004: twitch peak 19 ms vs measured
+  22-32) and **real motor-unit counts** (Santo Neto & Marques 2008: CT 431, IA 268; TA / LCA 268 lower bound) → jitter 0.24 %,
+  shimmer 2.8 %, HNR 27.0 dB, flicker near the low end, coherence still too high.
+- S2d: **five-muscle posture** (`posture.py`, Titze & Hunter 2007 CAJ/CTJ dynamics, Alzamendi geometry; checks: LCA closes in
+  66 ms vs 75, PCA opens ~40 vs 50); sliced bowing fold (`tri` 2); contact quotient is EGG-type (any contact): 0.26-0.41.
+  Source slope chosen LCA = IA 0.5 for Fant's ~−12 dB/oct.
+- S2e: tissue stiffening (cover k(D + 100D³), collision 3k(p + 500p³)) → F0 vs Psub **2.0 Hz/cmH₂O (pass)**. **Note-to-note
+  loudness / brightness jumps:** CT changes posture (posterior gap 2.3 → 0.5 mm² over CT 0-0.4): high notes tighter /
+  brighter — real singers regulate by ear (→ 02).
+- S3b: **closure snap** measure (p99/median of > 6 kHz level, 2 ms frames; VocalSet 2.3-5.2, ≤ 6). **Core trade-off:** more
+  adduction = longer contact (less kazoo) but snap (buzz); real chest voice has long contact without snap. Pitch ceiling
+  ~170-176 Hz from CTJ joint limits (strain ~0.18).
+- S3c: published TBCM (Galindo 2017 / Alzamendi 2022, `tri` 3) not better than slices → the limits are not the slice
+  approximation. **Titze & Story elongation rule (eq. 55)** opens the range: /a/ 128 → 333 Hz.
+- S3f/g: onset click = strongly **subcritical** oscillation (no breathy non-contacting regime above 0.5 mm half-gap).
+  Steady-flow friction bug fixed (→ 06) → level range ~44 dB above threshold; **adduction-led soft onset** (ADD_ONSET 0.12 s,
+  breath 0.45 s): onset 60-70 ms.
+- S2h: "folds swing 2× too far" = lax TA 0.2; firm postures lock up (CQ 1.0, tiny flutter) — the S3b trade-off in sharp form.
+  Human references (PMC10497319, one male: Psub 7.76, AC 507 mL/s, OQ 0.63, MFDR 544 L/s²).
+- S2i: **Zhang 2015**: real voices keep mean flow ~100-200 mL/s by tightening with pressure → `TA_SCHED` firmness follows
+  breath.
+- S2j: hard collision was a bounce (pitch floor 124-149 Hz, contact 8-26 × Psub); `COLK` 0.03 → floor 113 Hz, CQ ~0.4.
+- S2k: soft contact + one longitudinal mode = every slice shuts at full speed (+12-20 dB at 4-13 kHz); hard contact brakes
+  the mode but raises F0 → **contact must be local** → S2l sectioned fold (`tri` 4, 12 sections, tension-coupled; ~10× faster).
+- S2m: closure speed vs DeJonckere & Lebacq 2020 (collision / peak 0.45, in range): not the cause.
+- S2n/S2o: **kazoo is mostly the source**: opening alone 9-13 dB brighter than LF; tract feedback +10-15 dB more, set by
+  **epilarynx width** (MRI /a/ +10-16 dB; 1.0 cm² +6-7; uniform 3 cm² ≤ +2) = real source-tract interaction ("twang").
+- S2q: in-vivo contact pressure 1.03 / 1.77 / 3.76 kPa at 73 / 82 / 93 dB (Díaz-Cádiz 2019 Hertz fit) = ~2.6 × Psub;
+  ours 0.5-2.4 kPa. Contact damping and in-vivo linear law: not the cause.
+- S2r: **layered cover** (`tri` 5, 5 layers): bands near VocalSet (5.2-6.6 kHz −47.2 vs −49.7); firm postures oscillate
+  again; new swell-peak instabilities (period doubling).
+- S2s: **brightening 4× too steep** with loudness (1.1-1.2 dB/dB vs VocalSet 0.26); cover viscosity no effect (removed);
+  firm folds at slack CT period-double → TA capped 0.27.
+- S2t/u/v: flow brightens 2-4× faster than the opening (inertance + acoustic loading: transglottal pressure ~3× its mean at
+  the steepest drop); closure simultaneous along the fold (≤ 0.37 ms); MFDR ~2× singers (Björkner 2005 baritones).
+- S2w: **IAIF pipeline** (`iaif.py`, validated 0.94-1.17); VocalSet NAQ soft 0.154 / loud 0.103, −0.0053 per dB; ours
+  0.099 → 0.057 (1.5-2× too pressed).
+- S2x: **lever test: only adduction moves NAQ** → LCA = IA 0.45 (gap ~0.3 mm, "flow phonation"): brightening 0.24 dB/dB
+  (target 0.26), NAQ on the singers' curve; flows 224-344 mL/s. User: 0.45 better.
+- S2y/z: "throat crackle" = single-cycle pops at note changes from the firmness stepping per chunk → TA ramped per row.
+  **S2 closed 2026-11-02** (passing list and carried items in the handoff / 04 above).

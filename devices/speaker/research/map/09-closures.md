@@ -37,3 +37,11 @@
 ## Open questions
 - Tissue contact that grows / peels gradually (contact area vs force); jaw share of the release.
 - Two-stage release (Hanson & Stevens) from the geometry.
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- Stage B engine (11-02): closures need A > 0 (1e-3 made lip radiation unstable → implicit radiation, wall coupling scaled,
+  explicit losses capped: stable to 1e-4, results independent of 1e-3 vs 1e-4). A_CLOSED 0.01 chosen then (later found to
+  leak, M13).
+- B(a)3: Hermite area path overshot below the closure area at every closure onset / release; clipping stepped the wall flow
+  → one-sample clicks (150× median at /ŋ/ release) → monotone (Fritsch-Carlson) slopes.
+- Slice 1: stop release before a following consonant; first r after voice onset.

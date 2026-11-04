@@ -36,3 +36,14 @@
 
 ## Open questions
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click).
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- **Closure snap** (S3b): p99 / median of > 6 kHz level in 2 ms frames; VocalSet 2.3-5.2, ≤ 6. Stage A: judged **per note**
+  (whole-phrase median hid close-vowel snap).
+- **Harmonic-peak bands** re strongest harmonic (S2c/k): steady-tone radiated bands did not predict phrase renders — judge on
+  renders.
+- **IAIF** NAQ / ClQ pipeline (`iaif.py`, S2w), validated on LF pulses (0.94-1.17) and on the engine's own flow (0.90-1.04).
+- `vocalset_brightness_vs_level.py`, `s2_brightness_per_db.py` (dB per dB), `s2_collision_speed.py`, `s2_closure_anatomy.py`,
+  `s1_suite_mri.py`, `s2_suite.py`, `s3g_soft.py` (threshold, onset, snap, report).
+- Gate: 25 → 33 → 34 checks; click-count regressions need +35 % (seeded counts differ across machines: 29 vs 39 same code).
+- Lesson (S1b): compare like with like — the full singer with breath noise, not steady noise-free tones.

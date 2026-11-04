@@ -32,3 +32,12 @@
 - Two asymmetric nasal passages (planned in the architecture, not built: one passage + paired sinuses).
 - Static support (contact with the pharyngeal wall, levator tension): data.
 - Second layer of Dang's model (above 1 kHz 5-15 dB small); N1.
+
+## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+- Stage B(a)2 (11-02): nasal N1 326 / 342 / 359 Hz (target 250-300); Z1 m 630 (750-1250 indicative), n 1577 (pass).
+- B(a)3: Story's VCV demo port 0.1 cm² choked running voicing (250 cm³/s through 0.1 cm² needs ~5 cmH₂O) → Table I a_np
+  (1.04 / 1.09 / 1.26 cm²), port 40 ms before closure to 40 ms after release.
+- Job 1: **sinuses are paired** (left / right) → N1 /m/ 285, /n/ 308, /ŋ/ 303 Hz (was 300 / 335 / 328); antiresonances /m/ 600,
+  /n/ 942 still below indicative targets (primary Fujimura not read). Scan: nasal length, velum position, cross-section had
+  small effects; sinuses off +50 Hz.
+- S1: nasal coupling on /a/ only ~1 dB F1 attenuation; sinus zeros faint (vs Sundberg 2007, Dang & Honda).
