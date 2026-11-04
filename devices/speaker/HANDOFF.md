@@ -120,6 +120,17 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
   3 men with a simple edge tracker (2.4 mm pixels, 12 ms frames).
 
 ## Next step (propose, then wait for "go")
+**Stage K — consonant body: APPROVED (user "go", 2026-11-04 22:46); plan `research/plan-stage-k-2026-11-04.md`.**
+Criteria from real singers only (K-a words ≥ 0.8 × singers, user 22:53); VocalTractLab dropped as a yardstick (K0.1 showed
+it spikier than ours, words 0.22 vs ours 0.33, its clean 10-20 kHz = a 12 kHz output filter).
+Done: K0.1 (`research/m16-k01-vtl-edges-2026-11-04.md`, `prototype/m16_edges.py`), K0.2-K0.4 first pass
+(`research/m17-rtmri-body-2026-11-04.md`: velum still under pressure; jaw ~40 % of /t d/ after /a/; line measures invalid).
+**Next (fresh chat):** K0 continues — edge-based rtMRI measures with a zoomed QA sheet (re-fetch
+`/home/claude/data/usc75/video.zip` from figshare file 26416990 and unzip the 35 men's vcv / bvt / postures; registration is in
+`renders/m17_registration.json`), validate tracking on known contrasts, then K0.5-K0.7 from the 3D volumes (figshare file
+26420580 via `remotezip`), then K0.8. Data for every part: `research/stage-k-data-2026-11-04.md`. Map: `research/BODY-MAP.md`.
+
+### Older notes (superseded by Stage K where they overlap)
 **Whole view (2026-11-04 ~20:45, user: stop tunnel vision): `research/consonants-whole-view-2026-11-04.md`.** The clicks are the
 sum of missing body parts (no jaw, rigid contact, closures fall silent, hiss late, aspiration stand-in, velum without static
 support, 1D ringing). UI mockup dropped for now (user, 20:45: "forget the ui mockup, we're not even nearing anything sounding at least semi
