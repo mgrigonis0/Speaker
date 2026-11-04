@@ -15,6 +15,7 @@
 | Effort range used | P0 5.7 cmH₂O default (soft 3.5, normal 7, loud 10) | `singer.py` | user choice + S2 suites |
 | Flow targets | 220-345 mL/s ours vs 100-200 typical | engine-architecture S2 | verified (ours measured) |
 | Subglottal values above | — | `anatomy-audit.md` §2, §24 | summary |
+| Our subglottal resonances (fitted wall mass `SG_WALL_M`) | male Sg 576 / 1252 / 1914 Hz vs Lulich 554 / 1327 / 2179; female as validation | `phys_tract.py` | verified (fit) |
 
 ## Our model
 - `phys_glottis.build`: Weibel subglottal tree, lung pressure source at its far end; phrase onset 0.45 s; loudness loop

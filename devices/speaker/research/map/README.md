@@ -33,3 +33,5 @@ nodes it touches and their couplings. Routine 1 / 2 check that the map is curren
 | Velum and nose | `10-velum-nose.md` |
 | Turbulence: frication, aspiration, burst noise | `11-turbulence.md` |
 | Measures, references, yardsticks | `12-measures.md` |
+| **Listening log (the user's ear)** | `13-listening.md` |
+| **Parameter register (every number, kind, source)** | `parameters.md` |

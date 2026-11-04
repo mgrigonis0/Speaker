@@ -81,7 +81,12 @@ flowchart LR
 
 ## 5. Nodes
 01 control · 02 ear · 03 breath · 04 folds · 05 lower tract · 06 acoustics · 07 walls · 08 articulators · 09 closures ·
-10 velum / nose · 11 turbulence · 12 measures — files in `map/`.
+10 velum / nose · 11 turbulence · 12 measures · 13 listening log · parameter register — files in `map/`.
+
+## 5b. Constraints on the whole
+- Real time in Max for Live on an Intel Mac (C++ port, Stage E): the 1D core at 176.4 kHz is the budget; full 3D is out;
+  any added layer must fit. The offline prototype is ~40x slower than real time (numba) — real cost not yet measured in C++.
+- Licence: VocalTractLab is GPL (yardstick only; our code from papers).
 
 ## 6. Change log of the map
 - 2026-11-04: created from the code and today's measurements (M14 seal, M15 ringing, rs3 velum, ear check).

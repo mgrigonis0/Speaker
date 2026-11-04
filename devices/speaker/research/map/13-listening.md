@@ -1,0 +1,28 @@
+# 13 Listening log — what the user heard (the first measure)
+
+The user's ear is the test the whole body is judged by (CONVENTIONS: judge the whole by ear and spectrogram). Every
+listening note goes here, dated, with the render, the verdict in the user's words, and what it changed. Newest last.
+
+| Date | Render(s) | User's words | What it meant / changed |
+|---|---|---|---|
+| 2026-10-31/11-01 | tube engine v3 step 1 | "still pretty plastic, no body" | strict anatomy audit → full physical engine (`anatomy-audit.md`, `engine-architecture.md`) |
+| 2026-11-01 | `s2a_preview.mp3` | "definitely better" | interactive folds in the network kept |
+| 2026-11-01 | s2l (S2m) | "same or slightly less [kazoo], nothing worse" | closure speed ruled out as kazoo cause |
+| 2026-11-01 | S2o LF-through-tract test | (listening test) | 5-6.6 kHz excess is the source; ~12 kHz the tract (S5) |
+| 2026-11-02 | s2z (S2z) | "at every vowel change a rough underlayer appears" | moving-wall flow ramped across chunks (fixed) |
+| 2026-11-02 | `s2z_wall` | S2 closed (user decision) | voice source accepted with carried issues |
+| 2026-11-02 | `s2z_pir` vs `s2z_wall` | "sounds better; the ~3 kHz region is now audible" | piriform from MRI confirmed |
+| 2026-11-02 | `s2z_stageA_mid/loud` | good; "/i/ naturally has that sound" | Stage A merged; /i/ swell brightening not a defect |
+| 2026-11-02 | `sb_a_lyric_5.7` (first lyric) | vowels recognisable; words mostly unintelligible | expected without noise / bursts; geometric model (b) deferred (user) |
+| 2026-11-03 | row line (old) | "I had no idea what was being said"; "row" heard as "rah", r barely heard | Phase M / G: measured control, geometric articulators |
+| 2026-11-03 15:45 | `judge_geo` vs `judge_old` vs VocalSet m1 | "new body is definitely better and more understandable than the old" | geometric body kept |
+| 2026-11-03 15:48 | `judge_geo` word by word | r in "row" weak; t in "boat" almost non-existent; dʒ and t in "gently" weak; s t r of "stream" hardest; m weak | consonant work prioritised |
+| 2026-11-03 18:26 | rebuilt noise | "so harsh … like quickly tuning a tv antenna … static" | noise from the mean jet (5 Hz) — later found to over-correct (published 500 Hz) |
+| 2026-11-03 night | jet / velum auditions | hiss "adds towards the goal" but "ungodly artifacts on each consonant … like the organs spasming"; "almost cuts in the sound plus the click" | → rtMRI kinematics (M10) |
+| 2026-11-04 night | stops3 (stop organs) | "not as harsh, but not near how real consonants sound" | stop organs kept |
+| 2026-11-04 | `judge_harness_kin2` | "improvement! they glide … no artifacts like there used to be" but "mostly all of the consonants have the clicks, like an unpleasant artifact" | → M12-M15 click work |
+| 2026-11-04 20:28 | `diag_kin2_lp12000` / `lp8000` | 12 kHz cut "removes a bit of the click, but just the very high end"; 8 kHz cut "softens the clicks, but doesnt remove them" | click mostly below 8 kHz; HF excess only sharpens it |
+
+## Pending
+- No render has been heard with the seal (M14) — its numbers failed before listening.
+- Word judge (machine) last run 2026-11-03 (singers 1.00, ours 0): the user's ear is the only current word measure.

@@ -31,4 +31,6 @@
 - Loads the folds (04: epilarynx sets interaction strength); sets vowel colour and ring (06); larynx height changes length (08).
 
 ## Open questions
+- **Inconsistency:** the loss perimeter treats the first 3.2 cm as epilarynx (`phys_tract.EPI_LEN`, MRI /a/) while the
+  geometry's epilarynx is 2.4 cm (`g_tract.EPI`): 0.8 cm of pharynx gets the narrow-tube losses. Small; to align.
 - Ventricle and valleculae (ring); larynx height following pitch and loudness (not driven yet).

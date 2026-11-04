@@ -34,5 +34,6 @@
 - Driven by 01; makes the areas for 06 / 09 / 11; length changes with 05 (larynx) and lip protrusion.
 
 ## Open questions
+- Female / child / older bodies: region-by-region scaling (Story, Vorperian 2018) not read (PMC bot check) — G-a.3 fails.
 - Jaw: positions and speeds from the USC rtMRI (data in hand, not measured); tongue rests per vowel from rtMRI.
 - /l/ side channels; sublingual and interdental side cavities.

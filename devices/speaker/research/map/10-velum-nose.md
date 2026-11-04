@@ -29,5 +29,6 @@
   errors, M6).
 
 ## Open questions
+- Two asymmetric nasal passages (planned in the architecture, not built: one passage + paired sinuses).
 - Static support (contact with the pharyngeal wall, levator tension): data.
 - Second layer of Dang's model (above 1 kHz 5-15 dB small); N1.

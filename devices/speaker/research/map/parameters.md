@@ -1,0 +1,82 @@
+# Parameter register — every number the body runs on, its node, kind and source
+
+Kinds (CONVENTIONS, Routine 1): **pub** = published physical quantity (read) · **pub?** = published, read only via a
+summary / secondary · **meas** = measured by us on real singers / scans · **cal** = declared calibration constant (fitted
+once, validated held-out) · **hand** = hand-picked (flag; to replace) · **num** = numerical / solver choice.
+Update in the same commit as any change. (Created 2026-11-04 from the code; values as on `stage-b`.)
+
+| Node | Name (file) | Value | Kind | Source / note |
+|---|---|---|---|---|
+| 01 | HOLD (score) | stop vl 0.117, vd 0.078, fric vl 0.131, S 0.177, fric vd 0.062, nasal 0.090 s | meas | NUS / GTS (Phase M) |
+| 01 | TRANS r (score) | entry 0.153 / exit 0.104 s | meas | VocalSet row |
+| 01 | KIN_CLOSE / KIN_OPEN (score) | 0.189 / 0.237 s | meas | rtMRI USC (M11), speech |
+| 01 | CV_TRANS (score / articulate) | 0.035 s (floor in clusters) | hand | published CV transitions 25-48 ms used as a floor |
+| 01 | GLIDE_TR (score) | 0.04 s | hand | flagged |
+| 01 | MAX_CONS (score) | 0.5 of a note | hand | flagged |
+| 01 | VV_TRANS / VOWEL_TRANS | 0.12 s | hand | not measured |
+| 01 | VP_LEAD (articulate) | 0.04 s | hand | not measured |
+| 01 | GL_PEAK (score) | 0.010 s | pub? | Ridouane / Löfqvist ranges overlap (hand-picked within published) |
+| 01 | GL_READD (score) | 0.05 s | cal | fitted to NUS /t/ VOT 47 ms; /p/ fails, /k/ inside |
+| 01 | REL_RATE (score) | 100 lab/alv, 25 velar cm²/s | pub | Massey 1994 §2.3 / 2.6 (verified 2026-11-04) |
+| 01 | VOWEL_DB_MIN (singer) | −6 dB | pub? | Lehiste & Peterson 1959 (intrinsic vowel intensity) |
+| 01 | ONSET / RELEASE / ADD_ONSET (singer) | 0.45 / 0.25 / 0.12 s | hand | phrase onset; singers' onset p10 51 ms (S2) |
+| 01 | TAIL (articulate) | 0.25 s | meas-ish | row: most singers stop within ~30 ms of −6 dB (style) |
+| 01 | H_ADD (articulate) | 0.35 | hand | adduction at /h/ |
+| 02 | DELAY / TI / GATE (singer) | 0.13 s / 0.2 / 150 c | pub? | Hain et al. 2000 (reflex latency) |
+| 02 | L_DELAY / L_TI / L_GATE / L_MAX | 0.157 s / 0.25 / 12 dB / 4 dB | hand | loudness loop |
+| 02 | SPL_PER_DOUBLING (singer) | 11.7 dB | meas | our engine (Titze & Sundberg: 8-9 dB per doubling of excess pressure) |
+| 02 | DF0_DP (singer) | 2.0 Hz / cmH₂O | pub? | 0.5-6 Hz / cmH₂O range |
+| 03 | P0 default | 5.7 cmH₂O | user | between soft and normal |
+| 03 | WEIBEL tree (phys_tract) | generations, lengths, areas | pub | Weibel model |
+| 03 | SG_WALL_M (phys_tract) | 0.43 g/cm² | cal | fitted: male Sg 576 / 1252 / 1914 Hz (Lulich 554 / 1327 / 2179); female = validation |
+| 04 | TRI / NSLICE / NV | 5 / 12 / 5 | num | layered cover |
+| 04 | COLK | 0.03 | cal | contact pressure 0.5-2.4 kPa vs in vivo 1.0 / 1.8 / 3.8 |
+| 04 | POSTURE | LCA = IA 0.45, TA 0.2, PCA 0 | cal | S2x adduction sweep (0.5 pressed, 0.6 closed gap) |
+| 04 | TA_SCHED | 0.12 / 0.27 / 0.27 at 3.5 / 7 / 10 cmH₂O | cal | flow human (Zhang 2015), capped against period doubling |
+| 04 | TS_* , ETA_K / ETA_H, HZ_* , LG0 | Titze & Story 2002, Story & Titze 1995, IF72 | pub | fold rules and nonlinearities |
+| 04 | aspiration rec_c | Re_c 1200, band 300-3000 Hz | pub? | Story's LeTalker (stand-in) |
+| 05 | EPI (g_tract) | 2.4 cm, 0.30 cm² | pub | Story 1996 median |
+| 05 | **EPI_LEN / EPI_WIDTH (phys_tract)** | **3.2 cm**, 1.0 cm (loss perimeter) | pub | MRI /a/; **inconsistent with EPI 2.4 cm of the geometry** (loss perimeter treats 0.8 cm of pharynx as epilarynx) |
+| 05 | LARYNX_DROP / HYPO_WIDEN / HYPO_LEN | 0.8 cm / 0.219 / 1.0 cm | pub | Mainka 2015 |
+| 05 | PIRIFORM (phys_tract) | (1.75 cm, 0.74 cm²) × 2 | pub | Dang & Honda MRI means |
+| 06 | FS_INT | 176.4 kHz | num | Courant c·dt 0.198 cm |
+| 06 | VISC_F / BL_LOSS / HF_FC / HF_MULT | 500 Hz / 1.25 / 0.8-2-4-8 kHz / sqrt(f/500) | cal | Stage A on in-vivo bandwidths |
+| 06 | DC_FC | 5 Hz | num | quasi-steady split for steady friction |
+| 06 | KIN_LOSS / KIN_A / KIN_A0 | 1.0 / 0.3 / 0.1 cm² | pub / hand | Borda-Carnot (pub); range limits hand-picked |
+| 06 | A_CLOSED | 0.01 cm² | num | solver floor (a leak: M13) |
+| 07 | WALL_M / WALL_R (phys_tract) | 3.0 / 1375 | cal | Fant / Hanna (Stage A) |
+| 07 | A_WALL | 0.2 cm² | hand | wall coupling shrinks below |
+| 07 | WALL_RAD | 0 (off) | — | needs tissue data |
+| 08 | PHAR / ORAL / LIPS (g_tract) | Baer 1991 power laws | pub | area rules |
+| 08 | vowel fit limits | posture mu ± 5 sd | hand | widened from ±3 sd after sung a / i hit them |
+| 08 | CONTACT (g_cons) | −0.1 cm (target beyond the wall) | hand | virtual target depth |
+| 08 | MALE_LIP / LIP_A / V_MIN_A (g_vowels) | 1.47 / (0.11, 5.03) / 0.09 | meas / pub | lip geometry |
+| 08 | /l/ gap | 0.1 cm² midline | pub? | Story's lateral (no side channels) |
+| 10 | VEL_A / VEL_M / VEL_K / VEL_R | 8.77 cm² / 5.894 g / 2 × 2.38e4 / 2 × 61.96 | pub | Dang 2016 Tables I / II |
+| 10 | VP_CLOSED | 1e-6 cm² | num | shut port |
+| 11 | JET_AD / JET_AQ | 0.19 / 0.10 | cal | men's s / f (M7); held-out sh z dh 2-7 dB |
+| 11 | OBS_RAMP | 0.4 | hand | flagged since M7 |
+| 11 | TEETH_REACH / TURB_TEETH | 2.0 / 1.1 cm | hand / pub? | VTL uses 2 cm (MAX_TEETH_DISTANCE); Birkholz 2014 D ≤ 2 cm |
+| 11 | TURB_REC | 1800 | pub? | "commonly used"; primary not read |
+| 11 | TURB_A / A_SHUT | 1.0 / 0.02 cm² | hand | source range gates |
+| 11 | jet speed filter | 5 Hz mean flow (500 Hz state off) | — | published 500 Hz (Birkholz 2014) |
+
+## Switches (environment variables; default on `stage-b` 2026-11-04)
+| Switch | Default | Node | What |
+|---|---|---|---|
+| SPEAKER_ART | geo | 08 | articulation: geometric body (geo) or Story model (old) |
+| SPEAKER_KIN | 1 | 01 | tissue-speed gestures (rtMRI) |
+| SPEAKER_AREA | harm | 08 | continuous cell areas (series-inertance mean) |
+| SPEAKER_CVT | 0.035 | 01 | consonant gesture floor time |
+| SPEAKER_CPS | 100 | 01 | control chunks per second (500 tested: breaks pitch / loudness) |
+| SPEAKER_GLOT / SPEAKER_GL_READD | 1 / 0.05 | 04 | glottal timing at voiceless stops / re-adduction time (fitted) |
+| SPEAKER_REL | 1 | 09 | release opening rate (Massey) on chunk edges |
+| SPEAKER_RELTIME | 1 (acts only with CONTACT) | 09 | release per sample at its own time |
+| SPEAKER_VELSHUT | 1 | 10 | velum shut during oral stops |
+| SPEAKER_VEL | 1 | 10 | velum membrane (Dang) |
+| SPEAKER_CONTACT | 0 | 09 | contact element (seal) |
+| SPEAKER_SEAL / SPEAKER_SEAL_A | 0 / 1e-4 | 09 | smaller closure floor (tested: unstable) |
+| SPEAKER_JET_AD / SPEAKER_JET_AQ | 0.19 / 0.10 | 11 | jet source constants (0 = off) |
+| SPEAKER_JETFC | 0 | 11 | jet speed state (0 = 5 Hz mean flow; 500 = published) |
+| SPEAKER_IMPBC | 0 | 06 | implicit Borda-Carnot everywhere (no effect; numba bakes it at compile time) |
+| SPEAKER_HFX | 0 | 06 | sqrt(f) losses above 8 kHz (no effect) |

@@ -40,5 +40,9 @@
 - Drives 06 (glottal flow = the source), 11 (glottal jet → aspiration), 09 (flow into a closure).
 
 ## Open questions
+- Onset types (soft / hard / breathy) as physics (pressure vs adduction timing): not modelled or measured.
+- **Liveliness never re-measured on this engine:** micro-flicker of harmonics (real 0.2-0.95 dB), swells inside notes
+  (±1-3 dB), body moving with pitch, brightness with loudness were measured on the OLD tube engine only
+  (`performance-dynamics.md`, 2026-10-31); `perf_analysis.py` / `harm_analysis.py` should be rerun on the physical singer.
 - Breathy / female regimes; registers M1 / M2 and transitions; ventricular folds (styles).
 - Aspiration from the glottal jet with the published turbulence law (replace the stand-in).

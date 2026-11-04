@@ -1,13 +1,17 @@
 # 12 Measures, references, yardsticks
 
-## References (real singing)
-| Set | Use | Where | Status |
-|---|---|---|---|
-| NUS-48E (96 wavs, phone labels) | consonant reference (M4), releases (M5), VOT (M8), release shape (M14), release HF (M15), edges | `/home/claude/data/nus*` | in hand |
-| VocalSet men / women "row", scales | vowels, LTAS, brightness, clicks on real singing (0-6, mostly 0) | `prototype/refs/vocalset` | in hand |
-| GTSinger English labels | durations | huggingface | labels only |
-| USC 75-speaker rtMRI (3 men) | kinematics | `/home/claude/data/usc75` | in hand |
-| Ruthven, Mainka, Dresden | anatomy, technique, area → sound | `/home/claude/data/*` | in hand |
+## References (real singing and scans) — the container is wiped between sessions: "on disk" is checked per session
+| Set | Use | Where | On disk 2026-11-04 | Fetch |
+|---|---|---|---|---|
+| NUS-48E (96 wavs, phone labels) | consonant reference (M4), releases (M5), VOT (M8), release shape (M14), release HF (M15), edges | `/home/claude/data/nus*` | yes (all 96) | `tools/fetch_phase_data.sh` + `tools/fetch_nus_all_wavs.py` |
+| VocalSet men / women "row", scales | vowels, LTAS, brightness, clicks on real singing (0-6, mostly 0) | `prototype/refs/vocalset` | yes | `fetch_phase_data.sh` |
+| GTSinger English labels | durations | `/home/claude/data/gts` | partial (fetch broke mid-way 2026-11-04) | `fetch_phase_data.sh` step 3 |
+| Ruthven rt-MRI masks | anatomy, tongue | `/home/claude/data/ruthven` | yes | step 4 |
+| Whisper small.en | word judge | `/home/claude/data/whisper` | yes | step 7 |
+| **USC 75-speaker rtMRI (3 men)** | kinematics; jaw / tongue positions (not yet measured) | `/home/claude/data/usc75` | **no** | `tools/fetch_usc75.py` |
+| **Mainka raw MRI** | technique | `/home/claude/data/mainka` | **no (empty)** | step 5 |
+| **Dresden Vocal Tract Dataset** | area → sound | `/home/claude/data/dvtd` | **no** | step 6 |
+| VocalTractLab library | yardstick | `/home/claude/ref/vtl/lib` | yes (built this session) | `tools/vtl/README.md` |
 
 ## Yardstick
 - VocalTractLab (GPL, read / run only): `tools/vtl/README.md`; full line `tools/vtl/row_full.seg` →
