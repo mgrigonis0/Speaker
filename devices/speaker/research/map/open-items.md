@@ -56,7 +56,7 @@ Update in the same commit as any work that touches an item. Node in brackets.
 ## B2. Proposals agreed in principle, not done
 - One anatomy record that scales folds, subglottis and nose with the tract (plan review 11-03b, slice 2) — not built.
 - A physics test suite run like the gate (uniform tubes, Dresden L3, Story / Hanna, IAIF) — partly (S1 / S2 suites, gate).
-- Slices 2-4 (woman, brightness, styles) — not started.
+- Slices 2-4 (woman, brightness, styles) — not started. Milestone G1's second half (a woman by anatomy alone) not started.
 
 ## C. Compromises still in the body (hand-picked or approximations)
 - Posture LCA = IA 0.45 / TA schedule: calibrations against sourced targets (flow, NAQ, brightening), refitted several times.

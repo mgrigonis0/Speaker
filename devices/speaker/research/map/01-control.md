@@ -78,3 +78,10 @@ change · C6 holds in NUS IQR · C7 /oʊ/ glide (mis-written; C7b: F1 / F2 chang
   style choice (row men 0.118 vs women 0.17 s; NUS men 0.120 vs women 0.083: opposite directions).
 - NUS vs GTSinger disagree on liquids / glides (r 0.120 vs 0.060 s): **r / w / y timing from acoustic trajectories**, not labels.
 - NUS provenance: anonymous re-upload labelled CC BY → statistics only, never shipped.
+
+## Phase G targets not yet checked (from `plan-G-2026-11-03.md`)
+- Women's /r/ by scaling: F3 at the dip 1970-2390 Hz (row IQR) — never tested (no female body yet).
+- Consonant length independent of note length: slope ≤ 0.06 s/s (as measured on NUS / GTS) — built as a rule, not measured on
+  our render.
+- Milestone G1 = the row line heard as words **and** a female voice of the same line by anatomy alone (the second half not
+  started).
