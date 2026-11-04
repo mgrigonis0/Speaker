@@ -6,7 +6,8 @@ _Last updated: 2026-11-04 ~20:30 (branch `stage-b`, pushed). Written for a fresh
 ## Start of a new chat (checklist)
 1. Clone `mgrigonis0/Speaker`, `git checkout stage-b` (shallow clone: `git fetch --depth=1 origin stage-b && git checkout
    -b stage-b FETCH_HEAD`).
-2. Read `CONVENTIONS.md` (above all "The organism principle" and the two-patch limit), this file, then
+2. Read `CONVENTIONS.md` (above all "The organism principle", the body map and the two-patch limit), this file,
+   **`research/BODY-MAP.md`**, then
    `research/m10-consonant-kinematics-2026-11-04.md` (M10–M13), `research/routine1-2026-11-04.md`,
    `research/m8-stop-organs-2026-11-04.md`, `research/m14-contact-element-2026-11-04.md`, `research/routine2-2026-11-04.md`,
    `research/routine1-2026-11-04b-plan-check.md`, `research/plan-consonant-releases-2026-11-04.md` (with its Results).
@@ -121,7 +122,8 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
 ## Next step (propose, then wait for "go")
 **Whole view (2026-11-04 ~20:45, user: stop tunnel vision): `research/consonants-whole-view-2026-11-04.md`.** The clicks are the
 sum of missing body parts (no jaw, rigid contact, closures fall silent, hiss late, aspiration stand-in, velum without static
-support, 1D ringing). Proposed: one "Stage K — consonant body" (shape → air → sources → minimum S5), judged as a whole
+support, 1D ringing). UI mockup dropped for now (user, 20:45: "forget the ui mockup, we're not even nearing anything sounding at least semi
+quality"). Proposed: one "Stage K — consonant body" (shape → air → sources → minimum S5), judged as a whole
 (word judge first); plan with criteria to be written for approval. Supersedes the items below where they overlap.
 **Consonant-release stage STOPPED at S2 (2026-11-04 ~16:30), user decision needed** (`research/plan-consonant-releases-2026-11-04.md`
 "Results"): seal + 500 Hz jet + per-sample release built (switches, off); releases still fail. Measured cause: our releases

@@ -47,6 +47,6 @@ end of each group (shape / air / sources), not after each part. VocalTractLab as
 - Stage C remainder: S5 3D / high-frequency layer for vowels and sibilants.
 - Stage D: styles, registers, fry / growl (S6, S7); female / child / older voices (body scaling).
 - Text: arbitrary lyrics -> phonemes (partial, CMU dict); sung timing per phone class from singers.
-- **UI mockup: planned "alongside B" (2026-11-02), never made.**
+- UI mockup: dropped for now (user, 2026-11-04 20:45: sound quality first).
 - Stage E: real-time C++ engine and the Max for Live device; real-time cost has to be checked early (the 1D core runs at
   176.4 kHz; the offline prototype is ~40x slower than real time in numba).

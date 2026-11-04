@@ -23,6 +23,11 @@ and the lips; a closure builds pressure that stops voicing and then releases as 
 correct pitch and loudness from what the whole body produces. A change to one part must be checked for what it does to
 the others and to the whole sound.
 
+**The body map (user rule, 2026-11-04: "always keep a mental note of how the whole process works").** Each device with a
+body keeps `research/BODY-MAP.md`: the chain, every part (state, what it reads, what it drives, status), the couplings
+found by measurement, and which parts make each audible feature. Every proposal says where it sits on the map and which
+couplings it touches, and predicts their effect; every result updates the map. Routine 1 and Routine 2 check it.
+
 When modelling anything:
 1. **Start from the body, not the sound.** Name the organs and the physics that make the sound (e.g. lungs → glottis →
    jet at the tongue / lips → turbulence at the teeth) before any code.
