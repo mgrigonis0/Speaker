@@ -43,3 +43,13 @@
   speaker's MRI epilarynx (0.21 cm²) is narrower than a classical singer's.
 - S1b: piriform sizes from Dang & Honda 1996/97 (3 men: depth 1.6-1.9 cm, volume 1.11-1.48 cm³, zeros 4.10-4.36 kHz replicas):
   1.75 cm × 0.74 cm² → /a/ zero 3.99 kHz, F5 3.49 kHz freed. User: "~3 kHz region now audible".
+
+## Ring and vowel recalibration (from `row-comparison-2026-11-02.md`)
+- Singers' vowel targets (VocalSet men, scales straight, F0 ≤ 200 Hz, Praat Burg, 7-10 singers, Hz F1/F2/F3/F4): a 661 / 1083 /
+  2584 / 3227; e 537 / 1604 / 2365 / 3066; i 354 / 1916 / 2392 / 3045; o 548 / 981 / 2573 / 3094; u 411 / 1009 / 2365 / 3012.
+  Our MRI-based vowels were systematically low (o F2 −27 %, u F1 −30 %, i F2 −19 %).
+- 11-02/03 fit (old articulator): shared epilarynx 2.8 cm / 0.5 cm² on every vowel (singers keep the tube on all vowels; the MRI
+  speaker only in /a/), larynx −1.2, hypopharynx +45 % → cardinal vowels within 3.5 %; "row" 2.5-3 kHz −47 → −29 dB (singers −18).
+- **Ring 2.4-3.3 kHz 10-25 dB weak on all vowels (11-03, old articulator); narrower epilarynx made it WORSE in our model**
+  (0.2 → rms 21.2 dB, 0.5 → 14.2, 0.7 → 14.1) — against the Sundberg expectation: unexplained. Handoff 11-04: ring ~5 dB weak
+  on the geometric body (2.5-4 kHz) — not re-measured with the same method since.

@@ -49,3 +49,18 @@
   cap at the mean jet's dynamic pressure; user: "static"; → mean-jet (5 Hz) speed.
 - Aspiration (S2c): LeTalker model (Re on glottal width, Re_c 1200, 300-3000 Hz noise × (Re² − Re_c²)): harmonic-flicker
   coherence 1-4 kHz now VocalSet-like (0.48 → 0.0-0.14), but noise between harmonics stays ~8 dB too low.
+
+## Physics read so far (from `physics-hiss-burst-2026-11-03.md`)
+- At speech Mach numbers (0.06-0.2) the **dipole** at an obstacle dominates the free-jet quadrupole: power ∝ v⁶ vs v⁸
+  (measured pressure exponent with an obstacle ≈ 2.5, Shadle); a duct-confined jet without obstacle: v⁶ below the duct's
+  first higher mode, v⁸ above (Zhang et al. 2002), independent of Re 2 000-20 000.
+- Where: just behind flow separation, or at the incisors if the jet reaches them within ~2 cm (Birkholz 2014 after Stevens).
+- Frequency scale v / d (Strouhal); the shape above follows the front cavity (Shadle's peak ~5 kHz with the obstacle 3 cm back).
+  **Test the model must pass without refit:** men's /s/ centroid 6.6 kHz, women's 8.1 kHz (shorter front cavity, M4).
+- Voicing weakens the hiss (lower pressure drop; Jesus & Shadle: /z/ devoiced 76 % of the time).
+- Our /s/ in the body (probe): A_c 0.05 cm², 182 mL/s, drop 6.4 cmH₂O, jet 36 m/s, Re 5 600, Mach 0.10; orifice relation
+  (Stromberg) and Bernoulli agree; real /s/ areas 0.04-0.12 cm². **Voicing stops by itself at /s/** (glottal drop 0.11 cmH₂O).
+- Not derivable from what was read: absolute level (papers fit a gain per source type), spectrum beyond scale and slopes,
+  whether turbulence is deterministic (vortex-sound: Howe, Krane, Sinder — abstracts only), aspiration's own law.
+- Reading list asked of the user (PDFs, bot checks): Krane 2005, Sinder 1999, Narayanan & Alwan 2000, Stevens 1998 ch. 2-3.
+- Retraction: "/s/ keeps voicing (0.86)" was wrong (the voiced flag counted a faint residual at −42 dB).

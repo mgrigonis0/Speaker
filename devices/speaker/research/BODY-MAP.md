@@ -49,21 +49,37 @@ flowchart LR
 | Tongue / lips | geometric outline → area function; virtual targets beyond the wall | score | all areas | built; no jaw; no /l/ side channels |
 | Radiation | lips + nostrils (piston) | exit flows | the sound | built; no 3D above 5 kHz |
 
-## 3. Couplings that matter (each one found or confirmed by measurement)
-- **Tract ↔ folds:** the vowel shape loads the folds and pulls the pitch (articulated glides swing pitch ~±130 c before
-  feed-forward; S2/B).
-- **Breath ↔ pitch:** pressure raises F0; compensation in the singer (Hz per cmH₂O).
-- **Firmness ↔ breath:** TA follows pressure (keeps flow human; caps against period doubling).
-- **Closure → pressure → voicing:** a sealed closure raises oral pressure, the transglottal drop falls, voicing stops
-  unless the cavity expands (walls; active expansion MISSING).
-- **Closure pressure → velum membrane → nose:** with a seal, the membrane bulges 2-14 cm³ and vents into the nose (M14
-  rs3). Any seal needs a supported velum.
-- **Closure → release → jet + front cavity:** built pressure + opening rate make the burst; the jet speed must follow
-  within ~1 ms or the burst stands bare (M14); the front cavity rings at 14-18 kHz in the 1D tube (M15).
-- **Voiceless stops:** glottal abduction timing ↔ intraoral pressure ↔ aspiration after release (VOT).
-- **Nasal → following oral stop:** velum shuts during the stop; nasal flow must find a path (spike chain, 4.13 s).
-- **Jaw → tongue + lips:** every closure movement is shared; without the jaw the tongue moves too far and too fast.
-- **Control rate ↔ physics:** 10 ms chunks; anything faster (releases) must run per sample inside the chunk.
+## 3. Couplings that matter
+Tag: **[M]** measured in our body (with where), **[P]** published / measured on people, **[R]** reasoned from physics, not yet
+measured here.
+- **Tract ↔ folds** [M]: the vowel shape loads the folds and pulls the pitch (articulated glides swing pitch ~±130 c before
+  feed-forward, Stage B); F1 crossing 2·F0 pulled F0 165 → 188 Hz (S3d); epilarynx width sets the feedback on the glottal
+  flow (+10-16 dB MRI vs ≤ 2 dB wide tube, S2o) [P: Titze & Story 1997, Titze 2004/2008].
+- **Breath ↔ pitch** [M]: +2 → +3.2 Hz/cmH₂O (S2e, S2z) [P: 0.5-6]; compensation in the singer.
+- **Breath ↔ loudness / brightness** [M]: +7 dB per doubling of excess pressure (S2z) [P: 8-9]; brightening 0.24 dB/dB
+  (S2x) [P: VocalSet 0.26].
+- **Firmness ↔ breath** [P: Zhang 2015] [M: TA_SCHED keeps flow human; firm folds at slack CT period-double, S2s].
+- **CT ↔ posture ↔ brightness** [M]: CT narrows the posterior gap (2.3 → 0.5 mm²), so high notes come out tighter and
+  brighter (S2e); singers regulate by ear [P].
+- **Constriction ↔ voicing** [M]: at /s/ the glottal drop collapses (0.11 cmH₂O) and voicing stops by itself (11-03 probe);
+  a voiced constriction lowers F0 ~−130 c (/ð/, Stage B).
+- **Closure → pressure → voicing** [M]: a sealed closure brings oral pressure to lung pressure (M14); voicing stops unless
+  the cavity expands — expansion [P textbook / R], not built.
+- **Closure pressure → velum membrane → nose** [M]: with a seal the membrane bulges 2-14 cm³ and vents into the nose (rs3).
+  Any seal needs a supported velum [R].
+- **Closure → release → jet + front cavity** [M]: built pressure + opening rate make the burst; a 5 Hz jet speed leaves it
+  bare (M14); the front cavity rings at 14-18 kHz in the 1D tube (M15). Transient ∝ opening rate × √P [P: Massey].
+- **Voiceless stops** [P: Löfqvist, Ridouane; M: M8]: abduction timing ↔ intraoral pressure ↔ aspiration (VOT).
+- **Nasal → following oral stop** [M]: velum open into the stop vented the pressure (M8, 4.13 s) → VEL_SHUT; with the seal
+  the nasal flow + membrane made the 4.13 s spike chain (rs1).
+- **Jaw → tongue + lips** [P: rtMRI images; M10]: closures are made by jaw + tongue together; without the jaw the tongue
+  moved ~10× too fast and ~4× too far (M10). Jaw not built.
+- **Tongue / hyoid → larynx** [P]: intrinsic vowel pitch (+4-5 % for close vowels) comes from tongue / hyoid pull; ours is
+  reversed (S3e). Not built.
+- **Nasal coupling → pitch** [M]: coupling the nose changed per-note pitch errors (M6).
+- **Control rate ↔ physics** [M]: 10 ms chunk steps made artefacts five times (wall flow, firmness, CT compensation, area
+  path, releases); anything faster runs per sample inside the chunk.
+- **Body size → everything** [R]: tract scaled for women, folds / subglottis / nose not (plan review 11-03b).
 
 ## 4. Each audible feature ← the parts that make it
 | Feature | Made by |
@@ -92,3 +108,51 @@ flowchart LR
 - 2026-11-04: created from the code and today's measurements (M14 seal, M15 ringing, rs3 velum, ear check).
 - 2026-11-04: knowledge layer added: 12 node files populated from all research notes since 2026-11-01 (anatomy audit,
   S1-S2, Stage A / B, Phase M / G, slice 1, M4-M15, Routines), with data sources, status and discoveries.
+- 2026-11-04 (gap audit): listening log, parameter register (+ switches), data availability corrected.
+- 2026-11-04 (full pass): engine-architecture read in full (S1-S2z, Stage A / B) and every remaining note; ~70 findings added to
+  nodes; physics of hiss and burst; goal / acceptance (§7), shared functions (§8), recurring lessons (§9); couplings tagged
+  measured / published / reasoned (§3); register extended to module internals and **all 67 checked values match the code**;
+  hxoff / hxseal identified (deterministic renders).
+
+## 7. The goal, principles and acceptance (what everything is for)
+- **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can
+  be, across a wide variety of singers (sex, age, style, pitch range). The plan is a means; the aim outranks it.
+- **Principles:** structure from physics and anatomy; variety by changing the body and the technique, never refitting per
+  voice; three legitimate number kinds (measured on people / measured control from singers / few declared calibrations
+  validated held-out); judge the whole on whole sung lines vs real recordings, then the user's ears; generalisation test
+  (fit on some singers, validate on held-out singers and on women by changing only anatomy).
+- **Acceptance ladder:** (1) the user hears the words ("row" as row); (2) consonants and vowels in the singers' ranges on
+  spectrograms; (3) a woman by anatomy alone; (4) styles by technique; (5) real time in Max for Live.
+- **Old-engine lesson (2026-10-31):** "the realism ceiling lies in dynamics and micro-irregularity rather than in static
+  spectra" (voice-research) — movement (overshoot into notes, vibrato 5.5-7 Hz ±50-60 c, jitter ~0.5 %) is what makes it sing.
+
+## 8. Shared functions — one physics touched from several nodes (keep ONE owner each)
+From `plan-review-2026-11-03b.md` (user's guess confirmed), still true:
+| Function | Touched in | Owner it should have |
+|---|---|---|
+| Vowel shape (articulators → areas) | 08 vowels, 09 consonant blending, 01 diphthongs, 05 technique, scaling, resonance tuning | 08 |
+| Body size (sex / age) | tract scaled (08); subglottis and nose by a fixed factor; **folds not scaled at all** | one anatomy record for all nodes |
+| The larynx | pitch (04), abduction for voiceless (01 / 04), larynx height (05), registers (later) | 04 posture driven by one score |
+| Timing | consonant holds (01), pitch inside consonants (01 / 02), breath and loudness reflexes (02), vibrato | one score / clock (01) |
+| Noise | aspiration (04), frication and bursts (11), all "flow through a narrowing placed by geometry" | 11, one law |
+| Acoustic fidelity | S1 MRI vowels, Stage A losses, Dresden, 3D (06) | 06, one validation suite |
+
+## 9. Recurring lessons — how this project goes wrong (from every audit, 2026-11-01 → 11-04)
+1. **Stale numbers after a physics change**: suites not rerun, docs quote old passes (11-01 twice) → regression gate after
+   every engine change; map entries dated.
+2. **Measures that stop meaning what they say**: middle-60 % cents hid note changes; whole-phrase snap hid close-vowel snap and
+   later counted real fricative noise; the 5 Hz probe flow could not show a seal; the click counter is fooled by one spike;
+   C7 written wrong. → every measure states what it can and cannot see; check it on real singers first.
+3. **Part numbers reported as progress while the sound got worse** (noise chain 11-03; Stage B "done" with unintelligible
+   words). → whole line, spectrogram and the user's ears first.
+4. **Steady tests used to predict phrases** (band levels, pitch plans): they did not. → judge on renders.
+5. **Comparing unlike things**: steady noise-free tones vs singers with breath noise (7-29 dB error); word-final VC vs CV.
+6. **Hypothesis stated as finding** before testing (flows 2× high, area-grid flip, closure speed, velum as spike cause).
+   → say "hypothesis" until measured; test the cheapest discriminating case first.
+7. **Patch chains on one symptom** (noise 11-03: 7 patches; clicks 11-04: ~13 steps) → two-patch limit, Routine 2, read how
+   working systems do it (VocalTractLab sat unread for a day).
+8. **Shared function built in several places** (§8) → one owner.
+9. **Chunk-edge steps** (10 ms control) created artefacts at least five times (wall flow, firmness, CT compensation, area
+   path, releases) → anything faster than 10 ms runs per sample inside the chunk; check every new per-chunk quantity.
+10. **Process**: background renders die when a turn ends; numba bakes module globals at compile time; data is wiped
+    between sessions.

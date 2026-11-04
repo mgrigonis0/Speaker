@@ -100,3 +100,15 @@
   (target 0.26), NAQ on the singers' curve; flows 224-344 mL/s. User: 0.45 better.
 - S2y/z: "throat crackle" = single-cycle pops at note changes from the firmness stepping per chunk → TA ramped per row.
   **S2 closed 2026-11-02** (passing list and carried items in the handoff / 04 above).
+
+## Real-singer liveliness references (VocalSet, measured 2026-10-31, `ref_analysis.json`)
+| VocalSet sung excerpts | residual flicker 0-1 / 1-2 / 2-4 / 4-8 kHz dB | coherence | jitter / shimmer / HNR |
+|---|---|---|---|
+| male straight (33) | 0.16 / 0.35 / 0.59 / 1.01 | 0.10 / 0.16 / 0.13 / 0.09 | 0.48 % / 2.8 % / 23.1 dB |
+| male vibrato (32) | 0.32 / 0.52 / 0.88 / 1.25 | 0.01-0.09 | 0.74 % / 4.9 % / 16.3 dB |
+| female straight (27) | 0.17 / 0.38 / 0.51 / 0.86 | 0.14-0.30 | 0.30 % / 1.8 % / 30.2 dB |
+| female vibrato (27) | 0.35 / 0.56 / 0.82 / 1.41 | 0.01-0.20 | 0.45 % / 2.8 % / 25.7 dB |
+- Brightness rises 0.75-0.99 dB per dB of level in sung excerpts (breathy ~0.1); slow swells inside notes 2.1-2.7 dB (std);
+  vibrato 5.8-6.6 Hz, 16-53 c; drift 5-9 c. (Band definitions differ from S2e's 0.26 dB/dB at 4.5-8 kHz re 80-1000 Hz.)
+- Our physical engine (S2b-4, held /a/): jitter 0.24 %, shimmer 2.8 %, HNR 27, flicker 0.13 / 0.31 / 0.58 (low end),
+  coherence 0.33-0.86 (too coherent). Not re-measured on sung lines since.

@@ -33,3 +33,15 @@
 ## Open questions
 - Measured skin / neck vibration transfer (accelerometer studies) for wall radiation.
 - Active cavity expansion in voiced stops: data (intraoral pressure and voicing duration in voiced stops; larynx lowering).
+
+## Tissue values (from `physics-hiss-burst-2026-11-03.md` §5)
+- Inner-wall tissue impedance (Ishizaka via Chen): compliance 1-3 × 10⁻⁵ cm³/dyn per unit area, mass 1-2 g/cm², resistance
+  800-2000 dyn·s/cm³ (ours m 3 g/cm², r 1375: same family). Missing: transmission through the outer tissue to the air.
+
+## Closure depth and the laryngeal path (from M4 / M6)
+- With noise off (11-03) our closures were much deeper than the men's: t −54 dB (men −30), d −55 (−18), b −41 (−26): real sung stops
+  keep voice or leak through the closure; ours fell silent. (M13 later showed our closures leak AIR; the sound through them is
+  still missing: these are different things.)
+- Dang et al.'s earlier data: the **laryngeal-wall path** dominates the voice bar for word-medial stops (69 %); not modelled, no data.
+- With the velum membrane on, b came out ~16 dB too loud while d was right (n = 1 each): velum, token edges, or folds that keep
+  sounding as oral pressure rises (real voice bars fade as the pressure grows) — unresolved.

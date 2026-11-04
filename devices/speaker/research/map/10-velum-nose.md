@@ -41,3 +41,8 @@
   /n/ 942 still below indicative targets (primary Fujimura not read). Scan: nasal length, velum position, cross-section had
   small effects; sinuses off +50 Hz.
 - S1: nasal coupling on /a/ only ~1 dB F1 attenuation; sinus zeros faint (vs Sundberg 2007, Dang & Honda).
+
+## Velum ON gate effect (from M6)
+- Velum membrane ON: PH 10 clicks 30 → 7, snap p99 12.2 → 8.2, max cents 20.5 → 15.1; lyric clicks 91 → 99; no vowel formant shift.
+  **Reading: the nose acts as a pressure relief at closures** — it softened releases while closures leaked; with a real seal the
+  same relief becomes the 2-14 cm³ bulge (coupling to 09).

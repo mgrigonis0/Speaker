@@ -50,3 +50,15 @@
   pinches. Consonant shapes: liquids pass with tuned rows (/r/ F3 1743 Hz); played-vs-tested mismatch (Routine 1): frames
   rebuilt on the grid, each frame's own length (worst vowel 7.4 %).
 - Stage B(b) geometric model deferred 11-02 (user), un-deferred 11-03 (model-first plan) → Phase G (`g_*`).
+
+## Geometry risks (from `plan-G-2026-11-03.md`)
+- Gap → area conversion is the weakest link (published rules differ by region and speaker); held-out MRI checks G-a.2 /
+  G-a.3 (both partly failed); fallback 3D.
+- One person's outline as reference (Ruthven S4); check against the other singers' outlines (Mainka 13) for spread.
+- Lips / teeth not in the singer MRI: front dimensions from Vorperian 2009 / Story 2018 (not read); USC 75 would measure them.
+- Slice 1 correction: vowel targets had no physical limits (tip near-closure 0.04-0.06 cm², lips 7.8 cm²) → voicing stopped
+  in "row" / "boat"; limits from Story's MRI vowels (no section < 0.09 cm² between epilarynx and lips; lips 0.11-5.03 cm²).
+
+## From M4 first side-by-side (11-03)
+- Our holds were class medians; the men differ by phone (b 0.088, d 0.052, g 0.087 s): pooled classes hide them (ours d 0.11, dh 0.10,
+  m 0.14 s at the time).

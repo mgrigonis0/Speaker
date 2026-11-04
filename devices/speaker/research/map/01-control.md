@@ -53,3 +53,10 @@
   "-ver" −50 c near threshold pressure (unverified regime effect). /s/+/w/ clusters (sells, sweet) −19 / −43 c.
 - Test phrases: "Ah, the moon's gazing over the horizon" (C♯ minor, Stage B), "She sells sweet wine to you", "Row, row, row
   your boat, gently down the stream" (slice 1 onward).
+
+## Slice 1 criteria (2026-11-03) and what they taught
+C1 /r/ F3 1500-1710, F2 960-1050 · C2 /j/ F2 peak 1575-1817 · C3 places and nasal zero order m < n < ŋ · C4 r timing
+(half-depth 0.08-0.15 s, whole 0.22-0.38, entry 0.11-0.20, exit 0.10-0.13, dip ≤ 8 dB) · C5 "b" closure −45…−10 ms vs the note
+change · C6 holds in NUS IQR · C7 /oʊ/ glide (mis-written; C7b: F1 / F2 change inside the singers' IQR: singers' F2 change
+−6.3…+22.8 %, median −3.8; F1 −12.1…−2.8 %) · C8 gate · C9 whole line vs singers (reported). Milestone: the user hears the words.
+- OW / EY were not diphthongs → "row" heard as "rah" (11-03 mistake).

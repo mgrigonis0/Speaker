@@ -61,6 +61,24 @@ Update in the same commit as any change. (Created 2026-11-04 from the code; valu
 | 11 | TURB_A / A_SHUT | 1.0 / 0.02 cm² | hand | source range gates |
 | 11 | jet speed filter | 5 Hz mean flow (500 Hz state off) | — | published 500 Hz (Birkholz 2014) |
 
+## Inside other modules (added 2026-11-04 full pass)
+| Node | Name (file) | Value | Kind | Source / note |
+|---|---|---|---|---|
+| 04 | NUNITS (mu_pool) | CT 431, TA 268, LCA 268 | pub | Santo Neto & Marques 2008 (TA / LCA = IA count as a lower bound) |
+| 04 | KELVIN (mu_pool) | activation 0.010 s, series 0.044 s (CT ×2.92) | pub | Hunter, Titze & Alipour 2004 canine TA; CT scaled by posture-time ratio |
+| 04 | POOL (mu_pool) | RR 30, RP 100, RCT 3, MFR 8, PFR1 30, PFRD 5 Hz, ISI cv 0.2 | pub / hand | Fuglevand 1993 pool form; rates near Luschei 1999 (~24/s); RCT 3 is the limb-muscle spread (Kelvin twitch replaces its timing) |
+| 04 | TL (mu_pool) | CT 0.093, TA / LCA 0.032 s | pub | twitch contraction times (Alipour-Haghighi 1987; CT scaled) |
+| 04 | T_AX.. / T_T.. (posture) | CAJ 0.02 s, CTJ 0.04 s | pub | Titze & Hunter 2007 |
+| 04 | LG0 (posture) | 16 mm | pub | cadaveric fold length (Table I) |
+| 05 | **EPI_TOP (vt_model)** | **3.2 cm** | meas | top of the epilarynx from the MRI /a/ (also `phys_tract.EPI_LEN`) — vs `g_tract.EPI` 2.4 cm |
+| 05 | HYPO_TOP (vt_model) | 5.2 cm | meas | MRI /a/ |
+| 08 | PLACE (g_cons) | dental s 0.1, alveolar 0.6, postalveolar 1.6 cm, velar body touch at s 4-6.5 | hand / pub | places on the wall from the anatomy (declared rules); front of the wall rough (teeth not traced) |
+| 08 | constriction sizes (g_cons) | s / sh / th 0.05 cm² → 0.10 cm gap; f 0.1 cm² lips → h 0.22; l 0.1 → 0.16 | pub | Story 2005 Tables I / II via Baer 1991 rules |
+| 08 | blade geometry (g_cons) | blade 1 cm behind the tip, 0.4 cm below the wall | hand | declared geometric rules |
+| 08 | ROOT_Y / DATA_Y (g_tongue) | 0.3 / 1.2 cm | hand | outline fitting conventions |
+| 08 | PX (g_anatomy) | 0.117 cm / pixel | meas | Ruthven reconstruction |
+| 08 | Story 2005 OMEGA / PHI1 / PHI2 / tables (story_vt) | Appendix A Table III, Tables I-IV | pub | old articulator (`SPEAKER_ART=old`) |
+
 ## Switches (environment variables; default on `stage-b` 2026-11-04)
 | Switch | Default | Node | What |
 |---|---|---|---|

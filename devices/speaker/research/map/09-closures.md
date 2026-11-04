@@ -45,3 +45,13 @@
 - B(a)3: Hermite area path overshot below the closure area at every closure onset / release; clipping stepped the wall flow
   → one-sample clicks (150× median at /ŋ/ release) → monotone (Fritsch-Carlson) slopes.
 - Slice 1: stop release before a following consonant; first r after voice onset.
+
+## Burst chain (from `physics-hiss-burst-2026-11-03.md`)
+Closure (voiceless: folds abducted, pressure to ~Psub; voiced: smaller) → release: U ≈ A_c(t) √(2P/ρ), radiated p ∝ dU/dt
+(Massey eqs. 2.1, 2.10-2.11), 1-3 ms, ~15-20 dB below the vowel → **frication** from the jet at the opening (23-45 ms, Chen)
+→ **aspiration** from the glottal jet. (a) The transient needs no new source (network + pressure + opening speed);
+(b) the frication after it is the same jet source as fricatives; (c) aspiration is the glottal jet. Place cues (alveolar
+~4.5 kHz; velar 1.7 and 5 kHz) come from the front cavity. Transient ∝ opening rate × √P.
+- Our releases (11-03, chunk resolution) opened at 13-71 cm²/s, median 25 (Massey 100 lab/alv; Chen 2011 100 / 50 / 25 lip /
+  tip / body).
+- Interactions: closure leak ↔ closure depth ↔ burst fuel; release speed ↔ burst level (speed must come from measured data).

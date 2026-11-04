@@ -47,3 +47,10 @@
   `s1_suite_mri.py`, `s2_suite.py`, `s3g_soft.py` (threshold, onset, snap, report).
 - Gate: 25 → 33 → 34 checks; click-count regressions need +35 % (seeded counts differ across machines: 29 vs 39 same code).
 - Lesson (S1b): compare like with like — the full singer with breath noise, not steady noise-free tones.
+
+## Run reproducibility and unknown renders (resolved 2026-11-04)
+- `hxoff` / `hxseal` (16:53-16:54, earlier part of this session, undocumented at the time) = test 1 runs: seal off + HFX, and seal +
+  500 Hz jet + release timing + HFX. Their M14 numbers equal tonight's `hx0` / `hx1` to every digit: **renders are deterministic**
+  (same code + switches → same audio; seeded noise).
+- M4 limits: hand labels ±10-20 ms; spectral moments in the Jongman convention from memory (primary not read); Whisper word times on
+  VocalSet imprecise (repeated "row" crops say nothing).

@@ -62,3 +62,11 @@
   explicit loss terms capped at closures; Borda-Carnot only downstream of constrictions < KIN_A (at every junction it
   modulated vowel changes).
 - S2z-b: vowel-change "underlayer" = moving-wall flow stepping per chunk → ramped (Hermite area path, monotone slopes).
+
+## Dresden L3 detail and a pending decision (from `g-a-progress-2026-11-03.md`)
+- Dresden (Birkholz et al. 2020; s1 man 39 y phonetician, s2 woman 32 y trained choir singer; printed hard-walled tracts, nose and
+  glottis closed, measured U_lips / U_glottis). Our 3D → centre line → flat cuts every 2.5 mm → areas (volume within ~5 %).
+- Our resonances mostly above the measured (man R1 +1.6, R2 +2.0, R3 +3.6 %; front vowels R2 / R3 up to +10-26 %); not one length
+  error (best stretch 0.96-1.19 varies by vowel). **Cause: flat cuts and plane waves misstate path and areas in the bends.**
+- **Decision pending since 2026-11-03 (user):** make the 1D input faithful (curved wavefront cuts) or move the 3D layer earlier.
+  Never taken; relevant to the S5 question now.
