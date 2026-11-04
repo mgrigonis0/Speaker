@@ -1,16 +1,18 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-04 night, amended 04:40 (branch `stage-b`, pushed). Written for a fresh chat. Latest audit:
-`research/routine1-2026-11-04.md`. **Next step: articulator kinematics + jaw from rtMRI (proposed, not approved).**_
+_Last updated: 2026-11-04 (branch `stage-b`, pushed). Written for a fresh chat. Latest audit: `research/routine1-2026-11-04.md`
+(written before M11–M13; read `research/m10-consonant-kinematics-2026-11-04.md` for those)._
 
 ## Start of a new chat (checklist)
 1. Clone `mgrigonis0/Speaker`, `git checkout stage-b` (shallow clone: `git fetch --depth=1 origin stage-b && git checkout
    -b stage-b FETCH_HEAD`).
-2. Read `CONVENTIONS.md` (above all "The organism principle"), this file, `research/routine1-2026-11-04.md`, then
-   `research/m10-consonant-kinematics-2026-11-04.md` and `research/m8-stop-organs-2026-11-04.md`.
+2. Read `CONVENTIONS.md` (above all "The organism principle" and the two-patch limit), this file, then
+   `research/m10-consonant-kinematics-2026-11-04.md` (M10–M13), `research/routine1-2026-11-04.md`,
+   `research/m8-stop-organs-2026-11-04.md`.
 3. Data (not in git): `bash tools/fetch_phase_data.sh` (NUS-48E, VocalSet, GTSinger, Ruthven, Mainka, Dresden, Whisper;
-   hosts in `research/access.md`); rtMRI: `pip install remotezip; python3 tools/fetch_usc75.py` (figshare, reachable).
-4. Propose the next step to the user and wait for "go". Keep messages short.
+   hosts in `research/access.md`); rtMRI: `pip install --break-system-packages remotezip; python3 tools/fetch_usc75.py`.
+4. Propose the next step below to the user and wait for "go". Keep messages short. Renders take ~4–5 min, the gate ~9–11
+   min: run them in the foreground of the turn (background jobs die when a turn ends).
 
 ## What it is
 A Max for Live instrument that sings (lyrics + MIDI → voice), modelled as **one human body** (lungs, folds, larynx,
@@ -18,70 +20,86 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
 (`devices/speaker/prototype/`). Test line: the man's "Row, row, row your boat, gently down the stream".
 
 ## Current state
-- **User's verdict (2026-11-04):** consonants "not as harsh, but not near how real consonants sound"; earlier "organs
-  spasming", "cuts plus the click". Words still not clear.
-- **Cause found, not fixed (M10):** tongue tip travels up to 4.9 cm at ~240 cm/s per consonant (real ~1–1.5 cm,
-  ~15–25 cm/s, rtMRI estimate; dorsum 5–9 cm/s, Ostry & Munhall 1985). Vowel fits park the tip at the fit's lower limit
-  (tip y 2.10 = mu − 5 sd, `g_vowels.fit`) in aa / eh / oo / ah / aw; consonant gestures last `CV_TRANS` 35 ms (real
-  ~100 ms); no jaw shares the movement.
-- **All built parts ON by default** (each switch: env var, `=0` / `old` turns it off):
-  - velum membrane `SPEAKER_VEL` (Dang 2016, published numbers; voice bar; /b/ closure ~16 dB too loud);
-  - jet source `SPEAKER_JET_AD` 0.19 / `SPEAKER_JET_AQ` 0.10 (option B, fitted on men's s / f, validated sh z dh 2–7 dB;
-    centroids of s / sh / z wrong; `OBS_RAMP` 0.4 hand-picked);
-  - continuous cell areas `SPEAKER_AREA` (`score.frame_areas`; fixed a grid flip, improved vowels and pitch);
-  - stop organs (`score.py`): fold timing `SPEAKER_GLOT` (peak 10 ms before release, `GL_READD` 0.05 s fitted to the
-    singers' /t/ VOT 47 ms; /k/ inside, /p/ 57–65 vs 24 ms fails), release rate `SPEAKER_REL` (100 / 25 cm²/s, Massey from
-    Fujimura; no effect at 10 ms control), velum shut through oral stops `SPEAKER_VELSHUT`.
-  - Off: `SPEAKER_JETFC` (faster jet state, no effect), `SPEAKER_CPS` (control rate; 500 gives real bursts but breaks
-    pitch / loudness), `SPEAKER_CVT` (gesture time test).
-- **Gate** (`renders/gate_last.json`, 645 s): 23 pass / 11 fail / 6 regressed. Better than before (vowel worst error
-  9.4 % pass, lyric pitch 14.6 cents pass); worse: PH 5.7 clicks 2 → 23 (cause not isolated), VC buzz 19.7 dB.
-- Row line: 8 strong HF impulses (was 12), consonant measures inside the men's IQR 36 / 90; render
-  `renders/judge_harness_all1.mp3`, figures `research/fig/harness_all1_*.png`.
+- **User, latest render `renders/judge_harness_kin2.mp3`:** "improvement! they glide … no artifacts like there used to
+  be", but "mostly all of the consonants have the clicks, like an unpleasant artifact". Words still not clear.
+- **Why the clicks (measured, M12–M13):** every remaining strong HF impulse sits at a stop release and stays with the jet
+  source off. Real releases keep 56–81 % of their > 2 kHz energy after the first 4 ms (NUS men, 50–60 tokens per stop);
+  ours 27–39 %: a bare tick. Inside the network, 40–120 cm³/s still flows through every "closed" stop: the closure floor
+  (`singer.A_CLOSED` 0.01 cm²) is a hole for the 1D solver, so pressure behind voiced stops stays at 2–3 cmH₂O (lung
+  5.7) and the release has little to release. A smaller floor (`SPEAKER_SEAL=1`, 1e-4) cut the flow only to 36–60 cm³/s
+  (mostly oscillating acoustic flow through the inertance) and went unstable (304 cmH₂O spikes): off.
+- **Built and ON by default** (env var; `=0` / `old` turns it off):
+  - `SPEAKER_KIN` (`score.py`, M11): consonant gestures at tissue speed measured on rtMRI (USC 75-speaker, 3 men, all VCV
+    lists: into a closure 96 ms 10–90 %, out 120 ms → min-jerk 0.189 / 0.237 s, glides too); in a cluster the next
+    gesture starts at the previous hold's end (floor `CV_TRANS`); overlays in a fixed order (closures last, then onset;
+    lips: narrowest wins); contact anchored on the singers' closure times by bisection on the geometry (`A_CONTACT` 0.01).
+    Tongue tip peak 240 → 42 cm/s.
+  - `SPEAKER_VEL` velum membrane (Dang 2016, published; /b/ closure ~16 dB too loud).
+  - `SPEAKER_JET_AD` 0.19 / `SPEAKER_JET_AQ` 0.10 jet source (option B; fitted on men's s / f, sh z dh within 2–7 dB;
+    s / sh / z centroids wrong; `OBS_RAMP` 0.4 hand-picked; jet speed from the < 5 Hz mean flow, capped at the
+    lung-pressure Bernoulli speed).
+  - `SPEAKER_AREA` continuous cell areas (`score.frame_areas`).
+  - Stop organs: `SPEAKER_GLOT` (folds widest 10 ms before release, `GL_READD` 0.05 s fitted to singers' /t/ VOT 47 ms;
+    /k/ inside, **/p/ 57–65 vs 24 ms fails**), `SPEAKER_REL` (release 100 / 25 cm²/s, no effect at 10 ms control),
+    `SPEAKER_VELSHUT` (velum shut through oral stops).
+  - Off (tested, no gain): `SPEAKER_JETFC` (faster jet state: helps /t/, not b / d, pitch snap worse), `SPEAKER_CPS`
+    (control rate; 500 gives real bursts, breaks pitch / loudness), `SPEAKER_CVT`, `SPEAKER_SEAL`.
+- **Gate** (`renders/gate_last.json`, 2026-11-04 03:55, everything above on): 23 pass / 11 fail / 6 regressed vs the old
+  baseline. Fails: lyric clicks 45 (was 89 before KIN), lyric snap 9.3, PH 5.7 clicks 23 / snap 8.9, PH 10 clicks 9 /
+  snap 8.4, VC 100 Hz buzz 19.7 dB, vowel bands outside IQR 13, N1 319 Hz, piriform 3973 Hz, LT does not run. Passing:
+  vowel worst formant error 9.1 %, lyric pitch 13.6 cents.
 
 ## Structure (`devices/speaker/prototype/`)
-- Body / physics: `phys_tract.py` (1D network), `phys_glottis.py` (`simulate_bcm_chunk`: folds, network, velum membrane
-  `mem`, jet source `jetc`), `posture.py`, `glottis_posture.py`, `mu_pool.py`.
+- Body / physics: `phys_tract.py` (1D network; Borda–Carnot loss `KIN_LOSS`, `KIN_A0` / `KIN_A`), `phys_glottis.py`
+  (`simulate_bcm_chunk`: folds with contact, network, velum membrane `mem`, jet source `jetc`; `A_SHUT` 0.02),
+  `posture.py`, `glottis_posture.py`, `mu_pool.py`.
 - Geometry: `g_anatomy.py` (Ruthven rt-MRI walls), `g_tongue.py`, `g_tract.py` (outline → areas, lip tube), `g_vowels.py`
-  (vowel fits, limits mu ± 5 sd), `g_vowels_more.py`, `g_cons.py` (consonant places).
-- Control: `score.py` (one score: vowels, consonant overlays, larynx abduction, velum, stop organs), `singer.py` (reflexes,
-  breath, chunked simulation; `PROBE` for network snapshots), `shipping.py`.
-- Measures / judges: `gate.py`, `judge.py`, `judge_words.py`, `spectro_compare.py` (ours vs NUS men per consonant + per
-  word spectrograms), `m4` consonant reference, `m5` release from audio, `m6` velum check, `m7` jet calibration, `m8`
-  singers' VOT, `m9` VOT fit. NUS labels need `m4_consonant_reference.label_scale` (clock 44100 / 44000).
+  (vowel fits, limits mu ± 5 sd), `g_vowels_more.py`, `g_cons.py` (consonant places, virtual targets beyond the wall).
+- Control: `score.py` (one score: vowels, consonant overlays, larynx abduction, velum, stop organs, M11 kinematics),
+  `singer.py` (reflexes, breath, chunked simulation; closure floor `A_CLOSED`; `PROBE` = per-chunk network snapshots),
+  `shipping.py`.
+- Measures: `gate.py`, `judge.py`, `judge_words.py`, `spectro_compare.py --tag X` (render + ours vs NUS men per
+  consonant + per-word spectrograms → `research/fig/harness_X_*.png`), `m4` consonant reference (NUS label clock fix
+  `label_scale`), `m5` release from audio, `m6` velum, `m7` jet calibration, `m8` singers' VOT, `m9` VOT fit, `m11`
+  rtMRI kinematics (`renders/m11_rtmri_kinematics.json`). Click counter used tonight: HF > 3 kHz 1 ms frames > 18 dB over
+  the local median (not in the repo; rebuild it if needed). Release-shape metric (M12): share of > 2 kHz energy in the
+  first 4 ms of the 12 ms after the release found by `m5_release_reference.release`.
 
 ## Decisions (and why)
 - One body, data and physics first; every new number declared (measured / published / hand-picked / calibration).
+- Articulator timing comes from tissue data (rtMRI), not from hand-picked transition times: the "organs spasming" was the
+  tongue moving ~10× faster than tissue.
 - Stop releases are found in the audio, not from NUS labels (labels misplace bursts by 20–40 ms).
-- Jet source = option B (user-approved): statistical, driven by the body's jet speed v = Q / A, p ∝ ρv²(v/c) (obstacle) or
-  ρv²(v/c)² (free jet), capped at the lung-pressure Bernoulli speed (mean flow lags at closures).
-- Velum is a vibrating membrane, not a leak (Dang 2016: no residual port).
-- Background renders die when a turn ends: wait for them inside the turn.
+- Jet source = option B (user-approved): statistical, driven by the body's jet speed (p ∝ ρv²(v/c) obstacle,
+  ρv²(v/c)² free jet).
+- Velum is a vibrating membrane, not a leak (Dang 2016).
 
 ## Rejected approaches (do not re-propose)
 - Random-noise frication rules tuned blind (heard as static); Wilde-style fricative calibration.
 - Unattenuated wall radiation (vowels darker, clicks). Birkholz & Zhang 2025 has a validated wall model but needs its FEM
   radiation filter (their ref. [25], unread).
 - Driving consonants from measured event shapes (an add-on, not the body).
-- Fixing clicks by finer chunks, slower `CV_TRANS` alone, area-grid smoothing alone, or a faster jet state: tested, no gain.
-- Single-number acceptance; patch chains (the click chain hit five attempts).
+- For the clicks: finer chunks, slower `CV_TRANS` alone, area-grid smoothing, a faster jet state, a smaller closure floor
+  (all tested, no gain or unstable). The click chain is far past the two-patch limit: next fix must be the contact model.
+- Single-number acceptance; patch chains.
 
 ## Known issues
-- Articulator kinematics (above); no jaw. /p/ VOT too long; bursts 10–20 dB weak at 10 ms control.
-- Closures are full-band silent where real ones keep a voice bar / breath (wall path, tissue: no data used yet).
+- Closures leak (above). No jaw; vowel tongue-tip rests sit at the fit limit in aa / eh / oo / ah / aw (the Ruthven-posture
+  conditional mean keeps the /a/ tip low too, so the fit is not the only cause).
+- /p/ VOT too long; voiced releases (b, d) make no post-release noise; bursts weak at 10 ms control.
 - s / sh / z spectra (front-of-mouth geometry); /ð/ ~7 dB loud; /b/ closure too loud with the velum.
-- Glottal aspiration is still a filtered-noise stand-in; ring 2.5–4 kHz ~5 dB weak; no sex scaling.
-- Unverified (summariser-read): Massey rates, Löfqvist / Ridouane timing, Birkholz values. rtMRI numbers eyeballed.
+- Glottal aspiration is a filtered-noise stand-in; ring 2.5–4 kHz ~5 dB weak; no sex scaling; speech (not singing)
+  kinematics.
+- Unverified (summariser-read): Massey rates, Löfqvist / Ridouane timing, Birkholz values. rtMRI kinematics measured on
+  3 men with a simple edge tracker (2.4 mm pixels, 12 ms frames).
 
 ## Next step (propose, then wait for "go")
-State after this handoff was written (same night): **M11 built and ON (`SPEAKER_KIN`)**: gestures at tissue speed from
-the rtMRI (0.189 / 0.237 s, fixed overlay order, contact anchored on the singers' closure times); user: "improvement!
-they glide … no artifacts like there used to be", but "mostly all of the consonants have the clicks". Notes:
-`research/m10-consonant-kinematics-2026-11-04.md` (M11-M13).
-1. **Contact element for closures** (M13): 40-120 cm^3/s flows through every "closed" stop (the 0.01 cm^2 floor is a hole
-   for the 1D solver), so pressure does not build and the release is a bare tick (real releases keep 56-80 % of their
-   energy after the first 4 ms, ours 27-39 %). A smaller floor is unstable. Build a boundary that blocks flow while the
-   walls touch and opens continuously as they part (like the fold contact), in `phys_glottis.simulate_bcm_chunk`; then
-   re-measure the release shape (M12 metric) and listen.
-2. Jaw (anatomy) and vowel tongue-tip rests; the speed/time data are in `renders/m11_rtmri_kinematics.json`.
-3. Sub-chunk release timing, /p/ VOT, voiced-release frication, wall radiation if ref. [25] is readable.
+1. **Contact element for closures** in `phys_glottis.simulate_bcm_chunk` (and the matching floor in `singer.py`): while
+   the walls touch at a section, the boundary flow is blocked (no flow, no acoustic leak); as they part, it opens
+   continuously with the separation, like the fold contact. Pass criteria, measured before listening: flow through a
+   held closure ~0 (now 40–120 cm³/s, `singer.PROBE`); pressure behind voiced stops near lung pressure (now 2–3 cmH₂O);
+   release shape (M12) inside the singers' range (> 2 kHz energy after the first 4 ms: real 56–81 %, ours 27–39 %); gate
+   no new regressions; spectrogram vs singers; then the user listens against `judge_harness_kin2.mp3`.
+2. Jaw (it carries tongue and lower lip) and vowel tongue rests from the rtMRI (`m11` data; measure positions, not only
+   speeds).
+3. Then: /p/ VOT, voiced-release frication, sub-chunk release timing, wall radiation if ref. [25] is readable.
