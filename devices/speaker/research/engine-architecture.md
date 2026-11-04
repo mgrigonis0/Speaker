@@ -1131,3 +1131,8 @@ After the "row" comparison with VocalSet singers and Routine 1 (`research/routin
 by **`research/plan-2026-11-03-model-first.md`**: geometric articulators (B(b), un-deferred) as the core, anatomy that
 scales across sex / age, control measured from singers, whole-line tests against real recordings and on held-out data.
 Stage texts above are history; the stage order C → D → E stays, revisited at each milestone.
+
+## Plan order revised (2026-11-04, user, after Routine 2)
+(1) Stage "consonant releases" (M14 seal + the published hiss source, taken forward from Stage C / S4): plan
+`research/plan-consonant-releases-2026-11-04.md`; (2) finish Stage B (jaw, vowel tongue rests, nasal N1, side cavities);
+(3) rest of Stage C (S5). Reason: the clicks mask every other articulation change by ear, and the seal needs the hiss.

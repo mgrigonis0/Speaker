@@ -101,6 +101,9 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
   3 men with a simple edge tracker (2.4 mm pixels, 12 ms frames).
 
 ## Next step (propose, then wait for "go")
+**Order agreed with the user (2026-11-04 14:48):** (1) consonant releases as a short stage (seal + hiss, taken forward
+from C / S4): plan `research/plan-consonant-releases-2026-11-04.md`, **awaiting approval**; (2) finish Stage B (jaw,
+vowel tongue rests, nasal N1, side cavities); (3) rest of Stage C (S5 high frequencies / 3D tract).
 **Routine 2 (2026-11-04, `research/routine2-2026-11-04.md`) changes the order:** drifting in method (rebuilding a known
 turbulence model rule by rule; VocalTractLab's published method unread; its noise follows the flow at 500 Hz, ours 5 Hz;
 word judge not run since 11-03). Recommended: a short consonant stage with fixed criteria on the published method
