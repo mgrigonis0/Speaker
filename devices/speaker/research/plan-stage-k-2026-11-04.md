@@ -1,4 +1,4 @@
-# Plan — Stage K: the consonant body (2026-11-04; approved: user "go" 22:46, K-a threshold ≥ VocalTractLab)
+# Plan — Stage K: the consonant body (2026-11-04; approved: user "go" 22:46, K-a threshold re-set 22:53: ≥ 0.8 of the singers; VocalTractLab dropped as a yardstick, kept only as readable source for published methods)
 
 **Why (user, 2026-11-04):** "think of the consonant reproduction and see where it's coming from" → the clicks and unclear
 words are the sum of missing body parts (`consonants-whole-view-2026-11-04.md`): no jaw, rigid contact, no cavity
@@ -67,7 +67,7 @@ Every K0 result goes into its node with its measurement caveats (supine speech, 
 ## Pass criteria (whole first; measured on the row line and "She sells sweet wine to you", full singer)
 | # | Criterion | Reference |
 |---|---|---|
-| K-a | **Words:** Whisper word recognition on both lines ≥ VocalTractLab's on the same lines (last ours 0, singers 1.00); **the user hears the words** | judge_words.py; user |
+| K-a | **Words:** Whisper word recognition on both lines ≥ 0.8 × the singers' (singers 1.00; ours 0.33 on 11-04); **the user hears the words** | judge_words.py; user |
 | K-b | No audible clicks (user) and edge steepness 0.3-8 kHz inside the singers' p10-p90 for every consonant edge | routine2-11-04b measure; NUS men |
 | K-c | Releases: level inside the singers' IQR (t −13.3..−5.9 dB re vowel, M5); shape share4 inside the real IQR (all-96 recompute); 10-20 kHz within 6 dB of the singers | M5, M14, M15 |
 | K-d | Voiced stops: closure depth inside the singers' range (b −36.8..−18.2 dB, d around −17.7), voiced share ≥ singers' p25 (b 0.80, d 0.83 medians) | M4 |
@@ -111,6 +111,8 @@ gate, measure, map, commit.
 ## Results so far
 - K0.1 done (`m16-k01-vtl-edges-2026-11-04.md`): VocalTractLab is not softer (17 / 34 edges over the singers' p90 vs ours 9 / 26) and words 0.22 vs ours
   0.33; its HF cleanliness is a 12 kHz output filter → K4 option 0 dropped; **K-a threshold to be re-set by the user**.
+- K0.2-K0.4 first pass (`m17-rtmri-body-2026-11-04.md`): velum still under pressure (0.2 mm); jaw ~40 % of /t d/ after /a/; larynx / tongue root ≤ 1 mm;
+  line measures invalid → edge-based pass next session.
 
 ## Decisions for the user
 1. Approve the stage and its criteria ("go").

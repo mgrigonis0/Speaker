@@ -38,6 +38,8 @@
   forward, larynx < 0.2 cm down. Ours (static, from k_w and the perimeter): ~1.0 ml/cmH₂O → passive part right, active missing.
 - 2026-11-04 K0.1: VocalTractLab's voice bar = pressure above the folds → fixed 4th-order filter → larynx-skin flow added
   to the output (on by default) — the laryngeal-wall path.
+- 2026-11-04 M17 (first pass): in read VCV the larynx sits ~0.7 mm lower in voiced than voiceless closures and does not
+  move during the hold; tongue root does not advance (≤ 1 mm, at the 2.4 mm resolution) → active expansion not resolved yet.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

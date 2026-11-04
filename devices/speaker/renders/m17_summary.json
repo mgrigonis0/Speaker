@@ -1,0 +1,310 @@
+{
+"jaw_raise|p|a": [
+0.49,
+2.68,
+5.15,
+61
+],
+"jaw_raise|p|o": [
+-0.28,
+0.07,
+0.41,
+60
+],
+"jaw_raise|p|e": [
+-0.0,
+0.34,
+0.9,
+52
+],
+"jaw_raise|t|a": [
+0.11,
+2.15,
+5.31,
+58
+],
+"jaw_raise|t|o": [
+-0.25,
+0.16,
+1.45,
+61
+],
+"jaw_raise|t|e": [
+-0.06,
+0.22,
+0.77,
+45
+],
+"jaw_raise|k|a": [
+-0.3,
+0.35,
+2.31,
+62
+],
+"jaw_raise|k|o": [
+-0.22,
+-0.03,
+0.17,
+63
+],
+"jaw_raise|k|e": [
+-0.15,
+0.02,
+0.4,
+52
+],
+"jaw_raise|b|a": [
+-0.35,
+1.64,
+3.9,
+59
+],
+"jaw_raise|b|o": [
+-0.59,
+-0.1,
+0.22,
+63
+],
+"jaw_raise|b|e": [
+-0.39,
+0.06,
+0.54,
+51
+],
+"jaw_raise|d|a": [
+-0.68,
+0.76,
+3.0,
+63
+],
+"jaw_raise|d|o": [
+-0.25,
+0.13,
+0.65,
+59
+],
+"jaw_raise|d|e": [
+0.03,
+0.15,
+0.52,
+51
+],
+"jaw_raise|g|a": [
+-1.59,
+-0.04,
+1.29,
+63
+],
+"jaw_raise|g|o": [
+-0.36,
+-0.06,
+0.04,
+63
+],
+"jaw_raise|g|e": [
+-0.32,
+-0.04,
+0.09,
+53
+],
+"jaw_share_alv|a": [
+0.15,
+0.38,
+0.71,
+45
+],
+"jaw_share_alv|o": [
+-0.02,
+0.03,
+0.1,
+51
+],
+"jaw_share_alv|e": [
+0.03,
+0.1,
+0.24,
+31
+],
+"larynx_down_early|voiceless": [
+-1.59,
+-0.5,
+0.01,
+514
+],
+"larynx_down_late|voiceless": [
+-1.85,
+-0.54,
+0.16,
+514
+],
+"larynx_down_late_minus_early|voiceless": [
+-0.27,
+-0.0,
+0.34,
+514
+],
+"phar0_widen_late|voiceless": [
+-1.24,
+0.0,
+1.45,
+514
+],
+"phar0_widen_hold|voiceless": [
+-1.51,
+0.0,
+0.0,
+514
+],
+"phar1_widen_late|voiceless": [
+-1.48,
+0.0,
+1.52,
+514
+],
+"phar1_widen_hold|voiceless": [
+-1.54,
+0.0,
+0.0,
+514
+],
+"phar2_widen_late|voiceless": [
+-0.99,
+0.03,
+1.57,
+514
+],
+"phar2_widen_hold|voiceless": [
+-1.04,
+0.0,
+0.0,
+514
+],
+"velum_up_hold|voiceless": [
+-0.12,
+0.0,
+0.11,
+337
+],
+"velum_move_hold|voiceless": [
+0.09,
+0.21,
+0.46,
+337
+],
+"root_advance_late|voiceless": [
+-1.67,
+-0.3,
+0.27,
+514
+],
+"root_advance_hold|voiceless": [
+-1.04,
+-0.26,
+0.0,
+514
+],
+"closure_ms|voiceless": [
+80.0,
+110.0,
+140.0,
+514
+],
+"larynx_down_early|voiced": [
+-0.36,
+0.05,
+0.6,
+525
+],
+"larynx_down_late|voiced": [
+-0.56,
+0.12,
+0.87,
+525
+],
+"larynx_down_late_minus_early|voiced": [
+-0.16,
+0.01,
+0.27,
+525
+],
+"phar0_widen_late|voiced": [
+-1.02,
+0.0,
+1.5,
+525
+],
+"phar0_widen_hold|voiced": [
+-1.67,
+-0.48,
+0.0,
+525
+],
+"phar1_widen_late|voiced": [
+-1.81,
+0.0,
+1.34,
+525
+],
+"phar1_widen_hold|voiced": [
+-2.04,
+-0.5,
+0.0,
+525
+],
+"phar2_widen_late|voiced": [
+-1.05,
+0.0,
+1.13,
+525
+],
+"phar2_widen_hold|voiced": [
+-1.06,
+0.0,
+0.0,
+525
+],
+"velum_up_hold|voiced": [
+-0.12,
+-0.0,
+0.06,
+346
+],
+"velum_move_hold|voiced": [
+0.07,
+0.17,
+0.51,
+346
+],
+"root_advance_late|voiced": [
+-1.44,
+-0.21,
+0.39,
+525
+],
+"root_advance_hold|voiced": [
+-0.92,
+-0.2,
+0.01,
+525
+],
+"closure_ms|voiced": [
+60.0,
+90.0,
+110.0,
+525
+],
+"alv_gap_late|td": [
+14.22,
+21.21,
+27.82,
+337
+],
+"alv_gap_late|pb": [
+16.38,
+21.87,
+27.39,
+346
+],
+"n_subjects": 34,
+"n_tokens": 1039
+}

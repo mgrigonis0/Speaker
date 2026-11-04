@@ -102,7 +102,8 @@ measured here.
 ## 5b. Constraints on the whole
 - Real time in Max for Live on an Intel Mac (C++ port, Stage E): the 1D core at 176.4 kHz is the budget; full 3D is out;
   any added layer must fit. The offline prototype is ~40x slower than real time (numba) — real cost not yet measured in C++.
-- Licence: VocalTractLab is GPL (yardstick only; our code from papers).
+- Licence: VocalTractLab is GPL. **Not a yardstick any more (user 2026-11-04 22:53, after K0.1)**: read only to see how a
+  published method was implemented; every criterion comes from real singers and MRI.
 
 ## 6. Change log of the map
 - 2026-11-04: created from the code and today's measurements (M14 seal, M15 ringing, rs3 velum, ear check).

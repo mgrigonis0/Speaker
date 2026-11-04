@@ -35,6 +35,8 @@
 - 2026-11-04 Stage K data: USC 75 also holds **3D volumes** (1.25 mm, 35 men / 40 women, 33 held sounds incl. ala asa asha
   afa ama ana anga ara, clench, yawn) and 2D video for all 75 (downloaded) → jaw, /l/ lateral channels (seen in sub004),
   context shapes, female vowels (`stage-k-data-2026-11-04.md`). Zhang & Espy-Wilson 2003 /l/: lateral paths ~4.1 cm, supralingual 3.1 cm, zeros 2390 / 4160 Hz.
+- 2026-11-04 M17 (first pass): jaw does ~38 % [15-71] of the /t d/ closing after /a/ (n 45), ~3-10 % after /o e/.
+  Line air-run measures invalid (bone dark = air); edge-based pass next.
 
 ## Couplings
 - Driven by 01; makes the areas for 06 / 09 / 11; length changes with 05 (larynx) and lip protrusion.
