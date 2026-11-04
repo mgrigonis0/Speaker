@@ -119,6 +119,10 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
   3 men with a simple edge tracker (2.4 mm pixels, 12 ms frames).
 
 ## Next step (propose, then wait for "go")
+**Whole view (2026-11-04 ~20:45, user: stop tunnel vision): `research/consonants-whole-view-2026-11-04.md`.** The clicks are the
+sum of missing body parts (no jaw, rigid contact, closures fall silent, hiss late, aspiration stand-in, velum without static
+support, 1D ringing). Proposed: one "Stage K — consonant body" (shape → air → sources → minimum S5), judged as a whole
+(word judge first); plan with criteria to be written for approval. Supersedes the items below where they overlap.
 **Consonant-release stage STOPPED at S2 (2026-11-04 ~16:30), user decision needed** (`research/plan-consonant-releases-2026-11-04.md`
 "Results"): seal + 500 Hz jet + per-sample release built (switches, off); releases still fail. Measured cause: our releases
 carry 20-35 dB too much energy at 10-20 kHz vs singers and VocalTractLab, **with or without the seal** (front cavity rings
