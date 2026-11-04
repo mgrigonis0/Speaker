@@ -65,3 +65,7 @@
 | Intelligibility yardstick | wav2vec 2.0 lyric recognition (ISMIR 2022) | huggingface | second word judge besides Whisper |
 | Folds by sex / age | Titze 1989; fold growth (Vorperian / Kent group) | to read | scaling the folds for women / children |
 | Sung resonances by voice type | Henrich, Smith & Wolfe 2011 (22 classical singers: S A T B) | read | R1 / R2 tuning per voice type |
+
+## USC 75 holdings (2026-11-04)
+- 2D video, all 75 speakers: `/home/claude/data/usc75/video.zip` (2.55 GB; re-fetch each session from figshare file 26416990).
+- 3D volumes: figshare file 26420580, read per file with `remotezip` (~19 MB each); subjects sheet: figshare file 26388174.
