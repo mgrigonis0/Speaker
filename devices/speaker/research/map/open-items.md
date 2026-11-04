@@ -49,7 +49,14 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Dresden L3 area → sound (7 / 16, 9 / 16) | open — decision pending since 11-03 (curved cuts vs earlier 3D) |
 | Dresden L2 / L1, G-a.4 technique switch | not run |
 | Release shape / level, clicks (consonant-release stage) | open (stopped at S2) |
+| **Formant transitions into / out of each consonant** vs singers (a main place cue) | **never measured** (row-comparison "not yet measured", 11-02) |
+| "down" pitch (−93 c in the old render) | fixed later (lyric pitch 13.6 c, 11-04) |
 | Gate LT (VocalSet /a/ check) "fails to run" | check: references are on disk now |
+
+## B2. Proposals agreed in principle, not done
+- One anatomy record that scales folds, subglottis and nose with the tract (plan review 11-03b, slice 2) — not built.
+- A physics test suite run like the gate (uniform tubes, Dresden L3, Story / Hanna, IAIF) — partly (S1 / S2 suites, gate).
+- Slices 2-4 (woman, brightness, styles) — not started.
 
 ## C. Compromises still in the body (hand-picked or approximations)
 - Posture LCA = IA 0.45 / TA schedule: calibrations against sourced targets (flow, NAQ, brightening), refitted several times.

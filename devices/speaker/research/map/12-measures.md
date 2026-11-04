@@ -54,3 +54,14 @@
   (same code + switches → same audio; seeded noise).
 - M4 limits: hand labels ±10-20 ms; spectral moments in the Jongman convention from memory (primary not read); Whisper word times on
   VocalSet imprecise (repeated "row" crops say nothing).
+
+## Comparison data identified but never fetched (from `plan-review-2026-11-03b.md`)
+| Need | Source | Access | Would close |
+|---|---|---|---|
+| Vowels across men, women, children | Hillenbrand et al. 1995 (/hVd/, formants every 10 % + wavs) | small download | female / child checks |
+| Sung English, sung + spoken pairs | NHSS (NUS-HLT Speak-Sing; 10 singers 5 M / 5 F, 20 songs, 7 h) | public, licence file to read | more test lines, women |
+| 3D tracts already segmented | open annotated vocal-tract database (2025; 10 French speakers, 53 volumes, 21 phonemes) | figshare; licence not stated | gap → area calibration across people |
+| **Singing articulation** | rt-MRI of 27 trained singers (ESRC Vocal Imitation Study, vocolab.net) | **on request only** | **sung (not spoken) kinematics** |
+| Intelligibility yardstick | wav2vec 2.0 lyric recognition (ISMIR 2022) | huggingface | second word judge besides Whisper |
+| Folds by sex / age | Titze 1989; fold growth (Vorperian / Kent group) | to read | scaling the folds for women / children |
+| Sung resonances by voice type | Henrich, Smith & Wolfe 2011 (22 classical singers: S A T B) | read | R1 / R2 tuning per voice type |
