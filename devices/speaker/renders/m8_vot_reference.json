@@ -1,0 +1,50 @@
+{
+ "real_men_sung_cv": {
+  "t": {
+   "n": 156,
+   "vot_n": 156,
+   "vot_ms": [
+    14.0,
+    46.9,
+    70.8
+   ],
+   "fade_n": 81,
+   "fade_ms": [
+    0.0,
+    0.0,
+    40.9
+   ]
+  },
+  "p": {
+   "n": 47,
+   "vot_n": 47,
+   "vot_ms": [
+    6.5,
+    23.9,
+    40.4
+   ],
+   "fade_n": 41,
+   "fade_ms": [
+    0.0,
+    0.0,
+    79.8
+   ]
+  },
+  "k": {
+   "n": 90,
+   "vot_n": 90,
+   "vot_ms": [
+    21.2,
+    39.4,
+    61.4
+   ],
+   "fade_n": 53,
+   "fade_ms": [
+    0.0,
+    36.9,
+    71.8
+   ]
+  }
+ },
+ "note": "M8 VOT and closure fade from audio; see docstring"
+}
