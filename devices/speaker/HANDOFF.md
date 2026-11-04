@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-04 night (branch `stage-b`, pushed). Written for a fresh chat. Latest audit:
+_Last updated: 2026-11-04 night, amended 04:40 (branch `stage-b`, pushed). Written for a fresh chat. Latest audit:
 `research/routine1-2026-11-04.md`. **Next step: articulator kinematics + jaw from rtMRI (proposed, not approved).**_
 
 ## Start of a new chat (checklist)
@@ -74,9 +74,14 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
 - Unverified (summariser-read): Massey rates, Löfqvist / Ridouane timing, Birkholz values. rtMRI numbers eyeballed.
 
 ## Next step (propose, then wait for "go")
-1. **Measure articulation from the USC rtMRI** (`tools/fetch_usc75.py`; 35 men, aCa / uCu / iCi for most consonants):
-   per frame, tongue-tip, tongue-body, jaw and lip positions (image segmentation of the 84×84 frames); per consonant,
-   travel, peak speed, closing / opening times; vowel rest positions of the tip. Several men, declared method.
-2. **Add a jaw** to the geometry (it carries tongue and lower lip) and set vowel tip rests and gesture timing from 1;
-   replace `CV_TRANS` 35 ms by measured movement times. Then render, spectrogram vs singers, gate, listen.
-3. Afterwards: sub-chunk release in the simulator (bursts at 10 ms control), /p/ VOT, wall radiation if [25] is readable.
+State after this handoff was written (same night): **M11 built and ON (`SPEAKER_KIN`)**: gestures at tissue speed from
+the rtMRI (0.189 / 0.237 s, fixed overlay order, contact anchored on the singers' closure times); user: "improvement!
+they glide … no artifacts like there used to be", but "mostly all of the consonants have the clicks". Notes:
+`research/m10-consonant-kinematics-2026-11-04.md` (M11-M13).
+1. **Contact element for closures** (M13): 40-120 cm^3/s flows through every "closed" stop (the 0.01 cm^2 floor is a hole
+   for the 1D solver), so pressure does not build and the release is a bare tick (real releases keep 56-80 % of their
+   energy after the first 4 ms, ours 27-39 %). A smaller floor is unstable. Build a boundary that blocks flow while the
+   walls touch and opens continuously as they part (like the fold contact), in `phys_glottis.simulate_bcm_chunk`; then
+   re-measure the release shape (M12 metric) and listen.
+2. Jaw (anatomy) and vowel tongue-tip rests; the speed/time data are in `renders/m11_rtmri_kinematics.json`.
+3. Sub-chunk release timing, /p/ VOT, voiced-release frication, wall radiation if ref. [25] is readable.
