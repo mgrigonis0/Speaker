@@ -43,3 +43,14 @@ gate 23 / 11 / 6 unchanged in count, **lyric clicks 89 -> 45, lyric snap 11.4 ->
 vowel worst error 9.4 -> 9.1 %**. Harness "dur" now reads the longer transitions (the measure takes our token window from
 the score): not comparable with before. Not yet listened to. Still no jaw; vowel tip rests unchanged (the Ruthven-posture
 conditional mean keeps /a/ tip low too, so the rest position is not the fit's fault alone).
+
+## M12 — what the remaining clicks are (2026-11-04, measurement)
+User on kin2: "mostly all of the consonants have the clicks, like an unpleasant artifact". All strong HF impulses of kin2
+sit at stop releases and stay with the jet source off (they are the release transient of the body). Shape vs real
+(NUS men sung, releases found by M5, 2-12 ms window after release, > 2 kHz): **real releases keep going after the
+transient** - the first 4 ms hold 19-44 % of the window's energy (b .32, d .34, t .19, p .44, k .20, g .33), kurtosis
+2.5-6; **ours 61-73 %** (b .67, t .73, d .61, t of "stream" .63), kurtosis up to 11.7: a bare transient with little
+frication / aspiration behind it = a click.
+Tried (OFF, not kept): faster jet-speed state `SPEAKER_JETFC` 40 / 500 Hz: helps the voiceless /t/ (share .73 -> .46 /
+.04, the 500 Hz one overshoots) but not b / d, and the pitch snap p99 rises 15 -> 24. Open: why voiced releases make no
+post-release noise (pressure behind the closure, flow, jet gate) - probe the network at the d release next.
