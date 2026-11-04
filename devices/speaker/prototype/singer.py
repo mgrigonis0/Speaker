@@ -327,6 +327,7 @@ A_SEAL = float(os.environ.get('SPEAKER_SEAL_A', '1e-4')) if os.environ.get('SPEA
 # bursts ~20 dB too strong with no hiss after them, because the jet source's speed (5 Hz mean flow) starts from 0 after a
 # sealed closure; clicks 7 -> 24. Waiting on the jet-speed decision (research/m14-contact-element-2026-11-04.md).
 CONTACT = os.environ.get('SPEAKER_CONTACT', '0') == '1'
+HF_EXT = os.environ.get('SPEAKER_HFX', '0') == '1'      # test 1 (2026-11-04): sqrt(f) wall losses continued above 8 kHz
 REL_TIME = os.environ.get('SPEAKER_RELTIME', '1') == '1'   # consonant-release stage part 2b (only acts with CONTACT)
 
 
@@ -520,6 +521,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     MEMREC = np.zeros((CH, 2)) if (VEL_MEM and MEM_REC is not None) else np.zeros((1, 2))
     ulp = np.zeros(NB)                       # slow (mean) branch flows for the steady-flow friction
     hfs = np.zeros(4 * NB + 4 * NS)          # band states of the sqrt(f) wall losses
+    HFX = np.zeros(2 * NB + 2 * NS) if HF_EXT else None   # test 1: sqrt(f) losses continued above 8 kHz
     CTST = np.zeros(NB)                      # M14 contact element: momentum state of the extra gap inertance per boundary
     out = np.zeros(N); ug_hist = np.zeros(N)
     nf = G.aspiration_source(N, seed + 11) if aspiration else None
@@ -771,7 +773,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)),
-                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=JETC, **ct, **({} if DBG is None else dict(dbg=_dbg)))
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=JETC, **ct, **({} if HFX is None else dict(hfx=HFX)), **({} if DBG is None else dict(dbg=_dbg)))
         if DBG is not None:
             DBG.append(_dbg)
         if MEM_REC is not None and VEL_MEM:

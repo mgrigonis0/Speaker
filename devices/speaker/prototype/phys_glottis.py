@@ -1069,7 +1069,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                        dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0,
                        mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), jetc=np.zeros(2),
                        gap0=np.zeros(1), gap1=np.zeros(1), ctst=np.zeros(1), dbg=np.zeros((1, 1)),
-                       rt0=np.zeros(1), rrate=np.zeros(1), rcap=np.zeros(1)):
+                       rt0=np.zeros(1), rrate=np.zeros(1), rcap=np.zeros(1), hfx=np.zeros(1)):
     """gap0, gap1, ctst (M14 contact element, 2026-11-04): optional TRUE open area of each section at the chunk start / end
     (cm^2; 0 = tissue contact; >= 1e8 = no constraint), linear across the chunk. A section's VOLUME keeps the floored area A
     (solver stability); the FLOW through it sees G = min(A, gap): each boundary adds the extra series inertance
@@ -1148,6 +1148,12 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     Rd = np.zeros(nb)
     alp = 1.0 - np.exp(-2.0 * np.pi * DC_FC * dt)
     hf_ok = hfst.shape[0] == 4 * nb + 4 * ns
+    # test 1 (2026-11-04): the sqrt(f) friction / thermal law continued above 8 kHz: bands 8-16 / 16-32 / > 32 kHz with
+    # HF_MULT = sqrt(f_centre / 500 Hz) at 11.3 / 22.6 / 45.3 kHz (4.757 as before, 6.723, 9.514); state hfx = 2 per branch
+    # + 2 per section (low-passes at 16 and 32 kHz). hfx empty = off (identical to before).
+    hx_ok = hf_ok and hfx.shape[0] == 2 * nb + 2 * ns
+    ax4 = 1.0 - np.exp(-2.0 * np.pi * 16000.0 * dt); ax5 = 1.0 - np.exp(-2.0 * np.pi * 32000.0 * dt)
+    M4x = 6.723; M5x = 9.514; xp0 = 2 * nb
     Hs = hfst if hf_ok else np.zeros(4 * nb + 4 * ns)
     hp0 = 4 * nb                                     # pressure band states start here
     ah0 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[0] * dt); ah1 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[1] * dt)
@@ -1297,7 +1303,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     drive -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
-                    drive -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (old - h3))
+                    drive -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + ((HF_MULT[3] - 1.0) * (hfx[2 * b] - h3) + (M4x - 1.0) * (hfx[2 * b + 1] - hfx[2 * b]) + (M5x - 1.0) * (old - hfx[2 * b + 1]) if hx_ok else (HF_MULT[3] - 1.0) * (old - h3)))
                 if turb and jetc[1] > 0.0 and bt[b] == 1 and tmask[b] > 0.0:
                     # option B: a jet leaving at the lip opening itself (/f/ /v/: the constriction is the last tube section, its
                     # exit is the free field): free-jet (quadrupole) source, same rule and gating as the internal exits
@@ -1325,6 +1331,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 if jetc.shape[0] > 3:
                     jetc[3 + b] += jetc[2] * (U[b] - jetc[3 + b])      # 2026-11-04: faster jet-speed state (release transients)
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
+                if hx_ok:
+                    hfx[2 * b] += ax4 * (U[b] - hfx[2 * b]); hfx[2 * b + 1] += ax5 * (U[b] - hfx[2 * b + 1])
                 # Stage B: radiation-mass flow updated implicitly (trapezoidal): the explicit step went unstable for
                 # lip / nostril openings below ~0.05 cm^2 (dt Rr / Lr > 2), i.e. at a lip closure
                 g_r = dt * Rr[b] / Lr[b]
@@ -1375,7 +1383,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     dP -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
                 if hffix > 0.0:
                     h0 = Hs[4 * b]; h1 = Hs[4 * b + 1]; h2 = Hs[4 * b + 2]; h3 = Hs[4 * b + 3]
-                    dP -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + (HF_MULT[3] - 1.0) * (U[b] - h3))
+                    dP -= min(Rb[b], 0.2 * Lb[b] / dt) * ((HF_MULT[0] - 1.0) * (h1 - h0) + (HF_MULT[1] - 1.0) * (h2 - h1) + (HF_MULT[2] - 1.0) * (h3 - h2) + ((HF_MULT[3] - 1.0) * (hfx[2 * b] - h3) + (M4x - 1.0) * (hfx[2 * b + 1] - hfx[2 * b]) + (M5x - 1.0) * (U[b] - hfx[2 * b + 1]) if hx_ok else (HF_MULT[3] - 1.0) * (U[b] - h3)))
                 if turb and tmask[b] > 0.0:
                     # Stage B TEMPORARY turbulence source (replaced in Stage C): a series pressure source at the exit of
                     # each narrow section, Stevens (1971, 1998) p_s ~ U^3 A^-2.5, switched on smoothly above the
@@ -1436,6 +1444,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 if jetc.shape[0] > 3:
                     jetc[3 + b] += jetc[2] * (U[b] - jetc[3 + b])      # 2026-11-04: faster jet-speed state (release transients)
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
+                if hx_ok:
+                    hfx[2 * b] += ax4 * (U[b] - hfx[2 * b]); hfx[2 * b + 1] += ax5 * (U[b] - hfx[2 * b + 1])
         if dbg.shape[0] == n:                                  # diagnostics (M14): per-sample record
             for b in range(nb):
                 if cton and cb_[b] and abs(U[b]) > cmax:
@@ -1561,13 +1571,15 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             for s in range(ns):
                 j = hp0 + 4 * s
                 q0 = Hs[j]; q1 = Hs[j + 1]; q2 = Hs[j + 2]; q3 = Hs[j + 3]
-                net[s] -= min(Gt[s], 0.2 * Cs[s] / dt) * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (q3 - q2) + (HF_MULT[3] - 1.0) * (P[s] - q3))
+                net[s] -= min(Gt[s], 0.2 * Cs[s] / dt) * ((HF_MULT[0] - 1.0) * (q1 - q0) + (HF_MULT[1] - 1.0) * (q2 - q1) + (HF_MULT[2] - 1.0) * (q3 - q2) + ((HF_MULT[3] - 1.0) * (hfx[xp0 + 2 * s] - q3) + (M4x - 1.0) * (hfx[xp0 + 2 * s + 1] - hfx[xp0 + 2 * s]) + (M5x - 1.0) * (P[s] - hfx[xp0 + 2 * s + 1]) if hx_ok else (HF_MULT[3] - 1.0) * (P[s] - q3)))
         for s in range(ns):
             P[s] = (P[s] * (Cs[s] / dt - Gt[s] / 2.0) + net[s]) / (Cs[s] / dt + Gt[s] / 2.0)
         if hffix > 0.0:
             for s in range(ns):
                 j = hp0 + 4 * s
                 Hs[j] += ah0 * (P[s] - Hs[j]); Hs[j + 1] += ah1 * (P[s] - Hs[j + 1]); Hs[j + 2] += ah2 * (P[s] - Hs[j + 2]); Hs[j + 3] += ah3 * (P[s] - Hs[j + 3])
+                if hx_ok:
+                    hfx[xp0 + 2 * s] += ax4 * (P[s] - hfx[xp0 + 2 * s]); hfx[xp0 + 2 * s + 1] += ax5 * (P[s] - hfx[xp0 + 2 * s + 1])
         if t % rec_every == 0:
             i = t // rec_every
             if i < nrec:

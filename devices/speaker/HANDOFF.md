@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-04 ~14:40 (branch `stage-b`, pushed). Written for a fresh chat. Latest audit: `research/routine1-2026-11-04.md`
+_Last updated: 2026-11-04 ~20:30 (branch `stage-b`, pushed). Written for a fresh chat. Latest audit: `research/routine1-2026-11-04.md`
 (written before M11–M14; read `research/m10-consonant-kinematics-2026-11-04.md` and `research/m14-contact-element-2026-11-04.md`)._
 
 ## Start of a new chat (checklist)
@@ -95,8 +95,10 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
 
 ## Known issues
 - **Releases carry 20-35 dB too much energy at 10-20 kHz** vs singers and VocalTractLab, seal or not (M15,
-  `prototype/m15_release_hf.py`, `renders/m15_release_hf.json`): the tube in front of a release rings at 14-18 kHz and the
-  sqrt(f) wall losses stop growing above 8 kHz. Most likely the physical content of the user's "clicks".
+  `prototype/m15_release_hf.py`, `renders/m15_release_hf.json`): the tube in front of a release rings at 14-18 kHz. Most
+  likely the physical content of the user's "clicks". **Test 1 (continuing the sqrt(f) losses above 8 kHz, `SPEAKER_HFX=1`,
+  off): no effect (< 2 dB)** — not a friction problem; the real damping above 8 kHz is outside the 1D tube (S5). Next:
+  research + plan for approval (plan doc "Test 1").
 - **Velum membrane (Dang 2016) has no static support:** behind a sealed closure it bulges 2-14 cm³ and vents the oral pressure
   into the nose (flows up to 480 cm³/s); a raised velum pressed on the pharyngeal wall cannot. Fix belongs to "finish B".
 - **Jet source law:** our option B is ρv²(v/c) (∝ v³) without the published sqrt(A) factor (Birkholz 2014 / Stevens 1998:

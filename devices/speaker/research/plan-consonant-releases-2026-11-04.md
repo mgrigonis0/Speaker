@@ -116,3 +116,20 @@ implicit Borda-Carnot everywhere (`SPEAKER_IMPBC`, no effect, off).
    tract (S5)", and the most likely physical content of the user's "clicks". The seal makes it louder.
 **Consequence:** the click is mainly a Stage C / S5 problem (high frequencies of the tube), not only the jet. Plan change
 needed → user decision (Routine 2 trigger: failed criterion).
+
+## Test 1 (2026-11-04 evening, user: "run test"): sqrt(f) wall losses continued above 8 kHz — NO EFFECT, off
+Built (`SPEAKER_HFX=1`, default off): the Stage A law HF_MULT = sqrt(f_c / 500 Hz) continued with bands 8-16 / 16-32 /
+> 32 kHz (multipliers 4.757 / 6.723 / 9.514; friction on the branch flows and thermal loss on the section pressures). No new
+number. Renders hx0 (seal off + HFX), hx1 (seal + 500 Hz jet + release timing + HFX). M15, release HF (10-20 kHz re 2-10 kHz):
+| Release | singers' median | nocontact | hx0 | rs1 | hx1 |
+|---|---|---|---|---|---|
+| t (boat) | -16.5 | +4.7 | +5.9 | +0.1 | -0.1 |
+| d (gently) | -18.6 | +9.6 | +9.4 | -0.7 | -2.0 |
+| t (gently) | -16.5 | - | - | +20.2 | +18.3 |
+| d (down) | -18.6 | +2.7 | +2.3 | -18.4 | -18.4 |
+| t (stream) | -16.5 | +6.0 | +5.7 | +6.8 | +6.2 |
+Clicks 7 → 8 (hx0), 20 (hx1); release levels unchanged (hx1 t +18 / +41 / +10 dB); pitch unchanged. **Reading:** the excess
+is not missing boundary-layer friction (that law grows only sqrt(2) per octave; 20-35 dB is missing). What damps a real
+tract above ~8 kHz is outside the 1D tube (3D cross-modes, the finite mouth's radiation, tissue absorption): the S5
+question. Next (user decision): research what damps the real tract above 8 kHz and how working models handle it
+(VocalTractLab runs ~40 sections at 44.1 kHz: its grid cannot ring at 14-18 kHz), then a plan for approval.

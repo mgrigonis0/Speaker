@@ -1143,3 +1143,7 @@ Full record: `research/plan-consonant-releases-2026-11-04.md` (Results), `resear
 pressure near lung); releases fail because the tube rings at 14-18 kHz after a release (20-35 dB excess at 10-20 kHz vs
 singers and VocalTractLab, also without the seal; M15); the velum membrane has no static support under a seal; Massey's
 rates and Birkholz's source law verified; VocalTractLab built as a yardstick (`tools/vtl/README.md`).
+
+## Test 1 (2026-11-04 evening): sqrt(f) losses above 8 kHz
+No effect on the release HF excess (< 2 dB of 20-35 dB); `SPEAKER_HFX`, off. The excess needs the S5 question (what damps
+the real tract above 8 kHz). Record: `research/plan-consonant-releases-2026-11-04.md` "Test 1".
