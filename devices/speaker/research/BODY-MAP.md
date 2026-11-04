@@ -133,6 +133,8 @@ measured here.
 - 2026-11-04 (paywalls substituted): Rothenberg 1968 for cavity expansion (our passive compliance ~1.0 ml/cmH₂O is in the
   measured range; active 6-10 ml missing); Ridouane et al. + Hoole & Bombien 2014 for glottal timing (our /st/ rule is wrong);
   Traser 2014 for the supine bias; velum closure force has no open substitute → rtMRI measurement.
+- 2026-11-04: **Stage K plan drafted** (`plan-stage-k-2026-11-04.md`): K0 measure (VocalTractLab edges first, jaw, expansion,
+  velum, /l/ 3D, contexts, front cavity 3D) → K1 shape → K2 air → K3 sources → K4 > 5 kHz decision; criteria K-a…K-k.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can
