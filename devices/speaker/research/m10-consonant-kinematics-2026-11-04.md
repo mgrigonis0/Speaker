@@ -54,3 +54,14 @@ frication / aspiration behind it = a click.
 Tried (OFF, not kept): faster jet-speed state `SPEAKER_JETFC` 40 / 500 Hz: helps the voiceless /t/ (share .73 -> .46 /
 .04, the 500 Hz one overshoots) but not b / d, and the pitch snap p99 rises 15 -> 24. Open: why voiced releases make no
 post-release noise (pressure behind the closure, flow, jet gate) - probe the network at the d release next.
+
+## M13 — inside the network at the releases (2026-11-04, `singer.PROBE`, chunk-end snapshots)
+- During every "closed" stop, 40-120 cm^3/s still flows through the constriction boundary (b 110-120, d 51-57, t 62-64,
+  floor A_CLOSED 0.01 cm^2): the closure is a 1.1 mm hole for the 1D solver; the pressure behind voiced stops stays at
+  2-3 cmH2O (lung 5.7) and the release has little to release.
+- Test (OFF, `SPEAKER_SEAL=1`): interior floor 1e-4 (geometry floor 1e-3 still applies), last section kept at 0.01 for
+  the lip radiation: the through-flow only fell to 36-60 cm^3/s (it is mostly the oscillating acoustic flow through the
+  inertance, which a smaller hole barely stops), pressure spikes up to 304 cmH2O, clicks 7 -> 10. Not kept.
+- Reading: a closure in the body is a CONTACT (zero area, tissue against tissue), which the 1D tube cannot represent with
+  a small area. Needed: a contact element at the boundary (flow blocked when the walls touch, released continuously as
+  they part), the way the fold contact is modelled; then the pressure builds and the release is a real burst.

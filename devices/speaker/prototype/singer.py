@@ -314,6 +314,16 @@ WALL_RAD = 0.0    # slice 1: wall radiation (phys_glottis wrad) OFF: radiating t
                   # vowels 4 dB darker and raised snap 4.4 -> 16.8 (subglottal closure pulses). Real wall radiation passes
                   # thick tissue (neck, cheeks, chest): needs measured skin-vibration data before it is used (to research)
 A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
+# M13 (2026-11-04): a 0.01 cm^2 floor is a 1.1 mm hole: the probe showed 50-120 cm^3/s flowing THROUGH every "closed" stop
+# (pressure behind it never built, the leak itself hissed, the release was a bare tick). Interior sections now floor at
+# A_SEAL; only the last (radiating) section keeps A_CLOSED, which the lip radiation needs. SPEAKER_SEAL=0 restores the old.
+A_SEAL = float(os.environ.get('SPEAKER_SEAL_A', '1e-4')) if os.environ.get('SPEAKER_SEAL', '0') == '1' else A_CLOSED   # default OFF: 1e-4 floor tested 2026-11-04, unstable (304 cmH2O spikes, clicks 7 -> 10)
+
+
+def _floor(a):
+    a = np.maximum(np.asarray(a, float), A_SEAL)
+    a[..., -1] = np.maximum(a[..., -1], A_CLOSED)
+    return a
 # Velum as a vibrating membrane (2026-11-03; Dang, Wei, Honda & Nakai 2016, JASA 139:441, "A study on transvelar coupling for
 # non-nasalized sounds": the nostril-radiated sound of a voice bar goes through velar VIBRATION, the velum a two-layer drum head).
 # All numbers PUBLISHED (read in the paper, Sec. IV A and Table I / II; three men, MRI): velar area A = 8.77 cm^2 (mean of Table I),
@@ -466,7 +476,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             hit_ = np.nonzero((arr['bt'] == 2) & (arr['br'] == keys['nasal'][0]))[0] if 'nasal' in keys else []
             for ph, kind, env_, ic in art.get('sonorants', []):
                 e_ = np.asarray(env_)[ia]; ic = min(ic, nchunk - 1); k = int(kidx[ic])
-                set_tract(np.maximum(art['areas'][min(ic, len(art['areas']) - 1)], A_CLOSED), float(art['lens'][min(ic, len(art['lens']) - 1)]), 'son_' + ph)
+                set_tract(_floor(art['areas'][min(ic, len(art['areas']) - 1)]), float(art['lens'][min(ic, len(art['lens']) - 1)]), 'son_' + ph)
                 hit_ = np.nonzero((arr['bt'] == 2) & (arr['br'] == keys['nasal'][0]))[0]
                 if len(hit_):
                     arr['bA'][int(hit_[0])] = max(float(art['vp'][min(ic, len(art['vp']) - 1)]), PT_VPC)
@@ -568,7 +578,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         vp_c = np.zeros(nchunk); pb = -1
         if art is not None:                    # Stage B: the articulator's tract and velum trajectories
             na = len(art['areas']); ix = np.minimum(np.arange(nchunk), na - 1)
-            traj = np.maximum(np.asarray(art['areas'])[ix], A_CLOSED); vp_c = np.asarray(art['vp'])[ix]
+            traj = _floor(np.asarray(art['areas'])[ix]); vp_c = np.asarray(art['vp'])[ix]
             hit = np.nonzero((arr['bt'] == 2) & (arr['br'] == keys['nasal'][0]))[0]
             pb = int(hit[0]) if len(hit) else -1
         import phys_tract as PT
