@@ -61,8 +61,8 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
 - Measures: `gate.py`, `judge.py`, `judge_words.py`, `spectro_compare.py --tag X` (render + ours vs NUS men per
   consonant + per-word spectrograms → `research/fig/harness_X_*.png`), `m4` consonant reference (NUS label clock fix
   `label_scale`), `m5` release from audio, `m6` velum, `m7` jet calibration, `m8` singers' VOT, `m9` VOT fit, `m11`
-  rtMRI kinematics (`renders/m11_rtmri_kinematics.json`). Click counter used tonight: HF > 3 kHz 1 ms frames > 18 dB over
-  the local median (not in the repo; rebuild it if needed). Release-shape metric (M12): share of > 2 kHz energy in the
+  rtMRI kinematics (`renders/m11_rtmri_kinematics.json`). Click counter: `click_count.py TAG` (HF > 3 kHz 1 ms frames > 18 dB
+  over the local median). Release-shape metric (M12): share of > 2 kHz energy in the
   first 4 ms of the 12 ms after the release found by `m5_release_reference.release`.
 
 ## Decisions (and why)
