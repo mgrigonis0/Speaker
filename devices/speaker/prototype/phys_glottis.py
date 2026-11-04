@@ -34,6 +34,8 @@ import numpy as np
 from numba import njit
 import phys_tract as PT
 from phys_tract import RHO, C, MU, FS_INT, GAMMA, KAPPA, VISC_EFF, A_WALL, KIN_LOSS, KIN_A, KIN_A0
+import os as _os
+IMPLICIT_BC = _os.environ.get('SPEAKER_IMPBC', '0') == '1'   # consonant-release stage: implicit Borda-Carnot everywhere; default OFF (no measured effect, rs2 = rs1; keeps the gate-validated numerics). NB numba bakes this global at compile time: delete __pycache__ after changing it
 A_SHUT = 0.02        # cm^2: a section at or below this is a closure (the singer floors closures at 0.01 for the solver):
                      # no physical flow, no jet noise (the floor's leak jet filled every closure with spikes, slice 1)
 TURB_A = 1.0         # cm^2: sections wider than this never get a turbulence source (their U^3 A^-2.5 is negligible)
@@ -1066,7 +1068,8 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                        dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1), dx_end=np.zeros(1),
                        dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0,
                        mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), jetc=np.zeros(2),
-                       gap0=np.zeros(1), gap1=np.zeros(1), ctst=np.zeros(1), dbg=np.zeros((1, 1))):
+                       gap0=np.zeros(1), gap1=np.zeros(1), ctst=np.zeros(1), dbg=np.zeros((1, 1)),
+                       rt0=np.zeros(1), rrate=np.zeros(1), rcap=np.zeros(1)):
     """gap0, gap1, ctst (M14 contact element, 2026-11-04): optional TRUE open area of each section at the chunk start / end
     (cm^2; 0 = tissue contact; >= 1e8 = no constraint), linear across the chunk. A section's VOLUME keeps the floored area A
     (solver stability); the FLOW through it sees G = min(A, gap): each boundary adds the extra series inertance
@@ -1163,6 +1166,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             if not cb_[b]:
                 ctst[b] = 0.0
     vfac = 8.0 * np.pi * MU
+    relon = cton and rrate.shape[0] == ns and rt0.shape[0] == ns and rcap.shape[0] == ns
     for t in range(n):
         if moving:
             fr = (t + 1.0) / n
@@ -1247,7 +1251,12 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             fg = (t + 0.5) / n
             for s in range(ns):
                 if cs_[s]:
-                    G[s] = min(A[s], gap0[s] + (gap1[s] - gap0[s]) * fg)
+                    if relon and rrate[s] > 0.0:
+                        # stage "consonant releases" part 2b: a releasing closure opens from its own release time (rt0, s from
+                        # the chunk start) at the published rate (Massey 1994 from Fujimura), up to the post-release opening
+                        G[s] = min(A[s], min(rcap[s], max(gap0[s], rrate[s] * ((t + 0.5) * dt - rt0[s]))))   # from its opening at the chunk start (0 at contact)
+                    else:
+                        G[s] = min(A[s], gap0[s] + (gap1[s] - gap0[s]) * fg)
         if dcfix > 0.0 and t % 32 == 0:
             for b in range(nb):
                 l = bl[b]; r = br[b]
@@ -1292,7 +1301,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 if turb and jetc[1] > 0.0 and bt[b] == 1 and tmask[b] > 0.0:
                     # option B: a jet leaving at the lip opening itself (/f/ /v/: the constriction is the last tube section, its
                     # exit is the free field): free-jet (quadrupole) source, same rule and gating as the internal exits
-                    au_ = A[l]
+                    au_ = G[l] if (cton and cs_[l]) else A[l]      # consonant-release stage: the jet leaves the TRUE opening
                     if au_ < KIN_A and au_ > A_SHUT:
                         wj_ = min(1.0, (KIN_A - au_) / (KIN_A - KIN_A0))
                         vj_ = min((abs(jetc[3 + b]) if jetc.shape[0] > 3 else abs(Ul[b])) / au_, np.sqrt(2.0 * max(Pl[t], 0.0) / RHO))
@@ -1359,7 +1368,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 kbc = 0.0
                 if ad > au and au < KIN_A:
                     kbc = KIN_LOSS * min(1.0, (KIN_A - au) / (KIN_A - KIN_A0)) * 0.5 * RHO * (1.0 / au - 1.0 / ad) ** 2
-                    if not (cton and cb_[b]):
+                    if not (cton and cb_[b]) and not IMPLICIT_BC:
                         k1b += kbc * abs(U[b])
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
@@ -1373,6 +1382,13 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     # critical Reynolds number (Re on the section's equivalent diameter)
                     au_ = A[l] if U[b] >= 0.0 else A[r]
                     ad_ = A[r] if U[b] >= 0.0 else A[l]
+                    if cton:                                   # consonant-release stage: jets see the TRUE openings
+                        if U[b] >= 0.0:
+                            if cs_[l]: au_ = G[l]
+                            if cs_[r]: ad_ = G[r]
+                        else:
+                            if cs_[r]: au_ = G[r]
+                            if cs_[l]: ad_ = G[l]
                     # slice 1: noise only where a jet forms - at the exit of a narrow constriction into a wider section,
                     # the same rule and range as the jet loss (KIN_A0 full .. KIN_A none); with every section < TURB_A
                     # making noise, the singer-calibrated source filled the vowels with hiss up to 8 kHz
@@ -1410,6 +1426,10 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     # pressure drove large flows through the opening (first contact render, every release)
                     U[b] = _orifice_c(U[b] * k0b + ctst[b] + dP, k1b + cx_L + cx_R, kbc + cx_K)
                     ctst[b] = cx_L * U[b]
+                elif IMPLICIT_BC:
+                    # consonant-release stage: Borda-Carnot loss solved implicitly on every boundary (lagged in |U| it rang at
+                    # ~20 kHz at the velum port when a sealed oral closure pushed the nasal flow through the closing port)
+                    U[b] = _orifice_c(U[b] * k0b + dP, k1b, kbc)
                 else:
                     U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
@@ -1424,6 +1444,31 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             for b in range(nb):
                 if bt[b] == 1 and dbg.shape[1] > 4:
                     dbg[t, 4] += U[b]
+            if dbg.shape[1] > 7:
+                bm = 0; dm = 0.0
+                for b in range(nb):
+                    dd = abs(U[b] - Hs[4 * b + 3])          # deviation from its own > ~band-3 smoothed value (fast swing)
+                    if dd > dm:
+                        dm = dd; bm = b
+                dbg[t, 5] = bm; dbg[t, 6] = dm
+                dbg[t, 7] = memst[0] if nm > 0 else 0.0
+            if dbg.shape[1] > 11:
+                # radiating outlets separately: col 8 = first bt==1 boundary flow (lips? order as built), col 9 = second, col 10 = min G
+                # over constrained cells, col 11 = U at the boundary downstream of the narrowest constrained cell
+                kk = 0
+                for b in range(nb):
+                    if bt[b] == 1 and kk < 2:
+                        dbg[t, 8 + kk] = U[b]; kk += 1
+                gmin = 1e9; smin = -1
+                for s2 in range(ns):
+                    if cton and cs_[s2] and G[s2] < gmin:
+                        gmin = G[s2]; smin = s2
+                dbg[t, 10] = gmin if smin >= 0 else -1.0
+                dbg[t, 11] = 0.0
+                if smin >= 0:
+                    for b in range(nb):
+                        if bl[b] == smin and (bt[b] == 0 or bt[b] == 1):
+                            dbg[t, 11] = U[b]
         for k in range(nm):
             ma = int(mem[k, 0]); mb = int(mem[k, 1]); mL = mem[k, 2]; mR = mem[k, 3]; mC = mem[k, 4]
             dPm = P[ma] - P[mb] - memst[nm + k] / mC

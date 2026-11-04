@@ -101,6 +101,12 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
   3 men with a simple edge tracker (2.4 mm pixels, 12 ms frames).
 
 ## Next step (propose, then wait for "go")
+**Consonant-release stage STOPPED at S2 (2026-11-04 ~16:30), user decision needed** (`research/plan-consonant-releases-2026-11-04.md`
+"Results"): seal + 500 Hz jet + per-sample release built (switches, off); releases still fail. Measured cause: our releases
+carry 20-35 dB too much energy at 10-20 kHz vs singers and VocalTractLab, **with or without the seal** (front cavity rings
+at 14-18 kHz; tube losses stop growing above 8 kHz) = the old "12 kHz harshness" (S5). Also: velum membrane bulges
+2-14 cm³ under a sealed closure (no static support; Stage B velum). Proposed: test extending the sqrt(f) loss law above
+8 kHz (one measured step), then the S5 high-frequency question if needed.
 **Order agreed with the user (2026-11-04 14:48):** (1) consonant releases as a short stage (seal + hiss, taken forward
 from C / S4): plan `research/plan-consonant-releases-2026-11-04.md`, **awaiting approval**; (2) finish Stage B (jaw,
 vowel tongue rests, nasal N1, side cavities); (3) rest of Stage C (S5 high frequencies / 3D tract).

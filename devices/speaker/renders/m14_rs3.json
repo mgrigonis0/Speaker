@@ -1,0 +1,160 @@
+{
+ "stops": [
+  {
+   "ph": "B",
+   "t_on": 2.802,
+   "Q_mls": 79.7,
+   "P_intraoral": 2.77,
+   "P_peak": 5.02,
+   "A_c": 0.01
+  },
+  {
+   "ph": "T",
+   "t_on": 3.523,
+   "Q_mls": 56.0,
+   "P_intraoral": 7.46,
+   "P_peak": 7.6,
+   "A_c": 0.01
+  },
+  {
+   "ph": "D",
+   "t_on": 3.64,
+   "Q_mls": 54.5,
+   "P_intraoral": 6.24,
+   "P_peak": 6.32,
+   "A_c": 0.01
+  },
+  {
+   "ph": "T",
+   "t_on": 4.113,
+   "Q_mls": 9.0,
+   "P_intraoral": 7.16,
+   "P_peak": 7.48,
+   "A_c": 0.01
+  },
+  {
+   "ph": "D",
+   "t_on": 4.652,
+   "Q_mls": 39.5,
+   "P_intraoral": 8.09,
+   "P_peak": 12.11,
+   "A_c": 0.01
+  },
+  {
+   "ph": "T",
+   "t_on": 5.61,
+   "Q_mls": 90.3,
+   "P_intraoral": 6.7,
+   "P_peak": 7.74,
+   "A_c": 0.01
+  }
+ ],
+ "contact": [
+  {
+   "ph": "B",
+   "t_on": 2.802,
+   "n": 2,
+   "U_contact_max": 0.0,
+   "P_behind": 1.85,
+   "P_behind_max": 5.02
+  },
+  {
+   "ph": "T",
+   "t_on": 3.523,
+   "n": 3,
+   "U_contact_max": 0.0,
+   "P_behind": 7.46,
+   "P_behind_max": 7.6
+  },
+  {
+   "ph": "D",
+   "t_on": 3.64,
+   "n": 5,
+   "U_contact_max": 0.0,
+   "P_behind": 6.24,
+   "P_behind_max": 6.32
+  },
+  {
+   "ph": "T",
+   "t_on": 4.113,
+   "n": 2,
+   "U_contact_max": 0.0,
+   "P_behind": 7.0,
+   "P_behind_max": 7.28
+  },
+  {
+   "ph": "D",
+   "t_on": 4.652,
+   "n": 4,
+   "U_contact_max": 0.0,
+   "P_behind": 6.78,
+   "P_behind_max": 12.11
+  },
+  {
+   "ph": "T",
+   "t_on": 5.61,
+   "n": 2,
+   "U_contact_max": 0.0,
+   "P_behind": 7.45,
+   "P_behind_max": 7.74
+  }
+ ],
+ "releases": [
+  {
+   "ph": "B",
+   "t_off": 2.88,
+   "found": true,
+   "t_rel": 2.8795,
+   "share4": 0.93,
+   "level_db": -1.8,
+   "voiced": false
+  },
+  {
+   "ph": "T",
+   "t_off": 3.57,
+   "found": true,
+   "t_rel": 3.5699,
+   "share4": 0.795,
+   "level_db": 31.6,
+   "voiced": true
+  },
+  {
+   "ph": "D",
+   "t_off": 3.718,
+   "found": true,
+   "t_rel": 3.6816,
+   "share4": 0.564,
+   "level_db": -19.4,
+   "voiced": false
+  },
+  {
+   "ph": "T",
+   "t_off": 4.133,
+   "found": true,
+   "t_rel": 4.1316,
+   "share4": 0.998,
+   "level_db": 42.6,
+   "voiced": true
+  },
+  {
+   "ph": "D",
+   "t_off": 4.73,
+   "found": true,
+   "t_rel": 4.6893,
+   "share4": 0.903,
+   "level_db": -34.4,
+   "voiced": false
+  },
+  {
+   "ph": "T",
+   "t_off": 5.63,
+   "found": true,
+   "t_rel": 5.6162,
+   "share4": 0.805,
+   "level_db": 16.2,
+   "voiced": false
+  }
+ ],
+ "wav": "judge_harness_rs3.wav",
+ "real_share4": null
+}

@@ -96,6 +96,25 @@ def contact_flow(probe, aopen, events, cps):
     return out
 
 
+def releases(x, sr, stops, E=None, L=None):
+    """stops: [(phone, t_on, t_off)] in time order. The M5 search window [t0 - 70 ms, t_end + 10 ms] is started no earlier
+    than 15 ms after the previous stop's found release (Routine 1 fix 2026-11-04: the d of "gently" was given the t release of
+    "boat")."""
+    E = E if E is not None else M5.env_db(x, sr); L = L if L is not None else M5.lf_db(x, sr)
+    Tend = len(x) / sr; prev = -1.0; rel = []
+    for p, a, b in sorted(stops, key=lambda z: z[1]):
+        if b > Tend - 0.4:
+            continue
+        t0 = max(a, prev + 0.015 + 0.070)
+        r = M5.release(x, sr, t0, max(b, t0), b + 0.03, min(b + 0.15, Tend - 0.01), E, L)
+        if r is None or not r.get('found'):
+            rel.append(dict(ph=p, t_off=round(b, 3), found=False)); continue
+        prev = r['t_rel']
+        rel.append(dict(ph=p, t_off=round(b, 3), found=True, t_rel=round(r['t_rel'], 4), share4=round(shape(x, sr, r['t_rel']), 3),
+                        level_db=round(r['level_db'], 1), voiced=r['voiced']))
+    return rel
+
+
 def ours(tag):
     import singer as S, probe_consonants as PC, judge, score as SC, pickle
     S.PROBE = []
@@ -110,22 +129,20 @@ def ours(tag):
     cf = contact_flow(probe, art['aopen'], meta['events'], S.CPS)
     sr, x = M4.read_wav(wav)
     E = M5.env_db(x, sr); L = M5.lf_db(x, sr)
-    rel = []
-    Tend = len(x) / sr
-    for k, ph, a, b, p in meta['events']:
-        if k != 'stop' or b > Tend - 0.4:
-            continue
-        r = M5.release(x, sr, a, b, b + 0.03, min(b + 0.15, Tend - 0.01), E, L)
-        if r is None or not r.get('found'):
-            rel.append(dict(ph=p, t_off=round(b, 3), found=False)); continue
-        rel.append(dict(ph=p, t_off=round(b, 3), found=True, t_rel=round(r['t_rel'], 4), share4=round(shape(x, sr, r['t_rel']), 3),
-                        level_db=round(r['level_db'], 1), voiced=r['voiced']))
+    stops_ = [(p, a, b) for k, ph, a, b, p in meta['events'] if k == 'stop']
+    rel = releases(x, sr, stops_, E, L)
     stops = [dict(ph=r['ph'], t_on=r['t_on'], Q_mls=r['Q_mls'], P_intraoral=r['P_intraoral'], P_peak=r['P_peak'], A_c=r['A_c'])
              for r in rows if r['kind'] == 'stop']
     return dict(stops=stops, contact=cf, releases=rel, wav=os.path.basename(wav))
 
 
 if __name__ == '__main__':
+    if sys.argv[1] == '--wav':
+        # any wav with a stop list json {"stops": [[phone, t_on, t_off], ...]} (VocalTractLab yardstick)
+        sr, x = M4.read_wav(sys.argv[2]); st = json.load(open(sys.argv[3]))['stops']
+        for r in releases(x, sr, [tuple(z) for z in st]):
+            print('  ', r)
+        sys.exit(0)
     tag = sys.argv[1]
     R = real() if '--real' in sys.argv else None
     o = ours(tag)

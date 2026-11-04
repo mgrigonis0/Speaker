@@ -327,6 +327,7 @@ A_SEAL = float(os.environ.get('SPEAKER_SEAL_A', '1e-4')) if os.environ.get('SPEA
 # bursts ~20 dB too strong with no hiss after them, because the jet source's speed (5 Hz mean flow) starts from 0 after a
 # sealed closure; clicks 7 -> 24. Waiting on the jet-speed decision (research/m14-contact-element-2026-11-04.md).
 CONTACT = os.environ.get('SPEAKER_CONTACT', '0') == '1'
+REL_TIME = os.environ.get('SPEAKER_RELTIME', '1') == '1'   # consonant-release stage part 2b (only acts with CONTACT)
 
 
 def _floor(a):
@@ -716,7 +717,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         prm, ach = rules(ct_rows, ta_rows * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
                          addu[np.minimum(np.arange(r0, r1) * CD, N - 1)], ta_post=ta_rows)
         A_end = None; mv = {}; ct = {}
-        _dbg = np.zeros((CH, 5)) if DBG is not None else None
+        _dbg = np.zeros((CH, 12)) if DBG is not None else None
         if open_all is not None:
             g0_ = open_all[i]; g1_ = open_all[min(i + 1, nchunk - 1)]
             if np.any(g0_ < 1e8) or np.any(g1_ < 1e8):
@@ -727,6 +728,22 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 gap0 = np.full(NS, 1e9); gap1 = np.full(NS, 1e9)
                 gap0[tract_sec] = np.where(both, op0, 1e9); gap1[tract_sec] = np.where(both, op1, 1e9)
                 ct = dict(gap0=gap0, gap1=gap1, ctst=CTST)
+                if REL_TIME and art.get('rels'):
+                    # part 2b: releases inside this chunk (or still opening) open per sample from their own time and rate
+                    tc0 = i * CH / FS; tc1 = (i + 1) * CH / FS
+                    rt0 = np.zeros(NS); rr = np.zeros(NS); rc = np.zeros(NS)
+                    for t_off, rate, cells, cap in art['rels']:
+                        if t_off >= tc1:
+                            continue
+                        for j in np.nonzero(cells)[0]:
+                            if rate * (tc0 - t_off) >= cap[j]:
+                                continue                      # already fully open
+                            sj = tract_sec[j]
+                            if gap0[sj] >= 1e8:               # make sure the cell is constrained in this chunk
+                                gap0[sj] = op0[j]; gap1[sj] = op1[j]
+                            rt0[sj] = t_off - tc0; rr[sj] = rate; rc[sj] = max(cap[j], gap0[sj])
+                    if np.any(rr > 0):
+                        ct.update(rt0=rt0, rrate=rr, rcap=rc)
             else:
                 CTST[:] = 0.0
         if tract_areas is not None:

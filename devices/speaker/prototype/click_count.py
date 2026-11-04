@@ -6,7 +6,7 @@ from scipy.signal import butter, sosfilt
 import m4_consonant_reference as M4
 REN='../renders'
 def count(tag):
-    sr,x=M4.read_wav(REN+'/judge_harness_%s.wav'%tag)
+    sr,x=M4.read_wav(tag if tag.endswith('.wav') else REN+'/judge_harness_%s.wav'%tag)
     hp=sosfilt(butter(4,3000,'highpass',fs=sr,output='sos'),x)
     n=int(.001*sr); k=len(hp)//n
     e=20*np.log10(np.sqrt(np.mean(hp[:k*n].reshape(k,n)**2,1))+1e-9)
