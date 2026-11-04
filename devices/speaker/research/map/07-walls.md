@@ -36,6 +36,8 @@
 - 2026-11-04 Rothenberg 1968 (read, Westbury substitute): measured wall compliance 0.38-0.68 ml/cmH₂O (lax cheeks up to ~4);
   passive yielding alone voices ~20-30 ms; active pharyngeal expansion 6-8 ml (to 10), τ ~70-90 ms; tongue base ~0.5 cm
   forward, larynx < 0.2 cm down. Ours (static, from k_w and the perimeter): ~1.0 ml/cmH₂O → passive part right, active missing.
+- 2026-11-04 K0.1: VocalTractLab's voice bar = pressure above the folds → fixed 4th-order filter → larynx-skin flow added
+  to the output (on by default) — the laryngeal-wall path.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

@@ -38,6 +38,8 @@
   1.5 cm²): every constriction's friction / thermal loss rests on it (source not recorded).
 - 2026-11-04 Monson 2014 read (`sources-read-2026-11-04.md` §4): speech 16 kHz octave ~−28 dB re low band (−16 dB at 6.3 kHz); tenors peak near
   10 kHz; HFE limens 1-6 dB → our 20-35 dB release excess at 10-20 kHz (M15) is far above audibility.
+- 2026-11-04 K0.1: VocalTractLab runs at 44.1 kHz and low-passes its output at 12 kHz (8th-order Chebyshev): its clean
+  10-20 kHz is a filter, not physics → no 1D recipe to copy; above 10 kHz only 3D data can guide (K0.7).
 
 ## Couplings
 - Every source (04, 11) goes through it; loads the folds (04); front-cavity ring at releases (09); output (sound).

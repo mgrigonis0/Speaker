@@ -1,9 +1,19 @@
 {
  "ours": [
   {
-   "file": "judge_geo.mp3",
-   "text": "Or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or, or",
-   "word_score": 0.0
+   "file": "vtl_row_full.wav",
+   "text": "Ho, ho, ho, yo, poo, gently bow in the scream.",
+   "word_score": 0.222
+  },
+  {
+   "file": "judge_harness_nocontact.wav",
+   "text": "For all your broken sense, he bound the stream.",
+   "word_score": 0.333
+  },
+  {
+   "file": "judge_harness_kin2.wav",
+   "text": "For all your broken sense, he bound the stream.",
+   "word_score": 0.333
   }
  ]
 }

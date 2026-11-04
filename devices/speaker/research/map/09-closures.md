@@ -29,6 +29,8 @@
 - 2026-11-04 S2: under a seal the velum membrane bulges (10); the "gently" /t/ after /n/ makes a +44 dB spike.
 - 2026-11-04 edges: several consonant edges 2-6× steeper than singers (b closure, r, t closures, s / t of "stream").
 - Whole view: soft real edges need voice bar + gradual contact + immediate noise together.
+- 2026-11-04 K0.1 / M16 (`m16-k01-vtl-edges-2026-11-04.md`): the clicks are 1-ms 2-8 kHz spikes at stop releases, 6-14 dB above the singers' p90
+  (b, t ×3, d ×2); closures sit inside the singers. VocalTractLab is spikier (17 / 34 boundaries over p90): not a yardstick.
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum

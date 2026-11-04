@@ -1,0 +1,266 @@
+{
+ "n_over": 9,
+ "n": 26,
+ "rows": [
+  {
+   "ph": "y",
+   "side": "in",
+   "t": 2.448,
+   "steep": -1.44,
+   "spike": 20.96,
+   "steep_p90": 12.74,
+   "spike_p90": 20.25,
+   "over": "P"
+  },
+  {
+   "ph": "y",
+   "side": "out",
+   "t": 2.53,
+   "steep": -1.12,
+   "spike": 15.96,
+   "steep_p90": 2.51,
+   "spike_p90": 12.91,
+   "over": "P"
+  },
+  {
+   "ph": "b",
+   "side": "in",
+   "t": 2.802,
+   "steep": -11.0,
+   "spike": 17.05,
+   "steep_p90": 24.9,
+   "spike_p90": 32.07,
+   "over": ""
+  },
+  {
+   "ph": "b",
+   "side": "out",
+   "t": 2.88,
+   "steep": 5.29,
+   "spike": 21.39,
+   "steep_p90": 30.68,
+   "spike_p90": 21.29,
+   "over": "P"
+  },
+  {
+   "ph": "t",
+   "side": "in",
+   "t": 3.523,
+   "steep": -4.87,
+   "spike": 13.18,
+   "steep_p90": 25.29,
+   "spike_p90": 31.33,
+   "over": ""
+  },
+  {
+   "ph": "t",
+   "side": "out",
+   "t": 3.57,
+   "steep": 8.97,
+   "spike": 28.12,
+   "steep_p90": 14.82,
+   "spike_p90": 19.12,
+   "over": "P"
+  },
+  {
+   "ph": "d",
+   "side": "in",
+   "t": 3.64,
+   "steep": -8.1,
+   "spike": 29.69,
+   "steep_p90": 15.56,
+   "spike_p90": 29.97,
+   "over": ""
+  },
+  {
+   "ph": "d",
+   "side": "out",
+   "t": 3.718,
+   "steep": -4.85,
+   "spike": 25.28,
+   "steep_p90": 18.58,
+   "spike_p90": 19.61,
+   "over": "P"
+  },
+  {
+   "ph": "n",
+   "side": "in",
+   "t": 4.03,
+   "steep": -1.95,
+   "spike": 11.04,
+   "steep_p90": 7.32,
+   "spike_p90": 19.05,
+   "over": ""
+  },
+  {
+   "ph": "n",
+   "side": "out",
+   "t": 4.113,
+   "steep": -9.78,
+   "spike": 12.45,
+   "steep_p90": 12.43,
+   "spike_p90": 24.29,
+   "over": ""
+  },
+  {
+   "ph": "t",
+   "side": "in",
+   "t": 4.113,
+   "steep": -9.78,
+   "spike": 12.45,
+   "steep_p90": 25.29,
+   "spike_p90": 31.33,
+   "over": ""
+  },
+  {
+   "ph": "t",
+   "side": "out",
+   "t": 4.133,
+   "steep": -10.25,
+   "spike": 25.05,
+   "steep_p90": 14.82,
+   "spike_p90": 19.12,
+   "over": "P"
+  },
+  {
+   "ph": "l",
+   "side": "in",
+   "t": 4.201,
+   "steep": 10.67,
+   "spike": 16.44,
+   "steep_p90": 13.5,
+   "spike_p90": 18.78,
+   "over": ""
+  },
+  {
+   "ph": "l",
+   "side": "out",
+   "t": 4.28,
+   "steep": -13.82,
+   "spike": 11.45,
+   "steep_p90": 6.96,
+   "spike_p90": 17.37,
+   "over": "S"
+  },
+  {
+   "ph": "d",
+   "side": "in",
+   "t": 4.652,
+   "steep": -5.3,
+   "spike": 15.67,
+   "steep_p90": 15.56,
+   "spike_p90": 29.97,
+   "over": ""
+  },
+  {
+   "ph": "d",
+   "side": "out",
+   "t": 4.73,
+   "steep": 5.16,
+   "spike": 33.13,
+   "steep_p90": 18.58,
+   "spike_p90": 19.61,
+   "over": "P"
+  },
+  {
+   "ph": "n",
+   "side": "in",
+   "t": 5.159,
+   "steep": -2.16,
+   "spike": 8.31,
+   "steep_p90": 7.32,
+   "spike_p90": 19.05,
+   "over": ""
+  },
+  {
+   "ph": "n",
+   "side": "out",
+   "t": 5.268,
+   "steep": -0.95,
+   "spike": 13.36,
+   "steep_p90": 12.43,
+   "spike_p90": 24.29,
+   "over": ""
+  },
+  {
+   "ph": "dh",
+   "side": "in",
+   "t": 5.268,
+   "steep": -0.95,
+   "spike": 13.36,
+   "steep_p90": 15.83,
+   "spike_p90": 27.22,
+   "over": ""
+  },
+  {
+   "ph": "dh",
+   "side": "out",
+   "t": 5.33,
+   "steep": -3.78,
+   "spike": 10.11,
+   "steep_p90": 18.09,
+   "spike_p90": 18.85,
+   "over": ""
+  },
+  {
+   "ph": "s",
+   "side": "in",
+   "t": 5.505,
+   "steep": -7.5,
+   "spike": 10.78,
+   "steep_p90": 9.48,
+   "spike_p90": 21.01,
+   "over": ""
+  },
+  {
+   "ph": "s",
+   "side": "out",
+   "t": 5.61,
+   "steep": -12.49,
+   "spike": 21.4,
+   "steep_p90": 17.18,
+   "spike_p90": 26.45,
+   "over": ""
+  },
+  {
+   "ph": "t",
+   "side": "in",
+   "t": 5.61,
+   "steep": -12.49,
+   "spike": 21.4,
+   "steep_p90": 25.29,
+   "spike_p90": 31.33,
+   "over": ""
+  },
+  {
+   "ph": "t",
+   "side": "out",
+   "t": 5.63,
+   "steep": 23.47,
+   "spike": 28.19,
+   "steep_p90": 14.82,
+   "spike_p90": 19.12,
+   "over": "SP"
+  },
+  {
+   "ph": "m",
+   "side": "in",
+   "t": 6.771,
+   "steep": -0.76,
+   "spike": 8.61,
+   "steep_p90": 12.1,
+   "spike_p90": 20.59,
+   "over": ""
+  },
+  {
+   "ph": "m",
+   "side": "out",
+   "t": 6.88,
+   "steep": -0.42,
+   "spike": 10.05,
+   "steep_p90": 11.34,
+   "spike_p90": 21.18,
+   "over": ""
+  }
+ ]
+}

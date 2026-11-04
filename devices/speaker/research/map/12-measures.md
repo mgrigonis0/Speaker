@@ -69,3 +69,6 @@
 ## USC 75 holdings (2026-11-04)
 - 2D video, all 75 speakers: `/home/claude/data/usc75/video.zip` (2.55 GB; re-fetch each session from figshare file 26416990).
 - 3D volumes: figshare file 26420580, read per file with `remotezip` (~19 MB each); subjects sheet: figshare file 26388174.
+
+- 2026-11-04 M16: `m16_edges.py` (steep 0.3-8 kHz / 5 ms; 1-ms 2-8 kHz spike) with singers' p10-p90 per phone and side
+  (`renders/m16_edges_real.json`); Whisper: ours 0.33, VocalTractLab 0.22, singers 1.00.

@@ -1,4 +1,4 @@
-# Plan — Stage K: the consonant body (draft for approval, 2026-11-04)
+# Plan — Stage K: the consonant body (2026-11-04; approved: user "go" 22:46, K-a threshold ≥ VocalTractLab)
 
 **Why (user, 2026-11-04):** "think of the consonant reproduction and see where it's coming from" → the clicks and unclear
 words are the sum of missing body parts (`consonants-whole-view-2026-11-04.md`): no jaw, rigid contact, no cavity
@@ -107,6 +107,10 @@ gate, measure, map, commit.
   is a later stage but the cost must not grow unseen.
 - **Verdict:** on track; one change from the earlier proposal — K0.1 (VocalTractLab edges) moved first, because it may
   explain part of the hard edges with no body part at all.
+
+## Results so far
+- K0.1 done (`m16-k01-vtl-edges-2026-11-04.md`): VocalTractLab is not softer (17 / 34 edges over the singers' p90 vs ours 9 / 26) and words 0.22 vs ours
+  0.33; its HF cleanliness is a 12 kHz output filter → K4 option 0 dropped; **K-a threshold to be re-set by the user**.
 
 ## Decisions for the user
 1. Approve the stage and its criteria ("go").
