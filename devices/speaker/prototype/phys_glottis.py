@@ -78,6 +78,16 @@ def _orifice(Uo, dP, L, Rv, K, dt):
 
 
 @njit(cache=True)
+def _orifice_c(c, b, K):
+    """root of b U + K |U| U = c (b > 0, K >= 0): implicit flow with a Bernoulli-type loss (M14)"""
+    if K <= 0.0:
+        return c / b
+    if c >= 0.0:
+        return 2.0 * c / (b + np.sqrt(b * b + 4.0 * K * c))
+    return -2.0 * (-c) / (b + np.sqrt(b * b + 4.0 * K * (-c)))
+
+
+@njit(cache=True)
 def _fold_geom(x, xr, l):
     """area, contact fraction, mean penetration for one mass row, triangular rest x_r(1-z/l)"""
     if xr <= 1e-6:                              # parallel (rectangular) rest shape, may be pressed (x_r < 0)
@@ -1055,8 +1065,17 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                        P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
                        dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1), dx_end=np.zeros(1),
                        dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0,
-                       mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), jetc=np.zeros(2)):
-    """mem (velum, 2026-11-03): optional membranes joining two sections, rows [section a, section b, L, R, C] (cgs, volume-velocity
+                       mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), jetc=np.zeros(2),
+                       gap0=np.zeros(1), gap1=np.zeros(1), ctst=np.zeros(1), dbg=np.zeros((1, 1))):
+    """gap0, gap1, ctst (M14 contact element, 2026-11-04): optional TRUE open area of each section at the chunk start / end
+    (cm^2; 0 = tissue contact; >= 1e8 = no constraint), linear across the chunk. A section's VOLUME keeps the floored area A
+    (solver stability); the FLOW through it sees G = min(A, gap): each boundary adds the extra series inertance
+    rho dx / 2 (1/G - 1/A) of each neighbouring half-section, Poiseuille friction 8 pi mu dx / 2 (1/G^2 - 1/A^2) (circular
+    duct; backward Euler) and the Bernoulli exit loss rho / 2 (1/Gmin^2 - 1/Amin^2) |U| (full separation at the gap, like
+    the Borda-Carnot term). The extra inertance is integrated in momentum form d(Lx U)/dt (state ctst = Lx U / dt per
+    boundary), so as G -> 0 the flow goes to 0 continuously and at contact it is exactly 0 (no leak, no acoustic flow):
+    the fold-contact idea applied to tongue / lip closures. No new number. gap0 empty = off (identical to before).
+    mem (velum, 2026-11-03): optional membranes joining two sections, rows [section a, section b, L, R, C] (cgs, volume-velocity
     form: L dyn s^2/cm^5, R dyn s/cm^5, C cm^5/dyn); state memst = [U_0..U_k-1, Q_0..Q_k-1] (flow, displaced volume), left updated.
     The element is a mass-spring-damper whose own volume flow U = A v moves air from a to b (Dang et al. 2016: the velum as a
     drum head: tissue vibration carries the voice bar into the nose). No row = no membrane (identical to before).
@@ -1131,6 +1150,19 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     ah0 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[0] * dt); ah1 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[1] * dt)
     ah2 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[2] * dt); ah3 = 1.0 - np.exp(-2.0 * np.pi * HF_FC[3] * dt)
     nm = mem.shape[0] if mem.shape[1] == 5 and mem[0, 2] > 0.0 else 0
+    # M14 contact element: sections with a constraint, and the boundaries touching them
+    cton = gap0.shape[0] == ns and gap1.shape[0] == ns and ctst.shape[0] == nb
+    G = A.copy()
+    cs_ = np.zeros(ns, np.bool_); cb_ = np.zeros(nb, np.bool_)
+    if cton:
+        for s in range(ns):
+            cs_[s] = min(gap0[s], gap1[s]) < 1e8
+        for b in range(nb):
+            if bt[b] == 0 or bt[b] == 1:
+                cb_[b] = cs_[bl[b]] or (br[b] >= 0 and cs_[br[b]])
+            if not cb_[b]:
+                ctst[b] = 0.0
+    vfac = 8.0 * np.pi * MU
     for t in range(n):
         if moving:
             fr = (t + 1.0) / n
@@ -1211,6 +1243,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             xi1 = pr[13] + y[0]; xi2 = pr[14] + y[1]
             al1 = 0.0; al2 = 0.0; pn1 = 0.0; pn2 = 0.0
         ga = max(0.0, min(2 * L * xi1, 2 * L * xi2))
+        if cton:
+            fg = (t + 0.5) / n
+            for s in range(ns):
+                if cs_[s]:
+                    G[s] = min(A[s], gap0[s] + (gap1[s] - gap0[s]) * fg)
         if dcfix > 0.0 and t % 32 == 0:
             for b in range(nb):
                 l = bl[b]; r = br[b]
@@ -1220,8 +1257,30 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     Rd[b] = 0.5 * (_rdc(A[l], dx[l], Ul[b]) + _rdc(A[r], dx[r], Ul[b]))
                 else:
                     Rd[b] = Rb[b]
+        jsum = 0.0; cmax = 0.0
         for b in range(nb):
             l = bl[b]; r = br[b]
+            # M14 contact element terms for this boundary (zero when it touches no constrained section)
+            cx_shut = False; cx_L = 0.0; cx_R = 0.0; cx_K = 0.0
+            if cton and cb_[b]:
+                gl_ = G[l]; al_ = A[l]
+                gm_ = gl_; am_ = al_
+                if gl_ <= 1e-9:
+                    cx_shut = True
+                else:
+                    cx_L = 0.5 * dx[l] * (1.0 / gl_ - 1.0 / al_)
+                    cx_R = 0.5 * dx[l] * (1.0 / (gl_ * gl_) - 1.0 / (al_ * al_))
+                if r >= 0 and bt[b] == 0:
+                    gr_ = G[r]; ar_ = A[r]
+                    if gr_ <= 1e-9:
+                        cx_shut = True
+                    else:
+                        cx_L += 0.5 * dx[r] * (1.0 / gr_ - 1.0 / ar_)
+                        cx_R += 0.5 * dx[r] * (1.0 / (gr_ * gr_) - 1.0 / (ar_ * ar_))
+                    gm_ = min(gl_, gr_); am_ = min(al_, ar_)
+                if not cx_shut:
+                    cx_L *= RHO / dt; cx_R *= vfac
+                    cx_K = 0.5 * RHO * max(0.0, 1.0 / (gm_ * gm_) - 1.0 / (am_ * am_))
             if bt[b] == 1 or bt[b] == 4:
                 old = U[b]
                 drive = P[l] - (Pl[t] if bt[b] == 4 else 0.0)
@@ -1243,9 +1302,16 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                             ps_ = jetc[1] * RHO * vj_ * vj_ * (vj_ / C) ** 2 * nfs[t] * gate_
                             q_ = 0.5 * RHO * vj_ * vj_
                             drive += wj_ * max(-q_, min(q_, ps_))
+                            jsum += wj_ * max(-q_, min(q_, ps_))
                 k1b = Lb[b] / dt + Rb[b] / 2.0 + Rr[b] / 2.0
                 k0b = Lb[b] / dt - Rb[b] / 2.0 - Rr[b] / 2.0
-                U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
+                if cx_shut:
+                    U[b] = 0.0; ctst[b] = 0.0                  # M14: lips in contact, no flow
+                elif cton and cb_[b]:
+                    U[b] = _orifice_c(old * k0b + ctst[b] + drive + Rr[b] * ULr[b], k1b + cx_L + cx_R, cx_K)
+                    ctst[b] = cx_L * U[b]
+                else:
+                    U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
                 if jetc.shape[0] > 3:
                     jetc[3 + b] += jetc[2] * (U[b] - jetc[3 + b])      # 2026-11-04: faster jet-speed state (release transients)
@@ -1290,8 +1356,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 au = A[l] if U[b] >= 0.0 else A[r]; ad = A[r] if U[b] >= 0.0 else A[l]
                 if bt[b] == 2:                       # velopharyngeal port: the jet leaves the port itself
                     au = Ab[b]
+                kbc = 0.0
                 if ad > au and au < KIN_A:
-                    k1b += KIN_LOSS * min(1.0, (KIN_A - au) / (KIN_A - KIN_A0)) * 0.5 * RHO * abs(U[b]) * (1.0 / au - 1.0 / ad) ** 2
+                    kbc = KIN_LOSS * min(1.0, (KIN_A - au) / (KIN_A - KIN_A0)) * 0.5 * RHO * (1.0 / au - 1.0 / ad) ** 2
+                    if not (cton and cb_[b]):
+                        k1b += kbc * abs(U[b])
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
                     dP -= min(max(Rd[b] - Rb[b], -Lb[b] / dt), Lb[b] / dt) * Ul[b]
@@ -1320,6 +1389,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                             ps_ = (wd_ * jetc[0] * (vj_ / C) + (1.0 - wd_) * jetc[1] * (vj_ / C) ** 2) * RHO * vj_ * vj_ * nfs[t] * gate_
                             q_ = 0.5 * RHO * vj_ * vj_
                             dP += wj_ * max(-q_, min(q_, ps_))
+                            jsum += wj_ * max(-q_, min(q_, ps_))
                         elif jetc[0] > 0.0:
                             pass
                         elif Re_ > TURB_REC:
@@ -1332,11 +1402,28 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                             q_ = 0.5 * RHO * (Ul[b] / au_) ** 2       # of the mean jet (Ul: < 5 Hz part of the flow;
                                                                        # the instantaneous flow fed back and ran away)
                             dP += wj_ * max(-q_, min(q_, ps_))
-                U[b] = (U[b] * k0b + dP) / k1b
+                if cx_shut:
+                    U[b] = 0.0; ctst[b] = 0.0                  # M14: walls in contact, no flow
+                elif cton and cb_[b]:
+                    # M14: the |U|U losses (Borda-Carnot of the floored area + the gap's exit loss) solved implicitly (exact
+                    # root of the quadratic, as _orifice): lagged in |U| they rang at the Nyquist rate once the built-up
+                    # pressure drove large flows through the opening (first contact render, every release)
+                    U[b] = _orifice_c(U[b] * k0b + ctst[b] + dP, k1b + cx_L + cx_R, kbc + cx_K)
+                    ctst[b] = cx_L * U[b]
+                else:
+                    U[b] = (U[b] * k0b + dP) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])
                 if jetc.shape[0] > 3:
                     jetc[3 + b] += jetc[2] * (U[b] - jetc[3 + b])      # 2026-11-04: faster jet-speed state (release transients)
                 Hs[4 * b] += ah0 * (U[b] - Hs[4 * b]); Hs[4 * b + 1] += ah1 * (U[b] - Hs[4 * b + 1]); Hs[4 * b + 2] += ah2 * (U[b] - Hs[4 * b + 2]); Hs[4 * b + 3] += ah3 * (U[b] - Hs[4 * b + 3])
+        if dbg.shape[0] == n:                                  # diagnostics (M14): per-sample record
+            for b in range(nb):
+                if cton and cb_[b] and abs(U[b]) > cmax:
+                    cmax = abs(U[b])
+            dbg[t, 0] = out[t]; dbg[t, 1] = jsum; dbg[t, 2] = cmax; dbg[t, 3] = 1.0 if cton else 0.0
+            for b in range(nb):
+                if bt[b] == 1 and dbg.shape[1] > 4:
+                    dbg[t, 4] += U[b]
         for k in range(nm):
             ma = int(mem[k, 0]); mb = int(mem[k, 1]); mL = mem[k, 2]; mR = mem[k, 3]; mC = mem[k, 4]
             dPm = P[ma] - P[mb] - memst[nm + k] / mC

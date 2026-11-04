@@ -1,14 +1,14 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-04 (branch `stage-b`, pushed). Written for a fresh chat. Latest audit: `research/routine1-2026-11-04.md`
-(written before M11–M13; read `research/m10-consonant-kinematics-2026-11-04.md` for those)._
+_Last updated: 2026-11-04 ~14:40 (branch `stage-b`, pushed). Written for a fresh chat. Latest audit: `research/routine1-2026-11-04.md`
+(written before M11–M14; read `research/m10-consonant-kinematics-2026-11-04.md` and `research/m14-contact-element-2026-11-04.md`)._
 
 ## Start of a new chat (checklist)
 1. Clone `mgrigonis0/Speaker`, `git checkout stage-b` (shallow clone: `git fetch --depth=1 origin stage-b && git checkout
    -b stage-b FETCH_HEAD`).
 2. Read `CONVENTIONS.md` (above all "The organism principle" and the two-patch limit), this file, then
    `research/m10-consonant-kinematics-2026-11-04.md` (M10–M13), `research/routine1-2026-11-04.md`,
-   `research/m8-stop-organs-2026-11-04.md`.
+   `research/m8-stop-organs-2026-11-04.md`, `research/m14-contact-element-2026-11-04.md`.
 3. Data (not in git): `bash tools/fetch_phase_data.sh` (NUS-48E, VocalSet, GTSinger, Ruthven, Mainka, Dresden, Whisper;
    hosts in `research/access.md`); rtMRI: `pip install --break-system-packages remotezip; python3 tools/fetch_usc75.py`.
 4. Propose the next step below to the user and wait for "go". Keep messages short. Renders take ~4–5 min, the gate ~9–11
@@ -20,6 +20,13 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
 (`devices/speaker/prototype/`). Test line: the man's "Row, row, row your boat, gently down the stream".
 
 ## Current state
+- **M14 contact element built (2026-11-04), switch `SPEAKER_CONTACT=1`, default OFF; waiting on a decision.** Closures now
+  seal: flow at the contact boundaries 0 exactly (was 53–142 cm³/s), pressure behind t / d 4.5–7.7 cmH₂O (lung 5.7). But the
+  releases got worse: physical bursts (t: peak 3.75 kHz) ~20 dB stronger, with almost no hiss after them, because the jet
+  source's speed comes from the 5 Hz mean flow, which is ~0 after a real seal and lags ~30 ms (release share .96–1.0 vs real
+  .24–.38; clicks 7 → 24). Pitch unchanged. Proposed next (user to decide): jet speed from the pressure drop across the
+  constriction (Bernoulli). Full numbers: `research/m14-contact-element-2026-11-04.md`. Gate not re-run (default
+  behaviour unchanged: contact off).
 - **User, latest render `renders/judge_harness_kin2.mp3`:** "improvement! they glide … no artifacts like there used to
   be", but "mostly all of the consonants have the clicks, like an unpleasant artifact". Words still not clear.
 - **Why the clicks (measured, M12–M13):** every remaining strong HF impulse sits at a stop release and stays with the jet
@@ -94,7 +101,10 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
   3 men with a simple edge tracker (2.4 mm pixels, 12 ms frames).
 
 ## Next step (propose, then wait for "go")
-1. **Contact element for closures** in `phys_glottis.simulate_bcm_chunk` (and the matching floor in `singer.py`): while
+0. **Decision on M14 (user):** jet speed from the pressure drop across the constriction (Bernoulli, smoothed only enough to
+   remove the voicing ripple) with `SPEAKER_CONTACT=1`; then the four M14 criteria (`m14_contact_check.py TAG --real`,
+   `click_count.py TAG`), gate, spectrograms, listening against `judge_harness_kin2.mp3`.
+1. ~~**Contact element for closures**~~ (built, M14; see 0) in `phys_glottis.simulate_bcm_chunk` (and the matching floor in `singer.py`): while
    the walls touch at a section, the boundary flow is blocked (no flow, no acoustic leak); as they part, it opens
    continuously with the separation, like the fold contact. Pass criteria, measured before listening: flow through a
    held closure ~0 (now 40–120 cm³/s, `singer.PROBE`); pressure behind voiced stops near lung pressure (now 2–3 cmH₂O);

@@ -103,10 +103,12 @@ LARYNX_DROP, HYPO_WIDEN = 0.8, 0.219    # singing vs speech, Mainka et al. 2015 
 HYPO_LEN = 1.0            # cm above the epilarynx: Mainka's hypopharyngeal area is measured 10 mm above the arytenoids
 
 
-def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, sing=False, scale=None):
+def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, sing=False, scale=None, floor=1e-3):
     """returns (areas glottis->lips, section lengths) for the acoustic network.
     sing: the singer's technique (larynx lowered, hypopharynx widened). scale: optional anatomy scaling
-    dict(y=..., x=..., about=(x0, y0)) applied to both walls (female / child from published ratios)."""
+    dict(y=..., x=..., about=(x0, y0)) applied to both walls (female / child from published ratios).
+    floor: smallest area returned (1e-3 for the network); 0 gives the true open area (0 where tissue touches,
+    M14 contact element)."""
     if sing: low = low + LARYNX_DROP
     O = outer_wall(A, low)
     I = inner_wall(p, R, low)
@@ -143,7 +145,7 @@ def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, s
     nl = max(1, int(round((lip_th + lip_prot) / STEP)))
     a = np.r_[a, np.full(nl, LIPS[0] * max(lip_h, 0.0) ** LIPS[1])]
     seg = np.r_[seg, np.full(nl, (lip_th + lip_prot) / nl)]
-    return np.maximum(a, 1e-3), seg
+    return np.maximum(a, floor), seg
 
 
 if __name__ == '__main__':

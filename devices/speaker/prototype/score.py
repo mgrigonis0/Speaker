@@ -194,6 +194,24 @@ def frame_areas(x, n):
     return A, L
 
 
+def frame_open(x, n):
+    """M14 (2026-11-04) contact element: the TRUE open area of each network cell, on the same cells and the same series-
+    inertance mean as frame_areas, but from the unfloored geometry (g_tract floor 0): a cell any part of which is in tissue
+    contact is 0 (no flow can pass a touching wall), and the value grows continuously from 0 as the walls part. The network
+    keeps frame_areas (floored) for the cell VOLUMES; the boundary flows use this. No new number."""
+    T = targets()
+    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=True, floor=0.0)
+    s = np.r_[0, np.cumsum(seg)]; L = s[-1]
+    # contact segments: an infinite series inertance; any cell containing (part of) one is closed
+    shut = a <= 0.0
+    F = np.r_[0.0, np.cumsum(np.where(shut, 0.0, seg / np.where(shut, 1.0, a)))]
+    Z = np.r_[0.0, np.cumsum(shut * seg)]                    # contact length along the tract
+    edges = np.arange(n + 1) * L / n
+    Fe = np.interp(edges, s, F); Ze = np.interp(edges, s, Z)
+    g = (L / n) / np.maximum(np.diff(Fe), 1e-12)
+    return np.where(np.diff(Ze) > 1e-9, 0.0, g)
+
+
 def build(sylls, cps, n_grid=None, P0=5.7):
     T = targets()
     notes, vt, ev, Tend = timeline(sylls, P0)
@@ -291,9 +309,10 @@ def build(sylls, cps, n_grid=None, P0=5.7):
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
-    areas = np.empty((nchunk, n)); lens = np.empty(nchunk)
+    areas = np.empty((nchunk, n)); lens = np.empty(nchunk); aopen = np.empty((nchunk, n))
     for i in range(nchunk):
         areas[i], lens[i] = frame_areas(x[i], n)
+        aopen[i] = frame_open(x[i], n)
     if REL_FAST:
         for ph, t_on, t_off, env, rise in stops:
             if t_off >= final:
@@ -305,10 +324,12 @@ def build(sylls, cps, n_grid=None, P0=5.7):
             for i in range(i0, i1 + 1):
                 grow = 0.01 + REL_RATE[ph] * (tt[i] - t_off)
                 areas[i, closed] = np.maximum(areas[i, closed], np.minimum(areas[i1, closed], grow))
+                # M14: the true opening grows from contact (0) at the same rate
+                aopen[i, closed] = np.maximum(aopen[i, closed], np.minimum(aopen[i1, closed], grow - 0.01))
     shapes = {v: frame_areas(T[v], n) for v in set(v for _, v in vt)}
     return dict(notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes],
                 note_areas=[shapes[v][0] for m, d, v in notes], note_lens=[shapes[v][1] for m, d, v in notes],
-                L=float(np.mean(lens)), n_grid=n, areas=areas, lens=lens, vp=vp, addu=addu, free=free,
+                L=float(np.mean(lens)), n_grid=n, areas=areas, aopen=aopen, lens=lens, vp=vp, addu=addu, free=free,
                 events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev], n_chunks=nchunk, vowel_targets=vt, vw=vw,
                 sonorants=[(p, k, e, int(np.argmax(e))) for p, k, e in son], vowel_shapes=shapes, x=x,
                 teeth=1.47 + x[:, 8])           # incisors at the start of the lip tube (g_tract lip_th + protrusion)

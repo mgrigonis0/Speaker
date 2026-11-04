@@ -320,6 +320,15 @@ A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 
 A_SEAL = float(os.environ.get('SPEAKER_SEAL_A', '1e-4')) if os.environ.get('SPEAKER_SEAL', '0') == '1' else A_CLOSED   # default OFF: 1e-4 floor tested 2026-11-04, unstable (304 cmH2O spikes, clicks 7 -> 10)
 
 
+# M14 (2026-11-04) contact element: tongue / lip closures are tissue CONTACT, not a small hole. The score's true open area
+# (score.frame_open: 0 where the walls touch) goes to the network, whose boundary flows see min(floored area, open area)
+# and are exactly 0 at contact (phys_glottis.simulate_bcm_chunk gap0 / gap1). Cells keep the floored area for their volume.
+# SPEAKER_CONTACT=1 = on. Default OFF (2026-11-04, M14): it seals (0 flow, pressure near lung) but the releases became
+# bursts ~20 dB too strong with no hiss after them, because the jet source's speed (5 Hz mean flow) starts from 0 after a
+# sealed closure; clicks 7 -> 24. Waiting on the jet-speed decision (research/m14-contact-element-2026-11-04.md).
+CONTACT = os.environ.get('SPEAKER_CONTACT', '0') == '1'
+
+
 def _floor(a):
     a = np.maximum(np.asarray(a, float), A_SEAL)
     a[..., -1] = np.maximum(a[..., -1], A_CLOSED)
@@ -344,6 +353,8 @@ def velum_membrane():
     return np.array([[va, vb, VEL_M / VEL_A ** 2, VEL_R / VEL_A ** 2, VEL_A ** 2 / VEL_K]])
 
 
+DBG = None        # diagnostics (M14): a list -> one (CH, 5) per-sample record per chunk (out, jet source, max contact-boundary
+                  # flow, contact on, radiated flow)
 PROBE = None      # diagnostics only (step 2 physics, 2026-11-03): set to a list and every chunk appends a copy of the network
                   # state (section pressures, boundary flows, mean branch flows, areas, glottis); None = off, no effect on audio
 
@@ -508,6 +519,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
     MEMREC = np.zeros((CH, 2)) if (VEL_MEM and MEM_REC is not None) else np.zeros((1, 2))
     ulp = np.zeros(NB)                       # slow (mean) branch flows for the steady-flow friction
     hfs = np.zeros(4 * NB + 4 * NS)          # band states of the sqrt(f) wall losses
+    CTST = np.zeros(NB)                      # M14 contact element: momentum state of the extra gap inertance per boundary
     out = np.zeros(N); ug_hist = np.zeros(N)
     nf = G.aspiration_source(N, seed + 11) if aspiration else None
     # Stage B: frication noise (unit RMS, 2nd-order band-pass 200 Hz - 10 kHz) and the tract junctions that may carry
@@ -569,6 +581,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             kst[b0:] = dfdp[k] * dadf[k]
         kgain = smooth_steps(kst, (VOWEL_TRANS if tract_areas is not None else TRANS) * CPS)
     c_off = 0.0; c_t0 = 0; cl_off = 0.0; ta_prev = None; a_prev = None; pm_prev = None; sl_prev = None
+    open_all = None; op_ = None
     if tract_areas is not None:
         idx = np.zeros(nchunk, int); b = sorted(starts)
         for k, b0 in enumerate(b):
@@ -579,6 +592,11 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         if art is not None:                    # Stage B: the articulator's tract and velum trajectories
             na = len(art['areas']); ix = np.minimum(np.arange(nchunk), na - 1)
             traj = _floor(np.asarray(art['areas'])[ix]); vp_c = np.asarray(art['vp'])[ix]
+            if CONTACT and 'aopen' in art:
+                # M14: a cell is constrained only where its true opening is below the network floor (A_CLOSED); elsewhere
+                # it is left free (1e9), so vowels and open consonants are unchanged bit for bit
+                op_ = np.asarray(art['aopen'])[ix]
+                open_all = np.where(op_ < A_CLOSED, op_, 1e9)
             hit = np.nonzero((arr['bt'] == 2) & (arr['br'] == keys['nasal'][0]))[0]
             pb = int(hit[0]) if len(hit) else -1
         import phys_tract as PT
@@ -697,7 +715,20 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         ct_rows = np.maximum(0.0, a_rows + vib_row[r0:r1] * sl_rows) * ratio['CT'][r0:r1]
         prm, ach = rules(ct_rows, ta_rows * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
                          addu[np.minimum(np.arange(r0, r1) * CD, N - 1)], ta_post=ta_rows)
-        A_end = None; mv = {}
+        A_end = None; mv = {}; ct = {}
+        _dbg = np.zeros((CH, 5)) if DBG is not None else None
+        if open_all is not None:
+            g0_ = open_all[i]; g1_ = open_all[min(i + 1, nchunk - 1)]
+            if np.any(g0_ < 1e8) or np.any(g1_ < 1e8):
+                # a cell constrained at one chunk edge carries its true opening at the other edge too (the linear path
+                # inside the chunk then starts / ends at the real value, not at the 'free' marker)
+                both = (g0_ < 1e8) | (g1_ < 1e8)
+                op0 = op_[i]; op1 = op_[min(i + 1, nchunk - 1)]
+                gap0 = np.full(NS, 1e9); gap1 = np.full(NS, 1e9)
+                gap0[tract_sec] = np.where(both, op0, 1e9); gap1[tract_sec] = np.where(both, op1, 1e9)
+                ct = dict(gap0=gap0, gap1=gap1, ctst=CTST)
+            else:
+                CTST[:] = 0.0
         if tract_areas is not None:
             a_now = a_all[i]; a_next = a_all[min(i + 1, nchunk - 1)]
             x_now = dx_all[i]; x_next = dx_all[min(i + 1, nchunk - 1)]
@@ -723,7 +754,9 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)),
-                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=JETC)
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=JETC, **ct, **({} if DBG is None else dict(dbg=_dbg)))
+        if DBG is not None:
+            DBG.append(_dbg)
         if MEM_REC is not None and VEL_MEM:
             MEM_REC.append(MEMREC.copy())
         out[s0:s0 + CH] = o[0]; ug_hist[s0:s0 + CH] = o[2]

@@ -1,0 +1,205 @@
+{
+ "stops": [
+  {
+   "ph": "B",
+   "t_on": 2.802,
+   "Q_mls": 80.0,
+   "P_intraoral": -0.65,
+   "P_peak": 3.61,
+   "A_c": 0.01
+  },
+  {
+   "ph": "T",
+   "t_on": 3.523,
+   "Q_mls": 55.3,
+   "P_intraoral": 4.74,
+   "P_peak": 5.61,
+   "A_c": 0.01
+  },
+  {
+   "ph": "D",
+   "t_on": 3.64,
+   "Q_mls": 72.5,
+   "P_intraoral": 4.9,
+   "P_peak": 5.46,
+   "A_c": 0.01
+  },
+  {
+   "ph": "T",
+   "t_on": 4.113,
+   "Q_mls": 8.3,
+   "P_intraoral": 4.97,
+   "P_peak": 5.92,
+   "A_c": 0.01
+  },
+  {
+   "ph": "D",
+   "t_on": 4.652,
+   "Q_mls": 39.4,
+   "P_intraoral": 6.73,
+   "P_peak": 11.38,
+   "A_c": 0.01
+  },
+  {
+   "ph": "T",
+   "t_on": 5.61,
+   "Q_mls": 82.1,
+   "P_intraoral": 7.59,
+   "P_peak": 7.91,
+   "A_c": 0.01
+  }
+ ],
+ "contact": [
+  {
+   "ph": "B",
+   "t_on": 2.802,
+   "n": 2,
+   "U_contact_max": 0.0,
+   "P_behind": 1.96,
+   "P_behind_max": 3.61
+  },
+  {
+   "ph": "T",
+   "t_on": 3.523,
+   "n": 3,
+   "U_contact_max": 0.0,
+   "P_behind": 4.74,
+   "P_behind_max": 5.61
+  },
+  {
+   "ph": "D",
+   "t_on": 3.64,
+   "n": 5,
+   "U_contact_max": 0.0,
+   "P_behind": 4.9,
+   "P_behind_max": 5.46
+  },
+  {
+   "ph": "T",
+   "t_on": 4.113,
+   "n": 2,
+   "U_contact_max": 0.0,
+   "P_behind": 4.49,
+   "P_behind_max": 4.83
+  },
+  {
+   "ph": "D",
+   "t_on": 4.652,
+   "n": 4,
+   "U_contact_max": 0.0,
+   "P_behind": 5.45,
+   "P_behind_max": 11.38
+  },
+  {
+   "ph": "T",
+   "t_on": 5.61,
+   "n": 2,
+   "U_contact_max": 0.0,
+   "P_behind": 7.74,
+   "P_behind_max": 7.91
+  }
+ ],
+ "releases": [
+  {
+   "ph": "B",
+   "t_off": 2.88,
+   "found": true,
+   "t_rel": 2.8825,
+   "share4": 0.96,
+   "level_db": -24.0,
+   "voiced": true
+  },
+  {
+   "ph": "T",
+   "t_off": 3.57,
+   "found": true,
+   "t_rel": 3.5619,
+   "share4": 0.009,
+   "level_db": 18.0,
+   "voiced": true
+  },
+  {
+   "ph": "D",
+   "t_off": 3.718,
+   "found": true,
+   "t_rel": 3.5719,
+   "share4": 0.967,
+   "level_db": 30.9,
+   "voiced": true
+  },
+  {
+   "ph": "T",
+   "t_off": 4.133,
+   "found": false
+  },
+  {
+   "ph": "D",
+   "t_off": 4.73,
+   "found": true,
+   "t_rel": 4.7183,
+   "share4": 1.0,
+   "level_db": -28.7,
+   "voiced": false
+  },
+  {
+   "ph": "T",
+   "t_off": 5.63,
+   "found": true,
+   "t_rel": 5.6372,
+   "share4": 0.978,
+   "level_db": 9.3,
+   "voiced": true
+  }
+ ],
+ "wav": "judge_harness_contact2.wav",
+ "real_share4": {
+  "d": {
+   "n": 7,
+   "q": [
+    0.202,
+    0.325,
+    0.42
+   ]
+  },
+  "t": {
+   "n": 17,
+   "q": [
+    0.105,
+    0.239,
+    0.527
+   ]
+  },
+  "k": {
+   "n": 1,
+   "q": [
+    0.113,
+    0.113,
+    0.113
+   ]
+  },
+  "b": {
+   "n": 6,
+   "q": [
+    0.176,
+    0.376,
+    0.542
+   ]
+  },
+  "g": {
+   "n": 8,
+   "q": [
+    0.416,
+    0.515,
+    0.567
+   ]
+  },
+  "p": {
+   "n": 1,
+   "q": [
+    0.487,
+    0.487,
+    0.487
+   ]
+  }
+ }
+}
