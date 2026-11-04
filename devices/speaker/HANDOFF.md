@@ -101,7 +101,12 @@ tract, tongue, lips, velum, nose; **no jaw yet**) whose parts interact. Offline 
   3 men with a simple edge tracker (2.4 mm pixels, 12 ms frames).
 
 ## Next step (propose, then wait for "go")
-0. **Decision on M14 (user):** jet speed from the pressure drop across the constriction (Bernoulli, smoothed only enough to
+**Routine 2 (2026-11-04, `research/routine2-2026-11-04.md`) changes the order:** drifting in method (rebuilding a known
+turbulence model rule by rule; VocalTractLab's published method unread; its noise follows the flow at 500 Hz, ours 5 Hz;
+word judge not run since 11-03). Recommended: a short consonant stage with fixed criteria on the published method
+(Birkholz noise-source papers; jet from the ~500 Hz flow, v³√A, outgoing only, area tapers, place spectra) with the M14
+seal ON, judged against singers AND VocalTractLab on the same line, word judge first. Supersedes 0 below.
+0. (superseded by Routine 2) **Decision on M14 (user):** jet speed from the pressure drop across the constriction (Bernoulli, smoothed only enough to
    remove the voicing ripple) with `SPEAKER_CONTACT=1`; then the four M14 criteria (`m14_contact_check.py TAG --real`,
    `click_count.py TAG`), gate, spectrograms, listening against `judge_harness_kin2.mp3`.
 1. ~~**Contact element for closures**~~ (built, M14; see 0) in `phys_glottis.simulate_bcm_chunk` (and the matching floor in `singer.py`): while

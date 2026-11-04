@@ -84,6 +84,13 @@ Workflow guards that enforce it:
      - **Patch chains:** any part fixed more than twice without an improvement the user heard (the two-patch limit).
   4. Judge the whole against the aim, not only the parts against their numbers: the user's test (e.g. "does 'row' sound like row") and the comparison with real recordings (spectrograms side by side) come first.
   5. Give a short plain digest with one recommended next step (a plan change if the data begs for it), keep the full audit in the device's `research/` folder, and build nothing until the user says "go".
+- **"Routine 2"** (the high-level check; user rule, 2026-11-04: "checks if your decisions have a high level view too, not just low level tunnel vision"). Routine 1 audits the work against the plan; Routine 2 audits the plan and the direction. Run it when the user says "routine 2", and on your own after a step fails its pass criteria or after three steps on the same problem, before proposing the next step:
+  1. **Aim:** restate the outcome the user asked for, in their words, and where the work stands in the stage plan.
+  2. **Trajectory:** list the recent steps on the current problem: what each was meant to fix, what the user heard, what the numbers say. Converging or circling?
+  3. **Biggest gap:** rank what limits the result most now, judged by listening and side-by-side spectrograms against real singers, not only the part in hand. Is the current step on the critical path or a side branch?
+  4. **Zoom out:** how do working systems and the literature solve this (published synthesisers, their source code, reviews)? Were they checked before inventing our own? Would a different level of approach (structure, simplification, deferral) give more for less?
+  5. **Cost:** time spent against improvement the user could hear; what to stop, defer or drop.
+  6. **Report:** on track or drifting, with one recommendation (continue, or change course and why). Short plain digest for the user, the full check in the device's `research/` folder, and build nothing until the user says "go".
 
 ## Naming and isolation
 
