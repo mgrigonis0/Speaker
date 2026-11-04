@@ -92,10 +92,10 @@
   },
   {
    "name": "AR cardinal vowels vs VocalSet singers, worst |F1-F4 error| (%)",
-   "value": 17.614738202973502,
+   "value": 9.425287356321842,
    "lo": 0,
    "hi": 10,
-   "ok": false,
+   "ok": true,
    "regressed": true,
    "baseline": 7.768924302788838
   },
@@ -110,7 +110,7 @@
   },
   {
    "name": "AR /r/ F3 in the lyric, worst (Hz)",
-   "value": 1639.0,
+   "value": 1630.0,
    "lo": 1300,
    "hi": 1800,
    "ok": true,
@@ -137,34 +137,34 @@
   },
   {
    "name": "PH 5.7 max |cents|",
-   "value": 20.388079753917328,
+   "value": 10.852846060438338,
    "lo": 0,
    "hi": 15,
-   "ok": false,
-   "regressed": true,
+   "ok": true,
+   "regressed": false,
    "baseline": 18.30879345588848
   },
   {
    "name": "PH 5.7 click events",
-   "value": 2,
+   "value": 23,
    "lo": 0,
    "hi": 0,
    "ok": false,
-   "regressed": false,
+   "regressed": true,
    "baseline": 2
   },
   {
    "name": "PH 5.7 snap p99 (worst note)",
-   "value": 7.692784249640343,
+   "value": 8.904750092849692,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
-   "regressed": false,
+   "regressed": true,
    "baseline": 7.639927365829344
   },
   {
    "name": "VC same-pitch vowel change: 100 Hz re note (dB)",
-   "value": 18.333123506795935,
+   "value": 19.67079883214113,
    "lo": -99,
    "hi": 6,
    "ok": false,
@@ -173,7 +173,7 @@
   },
   {
    "name": "VC same-pitch vowel change: HNR (dB)",
-   "value": 23.3,
+   "value": 23.2,
    "lo": 18,
    "hi": 99,
    "ok": true,
@@ -236,16 +236,16 @@
   },
   {
    "name": "PH 10 max |cents|",
-   "value": 15.090668246238668,
+   "value": 8.388541448501647,
    "lo": 0,
    "hi": 15,
-   "ok": false,
-   "regressed": true,
+   "ok": true,
+   "regressed": false,
    "baseline": 8.86959627054155
   },
   {
    "name": "PH 10 click events",
-   "value": 7,
+   "value": 9,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -254,7 +254,7 @@
   },
   {
    "name": "PH 10 snap p99 (worst note)",
-   "value": 8.218324883815884,
+   "value": 8.403868762467445,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -263,7 +263,7 @@
   },
   {
    "name": "AR sung a e i o u: bands outside singers IQR+-3 dB (0.5-5 kHz)",
-   "value": 12,
+   "value": 13,
    "lo": 0,
    "hi": 5,
    "ok": false,
@@ -272,16 +272,16 @@
   },
   {
    "name": "AR lyric 5.7 max |cents|",
-   "value": 23.28209900355003,
+   "value": 14.609495173916107,
    "lo": 0,
    "hi": 15,
-   "ok": false,
+   "ok": true,
    "regressed": false,
    "baseline": 23.1982152738983
   },
   {
    "name": "AR lyric 5.7 click events",
-   "value": 99,
+   "value": 89,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -290,7 +290,7 @@
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
-   "value": 13.360168260953444,
+   "value": 11.400716356574348,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -307,5 +307,5 @@
    "baseline": NaN
   }
  ],
- "when": "2026-11-03 22:30"
+ "when": "2026-11-04 03:15"
 }

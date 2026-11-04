@@ -299,8 +299,8 @@ TURB_K = 0.0         # OFF (2026-11-03 evening, organism principle in CONVENTION
 # /s/ places are measured); TEETH_REACH 2.0 cm is the earlier hand-picked reach.
 OBS_RAMP = 0.4
 JET_FC = float(os.environ.get('SPEAKER_JETFC', '0'))   # Hz; 0 = jet speed from the < 5 Hz mean flow (old); > 0 = faster state (release bursts)
-JET_AD = float(os.environ.get('SPEAKER_JET_AD', '0'))
-JET_AQ = float(os.environ.get('SPEAKER_JET_AQ', '0'))
+JET_AD = float(os.environ.get('SPEAKER_JET_AD', '0.19'))   # 2026-11-04: default ON (calibration c1, M7); 0 = off
+JET_AQ = float(os.environ.get('SPEAKER_JET_AQ', '0.1'))
 TURB_K_LAST = 1.0e-4 # TEMPORARY noise source constant (cgs): Flanagan & Cherry (1969) p_n = K (Re^2 - Re_c^2) at jet exits
                      # (constrictions < KIN_A into a wider section; none at the closure floor), capped at the mean jet's dynamic
                      # pressure; 0 = off. Slice 1 (2026-11-03): set by two measured limits from the VocalSet men's row line:
@@ -323,7 +323,7 @@ A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 
 # the two layers move together (their coupling Km0, Rm0 was fitted by the authors and not given in mechanical form), i.e. one mass
 # 5.894 g on springs 2 Km and dampers 2 Rm; in volume-velocity form L = M / A^2, R = R_m / A^2, C = A^2 / K. NOT used: the authors'
 # fitted electrical Table III (its La is printed 10x off m/A, its Ca0 exponent contradicts the text). Male only (no sex scaling yet).
-VEL_MEM = os.environ.get('SPEAKER_VEL') == '1'   # default OFF; the gate's worker processes read the environment
+VEL_MEM = os.environ.get('SPEAKER_VEL', '1') == '1'   # 2026-11-04: default ON (user: include everything); SPEAKER_VEL=0 = off; the gate's worker processes read the environment
 MEM_REC = None    # diagnostics: a list -> one (CH, 2) array per chunk of the pressure on each side of the membrane
 VEL_A, VEL_M, VEL_K, VEL_R = 8.77, 5.894, 2 * 2.38e4, 2 * 61.96
 

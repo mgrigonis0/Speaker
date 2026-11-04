@@ -22,9 +22,9 @@ import articulate as AR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REN = os.path.join(HERE, '..', 'renders')
-HARM_AREA = os.environ.get('SPEAKER_AREA') == 'harm'   # default OFF: continuous cell areas (click fix), see frame_areas
+HARM_AREA = os.environ.get('SPEAKER_AREA', 'harm') == 'harm'   # 2026-11-04 default ON (SPEAKER_AREA=old = off): continuous cell areas (click fix), see frame_areas
 CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))
-# M8 stop organs (2026-11-04), each behind its own switch, default OFF (research/m8-stop-organs-2026-11-04.md):
+# M8 stop organs (2026-11-04), each behind its own switch, default ON since 2026-11-04 (=0 turns it off) (research/m8-stop-organs-2026-11-04.md):
 # SPEAKER_GLOT=1  folds at voiceless stops: open from the oral closure, widest GL_PEAK before the release, re-adduct over
 #                 GL_READD after it (published: peak 0-10 ms (Ridouane et al.) / 10-30 ms (Lofqvist) before release,
 #                 re-adduction from the release). GL_PEAK = 0.010 s (edge shared by both published ranges: hand-picked
@@ -32,12 +32,12 @@ CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))
 # SPEAKER_REL=1   release opening rate: after a stop release the constriction area grows at REL_RATE (Massey 1994 from
 #                 Fujimura: ~100 cm^2/s labial / alveolar, ~25 velar; published) until the post-release shape is reached.
 # SPEAKER_VELSHUT=1  the velum is shut during an oral stop closure (an oral stop needs the pressure; no number).
-GLOT_TIMING = os.environ.get('SPEAKER_GLOT') == '1'
+GLOT_TIMING = os.environ.get('SPEAKER_GLOT', '1') == '1'
 GL_PEAK = 0.010
 GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t/ VOT 46.9 ms = men's median
-REL_FAST = os.environ.get('SPEAKER_REL') == '1'
+REL_FAST = os.environ.get('SPEAKER_REL', '1') == '1'
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
-VEL_SHUT = os.environ.get('SPEAKER_VELSHUT') == '1'   # env override for the click test (default unchanged)
+VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
 VV_TRANS = AR.VV_TRANS
 TAIL = AR.TAIL
 H_ADD = AR.H_ADD
