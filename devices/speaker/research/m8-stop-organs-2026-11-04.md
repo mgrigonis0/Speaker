@@ -19,3 +19,13 @@
   oral closure** (VP_LEAD after the nasal), the air leaves through the nose, no pressure, no burst.
 - /t/ "stream": pressure builds (7-19 cmH2O).
 - Release opening: /t/ "boat" 0.0014 -> 0.156 cm^2 in 10 ms = ~15 cm^2/s: **~7x slower than the published ~100.**
+
+## Built (2026-11-04, switches, default OFF): SPEAKER_GLOT / SPEAKER_REL / SPEAKER_VELSHUT (score.py)
+- Fold timing: GL_PEAK 0.010 s (hand-picked within published), GL_READD **fitted 0.05 s** (M9, `m9_vot_fit.py`):
+  /t/ VOT 46.9 ms (renders 0.05 / 0.08 / 0.12 -> 47 / 68 / 105 ms). Held out: /k/ 47-55 ms (men 39 [21-61]: inside),
+  **/p/ 57-65 ms (men 24 [6-40]: too long)**.
+- Release rate 100 / 25 cm^2/s; velum shut through oral stops (nt of "gently").
+- Burst level (10 ms control): t -19...-29 dB re vowel (men -8.9): still low. With 2 ms control (SPEAKER_CPS=500) t
+  -10 (median), so the release needs sub-chunk timing; but CPS 500 throws pitch / loudness control off (cents up to 30,
+  rms halved): not usable as is.
+- Row line (all on + velum + jet + harm areas, `judge_harness_stops3`): HF impulses 12 -> 8, steps >10 dB 2, sample jumps 1x.

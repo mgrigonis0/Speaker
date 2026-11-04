@@ -23,7 +23,21 @@ import articulate as AR
 HERE = os.path.dirname(os.path.abspath(__file__))
 REN = os.path.join(HERE, '..', 'renders')
 HARM_AREA = os.environ.get('SPEAKER_AREA') == 'harm'   # default OFF: continuous cell areas (click fix), see frame_areas
-CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))   # env override for the click test (default unchanged)
+CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))
+# M8 stop organs (2026-11-04), each behind its own switch, default OFF (research/m8-stop-organs-2026-11-04.md):
+# SPEAKER_GLOT=1  folds at voiceless stops: open from the oral closure, widest GL_PEAK before the release, re-adduct over
+#                 GL_READD after it (published: peak 0-10 ms (Ridouane et al.) / 10-30 ms (Lofqvist) before release,
+#                 re-adduction from the release). GL_PEAK = 0.010 s (edge shared by both published ranges: hand-picked
+#                 within published). GL_READD: FITTED to the NUS men's sung /t/ VOT 47 ms (M8); /p/ 24, /k/ 39 held out.
+# SPEAKER_REL=1   release opening rate: after a stop release the constriction area grows at REL_RATE (Massey 1994 from
+#                 Fujimura: ~100 cm^2/s labial / alveolar, ~25 velar; published) until the post-release shape is reached.
+# SPEAKER_VELSHUT=1  the velum is shut during an oral stop closure (an oral stop needs the pressure; no number).
+GLOT_TIMING = os.environ.get('SPEAKER_GLOT') == '1'
+GL_PEAK = 0.010
+GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t/ VOT 46.9 ms = men's median
+REL_FAST = os.environ.get('SPEAKER_REL') == '1'
+REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
+VEL_SHUT = os.environ.get('SPEAKER_VELSHUT') == '1'   # env override for the click test (default unchanged)
 VV_TRANS = AR.VV_TRANS
 TAIL = AR.TAIL
 H_ADD = AR.H_ADD
@@ -181,6 +195,7 @@ def build(sylls, cps, n_grid=None, P0=5.7):
     vw = np.clip(sj[:, :-1] - sj[:, 1:], 0.0, 1.0)
     vp = np.zeros(nchunk); addu = np.ones(nchunk); busy = np.zeros(nchunk); son = []
     final = Tend - TAIL - 1e-6
+    stops = []; nas = []
     overlays = []                         # (envelope, consonant): applied per chunk weakest first, so the consonant
                                           # nearest its full target wins an overlap (the r entry of "stream" had
                                           # overwritten s and t when applied last)
@@ -189,7 +204,11 @@ def build(sylls, cps, n_grid=None, P0=5.7):
         rise = _mj(tt, t_on - tin, t_on)
         fall = 1 - _mj(tt, t_off, t_off + tout) if t_off < final else np.ones_like(tt)
         env = np.minimum(rise, fall)
-        if ph in AR.VOICELESS or k == 'h':
+        if GLOT_TIMING and k == 'stop' and ph in AR.VOICELESS:
+            tp = max(t_on + 0.005, t_off - GL_PEAK)
+            g = np.minimum(_mj(tt, t_on, tp), 1 - _mj(tt, tp, tp + GL_READD))
+            addu = np.minimum(addu, 1 - (1 - H_ADD) * g)
+        elif ph in AR.VOICELESS or k == 'h':
             mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
             addu = np.minimum(addu, 1 - (1 - H_ADD) * SV.minjerk(w))
             if k == 'h': continue
@@ -201,18 +220,40 @@ def build(sylls, cps, n_grid=None, P0=5.7):
             anp = SV.CONS[PH[ph]][7]
             pr = _mj(tt, t_on - VP_LEAD - CV_TRANS, t_on - VP_LEAD)
             pf = 1 - _mj(tt, t_off + VP_LEAD, t_off + VP_LEAD + CV_TRANS) if t_off < final else np.ones_like(tt)
-            vp = np.maximum(vp, anp * np.minimum(pr, pf))
+            vp = np.maximum(vp, anp * np.minimum(pr, pf)); nas.append((t_on, t_off, anp * np.minimum(pr, pf)))
+        if k == 'stop':
+            stops.append((ph, t_on, t_off, env.copy(), rise))
     for i in range(nchunk):
         act = sorted(((e[i], c) for e, c in overlays if e[i] > 1e-4), key=lambda z: z[0])
         for e, c in act:
             tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
             x[i] = x[i] + (tgt - x[i]) * e
+    if VEL_SHUT and stops and nas:
+        # each nasal's velum opening is shut by the oral stops around it: a stop after the nasal shuts it from the stop's
+        # closure on (it does not reopen for an oral sound after the release); a stop before the nasal keeps it shut until
+        # its release
+        vp = np.zeros(nchunk)
+        for n_on, n_off, c in nas:
+            for ph, t_on, t_off, env, rise in stops:
+                c = c * (1.0 - (rise if t_on >= n_off - 1e-6 else env))
+            vp = np.maximum(vp, c)
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
     areas = np.empty((nchunk, n)); lens = np.empty(nchunk)
     for i in range(nchunk):
         areas[i], lens[i] = frame_areas(x[i], n)
+    if REL_FAST:
+        for ph, t_on, t_off, env, rise in stops:
+            if t_off >= final:
+                continue
+            i0 = int(np.ceil(t_off * cps)); i1 = min(nchunk - 1, int(np.ceil((t_off + CV_TRANS) * cps)))
+            if i0 >= nchunk:
+                continue
+            closed = areas[max(i0 - 1, 0)] < 0.05                  # the sections of the closure
+            for i in range(i0, i1 + 1):
+                grow = 0.01 + REL_RATE[ph] * (tt[i] - t_off)
+                areas[i, closed] = np.maximum(areas[i, closed], np.minimum(areas[i1, closed], grow))
     shapes = {v: frame_areas(T[v], n) for v in set(v for _, v in vt)}
     return dict(notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes],
                 note_areas=[shapes[v][0] for m, d, v in notes], note_lens=[shapes[v][1] for m, d, v in notes],
