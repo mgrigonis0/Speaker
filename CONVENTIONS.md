@@ -25,8 +25,12 @@ the others and to the whole sound.
 
 **The body map (user rule, 2026-11-04: "always keep a mental note of how the whole process works").** Each device with a
 body keeps `research/BODY-MAP.md`: the chain, every part (state, what it reads, what it drives, status), the couplings
-found by measurement, and which parts make each audible feature. Every proposal says where it sits on the map and which
-couplings it touches, and predicts their effect; every result updates the map. Routine 1 and Routine 2 check it.
+found by measurement, and which parts make each audible feature, plus one knowledge file per body part (`research/map/`:
+how it works in a human with sources, the data we hold with its status, our model, a dated discovery log, couplings, open
+questions). **Every source read, measurement, test or listening note is added to the node(s) it concerns in the same
+commit** (user, 2026-11-04: "every time something new gets added or you make a discovery … the map gets populated").
+Every proposal says where it sits on the map and which couplings it touches, and predicts their effect; every result
+updates the map. Routine 1 and Routine 2 check it.
 
 When modelling anything:
 1. **Start from the body, not the sound.** Name the organs and the physics that make the sound (e.g. lungs → glottis →
