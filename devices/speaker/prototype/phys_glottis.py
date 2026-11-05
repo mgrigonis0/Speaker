@@ -43,7 +43,12 @@ TURB_A = 1.0         # cm^2: sections wider than this never get a turbulence sou
 # also scales with sqrt(constriction area), which quietens jets at near-closed openings. Written as the option-B law times
 # sqrt(A / JET_SQA): JET_SQA = our /s/ constriction area (0.07 cm^2, the sells line) so the fitted /s/ gain carries over
 # at /s/ itself (normalisation, not a new number). 0 = off (old law). NB numba bakes this global: clear __pycache__.
-JET_SQA = float(_os.environ.get('SPEAKER_JET_SQA', '0.07'))   # R8: default ON
+JET_SQA = float(_os.environ.get('SPEAKER_JET_SQA', '0.07'))
+# I2 / C3a (R12, 2026-11-05): the jet leaving the lips (or nostrils) into free air loses its dynamic pressure, as at
+# any sudden expansion (Borda-Carnot with A_down -> infinity: dP = KIN_LOSS rho/2 (U/A)^2, same fade KIN_A0..KIN_A as
+# inside). Without it the lip end was an open pipe at DC (Flanagan's radiation load is a parallel R-L): 0.14 cmH2O
+# behind /b/. 1 = on. NB numba bakes this global: clear __pycache__.
+LIP_EXIT = _os.environ.get('SPEAKER_LIPEXIT', '0') == '1'   # R8: default ON
 TURB_REC = 1800.0    # critical Reynolds number for supraglottal turbulence (commonly used value; primary not read)
 
 B_LUNG = 4
@@ -1351,6 +1356,9 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 elif cton and cb_[b]:
                     U[b] = _orifice_c(old * k0b + ctst[b] + drive + Rr[b] * ULr[b], k1b + cx_L + cx_R, cx_K)
                     ctst[b] = cx_L * U[b]
+                elif LIP_EXIT and bt[b] == 1 and A[l] < KIN_A:
+                    kx_ = KIN_LOSS * min(1.0, (KIN_A - A[l]) / (KIN_A - KIN_A0)) * 0.5 * RHO / (A[l] * A[l])
+                    U[b] = _orifice_c(old * k0b + drive + Rr[b] * ULr[b], k1b, kx_)
                 else:
                     U[b] = (old * k0b + drive + Rr[b] * ULr[b]) / k1b
                 Ul[b] += alp * (U[b] - Ul[b])

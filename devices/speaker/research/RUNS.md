@@ -266,3 +266,20 @@ Template:
   without a body mechanism the ear can test). Iteration 2 list: **gesture time 50 vs 96 ms** (read-speech EMA vs slow
   rtMRI; sung timing unknown — measure on USC rtMRI's faster utterances or D8 before choosing), and the jaw only when a
   part needs it on its own clock (vowel-to-vowel jaw opening for singing; /l/ low jaw with side channels, D8).
+
+## R12 — 2026-11-05 — I2 / C3a: jet loss at the lip exit
+- Iteration / component: I2 / C3 (closures) · Body parts: lips (08), radiation (06); coupling: lip closure → oral pressure
+  → release burst, voicing (04)
+- Kind: modelling
+- Data: R10 (0.14 cmH₂O behind /b/ vs 2.5-3.8 behind t / d); the Borda-Carnot loss the body already uses at every
+  internal expansion (published, Stage B); Flanagan's piston radiation (parallel R-L: no DC resistance)
+- Design (one change): the flow out of the lips (and nostrils) into free air pays its dynamic pressure, ½ρ(U/A)², with
+  the same fade (KIN_A0 0.1 → KIN_A 0.3 cm²) as inside; solved implicitly (`_orifice_c`). No new number.
+  `SPEAKER_LIPEXIT=1`.
+- Prediction (before): pressure behind /b/ 0.14 → ≥ 2.5 cmH₂O (as t / d: same leak area, now the same loss); /b/ closure
+  depth (min re vowel) −11 → −20..−30 dB (leak flow falls to ~20 cm³/s at 3 cmH₂O) and its level toward −16..−10; /m/
+  unchanged within 3 dB (its sound leaves by the nose); vowels unchanged (lips > 0.3 cm²); /w/ (0.07 cm²) may darken a
+  little; edges ±3 (/b/ gets a real release). Course change if: vowels change, or edges rise > 3 → off, report.
+- Command / tool: `SPEAKER_LIPEXIT=1 python3 m21_velum_hold.py r12 row` (oral pressure behind the closures) and
+  `SPEAKER_LIPEXIT=1 python3 scorecard.py i2c3a`
+- Result (after): …
