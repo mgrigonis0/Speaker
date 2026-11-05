@@ -356,3 +356,12 @@ Template:
 - Next (one probe, no patch): M24 — the first sample where the moon line leaves the physical range, and the state there
   (which cell, its area, the jet source, the flow).
 
+
+## R16 — 2026-11-05 — I2 / C3b probe M24: where the sealed moon line goes unstable (measurement)
+- Kind: measurement · Data: R15 body (`SPEAKER_TRUE=1 SPEAKER_VELSUP=1`), moon line
+- Prediction (before): the first out-of-range sample sits at the last /t/'s release or hold (3.36-3.48 s); if the jet
+  source sum is the largest term there, the jet law on near-closed (1e-4) cells is the fault (v capped at Bernoulli, but
+  √(A / 0.07) only −28 dB at 1e-4 and the source is applied at every narrow exit); if the flow at a 1e-4 boundary is,
+  the implicit loss / shut switching is.
+- Command / tool: `SPEAKER_TRUE=1 SPEAKER_VELSUP=1 python3 m24_blowup.py moon`
+- Result (after): …
