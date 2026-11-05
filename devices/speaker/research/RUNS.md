@@ -177,8 +177,14 @@ Template:
   0.002 cm² → −12 dB), so edges over p90 do not rise (R7: 10 / 8 / 3). Course change if: hiss fills the vowels or the
   edges rise by > 3 on a line → revert, list for iteration 2.
 - Command / tool: `SPEAKER_JET_SQA=0.07 SPEAKER_JETFC=500 python3 scorecard.py i1c4` (numba cache cleared first)
-- Result (after): …
-
+- Result (after): **kept (made default)**; main target missed. Versus R7 (both measured with R7b): words row 0.22 → **0.33**
+  ("For all your broken sense, he bound the stream."), sells 0.17 → 0.17 ("She says, let's run, pleeee…lll!"), moon
+  0.25 → 0.25; edges over p90 10 → 8, 8 → 10, 3 → 3 (within ±3); phones inside IQR 27 → 26 / 90, 25 → 27 / 63,
+  27 → 32 / 72. /s/ /sh/ within ±2 dB (−15.1 / −8.7: inside) as predicted. **/t/ centroid unchanged at 0.56-0.68 kHz
+  (prediction: into 0.86-4.4 kHz — miss)**; /t/ levels fell toward the singers (row +3.8 → −7.0, sells −6.7 → −9.3 dB).
+  Reading: the high-frequency noise after a /t/ release is mostly the aspiration at the glottis (VOT 47 ms), which this run
+  left on Story's stand-in → iteration 2: the same law at the glottis. (moon's final /t/ "+32 dB" is the line end's
+  vowel reference: a scorecard item for iteration 2.)
 ## R9 — 2026-11-05 — C5: voice through the walls (supraglottal walls radiate, Birkholz & Zhang 2025)
 - Iteration / component: I1 / C5 (walls) · Body parts: walls (07), radiation (06); coupling: closure → wall motion → sound
 - Kind: modelling
@@ -194,5 +200,5 @@ Template:
 - Prediction (before): closure `min` rises ≤ 2 dB at b / d (the leak dominates); vowels darker by < 1 dB (published
   model, no trachea); edges over p90 ±2; words ±0.1. Course change if: vowels darken > 2 dB or edges rise > 3 → keep
   off, iteration 2 with the seal.
-- Command / tool: `SPEAKER_WALLRAD=1 python3 scorecard.py i1c5` (after R8; on R8's decision)
+- Command / tool: `SPEAKER_WALLRAD=1 python3 scorecard.py i1c5` (on top of R8, now default)
 - Result (after): …

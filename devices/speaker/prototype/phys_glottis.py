@@ -43,7 +43,7 @@ TURB_A = 1.0         # cm^2: sections wider than this never get a turbulence sou
 # also scales with sqrt(constriction area), which quietens jets at near-closed openings. Written as the option-B law times
 # sqrt(A / JET_SQA): JET_SQA = our /s/ constriction area (0.07 cm^2, the sells line) so the fitted /s/ gain carries over
 # at /s/ itself (normalisation, not a new number). 0 = off (old law). NB numba bakes this global: clear __pycache__.
-JET_SQA = float(_os.environ.get('SPEAKER_JET_SQA', '0'))
+JET_SQA = float(_os.environ.get('SPEAKER_JET_SQA', '0.07'))   # R8: default ON
 TURB_REC = 1800.0    # critical Reynolds number for supraglottal turbulence (commonly used value; primary not read)
 
 B_LUNG = 4

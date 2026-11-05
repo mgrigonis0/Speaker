@@ -298,7 +298,7 @@ TURB_K = 0.0         # OFF (2026-11-03 evening, organism principle in CONVENTION
 # (quadrupole) source, so a dental jet (leaving at the teeth) is a free jet. HAND-PICKED (flagged: no data gives it; replace when /T D/ vs
 # /s/ places are measured); TEETH_REACH 2.0 cm is the earlier hand-picked reach.
 OBS_RAMP = 0.4
-JET_FC = float(os.environ.get('SPEAKER_JETFC', '0'))   # Hz; 0 = jet speed from the < 5 Hz mean flow (old); > 0 = faster state (release bursts)
+JET_FC = float(os.environ.get('SPEAKER_JETFC', '500'))   # R8 (C4, 2026-11-05): default 500 Hz (Birkholz 2014)   # Hz; 0 = jet speed from the < 5 Hz mean flow (old); > 0 = faster state (release bursts)
 JET_AD = float(os.environ.get('SPEAKER_JET_AD', '0.19'))   # 2026-11-04: default ON (calibration c1, M7); 0 = off
 JET_AQ = float(os.environ.get('SPEAKER_JET_AQ', '0.1'))
 TURB_K_LAST = 1.0e-4 # TEMPORARY noise source constant (cgs): Flanagan & Cherry (1969) p_n = K (Re^2 - Re_c^2) at jet exits
