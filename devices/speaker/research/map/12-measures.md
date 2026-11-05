@@ -7,6 +7,7 @@
 | VocalSet men / women "row", scales | vowels, LTAS, brightness, clicks on real singing (0-6, mostly 0) | `prototype/refs/vocalset` | yes | `fetch_phase_data.sh` |
 | GTSinger English labels | durations | `/home/claude/data/gts` | partial (fetch broke mid-way 2026-11-04) | `fetch_phase_data.sh` step 3 |
 | Ruthven rt-MRI masks | anatomy, tongue | `/home/claude/data/ruthven` | yes | step 4 |
+| MOCHA-TIMIT msak0 (EMA, one man) | jaw, kinematics (M19) | `/home/claude/data/mocha` | yes (user upload 11-05; re-upload if wiped) | user (CSTR server closed to our tools) |
 | Whisper small.en | word judge | `/home/claude/data/whisper` | yes | step 7 |
 | **USC 75-speaker rtMRI** (2D video all 75; 3D volumes 35 men / 40 women) | kinematics (M11, 3 men); M17 invalid; M18 edge measures (valid on sub004, not across men) | `/home/claude/data/usc75` | no (re-fetch each session; see "USC 75 holdings" below) | `tools/fetch_usc75.py`; video figshare 26416990; 3D 26420580 |
 | **Mainka raw MRI** | technique | `/home/claude/data/mainka` | **no (empty)** | step 5 |

@@ -72,8 +72,8 @@ measured here.
 - **Voiceless stops** [P: Löfqvist, Ridouane; M: M8]: abduction timing ↔ intraoral pressure ↔ aspiration (VOT).
 - **Nasal → following oral stop** [M]: velum open into the stop vented the pressure (M8, 4.13 s) → VEL_SHUT; with the seal
   the nasal flow + membrane made the 4.13 s spike chain (rs1).
-- **Jaw → tongue + lips** [P: rtMRI images; M10]: closures are made by jaw + tongue together; without the jaw the tongue
-  moved ~10× too fast and ~4× too far (M10). Jaw not built.
+- **Jaw → tongue + lips** [P: rtMRI images; M10; EMA M19]: closures are made by jaw + tongue together; without the jaw the
+  tongue moved ~10× too fast and ~4× too far (M10). The jaw does 10-30 % of a closure (M19, one man). Jaw not built.
 - **Tongue / hyoid → larynx** [P]: intrinsic vowel pitch (+4-5 % for close vowels) comes from tongue / hyoid pull; ours is
   reversed (S3e). Not built.
 - **Nasal coupling → pitch** [M]: coupling the nose changed per-note pitch errors (M6).
@@ -144,6 +144,8 @@ measured here.
   sub004, fail the per-man checks in most men (jaw 12 / 23, velum 6, port 5) → no K0.2-K0.4 number enters the body.
   Routine 2: jaw from EMA, expansion from Rothenberg (published), rtMRI only for the velum bound — user decision. Nodes
   07 / 08 / 10 / 12, open-items updated.
+- 2026-11-05 (M19, `m19-mocha-jaw-2026-11-05.md`): jaw from EMA (MOCHA msak0, user upload): vowel and consonant jaw
+  positions, share of closures 10-30 %, tip into closure 50 ms (vs M11 96 ms: open). Nodes 01 / 08 / 12, open-items.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can

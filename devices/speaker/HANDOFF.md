@@ -131,6 +131,11 @@ lags its video ~67 ms (corrected per file). Routine 2 recommendation, **awaiting
 set with a lower-incisor sensor), cavity expansion from Rothenberg 1968 (published), rtMRI only for a velum bound after
 an eye check of the large-movement tokens; then K0.5 / K0.7 (3D volumes already fetched for 35 men: ala asa asha afa
 atha r1 → `/home/claude/data/usc75_3d`, re-fetch with `remotezip` from figshare 26420580 if wiped; teeth are dark like air).
+**M19 (`research/m19-mocha-jaw-2026-11-05.md`):** jaw from EMA (MOCHA msak0, one man; user upload, non-commercial
+licence): jaw share of closures 10-30 %, vowel / consonant jaw positions; tip into closure 50 ms vs M11 96 ms (open).
+**Proposed next (user to decide):** the release chain with data in hand — seal on, one published jet law (Birkholz 2014 /
+Stevens 1998, 3 declared calibrations), velum held, glottal timing (Hoole & Bombien), expansion (Rothenberg) — judged on
+words, release spikes, spectrograms, then the user's ears. Jaw (K1.1) after it.
 Data note: per-man M18 results cache in `/home/claude/data/m18_out` (wiped with the container; rerun takes ~20 min).
 **Superseded (11-04):** K0 continues — edge-based rtMRI measures with a zoomed QA sheet (re-fetch
 `/home/claude/data/usc75/video.zip` from figshare file 26416990 and unzip the 35 men's vcv / bvt / postures; registration is in

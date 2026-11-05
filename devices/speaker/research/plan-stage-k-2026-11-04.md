@@ -115,6 +115,7 @@ gate, measure, map, commit.
   line measures invalid → edge-based pass next session.
 - K0.2-K0.4 second pass (M18, `m18-rtmri-edges-2026-11-05.md`): M17 invalid; edge measures valid on sub004, fail across
   men; Routine 2 recommends EMA for the jaw, Rothenberg for expansion, rtMRI only for a velum bound — **awaiting user**.
+- K0.2 jaw from EMA (M19, `m19-mocha-jaw-2026-11-05.md`, MOCHA msak0 uploaded by the user): done for one man.
 
 ## Decisions for the user
 1. ~~Approve the stage and its criteria~~ — approved ("go", 2026-11-04 22:46).

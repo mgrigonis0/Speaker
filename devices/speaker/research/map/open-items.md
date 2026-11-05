@@ -14,7 +14,7 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Two asymmetric nasal passages (10) | S1 plan | open |
 | Wall radiation / voice bar (07) | S1 plan | open (off). 11-04: Birkholz & Zhang 2025 radiate walls with no tissue attenuation and match voice-bar shape; level vs vowel untested → check against M4 depths |
 | Lung volume and elastic recoil (03) | S2 plan | open |
-| Jaw (08) | S3 plan | **open — main body gap**; 2D rtMRI tried 11-04 (M17, invalid) and 11-05 (M18: valid on sub004, fails across men) → EMA proposed (Routine 2, `m18-rtmri-edges-2026-11-05.md`), user decision |
+| Jaw (08) | S3 plan | **open — main body gap**; 2D rtMRI tried 11-04 (M17, invalid) and 11-05 (M18: valid on sub004, fails across men) → **EMA measured (M19, MOCHA msak0, one man)**: vowel / consonant jaw positions, share 10-30 %; jaw not built |
 | Two-stage release (09) | S3 plan | open |
 | R1:f0 formant tuning (08) | S3 plan | open (needed for high / female voices) |
 | Melisma (01) | 11-03 | open |

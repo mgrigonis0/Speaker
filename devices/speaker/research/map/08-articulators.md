@@ -13,6 +13,7 @@
 | Ruthven et al. 2023 rt-MRI masks (5 adults, 392 hand-labelled frames) | walls + tongue outlines; geometric tongue fits 94 % of frames within 2 mm | `/home/claude/data/ruthven`, `g_anatomy.py`, `g_tongue.py` | verified (measured) |
 | Area rules (Baer et al. 1991) | pharynx 0.865 S^1.81, mouth 1.27 S^1.40, lips 2.0 h^1.97 | `g_tract.py` | verified (published) |
 | USC 75-speaker rtMRI (2D VCV; M11 3 men, M17 / M18 34 men) | kinematics (see 01); jaw / apertures (M18: valid on sub004 only) | `/home/claude/data/usc75`, `renders/m11_rtmri_kinematics.json`, `renders/m17_*.json` | verified (M11); **M17 invalid**; M18 fails per-man validation (jaw 12 / 23 men) |
+| MOCHA-TIMIT msak0 EMA (Wrench 1999; one man, 460 sentences, 500 Hz; lower incisor, lips, tongue tip / blade / dorsum, velum coils) | jaw per vowel / consonant, jaw share, kinematics (M19) | `/home/claude/data/mocha` (user upload; not in git; licence non-commercial) | verified (measured) |
 | Story, Vorperian et al. 2018 (age / sex scaling) | female landmarks, four segments warped | `sources-read-2026-11-04.md` §2 | verified (read 11-04, Arizona copy) |
 | VocalSet singers' vowel targets (men; women lowest notes) | F1-F4 | `sv_vowel_targets*.json` | verified |
 | Story 1996/1998/2008 area functions | shape checks | `story_q*.json`, G-a.2 | verified |
@@ -41,13 +42,18 @@
   bought −5..−10.5 mm vs beat / boot +0.3..+4.5 (two methods agree); across men the jaw check passes in 12 / 23 only →
   no jaw number from 2D rtMRI. Routine 2: jaw from EMA (lower-incisor sensor, sub-mm) instead — user decision.
   Line air-run measures invalid (bone dark = air); edge-based pass next.
+- 2026-11-05 M19 (`m19-mocha-jaw-2026-11-05.md`, EMA, MOCHA msak0, one man, 460 read sentences): **jaw from a
+  lower-incisor sensor**. Vowel jaw openings (median mm below his high jaw): a 4.7, e 4.0, o 3.2, @ 2.5, ii 2.1, uu 1.2;
+  consonants: s / z 0.6 (highest) < t d n 1.4-1.6 < p b m 2.0-2.3 < k g ng 2.7-3.1 < l 3.2. **Jaw share of a closure
+  10-30 %** (tip after open V 0.18, lips 0.15, dorsum 0.11; s 0.29) — M17's 40 % was invalid. Validated: open > close
+  vowels, s highest. Licence: non-commercial (statistics only; ask permission before any sale).
 
 ## Couplings
 - Driven by 01; makes the areas for 06 / 09 / 11; length changes with 05 (larynx) and lip protrusion.
 
 ## Open questions
 - Female / child / older bodies: region-by-region scaling (Story, Vorperian 2018, read 11-04) not built — G-a.3 fails.
-- Jaw: positions and speeds per vowel and consonant from the USC rtMRI (M17 invalid; M18 not valid across men; EMA proposed); tongue rests per vowel from rtMRI.
+- Jaw: positions and speeds per vowel and consonant from the USC rtMRI (M17 invalid; M18 not valid across men; **M19 EMA: one man, measured** — more men / singing would need more data); tongue rests per vowel from rtMRI.
 - /l/ side channels; sublingual and interdental side cavities.
 
 ## Full history (from `engine-architecture.md`, read in full 2026-11-04)

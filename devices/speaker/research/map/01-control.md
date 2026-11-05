@@ -37,6 +37,9 @@
   → 10-90 % 43 / 92 / 153 ms: the 15 ms stops match our rtMRI 96 ms independently. Consonant targets as weighted mixes of
   three measured shapes (in a / i / u); release halfway between the virtual target and the vowel. F2 onsets of fricatives
   (Jongman) are a target for the unmeasured transitions.
+- 2026-11-05 M19 (EMA, one man, sentences): into a closure the tongue tip takes **50 ms 10-90 %** [30-60] at 16 cm/s
+  peak, lips 40 ms / 19 cm/s, dorsum 40 ms / 13 cm/s, jaw ~3 cm/s — **vs M11's rtMRI 96 ms / 23 cm/s** (VCV, 3 men,
+  12 ms frames, different start point). Our gesture times (0.189 s closing) rest on M11: open question before K1.1.
 
 ## Couplings
 - Drives 08 (articulator targets), 10 (velum), 04 (abduction, CT plan), 03 (breath plan).
