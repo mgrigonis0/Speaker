@@ -292,3 +292,13 @@ Template:
   (`m22_closure_flow.py`) used the slow mean-flow state `ulp` (lags ~30 ms) and single-sample pressures: **not usable**
   for this; the next probe must average the real flows per hold. → folded into C3b (one probe on where the air leaves).
 
+
+## R13 — 2026-11-05 — I2 / C3b probe: where the air leaves during stop holds (measurement)
+- Iteration / component: I2 / C3 · Body parts: closures (09), lips (08), nose (10) · Kind: measurement (probe M23)
+- Data: our render (row line, R12 body); continuity: inflow (glottis) = outflow (lips + nostrils) + storage (walls,
+  velum membrane, compression)
+- Prediction (before): if the closure leaks, the mean radiated flow during /b/ is most of the glottal flow (≥ 50 %, ~
+  60-120 cm³/s); for t / d less (pressure builds: 2.5-3.8 cmH₂O). Then the leak path is the cells' 0.01 floor itself
+  and C3b (the seal) is the cure; if the radiated flow is small (< 20), the storage terms or the measure are wrong.
+- Command / tool: `python3 m23_hold_flows.py row`
+- Result (after): …
