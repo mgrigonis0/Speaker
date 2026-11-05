@@ -31,6 +31,11 @@
 - Whole view: soft real edges need voice bar + gradual contact + immediate noise together.
 - 2026-11-04 K0.1 / M16 (`m16-k01-vtl-edges-2026-11-04.md`): the clicks are 1-ms 2-8 kHz spikes at stop releases, 6-14 dB above the singers' p90
   (b, t ×3, d ×2); closures sit inside the singers. VocalTractLab is spikier (17 / 34 boundaries over p90): not a yardstick.
+- 2026-11-05 M20 (`m20-tube-release-2026-11-05.md`): bench (same solver, straight tract): the seal's +11 dB release comes
+  from the closed cells' VOLUME path (10 ms, grows from the chunk start) running ahead of the per-sample gap: a sealed
+  growing pocket both sides rush into, then a ~11.7 kHz ring. Leak + smooth path −1.9 dB; seal with fixed volume +3.7 dB,
+  HF −22.7 dB (inside singers). Tied-volume and peeling patches worse (reverted). Default singer: 2-8 kHz bursts INSIDE
+  /t/ holds at chunk edges (leak floor + per-chunk area changes of near-closed cells, ±40 %).
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum

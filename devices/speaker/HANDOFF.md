@@ -142,7 +142,12 @@ against `renders/judge_harness_kin2.mp3`.
 on 11-04 the seal + 500 Hz jet + per-sample release (rs1) made releases **+11..+44 dB re vowel** (singers −13..−6),
 share .73-1.0, and the 1D front cavity rings at 14-18 kHz (20-35 dB over singers, seal or not; wider sqrt(f) losses: no
 effect). Re-running parts 1-2 as before will fail the same way.
-**So the first sub-step (measurement, no model change):** the cheapest discriminating case — a minimal tube (straight
+**DONE 2026-11-05 (M20, `research/m20-tube-release-2026-11-05.md`):** bench + per-sample singer record. The clicks come from
+how closures are represented in time (sealed: closed cells' volume path ahead of the opening; default: leak floor +
+per-chunk area jumps of near-closed cells in holds), not from release physics. Two patches tried and reverted.
+**Proposed next (user decision):** one designed change, "closures per sample" (contact geometry, gap, cell volume and the
+near-closed cells' areas per sample from one articulator state), bench criteria first, then the line + audition.
+**Was the first sub-step:** the cheapest discriminating case — a minimal tube (straight
 tract, one constriction near the lips, cavity at lung pressure, opening at Massey's 100 cm²/s) through `phys_tract` /
 `simulate_bcm_chunk`, radiated level vs (a) the analytic quasi-steady estimate (U = A(t) √(2P/ρ), p ∝ ρ dU/dt / 4πr) and
 (b) Massey 1994 "15-20 dB below the vowel". Is the +20-30 dB in the release physics we model, in the 1D grid's ring, in

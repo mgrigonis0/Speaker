@@ -146,6 +146,9 @@ measured here.
   07 / 08 / 10 / 12, open-items updated.
 - 2026-11-05 (M19, `m19-mocha-jaw-2026-11-05.md`): jaw from EMA (MOCHA msak0, user upload): vowel and consonant jaw
   positions, share of closures 10-30 %, tip into closure 50 ms (vs M11 96 ms: open). Nodes 01 / 08 / 12, open-items.
+- 2026-11-05 (M20, `m20-tube-release-2026-11-05.md`): bench test of the release + per-sample singer record: clicks come from
+  how closures are represented in time (volume path ahead of the gap at sealed releases; leak floor + per-chunk area
+  changes in holds), not from the release physics. Node 09.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can
@@ -185,8 +188,8 @@ From `plan-review-2026-11-03b.md` (user's guess confirmed), still true:
 7. **Patch chains on one symptom** (noise 11-03: 7 patches; clicks 11-04: ~13 steps) → two-patch limit, Routine 2, read how
    working systems do it (VocalTractLab sat unread for a day).
 8. **Shared function built in several places** (§8) → one owner.
-9. **Chunk-edge steps** (10 ms control) created artefacts at least five times (wall flow, firmness, CT compensation, area
-   path, releases) → anything faster than 10 ms runs per sample inside the chunk; check every new per-chunk quantity.
+9. **Chunk-edge steps** (10 ms control) created artefacts at least six times (wall flow, firmness, CT compensation, area
+   path, releases, near-closed cells in holds — M20) → anything faster than 10 ms runs per sample inside the chunk; check every new per-chunk quantity.
 10. **Process**: background renders die when a turn ends; numba bakes module globals at compile time; data is wiped
     between sessions.
 
