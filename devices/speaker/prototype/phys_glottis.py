@@ -48,7 +48,7 @@ JET_SQA = float(_os.environ.get('SPEAKER_JET_SQA', '0.07'))
 # any sudden expansion (Borda-Carnot with A_down -> infinity: dP = KIN_LOSS rho/2 (U/A)^2, same fade KIN_A0..KIN_A as
 # inside). Without it the lip end was an open pipe at DC (Flanagan's radiation load is a parallel R-L): 0.14 cmH2O
 # behind /b/. 1 = on. NB numba bakes this global: clear __pycache__.
-LIP_EXIT = _os.environ.get('SPEAKER_LIPEXIT', '0') == '1'   # R8: default ON
+LIP_EXIT = _os.environ.get('SPEAKER_LIPEXIT', '1') == '1'   # R12: default on   # R8: default ON
 TURB_REC = 1800.0    # critical Reynolds number for supraglottal turbulence (commonly used value; primary not read)
 
 B_LUNG = 4

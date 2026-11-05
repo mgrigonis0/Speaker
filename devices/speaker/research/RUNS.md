@@ -282,4 +282,13 @@ Template:
   little; edges ±3 (/b/ gets a real release). Course change if: vowels change, or edges rise > 3 → off, report.
 - Command / tool: `SPEAKER_LIPEXIT=1 python3 m21_velum_hold.py r12 row` (oral pressure behind the closures) and
   `SPEAKER_LIPEXIT=1 python3 scorecard.py i2c3a`
-- Result (after): …
+- Result (after): **kept (default on), effect small; prediction missed.** Pressure behind /b/ 0.14 → **0.61** cmH₂O
+  (prediction ≥ 2.5); t / d unchanged (3.74 / 3.13 / 2.46). /b/ min −11.2 → −12.0, level −9.5 → −10.5 dB; m, w, v within
+  1 dB; words unchanged (0.33 / 0.17 / 0.25); edges 8 → 8, 10 → 10, 3 → 4; phones inside 26 → 28, 27 → 27, 32 → 32.
+  The exit loss is physics the lips must have and harms nothing, but it is not what drains /b/: with ~130 cm³/s of
+  voiced flow coming in and the walls able to take < 1 cm³ per cmH₂O, a 0.01 cm² hole behind a full exit loss cannot
+  pass the flow that keeps the pressure at 0.6. So another path is open at the lips (candidates: the M14 contact
+  branch taking precedence at the lip boundary; the lip cells' floor applied after the loss; the nose). The M22 probe
+  (`m22_closure_flow.py`) used the slow mean-flow state `ulp` (lags ~30 ms) and single-sample pressures: **not usable**
+  for this; the next probe must average the real flows per hold. → folded into C3b (one probe on where the air leaves).
+
