@@ -1,0 +1,1146 @@
+{
+"n_men": 23,
+"n_tokens": 1579,
+"skipped": [
+"sub008 01_vcv1 r1: unaligned: closure offsets IQR [-0.21880650369003818, -0.05505496617466321]",
+"sub008 01_vcv1 r2: unaligned: closure offsets IQR [-0.5050123001230027, -0.04627460024600283]",
+"sub008 02_vcv2 r2: unaligned: closure offsets IQR [-0.5675972478474784, -0.08146025522755362]",
+"sub013 01_vcv1 r2: unaligned: closure offsets IQR [-0.22445033825338057, -0.08780711869618774]",
+"sub013 02_vcv2 r1: unaligned: closure offsets IQR [-0.19238007380073796, -0.08043934501845129]",
+"sub013 02_vcv2 r2: unaligned: closure offsets IQR [-0.12430811808117692, -0.03236662054120509]",
+"sub019 01_vcv1 r1: unaligned: closure offsets IQR [-0.08868773062730817, 0.44621924969249827]",
+"sub019 01_vcv1 r2: unaligned: closure offsets IQR [-0.20891605166051708, 0.3600361316113152]",
+"sub019 02_vcv2 r1: unaligned: closure offsets IQR [-0.07473170356703918, 0.395493926814269]",
+"sub019 02_vcv2 r2: unaligned: closure offsets IQR [-0.1713076568265688, 0.3836208487084848]",
+"sub019 04_bvt r1: no offset from this man's VCV files",
+"sub019 04_bvt r2: no offset from this man's VCV files",
+"sub022 01_vcv1 r2: unaligned: closure offsets IQR [-0.3924727091020914, 0.03698185731857295]",
+"sub022 02_vcv2 r1: unaligned: closure offsets IQR [-0.42001883456334577, 0.4989587177121786]",
+"sub022 02_vcv2 r2: unaligned: closure offsets IQR [-0.1743919126691269, -0.04530289052890585]",
+"sub025 01_vcv1 r1: unaligned: closure offsets IQR [-0.491429504920049, 0.4522805196801949]",
+"sub029 01_vcv1 r1: utterances 0 != 18",
+"sub029 01_vcv1 r2: utterances 0 != 18",
+"sub029 02_vcv2 r1: utterances 0 != 18",
+"sub029 02_vcv2 r2: utterances 0 != 18",
+"sub029 04_bvt r1: no offset from this man's VCV files",
+"sub029 04_bvt r2: no offset from this man's VCV files",
+"sub033 01_vcv1 r2: unaligned: closure offsets IQR [-0.05884686346863521, 0.013927583025829193]",
+"sub033 02_vcv2 r1: unaligned: closure offsets IQR [-0.3122655289052867, -0.049748616236163556]",
+"sub033 02_vcv2 r2: unaligned: closure offsets IQR [-0.5484286592865931, -0.06546971094711118]",
+"sub035 01_vcv1 r1: unaligned: closure offsets IQR [-0.34931849630996314, -0.05339329643296431]",
+"sub035 01_vcv1 r2: unaligned: closure offsets IQR [-0.499458410209102, -0.04711869618696196]",
+"sub035 02_vcv2 r1: unaligned: closure offsets IQR [-0.2762423124231241, -0.04490659594095958]",
+"sub035 02_vcv2 r2: unaligned: closure offsets IQR [-0.30130073800738044, 0.05297739852398431]",
+"sub035 04_bvt r1: no offset from this man's VCV files",
+"sub035 04_bvt r2: no offset from this man's VCV files",
+"sub038 01_vcv1 r1: unaligned: closure offsets IQR [-0.5517473862238638, 0.06680504305042945]",
+"sub038 02_vcv2 r2: unaligned: closure offsets IQR [-0.37193957564575697, -0.03370848708487184]",
+"sub040 01_vcv1 r1: unaligned: closure offsets IQR [-0.09245541205412167, 0.08003267220172106]",
+"sub040 01_vcv1 r2: unaligned: closure offsets IQR [-0.18002729089790792, 0.06532364698646864]",
+"sub040 02_vcv2 r1: unaligned: closure offsets IQR [-0.45174661746617595, -0.06724630996310088]",
+"sub046 01_vcv1 r1: unaligned: closure offsets IQR [-0.27826798892989135, -0.02651368388684061]",
+"sub046 01_vcv1 r2: unaligned: closure offsets IQR [-0.1284732472324741, -0.01293357933579653]",
+"sub046 02_vcv2 r1: unaligned: closure offsets IQR [-0.05379305043050664, 0.45117619926199115]",
+"sub053 01_vcv1 r1: unaligned: closure offsets IQR [-0.3800830258302592, -0.03703528597785999]",
+"sub053 02_vcv2 r1: unaligned: closure offsets IQR [-0.0975880227552306, -0.03659709409594436]",
+"sub053 02_vcv2 r2: unaligned: closure offsets IQR [-0.08227244772447762, -0.019650984009839778]",
+"sub065 01_vcv1 r2: unaligned: closure offsets IQR [-0.09962292435424391, -0.033898370233702124]",
+"sub068 01_vcv1 r2: unaligned: closure offsets IQR [-0.10048816113161418, -0.04041436039360358]",
+"sub073 01_vcv1 r1: unaligned: closure offsets IQR [-0.08653828413284259, -0.025538514760148345]",
+"sub073 01_vcv1 r2: unaligned: closure offsets IQR [-0.3857245541205421, -0.02519065190651948]",
+"sub073 02_vcv2 r1: unaligned: closure offsets IQR [-0.4204797047970481, -0.027554197416973736]",
+"sub073 02_vcv2 r2: unaligned: closure offsets IQR [-0.10834255842558438, 0.12170010762607675]",
+"sub073 04_bvt r1: no offset from this man's VCV files",
+"sub073 04_bvt r2: no offset from this man's VCV files",
+"sub006 02_vcv2 r2: unaligned: closure offsets IQR [-0.1884163591635919, -0.042360086100860395]",
+"sub009 02_vcv2 r1: unaligned: closure offsets IQR [-0.5627463868388696, -0.06435385916359371]",
+"sub009 02_vcv2 r2: unaligned: closure offsets IQR [-0.5648873769987703, -0.09255919434194304]",
+"sub015 01_vcv1 r2: unaligned: closure offsets IQR [-0.1992262453874547, 0.0803009686346865]",
+"sub015 02_vcv2 r1: unaligned: closure offsets IQR [-0.09588291820418182, 0.04228128843788426]",
+"sub020 01_vcv1 r1: utterances 0 != 18",
+"sub020 01_vcv1 r2: unaligned: closure offsets IQR [-0.09424892373923743, 0.01352014145141256]",
+"sub020 02_vcv2 r1: unaligned: closure offsets IQR [-0.33311961869618845, 0.06019449569495583]",
+"sub020 02_vcv2 r2: unaligned: closure offsets IQR [-0.34252421586715975, -0.06437922816728125]",
+"sub020 04_bvt r1: no offset from this man's VCV files",
+"sub020 04_bvt r2: no offset from this man's VCV files",
+"sub023 01_vcv1 r1: unaligned: closure offsets IQR [-0.32446417589175924, -0.05882918204182097]",
+"sub023 01_vcv1 r2: unaligned: closure offsets IQR [-0.14906519065190665, -0.08879343480934909]",
+"sub028 01_vcv1 r1: unaligned: closure offsets IQR [-0.07784670971709762, 0.16229012915128882]",
+"sub028 01_vcv1 r2: unaligned: closure offsets IQR [-0.07196379151291676, 0.02425776445264405]",
+"sub028 02_vcv2 r1: unaligned: closure offsets IQR [-0.1342554581795783, 0.00578759225092218]",
+"sub028 02_vcv2 r2: unaligned: closure offsets IQR [-0.2744860854858551, -0.05323108856088776]",
+"sub028 04_bvt r1: no offset from this man's VCV files",
+"sub028 04_bvt r2: no offset from this man's VCV files",
+"sub030 01_vcv1 r1: unaligned: closure offsets IQR [-0.41708525522755435, 0.24041858856088494]",
+"sub030 01_vcv1 r2: unaligned: closure offsets IQR [-0.5046175430504316, -0.04297124846248468]",
+"sub030 02_vcv2 r1: unaligned: closure offsets IQR [-0.5273504766297663, 0.05717673739237261]",
+"sub030 02_vcv2 r2: unaligned: closure offsets IQR [-0.07082103321033362, 0.4365006150061488]",
+"sub030 04_bvt r1: no offset from this man's VCV files",
+"sub030 04_bvt r2: no offset from this man's VCV files",
+"sub034 01_vcv1 r1: unaligned: closure offsets IQR [-0.2839310424354258, 0.0553524753997543]",
+"sub034 01_vcv1 r2: unaligned: closure offsets IQR [-0.467855166051661, 0.1484294280442806]",
+"sub034 02_vcv2 r1: unaligned: closure offsets IQR [-0.36972862853628646, -0.2826752767527676]",
+"sub034 02_vcv2 r2: unaligned: closure offsets IQR [-0.4779001383763837, -0.17528943726937207]",
+"sub034 04_bvt r1: no offset from this man's VCV files",
+"sub034 04_bvt r2: no offset from this man's VCV files",
+"sub037 01_vcv1 r1: unaligned: closure offsets IQR [-0.1400153751537534, -0.03390452029520752]",
+"sub037 02_vcv2 r2: unaligned: closure offsets IQR [-0.1105738776137768, -0.04850092250922666]",
+"sub039 01_vcv1 r1: unaligned: closure offsets IQR [-0.12173547047970601, -0.03583371771217525]",
+"sub039 01_vcv1 r2: unaligned: closure offsets IQR [-0.5525353628536294, 0.4918269526445238]",
+"sub039 02_vcv2 r1: unaligned: closure offsets IQR [-0.25409709409594416, -0.05416166974169745]",
+"sub039 02_vcv2 r2: unaligned: closure offsets IQR [-0.0756419126691279, 0.5076399138991392]",
+"sub039 04_bvt r1: no offset from this man's VCV files",
+"sub039 04_bvt r2: no offset from this man's VCV files",
+"sub045 01_vcv1 r1: utterances 0 != 18",
+"sub045 01_vcv1 r2: unaligned: closure offsets IQR [-0.0824700184501852, -0.017305888683887605]",
+"sub045 02_vcv2 r1: unaligned: closure offsets IQR [-0.06454604858548851, 0.033794587945877974]",
+"sub050 01_vcv1 r1: utterances 0 != 18",
+"sub050 01_vcv1 r2: unaligned: closure offsets IQR [-0.47067035670356905, 0.11965444341943687]",
+"sub050 02_vcv2 r1: unaligned: closure offsets IQR [-0.32209063653137004, 0.058685424354237625]",
+"sub050 02_vcv2 r2: unaligned: closure offsets IQR [-0.5034090559655615, 0.17036708179581517]",
+"sub050 04_bvt r1: no offset from this man's VCV files",
+"sub050 04_bvt r2: no offset from this man's VCV files",
+"sub052 01_vcv1 r1: unaligned: closure offsets IQR [-0.23260147601476167, -0.002121002460025001]",
+"sub052 01_vcv1 r2: unaligned: closure offsets IQR [-0.3149342712177121, -0.017200568880689326]",
+"sub052 02_vcv2 r1: unaligned: closure offsets IQR [-0.3960847170971702, 0.01857779827798245]",
+"sub052 02_vcv2 r2: unaligned: closure offsets IQR [-0.3082775984009851, -0.04646409901599041]",
+"sub052 04_bvt r1: no offset from this man's VCV files",
+"sub052 04_bvt r2: no offset from this man's VCV files",
+"sub056 01_vcv1 r1: unaligned: closure offsets IQR [-0.2555158364083667, 0.21481895756457448]",
+"sub056 01_vcv1 r2: unaligned: closure offsets IQR [-0.09130381303813451, 0.32554312730627144]",
+"sub056 02_vcv2 r1: unaligned: closure offsets IQR [-0.08550507380073924, 0.3741359163591631]",
+"sub056 02_vcv2 r2: unaligned: closure offsets IQR [-0.05066497539975412, 0.3677829028290285]",
+"sub056 04_bvt r1: no offset from this man's VCV files",
+"sub056 04_bvt r2: no offset from this man's VCV files",
+"sub062 01_vcv1 r1: unaligned: closure offsets IQR [-0.11053582410824259, -0.05031826568265996]",
+"sub062 01_vcv1 r2: unaligned: closure offsets IQR [-0.06614198954489492, 0.1413664667896679]",
+"sub062 02_vcv2 r1: unaligned: closure offsets IQR [-0.389753228782288, 0.091342635301352]",
+"sub067 01_vcv1 r1: unaligned: closure offsets IQR [-0.14100207564575573, -0.06969749384994017]",
+"sub067 02_vcv2 r1: unaligned: closure offsets IQR [-0.13825146063960814, -0.06856780442804578]",
+"sub067 02_vcv2 r2: unaligned: closure offsets IQR [-0.20450607318573333, -0.08153520910209267]",
+"sub072 01_vcv1 r1: unaligned: closure offsets IQR [-0.14270295202952088, -0.009127460024603629]"
+],
+"validation_pass": {
+"lips": 17,
+"front": 17,
+"back": 14,
+"port": 5,
+"velum": 6,
+"jaw": 12,
+"phar": 21
+},
+"validation": {
+"sub004": {
+"values": {
+"lips": 5.53,
+"front": 13.36,
+"back": 5.9,
+"port": 5.61,
+"velum": 4.74,
+"jaw": 10.46,
+"jaw_r": 0.82,
+"phar": 2.82
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": true,
+"velum": true,
+"jaw": true,
+"phar": false
+},
+"n_tokens": 104
+},
+"sub006": {
+"values": {
+"lips": 7.05,
+"front": 9.22,
+"back": 3.82,
+"port": 1.7,
+"velum": 0.78,
+"jaw": 3.88,
+"jaw_r": 0.92,
+"phar": 6.25
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 86
+},
+"sub008": {
+"values": {
+"lips": null,
+"front": null,
+"back": null,
+"port": null,
+"velum": 0.76,
+"jaw": 0.17,
+"jaw_r": 0.7,
+"phar": 5.08
+},
+"ok": {
+"lips": false,
+"front": false,
+"back": false,
+"port": false,
+"velum": false,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 50
+},
+"sub009": {
+"values": {
+"lips": 11.12,
+"front": 7.4,
+"back": 12.47,
+"port": null,
+"velum": null,
+"jaw": 6.46,
+"jaw_r": 0.89,
+"phar": 12.3
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 68
+},
+"sub013": {
+"values": {
+"lips": 7.4,
+"front": 8.88,
+"back": 5.41,
+"port": null,
+"velum": null,
+"jaw": 8.02,
+"jaw_r": 0.97,
+"phar": 10.1
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 50
+},
+"sub015": {
+"values": {
+"lips": 7.5,
+"front": 6.65,
+"back": 13.79,
+"port": 1.85,
+"velum": 0.24,
+"jaw": 3.89,
+"jaw_r": 0.77,
+"phar": 12.7
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 68
+},
+"sub022": {
+"values": {
+"lips": 17.14,
+"front": 14.76,
+"back": 2.37,
+"port": null,
+"velum": null,
+"jaw": 3.66,
+"jaw_r": 0.89,
+"phar": 12.85
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": false,
+"port": false,
+"velum": false,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 50
+},
+"sub023": {
+"values": {
+"lips": null,
+"front": null,
+"back": null,
+"port": null,
+"velum": 0.1,
+"jaw": 6.56,
+"jaw_r": 0.95,
+"phar": 4.99
+},
+"ok": {
+"lips": false,
+"front": false,
+"back": false,
+"port": false,
+"velum": false,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 68
+},
+"sub025": {
+"values": {
+"lips": 9.78,
+"front": 7.65,
+"back": 11.33,
+"port": -0.65,
+"velum": 1.33,
+"jaw": 3.76,
+"jaw_r": 0.92,
+"phar": 3.62
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 86
+},
+"sub033": {
+"values": {
+"lips": 8.22,
+"front": 5.84,
+"back": 9.17,
+"port": null,
+"velum": null,
+"jaw": -4.57,
+"jaw_r": -0.14,
+"phar": 6.24
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 50
+},
+"sub037": {
+"values": {
+"lips": 10.71,
+"front": 6.11,
+"back": 2.06,
+"port": 6.06,
+"velum": 13.95,
+"jaw": -0.06,
+"jaw_r": 0.55,
+"phar": 3.82
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": false,
+"port": true,
+"velum": true,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 68
+},
+"sub038": {
+"values": {
+"lips": 5.39,
+"front": 15.07,
+"back": 11.11,
+"port": -3.88,
+"velum": -0.41,
+"jaw": -3.06,
+"jaw_r": 0.82,
+"phar": 6.43
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 68
+},
+"sub040": {
+"values": {
+"lips": null,
+"front": null,
+"back": null,
+"port": null,
+"velum": 2.16,
+"jaw": 0.27,
+"jaw_r": 0.36,
+"phar": 2.82
+},
+"ok": {
+"lips": false,
+"front": false,
+"back": false,
+"port": false,
+"velum": true,
+"jaw": false,
+"phar": false
+},
+"n_tokens": 50
+},
+"sub045": {
+"values": {
+"lips": null,
+"front": null,
+"back": null,
+"port": null,
+"velum": 4.81,
+"jaw": 1.83,
+"jaw_r": 0.37,
+"phar": 10.07
+},
+"ok": {
+"lips": false,
+"front": false,
+"back": false,
+"port": false,
+"velum": true,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 50
+},
+"sub046": {
+"values": {
+"lips": null,
+"front": null,
+"back": null,
+"port": null,
+"velum": 7.55,
+"jaw": 5.39,
+"jaw_r": 0.92,
+"phar": 3.4
+},
+"ok": {
+"lips": false,
+"front": false,
+"back": false,
+"port": false,
+"velum": true,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 50
+},
+"sub051": {
+"values": {
+"lips": 9.83,
+"front": 10.28,
+"back": 3.94,
+"port": 2.04,
+"velum": 1.14,
+"jaw": 3.14,
+"jaw_r": 0.66,
+"phar": 8.59
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": true,
+"velum": false,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 104
+},
+"sub053": {
+"values": {
+"lips": 7.23,
+"front": 9.64,
+"back": 14.01,
+"port": null,
+"velum": null,
+"jaw": 2.67,
+"jaw_r": 0.92,
+"phar": 4.95
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 50
+},
+"sub057": {
+"values": {
+"lips": 8.97,
+"front": 6.97,
+"back": 15.94,
+"port": 2.84,
+"velum": 0.23,
+"jaw": 1.86,
+"jaw_r": 0.0,
+"phar": 10.03
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": true,
+"velum": false,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 104
+},
+"sub062": {
+"values": {
+"lips": null,
+"front": null,
+"back": null,
+"port": null,
+"velum": 0.93,
+"jaw": 2.3,
+"jaw_r": 0.9,
+"phar": 9.17
+},
+"ok": {
+"lips": false,
+"front": false,
+"back": false,
+"port": false,
+"velum": false,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 50
+},
+"sub065": {
+"values": {
+"lips": 12.44,
+"front": 10.12,
+"back": 3.34,
+"port": 3.56,
+"velum": 0.67,
+"jaw": 4.23,
+"jaw_r": 0.27,
+"phar": 12.55
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": true,
+"velum": false,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 83
+},
+"sub067": {
+"values": {
+"lips": 5.81,
+"front": 8.37,
+"back": 11.51,
+"port": null,
+"velum": null,
+"jaw": 5.23,
+"jaw_r": 0.97,
+"phar": 9.07
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 50
+},
+"sub068": {
+"values": {
+"lips": 11.38,
+"front": 15.65,
+"back": 8.57,
+"port": -1.28,
+"velum": 0.84,
+"jaw": -2.07,
+"jaw_r": -0.03,
+"phar": 11.42
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": true,
+"port": false,
+"velum": false,
+"jaw": false,
+"phar": true
+},
+"n_tokens": 86
+},
+"sub072": {
+"values": {
+"lips": 8.34,
+"front": 8.59,
+"back": 0.0,
+"port": -1.25,
+"velum": 2.27,
+"jaw": 2.91,
+"jaw_r": 0.9,
+"phar": 9.3
+},
+"ok": {
+"lips": true,
+"front": true,
+"back": false,
+"port": false,
+"velum": true,
+"jaw": true,
+"phar": true
+},
+"n_tokens": 86
+}
+},
+"measures": {
+"jaw_share|labial|a": [
+0.22,
+0.31,
+0.4,
+23
+],
+"jaw_rise_mm|labial|a": [
+3.0,
+5.09,
+7.74,
+24
+],
+"aperture_closed_mm|labial|a": [
+12.36,
+14.29,
+17.45,
+24
+],
+"aperture_at_closure_mm|labial|a": [
+1.16,
+1.94,
+3.09,
+24
+],
+"jaw_share|labial|o": [
+0.26,
+0.49,
+0.65,
+8
+],
+"jaw_rise_mm|labial|o": [
+0.2,
+0.58,
+1.67,
+24
+],
+"aperture_closed_mm|labial|o": [
+1.87,
+2.53,
+3.14,
+24
+],
+"aperture_at_closure_mm|labial|o": [
+1.14,
+2.1,
+2.99,
+24
+],
+"jaw_share|labial|e": [
+0.08,
+0.15,
+0.3,
+23
+],
+"jaw_rise_mm|labial|e": [
+0.73,
+1.38,
+2.55,
+24
+],
+"aperture_closed_mm|labial|e": [
+6.28,
+8.83,
+10.42,
+24
+],
+"aperture_at_closure_mm|labial|e": [
+1.05,
+2.22,
+3.34,
+24
+],
+"jaw_share|alveolar|a": [
+0.37,
+0.49,
+0.55,
+24
+],
+"jaw_rise_mm|alveolar|a": [
+4.59,
+4.93,
+7.91,
+24
+],
+"aperture_closed_mm|alveolar|a": [
+10.77,
+12.12,
+14.8,
+24
+],
+"aperture_at_closure_mm|alveolar|a": [
+1.52,
+2.42,
+2.85,
+24
+],
+"jaw_share|alveolar|o": [
+0.02,
+0.05,
+0.1,
+23
+],
+"jaw_rise_mm|alveolar|o": [
+0.11,
+0.41,
+0.74,
+24
+],
+"aperture_closed_mm|alveolar|o": [
+6.32,
+8.17,
+10.65,
+24
+],
+"aperture_at_closure_mm|alveolar|o": [
+1.68,
+2.28,
+3.09,
+24
+],
+"jaw_share|alveolar|e": [
+0.06,
+0.08,
+0.31,
+5
+],
+"jaw_rise_mm|alveolar|e": [
+-0.28,
+0.23,
+0.76,
+24
+],
+"aperture_closed_mm|alveolar|e": [
+0.02,
+1.84,
+2.81,
+24
+],
+"aperture_at_closure_mm|alveolar|e": [
+0.45,
+1.08,
+2.83,
+24
+],
+"jaw_share|velar|a": [
+0.27,
+0.39,
+0.59,
+18
+],
+"jaw_rise_mm|velar|a": [
+2.12,
+3.82,
+6.42,
+20
+],
+"aperture_closed_mm|velar|a": [
+9.36,
+10.45,
+11.79,
+20
+],
+"aperture_at_closure_mm|velar|a": [
+0.02,
+1.72,
+2.46,
+20
+],
+"jaw_share|velar|o": [
+-0.0,
+0.01,
+0.01,
+2
+],
+"jaw_rise_mm|velar|o": [
+-0.35,
+-0.03,
+0.25,
+20
+],
+"aperture_closed_mm|velar|o": [
+1.26,
+1.79,
+2.53,
+20
+],
+"aperture_at_closure_mm|velar|o": [
+0.23,
+1.02,
+1.2,
+20
+],
+"jaw_share|velar|e": [
+null,
+null,
+null,
+0
+],
+"jaw_rise_mm|velar|e": [
+-0.26,
+0.02,
+0.42,
+20
+],
+"aperture_closed_mm|velar|e": [
+-0.47,
+-0.0,
+0.23,
+20
+],
+"aperture_at_closure_mm|velar|e": [
+1.0,
+1.31,
+1.89,
+20
+],
+"velum_hold_up_mm|voiceless": [
+0.16,
+0.32,
+1.64,
+16
+],
+"velum_hold_absmove_mm|voiceless": [
+0.26,
+0.56,
+1.64,
+16
+],
+"velum_vs_vowel_up_mm|voiceless": [
+0.98,
+1.4,
+3.76,
+16
+],
+"port_late_mm|voiceless": [
+0.0,
+0.01,
+0.79,
+48
+],
+"velum_hold_up_mm|voiced": [
+-0.04,
+0.25,
+0.76,
+16
+],
+"velum_hold_absmove_mm|voiced": [
+0.05,
+0.25,
+0.76,
+16
+],
+"velum_vs_vowel_up_mm|voiced": [
+0.37,
+0.55,
+1.81,
+16
+],
+"port_late_mm|voiced": [
+0.0,
+0.03,
+0.59,
+48
+],
+"velum_lowering_nasal_mm": [
+2.42,
+4.68,
+6.11,
+48
+],
+"port_nasal_mm": [
+2.46,
+4.07,
+5.37,
+54
+],
+"phar0_hold_mm|voiceless": [
+-0.47,
+0.11,
+0.99,
+177
+],
+"phar0_vs_vowel_mm|voiceless": [
+-1.05,
+0.52,
+2.68,
+177
+],
+"phar1_hold_mm|voiceless": [
+-0.33,
+0.17,
+1.22,
+177
+],
+"phar1_vs_vowel_mm|voiceless": [
+-0.17,
+0.89,
+3.34,
+177
+],
+"phar2_hold_mm|voiceless": [
+-0.2,
+0.23,
+1.35,
+177
+],
+"phar2_vs_vowel_mm|voiceless": [
+0.02,
+1.14,
+2.53,
+177
+],
+"larynx_hold_down_mm|voiceless": [
+-1.01,
+-0.26,
+0.06,
+195
+],
+"larynx_vs_vowel_down_mm|voiceless": [
+-2.16,
+-1.01,
+0.22,
+198
+],
+"closure_ms|voiceless": [
+70.0,
+110.0,
+140.0,
+198
+],
+"phar0_hold_mm|voiced": [
+-0.25,
+0.09,
+0.77,
+180
+],
+"phar0_vs_vowel_mm|voiced": [
+-0.24,
+0.95,
+3.08,
+180
+],
+"phar1_hold_mm|voiced": [
+-0.43,
+0.04,
+0.7,
+180
+],
+"phar1_vs_vowel_mm|voiced": [
+-0.53,
+0.91,
+3.23,
+180
+],
+"phar2_hold_mm|voiced": [
+-0.16,
+0.16,
+0.67,
+180
+],
+"phar2_vs_vowel_mm|voiced": [
+0.05,
+0.84,
+1.99,
+180
+],
+"larynx_hold_down_mm|voiced": [
+-0.05,
+0.09,
+0.45,
+198
+],
+"larynx_vs_vowel_down_mm|voiced": [
+-0.56,
+0.17,
+1.12,
+198
+],
+"closure_ms|voiced": [
+60.0,
+80.0,
+100.0,
+198
+],
+"paired|larynx_down_voiced_minus_voiceless": [
+0.23,
+1.22,
+2.61,
+198
+],
+"paired|phar0_widen_voiced_minus_voiceless": [
+-0.78,
+0.49,
+2.32,
+180
+],
+"paired|phar1_widen_voiced_minus_voiceless": [
+-1.71,
+0.09,
+1.7,
+180
+],
+"paired|phar2_widen_voiced_minus_voiceless": [
+-1.65,
+-0.26,
+0.7,
+180
+],
+"jaw_per_vowel_mm|beat": [
+-0.1,
+0.83,
+1.92,
+24
+],
+"jaw_per_vowel_mm|bit": [
+0.05,
+0.69,
+1.34,
+24
+],
+"jaw_per_vowel_mm|bait": [
+-2.27,
+-1.55,
+0.26,
+24
+],
+"jaw_per_vowel_mm|bet": [
+-1.93,
+-1.39,
+-0.62,
+24
+],
+"jaw_per_vowel_mm|bat": [
+-7.13,
+-5.29,
+-4.17,
+24
+],
+"jaw_per_vowel_mm|pot": [
+-4.1,
+-2.94,
+-1.61,
+24
+],
+"jaw_per_vowel_mm|but": [
+-0.09,
+0.42,
+1.24,
+24
+],
+"jaw_per_vowel_mm|bought": [
+-3.23,
+-1.3,
+0.16,
+24
+],
+"jaw_per_vowel_mm|boat": [
+0.57,
+1.86,
+2.67,
+24
+],
+"jaw_per_vowel_mm|boot": [
+2.1,
+2.58,
+3.72,
+24
+],
+"jaw_per_vowel_mm|put": [
+1.08,
+1.81,
+2.53,
+24
+],
+"jaw_per_vowel_mm|bite": [
+-2.06,
+-0.41,
+0.43,
+24
+],
+"jaw_per_vowel_mm|butte": [
+1.14,
+3.22,
+3.73,
+24
+],
+"jaw_per_vowel_mm|bird": [
+-0.55,
+1.41,
+1.96,
+24
+],
+"jaw_per_vowel_mm|Boyd": [
+-1.22,
+-0.14,
+0.57,
+24
+],
+"jaw_per_vowel_mm|abbot": [
+-0.57,
+0.57,
+2.2,
+24
+]
+}
+}

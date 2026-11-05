@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-04 ~20:30 (branch `stage-b`, pushed). Written for a fresh chat. Latest audit: `research/routine1-2026-11-04.md`
+_Last updated: 2026-11-05 (branch `stage-b`): K0.2-K0.4 second pass (M18) done, awaiting a user decision — see "Next step". Previous: 2026-11-04 ~20:30. Written for a fresh chat. Latest audit: `research/routine1-2026-11-04.md`
 (written before M11–M14; read `research/m10-consonant-kinematics-2026-11-04.md` and `research/m14-contact-element-2026-11-04.md`)._
 
 ## Start of a new chat (checklist)
@@ -125,7 +125,14 @@ Criteria from real singers only (K-a words ≥ 0.8 × singers, user 22:53); Voca
 it spikier than ours, words 0.22 vs ours 0.33, its clean 10-20 kHz = a 12 kHz output filter).
 Done: K0.1 (`research/m16-k01-vtl-edges-2026-11-04.md`, `prototype/m16_edges.py`), K0.2-K0.4 first pass
 (`research/m17-rtmri-body-2026-11-04.md`: velum still under pressure; jaw ~40 % of /t d/ after /a/; line measures invalid).
-**Next (fresh chat):** K0 continues — edge-based rtMRI measures with a zoomed QA sheet (re-fetch
+**2026-11-05 (M18, `research/m18-rtmri-edges-2026-11-05.md`):** M17 is invalid. Edge / intensity-deficit measures
+(`prototype/m18_rtmri_edges.py`, per-man checks `m18_summary.py`) are right on sub004 but fail in most men; USC audio
+lags its video ~67 ms (corrected per file). Routine 2 recommendation, **awaiting the user**: jaw from EMA (find an open
+set with a lower-incisor sensor), cavity expansion from Rothenberg 1968 (published), rtMRI only for a velum bound after
+an eye check of the large-movement tokens; then K0.5 / K0.7 (3D volumes already fetched for 35 men: ala asa asha afa
+atha r1 → `/home/claude/data/usc75_3d`, re-fetch with `remotezip` from figshare 26420580 if wiped; teeth are dark like air).
+Data note: per-man M18 results cache in `/home/claude/data/m18_out` (wiped with the container; rerun takes ~20 min).
+**Superseded (11-04):** K0 continues — edge-based rtMRI measures with a zoomed QA sheet (re-fetch
 `/home/claude/data/usc75/video.zip` from figshare file 26416990 and unzip the 35 men's vcv / bvt / postures; registration is in
 `renders/m17_registration.json`), validate tracking on known contrasts, then K0.5-K0.7 from the 3D volumes (figshare file
 26420580 via `remotezip`), then K0.8. Data for every part: `research/stage-k-data-2026-11-04.md`. Map: `research/BODY-MAP.md`.

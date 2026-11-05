@@ -40,6 +40,9 @@
   to the output (on by default) — the laryngeal-wall path.
 - 2026-11-04 M17 (first pass): in read VCV the larynx sits ~0.7 mm lower in voiced than voiceless closures and does not
   move during the hold; tongue root does not advance (≤ 1 mm, at the 2.4 mm resolution) → active expansion not resolved yet.
+- 2026-11-05 M18: the M17 entry above is invalid (stop-hold frames lacked the −67 ms audio → video offset). With the
+  offset, voiced − voiceless larynx 1.2 mm [0.2-2.6] lower and pharynx widening 0.1 mm [−1.7..1.7] (≤ half a pixel, IQR wider
+  than the effect): **2D rtMRI cannot resolve the expansion**; Rothenberg 1968 (published, read) stays the source.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

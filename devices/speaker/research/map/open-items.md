@@ -14,15 +14,15 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Two asymmetric nasal passages (10) | S1 plan | open |
 | Wall radiation / voice bar (07) | S1 plan | open (off). 11-04: Birkholz & Zhang 2025 radiate walls with no tissue attenuation and match voice-bar shape; level vs vowel untested → check against M4 depths |
 | Lung volume and elastic recoil (03) | S2 plan | open |
-| Jaw (08) | S3 plan | **open — main body gap**; data found 11-04: rtMRI chin edge 35 men + 3D 'clench' (`stage-k-data-2026-11-04.md`) |
+| Jaw (08) | S3 plan | **open — main body gap**; 2D rtMRI tried 11-04 (M17, invalid) and 11-05 (M18: valid on sub004, fails across men) → EMA proposed (Routine 2, `m18-rtmri-edges-2026-11-05.md`), user decision |
 | Two-stage release (09) | S3 plan | open |
 | R1:f0 formant tuning (08) | S3 plan | open (needed for high / female voices) |
 | Melisma (01) | 11-03 | open |
 | Larynx height driven by pitch / loudness (05) | S6 plan | open |
 | Registers M1 / M2, falsetto, fry, ventricular folds (04) | S7 plan | open |
 | Female / child / older bodies (08 + 04) | aim | open (tract scaling failed G-a.3; folds not scaled at all) |
-| Active cavity expansion in voiced stops (07 / 09) | 11-04 | open; substitute 11-04: measure pharynx / larynx in b d g vs p t k (rtMRI, 35 men); Ohala & Riordan 1979: voicing dies 5-10 ms without it |
-| Velum static support (10) | 11-04 | open; substitute 11-04: velum displacement in closures from rtMRI (our membrane would bulge ~1 cm) |
+| Active cavity expansion in voiced stops (07 / 09) | 11-04 | open; rtMRI measure (M17, M18) below resolution (≤ 1.2 mm, IQR wider) → Rothenberg 1968 published values proposed; Ohala & Riordan 1979: voicing dies 5-10 ms without it |
+| Velum static support (10) | 11-04 | open; M17's "0.2 mm" invalid; M18 (6 validated men) median 0.25-0.56 mm, tail to 12 mm unchecked → eye check of the tail before a bound |
 | /l/ side channels (08) | 11-04 | open; data 11-04: 3D /ala/ 35 men; Zhang & Espy-Wilson 2003 lengths / zeros |
 | Published turbulence law for every jet incl. glottis (11) | 11-03 | open (500 Hz state built, off; √A, colour, tapers not) |
 | 3D / high-frequency layer (06) | S5 | open (decision on method pending) |
@@ -117,6 +117,7 @@ Remaining unread and why: `sources-read-2026-11-04.md` (paywalls, a book, one Ha
 - Measures with known blind spots: see `12-measures.md` and BODY-MAP §9.
 
 ## F. Process
+- **USC 75 audio lags video ~67 ms** (M18): correct per file before any timing from it.
 - **Real-time budget:** 2026-11-01 one voice (simpler folds) ran at 0.95× real time in numba; 2026-11-04 the row line renders
   ~46× slower than real time (7.1 s audio in ~5.5 min; layered cover 12 × 5, network, jet, probes). The C++ device needs
   headroom for Live and maybe polyphony: cost has grown ~50× and is not tracked. (Precedent: Risse's 2026 talk, C++ body-cover

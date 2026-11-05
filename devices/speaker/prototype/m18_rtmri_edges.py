@@ -398,10 +398,17 @@ def files(s):
     return out
 
 
+CACHE = os.environ.get('M18_CACHE', '/home/claude/data/m18_out')     # per-man results (survive a restart)
+
+
 def run(subs):
     out, skipped = [], []
+    os.makedirs(CACHE, exist_ok=True)
     for s in subs:
-        offs = []
+        cp = os.path.join(CACHE, s + '.json')
+        if os.path.exists(cp):
+            c = json.load(open(cp)); out += c['tokens']; skipped += c['skipped']; continue
+        offs = []; n0, k0 = len(out), len(skipped)
         for key, rep, f, words in files(s):
             try:
                 cons = key != '04_bvt'
@@ -415,6 +422,7 @@ def run(subs):
             if res is None:
                 skipped.append('%s %s %s: %s' % (s, key, rep, err)); print('skip', s, key, rep, err, flush=True); continue
             out += [dict(x, list=key, rep=rep) for x in res['rows']]; print(s, key, rep, len(res['rows']), flush=True)
+        json.dump(dict(tokens=out[n0:], skipped=skipped[k0:]), open(cp, 'w'))
     return out, skipped
 
 

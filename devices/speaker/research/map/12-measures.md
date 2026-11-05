@@ -8,7 +8,7 @@
 | GTSinger English labels | durations | `/home/claude/data/gts` | partial (fetch broke mid-way 2026-11-04) | `fetch_phase_data.sh` step 3 |
 | Ruthven rt-MRI masks | anatomy, tongue | `/home/claude/data/ruthven` | yes | step 4 |
 | Whisper small.en | word judge | `/home/claude/data/whisper` | yes | step 7 |
-| **USC 75-speaker rtMRI** (2D video all 75; 3D volumes 35 men / 40 women) | kinematics (M11, 3 men); jaw / velum / larynx in stop holds (M17, 34 men, first pass) | `/home/claude/data/usc75` | no (re-fetch each session; see "USC 75 holdings" below) | `tools/fetch_usc75.py`; video figshare 26416990; 3D 26420580 |
+| **USC 75-speaker rtMRI** (2D video all 75; 3D volumes 35 men / 40 women) | kinematics (M11, 3 men); M17 invalid; M18 edge measures (valid on sub004, not across men) | `/home/claude/data/usc75` | no (re-fetch each session; see "USC 75 holdings" below) | `tools/fetch_usc75.py`; video figshare 26416990; 3D 26420580 |
 | **Mainka raw MRI** | technique | `/home/claude/data/mainka` | **no (empty)** | step 5 |
 | **Dresden Vocal Tract Dataset** | area → sound | `/home/claude/data/dvtd` | **no** | step 6 |
 | VocalTractLab library | read-only reference for published methods (not a yardstick since 2026-11-04 22:53) | `/home/claude/ref/vtl/lib` | built 11-04 (re-build each session) | `tools/vtl/README.md` |
@@ -36,6 +36,12 @@
 - 2026-11-04: the 5 Hz probe flow lags ~30 ms and cannot show a seal; use instantaneous contact-boundary flow.
 - 2026-11-04: M5 window reached the previous stop → fixed (start after the previous release).
 - 2026-11-04: click counter normalisation caveat; word judge not run for ~13 renders (Routine 2).
+
+- 2026-11-05 M18: **USC 75 audio lags its video** by 67 ms median [p10 98, p90 43] (closure centres, aligned files);
+  any timing from this dataset's audio must add the per-file offset (`m18_rtmri_edges.av_offset_tokens`). In 86 / 210
+  files the 18 audio utterances do not map cleanly onto the 18 words (offsets scatter 0.1-0.9 s). Intensity-deficit
+  apertures read a 2-4 mm floor at contact (relative, not absolute zeros). Tools: `m18_rtmri_edges.py`,
+  `m18_summary.py` (per-man validation), `m18_qa_sheet.py`, `m18_larynx_pitch.py`.
 
 ## Open questions
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click).

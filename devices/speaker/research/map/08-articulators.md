@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Ruthven et al. 2023 rt-MRI masks (5 adults, 392 hand-labelled frames) | walls + tongue outlines; geometric tongue fits 94 % of frames within 2 mm | `/home/claude/data/ruthven`, `g_anatomy.py`, `g_tongue.py` | verified (measured) |
 | Area rules (Baer et al. 1991) | pharynx 0.865 S^1.81, mouth 1.27 S^1.40, lips 2.0 h^1.97 | `g_tract.py` | verified (published) |
-| USC 75-speaker rtMRI (2D VCV; M11 3 men, M17 34 men) | kinematics (see 01); jaw share of /t d/ closing (M17 first pass) | `/home/claude/data/usc75`, `renders/m11_rtmri_kinematics.json`, `renders/m17_*.json` | verified (M11); M17 patch tracking plausible, not validated; line measures invalid |
+| USC 75-speaker rtMRI (2D VCV; M11 3 men, M17 / M18 34 men) | kinematics (see 01); jaw / apertures (M18: valid on sub004 only) | `/home/claude/data/usc75`, `renders/m11_rtmri_kinematics.json`, `renders/m17_*.json` | verified (M11); **M17 invalid**; M18 fails per-man validation (jaw 12 / 23 men) |
 | Story, Vorperian et al. 2018 (age / sex scaling) | female landmarks, four segments warped | `sources-read-2026-11-04.md` §2 | verified (read 11-04, Arizona copy) |
 | VocalSet singers' vowel targets (men; women lowest notes) | F1-F4 | `sv_vowel_targets*.json` | verified |
 | Story 1996/1998/2008 area functions | shape checks | `story_q*.json`, G-a.2 | verified |
@@ -35,7 +35,11 @@
 - 2026-11-04 Stage K data: USC 75 also holds **3D volumes** (1.25 mm, 35 men / 40 women, 33 held sounds incl. ala asa asha
   afa ama ana anga ara, clench, yawn) and 2D video for all 75 (downloaded) → jaw, /l/ lateral channels (seen in sub004),
   context shapes, female vowels (`stage-k-data-2026-11-04.md`). Zhang & Espy-Wilson 2003 /l/: lateral paths ~4.1 cm, supralingual 3.1 cm, zeros 2390 / 4160 Hz.
-- 2026-11-04 M17 (first pass): jaw does ~38 % [15-71] of the /t d/ closing after /a/ (n 45), ~3-10 % after /o e/.
+- 2026-11-04 M17 (first pass): jaw does ~38 % [15-71] of the /t d/ closing after /a/ (n 45), ~3-10 % after /o e/. **[INVALID — M18, 2026-11-05: `m18-rtmri-edges-2026-11-05.md`]**
+  (divided by the invalid alveolar-gap measure; frames without the audio → video offset).
+- 2026-11-05 M18 (`m18-rtmri-edges-2026-11-05.md`): edge / intensity-deficit apertures + chin edge. sub004: jaw bat / pot /
+  bought −5..−10.5 mm vs beat / boot +0.3..+4.5 (two methods agree); across men the jaw check passes in 12 / 23 only →
+  no jaw number from 2D rtMRI. Routine 2: jaw from EMA (lower-incisor sensor, sub-mm) instead — user decision.
   Line air-run measures invalid (bone dark = air); edge-based pass next.
 
 ## Couplings
@@ -43,8 +47,7 @@
 
 ## Open questions
 - Female / child / older bodies: region-by-region scaling (Story, Vorperian 2018, read 11-04) not built — G-a.3 fails.
-- Jaw: positions and speeds per vowel and consonant from the USC rtMRI (M17 first pass: share of /t d/ only, not
-  validated); tongue rests per vowel from rtMRI.
+- Jaw: positions and speeds per vowel and consonant from the USC rtMRI (M17 invalid; M18 not valid across men; EMA proposed); tongue rests per vowel from rtMRI.
 - /l/ side channels; sublingual and interdental side cavities.
 
 ## Full history (from `engine-architecture.md`, read in full 2026-11-04)

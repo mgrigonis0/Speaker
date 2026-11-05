@@ -113,6 +113,8 @@ gate, measure, map, commit.
   0.33; its HF cleanliness is a 12 kHz output filter → K4 option 0 dropped; K-a threshold re-set by the user (22:53): ≥ 0.8 × singers.
 - K0.2-K0.4 first pass (`m17-rtmri-body-2026-11-04.md`): velum still under pressure (0.2 mm); jaw ~40 % of /t d/ after /a/; larynx / tongue root ≤ 1 mm;
   line measures invalid → edge-based pass next session.
+- K0.2-K0.4 second pass (M18, `m18-rtmri-edges-2026-11-05.md`): M17 invalid; edge measures valid on sub004, fail across
+  men; Routine 2 recommends EMA for the jaw, Rothenberg for expansion, rtMRI only for a velum bound — **awaiting user**.
 
 ## Decisions for the user
 1. ~~Approve the stage and its criteria~~ — approved ("go", 2026-11-04 22:46).

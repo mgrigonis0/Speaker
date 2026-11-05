@@ -139,6 +139,11 @@ measured here.
 - 2026-11-05 (stale-entry pass at the start of K0 continued): word judge 11-04 (ours 0.33) in 12 / 13; VocalTractLab
   marked "not a yardstick" in 12; USC holdings and M17 status in 08 / 12; Story & Vorperian marked read in 08; Stage K
   plan decisions marked answered.
+- 2026-11-05 (M18, `m18-rtmri-edges-2026-11-05.md`): **M17 invalid** (jaw share on an invalid measure; no audio → video
+  offset: USC audio lags ~67 ms; velum patch could not follow a velum). New edge / intensity-deficit measures valid on
+  sub004, fail the per-man checks in most men (jaw 12 / 23, velum 6, port 5) → no K0.2-K0.4 number enters the body.
+  Routine 2: jaw from EMA, expansion from Rothenberg (published), rtMRI only for the velum bound — user decision. Nodes
+  07 / 08 / 10 / 12, open-items updated.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can

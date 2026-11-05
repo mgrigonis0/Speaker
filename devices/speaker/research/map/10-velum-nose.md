@@ -26,8 +26,12 @@
 - 2026-11-04 Stage K data: our membrane under 6 cmH₂O would bulge ~1 cm (no static support); real velums are held by
   levator tension and contact. Dang 2016 has an open copy (JAIST); Kuehn & Moon 1998 closure force paywalled. Substitute:
   measure velum movement during closures in rtMRI (35 men) (`stage-k-data-2026-11-04.md`).
-- 2026-11-04 M17 (first pass, 34 men, `m17-rtmri-body-2026-11-04.md`): the velum moves 0.2 mm median (p75 0.5) during stop holds — real velums do
+- 2026-11-04 M17 (first pass, 34 men, `m17-rtmri-body-2026-11-04.md`): **[INVALID — M18, 2026-11-05: `m18-rtmri-edges-2026-11-05.md`]** the velum moves 0.2 mm median (p75 0.5) during stop holds — real velums do
   not bulge under closure pressure; ours (free drum-head) would move ~10 mm → static support needed (K1.3).
+- 2026-11-05 M18: the velum's oral-surface edge sees nasal lowering (4.7 mm [2.4-6.1], 48 tokens; port 4.1 mm) — the
+  M17 rigid patch could not (hits its ±6 px limit in every nasal). Stop holds in the 6 validated men: median 0.25-0.56 mm
+  but p90 4.6, max 12 mm, tail not checked by eye → **no bound claimed yet**. Physics stays: a free membrane would bulge
+  ~1 cm; static support still needed (K1.3).
 
 ## Couplings
 - Reads 09 (oral pressure), 01 (port plan); drives the nose (sound), voice bar (07), pitch (nasal coupling changed note
