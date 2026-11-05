@@ -63,9 +63,11 @@ as an offline Python / numba prototype (`prototype/`); the C++ port and the Max 
 - USC rtMRI audio lags its video ~67 ms; MOCHA (jaw data) is non-commercial: statistics only.
 
 ## Next step
-`research/PLAN.md` is approved (user, 2026-11-05 12:15); render time as long as needed; the device is deferred (it will
-start from the C++ engine) — **build the engine**. Next: **iteration 0**:
-the fixed scorecard on today's body (row line + two fresh lines), one audition. Then **iteration 1**: one planned
-change per component (C1 lyrics front end, C3 closures per sample, C4 published jet law, C5 voice through the walls,
-C6 velum held, C2 jaw), each logged in `research/RUNS.md` with its prediction; misses go to iteration 2,
-not into fix loops; scorecard + audition at the end.
+`research/PLAN.md` approved (2026-11-05); render time as long as needed; the device is deferred (C++ first) — **build the
+engine**. Iteration 0 and 1 are done (`research/RUNS.md` R1-R11, "Iteration 1 — close"): kept C1 (text → score, first
+onset before its vowel) and C4 (√A jet law, 500 Hz speed); C3 true areas, C5 wall voice, C6 velum support are built
+and off. The user's ear: fresh lines not understood; VocalTractLab's row line "way better". Routine 2: **closures do not
+close** (b −18 dB vs VTL −45; 0.14 cmH₂O behind /b/: the lip exit has no jet loss). **Iteration 2 now:** C3a lip exit
+loss → C3b sealed closures → C5 / C6 on the seal → C4b glottis jet law → C2 gesture time → scorecard fixes; audition.
+Whisper only ranks versions; the ear judges words. VocalTractLab split test (our control into its tube) waits for the
+user's OK to rebuild it (outside code).
