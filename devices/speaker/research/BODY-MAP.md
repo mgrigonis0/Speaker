@@ -104,7 +104,7 @@ measured here.
 
 ## 5b. Constraints on the whole
 - **Offline generator (user, 2026-11-05):** the device renders a recording from the lyrics and settings; it does not sing
-  live. There is **no real-time requirement**; render time is only waiting time, within a budget the user sets (pending).
+  live. There is **no real-time requirement**; render time: as long as needed (user, 2026-11-05).
   Finer control (per-sample closures), finer grids and a 3D high-frequency layer are allowed when they earn their place.
 - Licence: VocalTractLab is GPL (read only, not a yardstick); MOCHA-TIMIT (D9) non-commercial: statistics only.
 
@@ -168,4 +168,4 @@ From `notes/plan-review-2026-11-03b.md` (user's guess confirmed), still true:
 
 ## 11. Open items
 Everything planned and never built, criteria never met, compromises and unverified sources, with status: `map/open-items.md`.
-Render time: the row line takes ~5.5 min for 7.1 s on 2 cores (2026-11-04); a budget per phrase is the user's decision.
+Render time: the row line takes ~5.5 min for 7.1 s on 2 cores (2026-11-04); no budget (user: as long as needed).

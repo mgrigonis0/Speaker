@@ -119,7 +119,7 @@ Remaining unread and why: `../notes/sources-read-2026-11-04.md` (paywalls, a boo
 ## F. Process
 - **USC 75 audio lags video ~67 ms** (M18): correct per file before any timing from it.
 - **Render time (was "real-time budget", 2026-11-05):** the device renders offline (user), so speed is waiting time only.
-  2026-11-04: the row line renders ~46× slower than its length (7.1 s audio in ~5.5 min, 2 cores, numba). Budget per
-  phrase: user decision (PLAN §2).
+  2026-11-04: the row line renders ~46× slower than its length (7.1 s audio in ~5.5 min, 2 cores, numba). No budget (user,
+  2026-11-05: as long as needed).
 - Data wiped between sessions (fetch each session); background jobs die at turn end; numba bakes globals.
 - 2 CPU cores: renders ~5.5 min, gate ~10 min.

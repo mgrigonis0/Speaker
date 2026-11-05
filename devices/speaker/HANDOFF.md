@@ -35,7 +35,7 @@ as an offline Python / numba prototype (`prototype/`); the C++ port and the Max 
 
 ## Structure
 - `prototype/README.md`: every file by role (body, measures, references, diagnostics, legacy).
-- `research/PLAN.md` vision, iteration plan (components C1-C9, fixed scorecard), run rule · `research/DATA.md` data sets D1-D12 and needs · `research/RUNS.md` run
+- `research/PLAN.md` vision, iteration plan (components C1-C8, fixed scorecard), run rule · `research/DATA.md` data sets D1-D12 and needs · `research/RUNS.md` run
   log · `research/BODY-MAP.md` + `research/map/` the body (nodes, parameter register with every `SPEAKER_*` switch,
   open items, listening log) · `research/notes/` history with `INDEX.md`.
 - Render: `singer.sing(None, art=score.build(lyrics.parse(text, notes), singer.CPS))`; judges in `prototype/judge*.py`.
@@ -47,7 +47,7 @@ as an offline Python / numba prototype (`prototype/`); the C++ port and the Max 
 - Gesture timing from tissue data (rtMRI, singers' holds); stop releases found in the audio, not labels.
 - Jet source "option B" (statistical, scaled by the body's jet speed) as a declared stand-in until the published law.
 - Velum as a vibrating membrane (Dang 2016) — needs static support when raised.
-- Offline generator: render time is a budget, not a limit (allows per-sample closures, finer grids, a 3D layer).
+- Offline generator, render time as long as needed (user): per-sample closures, finer grids, a 3D layer are allowed.
 
 ## Rejected approaches (do not re-propose)
 - Neural or sampled singing; WORLD resynthesis; output EQ / low-pass to hide artefacts.
@@ -63,8 +63,9 @@ as an offline Python / numba prototype (`prototype/`); the C++ port and the Max 
 - USC rtMRI audio lags its video ~67 ms; MOCHA (jaw data) is non-commercial: statistics only.
 
 ## Next step
-Approve `research/PLAN.md` (user); set the render-time budget per phrase and the device v1 route. Then **iteration 0**:
+`research/PLAN.md` is approved (user, 2026-11-05 12:15); render time as long as needed; the device is deferred (it will
+start from the C++ engine) — **build the engine**. Next: **iteration 0**:
 the fixed scorecard on today's body (row line + two fresh lines), one audition. Then **iteration 1**: one planned
 change per component (C1 lyrics front end, C3 closures per sample, C4 published jet law, C5 voice through the walls,
-C6 velum held, C2 jaw, C9 device v1), each logged in `research/RUNS.md` with its prediction; misses go to iteration 2,
+C6 velum held, C2 jaw), each logged in `research/RUNS.md` with its prediction; misses go to iteration 2,
 not into fix loops; scorecard + audition at the end.
