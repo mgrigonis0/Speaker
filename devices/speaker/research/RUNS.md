@@ -202,3 +202,20 @@ Template:
   off, iteration 2 with the seal.
 - Command / tool: `SPEAKER_WALLRAD=1 python3 scorecard.py i1c5` (on top of R8, now default)
 - Result (after): …
+
+## R10 — 2026-11-05 — C6: the raised velum is held by the pharyngeal wall during stop holds
+- Iteration / component: I1 / C6 (velum + nose) · Body parts: velum (10); coupling: oral pressure → velum → nose
+- Kind: modelling (+ a new probe, M21)
+- Data: 11-04 finding (plan-consonant-releases S2): Dang 2016's drum-head (published for vowel pressures) has no static
+  support, so behind a closure it bulged 2-14 cm³ and vented the oral pressure into the nose. Anatomy: a raised velum
+  lies against the posterior pharyngeal wall (velopharyngeal closure), so it cannot move further toward the nose.
+- Design (one change): during oral stop holds (score [t_on, t_off], port closed) the membrane's displacement toward the
+  nose is held at 0 (contact, inelastic); toward the mouth it stays free. Outside stop holds nothing changes (vowel
+  vibration stays two-sided). No new number. `SPEAKER_VELSUP=1`.
+- Probe (new, `m21_velum_hold.py`): per stop hold, the median pressure on the oral and nasal side of the membrane.
+- Prediction (before): today nasal / oral pressure in holds 0.2-0.9 (venting); with the support < 0.05, and the oral
+  pressure in holds up by ≥ 0.5 cmH₂O; m / n measures unchanged (support off outside stop holds); edges ±2, words ±0.1.
+  Course change if: m / n change or edges rise > 3 → keep off.
+- Command / tool: `python3 m21_velum_hold.py r10_off row`, `SPEAKER_VELSUP=1 python3 m21_velum_hold.py r10_on row`,
+  then `SPEAKER_VELSUP=1 python3 scorecard.py i1c6` on top of the kept changes
+- Result (after): …

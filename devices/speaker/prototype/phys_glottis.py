@@ -1072,7 +1072,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                        P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
                        dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1), dx_end=np.zeros(1),
                        dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0, wradm=np.zeros(1),
-                       mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), jetc=np.zeros(2),
+                       mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), memsup=0.0, jetc=np.zeros(2),
                        gap0=np.zeros(1), gap1=np.zeros(1), ctst=np.zeros(1), dbg=np.zeros((1, 1)),
                        rt0=np.zeros(1), rrate=np.zeros(1), rcap=np.zeros(1), hfx=np.zeros(1),
                        A_sub=np.zeros((1, 1)), M_sub=np.zeros((1, 1)), tshut=0.0):
@@ -1513,6 +1513,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             dPm = P[ma] - P[mb] - memst[nm + k] / mC
             memst[k] = (memst[k] * (mL / dt - mR / 2.0) + dPm) / (mL / dt + mR / 2.0)
             memst[nm + k] += dt * memst[k]
+            if memsup > 0.0 and memst[nm + k] > 0.0:
+                # C6 (R10): a raised velum is pressed on the posterior pharyngeal wall: it cannot move further toward the
+                # nose (contact, inelastic); toward the mouth it is free. memsup = 1 while the port is closed.
+                memst[nm + k] = 0.0
+                if memst[k] > 0.0: memst[k] = 0.0
         if nm > 0 and memrec.shape[0] == n:                  # optional record: pressure each side of membrane 0 (validation)
             memrec[t, 0] = P[int(mem[0, 0])]; memrec[t, 1] = P[int(mem[0, 1])]
         # folds: Titze 2002 forces from the current sub/supraglottal pressures, RK4 over one step

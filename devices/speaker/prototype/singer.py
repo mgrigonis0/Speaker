@@ -352,6 +352,7 @@ def _floor(a):
 # the two layers move together (their coupling Km0, Rm0 was fitted by the authors and not given in mechanical form), i.e. one mass
 # 5.894 g on springs 2 Km and dampers 2 Rm; in volume-velocity form L = M / A^2, R = R_m / A^2, C = A^2 / K. NOT used: the authors'
 # fitted electrical Table III (its La is printed 10x off m/A, its Ca0 exponent contradicts the text). Male only (no sex scaling yet).
+VEL_SUP = os.environ.get('SPEAKER_VELSUP', '0') == '1'   # C6 (R10): raised velum supported by the pharyngeal wall (one-sided)
 VEL_MEM = os.environ.get('SPEAKER_VEL', '1') == '1'   # 2026-11-04: default ON (user: include everything); SPEAKER_VEL=0 = off; the gate's worker processes read the environment
 MEM_REC = None    # diagnostics: a list -> one (CH, 2) array per chunk of the pressure on each side of the membrane
 VEL_A, VEL_M, VEL_K, VEL_R = 8.77, 5.894, 2 * 2.38e4, 2 * 61.96
@@ -599,10 +600,15 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             idx[b0:] = k
         traj = np.array([tract_areas[k] for k in idx])                     # (nchunk, nsec) stepped
         traj = np.stack([smooth_steps(traj[:, j], VOWEL_TRANS * CPS) for j in range(traj.shape[1])], 1)
-        vp_c = np.zeros(nchunk); pb = -1
+        vp_c = np.zeros(nchunk); pb = -1; hold_c = np.zeros(nchunk, bool)
         if art is not None:                    # Stage B: the articulator's tract and velum trajectories
             na = len(art['areas']); ix = np.minimum(np.arange(nchunk), na - 1)
             traj = _floor(np.asarray(art['areas'])[ix]); vp_c = np.asarray(art['vp'])[ix]
+            # C6 (R10): chunks inside an oral stop hold (the velum is pressed on the pharyngeal wall by the oral pressure)
+            tc_ = (np.arange(nchunk) + 0.5) / CPS
+            hold_c = np.zeros(nchunk, bool)
+            for e_ in art['events']:
+                if e_[0] == 'stop': hold_c |= (tc_ >= e_[2]) & (tc_ <= e_[3])
             if TRUE_AREA:
                 import score as _SC
                 artf = _SC.build(art['_sylls'], CPS * TSUB, n_grid=art['n_grid'], P0=art.get('_P0', P0))
@@ -806,7 +812,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)), **tkw,
-                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, wradm=WRADM, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=JETC, **ct, **({} if HFX is None else dict(hfx=HFX)), **({} if DBG is None else dict(dbg=_dbg)))
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, wradm=WRADM, mem=MEM, memst=MEMST, memrec=MEMREC, memsup=(1.0 if (VEL_SUP and vp_c[i] < A_CLOSED and hold_c[i]) else 0.0), jetc=JETC, **ct, **({} if HFX is None else dict(hfx=HFX)), **({} if DBG is None else dict(dbg=_dbg)))
         if DBG is not None:
             DBG.append(_dbg)
         if MEM_REC is not None and VEL_MEM:
