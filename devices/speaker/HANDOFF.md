@@ -133,9 +133,23 @@ an eye check of the large-movement tokens; then K0.5 / K0.7 (3D volumes already 
 atha r1 → `/home/claude/data/usc75_3d`, re-fetch with `remotezip` from figshare 26420580 if wiped; teeth are dark like air).
 **M19 (`research/m19-mocha-jaw-2026-11-05.md`):** jaw from EMA (MOCHA msak0, one man; user upload, non-commercial
 licence): jaw share of closures 10-30 %, vowel / consonant jaw positions; tip into closure 50 ms vs M11 96 ms (open).
-**Proposed next (user to decide):** the release chain with data in hand — seal on, one published jet law (Birkholz 2014 /
-Stevens 1998, 3 declared calibrations), velum held, glottal timing (Hoole & Bombien), expansion (Rothenberg) — judged on
-words, release spikes, spectrograms, then the user's ears. Jaw (K1.1) after it.
+**NEXT STEP — APPROVED (user "go", 2026-11-05 02:46): the release chain, with data in hand** (Stage K re-ordered: K1.2
+seal, K3.8 published jet law, K1.3 velum held, K1.6 glottal timing, K2.7 expansion first; jaw K1.1 after; K4 decision
+after). Judged on: Whisper words (K-a ≥ 0.8 × singers, both lines), release spikes / shape / level (K-b, K-c), voiced
+share (K-d), fricatives (K-e), VOT (K-f), gate (K-j), render time (K-k); spectrograms vs singers; then the user listens
+against `renders/judge_harness_kin2.mp3`.
+**Known blocker, read before building** (`research/plan-consonant-releases-2026-11-04.md` Results + Test 1, M14, M15):
+on 11-04 the seal + 500 Hz jet + per-sample release (rs1) made releases **+11..+44 dB re vowel** (singers −13..−6),
+share .73-1.0, and the 1D front cavity rings at 14-18 kHz (20-35 dB over singers, seal or not; wider sqrt(f) losses: no
+effect). Re-running parts 1-2 as before will fail the same way.
+**So the first sub-step (measurement, no model change):** the cheapest discriminating case — a minimal tube (straight
+tract, one constriction near the lips, cavity at lung pressure, opening at Massey's 100 cm²/s) through `phys_tract` /
+`simulate_bcm_chunk`, radiated level vs (a) the analytic quasi-steady estimate (U = A(t) √(2P/ρ), p ∝ ρ dU/dt / 4πr) and
+(b) Massey 1994 "15-20 dB below the vowel". Is the +20-30 dB in the release physics we model, in the 1D grid's ring, in
+the radiation, or in the singer's control (opening rate / jump)? Then build the parts in the order the answer gives.
+Rules: two-patch limit per part; ≤ 3 hand-picked numbers per group; map in the same commit.
+**Data in this container (2026-11-05):** `/home/claude/data/{usc75,usc75_3d,mocha}`; reference sets from
+`tools/fetch_phase_data.sh` + `tools/fetch_nus_all_wavs.py` were being fetched (re-run in a new container).
 Data note: per-man M18 results cache in `/home/claude/data/m18_out` (wiped with the container; rerun takes ~20 min).
 **Superseded (11-04):** K0 continues — edge-based rtMRI measures with a zoomed QA sheet (re-fetch
 `/home/claude/data/usc75/video.zip` from figshare file 26416990 and unzip the 35 men's vcv / bvt / postures; registration is in

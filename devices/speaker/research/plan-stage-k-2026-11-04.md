@@ -115,6 +115,9 @@ gate, measure, map, commit.
   line measures invalid → edge-based pass next session.
 - K0.2-K0.4 second pass (M18, `m18-rtmri-edges-2026-11-05.md`): M17 invalid; edge measures valid on sub004, fail across
   men; Routine 2 recommends EMA for the jaw, Rothenberg for expansion, rtMRI only for a velum bound — **awaiting user**.
+- **Order changed (user "go", 2026-11-05 02:46):** release chain first with data in hand (K1.2 seal, K3.8 jet law,
+  K1.3 velum held, K1.6 glottal timing, K2.7 expansion), then jaw K1.1, then K4; first sub-step a minimal-tube check of
+  the sealed release level (11-04 blocker: +11..+44 dB re vowel; see HANDOFF).
 - K0.2 jaw from EMA (M19, `m19-mocha-jaw-2026-11-05.md`, MOCHA msak0 uploaded by the user): done for one man.
 
 ## Decisions for the user
