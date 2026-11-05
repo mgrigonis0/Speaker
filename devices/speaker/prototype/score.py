@@ -38,6 +38,7 @@ GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t
 REL_FAST = os.environ.get('SPEAKER_REL', '1') == '1'
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
 VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
+LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'   # R7: the first onset before the first vowel (0 = iteration 0's timing)
 # M11 (2026-11-04): consonant gesture times MEASURED on rtMRI (USC 75-speaker, 3 men, all VCV lists, surface of tongue /
 # lips at fixed columns): movements into a full constriction take 96 ms 10-90 % [48-447] (closing), 120 ms [48-312]
 # (opening), peak speed 23 / 19 cm/s. A minimum-jerk path covers 10-90 % in 0.507 of its time, so the whole gesture is
@@ -138,7 +139,7 @@ def timeline(sylls, P0=5.7):
         # R7 (2026-11-05): the first syllable's onset comes BEFORE its vowel, as every other onset ends on its note change
         # (R3: syllable periods run vowel onset -> vowel onset); the first note is longer by that lead (it used to start
         # the onset at t_voice inside the note: "She" overlapped "sells", the first vowel had no time)
-        lead = (tc + sum(durs)) if (k_ == 0 and onset) else 0.0
+        lead = (tc + sum(durs)) if (k_ == 0 and onset and LEAD) else 0.0
         t += lead
         for p, dd in zip(onset, durs):
             ev.append((kind(p)[0], p, tc, tc + dd)); tc += dd

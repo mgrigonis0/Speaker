@@ -30,14 +30,20 @@ def phone_recs(wav, meta):
     """R2 (2026-11-05): our consonant token = the score's consonant interval [t_on, t_off] (the hold: what a labeller marks);
     /r/ (no hold) keeps spectro_compare's half-transition window. Vowels as in spectro_compare.ours_seq."""
     import spectro_compare as SPC, m4_consonant_reference as M4, score as SC
-    seq0, ts = SPC.ours_seq(meta)
-    vow = [s for s in seq0 if s[2] == 'aa']
     cons = []
     for k, ph, a, b, p in meta['events']:
         if b - a > 1e-6:
             cons.append((a, b, p.lower()))
         else:
             tin, tout = SC.trans(p); cons.append((a - 0.5 * tin, b + 0.5 * tout, p.lower()))
+    # R7b (2026-11-05): vowels = the gaps between consonant tokens (>= 40 ms), up to the line end. spectro_compare's
+    # note-based vowel windows run backwards on 0.35 s notes (C1) and took the lead-in silence as the first vowel.
+    cons.sort(); end = float(np.sum([d for m, d in meta['notes']]))
+    edges_ = [(0.0, 0.0)] + [(a, b) for a, b, q in cons] + [(end, end)]
+    vow = []; reach = 0.0
+    for (a0, b0), (a1, b1) in zip(edges_[:-1], edges_[1:]):
+        reach = max(reach, b0)
+        if a1 - reach >= 0.04 and reach > 0.0: vow.append((reach, a1, 'aa'))
     sr, x = M4.read_wav(wav)
     recs, _ = M4.measure_array(x, sr, sorted(cons + vow), 'ours', 'sung', check_align=False)
     return recs

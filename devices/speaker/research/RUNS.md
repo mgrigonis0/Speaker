@@ -44,7 +44,7 @@ Template:
   inside or near the singers'; levels of stops and fricatives fall by several dB (less vowel in the window). The
   /s/ and /g/ outliers stay outliers if they are real (body), shrink if they were window artefacts.
 - Command / tool: `python3 scorecard.py i0 --rephone` (recompute from the saved wavs, no render)
-- Result (after): durations now 0.02-0.18 s (mostly inside the singers'), as predicted; inside-IQR 25 / 72, 27 / 63, 24 / 63.
+- Result (after) [**/s/ and /g/ outliers withdrawn by R7b: vowel-reference artefact**]: durations now 0.02-0.18 s (mostly inside the singers'), as predicted; inside-IQR 25 / 72, 27 / 63, 24 / 63.
   The outliers are real (body), not window artefacts: **/s/ of "sells" +24 dB re vowel** (singers −16..−10: ~35 dB too
   loud), **/g/ of "moon" +24 dB** (−17..−11), **m / n +1..+3 dB and 10-20 dB too bright above 2 kHz**, /l/ of "gently"
   −37 dB (closed: a stop, not a lateral), /w/ −17 dB, /t/ voiced 0.88-0.96 (singers 0.24-0.75), /dh/ /t/ centroids low
@@ -139,4 +139,24 @@ Template:
   change little (its first onset already fit: ±0.1, ±2 edges). Course change if: the /s/ stays > 0 dB → it is the jet law
   (C4), not the timing.
 - Command / tool: `python3 scorecard.py i1c1b` (all three lines)
-- Result (after): …
+- Result (after): **kept.** Fresh lines are heard for the first time: sells words **0.00 → 0.17** ("She's a great run for
+  you!"), moon **0.00 → 0.25** ("Give me one long bottle of lye"); moon edges over p90 **8 → 3** / 28, sells 7 → 8 / 22.
+  Row line: words 0.33 → 0.22 ("For all your broken sins, keep all the steam."; prediction ±0.1: just outside), edges
+  9 → 10 / 26, worst cents 52 → 47. Pitch: sells' 3rd note ("sweet") 127 cents off (i0 59): short notes, iteration 2.
+  **The /s/ and /g/ predictions were wrong for a different reason: the R2 outliers were not in the body** (R7b): measured
+  with the right vowel reference, iteration 0's /s/ was −18 dB, /sh/ −10.5 (singers −16..−10 / −11..−8), and with R7
+  /s/ −16.1, /sh/ −10.3 (inside), /g/ −29.7 (singers −17..−11: too weak, not too loud).
+- Updates: `score.py` (lead; `SPEAKER_LEAD=0` reproduces iteration 0), `renders/scorecard_i1c1b.json`, `sc_i1c1b_*.mp3`.
+
+## R7b — 2026-11-05 — scorecard vowel reference (measurement fix)
+- Iteration / component: I1 / scorecard · Body parts: none · Kind: measurement
+- Found while reading R7: the scorecard took its vowels from `spectro_compare.ours_seq`, whose note-based windows (a) take
+  the silence before a line's first onset as the first vowel and (b) run backwards on 0.35 s notes (transition-padded
+  consonant windows overlap), so tokens lost their vowel reference or were measured against silence ("+24..+29 dB re
+  vowel"). Fix: vowels = the gaps (≥ 40 ms) between the consonant tokens (holds, R2), to the line end.
+- Prediction: R2's /s/ and /g/ outliers fall to ordinary levels if they were the window; body unchanged.
+- Result: they were the window (numbers in R7). Re-scored from the saved wavs: iteration 0 (with its own timing:
+  `SC_FRESH=i0 SPEAKER_LEAD=0`) phones inside IQR 30 / 90, 24 / 54, 25 / 63; R7 27 / 90, 25 / 63, 27 / 72.
+  **R2's statements "/s/ +24 dB" and "/g/ +24 dB" are withdrawn**; the other R2 facts (nasals bright, /l/ closed,
+  /t/ voiced) still stand (measured on interior tokens). C4 loses its "/s/ too loud" motivation: its target stays the
+  noise after releases.
