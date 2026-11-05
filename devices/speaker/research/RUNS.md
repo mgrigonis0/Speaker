@@ -371,6 +371,15 @@ Template:
   is not already ~0: the tract has no steady viscous resistance that grows as a slit closes — only the √f boundary
   layer and a lagged, clamped circular Poiseuille term (8πμ dx / A²); the folds use the slit law (12 μ l w² / A³,
   Ishizaka & Flanagan 1972), which at 1e-4 cm² is ~10⁴ × the circular one.
+  **[Corrected after R17: wrong reading.]** The chunk record shows no narrow section at 0.2196 s (smallest tract area
+  0.3 cm², cells 0-3); the voice starts at 0.278 s. The spike is **15 samples into chunk 22**, in the breath lead-in
+  (R7), with the seal mode on.
+  **[Second correction: there is no instability.]** The rendered moon wav is finite, its lead-in is quiet (max 0.003 vs
+  0.8 in the sung part, as in every other render). M24's threshold (30 × the median, with the silent lead-in in the
+  median) fires on the ordinary voice onset. R15's "+186 dB" and pitch NaN are the scorecard's line-end vowel reference
+  (the final /t/ measured against near-silence; already +32 dB in R12) — a scorecard fault, not the body. **R16's
+  finding is void; M24 is not a valid probe as written.** What R15 established stands: seal holds, closures deep,
+  edges 18 / 10 / 18, hold windows loud above 2 kHz with no air leaving, voicing stops in sealed closures.
 
 ## R17 — 2026-11-05 — I2 / C3c: slit (Poiseuille) resistance in narrow tract sections
 - Iteration / component: I2 / C3 · Body parts: closures (09), tract acoustics (06) · Kind: modelling
