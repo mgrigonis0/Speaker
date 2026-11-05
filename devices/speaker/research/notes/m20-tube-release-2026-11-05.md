@@ -1,7 +1,8 @@
 # M20 — bench test of the tract at a stop release, and where the clicks come from (2026-11-05)
 
 Measurement only; nothing in the body changed (one solver option was tried and reverted, below). Tools:
-`prototype/m20_tube_release.py` (bench) → `renders/m20_tube_release.json`, wavs `renders/m20_*.wav`;
+`prototype/m20_tube_release.py` (bench) → `renders/m20_tube_release.json` (the bench wavs are local only: `*.wav` is
+git-ignored; re-render with the script);
 `prototype/m15_dbg_render.py` (per-sample record of the real singer, "your boat gent-ly", default and `SPEAKER_VEL=0`).
 
 ## 1. Bench: same solver, plain tract
