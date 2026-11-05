@@ -345,4 +345,14 @@ Template:
   8 (releases at the bench's level); /t/ /k/ centroid stays 2.7-3.9 kHz (release noise). Course change if: edges
   ≥ 13 on the row line (no better than R6 / R14) → the release itself is the fault; one probe on a release, not a patch.
 - Command / tool: `SPEAKER_TRUE=1 SPEAKER_VELSUP=1 python3 m23_hold_flows.py row` and `… scorecard.py i2c3b`
-- Result (after): …
+- Result (after): **miss; the hypothesis is wrong; off.** The seal holds (M23 out-flow in holds b 7, t 6, d −1 / −24
+  cm³/s; membrane 0; n m unchanged) and closures are deep (b min −12 → −38.8, d −19 → −52.4 dB; VTL −45 / −53), but:
+  edges over p90 **18 / 26, 10 / 22, 18 / 28** (R6 17; course rule ≥ 13 → the release is the fault); the hold windows
+  are loud above 2 kHz (t hf +12, d +0.7, b −4 dB re vowel; singers −39..−18) **with no air leaving** → not a leak:
+  sound made inside the sealed tube (the jet source on the 1e-4 contact cell, or numerical); **voicing stops in every
+  sealed closure** (b d g voiced 0.9-1.0 → 0.0; singers 0.5-0.9: predicted in R6, needs the wall voice C5); **the moon
+  line is unstable at its last /t/ ("night", 3.36-3.48 s): level +186 dB, pitch NaN, words 0.** Velum ruled out as R6's
+  cause (support on, fault unchanged).
+- Next (one probe, no patch): M24 — the first sample where the moon line leaves the physical range, and the state there
+  (which cell, its area, the jet source, the flow).
+
