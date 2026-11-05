@@ -51,3 +51,28 @@ Template:
   (no noise). Iteration 0 baseline = these numbers (`renders/scorecard_i0.json`).
 - Updates: `prototype/scorecard.py` (phone window = hold); iteration-1 list (PLAN §5) unchanged; new facts for C4 (/s/),
   C3 (/g/ release), C6 (nasal brightness), C2 / C3 (/l/ closed).
+
+## R3 — 2026-11-05 — singers' syllable timing (data for C1)
+- Iteration / component: I1 / C1 (lyrics → default score) · Body parts: control (map 01)
+- Kind: measurement (real singers)
+- Data: D1 (NUS-48E, the 6 men's sung files, hand phone labels, label clock fix M4)
+- Prediction (before): sung syllable period (vowel onset to next vowel onset inside a phrase, no pause > 0.25 s between)
+  median 0.30-0.50 s (pop songs, 1-2 syllables per beat at ~70-140 bpm); phrase-final syllables longer (≥ 1.5 ×).
+  Course change if: the spread is so wide (IQR > 2 × median) that one default duration is meaningless → use per-position values.
+- Command / tool: inline script: NUS men's `*_sing_*.txt`, phrases split at sil / sp ≥ 0.25 s, vowel onsets (×1.0023 label
+  clock, M4)
+- Result (after): syllable period median **0.347 s** [IQR 0.254-0.468], n 4071 — inside the prediction; phrase-final
+  syllable (last vowel onset → phrase end) median **0.69 s** [0.43-1.38], n 733 (2.0 ×). IQR < 2 × median: one default
+  holds. → C1 defaults: 0.347 s per syllable, 0.69 s for the last (measured, D1).
+
+## R4 — 2026-11-05 — C1: default score from text alone
+- Iteration / component: I1 / C1 · Body parts: control (01)
+- Kind: modelling of the control layer (no physics change)
+- Data: D1 (R3 timing); CMU dict (pronunciation, already in use)
+- Prediction (before): `lyrics.default_notes(text)` gives one note per dictionary syllable at MIDI 50, 0.347 s each and
+  0.69 s for the last; the three scorecard lines parse with no hand edits. Sound: fresh lines get shorter syllables than
+  iteration 0's 0.45 s (−23 %) and a long final one; word scores stay ~0 (timing alone does not make the consonants
+  heard; course change if they fall further it is the shorter vowels).
+- Command / tool: `lyrics.py` (new function), `scorecard.py` fresh lines use it from iteration 1 on
+- Result (after): `lyrics.default_notes` / `parse_text` built; the three lines parse with no hand edits (6, 8, 10 syllables)
+  — the check passes. Sound effect measured at the iteration-1 scorecard (with the other changes).

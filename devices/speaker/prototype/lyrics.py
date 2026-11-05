@@ -91,6 +91,24 @@ def parse(text, notes):
     return [(m, d, list(o), list(n), list(c)) for (m, d), (o, n, c) in zip(notes, syl)]
 
 
+# C1 (iteration 1, 2026-11-05): a score from the text alone, until notes and rhythm are an input. MEASURED on the NUS-48E
+# men's sung phrases (R3, research/RUNS.md): syllable period median 0.347 s (IQR 0.254-0.468, n 4071), the phrase's last
+# syllable 0.69 s (0.43-1.38, n 733). Pitch: one comfortable note (MIDI 50, D3: inside the men's VocalSet row range).
+SYL_S, FINAL_S, DEFAULT_MIDI = 0.347, 0.69, 50
+
+
+def default_notes(text, midi=DEFAULT_MIDI):
+    """one note per dictionary syllable: the singers' median period, the last syllable phrase-final"""
+    toks = re.findall(r"[^\s\[]+\[[^\]]*\]|[^\s]+", re.sub(r'[,.;:!?"]', ' ', text))
+    n = sum(len(syllabify(pron(t))) for t in toks)
+    return [(midi, SYL_S)] * (n - 1) + [(midi, FINAL_S)]
+
+
+def parse_text(text, midi=DEFAULT_MIDI):
+    """C1: lyrics alone -> syllables with the default score"""
+    return parse(text, default_notes(text, midi))
+
+
 TEST_TEXT = "Ah, the moon's ga-zing o-ver the ho-ri-zon[HH AH1 R AY1 Z AH0 N]"
 TEST_NOTES = [(49, 0.55), (52, 0.40), (56, 0.55), (56, 0.40), (54, 0.45), (52, 0.40), (51, 0.45), (52, 0.40),
               (54, 0.45), (52, 0.45), (49, 1.40)]

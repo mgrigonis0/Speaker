@@ -1,8 +1,7 @@
 """The fixed scorecard (PLAN §5, 2026-11-05): the same three lines, the same measures, every iteration.
 
-Lines: the row line (VocalSet tempo, `judge.ROW_NOTES`) and two lines typed fresh, sung at one pitch with one syllable per
-0.45 s until C1 (the lyrics front end) gives them singers' syllable timing (iteration-0 default, declared; same for every
-iteration until C1 changes it, and then the change is logged).
+Lines: the row line (VocalSet tempo, `judge.ROW_NOTES`) and two lines typed fresh: iteration 0 sang them at 0.45 s per
+syllable (SC_FRESH=i0 reproduces it); from iteration 1 they use `lyrics.default_notes` (C1: singers' syllable timing).
 Measures (all existing tools, same code as on real singers):
   words     Whisper small.en, share of the line's words heard in order (`judge_words.recall`); singers' row line = 1.00
   edges     consonant boundaries above the NUS men's p90 for steepness or 1-ms spikes (`m16_edges`)
@@ -17,10 +16,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 REN = os.path.join(HERE, '..', 'renders')
 import judge
 
+import lyrics as _LY
+# iteration 0 sang the fresh lines at 0.45 s per syllable; from iteration 1 (C1, R4) they take lyrics.default_notes
+FRESH_DEFAULT = os.environ.get('SC_FRESH', 'c1')
 LINES = {
     'row': (judge.ROW_TEXT, judge.ROW_NOTES),
-    'sells': ('She sells sweet wine to you', [(50, 0.45)] * 6),
-    'moon': ('Give me the moon and the cold night', [(50, 0.45)] * 8),
+    'sells': ('She sells sweet wine to you', [(50, 0.45)] * 6 if FRESH_DEFAULT == 'i0' else _LY.default_notes('She sells sweet wine to you')),
+    'moon': ('Give me the moon and the cold night', [(50, 0.45)] * 8 if FRESH_DEFAULT == 'i0' else _LY.default_notes('Give me the moon and the cold night')),
 }
 
 
