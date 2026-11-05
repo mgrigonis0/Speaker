@@ -22,6 +22,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-04 night | stops3 (stop organs) | "not as harsh, but not near how real consonants sound" | stop organs kept |
 | 2026-11-04 | `judge_harness_kin2` | "improvement! they glide … no artifacts like there used to be" but "mostly all of the consonants have the clicks, like an unpleasant artifact" | → M12-M15 click work |
 | 2026-11-04 20:28 | `diag_kin2_lp12000` / `lp8000` | 12 kHz cut "removes a bit of the click, but just the very high end"; 8 kHz cut "softens the clicks, but doesnt remove them" | click mostly below 8 kHz; HF excess only sharpens it |
+| 2026-11-05 13:39 | iteration 1 (`sc_i1c1b_*`, after C1 / C3-miss; i0 heard before) | row line "almost unchanged from what I previously heard"; sells and moon "not understandable at all, have no idea what is being said" | Whisper's 0.17 / 0.25 on fresh lines are guesses, not heard words; the ear is the word measure; → layer split test (VocalTractLab: control vs physics) |
 
 ## Pending
 - No render has been heard with the seal (M14) — its numbers failed before listening.

@@ -219,3 +219,20 @@ Template:
 - Command / tool: `python3 m21_velum_hold.py r10_off row`, `SPEAKER_VELSUP=1 python3 m21_velum_hold.py r10_on row`,
   then `SPEAKER_VELSUP=1 python3 scorecard.py i1c6` on top of the kept changes
 - Result (after): …
+
+## R11 — 2026-11-05 — C2: the jaw — analysis before modelling (no render)
+- Iteration / component: I1 / C2 (articulators) · Body parts: jaw, tongue, lower lip (08)
+- Kind: research / analysis (decides whether the planned change can move the sound)
+- Data: M19 (MOCHA msak0 EMA: jaw share 10-30 % of a closure; coils in the skull frame, relative to the upper incisors);
+  our articulator model (`g_cons.target`, `score.build`)
+- Finding: our consonant and vowel targets are **absolute positions in the skull frame** (tongue tip / blade / body
+  points and lip opening against the fixed palate and teeth); the tube is computed from those positions only. A jaw
+  that carries the tongue and lower lip, with the targets unchanged (motor equivalence: real speakers reach the same
+  constriction whatever the jaw does), **changes no area at any moment** unless the jaw moves on its own clock. The
+  part of M19 that reaches the tube is the constriction's own movement in the skull frame: tip 10-90 % **50 ms** (EMA,
+  sentences) vs our **96 ms** (KIN_CLOSE, from rtMRI VCV M11). That is a disagreement between two data sets, not a
+  missing organ.
+- Decision: no jaw change in iteration 1 (it would be a re-parameterisation with no effect on the sound, i.e. effort
+  without a body mechanism the ear can test). Iteration 2 list: **gesture time 50 vs 96 ms** (read-speech EMA vs slow
+  rtMRI; sung timing unknown — measure on USC rtMRI's faster utterances or D8 before choosing), and the jaw only when a
+  part needs it on its own clock (vowel-to-vowel jaw opening for singing; /l/ low jaw with side channels, D8).
