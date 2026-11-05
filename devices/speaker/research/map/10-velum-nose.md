@@ -25,8 +25,8 @@
   pressure into the nose; not the spike's cause, but unphysical: needs the static support of a raised velum.
 - 2026-11-04 Stage K data: our membrane under 6 cmH₂O would bulge ~1 cm (no static support); real velums are held by
   levator tension and contact. Dang 2016 has an open copy (JAIST); Kuehn & Moon 1998 closure force paywalled. Substitute:
-  measure velum movement during closures in rtMRI (35 men) (`stage-k-data-2026-11-04.md`).
-- 2026-11-04 M17 (first pass, 34 men, `m17-rtmri-body-2026-11-04.md`): **[INVALID — M18, 2026-11-05: `m18-rtmri-edges-2026-11-05.md`]** the velum moves 0.2 mm median (p75 0.5) during stop holds — real velums do
+  measure velum movement during closures in rtMRI (35 men) (`../notes/stage-k-data-2026-11-04.md`).
+- 2026-11-04 M17 (first pass, 34 men, `../notes/m17-rtmri-body-2026-11-04.md`): **[INVALID — M18, 2026-11-05: `../notes/m18-rtmri-edges-2026-11-05.md`]** the velum moves 0.2 mm median (p75 0.5) during stop holds — real velums do
   not bulge under closure pressure; ours (free drum-head) would move ~10 mm → static support needed (K1.3).
 - 2026-11-05 M18: the velum's oral-surface edge sees nasal lowering (4.7 mm [2.4-6.1], 48 tokens; port 4.1 mm) — the
   M17 rigid patch could not (hits its ±6 px limit in every nasal). Stop holds in the 6 validated men: median 0.25-0.56 mm
@@ -42,7 +42,7 @@
 - Static support (contact with the pharyngeal wall, levator tension): data.
 - Second layer of Dang's model (above 1 kHz 5-15 dB small); N1.
 
-## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - Stage B(a)2 (11-02): nasal N1 326 / 342 / 359 Hz (target 250-300); Z1 m 630 (750-1250 indicative), n 1577 (pass).
 - B(a)3: Story's VCV demo port 0.1 cm² choked running voicing (250 cm³/s through 0.1 cm² needs ~5 cmH₂O) → Table I a_np
   (1.04 / 1.09 / 1.26 cm²), port 40 ms before closure to 40 ms after release.
@@ -56,7 +56,7 @@
   **Reading: the nose acts as a pressure relief at closures** — it softened releases while closures leaked; with a real seal the
   same relief becomes the 2-14 cm³ bulge (coupling to 09).
 
-## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+## Human — from `../notes/voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
 - Nasal murmur N1 250-300 Hz, second 750-1000 Hz; place in the zero: /m/ ~1000-1200, /n/ 1600-1900, /ŋ/ higher (Stevens via
   Taperte); nasalised vowels: pole ~250-450 Hz, weaker wider F1.
 

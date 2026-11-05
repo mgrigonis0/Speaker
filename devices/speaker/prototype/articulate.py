@@ -4,7 +4,7 @@ Input: a phrase as syllables, each (midi, seconds, onset phones, nucleus phones,
 Output, at the singer's control-chunk rate: tract areas on one phrase grid, velopharyngeal port area, an adduction
 factor (for /h/), and per-note vowel areas (for the singer's pitch / loudness planning).
 
-Rules (sources in research/engine-architecture.md, Stage B):
+Rules (sources in research/notes/engine-architecture.md, Stage B):
 - vowel substrate: q1, q2 (and larynx / lip length) per vowel from the fit to our MRI vowels (story_q.json),
   minimum-jerk transitions (Story 2005 eq. 14); vowel-to-vowel glides over VV_TRANS; diphthongs as two targets.
 - consonants superimposed on the substrate (Ohman / Story tier II) with Story's Table I / II constrictions; each

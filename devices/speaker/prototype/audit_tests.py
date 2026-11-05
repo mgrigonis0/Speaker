@@ -1,5 +1,5 @@
 """Anatomy audit: measure the tube engine's acoustics against published physiology.
-Results -> ../renders/audit_tests.json (used by research/anatomy-audit.md).
+Results -> ../renders/audit_tests.json (used by research/notes/anatomy-audit.md).
 
 A. Formant bandwidths of every fitted vowel (male 43 sections / female 36), the engine as it is, then with each
    loss source switched off in turn (glottis closed, lips lossless, no per-section fade), to attribute them.

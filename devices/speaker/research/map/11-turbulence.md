@@ -15,7 +15,7 @@
 | Wilde 1995 fricative amplitudes | strident −23 ± 5.6, non-strident −41 ± 4.7 | slice 1 | verified |
 | Birkholz 2014 | law above | `plan-consonant-releases` S1 | verified (fetch) |
 | VTL source constants | above | `/home/claude/ref/vtl` (GPL, read only) | verified (code read) |
-| Jongman 2000 fricative spectra (20 speakers, speech) | amplitudes, durations, moments, F2 onsets (`sources-read-2026-11-04.md` §1) | paper | read |
+| Jongman 2000 fricative spectra (20 speakers, speech) | amplitudes, durations, moments, F2 onsets (`../notes/sources-read-2026-11-04.md` §1) | paper | read |
 
 ## Our model
 - Jet source option B (user-approved): statistical noise scaled by the body's jet speed, ρv²(v/c) at obstacles, ρv²(v/c)²
@@ -32,7 +32,7 @@
 - 2026-11-04 Routine 2: VocalTractLab's noise method read; ours diverges in speed filter, √A, place colour, tapers.
 - 2026-11-04 code-literal audit: the jet noise is band-limited at the source to 200 Hz-10 kHz (Butterworth-2, the old
   Stevens band) — the 10-20 kHz release excess (M15) cannot come from the source; it is front-cavity ringing.
-- 2026-11-04 Jongman 2000 read (`sources-read-2026-11-04.md` §1): speech normalised amplitude s −11.0, ʃ −9.9, f −20.8, θ −21.9 dB; s 178 ms;
+- 2026-11-04 Jongman 2000 read (`../notes/sources-read-2026-11-04.md` §1): speech normalised amplitude s −11.0, ʃ −9.9, f −20.8, θ −21.9 dB; s 178 ms;
   s/z mean 6133 Hz (11 kHz low-pass). NUS sung men (M4) agree within 2 dB → M4 reference independently supported.
 
 ## Couplings
@@ -43,7 +43,7 @@
 - One published law for every jet including the glottis; recalibrate (declared) after the speed change; held-out check.
 - Above 5 kHz the noise spectrum also depends on 3D acoustics (06).
 
-## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - Stage B Job 1 (11-02): TEMPORARY source p_s = K N(t) U³ A^−2.5 (Stevens) above Re_c 1800, band 200 Hz-10 kHz, teeth obstacle
   if the jet leaves > 1.1 cm behind the lips; calibrated on Wilde 1995 (/ʃ/ −22.9, /θ/ −40.2; /f/ check −25.0: FAIL 16 dB loud —
   its jet leaves at the lips with no front cavity); /ʃ/ peak 2.06 kHz (low).
@@ -54,7 +54,7 @@
 - Aspiration (S2c): LeTalker model (Re on glottal width, Re_c 1200, 300-3000 Hz noise × (Re² − Re_c²)): harmonic-flicker
   coherence 1-4 kHz now VocalSet-like (0.48 → 0.0-0.14), but noise between harmonics stays ~8 dB too low.
 
-## Physics read so far (from `physics-hiss-burst-2026-11-03.md`)
+## Physics read so far (from `../notes/physics-hiss-burst-2026-11-03.md`)
 - At speech Mach numbers (0.06-0.2) the **dipole** at an obstacle dominates the free-jet quadrupole: power ∝ v⁶ vs v⁸
   (measured pressure exponent with an obstacle ≈ 2.5, Shadle); a duct-confined jet without obstacle: v⁶ below the duct's
   first higher mode, v⁸ above (Zhang et al. 2002), independent of Re 2 000-20 000.
@@ -69,7 +69,7 @@
 - Reading list asked of the user (PDFs, bot checks): Krane 2005, Sinder 1999, Narayanan & Alwan 2000, Stevens 1998 ch. 2-3.
 - Retraction: "/s/ keeps voicing (0.86)" was wrong (the voiced flag counted a faint residual at −42 dB).
 
-## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+## Human — from `../notes/voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
 - /s z/ peak ~4-8 kHz (studies differ), /ʃ ʒ/ ~2.5-4 kHz (near the vowel F3; rounding lowers it), /f v θ ð/ flat and weak,
   identified mainly by transitions. **Jongman, Wayland & Wong 2000 has an open PDF: core.ac.uk/download/213404718.pdf**
   (the map listed it as unreachable) — to read.

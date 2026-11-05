@@ -1,5 +1,8 @@
 # Speaker — the body map (living document; started 2026-11-04)
 
+**Where things live (2026-11-05):** vision and plan `PLAN.md` · data `DATA.md` · run log `RUNS.md` · this map + `map/` ·
+history `notes/INDEX.md`.
+
 **Rule (user, 2026-11-04 20:45 / 20:53):** "always keep a mental note of how the whole process works" … "every time something
 new gets added or you make a discovery when building something, the map gets populated". This file is the overview; the
 **knowledge lives in the node files `map/01..12`** (human physiology with sources, the data we hold, our model, a dated
@@ -93,62 +96,20 @@ measured here.
 | Frication (s, sh, f, th) | narrow opening (tongue / lips, teeth) + jet law + colour by place + > 5 kHz acoustics |
 | Nasal murmur | velum + nose |
 | /l/, /r/ | tongue shape (side channels for /l/), transitions |
-| Consonant edge softness | all of the above together (see `consonants-whole-view-2026-11-04.md`) |
+| Consonant edge softness | all of the above together (see `notes/consonants-whole-view-2026-11-04.md`) |
 
 ## 5. Nodes
 01 control · 02 ear · 03 breath · 04 folds · 05 lower tract · 06 acoustics · 07 walls · 08 articulators · 09 closures ·
 10 velum / nose · 11 turbulence · 12 measures · 13 listening log · parameter register — files in `map/`.
 
 ## 5b. Constraints on the whole
-- Real time in Max for Live on an Intel Mac (C++ port, Stage E): the 1D core at 176.4 kHz is the budget; full 3D is out;
-  any added layer must fit. The offline prototype is ~40x slower than real time (numba) — real cost not yet measured in C++.
-- Licence: VocalTractLab is GPL. **Not a yardstick any more (user 2026-11-04 22:53, after K0.1)**: read only to see how a
-  published method was implemented; every criterion comes from real singers and MRI.
+- **Offline generator (user, 2026-11-05):** the device renders a recording from the lyrics and settings; it does not sing
+  live. There is **no real-time requirement**; render time is only waiting time, within a budget the user sets (pending).
+  Finer control (per-sample closures), finer grids and a 3D high-frequency layer are allowed when they earn their place.
+- Licence: VocalTractLab is GPL (read only, not a yardstick); MOCHA-TIMIT (D9) non-commercial: statistics only.
 
-## 6. Change log of the map
-- 2026-11-04: created from the code and today's measurements (M14 seal, M15 ringing, rs3 velum, ear check).
-- 2026-11-04: knowledge layer added: 12 node files populated from all research notes since 2026-11-01 (anatomy audit,
-  S1-S2, Stage A / B, Phase M / G, slice 1, M4-M15, Routines), with data sources, status and discoveries.
-- 2026-11-04 (gap audit): listening log, parameter register (+ switches), data availability corrected.
-- 2026-11-04 (full pass): engine-architecture read in full (S1-S2z, Stage A / B) and every remaining note; ~70 findings added to
-  nodes; physics of hiss and burst; goal / acceptance (§7), shared functions (§8), recurring lessons (§9); couplings tagged
-  measured / published / reasoned (§3); register extended to module internals and **all 67 checked values match the code**;
-  hxoff / hxseal identified (deterministic renders).
-- 2026-11-04 (completion pass, user: "not completely - you talked about a long review"): read in full what the first pass had
-  skimmed — `voice-research.md` (human layer added to 7 nodes; precedents and ceilings §10), `performance-dynamics.md`, the
-  Skipped / Compromised / Unverified sections of every audit, `audit-2026-11-01`, plan reviews, model-first plan, plan-G and slice-1
-  steps, M5, control measurements, G-a diagnosis → new `map/open-items.md` (everything planned / unmet / compromised / unverified,
-  with status); real-time budget alarm (~50× cost growth); register extended (audit hand-picked numbers, nose geometry); Jongman
-  2000 found open.
-- 2026-11-04 (what was left): **every numeric literal** in the 21 shipping modules read and classified (1 201; `map/code-literals.md`,
-  rerun `prototype/code_literals.py`) — ~25 hand-picked numbers on the sound path added (per-note breath arch, perimeter slit,
-  posterior gap, jet noise band 200 Hz-10 kHz, a duplicate 3.2 cm literal). **Six primary sources read first-hand**
-  (`sources-read-2026-11-04.md`): Jongman 2000 confirms M4 within 2 dB; Birkholz 2013's stop gestures (τ 15 ms → 92 ms) match
-  our rtMRI 96 ms; Birkholz & Zhang 2025 radiate the voice bar with no tissue attenuation (shape fitted, level untested);
-  Monson 2014 puts the 16 kHz octave ~−28 dB; Story & Vorperian 2018 give the female-body recipe; **Risse 2025 is ~600× slower
-  than real time — the map's "100× faster" precedent was a 2026 talk, corrected.** The rest are paywalled / books (listed).
-- 2026-11-04 (Stage K data, user: "don't make compromises … find a substitute"): every consonant-body gap checked
-  (`stage-k-data-2026-11-04.md`). USC 75 has **3D volumes** (35 men, 1.25 mm, held consonants incl. /l/, clench, yawn) besides
-  the 2D video (all 75 downloaded): jaw, /l/, contexts, expansion and velum movement become measurable. Asked of the user:
-  Westbury 1983, Kuehn & Moon 1998, Löfqvist & Yoshioka 1980 PDFs; any singing rtMRI.
-- 2026-11-04 (paywalls substituted): Rothenberg 1968 for cavity expansion (our passive compliance ~1.0 ml/cmH₂O is in the
-  measured range; active 6-10 ml missing); Ridouane et al. + Hoole & Bombien 2014 for glottal timing (our /st/ rule is wrong);
-  Traser 2014 for the supine bias; velum closure force has no open substitute → rtMRI measurement.
-- 2026-11-04: **Stage K plan drafted** (`plan-stage-k-2026-11-04.md`): K0 measure (VocalTractLab edges first, jaw, expansion,
-  velum, /l/ 3D, contexts, front cavity 3D) → K1 shape → K2 air → K3 sources → K4 > 5 kHz decision; criteria K-a…K-k.
-- 2026-11-05 (stale-entry pass at the start of K0 continued): word judge 11-04 (ours 0.33) in 12 / 13; VocalTractLab
-  marked "not a yardstick" in 12; USC holdings and M17 status in 08 / 12; Story & Vorperian marked read in 08; Stage K
-  plan decisions marked answered.
-- 2026-11-05 (M18, `m18-rtmri-edges-2026-11-05.md`): **M17 invalid** (jaw share on an invalid measure; no audio → video
-  offset: USC audio lags ~67 ms; velum patch could not follow a velum). New edge / intensity-deficit measures valid on
-  sub004, fail the per-man checks in most men (jaw 12 / 23, velum 6, port 5) → no K0.2-K0.4 number enters the body.
-  Routine 2: jaw from EMA, expansion from Rothenberg (published), rtMRI only for the velum bound — user decision. Nodes
-  07 / 08 / 10 / 12, open-items updated.
-- 2026-11-05 (M19, `m19-mocha-jaw-2026-11-05.md`): jaw from EMA (MOCHA msak0, user upload): vowel and consonant jaw
-  positions, share of closures 10-30 %, tip into closure 50 ms (vs M11 96 ms: open). Nodes 01 / 08 / 12, open-items.
-- 2026-11-05 (M20, `m20-tube-release-2026-11-05.md`): bench test of the release + per-sample singer record: clicks come from
-  how closures are represented in time (volume path ahead of the gap at sealed releases; leak floor + per-chunk area
-  changes in holds), not from the release physics. Node 09.
+## 6. Change log
+Moved to `notes/body-map-changelog.md` (2026-11-05). Each change is now one line in `RUNS.md` or the node's dated log.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can
@@ -158,12 +119,13 @@ measured here.
   validated held-out); judge the whole on whole sung lines vs real recordings, then the user's ears; generalisation test
   (fit on some singers, validate on held-out singers and on women by changing only anatomy).
 - **Acceptance ladder:** (1) the user hears the words ("row" as row); (2) consonants and vowels in the singers' ranges on
-  spectrograms; (3) a woman by anatomy alone; (4) styles by technique; (5) real time in Max for Live.
+  spectrograms; (3) lyrics typed in the Max for Live device render a clip (offline); (4) a woman by anatomy alone;
+  (5) styles by technique; notes / rhythm input later (`PLAN.md` §2).
 - **Old-engine lesson (2026-10-31):** "the realism ceiling lies in dynamics and micro-irregularity rather than in static
   spectra" (voice-research) — movement (overshoot into notes, vibrato 5.5-7 Hz ±50-60 c, jitter ~0.5 %) is what makes it sing.
 
 ## 8. Shared functions — one physics touched from several nodes (keep ONE owner each)
-From `plan-review-2026-11-03b.md` (user's guess confirmed), still true:
+From `notes/plan-review-2026-11-03b.md` (user's guess confirmed), still true:
 | Function | Touched in | Owner it should have |
 |---|---|---|
 | Vowel shape (articulators → areas) | 08 vowels, 09 consonant blending, 01 diphthongs, 05 technique, scaling, resonance tuning | 08 |
@@ -193,11 +155,11 @@ From `plan-review-2026-11-03b.md` (user's guess confirmed), still true:
 10. **Process**: background renders die when a turn ends; numba bakes module globals at compile time; data is wiped
     between sessions.
 
-## 10. Precedents and ceilings (from `voice-research.md`)
-- **Real-time precedent (corrected 2026-11-04 after reading the paper):** Risse, Hélie & Silva 2025 (Frontiers) is ~600× SLOWER
+## 10. Precedents and ceilings (from `notes/voice-research.md`)
+- **Speed precedent (corrected 2026-11-04 after reading the paper; speed is now only waiting time):** Risse, Hélie & Silva 2025 (Frontiers) is ~600× SLOWER
   than real time ("10 min for 1 s"; no losses, no nose, no consonants). The ~100× faster-than-real-time C++ solver with a Max/MSP
   demo is Risse's later talk (LMA, 1 Sept 2026; body-cover + time-varying Webster; no paper yet). It shows the simple fold + tube
-  family can run live, not that our layered cover + branched network + jets can. Relevant to Stage E and to the 3D question.
+  family can run fast, not that our layered cover + branched network + jets can.
 - **Ceiling of the family:** VocalTractLab's fully articulatory TTS reached intelligibility / naturalness on par with
   non-commercial synthesisers, below commercial ones (Krug, Stone & Birkholz 2021); control is the hard part (expert tuning).
 - 2026-10-31 verdict (old formant engine): "consonant intelligibility, not vowel tone, will be the weakest link" — it was.
@@ -206,5 +168,4 @@ From `plan-review-2026-11-03b.md` (user's guess confirmed), still true:
 
 ## 11. Open items
 Everything planned and never built, criteria never met, compromises and unverified sources, with status: `map/open-items.md`.
-**Real-time budget alarm:** one voice ran at 0.95× real time on 11-01; the row line now renders ~46× slower than real time
-(cost grew ~50×, untracked) — see open-items F.
+Render time: the row line takes ~5.5 min for 7.1 s on 2 cores (2026-11-04); a budget per phrase is the user's decision.

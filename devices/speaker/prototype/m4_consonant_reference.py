@@ -115,7 +115,7 @@ def load_labels(path):
 
 
 def label_scale(sr):
-    """NUS-48E label clock vs audio clock (measured 2026-11-03, see research/m4-consonant-reference-2026-11-03.md):
+    """NUS-48E label clock vs audio clock (measured 2026-11-03, see research/notes/m4-consonant-reference-2026-11-03.md):
     for 44.1 kHz wavs the label times run 0.227 % short of the audio (drift -0.00227 s per s, IQR -0.00229..-0.00224 over
     32 files > 60 s, 12 singers) = 44100 / 44000 - 1; the single 48 kHz wav (KENN_read_12) shows none (+0.0004).
     Label times are multiplied by this factor before any audio is cut."""

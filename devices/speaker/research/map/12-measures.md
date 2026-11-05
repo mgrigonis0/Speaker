@@ -1,5 +1,8 @@
 # 12 Measures, references, yardsticks
 
+> 2026-11-05: the list of data sets (IDs D1-D12, status, licence, fetch) lives in `../DATA.md`; the table below is the
+> older per-measure view, kept for its notes.
+
 ## References (real singing and scans) — the container is wiped between sessions: "on disk" is checked per session
 | Set | Use | Where | On disk 2026-11-04 | Fetch |
 |---|---|---|---|---|
@@ -47,7 +50,7 @@
 ## Open questions
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click).
 
-## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - **Closure snap** (S3b): p99 / median of > 6 kHz level in 2 ms frames; VocalSet 2.3-5.2, ≤ 6. Stage A: judged **per note**
   (whole-phrase median hid close-vowel snap).
 - **Harmonic-peak bands** re strongest harmonic (S2c/k): steady-tone radiated bands did not predict phrase renders — judge on
@@ -65,7 +68,7 @@
 - M4 limits: hand labels ±10-20 ms; spectral moments in the Jongman convention from memory (primary not read); Whisper word times on
   VocalSet imprecise (repeated "row" crops say nothing).
 
-## Comparison data identified but never fetched (from `plan-review-2026-11-03b.md`)
+## Comparison data identified but never fetched (from `../notes/plan-review-2026-11-03b.md`)
 | Need | Source | Access | Would close |
 |---|---|---|---|
 | Vowels across men, women, children | Hillenbrand et al. 1995 (/hVd/, formants every 10 % + wavs) | small download | female / child checks |

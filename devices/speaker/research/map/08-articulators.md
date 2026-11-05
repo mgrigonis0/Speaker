@@ -14,7 +14,7 @@
 | Area rules (Baer et al. 1991) | pharynx 0.865 S^1.81, mouth 1.27 S^1.40, lips 2.0 h^1.97 | `g_tract.py` | verified (published) |
 | USC 75-speaker rtMRI (2D VCV; M11 3 men, M17 / M18 34 men) | kinematics (see 01); jaw / apertures (M18: valid on sub004 only) | `/home/claude/data/usc75`, `renders/m11_rtmri_kinematics.json`, `renders/m17_*.json` | verified (M11); **M17 invalid**; M18 fails per-man validation (jaw 12 / 23 men) |
 | MOCHA-TIMIT msak0 EMA (Wrench 1999; one man, 460 sentences, 500 Hz; lower incisor, lips, tongue tip / blade / dorsum, velum coils) | jaw per vowel / consonant, jaw share, kinematics (M19) | `/home/claude/data/mocha` (user upload; not in git; licence non-commercial) | verified (measured) |
-| Story, Vorperian et al. 2018 (age / sex scaling) | female landmarks, four segments warped | `sources-read-2026-11-04.md` §2 | verified (read 11-04, Arizona copy) |
+| Story, Vorperian et al. 2018 (age / sex scaling) | female landmarks, four segments warped | `../notes/sources-read-2026-11-04.md` §2 | verified (read 11-04, Arizona copy) |
 | VocalSet singers' vowel targets (men; women lowest notes) | F1-F4 | `sv_vowel_targets*.json` | verified |
 | Story 1996/1998/2008 area functions | shape checks | `story_q*.json`, G-a.2 | verified |
 
@@ -30,19 +30,19 @@
 - 2026-11-04 M10: tongue does the jaw's share → too far, too fast; tip rests at the fit floor.
 - 2026-11-04 (continuous areas, `SPEAKER_AREA`): the min-preserving resample flipped a cell 0.5 ↔ 4.7 cm² at the incisor
   boundary (a click at every consonant) → series-inertance mean.
-- 2026-11-04 Story & Vorperian 2018 read (`sources-read-2026-11-04.md` §2): women VTL 15.6 vs men 17.6 cm; four segments warped separately
+- 2026-11-04 Story & Vorperian 2018 read (`../notes/sources-read-2026-11-04.md` §2): women VTL 15.6 vs men 17.6 cm; four segments warped separately
   (female landmarks [0 .2412 .5666 .9090 1]); the pharynx shrinks more than the mouth; folds and larynx height not scaled.
   Published recipe for the female body (our uniform scaling failed G-a.3).
 - 2026-11-04 Stage K data: USC 75 also holds **3D volumes** (1.25 mm, 35 men / 40 women, 33 held sounds incl. ala asa asha
   afa ama ana anga ara, clench, yawn) and 2D video for all 75 (downloaded) → jaw, /l/ lateral channels (seen in sub004),
-  context shapes, female vowels (`stage-k-data-2026-11-04.md`). Zhang & Espy-Wilson 2003 /l/: lateral paths ~4.1 cm, supralingual 3.1 cm, zeros 2390 / 4160 Hz.
-- 2026-11-04 M17 (first pass): jaw does ~38 % [15-71] of the /t d/ closing after /a/ (n 45), ~3-10 % after /o e/. **[INVALID — M18, 2026-11-05: `m18-rtmri-edges-2026-11-05.md`]**
+  context shapes, female vowels (`../notes/stage-k-data-2026-11-04.md`). Zhang & Espy-Wilson 2003 /l/: lateral paths ~4.1 cm, supralingual 3.1 cm, zeros 2390 / 4160 Hz.
+- 2026-11-04 M17 (first pass): jaw does ~38 % [15-71] of the /t d/ closing after /a/ (n 45), ~3-10 % after /o e/. **[INVALID — M18, 2026-11-05: `../notes/m18-rtmri-edges-2026-11-05.md`]**
   (divided by the invalid alveolar-gap measure; frames without the audio → video offset).
-- 2026-11-05 M18 (`m18-rtmri-edges-2026-11-05.md`): edge / intensity-deficit apertures + chin edge. sub004: jaw bat / pot /
+- 2026-11-05 M18 (`../notes/m18-rtmri-edges-2026-11-05.md`): edge / intensity-deficit apertures + chin edge. sub004: jaw bat / pot /
   bought −5..−10.5 mm vs beat / boot +0.3..+4.5 (two methods agree); across men the jaw check passes in 12 / 23 only →
   no jaw number from 2D rtMRI. Routine 2: jaw from EMA (lower-incisor sensor, sub-mm) instead — user decision.
   Line air-run measures invalid (bone dark = air); edge-based pass next.
-- 2026-11-05 M19 (`m19-mocha-jaw-2026-11-05.md`, EMA, MOCHA msak0, one man, 460 read sentences): **jaw from a
+- 2026-11-05 M19 (`../notes/m19-mocha-jaw-2026-11-05.md`, EMA, MOCHA msak0, one man, 460 read sentences): **jaw from a
   lower-incisor sensor**. Vowel jaw openings (median mm below his high jaw): a 4.7, e 4.0, o 3.2, @ 2.5, ii 2.1, uu 1.2;
   consonants: s / z 0.6 (highest) < t d n 1.4-1.6 < p b m 2.0-2.3 < k g ng 2.7-3.1 < l 3.2. **Jaw share of a closure
   10-30 %** (tip after open V 0.18, lips 0.15, dorsum 0.11; s 0.29) — M17's 40 % was invalid. Validated: open > close
@@ -56,7 +56,7 @@
 - Jaw: positions and speeds per vowel and consonant from the USC rtMRI (M17 invalid; M18 not valid across men; **M19 EMA: one man, measured** — more men / singing would need more data); tongue rests per vowel from rtMRI.
 - /l/ side channels; sublingual and interdental side cavities.
 
-## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - S3e (11-01): the 1996 MRI /i/ was a near-fricative (0.094 cm²): /i/ 20-23 dB weak, half the flow → 2002 session /i/
   (0.35 cm², Story 2008) used. VocalSet singers sing /e i o u/ within a few dB of /a/.
 - Intrinsic vowel pitch comes out reversed (/i/ lower than /a/ at equal CT; real +4-5 %, mostly tongue / hyoid pull on the
@@ -69,7 +69,7 @@
   rebuilt on the grid, each frame's own length (worst vowel 7.4 %).
 - Stage B(b) geometric model deferred 11-02 (user), un-deferred 11-03 (model-first plan) → Phase G (`g_*`).
 
-## Geometry risks (from `plan-G-2026-11-03.md`)
+## Geometry risks (from `../notes/plan-G-2026-11-03.md`)
 - Gap → area conversion is the weakest link (published rules differ by region and speaker); held-out MRI checks G-a.2 /
   G-a.3 (both partly failed); fallback 3D.
 - One person's outline as reference (Ruthven S4); check against the other singers' outlines (Mainka 13) for spread.
@@ -81,12 +81,12 @@
 - Our holds were class medians; the men differ by phone (b 0.088, d 0.052, g 0.087 s): pooled classes hide them (ours d 0.11, dh 0.10,
   m 0.14 s at the time).
 
-## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+## Human — from `../notes/voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
 - Tongue shape sets F1 / F2; the cavity behind the lower incisors affects F3; length and larynx height the higher formants
   (Sundberg); jaw opening raises F1, rounding lowers all, larynx lowering lengthens and darkens.
 - Tract length 16.9 cm men / 14.1 women (Goldstein 1980), ~8 cm at birth; **female pharynx ~37 % shorter** (Story et al. 1997);
   female / male formant ratio 1.03-1.30 by vowel and formant (non-uniform; Ananthapadmanabha); Peterson & Barney 1952 formants
-  for men / women / children (in `voice-research.md`).
+  for men / women / children (in `../notes/voice-research.md`).
 - **A voice's identity lives in its neutral tract shape; the two vowel modes are similar across talkers** (Story 2013) — a
   scaling idea for other bodies.
 - Formant tuning: sopranos R1 ≈ F0 (600-1000 Hz, Joliveau 2004), R2 tuning at extremes; tenors none strong (Henrich 2011).

@@ -1,7 +1,7 @@
 """K0.2-K0.4 / M18 - edge-based rtMRI measures (replaces M17's invalid line "air runs"), with a QA sheet per man.
 
 Data: USC 75-speaker rtMRI (Lim et al. 2021, figshare 13725546), 2D midsagittal, 83.28 fps, 84 x 84 px of 2.4 mm, audio.
-Read speech, supine (declared bias, Traser et al. 2014). Men listed in `research/stage-k-data-2026-11-04.md`.
+Read speech, supine (declared bias, Traser et al. 2014). Men listed in `research/notes/stage-k-data-2026-11-04.md`.
 
 Why M17's lines failed: they counted every dark pixel on a line as air; bone (mandible cortex) and teeth are dark in this
 MRI too, and the lip line sat partly in front of the face. M18 measures only **air bounded by soft tissue on both sides**

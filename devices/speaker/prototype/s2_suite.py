@@ -1,7 +1,7 @@
 """S2 pass suite on the fold configuration the singer actually uses: five-muscle posture (glottis_posture) for
 the vocal-process gap and posterior opening, Titze & Story (2002) strain rule, body-cover folds in slices
 (tri = 2), sung /a/ (vt_model.sung, singer's lower tract), inside the S1 network.
-Criteria: research/engine-architecture.md, stage S2. Writes ../renders/s2_suite[_<tag>].json.
+Criteria: research/notes/engine-architecture.md, stage S2. Writes ../renders/s2_suite[_<tag>].json.
 Usage: python3 s2_suite.py [dcfix 0|1] [tag]"""
 import os, sys, json
 import numpy as np

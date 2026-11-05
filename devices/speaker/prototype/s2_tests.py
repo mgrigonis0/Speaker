@@ -1,5 +1,5 @@
 """S2a pass tests: two-mass folds + nonlinear interactive flow + lungs inside the S1 network.
-Writes ../renders/s2_tests.json. Criteria from research/engine-architecture.md (S2)."""
+Writes ../renders/s2_tests.json. Criteria from research/notes/engine-architecture.md (S2)."""
 import os, sys, json, pickle
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

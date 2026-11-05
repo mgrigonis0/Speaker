@@ -146,7 +146,7 @@ def main():
     for ph, q in real.items():
         print('  %-2s %6.1f [%5.1f, %5.1f] n=%d' % (ph, q['med'], q['p25'], q['p75'], q['n']))
     json.dump(dict(events=rows, ours_release_db=ours, real_release_db=real,
-                   note='probe: step 2 physics diagnostics; see research/physics-hiss-burst-2026-11-03.md'),
+                   note='probe: step 2 physics diagnostics; see research/notes/physics-hiss-burst-2026-11-03.md'),
               open(os.path.join(REN, 'probe_consonants.json'), 'w'), indent=1)
 
 

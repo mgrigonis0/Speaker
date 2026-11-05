@@ -4,6 +4,7 @@ User (2026-11-04 20:53): "construct a map of all the information that gets added
 added or you make a discovery when building something, the map gets populated, which brings you closer and closer to
 understanding how to build the model so it starts working and replicating the way a human sings."
 
+- `../PLAN.md` (vision, plan, run rule), `../DATA.md` (data sets), `../RUNS.md` (run log) — the live documents around the map.
 - `../BODY-MAP.md` — the overview: the chain, the couplings between nodes, which nodes make each audible feature.
 - One file per body node (below). Each has the same sections:
   1. **Human** — how this part works in a person, with numbers and sources.

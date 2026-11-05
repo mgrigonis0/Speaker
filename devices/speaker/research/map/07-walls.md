@@ -12,8 +12,8 @@
 | What | Numbers | Where | Status |
 |---|---|---|---|
 | Closure depth of real singers (NUS men) | b −26.5 dB re vowel [−36.8..−18.2], d −17.7, g −25.9; voiced share b 0.80, d 0.83 | `renders/m4_consonant_reference.json` | verified |
-| Tissue transmission (neck / cheek) | **no measured attenuation found** | `m5-release-voicebar-2026-11-03.md` §4 | searched, none |
-| Birkholz & Zhang 2025 voice-bar model | unattenuated wall radiation; fitted wall K / M / B per speaker; shape RMSE 2.3-3.8 dB | `sources-read-2026-11-04.md` §6 | read (level untested) |
+| Tissue transmission (neck / cheek) | **no measured attenuation found** | `../notes/m5-release-voicebar-2026-11-03.md` §4 | searched, none |
+| Birkholz & Zhang 2025 voice-bar model | unattenuated wall radiation; fitted wall K / M / B per speaker; shape RMSE 2.3-3.8 dB | `../notes/sources-read-2026-11-04.md` §6 | read (level untested) |
 | Wall parameters | Fant / Hanna values (Stage A calibration) | `phys_tract.py` | verified |
 
 ## Our model
@@ -27,12 +27,12 @@
 - 2026-11-03 M5: our closures −41..−55 dB vs real −18..−27 → the voice bar is missing; velum transmission is the
   derivable candidate (→ 10).
 - 2026-11-04 M14: with a seal, voiced stops lose pressure drop → voicing stops sooner than real; expansion is the missing part.
-- 2026-11-04 Birkholz & Zhang 2025 read (`sources-read-2026-11-04.md` §6): walls radiate their volume velocity through the mouth radiation with
+- 2026-11-04 Birkholz & Zhang 2025 read (`../notes/sources-read-2026-11-04.md` §6): walls radiate their volume velocity through the mouth radiation with
   **no tissue attenuation**; voice-bar spectral shape matched (RMSE 2.3-3.8 dB, 0-800 Hz, 6 men); K 65-100 k, M 2.0, B 800-2000
   (ours in the family). Level relative to the vowel was **not** tested (peak-normalised) — our 11-03 trial failed on level.
   The "no data" block is lifted for shape; level is checked against M4 closure depths.
 - 2026-11-04 Ohala & Riordan 1979 (abstract): without cavity enlargement voicing stops 5-10 ms after closure; longer for /b/
-  and after high vowels (compliance). Expansion to be measured in rtMRI (pharynx width, larynx height; b d g vs p t k) (`stage-k-data-2026-11-04.md`).
+  and after high vowels (compliance). Expansion to be measured in rtMRI (pharynx width, larynx height; b d g vs p t k) (`../notes/stage-k-data-2026-11-04.md`).
 - 2026-11-04 Rothenberg 1968 (read, Westbury substitute): measured wall compliance 0.38-0.68 ml/cmH₂O (lax cheeks up to ~4);
   passive yielding alone voices ~20-30 ms; active pharyngeal expansion 6-8 ml (to 10), τ ~70-90 ms; tongue base ~0.5 cm
   forward, larynx < 0.2 cm down. Ours (static, from k_w and the perimeter): ~1.0 ml/cmH₂O → passive part right, active missing.
@@ -51,7 +51,7 @@
 - Measured skin / neck vibration transfer (accelerometer studies) for wall radiation.
 - Active cavity expansion in voiced stops: data (intraoral pressure and voicing duration in voiced stops; larynx lowering).
 
-## Tissue values (from `physics-hiss-burst-2026-11-03.md` §5)
+## Tissue values (from `../notes/physics-hiss-burst-2026-11-03.md` §5)
 - Inner-wall tissue impedance (Ishizaka via Chen): compliance 1-3 × 10⁻⁵ cm³/dyn per unit area, mass 1-2 g/cm², resistance
   800-2000 dyn·s/cm³ (ours m 3 g/cm², r 1375: same family). Missing: transmission through the outer tissue to the air.
 

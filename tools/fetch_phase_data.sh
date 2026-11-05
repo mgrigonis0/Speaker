@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Data for Speaker phases M and G (not stored in git). Re-run in a fresh sandbox. Needs the hosts in
-# devices/speaker/research/access.md allowed. Default locations are what the scripts expect:
+# devices/speaker/research/notes/access.md allowed. Default locations are what the scripts expect:
 #   /home/claude/data/{nus,nus_wav,gts,ruthven,mainka}   (env NUS_DIR, NUS_WAV, GTS_DIR, RUTHVEN_DIR override)
 #   devices/speaker/prototype/refs/vocalset/...          (VocalSet row lines + scales)
 set -euo pipefail
@@ -60,12 +60,12 @@ for n in $(seq 1 13); do
   (cd $D/mainka && unzip -oq "s$n.zip")
 done
 # 6. Dresden Vocal Tract Dataset (Birkholz et al. 2020, CC0, 1.1 GB zip -> 1.9 GB): figshare article 11897187; the download
-#    redirects to s3-eu-west-1.amazonaws.com (see research/access.md). Used by g_dvtd.py (DVTD_DIR).
+#    redirects to s3-eu-west-1.amazonaws.com (see research/notes/access.md). Used by g_dvtd.py (DVTD_DIR).
 mkdir -p $D/dvtd
 if [ ! -d $D/dvtd/subject-1 ]; then
   curl -sL --retry 3 -o $D/dvtd/dvtd.zip https://ndownloader.figshare.com/files/22817429 && (cd $D/dvtd && unzip -oq dvtd.zip && rm dvtd.zip)
 fi
 # 7. Whisper small.en (faster-whisper, int8) for the word judge (judge_words.py, WHISPER_DIR): huggingface + its storage
-#    hosts cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, us.aws.cdn.hf.co (research/access.md)
+#    hosts cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, us.aws.cdn.hf.co (research/notes/access.md)
 python3 -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='cpu', compute_type='int8', download_root='$D/whisper')"
 echo "all done"

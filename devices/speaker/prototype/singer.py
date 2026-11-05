@@ -286,7 +286,7 @@ TURB_K = 0.0         # OFF (2026-11-03 evening, organism principle in CONVENTION
                      # random-noise STAND-IN, not the body's physics (user heard it as static). It stays off until the jet ->
                      # turbulence -> sound step is derived from the body's own state (HANDOFF "Next step"). Last stand-in
                      # value 1.0e-4 (notes below kept as the record of what was tried).
-# Jet source, option B (2026-11-03; physics note research/physics-hiss-burst-2026-11-03.md section 7): turbulence at a jet exit from the
+# Jet source, option B (2026-11-03; physics note research/notes/physics-hiss-burst-2026-11-03.md section 7): turbulence at a jet exit from the
 # body's own jet state. Obstacle jet (dipole, teeth in front: p ~ v^3) p = JET_AD rho v^2 (v/c); free jet (quadrupole: p ~ v^4)
 # p = JET_AQ rho v^2 (v/c)^2, v = Q / A_c of the mean flow. JET_AD, JET_AQ: dimensionless efficiencies, the ONLY calibration constants
 # (one per source class), fitted once on the men's /s/ (obstacle) and /f/ (free) of NUS-48E (M4) and checked on held-out women and the
@@ -325,7 +325,7 @@ A_SEAL = float(os.environ.get('SPEAKER_SEAL_A', '1e-4')) if os.environ.get('SPEA
 # and are exactly 0 at contact (phys_glottis.simulate_bcm_chunk gap0 / gap1). Cells keep the floored area for their volume.
 # SPEAKER_CONTACT=1 = on. Default OFF (2026-11-04, M14): it seals (0 flow, pressure near lung) but the releases became
 # bursts ~20 dB too strong with no hiss after them, because the jet source's speed (5 Hz mean flow) starts from 0 after a
-# sealed closure; clicks 7 -> 24. Waiting on the jet-speed decision (research/m14-contact-element-2026-11-04.md).
+# sealed closure; clicks 7 -> 24. Waiting on the jet-speed decision (research/notes/m14-contact-element-2026-11-04.md).
 CONTACT = os.environ.get('SPEAKER_CONTACT', '0') == '1'
 HF_EXT = os.environ.get('SPEAKER_HFX', '0') == '1'      # test 1 (2026-11-04): sqrt(f) wall losses continued above 8 kHz
 REL_TIME = os.environ.get('SPEAKER_RELTIME', '1') == '1'   # consonant-release stage part 2b (only acts with CONTACT)

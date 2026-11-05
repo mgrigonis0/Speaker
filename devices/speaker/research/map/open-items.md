@@ -101,11 +101,11 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Remez 1981 sine-wave speech; "VTL / TubeTalker sing clear words" | told the user | Krug 2021 found VTL TTS ≈ non-commercial synthesisers; Remez not checked |
 | Monson 2014 (high frequencies) | (06) | **read 11-04**: 16 kHz octave ~−28 dB; HFE limens 1-6 dB |
 | Krane 2005, Sinder 1999, Narayanan & Alwan 2000, Stevens 1998 ch. 2-3 | turbulence (11) | requested from the user (bot checks), unread |
-| Jongman, Wayland & Wong 2000 | fricative reference (11) | **read 11-04** (`sources-read-2026-11-04.md`): agrees with M4 within 2 dB |
+| Jongman, Wayland & Wong 2000 | fricative reference (11) | **read 11-04** (`../notes/sources-read-2026-11-04.md`): agrees with M4 within 2 dB |
 | Story, Vorperian et al. 2018 | body scaling (08) | **read 11-04** (Arizona copy): segment warping recipe; folds not scaled |
 | Birkholz 2013 coarticulation (PLoS ONE, open) | (01) | **read 11-04**: weighted reference shapes (not dominance); τ 15 ms stops = our 96 ms |
 
-Remaining unread and why: `sources-read-2026-11-04.md` (paywalls, a book, one Haskins report the tool cannot page to).
+Remaining unread and why: `../notes/sources-read-2026-11-04.md` (paywalls, a book, one Haskins report the tool cannot page to).
 
 ## E. Data caveats
 - NUS-48E is an anonymous re-upload labelled CC BY: statistics only, never shipped (provenance caution).
@@ -118,9 +118,8 @@ Remaining unread and why: `sources-read-2026-11-04.md` (paywalls, a book, one Ha
 
 ## F. Process
 - **USC 75 audio lags video ~67 ms** (M18): correct per file before any timing from it.
-- **Real-time budget:** 2026-11-01 one voice (simpler folds) ran at 0.95× real time in numba; 2026-11-04 the row line renders
-  ~46× slower than real time (7.1 s audio in ~5.5 min; layered cover 12 × 5, network, jet, probes). The C++ device needs
-  headroom for Live and maybe polyphony: cost has grown ~50× and is not tracked. (Precedent: Risse's 2026 talk, C++ body-cover
-  + Webster ~100× faster than real time; the 2025 paper itself is ~600× slower — corrected after reading it.)
+- **Render time (was "real-time budget", 2026-11-05):** the device renders offline (user), so speed is waiting time only.
+  2026-11-04: the row line renders ~46× slower than its length (7.1 s audio in ~5.5 min, 2 cores, numba). Budget per
+  phrase: user decision (PLAN §2).
 - Data wiped between sessions (fetch each session); background jobs die at turn end; numba bakes globals.
 - 2 CPU cores: renders ~5.5 min, gate ~10 min.

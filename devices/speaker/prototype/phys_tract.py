@@ -12,7 +12,7 @@ style), solved in the time domain on a staggered grid:
     linearised kinetic resistance + glottal inertance; S2 replaces it with the fold model and nonlinear flow).
 
 Units: cgs (cm, g, s; pressure in dyn/cm^2, volume velocity in cm^3/s).
-Physical constants and anatomical numbers carry their source; see research/engine-architecture.md.
+Physical constants and anatomical numbers carry their source; see research/notes/engine-architecture.md.
 """
 import numpy as np
 from numba import njit

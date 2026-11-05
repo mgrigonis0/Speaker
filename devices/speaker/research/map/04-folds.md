@@ -36,7 +36,7 @@
 - 2026-11-04 M14: a sealed closure stops voicing by pressure (physical) unless the cavity expands (missing, see 07 / 09).
 - 2026-11-04 code-literal audit: posterior-gap flow uses a hand-picked 0.3 × 0.3 cm slit; posture stiffnesses are Titze 2006
   via the Zañartu MATLAB transcription (book not read).
-- 2026-11-04 glottal opening in clusters (Ridouane et al.; Hoole & Bombien 2014, both read, `stage-k-data-2026-11-04.md`): /s/ + stop = ONE peak
+- 2026-11-04 glottal opening in clusters (Ridouane et al.; Hoole & Bombien 2014, both read, `../notes/stage-k-data-2026-11-04.md`): /s/ + stop = ONE peak
   during the fricative (unaspirated stop); n fricatives → n peaks; peak at ~1.1 of the occlusion for /p/, later for /t k/.
   Our score gives every voiceless obstruent its own opening → "stream" gets an aspirated /t/: wrong, Stage K item.
 
@@ -48,11 +48,11 @@
 - Onset types (soft / hard / breathy) as physics (pressure vs adduction timing): not modelled or measured.
 - **Liveliness never re-measured on this engine:** micro-flicker of harmonics (real 0.2-0.95 dB), swells inside notes
   (±1-3 dB), body moving with pitch, brightness with loudness were measured on the OLD tube engine only
-  (`performance-dynamics.md`, 2026-10-31); `perf_analysis.py` / `harm_analysis.py` should be rerun on the physical singer.
+  (`../notes/performance-dynamics.md`, 2026-10-31); `perf_analysis.py` / `harm_analysis.py` should be rerun on the physical singer.
 - Breathy / female regimes; registers M1 / M2 and transitions; ventricular folds (styles).
 - Aspiration from the glottal jet with the published turbulence law (replace the stand-in).
 
-## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 **Fold model lineage (why it is what it is)**
 - S2a (11-01): IF72 two-mass (Birkholz 2011 Table 1), triangular glottis, chink, Bernoulli + pressure recovery (Avanzini 2006),
   implicit inside the network. Threshold onset 3.46 / offset 1.69 cmH₂O (pass); **F0 vs Psub −0.04 Hz/cmH₂O (fail: linear
@@ -118,7 +118,7 @@
 - Our physical engine (S2b-4, held /a/): jitter 0.24 %, shimmer 2.8 %, HNR 27, flicker 0.13 / 0.31 / 0.58 (low end),
   coherence 0.33-0.86 (too coherent). Not re-measured on sung lines since.
 
-## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+## Human — from `../notes/voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
 - Fold length 17-21 mm men / 11-15 mm women (Zhang 2016; Titze wider: 17-25 / 12.5-17.5); F0 scales with membranous length,
   male / female factor ~1.6 (Titze 1989); speaking F0 ~129 Hz men / ~201 women; children > 300; fold length vs height r 0.76.
 - Layers (Hirano): epithelium + superficial lamina propria = cover (mucosal wave); ligament = transition; TA = body; lamina
@@ -141,7 +141,7 @@
   older: bowing, leak, tremor, more jitter. Testosterone thickens folds (−6.4 semitones in 12 months); estrogen does not raise
   an adult's pitch.
 
-## Liveliness measures that only ever ran on the old engine (`performance-dynamics.md`)
+## Liveliness measures that only ever ran on the old engine (`../notes/performance-dynamics.md`)
 - Real (3 MTG clips + VocalSet): level swells in held notes ±1-3 dB; brightness per dB inside notes +1.44 (classical soprano) to
   ≈ 0 (pop): style-dependent; vibrato cycle-to-cycle variation rate 4-11 %, extent 18-69 %.
 - **Body moving with pitch** (harmonic pulsing with vibrato out of step with pitch, 0 = fixed body): real 0.29-0.95 below 2 kHz;

@@ -10,10 +10,10 @@
 ## Data we hold
 | What | Numbers | Where | Status |
 |---|---|---|---|
-| Mainka 2015 full text + raw MRI | above | `/home/claude/data/mainka`, `control-measurements-2026-11-03.md` | verified (text read; raw not measured) |
+| Mainka 2015 full text + raw MRI | above | `/home/claude/data/mainka`, `../notes/control-measurements-2026-11-03.md` | verified (text read; raw not measured) |
 | Story 1996 epilarynx | 2.4 cm, 0.30 cm² median | `g_tract.EPI` | verified (published table) |
 | Piriform (Dang & Honda MRI means) | — | engine-arch S1b | verified |
-| VocalSet men "row" LTAS / formants | singers F3 ~2490, F4 ~2880 (cluster); 2.5-3 kHz −18 dB re strongest band vs ours −47 (Story path) | `row-comparison-2026-11-02.md` | verified |
+| VocalSet men "row" LTAS / formants | singers F3 ~2490, F4 ~2880 (cluster); 2.5-3 kHz −18 dB re strongest band vs ours −47 (Story path) | `../notes/row-comparison-2026-11-02.md` | verified |
 
 ## Our model
 - Epilarynx tube 2.4 cm / 0.30 cm² + singer technique (larynx −0.8 cm, hypopharynx ×1.22, Mainka) in `g_tract.py`;
@@ -35,7 +35,7 @@
   geometry's epilarynx is 2.4 cm (`g_tract.EPI`): 0.8 cm of pharynx gets the narrow-tube losses. Small; to align.
 - Ventricle and valleculae (ring); larynx height following pitch and loudness (not driven yet).
 
-## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - S3a (11-01): vowel substrate = Story 1996 MRI PCA (2 modes 88 %) + Mainka singer lower tract → **F3 / F4 cluster emerges
   on /a/ (2651 / 3085 → 2460 / 2910 Hz)**.
 - S2o / S2v: epilarynx width sets the tract's feedback on the folds (interaction); widening moves NAQ / MFDR toward singers
@@ -44,7 +44,7 @@
 - S1b: piriform sizes from Dang & Honda 1996/97 (3 men: depth 1.6-1.9 cm, volume 1.11-1.48 cm³, zeros 4.10-4.36 kHz replicas):
   1.75 cm × 0.74 cm² → /a/ zero 3.99 kHz, F5 3.49 kHz freed. User: "~3 kHz region now audible".
 
-## Ring and vowel recalibration (from `row-comparison-2026-11-02.md`)
+## Ring and vowel recalibration (from `../notes/row-comparison-2026-11-02.md`)
 - Singers' vowel targets (VocalSet men, scales straight, F0 ≤ 200 Hz, Praat Burg, 7-10 singers, Hz F1/F2/F3/F4): a 661 / 1083 /
   2584 / 3227; e 537 / 1604 / 2365 / 3066; i 354 / 1916 / 2392 / 3045; o 548 / 981 / 2573 / 3094; u 411 / 1009 / 2365 / 3012.
   Our MRI-based vowels were systematically low (o F2 −27 %, u F1 −30 %, i F2 −19 %).
@@ -54,7 +54,7 @@
   (0.2 → rms 21.2 dB, 0.5 → 14.2, 0.7 → 14.1) — against the Sundberg expectation: unexplained. Handoff 11-04: ring ~5 dB weak
   on the geometric body (2.5-4 kHz) — not re-measured with the same method since.
 
-## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+## Human — from `../notes/voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
 - Singer's formant centre ~2620 Hz bass, ~2800 baritone (ICPhS 1995); **F4 tied mainly to the larynx tube** (KTH 1995); stays put
   across vowels.
 - Styles are tract shapes: "yawny" (wide mouth, longer tract, F1-F2 close) vs "twangy" (shorter tract, wide lips, narrow mouth,

@@ -26,7 +26,7 @@
 ## Open questions
 - Singers' real correction behaviour on consonants (do they correct intrinsic F0 dips?): not measured.
 
-## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - S2c (11-01): pitch map from the engine's own F0 vs CT; feed-forward per note; pitch-shift reflex (latency 0.13 s:
   Burnett 1998, Hain 2001, Larson 2000; integral 0.2 s, Larson 2001); "natural but not musical" was tuning 29-45 c off and
   creep, fixed (±2 c). Within-note spread narrower than VocalSet (30-73 c).

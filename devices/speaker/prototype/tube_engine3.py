@@ -4,7 +4,7 @@ Tube engine v3 = tube engine v2 + slow (1/f) per-pulse fluctuation.
 v2 draws period, amplitude and pulse-shape (Rd) perturbations as independent random numbers per glottal pulse
 (white). Real voices fluctuate as 1/f sequences (Aoki & Ifukube 1999): each pulse partly remembers the last.
 White per-pulse noise averages out over a few cycles, so the 10-20 Hz harmonic flicker the ear hears was
-2-8x too small (research/performance-dynamics.md, finding 5).
+2-8x too small (research/notes/performance-dynamics.md, finding 5).
 
 synth_tube3 takes three extra per-sample modulators, read at each pulse onset, multiplied onto the white terms:
   JM  period   (fraction, e.g. 0.004 = 0.4 %)

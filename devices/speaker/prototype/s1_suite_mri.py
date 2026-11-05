@@ -1,7 +1,7 @@
 """S1 pass tests on the MRI vowels the singer uses (vt_model: Story 1996/2008 shapes, per-vowel session), with the
 shared acoustic core (phys_tract.simulate) including the steady-flow friction and sqrt(f) wall-loss bands.
 Replaces s1_tests.py for the current engine (that suite needs the old engine's fitted-shape cache).
-Same criteria as research/engine-architecture.md S1. Usage: python3 s1_suite_mri.py [losses 0|1]
+Same criteria as research/notes/engine-architecture.md S1. Usage: python3 s1_suite_mri.py [losses 0|1]
 Writes ../renders/s1_suite_mri[_nolossfix].json."""
 import os, sys, json
 import numpy as np

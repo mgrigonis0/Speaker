@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REN = os.path.join(HERE, '..', 'renders')
 HARM_AREA = os.environ.get('SPEAKER_AREA', 'harm') == 'harm'   # 2026-11-04 default ON (SPEAKER_AREA=old = off): continuous cell areas (click fix), see frame_areas
 CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))
-# M8 stop organs (2026-11-04), each behind its own switch, default ON since 2026-11-04 (=0 turns it off) (research/m8-stop-organs-2026-11-04.md):
+# M8 stop organs (2026-11-04), each behind its own switch, default ON since 2026-11-04 (=0 turns it off) (research/notes/m8-stop-organs-2026-11-04.md):
 # SPEAKER_GLOT=1  folds at voiceless stops: open from the oral closure, widest GL_PEAK before the release, re-adduct over
 #                 GL_READD after it (published: peak 0-10 ms (Ridouane et al.) / 10-30 ms (Lofqvist) before release,
 #                 re-adduction from the release). GL_PEAK = 0.010 s (edge shared by both published ranges: hand-picked

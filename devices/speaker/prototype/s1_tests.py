@@ -1,5 +1,5 @@
 """S1 pass tests for the physical acoustic core (phys_tract.py) against published measurements.
-Writes ../renders/s1_tests.json. Pass criteria fixed in research/engine-architecture.md (S1)."""
+Writes ../renders/s1_tests.json. Pass criteria fixed in research/notes/engine-architecture.md (S1)."""
 import os, sys, json, pickle
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

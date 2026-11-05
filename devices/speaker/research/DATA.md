@@ -1,0 +1,47 @@
+# Speaker — data: what we have, what it is good for, what we still need (live, 2026-11-05)
+
+One list of every data set and published source the body or its measures rest on. Update in the same commit as any run
+that adds, uses or invalidates data (`RUNS.md`). Data files are not in git; the container is wiped between sessions:
+re-fetch with the tool named. Licences: data marked **non-commercial** give statistics only, never shipped audio or
+tables; if Speaker is ever sold, ask the authors or replace the source.
+
+## 1. Data sets (recordings, scans, measurements)
+| ID | Set | What | Where / fetch | Licence | Status | Used for |
+|---|---|---|---|---|---|---|
+| D1 | NUS-48E (12 singers, sung + read, phone labels) | sung consonants, timing, releases, VOT | `/home/claude/data/nus*`; `tools/fetch_phase_data.sh` + `tools/fetch_nus_all_wavs.py` | re-upload labelled CC BY, provenance unclear: statistics only | verified (label clock fixed, M4) | consonant references (M4, M5, M8, M14, M15, M16), holds (Phase M) |
+| D2 | VocalSet (men / women, row line, scales) | real singing, vowels, LTAS, clicks | `prototype/refs/vocalset`; `fetch_phase_data.sh` | CC BY | verified (uncalibrated: within-file levels) | vowel targets, brightness, word judge reference |
+| D3 | GTSinger English labels | sung durations (3 singers) | `/home/claude/data/gts` | CC BY-NC-SA: statistics only | partial | timing check |
+| D4 | Ruthven et al. 2023 rt-MRI masks (5 adults) | midsagittal walls, tongue outlines | `/home/claude/data/ruthven` | CC BY | verified | the geometric tongue and walls (`g_anatomy`, `g_tongue`, `g_tract`) |
+| D5 | Mainka et al. 2015 singer MRI (13 men) | speech vs singing tract | `/home/claude/data/mainka` | CC0 | verified | singer's larynx / hypopharynx (LARYNX_DROP, HYPO_WIDEN) |
+| D6 | Dresden Vocal Tract Dataset (1 man, 1 woman) | 3D tracts + measured transfer functions | `/home/claude/data/dvtd` | CC0 | verified | area → sound check (G-a.2 L3: 1D flat cuts fail 7/16) |
+| D7 | USC 75-speaker, 2D rtMRI (35 men used) | VCV, bVt, postures, 83 fps, 2.4 mm | `/home/claude/data/usc75`; figshare 26416990 | CC BY | **audio lags video ~67 ms** (correct per file); M11 timing used; M17 invalid; M18 valid on sub004 only | kinematics (M11); large contrasts only |
+| D8 | USC 75-speaker, 3D volumes (35 men, 40 women) | held consonants (ala, asa, asha, afa, atha …), vowels, clench, yawn; 1.25 mm | `/home/claude/data/usc75_3d` (ala asa asha afa atha r1, 35 men fetched 11-05); figshare 26420580 via `remotezip` | CC BY | fetched, **not yet measured** (teeth dark like air: method needs its own check) | /l/ side channels, front cavity of s sh f th, women's vowels |
+| D9 | MOCHA-TIMIT msak0 (1 man, 460 sentences, EMA 500 Hz + EPG) | jaw, lips, tongue tip / blade / dorsum, velum coils | `/home/claude/data/mocha` (user upload 11-05; re-upload if wiped; server closed to our tools) | **non-commercial** | verified (units, frame) | jaw positions and share (M19); EPG: no midline tip contact for this speaker |
+| D10 | Story 1996 / 1998 / 2008 area functions; Story 2005 model | MRI vowel shapes, male + female | in code (`vt_model.py`, `story_vt.py`) | paper | verified | S1 checks, vowel substrate (old line) |
+| D11 | Whisper small.en | word recognition (judge) | `/home/claude/data/whisper` | MIT | verified | K-a word score |
+| D12 | VocalTractLab (GPL) | a working articulatory synthesiser | `/home/claude/ref/vtl` (build per `tools/vtl/README.md`) | GPL: read / run only | **not a yardstick** (spikier than ours; 12 kHz output filter) | how a published method was implemented |
+
+## 2. Published numbers the body runs on (sources read)
+Every number in the body is in `map/parameters.md` with its kind (pub / meas / cal / hand). The published sources read
+first-hand are listed in `notes/sources-read-2026-11-04.md`; the ones read only through a summary are flagged there and in
+`map/open-items.md` D. Key ones: Titze & Story 2002 (fold rules), Hanna et al. 2016 (tract losses), Lulich 2012
+(subglottis), Dang 2016 (velum), Massey 1994 (release rate, transient level), Birkholz 2014 / Stevens 1998 (jet noise law),
+Birkholz 2013 (coarticulation), Rothenberg 1968 (cavity expansion), Hoole & Bombien 2014 (glottal timing in clusters),
+Story & Vorperian 2018 (female body), Jongman 2000 (fricatives), Monson 2014 (high frequencies).
+
+## 3. Needed to progress (research still to do), by plan step
+| For | Need | Candidate | Status |
+|---|---|---|---|
+| P0 organ budget | which acoustic cues listeners use for each English consonant, with sizes | speech-perception literature (e.g. Stevens 1998 ch. 7-9; Jongman 2000; Kent & Read) | to read |
+| Closures per sample | how real contact forms and peels (contact length vs time) | EPG of other speakers (MOCHA female has EPG; ACCOR / other EPG sets); Fuchs; Hanson & Stevens 2000 two-stage release | to search |
+| Jet noise | the law's gains and spectra from a source we can read in full | Birkholz 2014 PDF (read via fetch only), Stevens 1998 ch. 3, Narayanan & Alwan 2000 | partly read |
+| Voice bar | skin / neck vibration transfer to the air | accelerometer studies; VocalTractLab's laryngeal-wall path (read) | to search |
+| Jaw across people | jaw in more than one man, in singing | Haskins HPRC (8 speakers, EMA), mngu0; singing: none open found | to check access |
+| Velum support | how far a raised velum moves under oral pressure | rtMRI (D7) with an eye check of the large tokens; Kuehn & Moon 1998 (paywalled) | open |
+| High frequencies | 3D front-cavity response, sibilant spectra | D8 volumes; Blandin 2021 / VocalTractLab3D methods | open (now affordable offline) |
+| Lyrics front end | English text → phonemes for any lyric | CMU dict (in use), syllabification rules | partial |
+
+## 4. Access (hosts)
+The sandbox reaches: zenodo, github, pypi, huggingface (+ its storage hosts), figshare + its S3 host. Closed: the CSTR
+data server (MOCHA, mngu0: user downloads), sail.usc.edu, publisher PDFs behind bot checks (never worked around).
+Allowing a host is the user's setting (claude.ai → Settings → Capabilities).

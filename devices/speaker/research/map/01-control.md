@@ -10,7 +10,7 @@
 ## Data we hold
 | What | Numbers | Where | Status |
 |---|---|---|---|
-| NUS-48E (12 singers, sung + read, phone labels, 25,474 sung phones) | durations: voiceless stop CV 0.117 s, voiced 0.078; fric 0.131 (/s/ 0.177); nasal 0.090; /h/ 0.083; glides w 0.128, y 0.162 | `/home/claude/data/nus*` (all 96 wavs), `research/control-measurements-2026-11-03.md` | verified (measured); label clock fixed by `M4.label_scale` |
+| NUS-48E (12 singers, sung + read, phone labels, 25,474 sung phones) | durations: voiceless stop CV 0.117 s, voiced 0.078; fric 0.131 (/s/ 0.177); nasal 0.090; /h/ 0.083; glides w 0.128, y 0.162 | `/home/claude/data/nus*` (all 96 wavs), `research/notes/control-measurements-2026-11-03.md` | verified (measured); label clock fixed by `M4.label_scale` |
 | GTSinger English (phoneme alignment) | stop 0.080 / 0.050, fric 0.120-0.140, nasal 0.080 | huggingface labels | verified (measured); CC BY-NC-SA |
 | VocalSet men's / women's "row" line | r half-depth 0.118 s (women 0.17), whole 0.245, entry 0.153 / exit 0.104; F3 dip at r ~1640 Hz | `prototype/refs/vocalset`, `renders/m3_row_measure.json` | verified (measured) |
 | Singers' closure / release times | per stop, NUS (anchors for gestures) | `renders/m4_consonant_reference.json` | verified |
@@ -33,7 +33,7 @@
 - 2026-11-04 M11: tissue-speed gestures built; tip peak 240 → 42 cm/s; user: "they glide … no artifacts like before".
 - 2026-11-04 M14 / S2: releases fall on 10 ms chunk edges unless run per sample (up to 10 ms late, ~8× slow): fixed for
   releases (`SPEAKER_RELTIME`). General lesson: anything faster than 10 ms must run inside the chunk.
-- 2026-11-04 Birkholz 2013 read (`sources-read-2026-11-04.md` §3): 6th-order critically damped gestures, τ 7 / 15 / 25 ms (l / stops, r / nasals)
+- 2026-11-04 Birkholz 2013 read (`../notes/sources-read-2026-11-04.md` §3): 6th-order critically damped gestures, τ 7 / 15 / 25 ms (l / stops, r / nasals)
   → 10-90 % 43 / 92 / 153 ms: the 15 ms stops match our rtMRI 96 ms independently. Consonant targets as weighted mixes of
   three measured shapes (in a / i / u); release halfway between the virtual target and the vowel. F2 onsets of fricatives
   (Jongman) are a target for the unmeasured transitions.
@@ -51,7 +51,7 @@
   (not a dominance model — that is Birkholz et al.'s earlier work); needs consonant shapes in a / i / u (rtMRI VCV, 3 men, held).
 - Vowel-to-vowel and velum timing: not measured (`VV_TRANS`, `VP_LEAD` still hand-picked).
 
-## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - Stage B(a)3 (11-02): articulation controller: syllables (midi, s, onset, nucleus, coda); **onset consonants before the beat
   (vowel on the beat), phrase-final coda held through a 0.25 s tail**; diphthongs as two targets; /h/ = adduction dip.
 - Job 1: `lyrics.py` CMU dict, per-word overrides (sung diction differs from reduced dictionary forms), maximal onset (Kahn
@@ -69,7 +69,7 @@ change · C6 holds in NUS IQR · C7 /oʊ/ glide (mis-written; C7b: F1 / F2 chang
 −6.3…+22.8 %, median −3.8; F1 −12.1…−2.8 %) · C8 gate · C9 whole line vs singers (reported). Milestone: the user hears the words.
 - OW / EY were not diphthongs → "row" heard as "rah" (11-03 mistake).
 
-## Human — from `voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
+## Human — from `../notes/voice-research.md` (2026-10-31 survey; secondary sources, status: summary)
 - **Pitch gestures between notes (Saitou, Unoki & Akagi 2005):** score step + overshoot (2nd-order, ω 0.0348 rad/ms, ζ 0.5422) +
   preparation (ω 0.0292, ζ 0.6681) + vibrato + fine fluctuation > 10 Hz; **overshoot mattered most** in listening tests.
 - Vibrato: 5.5-6.7 Hz (Prame's opera singers), ±50-60 c (10-100); rate rises ~15 % near the note end; mainly on long notes
@@ -80,14 +80,14 @@ change · C6 holds in NUS IQR · C7 /oʊ/ glide (mis-written; C7b: F1 / F2 chang
 - Vowels are not static: natural formant contours are identified better than flat ones (Hillenbrand 1995).
 - Take-to-take variation: humans never repeat a waveform (NNSVS / Sinsy random modulation) — ours is deterministic (12-measures).
 
-## Data checks (from `control-measurements-2026-11-03.md`)
+## Data checks (from `../notes/control-measurements-2026-11-03.md`)
 - NUS: 12 singers (6 M / 6 F by read F0: men 114-130 Hz, women 215-266); labels ~20 ms from acoustic edges (both edges same way:
   durations biased ≤ 10 ms). **Timing is sex-independent:** 43 / 43 male medians inside the female IQR; r length is a singer /
   style choice (row men 0.118 vs women 0.17 s; NUS men 0.120 vs women 0.083: opposite directions).
 - NUS vs GTSinger disagree on liquids / glides (r 0.120 vs 0.060 s): **r / w / y timing from acoustic trajectories**, not labels.
 - NUS provenance: anonymous re-upload labelled CC BY → statistics only, never shipped.
 
-## Phase G targets not yet checked (from `plan-G-2026-11-03.md`)
+## Phase G targets not yet checked (from `../notes/plan-G-2026-11-03.md`)
 - Women's /r/ by scaling: F3 at the dip 1970-2390 Hz (row IQR) — never tested (no female body yet).
 - Consonant length independent of note length: slope ≤ 0.06 s/s (as measured on NUS / GTS) — built as a rule, not measured on
   our render.

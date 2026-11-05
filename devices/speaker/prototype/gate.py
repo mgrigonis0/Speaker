@@ -1,6 +1,6 @@
 """Speaker regression gate (CONVENTIONS, 2026-11-02): run after every engine change; one pass/fail table.
 
-Checks (criteria fixed here; sources in research/engine-architecture.md):
+Checks (criteria fixed here; sources in research/notes/engine-architecture.md):
   S1  tract (MRI vowels, closed glottis): F1/F2 bandwidth medians (Hanna et al. 2016 men: B1 45 +- 5, B2 60 +- 15 Hz;
       plan range F1 35-90, F2 50-90), closed-lips resonance 150-200 Hz, piriform zero 4-5 kHz
   S2  folds (steady /a/, singer config): onset threshold 3-5 cmH2O; NAQ at 4 / 5.7 / 10 cmH2O on the singers' curve

@@ -1,4 +1,4 @@
-"""Figure for research/performance-dynamics.md: loudness and brightness inside notes, real vs ours.
+"""Figure for research/notes/performance-dynamics.md: loudness and brightness inside notes, real vs ours.
 Reads out/perf_series.npz (written by perf_analysis.py). Writes ../renders/perf_level_vs_brightness.png"""
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 import perf_analysis as P

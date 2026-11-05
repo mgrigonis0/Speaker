@@ -14,7 +14,7 @@
 |---|---|---|---|
 | Effort range used | P0 5.7 cmH₂O default (soft 3.5, normal 7, loud 10) | `singer.py` | user choice + S2 suites |
 | Flow targets | 220-345 mL/s ours vs 100-200 typical | engine-architecture S2 | verified (ours measured) |
-| Subglottal values above | — | `anatomy-audit.md` §2, §24 | summary |
+| Subglottal values above | — | `../notes/anatomy-audit.md` §2, §24 | summary |
 | Our subglottal resonances (fitted wall mass `SG_WALL_M`) | male Sg 576 / 1252 / 1914 Hz vs Lulich 554 / 1327 / 2179; female as validation | `phys_tract.py` | verified (fit) |
 
 ## Our model
@@ -37,7 +37,7 @@
 - Sg1-3 measured on our tree: not checked against Lulich since S1.
 - Lung volume / recoil over long phrases: not modelled.
 
-## Full history (from `engine-architecture.md`, read in full 2026-11-04)
+## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - S2a: SPL vs pressure +11.8 dB per doubling of Psub (+7.2 per doubling of excess); S2z (adopted posture): +16.1 / +7.0
   (singers 8-9 per doubling of excess, Sundberg, Titze & Scherer 1993). SPL at 30 cm 55 / 61 / 72 / 83 dB at 3 / 4 / 6 /
   10 cmH₂O.

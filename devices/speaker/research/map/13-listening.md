@@ -5,7 +5,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 
 | Date | Render(s) | User's words | What it meant / changed |
 |---|---|---|---|
-| 2026-10-31/11-01 | tube engine v3 step 1 | "still pretty plastic, no body" | strict anatomy audit → full physical engine (`anatomy-audit.md`, `engine-architecture.md`) |
+| 2026-10-31/11-01 | tube engine v3 step 1 | "still pretty plastic, no body" | strict anatomy audit → full physical engine (`../notes/anatomy-audit.md`, `../notes/engine-architecture.md`) |
 | 2026-11-01 | `s2a_preview.mp3` | "definitely better" | interactive folds in the network kept |
 | 2026-11-01 | s2l (S2m) | "same or slightly less [kazoo], nothing worse" | closure speed ruled out as kazoo cause |
 | 2026-11-01 | S2o LF-through-tract test | (listening test) | 5-6.6 kHz excess is the source; ~12 kHz the tract (S5) |
@@ -25,5 +25,5 @@ listening note goes here, dated, with the render, the verdict in the user's word
 
 ## Pending
 - No render has been heard with the seal (M14) — its numbers failed before listening.
-- Word judge (machine) last run 2026-11-04 (K0.1 / M16, `m16-k01-vtl-edges-2026-11-04.md`): singers 1.00, ours 0.33,
+- Word judge (machine) last run 2026-11-04 (K0.1 / M16, `../notes/m16-k01-vtl-edges-2026-11-04.md`): singers 1.00, ours 0.33,
   VocalTractLab 0.22 (2026-11-03: ours 0). Stage K target K-a: ≥ 0.8 × the singers.

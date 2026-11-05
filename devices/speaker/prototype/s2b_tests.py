@@ -1,6 +1,6 @@
 """S2b pass tests: Story & Titze three-mass body-cover folds under Titze & Story (2002) muscle rules,
 Titze (2002) intraglottal pressures, nonlinear interactive flow, lungs, inside the S1 network.
-Writes ../renders/s2b_tests.json. Criteria from research/engine-architecture.md (S2)."""
+Writes ../renders/s2b_tests.json. Criteria from research/notes/engine-architecture.md (S2)."""
 import os, sys, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
