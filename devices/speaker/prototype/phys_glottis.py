@@ -43,12 +43,18 @@ TURB_A = 1.0         # cm^2: sections wider than this never get a turbulence sou
 # also scales with sqrt(constriction area), which quietens jets at near-closed openings. Written as the option-B law times
 # sqrt(A / JET_SQA): JET_SQA = our /s/ constriction area (0.07 cm^2, the sells line) so the fitted /s/ gain carries over
 # at /s/ itself (normalisation, not a new number). 0 = off (old law). NB numba bakes this global: clear __pycache__.
-JET_SQA = float(_os.environ.get('SPEAKER_JET_SQA', '0.07'))
+JET_SQA = float(_os.environ.get('SPEAKER_JET_SQA', '0.07'))   # R8: default ON
 # I2 / C3a (R12, 2026-11-05): the jet leaving the lips (or nostrils) into free air loses its dynamic pressure, as at
 # any sudden expansion (Borda-Carnot with A_down -> infinity: dP = KIN_LOSS rho/2 (U/A)^2, same fade KIN_A0..KIN_A as
 # inside). Without it the lip end was an open pipe at DC (Flanagan's radiation load is a parallel R-L): 0.14 cmH2O
 # behind /b/. 1 = on. NB numba bakes this global: clear __pycache__.
-LIP_EXIT = _os.environ.get('SPEAKER_LIPEXIT', '1') == '1'   # R12: default on   # R8: default ON
+LIP_EXIT = _os.environ.get('SPEAKER_LIPEXIT', '1') == '1'   # R12: default on
+# I2 / C3c (R17, 2026-11-05): steady viscous (Poiseuille) resistance of a SLIT-shaped narrow section, R = 12 mu dx w^2 / A^3
+# with w = S / 2 (half the perimeter: the width of a flat slit) - the law the folds already use (Ishizaka & Flanagan
+# 1972). A closing tongue / lip constriction is a slit: its flow must fall continuously to 0 as the gap closes; the
+# tract had only the sqrt(f) boundary layer and a lagged, clamped circular Poiseuille term, so 180 cm^3/s still passed
+# a closing gap until the hard shut cut it (M24). Negligible in open sections (A > 0.3: < 0.1 dyn s/cm^5). Chunk solver only.
+SLIT_R = _os.environ.get('SPEAKER_SLIT', '0') == '1'
 TURB_REC = 1800.0    # critical Reynolds number for supraglottal turbulence (commonly used value; primary not read)
 
 B_LUNG = 4
@@ -1116,6 +1122,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
     rec_every = 1
     Cs = A * dx / (RHO * C * C)
     Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
+    if SLIT_R: Rv = Rv + 12.0 * MU * dx * (0.5 * S) ** 2 / (A * A * A)
     Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
     Sw = S * np.minimum(1.0, A / A_WALL)   # Stage B: wall coupling shrinks with the area near closure (A_WALL)
     Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
@@ -1237,6 +1244,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             As = A[gsub]; Ae = A[gsup]                  # S2z: glottal entry/exit areas follow the moving tract
             Cs = A * dx / (RHO * C * C)
             Rv = S * dx / (A * A) * np.sqrt(2 * np.pi * VISC_EFF * RHO * MU / 2.0)
+            if SLIT_R: Rv = Rv + 12.0 * MU * dx * (0.5 * S) ** 2 / (A * A * A)
             Sw = S * np.minimum(1.0, A / A_WALL); Lw = wm / (Sw * dx); Rw = wr / (Sw * dx); Cw = Sw * dx / wk
             Gt = S * dx * (GAMMA - 1.0) / (RHO * C * C) * np.sqrt(2 * np.pi * VISC_EFF * KAPPA / 2.0)
             for b in range(nb):
@@ -1302,6 +1310,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     Rd[b] = 0.5 * (_rdc(A[l], dx[l], Ul[b]) + _rdc(A[r], dx[r], Ul[b]))
                 else:
                     Rd[b] = Rb[b]
+                if SLIT_R and Rb[b] > Rd[b]: Rd[b] = Rb[b]      # R17: the slit term is a steady resistance itself
         jsum = 0.0; cmax = 0.0
         for b in range(nb):
             l = bl[b]; r = br[b]

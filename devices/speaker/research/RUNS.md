@@ -364,4 +364,25 @@ Template:
   √(A / 0.07) only −28 dB at 1e-4 and the source is applied at every narrow exit); if the flow at a 1e-4 boundary is,
   the implicit loss / shut switching is.
 - Command / tool: `SPEAKER_TRUE=1 SPEAKER_VELSUP=1 python3 m24_blowup.py moon`
+- Result (after): the prediction's place was wrong, the mechanism found. The first out-of-range sample is at **0.2196 s,
+  the /g/ closure of "Give" forming** (not the final /t/): the radiated flow falls 177 → 75 cm³/s in 3 samples and the
+  output jumps 30-40 × the line's median; **jet source 0** (not the jet law). So ~180 cm³/s still passes the closing
+  constriction until the 1.1e-4 shut cuts it: the hard shut while the flow is carried (R6's candidate 1). Why the flow
+  is not already ~0: the tract has no steady viscous resistance that grows as a slit closes — only the √f boundary
+  layer and a lagged, clamped circular Poiseuille term (8πμ dx / A²); the folds use the slit law (12 μ l w² / A³,
+  Ishizaka & Flanagan 1972), which at 1e-4 cm² is ~10⁴ × the circular one.
+
+## R17 — 2026-11-05 — I2 / C3c: slit (Poiseuille) resistance in narrow tract sections
+- Iteration / component: I2 / C3 · Body parts: closures (09), tract acoustics (06) · Kind: modelling
+- Data: M24 (R16); the slit law already in the folds (Ishizaka & Flanagan 1972); width = half the perimeter S (our
+  cells' own perimeter, `perimeter_tract`)
+- Design (one change against R15): every tract section adds R = 12 μ dx (S/2)² / A³ to its resistance (implicit, in
+  Rb; the lagged steady term no longer subtracts it). Open sections: negligible (< 0.1 dyn s/cm⁵ at A > 0.3); at
+  0.01 cm² ~2e3, at 1e-4 ~2e9. `SPEAKER_SLIT=1` (with `SPEAKER_TRUE=1 SPEAKER_VELSUP=1`).
+- Prediction (before): moon line stable (no sample > 30 × median; words > 0); the flow falls continuously into each
+  closure, so edges over p90 fall from 18 / 10 / 18 to ≤ 9 / 9 / 9; hold windows quieter above 2 kHz (t hf +12 → ≤ −10);
+  vowels unchanged (gate-level: worst cents within ±5 of R12); voicing in sealed closures stays ~0 (C5 not on).
+  Course change if: still unstable, or edges ≥ 13 on a line → report, no patch.
+- Command / tool: `SPEAKER_TRUE=1 SPEAKER_VELSUP=1 SPEAKER_SLIT=1 python3 m24_blowup.py moon` and `… scorecard.py i2c3c`
 - Result (after): …
+
