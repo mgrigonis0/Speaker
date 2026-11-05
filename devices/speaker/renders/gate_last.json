@@ -137,7 +137,7 @@
   },
   {
    "name": "PH 5.7 max |cents|",
-   "value": 10.852846060438338,
+   "value": 10.85284606004029,
    "lo": 0,
    "hi": 15,
    "ok": true,
@@ -155,7 +155,7 @@
   },
   {
    "name": "PH 5.7 snap p99 (worst note)",
-   "value": 8.904750092849692,
+   "value": 8.904750092851351,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -164,7 +164,7 @@
   },
   {
    "name": "VC same-pitch vowel change: 100 Hz re note (dB)",
-   "value": 19.67079883214113,
+   "value": 19.670798832140868,
    "lo": -99,
    "hi": 6,
    "ok": false,
@@ -236,7 +236,7 @@
   },
   {
    "name": "PH 10 max |cents|",
-   "value": 8.388541448501647,
+   "value": 8.388541449471399,
    "lo": 0,
    "hi": 15,
    "ok": true,
@@ -254,7 +254,7 @@
   },
   {
    "name": "PH 10 snap p99 (worst note)",
-   "value": 8.403868762467445,
+   "value": 8.4038687624668,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -272,7 +272,7 @@
   },
   {
    "name": "AR lyric 5.7 max |cents|",
-   "value": 13.60752792668977,
+   "value": 13.607527931071186,
    "lo": 0,
    "hi": 15,
    "ok": true,
@@ -290,7 +290,7 @@
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
-   "value": 9.338840472516223,
+   "value": 9.338840472516297,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -307,5 +307,5 @@
    "baseline": NaN
   }
  ],
- "when": "2026-11-04 03:55"
+ "when": "2026-11-05 12:45"
 }
