@@ -160,3 +160,21 @@ Template:
   **R2's statements "/s/ +24 dB" and "/g/ +24 dB" are withdrawn**; the other R2 facts (nasals bright, /l/ closed,
   /t/ voiced) still stand (measured on interior tokens). C4 loses its "/s/ too loud" motivation: its target stays the
   noise after releases.
+
+## R8 — 2026-11-05 — C4: the published jet-source law (√A, speed from the flow at 500 Hz)
+- Iteration / component: I1 / C4 (air jets) · Body parts: jets (11), teeth (08 / 11); coupling: flow (06) → source
+- Kind: modelling
+- Data: Birkholz 2014 (p_s = G |v|³ √A_min, v = flow low-passed first order at 500 Hz; after Stevens 1998 p. 103; S1
+  read 11-04); D1 references (M4 per consonant)
+- Design (one change, the law): the existing option-B source (ρ v² (v/c) dipole at the teeth, (v/c)² free jet) gets the
+  published √A factor, normalised at our /s/ constriction (0.07 cm², R7 geometry) so the /s/ gain fitted on 11-04
+  carries over (`SPEAKER_JET_SQA=0.07`); the jet speed comes from the flow low-passed at 500 Hz (`SPEAKER_JETFC=500`,
+  was the < 5 Hz mean flow, which starts from ~0 after every closure: no noise right after releases). The glottis keeps
+  Story's source in this run (the same law there is iteration 2: one site at a time).
+- Prediction (before): /t/ /k/ get noise right after the release: /t/ centroid 0.6-1.1 kHz → into the singers' IQR
+  (0.86-4.4 kHz) and /t/ hf (−33 / −38 dB) up toward −27..−18; /s/ /sh/ levels within ±3 dB of R7 (−16.1 / −10.3; the
+  500 Hz speed keeps the voicing ripple in v, which raises the mean of v³ a little); near-closed jets quieter (√A:
+  0.002 cm² → −12 dB), so edges over p90 do not rise (R7: 10 / 8 / 3). Course change if: hiss fills the vowels or the
+  edges rise by > 3 on a line → revert, list for iteration 2.
+- Command / tool: `SPEAKER_JET_SQA=0.07 SPEAKER_JETFC=500 python3 scorecard.py i1c4` (numba cache cleared first)
+- Result (after): …
