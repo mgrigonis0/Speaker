@@ -320,4 +320,15 @@ Template:
   row: may overshoot); n / m unchanged (support off outside stop holds); vowels unchanged. Course change if: m / n or
   vowels change, or edges rise > 3 on a line → off.
 - Command / tool: `SPEAKER_VELSUP=1 python3 m23_hold_flows.py row`, then `SPEAKER_VELSUP=1 python3 scorecard.py i2c6`
-- Result (after): …
+- Result (after): **the mechanism works as predicted; the line gets worse → off by the course rule (edges +5 row,
+  +5 moon).** Flows (M23): /t/ membrane 230 → 0.2 cm³/s, out 304 → 78, glottal inflow 399 → 203 (pressure builds
+  behind the closure); d 18 → 0.4 / 14 → 1.7; n m unchanged (as predicted). **For the first time the stops carry noise:**
+  /t/ centroid 0.68 → 3.81 kHz (row), 0.61 → 2.73 (sells) — inside the singers' 0.86-4.37 (R8's missed target); /k/ 1.1
+  → 3.9 kHz; /d/ closure min −18.9 → **−44.8 dB** (a real closure). But far too loud **inside the hold window**: /t/ hf
+  −32 → **+6.0 dB** re vowel (singers −27..−18), /d/ hf −34 → −4.8 (−30..−22), /k/ level −15 → −2.9. Edges over p90
+  8 → 13, 10 → 11, 4 → 9; Whisper row 0.33 → 0.00, sells 0.17 → 0.33, moon 0.25. Phones inside 28 → 34, 27 → 26, 32 → 36.
+  **Reading:** with the pressure now held, the 0.01 cm² floor that every "closed" cell keeps becomes a jet at full
+  pressure (v ≈ √(2P/ρ) ≈ 3000 cm/s) and hisses through the hold (M13 saw this on 11-04). The support is right and
+  needs the seal: **next run C3b = sealed closures with the support on** (the R6 true-area mode), measured with M23
+  and the scorecard.
+
