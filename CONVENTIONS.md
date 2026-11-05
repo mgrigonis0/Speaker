@@ -56,7 +56,8 @@ Workflow guards that enforce it:
   numbers in one slice: stop and report.
 - **Ears before numbers:** after any audible change, render a short before / after and compare its spectrogram with a
   real singer before calling anything "in range". A number passing never counts if the sound got worse.
-- **Fresh chat per step** (from the handoff): drift grows with session length.
+- **Chats:** the user decides when to move to a new chat (user, 2026-11-05). Do not suggest it; keep the handoff current
+  so a move is possible at any time.
 - **Every run is planned and logged first** (user rule, 2026-11-05; Speaker: `devices/speaker/research/RUNS.md`): before
   any render, measurement or test, write the plan step it serves, the body part(s) it touches, the data it uses (or the
   research that gets missing data), a numeric prediction with its reason, and whether it is modelling, measurement or
