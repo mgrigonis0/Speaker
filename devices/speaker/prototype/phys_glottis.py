@@ -1071,7 +1071,7 @@ def simulate_bcm(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, pr
 def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, Pl, prm, cdec, ach, colk, dyn, tri,
                        P, U, Uw, Xw, ULr, y, sc, nf=np.zeros(1), rec_c=1200.0, A_end=np.zeros(1), Ulp=np.zeros(1), dcfix=1.0, hfst=np.zeros(1), hffix=1.0,
                        dV0=np.zeros(1), dV1=np.zeros(1), S_end=np.zeros(1), bA_end=np.zeros(1), dx_end=np.zeros(1),
-                       dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0,
+                       dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0, wradm=np.zeros(1),
                        mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), jetc=np.zeros(2),
                        gap0=np.zeros(1), gap1=np.zeros(1), ctst=np.zeros(1), dbg=np.zeros((1, 1)),
                        rt0=np.zeros(1), rrate=np.zeros(1), rcap=np.zeros(1), hfx=np.zeros(1),
@@ -1584,7 +1584,9 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 uw_old = Uw[s]
                 Uw[s] = (Uw[s] * k0w + P[s] - Xw[s]) / k1w
                 Xw[s] += dt * Uw[s] / Cw[s]
-                if wrad > 0.0:
+                if wrad > 0.0 and (wradm.shape[0] != ns or wradm[s] > 0.0):
+                    # C5 (R9): wradm = which walls radiate (Birkholz & Zhang 2025: the vocal-tract walls, through the
+                    # mouth radiation); shape (1,) = all walls (the 11-03 trial, subglottis included)
                     out[t] += wrad * (Uw[s] - uw_old) / dt
         net = -Uw.copy()
         for k in range(nm):

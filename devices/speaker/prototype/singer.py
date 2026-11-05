@@ -310,7 +310,7 @@ TURB_K_LAST = 1.0e-4 # TEMPORARY noise source constant (cgs): Flanagan & Cherry 
 PT_VPC = 1e-6     # = phys_tract.VP_CLOSED (closed velum port for planning frames)
 FF_ART = True     # Stage B: pitch feed-forward over the articulated vowels (False: each note's first vowel only)
 TEETH_REACH = 2.0  # cm: a jet leaving this far or less behind the incisors meets them (slice 1, hand-picked: flagged)
-WALL_RAD = 0.0    # slice 1: wall radiation (phys_glottis wrad) OFF: radiating the inner-wall volume velocity unattenuated made
+WALL_RAD = float(os.environ.get('SPEAKER_WALLRAD', '0'))    # C5 (R9): 1 = supraglottal walls radiate (B&Z 2025); slice 1: wall radiation (phys_glottis wrad) OFF: radiating the inner-wall volume velocity unattenuated made
                   # vowels 4 dB darker and raised snap 4.4 -> 16.8 (subglottal closure pulses). Real wall radiation passes
                   # thick tissue (neck, cheeks, chest): needs measured skin-vibration data before it is used (to research)
 A_CLOSED = 0.01   # cm^2: full closures in the 1D network (the solver needs A > 0; 1e-3 made lip radiation unstable)
@@ -623,6 +623,10 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
             pb = int(hit[0]) if len(hit) else -1
         import phys_tract as PT
         tract_sec = keys['tract']
+        # C5 (R9): the radiating walls are the vocal tract's and the nose's (Birkholz & Zhang 2025); the trachea's walls
+        # radiate through the chest, not the mouth (radiating them made subglottal closure pulses, 11-03)
+        WRADM = np.zeros(len(arr['A'])); WRADM[list(tract_sec)] = 1.0
+        if 'nasal' in keys: WRADM[list(keys['nasal'])] = 1.0
         # S2z: tract areas per chunk edge and the wall velocity there (central difference), so the moving-wall
         # flow ramps continuously across chunks instead of stepping at every chunk edge
         if art is not None:
@@ -802,7 +806,7 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
                                  Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)), **tkw,
-                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=JETC, **ct, **({} if HFX is None else dict(hfx=HFX)), **({} if DBG is None else dict(dbg=_dbg)))
+                                 **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, wradm=WRADM, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=JETC, **ct, **({} if HFX is None else dict(hfx=HFX)), **({} if DBG is None else dict(dbg=_dbg)))
         if DBG is not None:
             DBG.append(_dbg)
         if MEM_REC is not None and VEL_MEM:

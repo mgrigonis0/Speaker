@@ -178,3 +178,21 @@ Template:
   edges rise by > 3 on a line → revert, list for iteration 2.
 - Command / tool: `SPEAKER_JET_SQA=0.07 SPEAKER_JETFC=500 python3 scorecard.py i1c4` (numba cache cleared first)
 - Result (after): …
+
+## R9 — 2026-11-05 — C5: voice through the walls (supraglottal walls radiate, Birkholz & Zhang 2025)
+- Iteration / component: I1 / C5 (walls) · Body parts: walls (07), radiation (06); coupling: closure → wall motion → sound
+- Kind: modelling
+- Data: Birkholz & Zhang 2025 (read 11-04: the radiated sound includes the sum of the vocal-tract wall volume
+  velocities through the mouth radiation, no tissue attenuation; our wall m / r / k sit in their fitted family);
+  D1 closure depths (M4 `min`: b −37..−18, d −29..−11 dB re vowel)
+- Design (one change): the existing wall radiation (`wrad`, off since 11-03) is switched on for the tract and nose walls
+  only (`wradm` mask); the 11-03 trial also radiated the trachea's walls, which made the subglottal closure pulses
+  (snap 4.4 → 16.8) — the trachea radiates through the chest, not the mouth. `SPEAKER_WALLRAD=1`.
+- Before the run, from R7's numbers: our voiced closures are **not** silent today — b min −11 (singers −37..−18), d −13
+  (−29..−11), voiced share 0.94-1.0 — because the 0.01 cm² floor leaks (C3's seal was not kept). So C5 cannot show its
+  purpose in this iteration; the run measures how much the walls add, for iteration 2 (with the seal).
+- Prediction (before): closure `min` rises ≤ 2 dB at b / d (the leak dominates); vowels darker by < 1 dB (published
+  model, no trachea); edges over p90 ±2; words ±0.1. Course change if: vowels darken > 2 dB or edges rise > 3 → keep
+  off, iteration 2 with the seal.
+- Command / tool: `SPEAKER_WALLRAD=1 python3 scorecard.py i1c5` (after R8; on R8's decision)
+- Result (after): …
