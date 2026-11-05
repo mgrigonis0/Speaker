@@ -39,6 +39,11 @@ IMPLICIT_BC = _os.environ.get('SPEAKER_IMPBC', '0') == '1'   # consonant-release
 A_SHUT = 0.02        # cm^2: a section at or below this is a closure (the singer floors closures at 0.01 for the solver):
                      # no physical flow, no jet noise (the floor's leak jet filled every closure with spikes, slice 1)
 TURB_A = 1.0         # cm^2: sections wider than this never get a turbulence source (their U^3 A^-2.5 is negligible)
+# C4 (R8, 2026-11-05): published jet-source law p_s = G |v|^3 sqrt(A) (Birkholz 2014 after Stevens 1998 p. 103): the source
+# also scales with sqrt(constriction area), which quietens jets at near-closed openings. Written as the option-B law times
+# sqrt(A / JET_SQA): JET_SQA = our /s/ constriction area (0.07 cm^2, the sells line) so the fitted /s/ gain carries over
+# at /s/ itself (normalisation, not a new number). 0 = off (old law). NB numba bakes this global: clear __pycache__.
+JET_SQA = float(_os.environ.get('SPEAKER_JET_SQA', '0'))
 TURB_REC = 1800.0    # critical Reynolds number for supraglottal turbulence (commonly used value; primary not read)
 
 B_LUNG = 4
@@ -1335,6 +1340,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                         if Re_ > TURB_REC:
                             gate_ = np.sqrt(max(0.0, 1.0 - (TURB_REC / Re_) ** 2))
                             ps_ = jetc[1] * RHO * vj_ * vj_ * (vj_ / C) ** 2 * nfs[t] * gate_
+                            if JET_SQA > 0.0: ps_ *= np.sqrt(au_ / JET_SQA)
                             q_ = 0.5 * RHO * vj_ * vj_
                             drive += wj_ * max(-q_, min(q_, ps_))
                             jsum += wj_ * max(-q_, min(q_, ps_))
@@ -1431,6 +1437,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                             gate_ = np.sqrt(max(0.0, 1.0 - (TURB_REC / Re_) ** 2))
                             wd_ = tmask[b] if tmask[b] > 0.01 else 0.0          # dipole share (obstacle presence 0..1); free jets ~ TURB_FREE: pure quadrupole
                             ps_ = (wd_ * jetc[0] * (vj_ / C) + (1.0 - wd_) * jetc[1] * (vj_ / C) ** 2) * RHO * vj_ * vj_ * nfs[t] * gate_
+                            if JET_SQA > 0.0: ps_ *= np.sqrt(au_ / JET_SQA)
                             q_ = 0.5 * RHO * vj_ * vj_
                             dP += wj_ * max(-q_, min(q_, ps_))
                             jsum += wj_ * max(-q_, min(q_, ps_))

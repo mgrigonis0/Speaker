@@ -135,6 +135,11 @@ def timeline(sylls, P0=5.7):
         # in the breath ramp before phonation, user 15:48 "r in row weak"): breath rises as a raised cosine over
         # singer.ONSET and phonation starts at the onset threshold (gate S2: 3.88 cmH2O)
         tc = (t - sum(durs)) if k_ else (t_voice(P0) if onset else 0.0)
+        # R7 (2026-11-05): the first syllable's onset comes BEFORE its vowel, as every other onset ends on its note change
+        # (R3: syllable periods run vowel onset -> vowel onset); the first note is longer by that lead (it used to start
+        # the onset at t_voice inside the note: "She" overlapped "sells", the first vowel had no time)
+        lead = (tc + sum(durs)) if (k_ == 0 and onset) else 0.0
+        t += lead
         for p, dd in zip(onset, durs):
             ev.append((kind(p)[0], p, tc, tc + dd)); tc += dd
         t_end = t + d
@@ -153,7 +158,7 @@ def timeline(sylls, P0=5.7):
         tcc = t_end - coda_d
         for p in coda:
             kk, dd = kind(p, True); dd *= sc[k_]; ev.append((kk, p, tcc, tcc + dd)); tcc += dd
-        notes.append((midi, d, vs[0]))
+        notes.append((midi, d + lead, vs[0]))
         t = t_end
     # a stop followed by another consonant is released before the next one starts (singers release "boat"'s t before
     # "gently"; overlapping closures at the same place made one silent 0.18 s closure, user 15:48 "t in boat almost

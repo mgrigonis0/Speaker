@@ -122,3 +122,21 @@ Template:
   velum / nose branch at a true seal, voicing collapse in closures (no wall voice until C5).
 - Updates: `SPEAKER_TRUE` code kept (default 0) with the bench mode; `renders/scorecard_i1c3.json`, `sc_i1c3_row.mp3`;
   PLAN §5 iteration-2 list gets "C3 in the singer"; next: C4.
+
+## R7 — 2026-11-05 — C1 fix: the first syllable's onset comes before its vowel (found while planning C4)
+- Iteration / component: I1 / C1 (default score) · Body parts: control (01); its effect lands on tongue / lips (08), jets (11)
+- Kind: modelling of the control layer (a timing error, not a parameter)
+- Data: D1 (R3: the syllable period is measured vowel onset → vowel onset, so a line's first onset lies BEFORE its first
+  note's vowel); the score's own rule "onset consonants end on the note change"
+- Found: `score.timeline` starts the first syllable's onset at the voice-start time (t_voice ≈ 0.28 s) inside a 0.347 s
+  note; "She" puts SH at 0.278-0.409 s while "sells"' S already starts at 0.174 s (two constrictions at once, and the
+  first vowel has no time). Both of R2's largest outliers are line-initial: /s/ of "sells" +24 dB re vowel (singers
+  −16..−10), /g/ of "Give" +24 dB. The row line (long first note) hid it.
+- Design: if the first syllable has an onset, its consonants run from t_voice, its vowel starts after them, and the first
+  note is longer by that lead (t_voice + onset), so every vowel keeps its measured period (R3). No new number.
+- Prediction (before): sells /s/ falls from +24 to −16..−5 dB re vowel (near the /sh/ at −12, same jet law); moon's /g/
+  outlier falls ≥ 15 dB; fresh-line words rise above 0 (the line's first word becomes a word); row line words / edges
+  change little (its first onset already fit: ±0.1, ±2 edges). Course change if: the /s/ stays > 0 dB → it is the jet law
+  (C4), not the timing.
+- Command / tool: `python3 scorecard.py i1c1b` (all three lines)
+- Result (after): …
