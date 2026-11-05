@@ -393,5 +393,22 @@ Template:
   vowels unchanged (gate-level: worst cents within ±5 of R12); voicing in sealed closures stays ~0 (C5 not on).
   Course change if: still unstable, or edges ≥ 13 on a line → report, no patch.
 - Command / tool: `SPEAKER_TRUE=1 SPEAKER_VELSUP=1 SPEAKER_SLIT=1 python3 m24_blowup.py moon` and `… scorecard.py i2c3c`
-- Result (after): …
+- Result (after): **miss, much worse; off.** Its premise (R16) was void before the result came in. Words 0.00 / 0.00 / 0.00
+  ("Yum, yum, yum…", "Hehehe…", "You"); edges over p90 20 / 15 / 16 (R15 18 / 10 / 18); phones inside 25 / 18 / 26;
+  worst cents 99 / 71. The slit term is applied to every section (nasal and subglottal ones too, where S / 2 is not a
+  slit width) and it changes the voice, not only the closures. Not investigated further (two-attempt limit on C3b).
+
+## Routine 2 — 2026-11-05 — C3b stopped after two misses (R15, R17)
+- What is known: the stop system needs four things at once — the velum held (R14 works), the closure sealed (the seal
+  holds, R15), the release without clicks, and voice through the walls during the hold (C5, built). Each added alone to
+  the line made it worse; my readings of why were wrong twice (R10, R16), both from probes I had not validated.
+- What is not known: why the sealed tube, which releases exactly at Massey's physics on the bench (R5), clicks and rings
+  in the singer. The bench and the singer differ by the folds, the velum / nose, the jets, the walls, moving 1 ms frames
+  and the line's controller.
+- Proposed method (instead of more patches on the line): **grow the bench toward the singer one element at a time**
+  (M20 tube → + folds as source → + velum / nose → + jet source → + walls → + the line's geometry frames for one
+  syllable "ada"), with the same release measures (level, 1-ms spikes, hold level above 2 kHz) at each step; the first
+  element that breaks the release is the fault, measured, not guessed. Probes are validated on a known case first.
+- Body as default after iteration 2 so far: C1, C4, R12 lip exit loss. Off: true areas, velum support, wall voice, slit.
+
 
