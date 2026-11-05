@@ -242,7 +242,7 @@ Template:
   Course change if: m / n change or edges rise > 3 → keep off.
 - Command / tool: `python3 m21_velum_hold.py r10_off row`, `SPEAKER_VELSUP=1 python3 m21_velum_hold.py r10_on row`,
   then `SPEAKER_VELSUP=1 python3 scorecard.py i1c6` on top of the kept changes
-- Result (after): **prediction wrong: today's body does not vent** (`m21_velum_hold.py r10_off row`): nasal / oral in
+- Result (after) [**withdrawn by R13: the pressure ratio hid a 230 cm³/s vent; the body does vent**]: **prediction wrong: today's body does not vent** (`m21_velum_hold.py r10_off row`): nasal / oral in
   holds t 0.022, d 0.013 / 0.012 (oral 3.8 / 3.1 / 2.5 cmH2O, nasal <= 0.08). The 11-04 venting happened under the seal;
   with the 0.01 floor the oral pressure leaks out of the closure instead. The support has nothing to act on now: the
   "on" run and its scorecard were **not made**; the support stays built and off, for iteration 2 with the seal.
@@ -301,4 +301,23 @@ Template:
   60-120 cm³/s); for t / d less (pressure builds: 2.5-3.8 cmH₂O). Then the leak path is the cells' 0.01 floor itself
   and C3b (the seal) is the cure; if the radiated flow is small (< 20), the storage terms or the measure are wrong.
 - Command / tool: `python3 m23_hold_flows.py row`
+- Result (after) (mean over the hold, cm³/s: glottis in / lips + nostrils out / velum membrane):
+  b 128 / 54 / −31 · **t 399 / 304 / 230** · d 107 / 98 / 18 · d 112 / 50 / 14 · n 170 / 170 / 1 · m 134 / 135 / −1.
+  (1) **The velum vents /t/:** 230 cm³/s through the membrane for 47 ms = **11 cm³ of velum displacement** (a real velum
+  moves < 1 cm³) — the 11-04 bulge, here without any seal. **R10's measure was wrong:** the pressure on the nasal side
+  stays low because the nose radiates the vented air freely; nasal / oral pressure (0.02) hid a large flow. R10's
+  "today's body does not vent" is **withdrawn**. (2) /d/ leaks out of the mouth: 92 % of the inflow leaves by the lips
+  (the 0.01 floor, as predicted). (3) /b/: only 42 % leaves; the membrane flows back into the mouth (−31), the rest is
+  stored. → next run: C6 support (built in R10) with M23 as its measure; then the seal.
+
+
+## R14 — 2026-11-05 — I2 / C6: the raised velum held during stop holds (R10's support, now measured by flow)
+- Iteration / component: I2 / C6 · Body parts: velum (10); coupling: oral pressure → velum → nose · Kind: modelling
+- Data: R13 (membrane flow in holds: t 230, d 14-18, b −31 cm³/s); anatomy (raised velum against the pharyngeal wall)
+- Design: the R10 support (`SPEAKER_VELSUP=1`): during oral stop holds the membrane cannot move further toward the nose.
+- Prediction (before): membrane flow in holds ≤ 0 (t 230 → ≤ 0); /t/ out-flow falls by ~200 cm³/s at first, the oral
+  pressure behind /t/ rises toward lung (3.7 → ≥ 5); /t/ release level up a few dB (singers −18..−11 re vowel; ours −7
+  row: may overshoot); n / m unchanged (support off outside stop holds); vowels unchanged. Course change if: m / n or
+  vowels change, or edges rise > 3 on a line → off.
+- Command / tool: `SPEAKER_VELSUP=1 python3 m23_hold_flows.py row`, then `SPEAKER_VELSUP=1 python3 scorecard.py i2c6`
 - Result (after): …
