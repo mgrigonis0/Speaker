@@ -329,6 +329,14 @@ A_SEAL = float(os.environ.get('SPEAKER_SEAL_A', '1e-4')) if os.environ.get('SPEA
 CONTACT = os.environ.get('SPEAKER_CONTACT', '0') == '1'
 HF_EXT = os.environ.get('SPEAKER_HFX', '0') == '1'      # test 1 (2026-11-04): sqrt(f) wall losses continued above 8 kHz
 REL_TIME = os.environ.get('SPEAKER_RELTIME', '1') == '1'   # consonant-release stage part 2b (only acts with CONTACT)
+# C3 (iteration 1, R5 / R6, 2026-11-05): closures as TRUE areas moving per sample. The score is also built at TSUB x the chunk
+# rate (1 ms frames, same score); each chunk hands the solver its TSUB + 1 frames of the true open area (score.frame_open:
+# 0 at contact) floored at A_TRUE inside (numerical) and A_CLOSED at the lips (their radiation), with monotone slopes, and
+# the solver moves areas, volumes and inertances together per sample; a cell at <= 1.1 A_TRUE is contact (no flow).
+# Replaces the 0.01 cm^2 leak floor and the separate contact gap for the tract. SPEAKER_TRUE=1 = on. No new physical number
+# (TSUB = 10: 1 ms frames, a resolution choice; A_TRUE 1e-4: numerical floor tested stable on the bench, R5).
+TRUE_AREA = os.environ.get('SPEAKER_TRUE', '0') == '1'
+TSUB = 10; A_TRUE = 1e-4
 
 
 def _floor(a):
@@ -595,7 +603,18 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         if art is not None:                    # Stage B: the articulator's tract and velum trajectories
             na = len(art['areas']); ix = np.minimum(np.arange(nchunk), na - 1)
             traj = _floor(np.asarray(art['areas'])[ix]); vp_c = np.asarray(art['vp'])[ix]
-            if CONTACT and 'aopen' in art:
+            if TRUE_AREA:
+                import score as _SC
+                artf = _SC.build(art['_sylls'], CPS * TSUB, n_grid=art['n_grid'], P0=art.get('_P0', P0))
+                af = np.asarray(artf['aopen'], float); need = nchunk * TSUB + 1
+                if len(af) < need:
+                    af = np.vstack([af, np.repeat(af[-1:], need - len(af), 0)])
+                af = np.maximum(af[:need], A_TRUE); af[:, -1] = np.maximum(af[:, -1], A_CLOSED)
+                hsub = 1.0 / (CPS * TSUB); dd_ = np.diff(af, axis=0) / hsub; m_af = np.zeros_like(af)
+                d0_, d1_ = dd_[:-1], dd_[1:]; mc_ = 0.5 * (d0_ + d1_); lim_ = 3.0 * np.minimum(np.abs(d0_), np.abs(d1_))
+                m_af[1:-1] = np.where(d0_ * d1_ > 0, np.sign(mc_) * np.minimum(np.abs(mc_), lim_), 0.0)
+                traj = af[::TSUB][:nchunk].copy()                       # chunk-edge areas = the fine frames at the edges
+            if CONTACT and 'aopen' in art and not TRUE_AREA:
                 # M14: a cell is constrained only where its true opening is below the network floor (A_CLOSED); elsewhere
                 # it is left free (1e9), so vowels and open consonants are unchanged bit for bit
                 op_ = np.asarray(art['aopen'])[ix]
@@ -768,11 +787,21 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                     mv['dxv0'][tract_sec] = x_edge[i]; mv['dxv1'][tract_sec] = x_edge[min(i + 1, nchunk - 1)]
                 if pb >= 0:
                     mv['bA_end'] = arr['bA'].copy(); mv['bA_end'][pb] = max(vp_next, PT.VP_CLOSED)
+        tkw = {}
+        if TRUE_AREA and tract_areas is not None and art is not None:
+            arr['A'][tract_sec] = af[i * TSUB]
+            As_ = np.tile(arr['A'], (TSUB + 1, 1)); Ms_ = np.zeros_like(As_)
+            As_[:, tract_sec] = af[i * TSUB:(i + 1) * TSUB + 1]; Ms_[:, tract_sec] = m_af[i * TSUB:(i + 1) * TSUB + 1]
+            tkw = dict(A_sub=As_, M_sub=Ms_, tshut=1.1 * A_TRUE)
+            if A_end is not None:                                       # the fine frames carry the areas: drop the chunk path
+                A_end = None
+                mv = {k: v for k, v in mv.items() if k not in ('dV0', 'dV1')}
+                tkw.update(mv)
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,
                                  *(() if nf is None else (nf[s0:s0 + CH].copy(),)),
-                                 Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)),
+                                 Ulp=ulp, hfst=hfs, **({} if A_end is None else dict(A_end=A_end, **mv)), **tkw,
                                  **({} if nfs is None else dict(nfs=nfs[s0:s0 + CH].copy(), tmask=(tmask if tm_chunks is None else tm_chunks[i]), kturb=TURB_K)), wrad=WALL_RAD, mem=MEM, memst=MEMST, memrec=MEMREC, jetc=JETC, **ct, **({} if HFX is None else dict(hfx=HFX)), **({} if DBG is None else dict(dbg=_dbg)))
         if DBG is not None:
             DBG.append(_dbg)

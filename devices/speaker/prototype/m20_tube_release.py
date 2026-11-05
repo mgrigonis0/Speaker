@@ -37,7 +37,7 @@ CLOSING = 0.03
 A_CL = 0.01                                        # = singer.A_CLOSED (the network floor at a closure)
 
 
-def run(contact=True, rate=100.0, moving=True, ncell=42, behind=2.0, P0=5.7, herm=False, cvol=0.0, dbg=None, ncl=2, peel=None):
+def run(contact=True, rate=100.0, moving=True, ncell=42, behind=2.0, P0=5.7, herm=False, cvol=0.0, dbg=None, ncl=2, peel=None, true=False, sub=10):
     # cvol: a tried-and-reverted solver option (M20 note); kept as an argument so the record of the call stays readable
     A0 = np.full(ncell, A_TR)
     import phys_tract as PT
@@ -86,6 +86,22 @@ def run(contact=True, rate=100.0, moving=True, ncell=42, behind=2.0, P0=5.7, her
     dch = np.diff(a_edge, axis=0) / (CH / FS); v_edge = np.zeros_like(a_edge)
     d0, d1 = dch[:-1], dch[1:]; mc = 0.5 * (d0 + d1); lim = 3.0 * np.minimum(np.abs(d0), np.abs(d1))
     v_edge[1:-1] = np.where(d0 * d1 > 0, np.sign(mc) * np.minimum(np.abs(mc), lim), 0.0)
+    if true:
+        # C3 bench (R5): the closure cells' TRUE area at 1 ms frames (sub per chunk), floor 1e-4 at contact, monotone slopes
+        A_T = 1e-4
+        def true_area(tt, d):
+            if tt < T_CLOSE - CLOSING:
+                return A_TR
+            if tt < T_CLOSE:
+                u = (tt - (T_CLOSE - CLOSING)) / CLOSING; return A_T + (A_TR - A_T) * (1 - mj(u))
+            if tt < t_rel + d:
+                return A_T
+            return min(A_TR, A_T + rate * (tt - t_rel - d))
+        ts_ = np.arange(nch * sub + 1) * (CH / FS) / sub
+        a_sub = np.array([[true_area(x, d) for d in peel] for x in ts_])
+        dd = np.diff(a_sub, axis=0) / ((CH / FS) / sub); m_sub = np.zeros_like(a_sub)
+        d0_, d1_ = dd[:-1], dd[1:]; mc_ = 0.5 * (d0_ + d1_); lim_ = 3.0 * np.minimum(np.abs(d0_), np.abs(d1_))
+        m_sub[1:-1] = np.where(d0_ * d1_ > 0, np.sign(mc_) * np.minimum(np.abs(mc_), lim_), 0.0)
     st = [np.zeros(NS), np.zeros(NB), np.zeros(NS), np.zeros(NS), np.zeros(NB), np.zeros(2 * G.NSLICE * (G.NV + 1)), np.zeros(2)]
     ulp = np.zeros(NB); hfs = np.zeros(4 * NB + 4 * NS); CTST = np.zeros(NB)
     out = np.zeros(N); pbehind = np.zeros(nch); ugc = np.zeros(nch)
@@ -107,7 +123,12 @@ def run(contact=True, rate=100.0, moving=True, ncell=42, behind=2.0, P0=5.7, her
                     dV0[sec] = v_edge[i] * dxs; dV1[sec] = v_edge[i + 1] * dxs; kw.update(dV0=dV0, dV1=dV1)
         else:
             arr['A'][sec] = A_TR
-        if contact:
+        if true:
+            As_ = np.tile(arr['A'], (sub + 1, 1)); Ms_ = np.zeros_like(As_)
+            As_[:, sec] = a_sub[i * sub:(i + 1) * sub + 1]; Ms_[:, sec] = m_sub[i * sub:(i + 1) * sub + 1]
+            arr['A'][sec] = a_sub[i * sub]
+            kw = dict(A_sub=As_, M_sub=Ms_, tshut=1.1e-4)
+        elif contact:
             g0, g1 = gap_edge[i], gap_edge[i + 1]
             if min(g0.min(), g1.min()) < A_CL or (tc[i] < t_rel + peel.max() + A_TR / rate and tc[i + 1] > T_CLOSE):
                 gap0 = np.full(NS, 1e9); gap1 = np.full(NS, 1e9); gap0[sec] = g0; gap1[sec] = g1
@@ -118,7 +139,7 @@ def run(contact=True, rate=100.0, moving=True, ncell=42, behind=2.0, P0=5.7, her
                     kw.update(rt0=rt0, rrate=rr, rcap=rc)
             else:
                 CTST[:] = 0.0
-        elif not moving:
+        elif not moving and not true:
             raise ValueError('no closure at all')
         if dbg is not None and abs(tc[i] - t_rel) < 0.03:
             kw['dbg'] = np.zeros((CH, 12))
@@ -129,7 +150,9 @@ def run(contact=True, rate=100.0, moving=True, ncell=42, behind=2.0, P0=5.7, her
         if 'dbg' in kw:
             dbg.append((s0, kw['dbg']))
         out[s0:s0 + CH] = o[0]; pbehind[i] = st[0][tr[jc[0] - 1]]; ugc[i] = float(np.mean(o[1]))
-        if moving and np.any(a1 != a0):
+        if true:
+            arr['A'][sec] = a_sub[(i + 1) * sub]
+        elif moving and np.any(a1 != a0):
             arr['A'][sec] = a1
     return out, pbehind / G.CMH2O, ugc, t_rel
 

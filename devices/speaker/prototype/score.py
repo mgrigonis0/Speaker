@@ -329,7 +329,8 @@ def build(sylls, cps, n_grid=None, P0=5.7):
                 # M14: the true opening grows from contact (0) at the same rate
                 aopen[i, closed] = np.maximum(aopen[i, closed], np.minimum(aopen[i1, closed], grow - 0.01))
     shapes = {v: frame_areas(T[v], n) for v in set(v for _, v in vt)}
-    return dict(notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes],
+    return dict(_sylls=sylls, _P0=P0,
+                notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes],
                 note_areas=[shapes[v][0] for m, d, v in notes], note_lens=[shapes[v][1] for m, d, v in notes],
                 L=float(np.mean(lens)), n_grid=n, areas=areas, aopen=aopen, rels=rels, lens=lens, vp=vp, addu=addu, free=free,
                 events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev], n_chunks=nchunk, vowel_targets=vt, vw=vw,

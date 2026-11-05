@@ -1069,8 +1069,15 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                        dxv0=np.zeros(1), dxv1=np.zeros(1), nfs=np.zeros(1), tmask=np.zeros(1), kturb=0.0, wrad=0.0,
                        mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), jetc=np.zeros(2),
                        gap0=np.zeros(1), gap1=np.zeros(1), ctst=np.zeros(1), dbg=np.zeros((1, 1)),
-                       rt0=np.zeros(1), rrate=np.zeros(1), rcap=np.zeros(1), hfx=np.zeros(1)):
-    """gap0, gap1, ctst (M14 contact element, 2026-11-04): optional TRUE open area of each section at the chunk start / end
+                       rt0=np.zeros(1), rrate=np.zeros(1), rcap=np.zeros(1), hfx=np.zeros(1),
+                       A_sub=np.zeros((1, 1)), M_sub=np.zeros((1, 1)), tshut=0.0):
+    """A_sub, M_sub, tshut (C3, iteration 1, 2026-11-05): optional per-sample tract areas. A_sub (m+1, ns) = the cell areas at
+    m+1 evenly spaced instants across the chunk (the 1 ms geometry frames, ends included), M_sub their slopes (cm^2/s,
+    monotone-limited by the caller); every sample takes the cubic Hermite area between its two frames and the wall
+    flow from its exact derivative (dV/dt = dx dA/dt), so areas, volumes and inertances move together per sample from
+    one geometry (no 10 ms path, no separate contact gap). tshut > 0: a boundary next to a cell at or below tshut is at
+    contact (no flow), and the Borda-Carnot jet loss is solved implicitly on every boundary. A_sub empty = off.
+    gap0, gap1, ctst (M14 contact element, 2026-11-04): optional TRUE open area of each section at the chunk start / end
     (cm^2; 0 = tissue contact; >= 1e8 = no constraint), linear across the chunk. A section's VOLUME keeps the floored area A
     (solver stability); the FLOW through it sees G = min(A, gap): each boundary adds the extra series inertance
     rho dx / 2 (1/G - 1/A) of each neighbouring half-section, Poiseuille friction 8 pi mu dx / 2 (1/G^2 - 1/A^2) (circular
@@ -1118,6 +1125,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
         else:
             Lb[b] = RHO * 0.5 * (dx[l] / A[l] + dx[r] / A[r]); Rb[b] = 0.5 * (Rv[l] + Rv[r])
     moving = A_end.shape[0] > 1
+    sub = A_sub.shape[0] > 1 and A_sub.shape[1] == ns
+    nsub = A_sub.shape[0] - 1
+    if sub:
+        moving = True
+    impl = IMPLICIT_BC or (sub and tshut > 0.0)
     A0 = A.copy(); S0 = S.copy()
     # S2z: wall-flow ramp (dV0 -> dV1, per section, cm^3/s) and perimeter ramp (S0 -> S_end) across the chunk;
     # without them the wall flow is constant per chunk and steps at every chunk edge (a 100 Hz buzz while the
@@ -1185,7 +1197,15 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                            + (-6 * ux ** 2 + 6 * ux) * dx1 / Tx + (3 * ux ** 2 - 2 * ux) * dxv1)
                 else:
                     dx = dx0 + (dx1 - dx0) * fr; ddx = (dx1 - dx0) / (n * dt)
-            if ramp_v:
+            if sub:
+                us = (t + 0.5) / n * nsub; ks = min(int(us), nsub - 1); w = us - ks; hs = n * dt / nsub
+                w2 = w * w; w3 = w2 * w
+                A = ((2 * w3 - 3 * w2 + 1) * A_sub[ks] + (w3 - 2 * w2 + w) * hs * M_sub[ks]
+                     + (-2 * w3 + 3 * w2) * A_sub[ks + 1] + (w3 - w2) * hs * M_sub[ks + 1])
+                A = np.minimum(np.maximum(A, np.minimum(A_sub[ks], A_sub[ks + 1])), np.maximum(A_sub[ks], A_sub[ks + 1]))
+                dVdt = ((6 * w2 - 6 * w) * A_sub[ks] / hs + (3 * w2 - 4 * w + 1) * M_sub[ks]
+                        + (-6 * w2 + 6 * w) * A_sub[ks + 1] / hs + (3 * w2 - 2 * w) * M_sub[ks + 1]) * dx
+            elif ramp_v:
                 # S2z-c: cubic Hermite area path through the chunk-edge areas with the edge wall velocities as
                 # slopes (dA/dt = dV/dt / dx), and the wall flow its exact derivative: area and its speed both
                 # continuous across chunk edges (the linear path kinked the area every chunk)
@@ -1201,7 +1221,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
             else:
                 A = A0 + (A_end - A0) * fr
             if ramp_x:
-                dVdt = (dVdt if ramp_v else (A_end - A0) * dx / (n * dt)) + A * ddx
+                dVdt = (dVdt if (ramp_v or sub) else (A_end - A0) * dx / (n * dt)) + A * ddx
             if ramp_s:
                 S = S0 + (S_end - S0) * fr
             As = A[gsub]; Ae = A[gsup]                  # S2z: glottal entry/exit areas follow the moving tract
@@ -1376,7 +1396,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                 kbc = 0.0
                 if ad > au and au < KIN_A:
                     kbc = KIN_LOSS * min(1.0, (KIN_A - au) / (KIN_A - KIN_A0)) * 0.5 * RHO * (1.0 / au - 1.0 / ad) ** 2
-                    if not (cton and cb_[b]) and not IMPLICIT_BC:
+                    if not (cton and cb_[b]) and not impl:
                         k1b += kbc * abs(U[b])
                 dP = P[l] - P[r]
                 if dcfix > 0.0:
@@ -1434,7 +1454,9 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     # pressure drove large flows through the opening (first contact render, every release)
                     U[b] = _orifice_c(U[b] * k0b + ctst[b] + dP, k1b + cx_L + cx_R, kbc + cx_K)
                     ctst[b] = cx_L * U[b]
-                elif IMPLICIT_BC:
+                elif sub and tshut > 0.0 and (A[l] <= tshut or (r >= 0 and A[r] <= tshut)):
+                    U[b] = 0.0                                  # C3: walls at contact (true area), no flow
+                elif impl:
                     # consonant-release stage: Borda-Carnot loss solved implicitly on every boundary (lagged in |U| it rang at
                     # ~20 kHz at the velum port when a sealed oral closure pushed the nasal flow through the closing port)
                     U[b] = _orifice_c(U[b] * k0b + dP, k1b, kbc)

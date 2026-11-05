@@ -76,3 +76,49 @@ Template:
 - Command / tool: `lyrics.py` (new function), `scorecard.py` fresh lines use it from iteration 1 on
 - Result (after): `lyrics.default_notes` / `parse_text` built; the three lines parse with no hand edits (6, 8, 10 syllables)
   — the check passes. Sound effect measured at the iteration-1 scorecard (with the other changes).
+
+## R5 — 2026-11-05 — C3 design check on the bench: closures as true areas moving per sample
+- Iteration / component: I1 / C3 (closures) · Body parts: tongue / lips contact (09), tract acoustics (06)
+- Kind: modelling (how the body's closures are represented in time) — bench first, no singer change yet
+- Data: M20 bench (`m20_tube_release.py`), D1 singers' release references (M5, M15), Massey 1994
+- Design (one change): the network uses the TRUE open area of every cell (numerical floor 1e-4 cm², lips keep 0.01 for
+  their radiation), moving per sample along a monotone cubic through 1 ms geometry frames (was: one 10 ms chunk path, a
+  0.01 cm² floor that leaks, and a separate contact gap whose volume ran ahead of the opening). A boundary next to a cell
+  at contact (≤ 1e-4) carries no flow; the Borda-Carnot jet loss is solved implicitly on every narrow boundary (lagged it
+  rang and ran away at 1e-4 on 11-04). Inertance, volume and loss then all come from the same area: no inconsistency
+  for a parting wall to exploit.
+- Prediction (before): bench release level re vowel within ~3 dB of the "fixed volume" case (+3.7 dB; its peak / quasi-
+  steady estimate +5.6 dB = front-cavity gain), 10-20 kHz re 2-10 kHz below −10 dB (singers −13.5..−18.6); pressure behind
+  the closure = lung (5.7); no in-hold bursts; stable (no NaN, no > 50 cmH₂O spikes). Course change if: unstable, or the
+  release stays > +8 dB → the 1D cell at contact needs a different element (a port-type constriction), report.
+- Command / tool: `m20_tube_release.py` mode `true` (new), same measures; solver: `simulate_bcm_chunk(A_sub, M_sub, tshut)`
+- Result (after): **stable** (finite, pressure ≤ 5.86 cmH₂O), **pressure behind the closure 5.72 = lung** (sealed),
+  **release −1.7 dB re vowel** (was +10.8 sealed / +3.7 fixed-volume / −1.9 leaking) and **peak / quasi-steady estimate
+  0.0 dB** — the release now is exactly Massey's physics; **the hold is silent** (2-8 kHz −122 dB re vowel: no leak, no
+  bursts). 10-20 kHz re 2-10 kHz −6.8 dB (prediction < −10: miss; the bench has no frication, which fills 2-10 kHz in real
+  releases — re-check with C4). Kept: go to the singer (R6).
+
+## R6 — 2026-11-05 — C3 in the singer: true areas per sample from 1 ms geometry frames
+- Iteration / component: I1 / C3 · Body parts: closures (09), tongue / lips (08), acoustics (06); couplings: closure →
+  pressure → voicing (07, 04), closure → release → jet (11)
+- Kind: modelling
+- Data: scorecard lines (R1 baseline), D1 references
+- Design: `score.build` also at 10 × the chunk rate (1 ms frames, same score); the singer hands each chunk its 11 frames of
+  the TRUE open area (`aopen`, floor 1e-4 inside, lips 0.01) with monotone slopes; the solver moves them per sample
+  (R5); contact ≤ 1.1e-4 shuts the boundary. Switch `SPEAKER_TRUE=1` (default 0 until the scorecard accepts it).
+- Prediction (before): row line edges over p90 9 / 26 → ≤ 5 (in-hold bursts gone; releases at the physics' level);
+  stop releases re vowel inside or near the singers (t −13..−6 dB); **voiced stops lose voicing sooner** in the closure
+  (no leak, no wall voice yet: b d g voiced share falls toward 0.5 — expected; C5 restores it); vowels unchanged (open
+  cells identical); words ±0.1. Course change if: unstable, or edges do not fall, or vowels / pitch change (gate).
+- Command / tool: `SPEAKER_TRUE=1 python3 scorecard.py i1c3 row` (then all lines), gate if kept
+- Result (after): **miss — not kept** (switch stays off, default body unchanged). Row line: edges over p90 **17 / 26**
+  (prediction ≤ 5; was 9), words **0.11** ("All your blood can't be found asleep."; was 0.33), phone measures inside IQR
+  26 / 72 (was 25), worst cents 34.3, stable, 48 s/s. Spikes grew at both releases (t out 53, d out 69) and closures
+  (b / d / n / l in). One check made (geometry at 1 ms frames, 3 boundaries): the opening is as designed — closures fall
+  smoothly to 0, releases grow at Massey's 100 cm²/s (0.009 → 0.088 → 0.125 cm² in 2 ms) — so the 1 ms geometry is not
+  the cause. The bench (R5, a tube with no folds, velum or jet) passed; the singer did not, so the fault is in how the
+  per-sample seal meets the rest of the body. Candidates for iteration 2 (not tested, iteration rule): the hard shut
+  (U set to 0 at 1.1e-4 while the inertance still carries flow), the jet source driven by the now-unfloored flow, the
+  velum / nose branch at a true seal, voicing collapse in closures (no wall voice until C5).
+- Updates: `SPEAKER_TRUE` code kept (default 0) with the bench mode; `renders/scorecard_i1c3.json`, `sc_i1c3_row.mp3`;
+  PLAN §5 iteration-2 list gets "C3 in the singer"; next: C4.

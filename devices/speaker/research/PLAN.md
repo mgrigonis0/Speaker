@@ -78,7 +78,8 @@ user's ear**: per component "better / same / worse" on a before / after pair, an
 End of iteration: scorecard, before / after clip per component, audition, a short Routine 2 ("what limits most now?")
 → the iteration 2 list, ordered by the largest gap on the scorecard and the user's ear (the organ budget is folded
 in here: the iteration's ablations and scorecard give each organ's measured weight).
-**Iteration 2+:** same loop; the list comes from the scorecard. Candidates already known: /l/ side channels and context
+**Iteration 2+:** same loop; the list comes from the scorecard. Candidates already known: C3 in the singer (R6: the
+per-sample seal passes the bench but doubles the line's edge spikes; candidates in RUNS R6), /l/ side channels and context
 targets (D8), the 3D high-frequency layer (affordable offline), gesture timing (96 vs 50 ms), s / sh spectra, nasal N1,
 the C++ engine for the device, then a woman's voice, styles, notes and rhythm.
 Stage K's criteria K-a … K-j stay the targets; an iteration does not have to meet them, only move toward them visibly.

@@ -428,5 +428,28 @@
   "vowel_dUdt_p99": 183227.969431927,
   "wav": "m20_seal_r100_herm_grid42_2cells_check.wav",
   "name": "grid42_2cells_check"
+ },
+ {
+  "name": "true_area_r100",
+  "release": {
+   "found": true,
+   "t_rel": 1.0166916099773242,
+   "dt_label_ms": -0.3083900226759084,
+   "dt_start_ms": 116.69160997732419,
+   "level_db": -1.6965764710197107,
+   "re_vowel_hf_db": 17.396060997693652,
+   "step_db": 235.7451982985799,
+   "rise_ms": 12.0,
+   "dur_ms": 23.0,
+   "voiced": true
+  },
+  "hf_10_20_re_2_10_db": -6.826745714151703,
+  "p_behind_cmh2o": 5.72,
+  "dUdt_peak_3ms": 315376.1611105846,
+  "dUdt_quasi_steady": 313660.7627654263,
+  "peak_over_estimate_db": 0.0,
+  "vowel_dUdt_rms": 117233.34942485906,
+  "vowel_before_re_after_db": 0.0,
+  "vowel_dUdt_p99": 183360.3782643448
  }
 ]
