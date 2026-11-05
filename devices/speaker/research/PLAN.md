@@ -84,6 +84,8 @@ targets (D8), the 3D high-frequency layer (affordable offline), gesture timing (
 the C++ engine for the device, then a woman's voice, styles, notes and rhythm.
 Stage K's criteria K-a … K-j stay the targets; an iteration does not have to meet them, only move toward them visibly.
 ## 6. Now
-- Next step: **iteration 0** (baseline scorecard + audition), then **iteration 1** (C1-C6 changes; C7, C8 checked only).
-  No decisions pending.
+- **Iteration 1 closed 2026-11-05** (`RUNS.md`, "Iteration 1 — close"). Kept C1, C4. The ear: fresh lines not understood;
+  VocalTractLab "way better". Routine 2: closures do not close.
+- **Iteration 2 (now):** C3a lip exit loss → C3b sealed closures → C5 / C6 on the seal → C4b glottis jet law → C2 gesture
+  time → scorecard fixes; audition at the end. Whisper ranks versions only; the ear judges words.
 - Known state: `../HANDOFF.md`. Map: `BODY-MAP.md`, `map/`. Data: `DATA.md`. Runs: `RUNS.md`. History: `notes/INDEX.md`.

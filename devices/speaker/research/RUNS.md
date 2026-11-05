@@ -201,7 +201,31 @@ Template:
   model, no trachea); edges over p90 ±2; words ±0.1. Course change if: vowels darken > 2 dB or edges rise > 3 → keep
   off, iteration 2 with the seal.
 - Command / tool: `SPEAKER_WALLRAD=1 python3 scorecard.py i1c5` (on top of R8, now default)
-- Result (after): …
+- Result (after): **not kept** (off). The walls add **5-6 dB in closures** (prediction ≤ 2: miss, larger): b min −11.2 →
+  −5.2 (singers −37..−18), d −18.8 → −12.9, g −33.9 → −28.0, dh −20.6 → −15.9 — further from the singers, because the
+  closures already leak. Words unchanged (0.33 / 0.17 / 0.25), edges 8 → 9, 10 → 9, 3 → 3, phones inside 26 → 26,
+  27 → 24, 32 → 26. Stable; no snap from the trachea (mask works). Use: with sealed closures (iteration 2) this is
+  the voice bar's source, ~5 dB of it measured here.
+
+## Iteration 1 — close (2026-11-05)
+- Kept: C1 (default score from text, R4; first onset before its vowel, R7), C4 (√A jet law, 500 Hz speed, R8).
+  Built, off: C3 true areas per sample (R6 miss), C5 wall radiation from tract + nose (R9), C6 velum support (R10).
+  Analysed: C2 jaw = no change to the tube in our skull-frame targets (R11). Measurement fixes: R2, R7b.
+- Scorecard i0 → end (R8 body): words 0.33 / 0.00 / 0.00 → 0.33 / 0.17 / 0.25 (Whisper only; see the ear); edges over p90
+  9 / 7 / 8 → 8 / 10 / 3; phones inside IQR 30 / 24 / 25 → 26 / 27 / 32 (R7b measure).
+- **The ear (13:39):** row "almost unchanged"; sells / moon "not understandable at all". VocalTractLab's row line (13:43):
+  "way better" (its uvular r aside). → Whisper's fresh-line scores are guesses; the ear decides.
+- **Routine 2: what limits most?** The closures do not close. Closure depth re local level (row line): ours b −18,
+  d −23 / −37, t −37 / −45 dB; VocalTractLab b −45, d −53, t −83 / −107. Pressure behind /b/ 0.14 cmH₂O (R10): the
+  lip exit has no jet (exit) loss and the radiation load (Flanagan's parallel R-L) is a short at low frequency, so a
+  0.01 cm² lip floor is an open pipe at DC. Inside the mouth the expansion loss holds 2.5-3.8 cmH₂O behind t / d but the
+  0.01 floor still carries the voice through (−18..−37 dB). Every consonant cue that needs a closure (silence, pressure,
+  burst, then the hiss of C4) is weakened at its root.
+- **Iteration 2 list (ordered):** 1. C3a lip exit loss (Borda-Carnot at the radiation boundary). 2. C3b sealed closures
+  in the singer (R6's fault: hard shut, jet with unfloored flow, velum, voicing collapse — one probe first). 3. then C5
+  wall voice and C6 velum support on top of the seal (built). 4. C4b the jet law at the glottis (aspiration after p t k).
+  5. C2 gesture time 50 vs 96 ms (data). 6. scorecard: line-end vowel reference; pitch on short notes (sells note 3).
+
 
 ## R10 — 2026-11-05 — C6: the raised velum is held by the pharyngeal wall during stop holds
 - Iteration / component: I1 / C6 (velum + nose) · Body parts: velum (10); coupling: oral pressure → velum → nose
