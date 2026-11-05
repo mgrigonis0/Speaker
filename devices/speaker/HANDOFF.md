@@ -35,7 +35,7 @@ as an offline Python / numba prototype (`prototype/`); the C++ port and the Max 
 
 ## Structure
 - `prototype/README.md`: every file by role (body, measures, references, diagnostics, legacy).
-- `research/PLAN.md` vision, plan P0-P4, run rule · `research/DATA.md` data sets D1-D12 and needs · `research/RUNS.md` run
+- `research/PLAN.md` vision, iteration plan (components C1-C9, fixed scorecard), run rule · `research/DATA.md` data sets D1-D12 and needs · `research/RUNS.md` run
   log · `research/BODY-MAP.md` + `research/map/` the body (nodes, parameter register with every `SPEAKER_*` switch,
   open items, listening log) · `research/notes/` history with `INDEX.md`.
 - Render: `singer.sing(None, art=score.build(lyrics.parse(text, notes), singer.CPS))`; judges in `prototype/judge*.py`.
@@ -63,7 +63,8 @@ as an offline Python / numba prototype (`prototype/`); the C++ port and the Max 
 - USC rtMRI audio lags its video ~67 ms; MOCHA (jaw data) is non-commercial: statistics only.
 
 ## Next step
-Approve `research/PLAN.md` (user), and set the render-time budget per phrase. Then **P0, the organ budget**: for each
-sound of the test lines, which organ makes which part, its expected level / duration / spectrum from published physics
-and perception data, our body's value, and an ablation per organ in our body (word score, spectra) → the order of P1
-(consonant body). First P1 candidate: closures per sample (M20).
+Approve `research/PLAN.md` (user); set the render-time budget per phrase and the device v1 route. Then **iteration 0**:
+the fixed scorecard on today's body (row line + two fresh lines), one audition. Then **iteration 1**: one planned
+change per component (C1 lyrics front end, C3 closures per sample, C4 published jet law, C5 voice through the walls,
+C6 velum held, C2 jaw, C9 device v1), each logged in `research/RUNS.md` with its prediction; misses go to iteration 2,
+not into fix loops; scorecard + audition at the end.

@@ -1,6 +1,7 @@
 # Speaker — vision, plan and how every run is made (live, 2026-11-05)
 
-Status: **proposed 2026-11-05, awaiting the user's approval** (restructure after the user's direction of 03:44).
+Status: **proposed 2026-11-05, awaiting the user's approval** (restructure after the user's direction of 03:44; iteration
+plan 04:05).
 Replaces the plan parts of `notes/engine-architecture.md`, `notes/plan-stage-k-2026-11-04.md` and the older plans in `notes/`.
 
 ## 1. Vision (user, 2026-11-05)
@@ -28,7 +29,7 @@ Every run (render, measurement, test) is entered in `RUNS.md` **before** it star
 A run that cannot name its plan step and prediction is not run. Two attempts on the same part without a result the
 user can hear → stop, revert, Routine 2 (two-patch limit).
 
-## 4. Which organ makes what (the responsibility table; numbers come from P0)
+## 4. Which organ makes what (the responsibility table; measured weights come from the iterations' scorecards)
 | Organ (map node) | Makes in the sound | Weight for words (provisional) | Our body |
 |---|---|---|---|
 | Lungs (03) | loudness; the pressure behind every consonant | indirect | built (pressure; no recoil) |
@@ -44,28 +45,45 @@ user can hear → stop, revert, Routine 2 (two-patch limit).
 | Closures (09: tongue / lips in contact) | silence + pressure, then the release | medium (the release itself is 1-3 ms) | represented per 10 ms: the clicks (M20) |
 | Tract acoustics (06) | resonances; everything above 5 kHz | high for vowels; s sh detail | 1D, validated < 5 kHz |
 
-## 5. Plan
-**P0 — Organ budget (analysis, first).** For each consonant and vowel of the test lines: which organ makes which part of
-the sound, with its expected level, duration and spectrum from published physics and perception data, and our body's
-current value. Then ablation in our body (freeze or remove one organ at a time; word score, spectra). Output: the table
-above with numbers, and the order of P1. Criteria: every row sourced or measured; the order of P1 follows the largest
-measured gap to the singers.
-**P1 — Words: the consonant body** (Stage K, approved 2026-11-04, re-ordered by P0). Candidate parts:
-closures per sample (contact, gap, cell volume and near-closed cells moving per sample from one articulator state:
-the M20 finding) · one published jet law for every jet, glottis included, from the per-sample flow (Birkholz 2014 /
-Stevens 1998) · voice through the walls · velum held when raised · jaw (M19) and vowel tongue rests · /l/ side channels
-and context-dependent targets (D8) · above 5 kHz: a 3D layer (affordable offline). Criteria carried from Stage K:
-K-a words ≥ 0.8 × singers and you hear the words; K-b no audible clicks, edges inside the singers' p10-p90; K-c releases
-inside the singers' level / shape / 10-20 kHz; K-d voiced stops' closure depth and voicing; K-e fricative levels and
-centroids, held-out fricatives without refit; K-f VOT; K-g /l/; K-h kinematics; K-i formant transitions; K-j gate and
-vowels unchanged. Listening after each part that changes the sound.
-**P2 — Lyrics front end.** Any English text → phonemes (CMU dict + rules) → syllables → the default score (one pitch,
-singers' syllable timing). Criteria: the same text sung without hand edits; words timed inside the singers' ranges.
-**P3 — The device.** The body ported to header-only C++ (offline tests on Linux, same results as the prototype), a
-Max for Live device with a lyrics box that renders to a clip / buffer on a worker thread (CONVENTIONS), UI mockup first.
-**P4 — Variety and control.** A woman by anatomy (Story & Vorperian 2018); styles by technique; notes and rhythm input.
+## 5. How we get there: iterations, not one part at a time (user, 2026-11-05)
+Each **iteration** passes through **every component once**, gives each one exactly **one planned change** (one run with
+its prediction, `RUNS.md`), checks the whole line on a **fixed scorecard**, and ends with an **audition**. A part that
+misses its prediction is **not fixed inside the iteration**: it is logged, the change is kept only if it does not make
+the whole worse (else reverted), and it goes into the next iteration's list. So every iteration leaves something to
+show for each component, the scorecard shows the trend, and no part can hold the rest hostage. No multi-fix runs: one
+change per run, one component per change.
 
+**Components** (end to end): C1 lyrics → phonemes → default score · C2 articulators (tongue, jaw, lips) · C3 closures
+(contact, release) · C4 air jets (hiss, burst noise, aspiration) · C5 walls (voice during closures) · C6 velum + nose ·
+C7 folds + breath · C8 tract acoustics (incl. > 5 kHz) · C9 the device (Max for Live: lyrics box → rendered clip).
+
+**Fixed scorecard** (same lines, same tools, every iteration; first values = iteration 0 baseline):
+Whisper words on the row line and on two lines typed fresh (K-a) · release / edge spikes over the singers' p90 (K-b,
+`m16_edges.py`) · per class: stop release level, voiced share in b d g, fricative level + centroid, nasal N1, VOT
+(K-c…K-f, M4 / M5 / M8 references) · vowel formant error and pitch (gate) · render time per second of audio · **the
+user's ear**: per component "better / same / worse" on a before / after pair, and one overall line.
+
+**Iteration 0 (baseline, no change):** run the scorecard on today's body; render the three lines; the user listens once.
+**Iteration 1 — "every component exists"** (crude is fine; target 3-4 sessions):
+| C | The one change (modelling, from data in hand) | Check (prediction written in RUNS first) |
+|---|---|---|
+| C1 | any English text → phonemes (CMU dict + letter rules) → syllables at one pitch, singers' syllable timing | the two fresh lines render with no hand edits |
+| C3 | closures per sample: contact, gap, cell volume and near-closed cells from one per-sample articulator state (M20) | bench: release inside singers ±3 dB, no in-hold bursts; line: spikes down |
+| C4 | one published jet law (Birkholz 2014 / Stevens 1998) from the fast flow, glottis included | noise right after releases (share4 into the singers' IQR); s / f / sh levels vs M4 |
+| C5 | voice through the walls (laryngeal / cheek path, published method) | b / d closure depth vs M4 (b −37..−18 dB) |
+| C6 | velum held when raised (one-sided support; moves < 1-2 mm under stop pressure) | no nasal venting in holds; m n unchanged |
+| C2 | jaw carrying tongue and lower lip (M19 positions, shares) | vowel formants within gate; jaw shares in M19's range |
+| C7 | (no change: validated) | gate |
+| C8 | (no change in iteration 1) | gate |
+| C9 | Max for Live device v1: UI mockup → patch with a lyrics box that runs the prototype renderer offline and loads the clip (C++ port later) | the user renders a line in Live |
+End of iteration: scorecard, before / after clip per component, audition, a short Routine 2 ("what limits most now?")
+→ the iteration 2 list, ordered by the largest gap on the scorecard and the user's ear (the organ budget, P0, is folded
+in here: the iteration's ablations and scorecard give each organ's measured weight).
+**Iteration 2+:** same loop; the list comes from the scorecard. Candidates already known: /l/ side channels and context
+targets (D8), the 3D high-frequency layer (affordable offline), gesture timing (96 vs 50 ms), s / sh spectra, nasal N1,
+the C++ engine for the device, then a woman's voice, styles, notes and rhythm.
+Stage K's criteria K-a … K-j stay the targets; an iteration does not have to meet them, only move toward them visibly.
 ## 6. Now
-- Next step: **P0** (the organ budget), then P1's first part as P0 orders it. Decisions pending (user): approve this
-  plan; the render-time budget per phrase.
+- Next step: **iteration 0** (baseline scorecard + audition), then **iteration 1**. Decisions pending (user): approve this
+  plan; the render-time budget per phrase; the device v1 route (prototype renderer called from the patch, C++ later).
 - Known state: `../HANDOFF.md`. Map: `BODY-MAP.md`, `map/`. Data: `DATA.md`. Runs: `RUNS.md`. History: `notes/INDEX.md`.
