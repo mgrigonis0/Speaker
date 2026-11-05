@@ -332,3 +332,17 @@ Template:
   needs the seal: **next run C3b = sealed closures with the support on** (the R6 true-area mode), measured with M23
   and the scorecard.
 
+
+## R15 — 2026-11-05 — I2 / C3b: sealed closures (R6's true areas) with the velum held (R14)
+- Iteration / component: I2 / C3 · Body parts: closures (09), velum (10), jets (11) · Kind: modelling
+- Data: R5 (bench: the true-area seal releases at Massey's physics), R6 (singer: edges 9 → 17), R13 / R14 (the velum
+  vents 230 cm³/s in holds without support; under a seal 11-04 saw 2-14 cm³ bulges)
+- Design: R6's mode (`SPEAKER_TRUE=1`: true open areas per sample, 1e-4 inside, contact shuts the boundary) together
+  with R14's support (`SPEAKER_VELSUP=1`). The one change against R14 is the seal; the hypothesis is that R6 failed
+  because the unsupported velum is the only give left when the closure seals.
+- Prediction (before): hold hiss gone (no leak): /t/ hf in the hold −32..+6 → ≤ −25 dB, /d/ ≤ −25; closure min deeper
+  (b −12 → ≤ −25, VTL −45); M23: out-flow in holds of b / d / t → < 10 cm³/s; edges below R6's 17 / 26 and near R12's
+  8 (releases at the bench's level); /t/ /k/ centroid stays 2.7-3.9 kHz (release noise). Course change if: edges
+  ≥ 13 on the row line (no better than R6 / R14) → the release itself is the fault; one probe on a release, not a patch.
+- Command / tool: `SPEAKER_TRUE=1 SPEAKER_VELSUP=1 python3 m23_hold_flows.py row` and `… scorecard.py i2c3b`
+- Result (after): …
