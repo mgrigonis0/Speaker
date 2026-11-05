@@ -218,7 +218,13 @@ Template:
   Course change if: m / n change or edges rise > 3 → keep off.
 - Command / tool: `python3 m21_velum_hold.py r10_off row`, `SPEAKER_VELSUP=1 python3 m21_velum_hold.py r10_on row`,
   then `SPEAKER_VELSUP=1 python3 scorecard.py i1c6` on top of the kept changes
-- Result (after): …
+- Result (after): **prediction wrong: today's body does not vent** (`m21_velum_hold.py r10_off row`): nasal / oral in
+  holds t 0.022, d 0.013 / 0.012 (oral 3.8 / 3.1 / 2.5 cmH2O, nasal <= 0.08). The 11-04 venting happened under the seal;
+  with the 0.01 floor the oral pressure leaks out of the closure instead. The support has nothing to act on now: the
+  "on" run and its scorecard were **not made**; the support stays built and off, for iteration 2 with the seal.
+  **New fact:** behind the /b/ of "boat" the oral pressure is **0.14 cmH2O** (lung 5.7; t / d 2.5-3.8): the lip
+  closure holds no pressure (the lips keep the 0.01 cm2 floor that their radiation needs), so /b/ has no release.
+  VocalTractLab closes to 1e-4.
 
 ## R11 — 2026-11-05 — C2: the jaw — analysis before modelling (no render)
 - Iteration / component: I1 / C2 (articulators) · Body parts: jaw, tongue, lower lip (08)
