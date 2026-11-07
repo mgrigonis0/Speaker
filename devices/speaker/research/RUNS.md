@@ -612,5 +612,7 @@ Template:
   missed. Diagnostic (existing switch `SPEAKER_REL=0`, release at the movement speed): **the same steepness** (t 30.2,
   d 19.6). So on the plan bench **steepness is set by VTL's physics, whatever the plan's release does: it is not a
   plan measure** (R20's conclusion "release speed is not a plan fault" still holds, but for this reason; the probe
-  was not validated for the plan). Renders `vtlplan_*_rs`, `vtlplan_*_norel`. Ear on the clicks: pending.
+  was not validated for the plan). Renders `vtlplan_*_rs`, `vtlplan_*_norel`.
+  **The ear (11-08 01:29): "they're mostly gone now" → kept, default `SPEAKER_RELSMOOTH=1`.** The first click the ear
+  heard go away: a corner in the plan's release (rate → 0 in one frame), fixed by the published rate decelerating.
 

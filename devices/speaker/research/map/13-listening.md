@@ -28,6 +28,8 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-07 18:15 | plan bench R21 (`vtlplan_row` vs `vtlplan_row_hw`; moon pair) | "row is better than row hw. rowhw has these small cuts after each consonant, whereas row is continuous"; moon: "no idea what is being said" in either | R21 off, parked; the fresh-line plan is lost even on VTL physics |
 | 2026-11-07 18:20 | VTL's own plan on our timing (`vtlown_moon`, `vtlown_sells`) | "Give me the moon and rhe cold night? And then she sells red wine to you?" | understood: a working plan on our timing carries the words → our plan is the fault |
 | 2026-11-08 00:38 | plan bench R25 (`vtlplan_*` vs `vtlplan_*_ema`) | "row ema almost sounds a bit better, but there's a click in the str in word stream. sells ema is way more understandable now. moon ema also sounds better, but still not so understandable" | R25 kept (connected-speech gesture times default); click in "str" listed |
+| 2026-11-08 01:14 | plan bench R26 (`vtlplan_*_ema` vs `_cl`) | "t on gently and str on stream has those click and artifacts still. also, the new files didnt become more understandable" | R26 off |
+| 2026-11-08 01:29 | plan bench R27 (`vtlplan_row_ema` vs `_rs`) | clicks "mostly gone now" | R27 kept: smooth release default |
 
 ## Pending
 - No render has been heard with the seal (M14) — its numbers failed before listening.

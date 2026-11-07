@@ -36,7 +36,7 @@ GLOT_TIMING = os.environ.get('SPEAKER_GLOT', '1') == '1'
 GL_PEAK = 0.010
 GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t/ VOT 46.9 ms = men's median
 REL_FAST = os.environ.get('SPEAKER_REL', '1') == '1'
-REL_SMOOTH = os.environ.get('SPEAKER_RELSMOOTH', '0') == '1'   # R27: release decelerates (no corner)
+REL_SMOOTH = os.environ.get('SPEAKER_RELSMOOTH', '1') == '1'   # R27: release decelerates (no corner)
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
 VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
 LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'
