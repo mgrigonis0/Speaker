@@ -40,6 +40,12 @@
 - 2026-11-05 M19 (EMA, one man, sentences): into a closure the tongue tip takes **50 ms 10-90 %** [30-60] at 16 cm/s
   peak, lips 40 ms / 19 cm/s, dorsum 40 ms / 13 cm/s, jaw ~3 cm/s — **vs M11's rtMRI 96 ms / 23 cm/s** (VCV, 3 men,
   12 ms frames, different start point). Our gesture times (0.189 s closing) rest on M11: open question before K1.1.
+- 2026-11-07/08 (R18-R26, RUNS): the split tests put most of the word gap in the **plan**: VTL physics + our plan "a bit
+  more understandable"; VTL's own plan on our timing understood ("give me the moon and the cold night"). Our slow VCV
+  gesture times (M11, 0.19 / 0.24 s) took more than a 0.35 s sung syllable; **connected-speech times (MOCHA, M26: close /
+  open lips 40 / 50, tip 50 / 60, body 40 / 60 ms 10-90 %) made "sells" "way more understandable"** (R25, default).
+  TADA (D14) agrees (consonants 8 Hz critically damped ≈ 67 ms 10-90 %). Cluster takeover rules (R21, R26) not heard as
+  better. The first onset before its vowel (R7).
 
 ## Couplings
 - Drives 08 (articulator targets), 10 (velum), 04 (abduction, CT plan), 03 (breath plan).

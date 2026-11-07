@@ -47,6 +47,8 @@
   consonants: s / z 0.6 (highest) < t d n 1.4-1.6 < p b m 2.0-2.3 < k g ng 2.7-3.1 < l 3.2. **Jaw share of a closure
   10-30 %** (tip after open V 0.18, lips 0.15, dorsum 0.11; s 0.29) — M17's 40 % was invalid. Validated: open > close
   vowels, s highest. Licence: non-commercial (statistics only; ask permission before any sale).
+- 2026-11-07 (R23, M25): NUS men sing English vowels central (iy 389 / 1976, uw 396 / 1312 fronted, ah 558 / 1437 Hz);
+  ours inside their IQR except **AH F2 ~1030-1140 (low)**; VTL's German vowels are more extreme. Held, ours ≈ VocalSet.
 
 ## Couplings
 - Driven by 01; makes the areas for 06 / 09 / 11; length changes with 05 (larynx) and lip protrusion.

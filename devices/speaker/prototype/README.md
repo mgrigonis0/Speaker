@@ -26,6 +26,11 @@ Environment switches (`SPEAKER_*`) are listed with their defaults in `../researc
 `m1_*`, `m2_*`, `m3_row_measure.py`, `m4_consonant_reference.py`, `m5_release_reference.py`, `m8_vot_reference.py`,
 `m11_rtmri_kinematics.py`, `m18_*` (rtMRI edges; valid on sub004 only), `m19_mocha_jaw.py`, `sv_vowel_targets*.py`,
 `vocalset_brightness_vs_level.py`, `g_dvtd*.py`. `m17_*` is invalid (kept as a record).
+`scorecard.py` (PLAN §5 fixed scorecard: words, edges, phones, pitch on three lines; `--rephone`); `m21_velum_hold.py`
+(pressures either side of the velum in holds — NB pressure hides a vent: use M23); `m23_hold_flows.py` (mean flows in
+each stop hold: glottis in, lips + nose out, velum membrane); `m25_nus_vowels.py` (NUS men's vowel formants, running sung
+English); `m26_mocha_open.py` (MOCHA EMA gesture times closing / opening). **Invalid as written:** `m22_closure_flow.py`
+(slow `ulp` state), `m24_blowup.py` (threshold fires on voice onset).
 
 ## One-off diagnostics of finished steps (history; run only to reproduce a note)
 `s1_*`, `s1b_*`, `s2_*`, `s2b_*`, `s2x_*`, `s2y_*`, `s2z_*`, `sa_*`, `sb_*`, `r1b_*`, `probe_consonants.py`, `m6_*`, `m7_*`,

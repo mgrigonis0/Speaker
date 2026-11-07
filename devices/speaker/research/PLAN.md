@@ -111,6 +111,11 @@ of the word gap, the physics the cleanliness.
   sealed closures click (R6 / R15).
 
 ## 6. Now
-- **§5b approved 2026-11-07** (user: "Go"). Iteration 2 continues on the benches: plan bench first (release opening,
-  cluster / nasal closure time, open /l/), then the physics bench (sealed closures click). Default body: C1, C4, R12.
+- **§5b in use since 2026-11-07.** Plan bench changes kept by the ear: R25 connected-speech gesture times ("sells way more
+  understandable"), R27 smooth stop release (clicks "mostly gone"). Not kept: R21, R26 (cluster rules). Default body:
+  C1 + lead, C4 (√A, 500 Hz), R12 lip exit, R25, R27.
+- **Next:** (1) moon line still unclear on the plan bench: AH F2 low (R23), dh of "and the" barely opens (R26) — one
+  change each, plan bench, ear. (2) Iteration-end render through OUR physics with today's plan (scorecard + gate: not
+  run since R25 / R27). (3) The physics bench (not built). TADA timing (coupling, activation spans) as the reference for
+  further plan work.
 - Known state: `../HANDOFF.md`. Map: `BODY-MAP.md`, `map/`. Data: `DATA.md`. Runs: `RUNS.md`. History: `notes/INDEX.md`.

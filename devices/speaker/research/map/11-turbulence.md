@@ -34,6 +34,8 @@
   Stevens band) — the 10-20 kHz release excess (M15) cannot come from the source; it is front-cavity ringing.
 - 2026-11-04 Jongman 2000 read (`../notes/sources-read-2026-11-04.md` §1): speech normalised amplitude s −11.0, ʃ −9.9, f −20.8, θ −21.9 dB; s 178 ms;
   s/z mean 6133 Hz (11 kHz low-pass). NUS sung men (M4) agree within 2 dB → M4 reference independently supported.
+- 2026-11-05 (R8): √A jet law + 500 Hz jet speed (Birkholz 2014) default; /s/ /sh/ inside the singers; /t/ noise only
+  appears once pressure is held (R14). The R2 "/s/ +24 dB" outlier was a vowel-reference artefact (R7b).
 
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).

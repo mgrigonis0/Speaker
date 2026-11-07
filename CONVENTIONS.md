@@ -63,9 +63,19 @@ Workflow guards that enforce it:
   research that gets missing data), a numeric prediction with its reason, and whether it is modelling, measurement or
   research. Only real modelling changes the body: no duct-tape fixes. After the run: result vs prediction, and the map,
   data and parameter updates in the same commit. A run that cannot name its plan step and prediction is not run.
-- **Where Speaker's knowledge lives:** `research/PLAN.md` (vision, plan, run rule), `research/DATA.md` (every data set,
-  status, needs), `research/RUNS.md`, `research/BODY-MAP.md` + `research/map/` (the body), `research/notes/` (history,
-  `INDEX.md` gives each note's status).
+- **Where Speaker's knowledge lives:** `research/PLAN.md` (vision, plan, run rule; §5b the two benches), `research/DATA.md`
+  (every data set, status, needs), `research/RUNS.md`, `research/BODY-MAP.md` + `research/map/` (the body),
+  `research/notes/` (history, `INDEX.md` gives each note's status), `tools/vtl/README.md` (reference benches).
+- **Check a change where it can be heard alone** (user-approved method, 2026-11-07): coupled parts are built and judged
+  as one subsystem on a bench that holds the other layers fixed and known-good; full-device renders only at the end of
+  an iteration.
+- **Validate a probe before trusting it** (2026-11-07): a measuring tool is used only after it gives the right answer
+  on a known case; a probe's reading never overrides the user's ear.
+- **The user's ear decides what is kept**; automatic scores (e.g. Whisper word recall) rank versions, they do not judge.
+- **Reference software and data with restrictive licences** (GPL, non-commercial, no redistribution): read, run and cite
+  them as references outside the repo; never copy their code or files into a device; raw data never in git.
+- **Check working systems and the literature before inventing** (Routine 2 step 4, enforced 2026-11-07): before building
+  a part of our own, find how published models do it (e.g. VocalTractLab, TADA) and say why ours differs.
 - **"Duct tape check"** (user's trigger): list every change since the last version the user approved, mark each
   "models the body" or "patches a symptom", and propose reverting the patches.
 - Say "the model" / "the body" for the simulation, not "engine" (an "engine" invites separate machines); "engine"

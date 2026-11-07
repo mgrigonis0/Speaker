@@ -32,6 +32,9 @@
   M17 rigid patch could not (hits its ±6 px limit in every nasal). Stop holds in the 6 validated men: median 0.25-0.56 mm
   but p90 4.6, max 12 mm, tail not checked by eye → **no bound claimed yet**. Physics stays: a free membrane would bulge
   ~1 cm; static support still needed (K1.3).
+- 2026-11-08 (R13 / R14): without support the velum membrane vents **230 cm³/s** in /t/ holds (= 11 cm³ of
+  displacement); a pressure ratio hid it (R10 withdrawn). Support during stop holds stops it (0.2 cm³/s) but the line gets
+  worse while closures leak (holds hiss through the floor). Built, off (`SPEAKER_VELSUP`).
 
 ## Couplings
 - Reads 09 (oral pressure), 01 (port plan); drives the nose (sound), voice bar (07), pitch (nasal coupling changed note

@@ -43,3 +43,6 @@
 - 2026-11-05 (M20, `notes/m20-tube-release-2026-11-05.md`): bench test of the release + per-sample singer record: clicks come from
   how closures are represented in time (volume path ahead of the gap at sealed releases; leak floor + per-chunk area
   changes in holds), not from the release physics. Node 09.
+- 2026-11-05..08 (RUNS R1-R27, `notes/routine1-2-2026-11-07.md`): iteration 1 closed; method changed to two VTL benches
+  (PLAN §5b); plan timing rebuilt from connected speech (R25) and smooth releases (R27) — both heard as better; velum
+  vent found (R13); vowels vs NUS (R23); TADA read (D14). Nodes 01 / 07 / 08 / 09 / 10 / 11 / 13, parameters.

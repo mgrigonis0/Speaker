@@ -43,6 +43,8 @@
 - 2026-11-05 M18: the M17 entry above is invalid (stop-hold frames lacked the −67 ms audio → video offset). With the
   offset, voiced − voiceless larynx 1.2 mm [0.2-2.6] lower and pharynx widening 0.1 mm [−1.7..1.7] (≤ half a pixel, IQR wider
   than the effect): **2D rtMRI cannot resolve the expansion**; Rothenberg 1968 (published, read) stays the source.
+- 2026-11-05 (R9): tract + nose wall radiation (Birkholz & Zhang 2025; trachea excluded: no snap) adds 5-6 dB in
+  leaking closures — the voice bar's source once closures seal. Off.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

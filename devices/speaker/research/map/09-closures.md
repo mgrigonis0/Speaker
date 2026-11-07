@@ -36,6 +36,11 @@
   growing pocket both sides rush into, then a ~11.7 kHz ring. Leak + smooth path −1.9 dB; seal with fixed volume +3.7 dB,
   HF −22.7 dB (inside singers). Tied-volume and peeling patches worse (reverted). Default singer: 2-8 kHz bursts INSIDE
   /t/ holds at chunk edges (leak floor + per-chunk area changes of near-closed cells, ±40 %).
+- 2026-11-05/08: closures leak through the 0.01 cm² floor (M23: /d/ 92 % of its flow leaves by the lips; /b/ 0.14 →
+  0.61 cmH₂O with the lip exit loss, R12). The seal (true areas, R6 / R15) holds but the line clicks and rings in holds
+  (cause unknown; R16's probe void). The plan's release stopped dead after 4-5 ms (rate → 0 in one frame): **a
+  decelerating release (Massey's initial rate, asymptote = the post-release shape) removed the heard clicks** at t-l,
+  t-r (R27, default).
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum

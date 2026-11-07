@@ -139,6 +139,17 @@ Update in the same commit as any change. (Created 2026-11-04 from the code; valu
 | SPEAKER_CONTACT | 0 | 09 | contact element (seal) |
 | SPEAKER_SEAL / SPEAKER_SEAL_A | 0 / 1e-4 | 09 | smaller closure floor (tested: unstable) |
 | SPEAKER_JET_AD / SPEAKER_JET_AQ | 0.19 / 0.10 | 11 | jet source constants (0 = off) |
-| SPEAKER_JETFC | 0 | 11 | jet speed state (0 = 5 Hz mean flow; 500 = published) |
+| SPEAKER_JETFC | 500 (R8) | 11 | jet speed state (0 = 5 Hz mean flow; 500 = published, Birkholz 2014) |
 | SPEAKER_IMPBC | 0 | 06 | implicit Borda-Carnot everywhere (no effect; numba bakes it at compile time) |
 | SPEAKER_HFX | 0 | 06 | sqrt(f) losses above 8 kHz (no effect) |
+| SPEAKER_LEAD | 1 (R7) | 01 | the line's first onset comes before its first vowel (lead-in) |
+| SPEAKER_KINSRC | ema (R25) | 01 | consonant gesture times: ema = connected speech (MOCHA, M26: close / open lips 40 / 50, tip 50 / 60, body 40 / 60 ms 10-90 %); mri = slow VCV (M11, 96 / 120) |
+| SPEAKER_RELSMOOTH | 1 (R27) | 09 | stop release starts at Massey's rate and decelerates into the post-release shape (no corner: the clicks at t-l, t-r) |
+| SPEAKER_JET_SQA | 0.07 (R8) | 11 | jet law √(A / 0.07): Birkholz 2014 √A factor, normalised at our /s/ area (0 = off) |
+| SPEAKER_LIPEXIT | 1 (R12) | 06 / 08 | Borda-Carnot exit loss at the lips / nostrils (small effect) |
+| SPEAKER_TRUE | 0 (R6, R15 miss) | 09 | true open areas per sample from 1 ms frames, 1e-4 floor, contact shuts the boundary (seal) |
+| SPEAKER_VELSUP | 0 (R14: works, line worse without seal) | 10 | raised velum held by the pharyngeal wall during stop holds (stops a 230 cm³/s vent) |
+| SPEAKER_WALLRAD | 0 (R9) | 07 | tract + nose walls radiate (Birkholz & Zhang 2025); +5-6 dB in leaking closures |
+| SPEAKER_SLIT | 0 (R17 miss) | 06 | slit Poiseuille resistance in every section (much worse; applies to nose / trachea too) |
+| SPEAKER_HOLDWIN | 0 (R21: ear heard cuts) | 01 | same-articulator takeover by the later consonant's rise (across vowels too) |
+| SPEAKER_CLUSTER | 0 (R26: ear not better) | 01 | same-articulator clusters hand over at their boundary |

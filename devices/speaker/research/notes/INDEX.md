@@ -43,3 +43,4 @@ renders offline).
 | m18-rtmri-edges-2026-11-05.md | edge-based rtMRI measures | partly (valid on sub004 only; USC audio-video offset) |
 | m19-mocha-jaw-2026-11-05.md | jaw from EMA (one man) | ref |
 | m20-tube-release-2026-11-05.md | bench test of the release; where the clicks come from | ref |
+| routine1-2-2026-11-07.md | Routine 1 + 2: plan's consonant timing is the gap (correction in RUNS R24: not a double count, slow VCV gestures); recommend gestural-score timing | ref |
