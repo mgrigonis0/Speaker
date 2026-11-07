@@ -146,7 +146,7 @@
   },
   {
    "name": "PH 5.7 click events",
-   "value": 23,
+   "value": 25,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -272,7 +272,7 @@
   },
   {
    "name": "AR lyric 5.7 max |cents|",
-   "value": 13.607527931071186,
+   "value": 13.585399775913476,
    "lo": 0,
    "hi": 15,
    "ok": true,
@@ -281,7 +281,7 @@
   },
   {
    "name": "AR lyric 5.7 click events",
-   "value": 45,
+   "value": 26,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -290,7 +290,7 @@
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
-   "value": 9.338840472516297,
+   "value": 7.851462985743543,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -307,5 +307,5 @@
    "baseline": NaN
   }
  ],
- "when": "2026-11-05 12:45"
+ "when": "2026-11-07 22:16"
 }
