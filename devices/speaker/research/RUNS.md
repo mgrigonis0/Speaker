@@ -488,3 +488,11 @@ Template:
   Likely why (not tested): the fade also acts across vowels and inside the earlier consonant's own hold (a later
   same-articulator gesture's rise starts ~0.19 s before its hold), so consonants release early and the voice is cut;
   a cluster-only rule (no vowel between) would be the next form, in a later iteration.
+
+## R22 — 2026-11-07 — VocalTractLab's own plan on the fresh lines (reference, measurement)
+- Kind: measurement / reference · Data: our score timing (consonant holds, notes) for moon and sells; VTL's own
+  gestural plan from a segment file (`tools/vtl/line_to_seg.py`: ARPAbet → nearest JD3 phone; th → s, dh → z, w → U,
+  r → R uvular), VTL physics. Renders `vtlown_moon`, `vtlown_sells`.
+- Question: on lines with no familiar tune, does a working plan make the words understood? Yes → diff VTL's plan
+  against ours on these lines (where we fail); no → the timing itself (shared by both) is the problem.
+- Result: ear pending.
