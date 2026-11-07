@@ -412,3 +412,16 @@ Template:
 - Body as default after iteration 2 so far: C1, C4, R12 lip exit loss. Off: true areas, velum support, wall voice, slit.
 
 
+
+## R18 — 2026-11-07 — split test: our movement plan through VocalTractLab's physics (user OK 11-07 14:30)
+- Iteration / component: I2 / method (PLAN change proposed 11-07: a reference for every part) · Kind: measurement
+- Data: our score (`score.build`: open areas per cell, velum port, adduction, incisors, notes) for the three scorecard
+  lines; VocalTractLab (GPL, built in /home/claude/ref/vtl, df30392, outside Speaker) time-domain tube synthesis
+  (`vtlSynthesisAddTube`, 5 ms frames), its glottis between 'modal' and 'voiceless-fricative' by our adduction, lung
+  5.7 cmH₂O. Tool `tools/vtl/our_plan_in_vtl.py`.
+- (Logged after the render, against the run rule: the renders took seconds and were made before this entry.)
+- Question: with the movements identical, is VTL's physics heard as words where ours is not? Yes → the gap is our
+  physics (and the stop subsystem is where to diff); no → our movement plan.
+- Result: renders 7.4 / 3.1 / 3.7 s, each in seconds (ours 40-48 s per second). Whisper: row 0.22 ("Or you're good then
+  keep on the stream"), sells 0.33 ("She says it's great to go and play"), moon 0.38 ("Hey, give me one run on the
+  tongue knife!") vs ours 0.33 / 0.17 / 0.25 — Whisper is not the judge; **the user's ear decides** (pending).
