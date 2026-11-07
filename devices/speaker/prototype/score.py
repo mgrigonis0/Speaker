@@ -50,6 +50,10 @@ _ART = {**{p: 'lips' for p in ('p', 'b', 'm', 'f', 'v', 'w')},
 # Read speech, not singing (declared). SPEAKER_KIN=0 restores CV_TRANS.
 KIN_MRI = os.environ.get('SPEAKER_KIN', '1') == '1'
 KIN_CLOSE, KIN_OPEN = 0.096 / 0.507, 0.120 / 0.507
+# R25 (2026-11-08): connected-speech gesture times (MOCHA-TIMIT msak0 EMA, M26 / R24): 10-90 % medians close / open,
+# lips 40 / 50 ms, tongue tip 50 / 60, tongue body 40 / 60 (M11's slow read VCV: 96 / 120). SPEAKER_KINSRC=ema.
+KIN_SRC = os.environ.get('SPEAKER_KINSRC', 'mri')
+KIN_EMA = {'lips': (0.040 / 0.507, 0.050 / 0.507), 'tip': (0.050 / 0.507, 0.060 / 0.507), 'body': (0.040 / 0.507, 0.060 / 0.507)}
 A_CONTACT = 0.01   # cm^2: the network's closed area (phys A_CLOSED), used to find the moment of contact
 VV_TRANS = AR.VV_TRANS
 TAIL = AR.TAIL
@@ -103,6 +107,8 @@ def kind(ph, coda=False):
 
 def trans(ph):
     if ph == 'R': return TRANS['r']
+    if KIN_SRC == 'ema':              # R25: connected-speech times per articulator (MOCHA EMA, M26), /0.507 (min-jerk)
+        return KIN_EMA[_ART.get(ph.lower(), 'tip')]
     if KIN_MRI:                       # measured movement times for every constriction gesture, glides included
         return (KIN_CLOSE, KIN_OPEN)
     if ph in ('W', 'Y'): return (GLIDE_TR, GLIDE_TR)

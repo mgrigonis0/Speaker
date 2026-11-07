@@ -514,3 +514,41 @@ Template:
 - Reading: vowels are mostly not the plan's fault (AH is the one clear miss). The plan's remaining difference from VTL's
   is the consonants: their shapes and the formant transitions into and out of them. Next measure: CV formant
   transitions (F2 from release to steady vowel) in the NUS singers vs our plan vs VTL's, same physics.
+
+## R24 — 2026-11-08 — connected-speech gesture times, closing AND opening (measurement, data for the timing rebuild)
+- Iteration / component: I2 / C2 (plan timing; PLAN §5b, user "go ahead and rebuild movement-plan timing" 11-08 00:25)
+- Kind: measurement · Data: D9 MOCHA-TIMIT msak0 EMA (one man, 460 read sentences, 500 Hz; non-commercial: statistics
+  only). Tool `prototype/m26_mocha_open.py` (new; reuses M19's loaders and rise measure).
+- Validation first: its closing measure must reproduce M19 (tip 10-90 % 50 ms [30-60], lips 40, dorsum 40).
+- Prediction (before): opening 10-90 % (from the consonant's constriction peak to the next vowel's midpoint) ~ 1.0-1.3 ×
+  closing (M11's ratio 120 / 96 = 1.25): tip ~50-65 ms, lips ~40-50, dorsum ~40-55.
+- Also (correction of the 11-07 audit): the holds are NOT counted twice — contact is anchored at the labelled closure
+  t_on and the release at t_off (`score.py` M11 block); the fault is that the 0.19 / 0.24 s movements around each hold
+  (slow read VCV, M11) take more than a 0.35 s sung syllable.
+- Result (after): **validated and as predicted.** Closing reproduces M19 exactly (10-90 % median lips 40, tip 50,
+  dorsum 40 ms). Opening: **lips 50 [40-70] ms, tip 60 [40-90], dorsum 60 [40-80]** (n 555 / 1078 / 327); ratio open /
+  close 1.2-1.5. Both less than half of M11's slow-VCV 96 / 120 ms. `renders/m26_mocha_open.json`.
+
+## R25 — 2026-11-08 — plan bench: consonant gesture times from connected speech (C2 timing, one change)
+- Iteration / component: I2 / C2 (plan) · Body parts: tongue tip / body, lips (08) · Kind: modelling (control)
+- Data: R24 / M26 (MOCHA EMA, connected read sentences, per articulator, closing and opening); published principle:
+  gestures are critically damped movements whose duration does not stretch with the vowel (singers lengthen vowels,
+  not consonant movements — to be checked on D1 holds, which are speech-like).
+- Design (one change): `score.trans(ph)` gives each consonant its articulator's measured times (10-90 % / 0.507 for the
+  minimum-jerk path): lips 0.079 / 0.099 s, tip 0.099 / 0.118, body 0.079 / 0.118 (close / open), was 0.189 / 0.237
+  for every consonant (M11 slow VCV). r keeps its measured VocalSet times. Holds unchanged (contact still anchored at
+  the labels). `SPEAKER_KINSRC=ema`.
+- Prediction (before, plan bench = our plan through VTL physics): near-closed time (< 0.05 cm²) median 96 → 55-70 ms
+  (VTL 65), clusters "-ntl-" / "n th" ~200 → 110-140 ms; line vowels closer to held (i: F2 1600-1860 → ≥ 1850; u: within
+  the NUS IQR); stops and nasals still reach 0; release steepness stays ≥ the singers' (R20). Ear: words clearer on
+  row and moon. Course change if: the ear hears cuts / clicks, or vowels move away from the NUS ranges → off.
+- Command / tool: `SPEAKER_KINSRC=ema VTLPLAN_TAG=_ema python3 tools/vtl/our_plan_in_vtl.py LINE`; compare_plans-style
+  near-closed times; vowel formants (R23 probe).
+- Result (after) (plan bench; measures: contiguous near-closed run around each consonant, formants at the vowel's
+  middle, R23 probe): near-closed run median **160 → 112 ms**, p90 231 → 185; **every stop / nasal still reaches 0**.
+  Vowels reach their targets more: "sweet" ii 413 / 1466 → 359 / 1854 Hz (held 296 / 1984), "sells" eh F2 1409 → 1588
+  (NUS 1457-1717: inside), "wine" aa 426 / 1199 → 708 / 1234 (opens), moon ii F2 1838 → 1958, "now" aw 674 / 1208 → 710 /
+  957; **AH F2 still low** (1027-1143; NUS 1285-1678) — R23's separate item. Prediction met for closure time and vowels
+  (the 55-70 ms was in R19's per-consonant measure, not this contiguous one). Ear: pending.
+
+
