@@ -36,6 +36,7 @@ GLOT_TIMING = os.environ.get('SPEAKER_GLOT', '1') == '1'
 GL_PEAK = 0.010
 GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t/ VOT 46.9 ms = men's median
 REL_FAST = os.environ.get('SPEAKER_REL', '1') == '1'
+REL_SMOOTH = os.environ.get('SPEAKER_RELSMOOTH', '0') == '1'   # R27: release decelerates (no corner)
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
 VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
 LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'
@@ -364,6 +365,16 @@ def build(sylls, cps, n_grid=None, P0=5.7):
                 continue
             closed = areas[max(i0 - 1, 0)] < 0.05                  # the sections of the closure
             rels.append((float(t_off), float(REL_RATE[ph]), closed.copy(), aopen[i1].copy()))
+            if REL_SMOOTH and closed.any():
+                # R27 (2026-11-08): the opening decelerates into the post-release shape A1: A1 (1 - exp(-rate t / A1)):
+                # initial slope = Massey's rate, no corner (the linear rise capped at A1 stopped dead: clicks at t-l, t-r)
+                A1a = np.maximum(areas[i1, closed], 0.01); A1o = np.maximum(aopen[i1, closed], 1e-4)
+                i2 = min(nchunk - 1, max(i1, int(np.ceil((t_off + 5.0 * float(A1o.max()) / REL_RATE[ph]) * cps))))   # at least to i1 (path = A1 there)
+                for i in range(i0, i2 + 1):
+                    dt_ = tt[i] - t_off
+                    areas[i, closed] = np.maximum(areas[i, closed], 0.01 + (A1a - 0.01) * (1.0 - np.exp(-REL_RATE[ph] * dt_ / A1a)))
+                    aopen[i, closed] = np.maximum(aopen[i, closed], A1o * (1.0 - np.exp(-REL_RATE[ph] * dt_ / A1o)))
+                continue
             for i in range(i0, i1 + 1):
                 grow = 0.01 + REL_RATE[ph] * (tt[i] - t_off)
                 areas[i, closed] = np.maximum(areas[i, closed], np.minimum(areas[i1, closed], grow))

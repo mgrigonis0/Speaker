@@ -585,5 +585,32 @@ Template:
   0.100, l (cold) 0 → 0.122 (predicted > 0.02: met); dh (and the) 0.0005 → 0.0012 (missed: the d → dh hand-over sits
   inside dh's 62 ms hold); stops / nasals all still 0; max speed 91-95 → 120-134 cm/s (no jump). **2-8 kHz in those
   holds only +0-4 dB** (prediction ≥ +10: missed — they were shut for part of the hold only, so the change is mostly the
-  shape of the passage, not new noise). Renders `vtlplan_*_cl`. Ear: pending.
+  shape of the passage, not new noise). Renders `vtlplan_*_cl`.
+  **The ear (11-08 01:14): not better — "t on gently and str on stream has those click and artifacts still. also, the
+  new files didn't become more understandable."** → off (default 0). The clicks are heard through VTL's physics, so
+  they are in our plan: both are /t/ releases into a tip sound (t-l, t-r).
+
+
+## R27 — 2026-11-08 — plan: the stop release decelerates into the next sound (C3 release shape in the plan)
+- Iteration / component: I2 / C3 (release, in the plan) · Body parts: tongue tip / body, lips (08, 09) · Kind: modelling
+- Data: the ear (01:14: clicks at the t of "gently" and "str" of "stream", heard through VTL's physics → our plan);
+  area trace at those releases (1 ms frames): the opening grows at REL_RATE (Massey 1994: 100 cm²/s) for 4-5 ms and
+  then **stops dead** at the post-release shape (0.408 / 0.522 cm²) for > 25 ms — a corner from 100 cm²/s to 0 in one
+  frame (`score.build`: linear growth capped by the shape at t_off + CV_TRANS). R20: our /t/ releases through VTL
+  physics are twice the singers' steepness (29.8 vs p90 14.8 dB / 5 ms).
+- Design (one change): after a stop release the opening rises as A1 (1 − exp(−rate·(t − t_off) / A1)) per closed cell:
+  initial slope = Massey's rate (published), asymptote = the post-release shape A1; no corner; window until the
+  exponential is spent (5 A1 / rate). No new number. `SPEAKER_RELSMOOTH=1`.
+- Prediction (before): no 1-ms frame where the opening's slope falls from ~100 cm²/s to ~0; plan bench /t/ release
+  steepness 29.8 → ≤ 18 dB / 5 ms (toward singers' p90 14.8), k / g similar; the clicks at "gently" t and "stream" str
+  gone (ear). Course change if: releases sound soft / smeared or words get worse → off.
+- Command / tool: area trace; `SPEAKER_RELSMOOTH=1 VTLPLAN_TAG=_rs python3 tools/vtl/our_plan_in_vtl.py LINE`; M16
+  steepness on the plan bench.
+- Result (after): the area now rises smoothly (cell 40 at "gently" t: 0 → 0.121 → 0.232 → … → 0.408 over ~25 ms, no
+  stop-dead corner); remaining slope changes ≤ 60 cm²/s per ms where the curve hands back to the gesture path (one /d/
+  144). **Release steepness through VTL's physics unchanged** (t 29.9 → 29.9, k 28.8, d 20.3; spikes ±2) — prediction
+  missed. Diagnostic (existing switch `SPEAKER_REL=0`, release at the movement speed): **the same steepness** (t 30.2,
+  d 19.6). So on the plan bench **steepness is set by VTL's physics, whatever the plan's release does: it is not a
+  plan measure** (R20's conclusion "release speed is not a plan fault" still holds, but for this reason; the probe
+  was not validated for the plan). Renders `vtlplan_*_rs`, `vtlplan_*_norel`. Ear on the clicks: pending.
 
