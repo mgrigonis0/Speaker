@@ -83,9 +83,34 @@ per-sample seal passes the bench but doubles the line's edge spikes; candidates 
 targets (D8), the 3D high-frequency layer (affordable offline), gesture timing (96 vs 50 ms), s / sh spectra, nasal N1,
 the C++ engine for the device, then a woman's voice, styles, notes and rhythm.
 Stage K's criteria K-a … K-j stay the targets; an iteration does not have to meet them, only move toward them visibly.
+## 5b. How a change is checked: two benches (user, 2026-11-07 14:55; replaces §5's "each change on the full
+scorecard")
+Why: iterations 1-2 spent ~2 weeks of limits in loops. Coupled parts (velum + seal + release + walls for a stop)
+were added to full lines one at a time, each made the line worse, and two diagnoses came from probes never checked.
+Full-line renders took 15-20 min, so every wrong idea cost hours. The ear's split test (R18): VocalTractLab's
+physics with OUR plan is "cleaner and a bit more understandable"; with ITS plan "way better" → the plan holds most
+of the word gap, the physics the cleanliness.
+- **Plan bench** (`tools/vtl/our_plan_in_vtl.py`): our movement plan (timing, targets, coarticulation) drives
+  VocalTractLab's physics; seconds per line. Every control-layer change (C1, C2 timing / targets) is checked here.
+- **Physics bench**: VocalTractLab's own plan (a plan listeners understand) drives our physics and its physics side
+  by side, first on one syllable ("ada", seconds), with VTL's parts switchable (noise, turbulence loss, soft walls) and
+  the same tube shape fed to both. Every physics change (C3-C8) is checked here.
+- **Targets come from real singers** (D1 NUS labels / audio, D7 USC rtMRI, D2 VocalSet); VocalTractLab shows only
+  where we are far off (its targets are German speech, one German man's anatomy; it is GPL, used only as a reference
+  outside Speaker, nothing copied).
+- **Coupled parts are one subsystem**: built and judged together on the bench (e.g. the stop: velum held, seal,
+  release, wall voice, burst noise) before they enter the engine.
+- **Probes are validated first**: a measuring tool is used only after it gives the right answer on a known case.
+- **Per question**: gap measured on real singers → one change with its prediction (RUNS) → the matching bench →
+  if it moves as predicted, a before / after pair for the ear; if not, check the measure, then one more try or park.
+  No chains of patches.
+- **Full lines through our engine only at the end of an iteration** (the scorecard + audition of §5); there the kept
+  changes meet.
+- First plan-bench items (R19 numbers vs VTL; singers' numbers measured first): release opening (ours 42 ms vs VTL 14),
+  closure time in clusters and nasals (ours ~1.5-2 ×), an open /l/ (side channel). Then the physics bench: why our
+  sealed closures click (R6 / R15).
+
 ## 6. Now
-- **Iteration 1 closed 2026-11-05** (`RUNS.md`, "Iteration 1 — close"). Kept C1, C4. The ear: fresh lines not understood;
-  VocalTractLab "way better". Routine 2: closures do not close.
-- **Iteration 2 (now):** C3a lip exit loss → C3b sealed closures → C5 / C6 on the seal → C4b glottis jet law → C2 gesture
-  time → scorecard fixes; audition at the end. Whisper ranks versions only; the ear judges words.
+- **§5b approved 2026-11-07** (user: "Go"). Iteration 2 continues on the benches: plan bench first (release opening,
+  cluster / nasal closure time, open /l/), then the physics bench (sealed closures click). Default body: C1, C4, R12.
 - Known state: `../HANDOFF.md`. Map: `BODY-MAP.md`, `map/`. Data: `DATA.md`. Runs: `RUNS.md`. History: `notes/INDEX.md`.

@@ -63,11 +63,12 @@ as an offline Python / numba prototype (`prototype/`); the C++ port and the Max 
 - USC rtMRI audio lags its video ~67 ms; MOCHA (jaw data) is non-commercial: statistics only.
 
 ## Next step
-`research/PLAN.md` approved (2026-11-05); render time as long as needed; the device is deferred (C++ first) — **build the
-engine**. Iteration 0 and 1 are done (`research/RUNS.md` R1-R11, "Iteration 1 — close"): kept C1 (text → score, first
-onset before its vowel) and C4 (√A jet law, 500 Hz speed); C3 true areas, C5 wall voice, C6 velum support are built
-and off. The user's ear: fresh lines not understood; VocalTractLab's row line "way better". Routine 2: **closures do not
-close** (b −18 dB vs VTL −45; 0.14 cmH₂O behind /b/: the lip exit has no jet loss). **Iteration 2 now:** C3a lip exit
-loss → C3b sealed closures → C5 / C6 on the seal → C4b glottis jet law → C2 gesture time → scorecard fixes; audition.
-Whisper only ranks versions; the ear judges words. VocalTractLab split test (our control into its tube) waits for the
-user's OK to rebuild it (outside code).
+Method changed 2026-11-07 (`research/PLAN.md` §5b, approved): every change is checked on one of two VocalTractLab
+benches in seconds — the **plan bench** (our movement plan through VTL's physics, `tools/vtl/our_plan_in_vtl.py`) or
+the **physics bench** (VTL's plan through our physics vs its own) — with targets from real singers, coupled parts built
+as one subsystem, probes validated on a known case first, full lines through our engine only at iteration end.
+Why: the user's split test (R18) — VTL physics + our plan "a bit more understandable"; VTL's own plan "way better" →
+most of the word gap is our plan. R19: ours stays closed ~1.5-2 × longer in clusters / nasals, opens 3 × slower
+(42 vs 14 ms), /l/ closed. **Now:** plan bench — singers' release opening, then cluster / nasal closure time, then an
+open /l/; then the physics bench (sealed closures click, R6 / R15). VTL is built at /home/claude/ref/vtl (rebuild:
+`tools/vtl/README.md`; g++ the library directly, the cmake test download is blocked).
