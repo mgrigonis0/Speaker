@@ -24,6 +24,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-04 20:28 | `diag_kin2_lp12000` / `lp8000` | 12 kHz cut "removes a bit of the click, but just the very high end"; 8 kHz cut "softens the clicks, but doesnt remove them" | click mostly below 8 kHz; HF excess only sharpens it |
 | 2026-11-05 13:39 | iteration 1 (`sc_i1c1b_*`, after C1 / C3-miss; i0 heard before) | row line "almost unchanged from what I previously heard"; sells and moon "not understandable at all, have no idea what is being said" | Whisper's 0.17 / 0.25 on fresh lines are guesses, not heard words; the ear is the word measure; → layer split test (VocalTractLab: control vs physics) |
 | 2026-11-05 13:43 | VocalTractLab row line (`vtl_row_full`, 11-04) vs ours | "vtl is way better, except that it says rr like hh" (its uvular German r) | a 1D tube with VTL's control carries the words: our gap is in our chain (control or our physics), not in 1D itself; Whisper ranked them the other way (0.22 vs 0.33): not a word judge |
+| 2026-11-07 14:40 | our plan through VTL's physics (`vtlplan_*`) vs ours (`sc_i2c3a_*`) | "Vocal tract still cleaner and a bit more understandable" | physics = cleanliness, a little intelligibility; VTL's own plan was "way better" → most of the word gap is our movement plan |
 
 ## Pending
 - No render has been heard with the seal (M14) — its numbers failed before listening.

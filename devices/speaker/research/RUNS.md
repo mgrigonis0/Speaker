@@ -424,4 +424,21 @@ Template:
   physics (and the stop subsystem is where to diff); no → our movement plan.
 - Result: renders 7.4 / 3.1 / 3.7 s, each in seconds (ours 40-48 s per second). Whisper: row 0.22 ("Or you're good then
   keep on the stream"), sells 0.33 ("She says it's great to go and play"), moon 0.38 ("Hey, give me one run on the
-  tongue knife!") vs ours 0.33 / 0.17 / 0.25 — Whisper is not the judge; **the user's ear decides** (pending).
+  tongue knife!") vs ours 0.33 / 0.17 / 0.25 — Whisper is not the judge; the user's ear decides.
+- **The ear (11-07 14:40):** VTL physics with our plan "still cleaner and a bit more understandable" than ours. With
+  VTL's OWN plan (11-04 row line, 13:43 on 11-05) it was "way better". So both layers lose words, and **the larger
+  share is the movement plan**: VTL's physics with our plan gains only "a bit"; VTL's plan gains "way". Physics gives
+  the cleanliness (closures, clicks). → next: compare the two plans on the same line (VTL's gestural score as a tube
+  sequence vs our score): timing, closure depth, transitions, vowel shapes.
+
+## R19 — 2026-11-07 — the two plans compared on the row line (measurement)
+- Kind: measurement · Data: VTL's own plan (`row_full.seg` → gestural score → tract sequence → tube) and ours
+  (`score.build`, 1 ms frames); narrowest area above the larynx per frame. Tool `tools/vtl/compare_plans.py`.
+- Result (medians over the line's consonants; same measure on both):
+  time near-closed (< 0.05 cm²) **ours 96 ms vs VTL 65**; clusters and nasals far longer in ours: "-ntl-" (gently)
+  190-210 ms vs 85, "n th" (down the) 194-212 vs 107, final m 221 vs 125. Opening (log-area 10-90 %) **ours 42 ms vs
+  VTL 14** (releases 3 × slower); closing 22 vs 12. **/l/ closed in ours (0.0000) vs 0.25 cm² open in VTL** (its lateral
+  channel). /r/ 0.25 vs 0.15.
+- Reading: our plan keeps the tract shut ~1.5-2 × longer around clusters and nasals and opens 3 × slower, so vowels
+  between consonants get squeezed and releases are smeared; /l/ is a stop. These are control-layer faults (the plan),
+  measured against a plan that a listener understands. Not yet checked against real singers (D1 / D7 data hold this).
