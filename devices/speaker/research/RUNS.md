@@ -442,3 +442,16 @@ Template:
 - Reading: our plan keeps the tract shut ~1.5-2 × longer around clusters and nasals and opens 3 × slower, so vowels
   between consonants get squeezed and releases are smeared; /l/ is a stop. These are control-layer faults (the plan),
   measured against a plan that a listener understands. Not yet checked against real singers (D1 / D7 data hold this).
+
+## R20 — 2026-11-07 — plan bench, question 1: are our releases too slow? (measurement, before any change)
+- Kind: measurement · Data: D1 singers' boundary steepness (M16, NUS men, validated 11-04); renders `sc_i2c3a_*`
+  (ours) and `vtlplan_*` (our plan through VTL physics), same score events. Steepness = largest 0.3-8 kHz level
+  change over 5 ms within ±25 ms of the boundary (dB).
+- Result (release side, "out"; singers p10 / p50 / p90 | ours | our plan in VTL): b 8.2 / 16.2 / 30.7 | 4.6 | 29.8 ·
+  d 4.0 / 9.5 / 18.6 | 8.3 | 20.4 · t 3.9 / 8.4 / 14.8 | 16.6 | 29.8 · k 5.0 / 9.6 / 16.4 | 15.1 | 24.8 · g 6.8 / 12.0 /
+  19.9 | 11.3 | 35.7 · m n similar in all three.
+- Reading: **through VTL's physics our plan's releases are as steep as the singers' or steeper** (t, g above their
+  p90). So the 3 × slower opening in area (R19) does **not** make the releases soft; acoustically the release is set by
+  the physics (ours: b 4.6 = no pressure, the leak). **No plan change for release speed** (the measure-first rule
+  stopped a wasted change). Next plan question: closure time in clusters and nasals (R19: ours 1.5-2 × VTL's) against
+  the singers' own timing.
