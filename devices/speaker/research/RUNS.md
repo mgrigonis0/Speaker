@@ -475,4 +475,11 @@ Template:
   a hold edge) → report.
 - Command / tool: narrowest-area listing (as above) with `SPEAKER_HOLDWIN=1`; `SPEAKER_HOLDWIN=1 python3
   tools/vtl/our_plan_in_vtl.py LINE` → `vtlplan_*_hw`; the ear on pairs.
-- Result (after): …
+- Result (after): try 1 (the consonant in its hold laid on last, a hard reorder) opened the fricatives but **jumped the
+  articulators** (900 cm/s at hold edges; baseline 66) → replaced in try 2 (the rule's one more try): a later consonant
+  on the **same articulator** (lips / tip / body) fades the earlier one's pull by its own (min-jerk) rise. Try 2:
+  narrowest areas in the holds zh 0 → 0.068, l (gently) 0 → 0.126, dh (down the) 0 → 0.093, dh (and the) 0 → 0.104,
+  s (stream) 0 → 0.022, v 0.0003 → 0.012, l (cold, before d) 0 → 0.011; **every stop / nasal still closes (0.0000)**;
+  max articulator speed 120-127 cm/s (2 × baseline, no jump). Plan bench (VTL physics), 2-8 kHz in the hold: zh
+  −58.8 → −38.6 dB, l −45.8 → −31.8, dh (and the) −70.5 → −32.1 (frication where there was silence); dh / s / v that
+  were already open unchanged. Whisper 0.22 / 0.33 / 0.38 → 0.22 / 0.33 / 0.00 (not the judge). Ear: pending.
