@@ -19,7 +19,8 @@ tables; if Speaker is ever sold, ask the authors or replace the source.
 | D9 | MOCHA-TIMIT msak0 (1 man, 460 sentences, EMA 500 Hz + EPG) | jaw, lips, tongue tip / blade / dorsum, velum coils | `/home/claude/data/mocha` (user upload 11-05; re-upload if wiped; server closed to our tools) | **non-commercial** | verified (units, frame) | jaw positions and share (M19); EPG: no midline tip contact for this speaker |
 | D10 | Story 1996 / 1998 / 2008 area functions; Story 2005 model | MRI vowel shapes, male + female | in code (`vt_model.py`, `story_vt.py`) | paper | verified | S1 checks, vowel substrate (old line) |
 | D11 | Whisper small.en | word recognition (judge) | `/home/claude/data/whisper` | MIT | verified | K-a word score |
-| D12 | VocalTractLab (GPL) | a working articulatory synthesiser | `/home/claude/ref/vtl` (build per `tools/vtl/README.md`) | GPL: read / run only | **not a yardstick** (spikier than ours; 12 kHz output filter) | how a published method was implemented |
+| D13 | M25: NUS men's vowel formants, running sung English (`renders/m25_nus_vowels_sing.json`) | vowel targets for words | derived from D1 | statistics only | verified (probe checked on VTL) | R23 |
+| D12 | VocalTractLab (GPL) | a working articulatory synthesiser | `/home/claude/ref/vtl` (build per `tools/vtl/README.md`) | GPL: read / run only | **reference bench since 2026-11-07** (PLAN §5b: plan bench / physics bench; its targets are German, not ours) | how a working plan and physics sound; split tests R18-R23 |
 
 ## 2. Published numbers the body runs on (sources read)
 Every number in the body is in `map/parameters.md` with its kind (pub / meas / cal / hand). The published sources read

@@ -495,4 +495,22 @@ Template:
   r → R uvular), VTL physics. Renders `vtlown_moon`, `vtlown_sells`.
 - Question: on lines with no familiar tune, does a working plan make the words understood? Yes → diff VTL's plan
   against ours on these lines (where we fail); no → the timing itself (shared by both) is the problem.
-- Result: ear pending.
+- Result: **understood.** The ear (11-07 18:20): "Give me the moon and the cold night?" (exact) and "she sells red wine
+  to you?" (sweet → red). On the same timing, VTL's plan carries the words; ours (through the same physics, R18) does
+  not. **The timing is not the fault; our movement plan is** (targets and / or coarticulation). → R23: both plans through
+  VTL's physics, compared segment by segment (vowel formants, consonant measures): any difference is the plan.
+
+## R23 — 2026-11-07 — vowels: our plan vs VTL's plan vs the NUS singers (measurement)
+- Kind: measurement · Data: `vtlown_*` / `vtlplan_*` (same VTL physics), held vowels ("he who ha", 1.2 s notes) in VTL
+  and in ours, VocalSet sustained targets (gate), **M25 (new): NUS-48E men, running sung English, hand labels**
+  (`prototype/m25_nus_vowels.py`, `renders/m25_nus_vowels_sing.json`; 5054 tokens). Probe validated first: on VTL's own
+  plan it reads textbook values (i: 200-237 / 2197, u: 228 / 805, a 695 / 1185 Hz).
+- Result: in the line, our plan's vowels are more central than VTL's (i: F2 1600-1860 vs 2200; u: 1150-1355 vs 805),
+  but VTL's are German speech vowels. Held, ours ≈ VocalSet sung targets (u 461 / 1071 vs 411 / 1009; i 421 / 1889 vs
+  354 / 1916) in our physics and in VTL's (u 438 / 1164, i 296 / 1984) → the transfer tool is sound and our /u/ is not
+  "unrounded by mistake". **NUS men sing English vowels central too** (median F1 / F2: iy 389 / 1976, uw 396 / 1312
+  (fronted), ah 558 / 1437, aa 597 / 1348, ay 591 / 1617, ow 472 / 1138). Our line vowels through VTL physics sit inside
+  the singers' IQR for i:, u:, E, except **AH F2 ~1030 (singers 1285-1678)** and the /ay/ glide's middle.
+- Reading: vowels are mostly not the plan's fault (AH is the one clear miss). The plan's remaining difference from VTL's
+  is the consonants: their shapes and the formant transitions into and out of them. Next measure: CV formant
+  transitions (F2 from release to steady vowel) in the NUS singers vs our plan vs VTL's, same physics.

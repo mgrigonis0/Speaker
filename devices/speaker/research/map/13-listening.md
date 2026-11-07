@@ -26,6 +26,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-05 13:43 | VocalTractLab row line (`vtl_row_full`, 11-04) vs ours | "vtl is way better, except that it says rr like hh" (its uvular German r) | a 1D tube with VTL's control carries the words: our gap is in our chain (control or our physics), not in 1D itself; Whisper ranked them the other way (0.22 vs 0.33): not a word judge |
 | 2026-11-07 14:40 | our plan through VTL's physics (`vtlplan_*`) vs ours (`sc_i2c3a_*`) | "Vocal tract still cleaner and a bit more understandable" | physics = cleanliness, a little intelligibility; VTL's own plan was "way better" → most of the word gap is our movement plan |
 | 2026-11-07 18:15 | plan bench R21 (`vtlplan_row` vs `vtlplan_row_hw`; moon pair) | "row is better than row hw. rowhw has these small cuts after each consonant, whereas row is continuous"; moon: "no idea what is being said" in either | R21 off, parked; the fresh-line plan is lost even on VTL physics |
+| 2026-11-07 18:20 | VTL's own plan on our timing (`vtlown_moon`, `vtlown_sells`) | "Give me the moon and rhe cold night? And then she sells red wine to you?" | understood: a working plan on our timing carries the words → our plan is the fault |
 
 ## Pending
 - No render has been heard with the seal (M14) — its numbers failed before listening.
