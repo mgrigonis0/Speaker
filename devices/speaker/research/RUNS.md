@@ -549,6 +549,21 @@ Template:
   Vowels reach their targets more: "sweet" ii 413 / 1466 → 359 / 1854 Hz (held 296 / 1984), "sells" eh F2 1409 → 1588
   (NUS 1457-1717: inside), "wine" aa 426 / 1199 → 708 / 1234 (opens), moon ii F2 1838 → 1958, "now" aw 674 / 1208 → 710 /
   957; **AH F2 still low** (1027-1143; NUS 1285-1678) — R23's separate item. Prediction met for closure time and vowels
-  (the 55-70 ms was in R19's per-consonant measure, not this contiguous one). Ear: pending.
+  (the 55-70 ms was in R19's per-consonant measure, not this contiguous one).
+  **The ear (11-08 00:38): kept.** "row ema almost sounds a bit better, but there's a click in the str in word stream.
+  sells ema is way more understandable now. moon ema also sounds better, but still not so understandable." → default
+  `SPEAKER_KINSRC=ema`. New item: the click in "str" of "stream" (s → t → r on the tip with faster gestures).
 
 
+
+## R25b — 2026-11-08 — what still differs on the moon line (measurement)
+- Kind: measurement · Data: `vtlplan_moon_ema` vs `vtlown_moon` (same VTL physics; R23 probe), narrowest areas with
+  `SPEAKER_KINSRC=ema` (default); TADA (D14) coupling rules.
+- Result: vowels inside the NUS ranges (moon u 436 / 1163, NUS 396 / 1312; cold o 540 / 1013, NUS 472 / 1138); VTL's are
+  more extreme (German speech). With the R25 timing, "gently" zh / l and "me the" dh now open (0.055-0.092 cm²); **still
+  shut, all in consonant clusters with no vowel between:** dh of "down the" 0, s of "stream" 0 (the user's click in
+  "str"), v of "give me" 0.0003, dh of "and the" 0.0005, l of "cold" 0. Sells (no such clusters) became understandable;
+  moon (two "the", "-ld", "give me") did not.
+- Reading: the remaining plan fault is cluster timing — TADA couples consonants within a cluster sequentially (and
+  C#C across words), not by overlaying both on the vowel. R21's rule (parked) acted across vowels too; a cluster-only
+  form is a different design, pending the user's OK to reopen the parked item.

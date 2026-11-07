@@ -27,6 +27,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-07 14:40 | our plan through VTL's physics (`vtlplan_*`) vs ours (`sc_i2c3a_*`) | "Vocal tract still cleaner and a bit more understandable" | physics = cleanliness, a little intelligibility; VTL's own plan was "way better" → most of the word gap is our movement plan |
 | 2026-11-07 18:15 | plan bench R21 (`vtlplan_row` vs `vtlplan_row_hw`; moon pair) | "row is better than row hw. rowhw has these small cuts after each consonant, whereas row is continuous"; moon: "no idea what is being said" in either | R21 off, parked; the fresh-line plan is lost even on VTL physics |
 | 2026-11-07 18:20 | VTL's own plan on our timing (`vtlown_moon`, `vtlown_sells`) | "Give me the moon and rhe cold night? And then she sells red wine to you?" | understood: a working plan on our timing carries the words → our plan is the fault |
+| 2026-11-08 00:38 | plan bench R25 (`vtlplan_*` vs `vtlplan_*_ema`) | "row ema almost sounds a bit better, but there's a click in the str in word stream. sells ema is way more understandable now. moon ema also sounds better, but still not so understandable" | R25 kept (connected-speech gesture times default); click in "str" listed |
 
 ## Pending
 - No render has been heard with the seal (M14) — its numbers failed before listening.

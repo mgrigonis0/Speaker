@@ -52,7 +52,7 @@ KIN_MRI = os.environ.get('SPEAKER_KIN', '1') == '1'
 KIN_CLOSE, KIN_OPEN = 0.096 / 0.507, 0.120 / 0.507
 # R25 (2026-11-08): connected-speech gesture times (MOCHA-TIMIT msak0 EMA, M26 / R24): 10-90 % medians close / open,
 # lips 40 / 50 ms, tongue tip 50 / 60, tongue body 40 / 60 (M11's slow read VCV: 96 / 120). SPEAKER_KINSRC=ema.
-KIN_SRC = os.environ.get('SPEAKER_KINSRC', 'mri')
+KIN_SRC = os.environ.get('SPEAKER_KINSRC', 'ema')   # R25: default since the ear kept it (11-08)
 KIN_EMA = {'lips': (0.040 / 0.507, 0.050 / 0.507), 'tip': (0.050 / 0.507, 0.060 / 0.507), 'body': (0.040 / 0.507, 0.060 / 0.507)}
 A_CONTACT = 0.01   # cm^2: the network's closed area (phys A_CLOSED), used to find the moment of contact
 VV_TRANS = AR.VV_TRANS
