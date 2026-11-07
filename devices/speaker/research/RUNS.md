@@ -455,3 +455,24 @@ Template:
   the physics (ours: b 4.6 = no pressure, the leak). **No plan change for release speed** (the measure-first rule
   stopped a wasted change). Next plan question: closure time in clusters and nasals (R19: ours 1.5-2 × VTL's) against
   the singers' own timing.
+
+## R21 — 2026-11-07 — plan bench: the consonant in its hold takes over the articulators (C2, coarticulation)
+- Iteration / component: I2 / C2 (the plan) · Body parts: tongue, lips (08) · Kind: modelling (control layer)
+- Data: our plan's narrowest area per consonant (this session): fricatives and /l/ next to a closure are fully shut
+  (dh of "down the", zh of "gently", l of "gently" / "cold", v of "give me": 0.0000-0.0003 cm²) while the same phones
+  alone are open (sh s l z of "sells": 0.066-0.074); D1 singers: dh / v / z / zh carry frication (M4 hf, levels);
+  VTL's plan keeps them open (R19). Cause in `score.build`: closures are laid on last in every frame ("closures win")
+  with virtual targets beyond the wall, so a closure's falling tail still holds contact while the next consonant's hold
+  has begun.
+- Design (one change): per frame, a consonant **inside its own hold** [t_on, t_off] is laid on last (it holds the
+  articulators); the others keep the fixed order (class, then onset). A closure still wins its own hold; after it, the
+  next consonant takes over (as gestures on the same articulator follow each other in gestural scores). No new number.
+  `SPEAKER_HOLDWIN=1`.
+- Prediction (before): dh, zh, l, v, s next to closures: narrowest area in their hold > 0.02 cm² (fricatives ~0.05-0.1);
+  near-closed time of "-ntl-", "n th" from ~200 ms toward 100 ms (VTL 85-107); stops / nasals still reach 0 in their
+  own holds. Plan bench (VTL physics): dh / zh / v get noise in their holds (hf up ≥ 10 dB); words / ear: "down the",
+  "gently", "give me" clearer. Course change if: a stop no longer closes, or the path jumps (> 50 cm/s tongue speed at
+  a hold edge) → report.
+- Command / tool: narrowest-area listing (as above) with `SPEAKER_HOLDWIN=1`; `SPEAKER_HOLDWIN=1 python3
+  tools/vtl/our_plan_in_vtl.py LINE` → `vtlplan_*_hw`; the ear on pairs.
+- Result (after): …

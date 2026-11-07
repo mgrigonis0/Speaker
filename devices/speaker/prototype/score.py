@@ -38,7 +38,11 @@ GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t
 REL_FAST = os.environ.get('SPEAKER_REL', '1') == '1'
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
 VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
-LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'   # R7: the first onset before the first vowel (0 = iteration 0's timing)
+LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'
+HOLDWIN = os.environ.get('SPEAKER_HOLDWIN', '0') == '1'   # R21: a later consonant on the same articulator takes over
+_ART = {**{p: 'lips' for p in ('p', 'b', 'm', 'f', 'v', 'w')},
+        **{p: 'tip' for p in ('t', 'd', 'n', 's', 'z', 'th', 'dh', 'sh', 'zh', 'ch', 'jh', 'l', 'r')},
+        **{p: 'body' for p in ('k', 'g', 'ng', 'y', 'j')}}   # R7: the first onset before the first vowel (0 = iteration 0's timing)
 # M11 (2026-11-04): consonant gesture times MEASURED on rtMRI (USC 75-speaker, 3 men, all VCV lists, surface of tongue /
 # lips at fixed columns): movements into a full constriction take 96 ms 10-90 % [48-447] (closing), 120 ms [48-312]
 # (opening), peak speed 23 / 19 cm/s. A minimum-jerk path covers 10-90 % in 0.507 of its time, so the whole gesture is
@@ -232,7 +236,7 @@ def build(sylls, cps, n_grid=None, P0=5.7):
     vp = np.zeros(nchunk); addu = np.ones(nchunk); busy = np.zeros(nchunk); son = []
     final = Tend - TAIL - 1e-6
     stops = []; nas = []
-    ov_key = []
+    ov_key = []; ov_hold = []; ov_rise = []; ov_art = []
     overlays = []                         # (envelope, consonant): applied per chunk weakest first, so the consonant
                                           # nearest its full target wins an overlap (the r entry of "stream" had
                                           # overwritten s and t when applied last)
@@ -277,7 +281,7 @@ def build(sylls, cps, n_grid=None, P0=5.7):
             if k == 'h': continue
         if k in ('nasal', 'liquid', 'glide'):
             son.append((ph, k, env.copy()))
-        overlays.append((env, PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on))
+        overlays.append((env, PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower()))
         busy = np.maximum(busy, env)
         if k == 'nasal':
             anp = SV.CONS[PH[ph]][7]
@@ -286,6 +290,9 @@ def build(sylls, cps, n_grid=None, P0=5.7):
             vp = np.maximum(vp, anp * np.minimum(pr, pf)); nas.append((t_on, t_off, anp * np.minimum(pr, pf)))
         if k == 'stop':
             stops.append((ph, t_on, t_off, env.copy(), rise))
+    # R21: for each consonant, the later consonants on the same articulator (lips / tongue tip / tongue body)
+    ov_later = [[q for q in range(len(overlays)) if q != j and ov_art[q] == ov_art[j] and ov_hold[q][0] > ov_hold[j][0]]
+                for j in range(len(overlays))]
     for i in range(nchunk):
         act = sorted(((e[i], c) for e, c in overlays if e[i] > 1e-4), key=lambda z: z[0])
         if KIN_MRI:
@@ -296,6 +303,13 @@ def build(sylls, cps, n_grid=None, P0=5.7):
             # from earlier ones as they rise.
             for j in sorted(range(len(overlays)), key=lambda j: ov_key[j]):
                 e = overlays[j][0][i]; c = overlays[j][1]
+                if HOLDWIN:
+                    # R21 (2026-11-07, SPEAKER_HOLDWIN): a later consonant on the SAME articulator fades this one's
+                    # leftover pull as its own gesture rises (gestures on one articulator follow each other): a closure's
+                    # falling tail no longer keeps contact through the next consonant's hold (dh of "down the", l of
+                    # "gently" were shut). Smooth (the later rise is min-jerk); a closure still wins its own hold.
+                    for q in ov_later[j]:
+                        e *= 1.0 - ov_rise[q][i]
                 if e > 1e-4:
                     tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
                     x[i] = x[i] + (tgt - x[i]) * e

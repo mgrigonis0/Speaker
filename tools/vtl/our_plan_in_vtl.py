@@ -30,6 +30,7 @@ def main():
     name = sys.argv[1]
     noise = '--no-noise' not in sys.argv; turb = '--no-turb' not in sys.argv; walls = '--no-walls' not in sys.argv
     suffix = ('' if noise else '_nonoise') + ('' if turb else '_noturb') + ('' if walls else '_nowalls')
+    suffix += os.environ.get('VTLPLAN_TAG', '')   # e.g. _hw for a plan variant (env switches of score.py)
     text, notes = K.LINES[name]
     art = SC.build(LY.parse(text, notes), S.CPS)
     ao = np.asarray(art['aopen'], float); lens = np.asarray(art['lens'], float)
