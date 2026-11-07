@@ -567,3 +567,23 @@ Template:
 - Reading: the remaining plan fault is cluster timing — TADA couples consonants within a cluster sequentially (and
   C#C across words), not by overlaying both on the vowel. R21's rule (parked) acted across vowels too; a cluster-only
   form is a different design, pending the user's OK to reopen the parked item.
+
+## R26 — 2026-11-08 — plan bench: consonants in a cluster follow each other (C2 timing; reopens R21, user "go" 00:53)
+- Iteration / component: I2 / C2 (plan) · Body parts: tongue tip, lips (08) · Kind: modelling (control)
+- Data: R25b (the five sounds still shut are all in same-articulator clusters with no vowel between: n-dh, s-t, v-m,
+  d-dh, l-d); TADA (D14): consonants within a cluster and across C#C are coupled sequentially, not both to the vowel;
+  movement time = the articulator's measured closing time (M26).
+- Design (one change; differs from R21, which faded across vowels and inside the earlier hold): for two consecutive
+  consonants on the SAME articulator whose holds touch (no vowel between), a minimum-jerk hand-over centred on their
+  shared boundary, lasting the later consonant's closing time (tip 0.099 s, lips 0.079): the earlier gesture's pull ×
+  (1 − r), the later's × r. Elsewhere nothing changes. `SPEAKER_CLUSTER=1`.
+- Prediction (before): narrowest area in the hold: dh (down the, and the), s (stream), v (give me), l (cold) 0-0.0005
+  → > 0.02 cm²; every stop / nasal still 0; articulator speed ≤ ~150 cm/s (no jump); the plan bench's 2-8 kHz level in
+  those holds up ≥ 10 dB. Ear: no cuts; the "str" click gone; moon clearer. Course change if: cuts or new clicks → off.
+- Command / tool: narrowest-area listing; `SPEAKER_CLUSTER=1 VTLPLAN_TAG=_cl python3 tools/vtl/our_plan_in_vtl.py LINE`.
+- Result (after): narrowest areas in the holds: dh (down the) 0 → 0.094, s (stream) 0 → 0.070, v (give me) 0.0003 →
+  0.100, l (cold) 0 → 0.122 (predicted > 0.02: met); dh (and the) 0.0005 → 0.0012 (missed: the d → dh hand-over sits
+  inside dh's 62 ms hold); stops / nasals all still 0; max speed 91-95 → 120-134 cm/s (no jump). **2-8 kHz in those
+  holds only +0-4 dB** (prediction ≥ +10: missed — they were shut for part of the hold only, so the change is mostly the
+  shape of the passage, not new noise). Renders `vtlplan_*_cl`. Ear: pending.
+

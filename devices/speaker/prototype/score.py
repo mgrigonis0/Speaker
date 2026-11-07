@@ -39,6 +39,7 @@ REL_FAST = os.environ.get('SPEAKER_REL', '1') == '1'
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
 VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
 LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'
+CLUSTER = os.environ.get('SPEAKER_CLUSTER', '0') == '1'   # R26: same-articulator clusters hand over sequentially
 HOLDWIN = os.environ.get('SPEAKER_HOLDWIN', '0') == '1'   # R21: a later consonant on the same articulator takes over
 _ART = {**{p: 'lips' for p in ('p', 'b', 'm', 'f', 'v', 'w')},
         **{p: 'tip' for p in ('t', 'd', 'n', 's', 'z', 'th', 'dh', 'sh', 'zh', 'ch', 'jh', 'l', 'r')},
@@ -242,7 +243,7 @@ def build(sylls, cps, n_grid=None, P0=5.7):
     vp = np.zeros(nchunk); addu = np.ones(nchunk); busy = np.zeros(nchunk); son = []
     final = Tend - TAIL - 1e-6
     stops = []; nas = []
-    ov_key = []; ov_hold = []; ov_rise = []; ov_art = []
+    ov_key = []; ov_hold = []; ov_rise = []; ov_art = []; ov_tin = []
     overlays = []                         # (envelope, consonant): applied per chunk weakest first, so the consonant
                                           # nearest its full target wins an overlap (the r entry of "stream" had
                                           # overwritten s and t when applied last)
@@ -287,7 +288,7 @@ def build(sylls, cps, n_grid=None, P0=5.7):
             if k == 'h': continue
         if k in ('nasal', 'liquid', 'glide'):
             son.append((ph, k, env.copy()))
-        overlays.append((env, PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower()))
+        overlays.append((env, PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower())); ov_tin.append(tin)
         busy = np.maximum(busy, env)
         if k == 'nasal':
             anp = SV.CONS[PH[ph]][7]
@@ -299,6 +300,20 @@ def build(sylls, cps, n_grid=None, P0=5.7):
     # R21: for each consonant, the later consonants on the same articulator (lips / tongue tip / tongue body)
     ov_later = [[q for q in range(len(overlays)) if q != j and ov_art[q] == ov_art[j] and ov_hold[q][0] > ov_hold[j][0]]
                 for j in range(len(overlays))]
+    # R26 (2026-11-08, SPEAKER_CLUSTER): consecutive consonants on the SAME articulator whose holds touch (a cluster, no
+    # vowel between) hand over sequentially (TADA: cluster consonants coupled to each other, not both to the vowel): a
+    # minimum-jerk hand-over centred on the shared boundary, lasting the later consonant's closing time (M26). The
+    # earlier gesture's pull x (1 - r), the later's x r; nothing changes elsewhere.
+    ov_fac = [np.ones(nchunk) for _ in overlays]
+    if CLUSTER:
+        for j in range(len(overlays)):
+            for q in range(len(overlays)):
+                if q == j or ov_art[q] != ov_art[j]: continue
+                b_ = ov_hold[j][1]
+                if ov_hold[q][0] > ov_hold[j][0] and abs(ov_hold[q][0] - b_) < 0.005:
+                    T_ = ov_tin[q]
+                    r_ = _mj(tt, b_ - 0.5 * T_, b_ + 0.5 * T_)
+                    ov_fac[j] = ov_fac[j] * (1.0 - r_); ov_fac[q] = ov_fac[q] * r_
     for i in range(nchunk):
         act = sorted(((e[i], c) for e, c in overlays if e[i] > 1e-4), key=lambda z: z[0])
         if KIN_MRI:
@@ -308,7 +323,7 @@ def build(sylls, cps, n_grid=None, P0=5.7):
             # A fixed order keeps the path continuous; the closure wins its hold (contact), later gestures take over
             # from earlier ones as they rise.
             for j in sorted(range(len(overlays)), key=lambda j: ov_key[j]):
-                e = overlays[j][0][i]; c = overlays[j][1]
+                e = overlays[j][0][i] * ov_fac[j][i]; c = overlays[j][1]
                 if HOLDWIN:
                     # R21 (2026-11-07, SPEAKER_HOLDWIN): a later consonant on the SAME articulator fades this one's
                     # leftover pull as its own gesture rises (gestures on one articulator follow each other): a closure's
