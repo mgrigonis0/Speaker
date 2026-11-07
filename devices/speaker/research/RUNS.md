@@ -482,4 +482,9 @@ Template:
   s (stream) 0 → 0.022, v 0.0003 → 0.012, l (cold, before d) 0 → 0.011; **every stop / nasal still closes (0.0000)**;
   max articulator speed 120-127 cm/s (2 × baseline, no jump). Plan bench (VTL physics), 2-8 kHz in the hold: zh
   −58.8 → −38.6 dB, l −45.8 → −31.8, dh (and the) −70.5 → −32.1 (frication where there was silence); dh / s / v that
-  were already open unchanged. Whisper 0.22 / 0.33 / 0.38 → 0.22 / 0.33 / 0.00 (not the judge). Ear: pending.
+  were already open unchanged. Whisper 0.22 / 0.33 / 0.38 → 0.22 / 0.33 / 0.00 (not the judge).
+  **The ear (11-07 18:15): worse — "row is better than row hw; row hw has these small cuts after each consonant, whereas
+  row is continuous". Moon: not understood in either.** → **not kept, off (default 0); parked** (two tries made).
+  Likely why (not tested): the fade also acts across vowels and inside the earlier consonant's own hold (a later
+  same-articulator gesture's rise starts ~0.19 s before its hold), so consonants release early and the voice is cut;
+  a cluster-only rule (no vowel between) would be the next form, in a later iteration.
