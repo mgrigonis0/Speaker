@@ -29,7 +29,9 @@ z = open_zip('https://zenodo.org/records/1203819/files/VocalSet11.zip?download=1
 R = 'devices/speaker/prototype/refs/vocalset'
 for i in z.infolist():
     f = i.filename
-    if f.endswith('.wav') and ('_row_straight' in f or '_row_spoken' in f or '/scales/straight/' in f):
+    # long_tones (male, /a/): the gate's LT check reads them (added R28, 2026-11-08; the gate reported "LT failed to run")
+    if f.endswith('.wav') and ('_row_straight' in f or '_row_spoken' in f or '/scales/straight/' in f
+                               or ('/male' in f and '/long_tones/straight/' in f and f.endswith('_a.wav'))):
         out = os.path.join(R, f.replace('FULL/', ''))
         if not os.path.exists(out):
             os.makedirs(os.path.dirname(out), exist_ok=True); open(out, 'wb').write(z.read(i))

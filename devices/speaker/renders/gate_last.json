@@ -136,6 +136,15 @@
    "baseline": null
   },
   {
+   "name": "MAP body map in step with RUNS.md (problems)",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0,
+   "ok": true,
+   "regressed": false,
+   "baseline": null
+  },
+  {
    "name": "PH 5.7 max |cents|",
    "value": 10.85284606004029,
    "lo": 0,
@@ -272,7 +281,7 @@
   },
   {
    "name": "AR lyric 5.7 max |cents|",
-   "value": 13.585399775913476,
+   "value": 14.45785979784373,
    "lo": 0,
    "hi": 15,
    "ok": true,
@@ -281,7 +290,7 @@
   },
   {
    "name": "AR lyric 5.7 click events",
-   "value": 26,
+   "value": 67,
    "lo": 0,
    "hi": 0,
    "ok": false,
@@ -290,7 +299,7 @@
   },
   {
    "name": "AR lyric 5.7 snap p99 (whole phrase)",
-   "value": 7.851462985743543,
+   "value": 9.61914925888455,
    "lo": 0,
    "hi": 5.2,
    "ok": false,
@@ -298,14 +307,28 @@
    "baseline": 29.868793231594164
   },
   {
-   "name": "LT sung /a/ failed to run",
-   "value": NaN,
+   "name": "LT sung /a/ bands outside singers IQR+-3 dB",
+   "value": 2,
    "lo": 0,
-   "hi": 0,
-   "ok": false,
+   "hi": 99,
+   "ok": true,
    "regressed": false,
-   "baseline": NaN
+   "baseline": null
   }
  ],
- "when": "2026-11-07 22:16"
+ "when": "2026-11-08 04:35",
+ "lt_diff": [
+  -1.4,
+  3.5,
+  1.6,
+  0.7,
+  -4.2,
+  -6.7,
+  -5.9,
+  -11.6,
+  -11.6,
+  -5.9,
+  -4.4,
+  -3.9
+ ]
 }

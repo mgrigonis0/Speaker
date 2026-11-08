@@ -1,6 +1,6 @@
 # Open-items register — everything planned, compromised or unverified, with its status now
 
-Synced through: R27 (2026-11-08) — every row below checked against RUNS R1-R27 and the code defaults (`notes/map-audit-2026-11-08.md`).
+Synced through: R28 (2026-11-08) — every row below checked against RUNS R1-R27 and the code defaults (`notes/map-audit-2026-11-08.md`).
 
 Built 2026-11-04 from every Routine 1 audit (11-01, 11-01b, 11-02 Stage B, 11-03, 11-03b, 11-04, 11-04b), the self-audit of
 11-01, Routine 2 (11-04 ×2) and the gap audit. Status: **open** · **fixed** (how) · **moot** (superseded) · **partly**.
@@ -59,9 +59,17 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | **dh of "and the"** barely opens (0.0005-0.0012 cm²) | open (R25b, R26); the moon line is still not understood |
 | Pitch on short notes ("sweet" 127 cents; worst notes 52 / 70 / 29 c at i0) | open (R1 / R7); see 02 |
 | Scorecard line-end vowel reference (final /t/ reads +32 dB) | open (R8 / R12 / R16) |
-| **Gate on today's body** (23 pass / 11 fail at iteration 0; lyric clicks 45 → 26 on R12's body) | **not re-run since R25 / R27** |
+| **Gate on today's body** | **re-run R28 (11-08): 25 pass / 10 fail (35 checks)**; vs the 11-07 gate only the lyric job moved — click events 26 → 67, snap 7.85 → 9.62 — with R25's gesture times (`SPEAKER_KINSRC=mri` gives 25 / 7.78; R27 makes no difference). **Open: the ear kept R25, the counter says clicks** |
 | "down" pitch (−93 c in the old render) | fixed later (lyric pitch 13.6 c, 11-04) |
 | Gate LT (VocalSet /a/ check) "fails to run" | check: references are on disk now |
+
+## B1. Found at R28 (iteration-end)
+| Item | Status |
+|---|---|
+| Lyric clicks 26 → 67 and snap 7.85 → 9.62 in the gate with R25's gesture times | open: ear vs counter (12); i2end not yet heard |
+| Whisper looped on the row line at i2end ("O, O, O …", 0.00) while sells 0.50, moon 0.12 | open: the word judge is not a measure (R1, 12) |
+| Worst note cents sells 126.5 → 33.0, row 47.2 → 28.9 at i2end (prediction: unchanged) | open: cause not investigated (the "sweet" note) |
+| Score grid vs the singer's mean length (a line near a rounding edge stopped the render) | **fixed** (R28, `score.build`) |
 
 ## B2. Proposals agreed in principle, not done
 - One anatomy record that scales folds, subglottis and nose with the tract (plan review 11-03b, slice 2) — not built.

@@ -1,6 +1,6 @@
 # 13 Listening log — what the user heard (the first measure)
 
-Synced through: R27 (2026-11-08) — listening notes through R27 (11-08 01:29) are in; no entry missing since the audit.
+Synced through: R28 (2026-11-08) — listening notes through R27 (11-08 01:29) are in; no entry missing since the audit.
 
 The user's ear is the test the whole body is judged by (CONVENTIONS: judge the whole by ear and spectrogram). Every
 listening note goes here, dated, with the render, the verdict in the user's words, and what it changed. Newest last.
@@ -34,6 +34,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-08 01:29 | plan bench R27 (`vtlplan_row_ema` vs `_rs`) | clicks "mostly gone now" | R27 kept: smooth release default |
 
 ## Pending
+- Iteration-end render i2end (R28, `sc_i2end_*`: today's default body through our physics) — not yet heard.
 - No render has been heard with the seal (M14) — its numbers failed before listening.
 - Word judge (machine) last run 2026-11-04 (K0.1 / M16, `../notes/m16-k01-vtl-edges-2026-11-04.md`): singers 1.00, ours 0.33,
   VocalTractLab 0.22 (2026-11-03: ours 0). Stage K target K-a: ≥ 0.8 × the singers.

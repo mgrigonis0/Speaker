@@ -17,7 +17,10 @@ def tf(A, L, vp, Lgrid=None):
     if Lgrid is None:
         arr, k = P.build_voice(np.maximum(A, A_CLOSED), L, sub=False, glottis=False, nose=True, vp_area=max(vp, 1e-6))
     else:
-        arr, k = P.build_voice(np.maximum(A, A_CLOSED), Lgrid, sub=False, glottis=False, nose=True, vp_area=max(vp, 1e-6))
+        # R28 (2026-11-08): only the section COUNT comes from the grid; every tract section is overwritten below. The old
+        # call passed the phrase's mean length, whose rounding (L / 0.4) gave 47 sections against the frame's 46 once
+        # R25 moved the mean to 18.625 cm. Build with exactly len(A) sections (len(A) * 0.4 cm rounds back to len(A)).
+        arr, k = P.build_voice(np.maximum(A, A_CLOSED), len(A) * 0.4, sub=False, glottis=False, nose=True, vp_area=max(vp, 1e-6))
         ts = k['tract']; assert len(ts) == len(A)
         arr['A'][ts] = np.maximum(A, A_CLOSED); arr['dx'][ts] = L / len(A)
         arr['S'][ts] = P.perimeter_tract(arr['A'][ts], L / len(A))

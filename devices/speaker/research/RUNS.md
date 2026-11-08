@@ -621,3 +621,50 @@ disagree, the code wins.
   **The ear (11-08 01:29): "they're mostly gone now" → kept, default `SPEAKER_RELSMOOTH=1`.** The first click the ear
   heard go away: a corner in the plan's release (rate → 0 in one frame), fixed by the published rate decelerating.
 
+
+## R28 — 2026-11-08 — iteration-end render through our physics (scorecard i2end + regression gate)
+- Iteration / component: I2 end / all · Body parts / map nodes: the whole default body (R25 gesture times from MOCHA EMA,
+  R27 decelerating release, R12 lip exit loss, R8 jet law, C1 syllable timing) · Kind: measurement (no model change)
+- Data: baseline = `scorecard_i2c3a.json` (the last full scorecard, R12's body); D1 NUS men (singers' p10-p90 per phone and
+  edge), D2 VocalSet; gate baseline `gate_baseline.json` (iteration 0: 23 pass / 11 fail). Data re-fetched this session
+  (`tools/fetch_phase_data.sh` minus Mainka / Dresden), numba 0.68.1 installed (the first time the gate can run here).
+- Prediction (before): the default body now carries R25 + R27 on top of i2c3a, so — edges over the singers' p90 row
+  8 → ≤ 8, sells 10 → ≤ 10, moon 4 → ≤ 4 (R27 removed a corner at releases; R25 only moves times); per-phone inside the IQR
+  row 28 / 90 ± 4, sells 27 / 63 ± 4, moon 32 / 72 ± 4; worst note cents unchanged (row ~47, sells ~127, moon ~15: pitch is
+  not touched by either); Whisper words within ± 0.17 of 0.33 / 0.17 / 0.25 (a ranking tool only, the ear decides); render
+  35-40 s per s of audio. Gate: vowels / pitch / snap checks unchanged from the last full run (23 pass / 11 fail), lyric
+  clicks at or below 26 (R12's body); any vowel or pitch check that moves points at R25 / R27 and is reported, not patched.
+  Course change if: a gate check that passed at iteration 0 now fails → find which of R25 / R27 caused it on the plan
+  bench before anything else; edges over p90 rise by > 3 on a line → list, no patch in this run.
+- Command / tool: `cd prototype && python3 scorecard.py i2end` (renders the three lines, scores; background) then
+  `python3 gate.py` (~10 min on 2 cores; numba bakes globals, so one process at a time).
+- Result (after): **scorecard i2end vs i2c3a** (row / sells / moon): Whisper words 0.00 / 0.50 / 0.12 (was 0.33 / 0.17 /
+  0.25; the row line came back as a looping "O, O, O …" — a ranker fault, not a word read; sells "She says we'd run to you!");
+  edges over p90 9 / 9 / 4 of 26 / 22 / 28 (8 / 10 / 4); consonant measures inside the singers' IQR 33 / 30 / 30 of 90 / 63 /
+  72 (28 / 27 / 32); worst note 28.9 / 33.0 / 13.8 cents (47.2 / 126.5 / 14.8 — **prediction "pitch unchanged" missed, better:
+  the sells' "sweet" 127 → 33; cause not investigated**); 36 / 32 / 34 s per s. Edges, phones and render time as predicted;
+  words outside ± 0.17 on row and sells (Whisper only ranks; the ear decides, not yet heard).
+  **Gate, full, on today's body: 35 checks (34 + the new MAP check), 25 pass / 10 fail, 623 s.** Against the previous full gate
+  (`gate_last.json`, 11-07, R12's body) **exactly three values moved, all in the lyric job**: lyric click events 26 → 67,
+  lyric snap p99 7.85 → 9.62, lyric max cents 13.6 → 14.5 (pass); every other check is identical to the digit (vowels 9.06
+  of 10, N1 319, folds, phrases at 5.7 and 10 cmH₂O incl. 25 / 9 click events, chunk-edge jumps 0). **Prediction "lyric
+  clicks ≤ 26" missed.** Attribution (lyric job only, one switch each): `SPEAKER_KINSRC=mri` (the old slow gesture times) → 25
+  events, snap 7.78 (= the 11-07 values); `SPEAKER_RELSMOOTH=0` → 67 / 9.62 (no effect on this count). **So the gate's
+  lyric clicks and snap rise with R25's faster consonant gestures, not with R27;** the ear kept R25 (sells "way more
+  understandable"), and the gate's click counter is known to be fooled by single HF impulses (12): reported to the user,
+  no patch in this run. LT (/a/ bands outside the IQR: 2, pass) now runs; it was "failed to run" before.
+  **Three faults found and fixed on the way (none changes a render that worked):** (1) `r1b_cons_in_context.tf` (the gate's
+  consonant-in-context check) rebuilt the network from the phrase's mean length, which rounds to 47 sections once R25 moved
+  that mean to 18.625 cm while the frames have 46 → assertion; it now builds with exactly len(A) sections. (2) **The same
+  mismatch stopped the singer itself** (`singer.sing` assertion 46 vs 47) for the gate's lyric: `score.build` took the grid
+  from a 20-frame sample mean but `L` from the mean of all chunks; the grid now follows the mean actually used (unchanged
+  wherever the two agreed, which includes the three scorecard lines). Any line near a rounding edge would have stopped.
+  (3) `tools/fetch_phase_data.sh` never fetched VocalSet long tones, so the gate's LT check always "failed to run" in a
+  fresh sandbox; added (male, /a/). Also: `map_check.py` counted this run as closed while its Result was still the
+  placeholder text → fixed. Environment: numba installable (0.68.1) — the "no numba here" limit is gone.
+  Renders `sc_i2end_*` (mp3) for the user's ear.
+- Map: overview BODY-MAP §2 / §9 (stamp R28; gate state; the grid rule) · nodes 01 (R25's gate side effect), 09 (release
+  smoothing has no effect on the gate lyric), 12 (gate last full result, tools, LT data), 13 (i2end awaiting the ear) ·
+  parameters / DATA: open-items (gate row, new rows for the lyric clicks and the grid fix), parameters none, because no number
+  changed; DATA D2 (VocalSet) now includes the long-tone /a/ files in the fetch
+- Commit: same commit

@@ -1,6 +1,6 @@
 # 09 Closures — contact, pressure, release
 
-Synced through: R27 (2026-11-08) — "Our model" checked against `score.py` / `singer.py` defaults (R5-R6, R12-R15, R27).
+Synced through: R28 (2026-11-08) — "Our model" checked against `score.py` / `singer.py` defaults (R5-R6, R12-R15, R27).
 
 ## Human
 - A closure is tissue contact (zero area). Pressure behind it builds to about the subglottal pressure (Massey 1994 §2.1;
@@ -52,6 +52,8 @@ Synced through: R27 (2026-11-08) — "Our model" checked against `score.py` / `s
   (cause unknown; R16's probe void). The plan's release stopped dead after 4-5 ms (rate → 0 in one frame): **a
   decelerating release (Massey's initial rate, asymptote = the post-release shape) removed the heard clicks** at t-l,
   t-r (R27, default).
+- 2026-11-08 R28: the gate's lyric job gives the same 67 click events / snap 9.62 with `SPEAKER_RELSMOOTH=0` as with it on (the
+  smooth release changes nothing the gate counts; the rise from 26 follows R25's gesture times, 01).
 - 2026-11-05 R5 (bench): closures as true areas moving per sample: stable, pressure behind = lung (5.72 cmH₂O), release −1.7 dB
   re vowel (sealed with the old paths +10.8, fixed volume +3.7, leaking −1.9), silent hold, 10-20 kHz re 2-10 kHz −6.8 dB.
 - 2026-11-05 R6 (singer, `SPEAKER_TRUE=1`): **miss** — edges over p90 9 → 17 / 26, words 0.33 → 0.11, spikes at both releases

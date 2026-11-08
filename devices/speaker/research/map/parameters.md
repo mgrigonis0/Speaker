@@ -5,7 +5,7 @@ summary / secondary · **meas** = measured by us on real singers / scans · **ca
 once, validated held-out) · **hand** = hand-picked (flag; to replace) · **num** = numerical / solver choice.
 Update in the same commit as any change. (Created 2026-11-04 from the code; values as on `stage-b`.)
 
-Synced through: R27 (2026-11-08) — re-checked against the code defaults and `prototype/code_literals.py` (1 226 literals now,
+Synced through: R28 (2026-11-08) — re-checked against the code defaults and `prototype/code_literals.py` (1 226 literals now,
 25 new since 11-04: the real numbers among them are registered below; the rest are the same numbers repeated in a table).
 
 | Node | Name (file) | Value | Kind | Source / note |

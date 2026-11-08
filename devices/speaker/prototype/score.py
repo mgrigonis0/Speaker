@@ -351,10 +351,18 @@ def build(sylls, cps, n_grid=None, P0=5.7):
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
-    areas = np.empty((nchunk, n)); lens = np.empty(nchunk); aopen = np.empty((nchunk, n))
-    for i in range(nchunk):
-        areas[i], lens[i] = frame_areas(x[i], n)
-        aopen[i] = frame_open(x[i], n)
+    while True:
+        areas = np.empty((nchunk, n)); lens = np.empty(nchunk); aopen = np.empty((nchunk, n))
+        for i in range(nchunk):
+            areas[i], lens[i] = frame_areas(x[i], n)
+            aopen[i] = frame_open(x[i], n)
+        # R28 (2026-11-08): the singer builds its network from L = mean(lens) (grid_n(L) sections), but n came from the
+        # 20-frame sample L0 above; where the two straddle a rounding edge (the lyric after R25: 46 vs 47) the render
+        # stopped on an assertion. The grid now follows the mean actually used; where they agreed nothing changes.
+        n2 = AR.grid_n(float(np.mean(lens)))
+        if n_grid or n2 == n:
+            break
+        n = n2
     rels = []                       # (t_off, rate, closed cells, post-release opening per cell) for the network (part 2b)
     if REL_FAST:
         for ph, t_on, t_off, env, rise in stops:

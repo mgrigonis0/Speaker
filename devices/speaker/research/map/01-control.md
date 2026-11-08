@@ -1,6 +1,6 @@
 # 01 Control — score, timing, gestures
 
-Synced through: R27 (2026-11-08) — "Our model" and "Open questions" checked against the code defaults on `stage-b`.
+Synced through: R28 (2026-11-08) — "Our model" and "Open questions" checked against the code defaults on `stage-b`.
 
 ## Human
 - Consonants hardly stretch with the note; the note's extra time goes to the vowel (NUS, GTSinger).
@@ -69,6 +69,11 @@ Synced through: R27 (2026-11-08) — "Our model" and "Open questions" checked ag
 - 2026-11-08 R24 (M26): connected-speech gesture times measured on MOCHA (validated first: closing reproduces M19) — opening
   is 1.2-1.5 × closing, both less than half of M11's slow VCV. R25 near-closed run 160 → 112 ms with every stop / nasal still
   reaching 0; "sells" "way more understandable"; a click in the "str" of "stream" appeared (ear).
+- 2026-11-08 R28 (gate on today's body): with R25's gesture times the gate's lyric job counts **67 click events, snap p99 9.62**
+  (11-07 gate on R12's body: 26 / 7.85; `SPEAKER_KINSRC=mri` gives 25 / 7.78 again, the release smoothing makes no difference);
+  every other gate check is identical. The ear kept R25; the gate's counter reads single HF impulses (12). Open for the user.
+  Also: the score's grid (`n_grid`) was taken from a 20-frame sample mean while the singer builds from the mean of all
+  chunks — a line near a rounding edge stopped the render (the lyric after R25: 46 vs 47); now the same mean, unchanged elsewhere.
 - 2026-11-08 R25b: the sounds still shut after R25 are all in same-articulator clusters with no vowel between (dh of "down
   the" 0, s of "stream" 0, v of "give me" 0.0003, dh of "and the" 0.0005, l of "cold" 0) → R26 hand-over opened four of five
   but the ear heard the same clicks (t-l, t-r) and no better words; **R27: those clicks were a corner in the plan's release

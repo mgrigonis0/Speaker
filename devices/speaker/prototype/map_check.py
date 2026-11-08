@@ -7,7 +7,7 @@ a sentence and nothing looked. This is the look. It is called by gate.py and can
 
 Rules (all from research/RUNS.md and research/BODY-MAP.md / research/map/*.md):
   1. BODY-MAP.md, every map/NN-*.md node, map/open-items.md and map/parameters.md carry a line "Synced through: R<n>".
-  2. The overview's stamp is >= the newest CLOSED run (a run is closed when its section has a "- Result" line): the
+  2. The overview's stamp is >= the newest CLOSED run (a run is closed when its section has a "- Result" line that is not the "_pending_" placeholder): the
      overview is always looked at, it holds the couplings. Nodes and registers are NOT restamped on every run (that would be
      busywork and make the stamp mean nothing); they are held to rule 4.
   3. Every closed run after MAP_RULE_FROM (R27) ends with a real "- Map:" line:
@@ -41,7 +41,7 @@ def runs():
         m = re.match(r'## R(\d+)([a-z]?) ', p)
         if not m:
             continue
-        out.append((int(m.group(1)), p.split('\n', 1)[0], p, bool(re.search(r'(?m)^- Result', p))))
+        out.append((int(m.group(1)), p.split('\n', 1)[0], p, bool(re.search(r'(?m)^- Result(?!.*_pending_)', p))))
     return out
 
 

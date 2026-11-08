@@ -1,6 +1,6 @@
 # 12 Measures, references, yardsticks
 
-Synced through: R27 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
+Synced through: R28 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
 
 > 2026-11-05: the list of data sets (IDs D1-D12, status, licence, fetch) lives in `../DATA.md`; the table below is the
 > older per-measure view, kept for its notes.
@@ -33,7 +33,7 @@ Synced through: R27 (2026-11-08) — tools, yardstick and "discoveries about mea
 ## Tools
 | Tool | Measures |
 |---|---|
-| `gate.py` (+ `gate_baseline.json`) | 34 regression checks (vowels, pitch, clicks, snap, bands …); **last full result 23 pass / 11 fail (iteration 0, R1, identical to 11-04; lyric clicks 45 → 26 on R12's body, `notes/routine1-2-2026-11-07.md`); not re-run since R25 / R27** |
+| `gate.py` (+ `gate_baseline.json`) | 35 regression checks (vowels, pitch, clicks, snap, bands … and the MAP check); **last full result (R28, 2026-11-08, 623 s): 25 pass / 10 fail; against the 11-07 gate on R12's body (23 / 11) only the lyric job moved: click events 26 → 67, snap p99 7.85 → 9.62, max cents 13.6 → 14.5; LT now runs (2 bands outside, pass)**; the failing checks are the iteration-0 ones (piriform zero, nasal N1, snap, clicks, VC 100 Hz, sung bands, lyric clicks / snap) |
 | `map_check.py` | **the map is in step with the runs** (BODY-MAP and node stamps vs the newest closed run, `Map:` line of every run after R27); called by `gate.py` |
 | `scorecard.py` (i0, i1…, `--rephone`) | the fixed scorecard (PLAN §5): Whisper words on the row line and two fresh lines, edges over p90 (`m16_edges.py`), per-phone measures inside the singers' IQR, worst note pitch; baselines `renders/scorecard_*.json`. Known faults: line-end vowel reference (final /t/ reads +32 dB) |
 | `tools/vtl/our_plan_in_vtl.py`, `compare_plans.py`, `line_to_seg.py`, `vtl_render.py` | plan bench: our plan through VTL's physics (seconds per line); the two plans compared (narrowest area, near-closed time, opening / closing rate); VTL's own plan from an ARPAbet line |
@@ -67,6 +67,9 @@ Synced through: R27 (2026-11-08) — tools, yardstick and "discoveries about mea
 - 2026-11-07 R20: measure the singers first — "are our releases too slow?" (ours 3 × slower in area) → through VTL's physics
   our releases are as steep as the singers' or steeper: no plan change (a change was avoided). R23: the formant probe was
   validated on VTL's own plan first (textbook values) before reading ours.
+- 2026-11-08 R28: the fetch script lacked the VocalSet long tones the gate's LT check reads ("failed to run" in every fresh sandbox);
+  added (male, /a/). Gate checks that rebuild a network from the phrase's mean length can differ by one section from the frames'
+  grid (`r1b_cons_in_context.tf` fixed; `score.build` grid now follows the same mean). numba installs here (0.68.1).
 - 2026-11-08 R27: **release steepness through VTL's physics is set by the physics whatever the plan's release does** (t 29.9 →
   29.9; with the release at movement speed 30.2): not a plan measure — and the probe was not validated for the plan. The clicks
   were found by ear, then traced to a corner in the plan's area (rate → 0 in one frame).
@@ -75,7 +78,8 @@ Synced through: R27 (2026-11-08) — tools, yardstick and "discoveries about mea
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click).
 - **A plan-bench measure that sees a corner in the plan's release** (area slope breaks per 1-ms frame works: R27) — validated
   on a known case? Not yet.
-- Scorecard: the line-end vowel reference (final /t/ +32 dB), pitch on short notes (02); the gate re-run on today's body.
+- Scorecard: the line-end vowel reference (final /t/ +32 dB), pitch on short notes (02). Whisper on the row line looped "O, O, O …" at i2end (0.00): a ranker fault, not a word read.
+- The gate's click counter against the user's ear: the gate's lyric clicks rise 26 → 67 with R25's faster gestures while the ear kept R25 (sells more understandable); whether the counter or the ear is right about "str" and "t" is for the user.
 
 ## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - **Closure snap** (S3b): p99 / median of > 6 kHz level in 2 ms frames; VocalSet 2.3-5.2, ≤ 6. Stage A: judged **per note**

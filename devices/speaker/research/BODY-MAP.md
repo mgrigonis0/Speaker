@@ -3,7 +3,7 @@
 **Where things live (2026-11-05):** vision and plan `PLAN.md` · data `DATA.md` · run log `RUNS.md` · this map + `map/` ·
 history `notes/INDEX.md`.
 
-**Map synced through: R27 (2026-11-08).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
+**Map synced through: R28 (2026-11-08).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
 (`notes/map-audit-2026-11-08.md`). This stamp is machine-checked: `python3 prototype/map_check.py` (also run by `gate.py`) fails
 when it is older than the newest closed run in `RUNS.md`, or when a node (or register) named in a run's `Map:` line is
 stamped older than that run. **A run is not closed until its `Map:` line in
@@ -151,6 +151,11 @@ run that changes a part, a coupling or a status — the `Map:` line of the run s
 - 2026-11-07 (R18-R23): split tests — the plan holds most of the word gap; vowels vs NUS singers (AH F2 low).
 - 2026-11-08 (R24-R27): connected-speech gesture times (R25) and smooth stop release (R27) default; cluster rules (R21, R26)
   off; TADA read (D14).
+- 2026-11-08 (R28, iteration-end render + full gate on today's body, first time since R12): scorecard i2end and 35 gate checks
+  (25 pass / 10 fail); against the 11-07 gate only the lyric job moved (clicks 26 → 67, snap 7.85 → 9.62) and the diagnostic puts
+  it on R25's faster gesture times, not R27's smooth release. Two shipping-path faults fixed: the grid of the score now follows the
+  mean length the singer uses (a line near a rounding edge stopped the render), and the gate's own check; the fetch gained the
+  VocalSet long tones the gate's LT check reads.
 - 2026-11-08 (map reconciliation, `notes/map-audit-2026-11-08.md`): this overview, the "Our model" sections of nodes 01 /
   06-12, the parameter register and the open-items register brought up to the code; stamps and `prototype/map_check.py` added
   after the overview had not been revisited since 2026-11-05.

@@ -9,7 +9,7 @@ tables; if Speaker is ever sold, ask the authors or replace the source.
 | ID | Set | What | Where / fetch | Licence | Status | Used for |
 |---|---|---|---|---|---|---|
 | D1 | NUS-48E (12 singers, sung + read, phone labels) | sung consonants, timing, releases, VOT | `/home/claude/data/nus*`; `tools/fetch_phase_data.sh` + `tools/fetch_nus_all_wavs.py` | re-upload labelled CC BY, provenance unclear: statistics only | verified (label clock fixed, M4) | consonant references (M4, M5, M8, M14, M15, M16), holds (Phase M) |
-| D2 | VocalSet (men / women, row line, scales) | real singing, vowels, LTAS, clicks | `prototype/refs/vocalset`; `fetch_phase_data.sh` | CC BY | verified (uncalibrated: within-file levels) | vowel targets, brightness, word judge reference |
+| D2 | VocalSet (men / women, row line, scales, male long-tone /a/) | real singing, vowels, LTAS, clicks | `prototype/refs/vocalset`; `fetch_phase_data.sh` | CC BY | verified (uncalibrated: within-file levels) | vowel targets, brightness, word judge reference |
 | D3 | GTSinger English labels | sung durations (3 singers) | `/home/claude/data/gts` | CC BY-NC-SA: statistics only | partial | timing check |
 | D4 | Ruthven et al. 2023 rt-MRI masks (5 adults) | midsagittal walls, tongue outlines | `/home/claude/data/ruthven` | CC BY | verified | the geometric tongue and walls (`g_anatomy`, `g_tongue`, `g_tract`) |
 | D5 | Mainka et al. 2015 singer MRI (13 men) | speech vs singing tract | `/home/claude/data/mainka` | CC0 | verified | singer's larynx / hypopharynx (LARYNX_DROP, HYPO_WIDEN) |

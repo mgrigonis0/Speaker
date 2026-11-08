@@ -11,13 +11,14 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
 2. Read `CONVENTIONS.md`, this file, `research/PLAN.md` (§5b = how every change is checked), the newest entries of
-   `research/RUNS.md` (R18-R27); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
+   `research/RUNS.md` (R18-R28); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
    notes are valid.
-3. The container is wiped between chats: re-fetch data (`research/DATA.md`); rebuild VocalTractLab
+3. The container is wiped between chats: re-fetch data (`research/DATA.md`; `tools/fetch_phase_data.sh` minus Mainka / Dresden
+   is enough for scorecard and gate, ~10 min; `pip install numba` works); rebuild VocalTractLab
    (`tools/vtl/README.md`: g++ the library directly); **TADA must be re-attached by the user** (zip; unpack to
    `/home/claude/ref/tada`, never into git).
 4. **Check the map before anything else:** `cd prototype && python3 map_check.py` (0 problems expected; the overview and nodes
-   carry `Synced through: R27 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
+   carry `Synced through: R28 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
    needs its `- Map:` line in `RUNS.md` and the stamps moved in the same commit.
 5. Long jobs: run with the tool's background mode (not `&`, which dies), cache to `/home/claude/data`. Never
    `pkill -f` a pattern that also matches the command itself (it kills its own shell).
@@ -26,11 +27,13 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Current state
 - **Words:** the user's ear is the measure (Whisper only ranks versions). Through VTL's physics our plan now gives
   "sells" "way more understandable"; "moon" still unclear; row "a bit better". Our own physics has **not** been heard
-  with today's plan.
+  with today's plan **by the user yet: R28 rendered it (`renders/sc_i2end_*.mp3`), waiting for the ear.**
 - **Default body** (switches in `research/map/parameters.md`): C1 text → score with the first onset before its vowel
   (`SPEAKER_LEAD`), connected-speech gesture times (`SPEAKER_KINSRC=ema`, R25), smooth stop release
-  (`SPEAKER_RELSMOOTH`, R27), √A jet law at 500 Hz (R8), lip exit loss (R12). Gate on R12's body: 23 pass / 11 fail as
-  iteration 0, lyric clicks 45 → 26 (`notes/routine1-2-2026-11-07.md`); **not re-run since R25 / R27**.
+  (`SPEAKER_RELSMOOTH`, R27), √A jet law at 500 Hz (R8), lip exit loss (R12). **Gate on today's body (R28): 35 checks,
+  25 pass / 10 fail** (the iteration-0 failures); against the 11-07 gate only the lyric job moved — click events 26 → 67, snap
+  p99 7.85 → 9.62 — and that follows R25's gesture times (`SPEAKER_KINSRC=mri` gives 25 / 7.78), not R27. Scorecard i2end:
+  words 0.00* / 0.50 / 0.12 (*Whisper looped on the row line), edges over p90 9 / 9 / 4, worst cents 29 / 33 / 14.
 - **Built, off** (each logged with why): seal / true areas (`SPEAKER_TRUE`: holds ring, line clicks), velum support
   (`SPEAKER_VELSUP`: stops a 230 cm³/s vent, line worse while closures leak), wall voice (`SPEAKER_WALLRAD`), slit
   resistance (`SPEAKER_SLIT`), cluster rules (`SPEAKER_HOLDWIN`, `SPEAKER_CLUSTER`: ear not better / cuts).
@@ -58,10 +61,11 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Known issues
 - Moon line not understood on the plan bench; AH F2 ~1030-1140 Hz vs NUS 1285-1678 (R23); dh of "and the" barely opens.
 - Our physics: closures leak through the 0.01 cm² floor; sealing them clicks / rings in the singer (bench passes, R5).
-- Scorecard: line-end vowel reference wrong (final /t/ reads +32 dB); pitch on short notes ("sweet" 127 cents).
+- Scorecard: line-end vowel reference wrong (final /t/ reads +32 dB); pitch on short notes ("sweet" 127 cents at i2c3a, 33 at i2end: cause not investigated).
 
 ## Next step
-Ask the user which first (both proposed 11-08): (a) **plan bench, moon line**: one change for AH F2 (vowel target vs
-NUS, `score.py` / `g_vowels`), then the dh of "and the"; `tools/vtl/our_plan_in_vtl.py moon`, the ear on a pair; or
-(b) **iteration-end render through our physics** with today's plan: `prototype/scorecard.py i2end` + `gate.py`
-(~30 min, background), then the user listens. After both: build the physics bench (VTL's "ada" plan into our tube).
+The user listens to the i2end renders (`renders/sc_i2end_row|sells|moon.mp3`, today's body through our physics) — the first
+time our own physics is heard with today's plan; then decide on what they say. Open from R28: the gate's lyric clicks
+(26 → 67) against the ear that kept R25. After that, one of: (a) **plan bench, moon line**: one change for AH F2 (vowel
+target vs NUS, `score.py` / `g_vowels`), then the dh of "and the"; `tools/vtl/our_plan_in_vtl.py moon`, the ear on a pair;
+or (b) the **physics bench** (VTL's "ada" plan into our tube, one element at a time, PLAN §5b).
