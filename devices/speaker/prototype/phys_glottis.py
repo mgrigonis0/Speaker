@@ -1525,6 +1525,11 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     for b in range(nb):
                         if bl[b] == smin and (bt[b] == 0 or bt[b] == 1):
                             dbg[t, 11] = U[b]
+            if dbg.shape[1] >= 12 + nb + ns:                   # R33 probe: every boundary flow and section pressure
+                for b in range(nb):
+                    dbg[t, 12 + b] = U[b]
+                for s2 in range(ns):
+                    dbg[t, 12 + nb + s2] = P[s2]
         for k in range(nm):
             ma = int(mem[k, 0]); mb = int(mem[k, 1]); mL = mem[k, 2]; mR = mem[k, 3]; mC = mem[k, 4]
             dPm = P[ma] - P[mb] - memst[nm + k] / mC

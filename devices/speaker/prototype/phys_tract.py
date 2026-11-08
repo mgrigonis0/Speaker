@@ -354,7 +354,7 @@ def fit_subglottal_wall(target=(554, 1327, 2179)):
     return best
 
 
-KIN_LOSS = 1.0       # Stage B: Borda-Carnot loss at a sudden expansion (dP = KIN_LOSS rho/2 U^2 (1/A_up - 1/A_down)^2),
+KIN_LOSS = float(__import__('os').environ.get('SPEAKER_KINLOSS', '1.0'))  # R33: measurement switch (0 = off); Stage B: Borda-Carnot loss at a sudden expansion (dP = KIN_LOSS rho/2 U^2 (1/A_up - 1/A_down)^2),
                      # the jet exit of a constriction (Birkholz / Maeda tube models); it keeps flow through a closing
                      # constriction from storing and releasing energy as a click
 KIN_A = 0.3          # cm^2: the loss acts only downstream of constrictions narrower than this (a jet separates only

@@ -1,6 +1,6 @@
 # 12 Measures, references, yardsticks
 
-Synced through: R32 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
+Synced through: R33 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
 
 > 2026-11-05: the list of data sets (IDs D1-D12, status, licence, fetch) lives in `../DATA.md`; the table below is the
 > older per-measure view, kept for its notes.
@@ -85,6 +85,11 @@ Synced through: R32 (2026-11-08) — tools, yardstick and "discoveries about mea
 - 2026-11-08 R32: `r32_ablate.py` renders the moon with one switch changed (2 min per render here). The per-sample record
   (`singer.DBG`) keeps only the boundary with the largest > 8 kHz swing — always the glottis — so it cannot locate a tract
   source; a per-boundary record is needed for that. Its clicks (in the 176.4 kHz output) come in trains one voice period apart.
+- 2026-11-08 R33: **`click_probe.py` was invalid on our body**: against the ±25 ms median, every glottal-closure frame of a voice
+  with little noise between pulses reads ~12 dB over (singers have breath noise; validated on them only). R29-R32's counts were
+  ~2.5 × too high (moon 26-30 → ~11). `click_probe2.py` (reference = p90 of ±25 ms, own ±2 frames excluded, > 8 dB): singers 0.00
+  /s (max 0.93, 150 files), ours moon 2.96 / row 0.81 / sells 0.97, our plan in VTL 0.54 / 0.41 / 0.65, VTL's own plan 0.00. The
+  per-boundary record: `singer.DBG_WIN = (t0, t1)` stores every boundary flow and section pressure per sample inside the window.
 
 ## Open questions
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click): `click_probe.py` (R29) does it for the moon (singers 0.2-0.4 /s vs 7 /s); not yet in the scorecard or the gate.

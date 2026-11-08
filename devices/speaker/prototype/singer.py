@@ -364,6 +364,7 @@ def velum_membrane():
     return np.array([[va, vb, VEL_M / VEL_A ** 2, VEL_R / VEL_A ** 2, VEL_A ** 2 / VEL_K]])
 
 
+DBG_WIN = None    # R33: (t0, t1) s: inside it DBG records every boundary flow and section pressure
 DBG = None        # diagnostics (M14): a list -> one (CH, 5) per-sample record per chunk (out, jet source, max contact-boundary
                   # flow, contact on, radiated flow)
 PROBE = None      # diagnostics only (step 2 physics, 2026-11-03): set to a list and every chunk appends a copy of the network
@@ -748,7 +749,8 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
         prm, ach = rules(ct_rows, ta_rows * ratio['TA'][r0:r1], ALC * ratio['LCA'][r0:r1],
                          addu[np.minimum(np.arange(r0, r1) * CD, N - 1)], ta_post=ta_rows)
         A_end = None; mv = {}; ct = {}
-        _dbg = np.zeros((CH, 12)) if DBG is not None else None
+        _full = DBG_WIN is not None and DBG_WIN[0] <= i * CH / FS <= DBG_WIN[1]      # R33 probe window (seconds)
+        _dbg = (np.zeros((CH, 12 + len(arr['bl']) + len(arr['A']))) if _full else np.zeros((CH, 12))) if DBG is not None else None
         if open_all is not None:
             g0_ = open_all[i]; g1_ = open_all[min(i + 1, nchunk - 1)]
             if np.any(g0_ < 1e8) or np.any(g1_ < 1e8):

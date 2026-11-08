@@ -815,3 +815,53 @@ disagree, the code wins.
   (r32 ablation tool, the DBG record's limit) · parameters / DATA none, because no default changed
 - Commit: same commit
 
+## R33 — 2026-11-08 — is the lumped kinetic loss the click? (measurement switch)
+- Iteration / component: I2 / C3 (acoustics 06, closures 09) · Kind: measurement (new switch, default unchanged) · Follows
+  Routine 2 (`notes/routine2-2026-11-08.md`, user 16:41: "go routine 2 … if it doesnt [disagree], go with your move").
+- Why: Birkholz, Jackèl & Kröger 2007 show that a kinetic (flow-separation) loss lumped at the constriction makes acoustic
+  artifacts when the constriction moves; ours is lumped behind constrictions < 0.3 cm², faded 0.1-0.3 (`KIN_LOSS`, `KIN_A0`,
+  `KIN_A`), at the lip / nostril exit too.
+- Change: `SPEAKER_KINLOSS` (default 1.0 = `KIN_LOSS` as now) scales that loss; 0 = off (tract junctions and exit).
+  Not a fix: a known physical loss removed only to see whether it is where the click is made.
+- Prediction (before): moon, `SPEAKER_KINLOSS=0`: clicks /s at 6-20 / 2-8 kHz fall from 8.1 / 4.3 (base) to ≤ 3.0 / ≤ 1.5
+  (toward VTL's 1.3 / 0.8), and the trains one voice period apart near consonants are gone. Risk: without the loss the
+  flow through narrow gaps rises (louder hiss, possibly unstable). Course change if it does not fall: the loss is not the
+  source → probe per boundary (the other half of the 16:19 move).
+- Command: `SPEAKER_KINLOSS=0 python3 r32_ablate.py nokin`; rates as R32.
+- Result (after): **the lumped loss is a small part; prediction missed** — `click_probe.py` rates 8.1 / 4.3 → 6.4 / 3.2 /s
+  (predicted ≤ 3.0 / ≤ 1.5); with the corrected probe below 2.96 → 2.43 /s; no NaN; level −3 dB (rms 0.153 → 0.108).
+- Then the per-boundary probe (the move's other half; `phys_glottis` records every boundary flow and section pressure inside
+  `singer.DBG_WIN`, jet noise off), two windows:
+  1. **The probe itself was wrong on our body.** The "click trains one voice period apart" of R32 (2.50-2.58 s, the vowel after
+     the k of "cold") are ordinary voice pulses: closure speed steady pulse to pulse (MFDR 0.41-0.46 × 10⁶ cm³/s², fall 0.73-0.82
+     ms), the HF jump equal at every boundary from the glottis to the lips. `click_probe.py` compares a 2 ms frame with the
+     **median** of ±25 ms; our voice has almost no noise between pulses (singers have breath noise), so every closure frame sits
+     ~12 dB over the median. Validated on singers only, it does not hold on our body. **New `click_probe2.py`**: reference = p90
+     of the ±25 ms frames (closure frames are ~30 % of frames), own ±2 frames excluded, click > 8 dB. Validated: VocalSet
+     singers (150 files) median 0.00 /s, max 0.93; ours moon 2.96, row 0.81, sells 0.97 /s; our plan through VTL's physics moon
+     0.54, row 0.41, sells 0.65; VTL's own plan moon 0.00. **So R29-R32's click counts (26-30 per moon) were inflated about
+     2.5 ×; the moon has ~11 clicks, and the same plan through VTL's physics still has ~5 × fewer.** R31's reading stands in
+     direction, not in size.
+  2. **What the 11 are** (moon i2end, 6-20 kHz): the four loudest (+16...+26 dB) are the velum swings (0.78, 1.48, 1.56, 1.84;
+     they stay with the membrane off and get louder with the kinetic loss off); consonant ones at g (on / off), dh, the n-d-dh
+     cluster (2.01), k, l-d-n (2.71), t; one at the line end (3.60). Six of 14 consonants carry one at 6-20 kHz, three at 2-8 kHz.
+  3. **Velum click located** (0.778 s, port shutting): the flow through the velum boundary goes 15 → 0.1 cm³/s within 0.5 ms
+     (from −61 cm³/s 2 ms before); the HF burst is largest in the nasal chain (+29...+37 dB) and smaller along the tract
+     (+15...+28): it starts at the port. The port's inertance ∝ 1 / a and resistance ∝ 1 / a² (`phys_glottis` bt == 2) choke the
+     flow only in the last ~10 % of the area, so a 35 ms minimum-jerk swing cuts the nasal branch's voice-rate flow within a
+     millisecond — a gate on a sounding branch. A slower swing spreads it (R29b: heard "clearly less prominent"); the 35 ms swing is
+     hand-picked and the real velum's opening / closing time was never measured.
+  4. **The k click** (2.385 / 2.403 s, window 2.30-2.62): the HF jump is ~0 dB from the glottis to mid-tract and rises from
+     ~27 / 36 sections on (of 47) toward the lips: made locally at the moving velar constriction, not at the source.
+- Reading: two separate places, both "a moving narrow passage gated by its area": the velum port (located, mechanism
+  understood) and the oral constrictions (located to the constriction, term not yet found; the lumped kinetic loss is ~20 %).
+  The modelling answer for the velum is **data, not a smoother**: the real velum's swing time and its timing against the nasal
+  (MOCHA EMA has a velum coil, D9: not on disk this session; USC rtMRI velum, M18). For the oral constrictions: Birkholz &
+  Häsner 2024's distributed loss is the published replacement for our lumped one (~20 % of the clicks), and the rest is the
+  closure representation (floor 0.01 cm², the physics-bench question since R6).
+- Map: overview BODY-MAP §2 / §3 / §6 / §9 (stamp R33: velum click mechanism, probe correction, lesson 11 addendum) · nodes 06
+  (the lumped loss is a small part; the distributed form is published), 09 (oral clicks local to the constriction), 10 (port
+  gating, swing time from data), 12 (`click_probe2.py`; earlier counts inflated; DBG_WIN record) · parameters
+  (`SPEAKER_KINLOSS` measurement switch) · DATA none, because no data set changed
+- Commit: same commit
+

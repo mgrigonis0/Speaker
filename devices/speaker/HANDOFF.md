@@ -11,14 +11,14 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
 2. Read `CONVENTIONS.md`, this file, `research/PLAN.md` (§5b = how every change is checked), the newest entries of
-   `research/RUNS.md` (R18-R32); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
+   `research/RUNS.md` (R18-R33); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
    notes are valid.
 3. The container is wiped between chats: re-fetch data (`research/DATA.md`; `tools/fetch_phase_data.sh` minus Mainka / Dresden
    is enough for scorecard and gate, ~10 min; `pip install numba` works); rebuild VocalTractLab
    (`tools/vtl/README.md`: g++ the library directly); **TADA must be re-attached by the user** (zip; unpack to
    `/home/claude/ref/tada`, never into git).
 4. **Check the map before anything else:** `cd prototype && python3 map_check.py` (0 problems expected; the overview and nodes
-   carry `Synced through: R32 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
+   carry `Synced through: R33 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
    needs its `- Map:` line in `RUNS.md` and the stamps moved in the same commit.
 5. Long jobs: run with the tool's background mode (not `&`, which dies), cache to `/home/claude/data`. Never
    `pkill -f` a pattern that also matches the command itself (it kills its own shell).
@@ -64,14 +64,12 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 - Scorecard: line-end vowel reference wrong (final /t/ reads +32 dB); pitch on short notes ("sweet" 127 cents at i2c3a, 33 at i2end: cause not investigated).
 
 ## Next step
-**Heard (12:10): the i2end moon has "many artifacts on consonants"** — true on our body (R25-R27 were heard only through VTL).
-**Heard (12:49): a click on every consonant of `sc_i2vpc_moon`** — R31: the same plan through VTL's physics has a fifth of
-our clicks (1.3 vs 7.0 /s; singers ~0) → **the clicks are our physics**; R32: no physics switch removes them (jet / velum / abduction / lip exit / HFX); they are single voice pulses the tube passes with 12-30 dB more HF while a constriction moves; `SPEAKER_TRUE=1` NaNs on the moon. **Next: VTL rebuilt (refused by the sandbox this session: needs the user) → same tube shape through VTL's tube and ours side by side.** The probe misses clicks the ear hears.
-**Heard (12:30): `sc_i2vpt_moon` has clearly fewer clicks but "sounds very nasal"** (R30: the 0.10 s swing keeps the port open
-0.83 s of the moon's vowels against 0.49 s). R29: `click_probe.py` (singers 0.2-0.4 clicks/s, ours 7/s) finds 26 clicks in the
-moon (R25 adds ~9); the loudest four are **velum swings**. R30: `SPEAKER_VPT=0.10 SPEAKER_VPC=1` (swing centred on the old
-midpoint) keeps the mean port area (0.162 vs 0.160 cm²), crossing-aligned clicks 12 → 3, total 23, but two strong clicks stay
-(0.81 s +20, 1.53 s +26 dB); `renders/sc_i2vpc_moon.mp3` is **waiting for the ear** (still nasal? the two clicks?). Default body
-unchanged (`VPT` 0.035 s, `VPC` 0). Then: keep / change; the remaining clicks on oral closures / releases (k, d, dh, l) are the
-**physics bench** (VTL's "ada" plan into our tube, one element at a time, PLAN §5b); lead not looked into: the moon's vowels are
-15-20 dB darker above 1.2 kHz than the NUS men's; `click_probe.py` is not yet in the scorecard / gate: add it first.
+**Heard (12:49): a click on every consonant of the moon.** Routine 2 (`research/notes/routine2-2026-11-08.md`) + R33:
+`click_probe.py` was invalid on our body (fired on ordinary voice pulses; R29-R32 counts ~2.5 × high); `click_probe2.py` is
+validated (singers 0 /s; ours moon 3.0; our plan in VTL 0.5). The loudest four clicks are the **velum port gating a sounding
+nasal branch** (located: flow cut within 0.5 ms at the port; 35 ms swing hand-picked); the oral ones are made **at the moving
+constriction** (lumped kinetic loss ~20 %). Next, from data / published physics, not smoothers: (1) the real velum swing time
+and timing (MOCHA EMA velum coil — **user re-upload needed**, not on disk; or USC rtMRI velum); (2) Birkholz & Häsner 2024
+distributed kinetic loss in place of the lumped one, checked on a bench tube with a moving constriction; (3) the closure
+representation (physics bench). Default body unchanged (`VPT`, `VPC`, `KINLOSS` are switches). VTL rebuild was refused by the
+sandbox this session.

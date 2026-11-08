@@ -1,6 +1,6 @@
 # 09 Closures — contact, pressure, release
 
-Synced through: R32 (2026-11-08) — "Our model" checked against `score.py` / `singer.py` defaults (R5-R6, R12-R15, R27).
+Synced through: R33 (2026-11-08) — "Our model" checked against `score.py` / `singer.py` defaults (R5-R6, R12-R15, R27).
 
 ## Human
 - A closure is tissue contact (zero area). Pressure behind it builds to about the subglottal pressure (Massey 1994 §2.1;
@@ -78,6 +78,10 @@ Synced through: R32 (2026-11-08) — "Our model" checked against `score.py` / `s
 - 2026-11-08 R32: no single physics switch removes the consonant clicks (jet, velum, abduction, lip exit, HFX); with the true
   areas (`SPEAKER_TRUE=1`) the moon line does not render at all (NaN from the start). The clicks are pulse-by-pulse tube acoustics
   at the moving constriction (06).
+- 2026-11-08 R33 (per-boundary record): the k click of "cold" is made at the moving velar constriction (HF jump ~0 dB from the
+  glottis to mid-tract, rising from section ~27-36 of 47 toward the lips), not at the source; the term is not found yet; the lumped
+  kinetic loss is ~20 % of all clicks (06).
+
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum
   sealed and supported), 11 (noise at release), 06 (front-cavity ring).

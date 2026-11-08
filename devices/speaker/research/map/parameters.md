@@ -5,7 +5,7 @@ summary / secondary · **meas** = measured by us on real singers / scans · **ca
 once, validated held-out) · **hand** = hand-picked (flag; to replace) · **num** = numerical / solver choice.
 Update in the same commit as any change. (Created 2026-11-04 from the code; values as on `stage-b`.)
 
-Synced through: R30 (2026-11-08) — re-checked against the code defaults and `prototype/code_literals.py` (1 226 literals now,
+Synced through: R33 (2026-11-08) — re-checked against the code defaults and `prototype/code_literals.py` (1 226 literals now,
 25 new since 11-04: the real numbers among them are registered below; the rest are the same numbers repeated in a table).
 
 | Node | Name (file) | Value | Kind | Source / note |
@@ -144,6 +144,7 @@ Synced through: R30 (2026-11-08) — re-checked against the code defaults and `p
 | SPEAKER_CVT | 0.035 | 01 | consonant gesture floor time |
 | SPEAKER_VPT | = CV_TRANS (0.035) | 10 | velum port swing time (R29b: 0.10 s tried; hand-picked, never measured) |
 | SPEAKER_VPC | 0 | 10 | 1 = a slower velum swing (`VPT`) is centred on the old `CV_TRANS` swing's midpoint (R30: same port area-time, slower edges); 0 = R29b placement |
+| SPEAKER_KINLOSS | 1.0 | 06 | measurement switch (R33): scales `KIN_LOSS`, the lumped Borda-Carnot loss behind constrictions and at the exit; 0 = off. Not a tuning knob |
 | SPEAKER_CPS | 100 | 01 | control chunks per second (500 tested: breaks pitch / loudness) |
 | SPEAKER_GLOT / SPEAKER_GL_READD | 1 / 0.05 | 04 | glottal timing at voiceless stops / re-adduction time (fitted) |
 | SPEAKER_REL | 1 | 09 | release opening rate (Massey) on chunk edges |

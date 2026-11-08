@@ -1,6 +1,6 @@
 # 10 Velum and nose
 
-Synced through: R30 (2026-11-08) — "Our model" and "Open questions" checked against `singer.VEL_SUP` / `VEL_MEM` (R10, R13, R14).
+Synced through: R33 (2026-11-08) — "Our model" and "Open questions" checked against `singer.VEL_SUP` / `VEL_MEM` (R10, R13, R14).
 
 ## Human
 - Velopharyngeal port opens for nasals; many classical singers open it slightly on [a] (Sundberg 2007).
@@ -50,6 +50,11 @@ Synced through: R30 (2026-11-08) — "Our model" and "Open questions" checked ag
   `SPEAKER_VPC=1` (with `VPT=0.10`) centres the swing on the old one's midpoint: same mean port area in the vowels (0.162 vs
   0.160 cm²), crossing-aligned clicks 12 → 3, total 26 → 23, but two strong clicks stay (0.81 s +20, 1.53 s +26 dB) and the
   vowel time above 0.1 cm² is 0.63 s. Ear pending (`sc_i2vpc_moon`).
+- 2026-11-08 R33 (per-boundary record, 0.778 s): **the velum click is the port gating a sounding branch** — the flow through the
+  velum boundary goes 15 → 0.1 cm³/s within 0.5 ms; the HF burst is largest in the nose (+29...+37 dB) and starts at the port.
+  The port's inertance ∝ 1/a and resistance ∝ 1/a² choke the flow only in the last ~10 % of the area, so a 35 ms swing cuts the
+  nasal branch within a millisecond. The modelling answer is the real velum's swing time and timing (MOCHA EMA velum coil, D9;
+  USC rtMRI velum), not a smoother; R29b's 0.10 s was an assumption.
 
 ## Couplings
 - Reads 09 (oral pressure), 01 (port plan); drives the nose (sound), voice bar (07), pitch (nasal coupling changed note
