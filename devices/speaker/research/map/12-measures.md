@@ -1,6 +1,6 @@
 # 12 Measures, references, yardsticks
 
-Synced through: R31 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
+Synced through: R32 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
 
 > 2026-11-05: the list of data sets (IDs D1-D12, status, licence, fetch) lives in `../DATA.md`; the table below is the
 > older per-measure view, kept for its notes.
@@ -81,6 +81,10 @@ Synced through: R31 (2026-11-08) — tools, yardstick and "discoveries about mea
 - 2026-11-08 R31: `click_probe.py` (6-20 kHz) finds a click at only 6 / 14 consonants of the moon where the user hears one on
   every consonant: **not valid per consonant** (the clicks are mostly below 8 kHz, 11-04). `click_bands.py` compares bands:
   ours 7.0 / 3.5 / 1.6 /s (6-20 / 2-8 / 0.5-4 kHz), our plan through VTL physics 1.3 / 0.8 / 0.5, singers ~0.
+
+- 2026-11-08 R32: `r32_ablate.py` renders the moon with one switch changed (2 min per render here). The per-sample record
+  (`singer.DBG`) keeps only the boundary with the largest > 8 kHz swing — always the glottis — so it cannot locate a tract
+  source; a per-boundary record is needed for that. Its clicks (in the 176.4 kHz output) come in trains one voice period apart.
 
 ## Open questions
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click): `click_probe.py` (R29) does it for the moon (singers 0.2-0.4 /s vs 7 /s); not yet in the scorecard or the gate.

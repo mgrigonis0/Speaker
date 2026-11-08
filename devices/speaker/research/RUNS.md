@@ -776,3 +776,42 @@ disagree, the code wins.
   data set changed
 - Commit: same commit
 
+## R32 — 2026-11-08 — physics bench, first form: which part of our physics makes the consonant clicks (ablation)
+- Iteration / component: I2 / C3 (closures 09, turbulence 11, velum 10, folds 04) · Kind: measurement (switches, no default
+  change) · Follows R31 (user 12:53: "go" on the physics bench).
+- Form (declared change from PLAN §5b): VTL's own "ada" could not be rebuilt this session (cloning / compiling the VTL source
+  was refused by the sandbox). Instead the plan is held fixed — the moon's default plan, which VTL's physics renders with
+  1.3 clicks/s (R31) — and our physics parts are switched off one at a time: what removes the clicks is where they are made.
+  Pre-check (done): click times are spread over the 10 ms control chunk (phases 0.2-9.1 ms) → not chunk-edge steps.
+- Variants (moon, default body otherwise): B jet noise off (`SPEAKER_JET_AD=0 SPEAKER_JET_AQ=0`); C velum membrane off
+  (`SPEAKER_VEL=0`); D glottal abduction at voiceless sounds off (`SPEAKER_GLOT=0`); E lip / nostril exit loss off
+  (`SPEAKER_LIPEXIT=0`). Base = i2end (7.0... 8.1 /s at 6-20 kHz, 4.3 at 2-8 kHz, `click_bands.py`).
+- Prediction (before): **B (jet noise) removes most** — VTL tapers its noise gain to 0 below 0.15 cm²; ours keeps √A, so a cell
+  sweeping through tiny areas at every closure and release makes a noise burst: B ≤ 2 /s at 6-20 kHz and ≤ 1.5 at 2-8 kHz.
+  C, D, E each change the rate by < 30 %. Course change if: B does not remove them → the click is acoustic (flow / pressure
+  steps in the tube at the closures), next the closure floor and the area path near closure.
+- Command: `prototype/r32_ablate.py` (renders the moon per variant → `renders/r32_<v>_moon.wav`), `click_bands.py`-style
+  rates; mp3s to the ear.
+- Added during the run (before rendering them): F losses above 8 kHz (`SPEAKER_HFX=1`), G true areas per sample with the
+  1e-4 floor (`SPEAKER_TRUE=1`) — the two ways our tube's representation differs most from VTL's.
+- Result (after): **no single part removes the clicks; prediction B missed.** Clicks /s at 6-20 / 2-8 / 0.5-4 kHz
+  (`click_bands.py`): base 8.1 / 4.3 / 1.6; B no jet noise **10.2** / 4.6 / 1.6 (more: the noise had masked some); C no velum
+  membrane 7.5 / 4.6 / 3.5; D no glottal abduction 7.5 / 4.3 / 1.6; E no lip exit loss 8.3 / 4.8 / 1.6; F HFX 8.9 / 4.3 / 1.6;
+  G `SPEAKER_TRUE=1` **does not render the moon** (NaN from the start: silent file). Reference: our plan through VTL's physics
+  1.3 / 0.8 / 0.5 (R31).
+  Per-sample record of B (`singer.DBG`, 176.4 kHz, clicks found in the internal output: 41): the clicks come out mostly at the
+  **lips** (oral consonants), at the nostrils for the velum swings; they come **in trains one voice period apart** (e.g. 2.506
+  / 2.512 / 2.518 / 2.526 s, 6-7 ms = MIDI 50) around consonant onsets and releases → a click is a **single voice pulse that
+  reaches the lips with 12-30 dB more high-frequency energy** than its neighbours. The glottis's own > 8 kHz flow swing is not
+  larger at those pulses (+0.6 dB median vs +0.0 at random frames, p90 1.9) → the source pulse is not sharper; the **tract
+  passes the pulse differently** while a constriction forms or opens. Which cell / term does it is not found (the record keeps
+  only the largest-swing boundary, always the glottis). Band spectra of click vs neighbouring pulses: inconsistent (the
+  neighbours sit in other tract shapes).
+  Reading: the clicks are made in our tube's acoustics at moving constrictions, not by a source we can switch off. The
+  comparison that can find the term is the one PLAN §5b specifies — the same tube shape through VTL's tube and ours, side by
+  side — which needs VTL rebuilt (refused this session). Not heard (the ablation files are for the ear if wanted).
+- Map: overview BODY-MAP §3 / §6 (stamp R32: the consonant clicks are tube acoustics at moving constrictions, per voice
+  pulse) · nodes 06 (acoustics: where the click is made), 09 (no switch removes them; TRUE does not render the moon), 12
+  (r32 ablation tool, the DBG record's limit) · parameters / DATA none, because no default changed
+- Commit: same commit
+

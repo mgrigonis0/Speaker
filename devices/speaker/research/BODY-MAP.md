@@ -3,7 +3,7 @@
 **Where things live (2026-11-05):** vision and plan `PLAN.md` · data `DATA.md` · run log `RUNS.md` · this map + `map/` ·
 history `notes/INDEX.md`.
 
-**Map synced through: R31 (2026-11-08).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
+**Map synced through: R32 (2026-11-08).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
 (`notes/map-audit-2026-11-08.md`). This stamp is machine-checked: `python3 prototype/map_check.py` (also run by `gate.py`) fails
 when it is older than the newest closed run in `RUNS.md`, or when a node (or register) named in a run's `Map:` line is
 stamped older than that run. **A run is not closed until its `Map:` line in
@@ -102,7 +102,7 @@ measured here.
 - **Release shape in the plan ↔ clicks** [M, ear]: the opening grew at Massey's rate for 4-5 ms and then stopped dead (a
   corner); replacing it by a decelerating rise removed the heard clicks (R27). The steepness through VTL's physics did not
   change: it is set by the physics, not by the plan (R27, R20).
-- **Physics → consonant clicks** [M, ear]: same plan, VTL's physics 1.3 clicks/s vs ours 7.0 (6-20 kHz; singers ~0, R31): the click on every consonant is made in our physics; which element is not known (physics bench, not built).
+- **Physics → consonant clicks** [M, ear]: same plan, VTL's physics 1.3 clicks/s vs ours 7.0 (6-20 kHz; singers ~0, R31): the click on every consonant is made in our physics — in the tube's acoustics at a moving constriction, pulse by pulse, not by the jet, velum, abduction or lip exit (R32); which term is not known.
 - **Velum swing → clicks** [M, ear]: the port goes 0 ↔ 1.09 cm² in 35 ms; on the moon the four loudest clicks (+23...+31 dB) are inside
   vowels on those swings; a 100 ms swing removes them (R29b) but sounds "very nasal" to the user (R30: the port stays open longer; `SPEAKER_VPC` centres the swing). The swing time was never measured.
 - **Voiceless stops** [P: Löfqvist, Ridouane; M: M8]: abduction timing ↔ intraoral pressure ↔ aspiration (VOT).
@@ -162,6 +162,7 @@ run that changes a part, a coupling or a status — the `Map:` line of the run s
 - 2026-11-08 (R29, the moon's consonant artifacts through our physics): the user hears many on i2end; a validated click probe (`click_probe.py`) finds 26 clicks (singers 0.2-0.4 /s; 17 with the slow gestures, R25 adds ~9). The loudest four are velum swings (the port goes 0 ↔ 1.09 cm² in 35 ms, hand-picked): a 100 ms swing (`SPEAKER_VPT`) removes them (ear pending); the rest sit on oral closures / releases (k, d, dh, l) = the physics-bench question.
 - 2026-11-08 (R30, the nasal sound of the slow swing): the user hears `sc_i2vpt_moon` as "very nasal" (clicks fewer). The 0.10 s swing kept its far end and so held the port open 0.83 s of the moon's vowels against 0.49 s; `SPEAKER_VPC=1` centres it (same mean port area, crossing clicks 12 → 3, two strong clicks remain); ear pending. Lead: the line's vowels read 15-20 dB darker above 1.2 kHz than the singers' (not yet looked into).
 - 2026-11-08 (R31, a click on every consonant): the user hears one at every consonant of the moon; the same plan through VTL's physics has about a fifth of our clicks (singers ~0) → the consonant clicks are mostly **our physics** (closures / releases / velum, 09-10); next is the physics bench.
+- 2026-11-08 (R32, physics bench by switching parts off): no part removes the consonant clicks (jet noise off even adds some); they are single voice pulses passed with 12-30 dB more high frequencies by the tube while a constriction moves; `SPEAKER_TRUE` does not render the moon. The side-by-side tube test against VTL's tube is the next step (needs VTL rebuilt).
 - 2026-11-08 (map reconciliation, `notes/map-audit-2026-11-08.md`): this overview, the "Our model" sections of nodes 01 /
   06-12, the parameter register and the open-items register brought up to the code; stamps and `prototype/map_check.py` added
   after the overview had not been revisited since 2026-11-05.

@@ -1,6 +1,6 @@
 # 06 Tract acoustics — 1D network, losses, radiation, above 5 kHz
 
-Synced through: R27 (2026-11-08) — "Our model" and discoveries checked against `phys_tract.py` / `phys_glottis.py` defaults.
+Synced through: R32 (2026-11-08) — "Our model" and discoveries checked against `phys_tract.py` / `phys_glottis.py` defaults.
 
 ## Human
 - Plane waves (1D) hold to ~4-5 kHz; above, transverse (3D) modes add resonances / anti-resonances (Freixes 2019; Arnela
@@ -58,6 +58,10 @@ Synced through: R27 (2026-11-08) — "Our model" and discoveries checked against
   words; through VTL's physics the releases of our plan are as steep as the singers' or steeper (t 29.8 vs p90 14.8 dB / 5 ms),
   and R27 showed that steepness is set by VTL's physics, not by the plan.
 
+- 2026-11-08 R32: the click on every consonant of the moon is made in our tube's acoustics: it survives switching off jet noise,
+  velum membrane, glottal abduction, lip exit loss, and losses above 8 kHz on; it comes as single voice pulses (trains one period
+  apart) that reach the lips with 12-30 dB more > 6 kHz energy while a constriction forms or opens, with no sharper glottal pulse.
+  Which term is not found; the side-by-side tube test against VTL's tube (PLAN §5b) needs VTL rebuilt.
 ## Couplings
 - Every source (04, 11) goes through it; loads the folds (04); front-cavity ring at releases (09); output (sound).
 
