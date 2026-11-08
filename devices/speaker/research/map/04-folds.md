@@ -1,5 +1,7 @@
 # 04 Vocal folds and laryngeal posture
 
+Synced through: R27 (2026-11-08) — checked R1-R27: the folds, posture and abduction timing are unchanged; the aspiration stand-in is still in place (R8 left the glottis on Story's source).
+
 ## Human
 - Self-oscillating layered folds (body-cover); five muscles (CT, TA, LCA, IA, PCA) set strain, adduction, stiffness
   (Titze & Story 2002; Titze & Hunter 2007). Registers M1 / M2 (Henrich 2014).
@@ -39,6 +41,14 @@
 - 2026-11-04 glottal opening in clusters (Ridouane et al.; Hoole & Bombien 2014, both read, `../notes/stage-k-data-2026-11-04.md`): /s/ + stop = ONE peak
   during the fricative (unaspirated stop); n fricatives → n peaks; peak at ~1.1 of the occlusion for /p/, later for /t k/.
   Our score gives every voiceless obstruent its own opening → "stream" gets an aspirated /t/: wrong, Stage K item.
+- 2026-11-05 R8 (reading): the high-frequency noise after a /t/ release is mostly the **aspiration at the glottis** (VOT 47 ms),
+  which R8 left on Story's stand-in (only the tract jets got the published law) → the same law at the glottis is the open
+  half of that item (see 11).
+- 2026-11-05 R13 / R14 (glottal inflow in holds, cm³/s): voiceless /t/ 399 (abducted glottis), voiced b 128, d 107-112; with the
+  velum held /t/ falls to 203 as the pressure builds (details in 03).
+- 2026-11-05 R15: in every sealed closure voicing stops (b d g voiced share 0.9-1.0 → 0.0, singers 0.5-0.9) — the folds lose
+  their transglottal drop; the voice must be carried by the walls / cavity expansion (07), not by the folds. Not changed
+  since: seal is off.
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).

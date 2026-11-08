@@ -1,5 +1,7 @@
 # 13 Listening log — what the user heard (the first measure)
 
+Synced through: R27 (2026-11-08) — listening notes through R27 (11-08 01:29) are in; no entry missing since the audit.
+
 The user's ear is the test the whole body is judged by (CONVENTIONS: judge the whole by ear and spectrogram). Every
 listening note goes here, dated, with the render, the verdict in the user's words, and what it changed. Newest last.
 

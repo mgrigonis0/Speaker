@@ -1,5 +1,7 @@
 # 08 Articulators — tongue, jaw, lips, teeth (geometry)
 
+Synced through: R27 (2026-11-08) — "Our model" and "Open questions" checked against `g_*.py` and `score.py` (R11, R23).
+
 ## Human
 - Tongue (muscular hydrostat), jaw carrying tongue and lower lip, lips; the /t/ closure is made by the jaw and the whole
   tongue rising together (USC rtMRI, sub009 "aataa").
@@ -21,7 +23,14 @@
 ## Our model
 - `g_tongue.py` (body circle, root, jointed blade + tip), `g_tract.py` (outline → nearest gap → area; lip tube), vowel
   fits (`g_vowels.py`, limits mu ± 5 sd), consonant targets beyond the wall (`g_cons.py`); `/l/` = 0.1 cm² midline gap.
-- **No jaw.** Vowel tongue-tip rests sit at the fit limit in aa / eh / oo / ah / aw.
+- **No jaw — and R11 shows why that is not the next fix:** our consonant and vowel targets are absolute positions in the
+  skull frame (tongue tip / blade / body points and lip opening against the fixed palate and teeth), and the tube is computed
+  from those positions alone; a jaw carrying tongue and lower lip with the targets unchanged (motor equivalence) changes no
+  area at any moment unless it moves on its own clock. What of M19 reaches the tube is the constriction's own speed, now the
+  default gesture times (01, R25). The jaw earns a place only where a part needs it on its own clock (vowel-to-vowel jaw
+  opening in singing; /l/ with a low jaw and side channels).
+- Vowel tongue-tip rests sit at the fit limit in aa / eh / oo / ah / aw.
+- Vowels vs the NUS singers (R23): inside their IQR except **AH F2 ~1030-1140 Hz (singers 1285-1678)**.
 - Status: built, partial.
 
 ## Discoveries
@@ -55,8 +64,9 @@
 
 ## Open questions
 - Female / child / older bodies: region-by-region scaling (Story, Vorperian 2018, read 11-04) not built — G-a.3 fails.
-- Jaw: positions and speeds per vowel and consonant from the USC rtMRI (M17 invalid; M18 not valid across men; **M19 EMA: one man, measured** — more men / singing would need more data); tongue rests per vowel from rtMRI.
-- /l/ side channels; sublingual and interdental side cavities.
+- Jaw: positions and speeds per vowel and consonant from the USC rtMRI (M17 invalid; M18 not valid across men; **M19 EMA: one man, measured** — more men / singing would need more data); tongue rests per vowel from rtMRI. **Whether a jaw moves any area at all** depends on a plan that gives it its own clock (R11): not designed.
+- **AH F2 target** (R23): one change on the plan bench — vowel target vs NUS (`score.py` / `g_vowels`) — proposed 11-08, not run.
+- /l/ side channels (ours is a 0.1 cm² midline gap; R19: shut to 0 in our plan, open at 0.25 cm² in VTL's lateral channel; with the R25 timing the l of "gently" opens, the l of "cold" before /d/ still shuts, R25b); sublingual and interdental side cavities.
 
 ## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - S3e (11-01): the 1996 MRI /i/ was a near-fricative (0.094 cm²): /i/ 20-23 dB weak, half the flow → 2002 session /i/

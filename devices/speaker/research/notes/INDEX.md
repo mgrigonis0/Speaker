@@ -35,6 +35,7 @@ renders offline).
 | routine1-*.md, routine2-*.md (9 notes) | audits 11-01 … 11-04 | hist (lessons in `../BODY-MAP.md` §9) |
 | consonants-whole-view-2026-11-04.md | the click as the sum of missing body parts | ref |
 | map-gap-audit-2026-11-04.md | gaps between data and the map | hist |
+| map-audit-2026-11-08.md | map found 23 runs behind the code; what was fixed and the stamp / `map_check.py` rule | ref |
 | sources-read-2026-11-04.md | primary sources read first-hand | ref |
 | stage-k-data-2026-11-04.md | data for every consonant-body part | ref → `../DATA.md` |
 | plan-stage-k-2026-11-04.md | Stage K plan and criteria | hist → `../PLAN.md` (criteria carried over) |

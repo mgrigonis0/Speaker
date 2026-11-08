@@ -1,5 +1,7 @@
 # 01 Control — score, timing, gestures
 
+Synced through: R27 (2026-11-08) — "Our model" and "Open questions" checked against the code defaults on `stage-b`.
+
 ## Human
 - Consonants hardly stretch with the note; the note's extra time goes to the vowel (NUS, GTSinger).
 - Pitch moves during the consonant: the "b" of "boat" closes 20-30 ms before the pitch midpoint (VocalSet row).
@@ -16,14 +18,25 @@
 | Singers' closure / release times | per stop, NUS (anchors for gestures) | `renders/m4_consonant_reference.json` | verified |
 | rtMRI kinematics (USC 75-speaker, 3 men, VCV) | closing 96 ms 10-90 %, opening 120 ms; 23 / 19 cm/s; amplitude 1.0-2.3 cm | `renders/m11_rtmri_kinematics.json`, `/home/claude/data/usc75` | verified (measured; speech, 2.4 mm pixels) |
 | VOT of singers (NUS men) | t 46.9 ms, p 23.9, k 39.4 | `prototype/m8_vot_reference.py` | verified |
+| Sung syllable period (NUS men, vowel onset → next vowel onset, R3) | median 0.347 s [0.254-0.468], n 4071; phrase-final syllable 0.69 s [0.43-1.38], n 733 | RUNS R3; `lyrics.SYL_S / FINAL_S` | verified (measured, hand labels) |
+| MOCHA-TIMIT msak0 EMA, connected read speech (D9; one man, 460 sentences, 500 Hz; non-commercial: statistics only) | 10-90 % close / open: lips 40 / 50 ms, tip 50 / 60, dorsum 40 / 60 (n 555 / 1078 / 327); closing reproduces M19 exactly | `prototype/m26_mocha_open.py`, `renders/m26_mocha_open.json`; RUNS R24 | verified (measured; one man, speech) |
+| TADA (D14; English gestural model, non-commercial, not in git) | consonant gestures ≈ 67 ms 10-90 % (8 Hz critically damped); consonants in a cluster and across C#C coupled sequentially, not both to the vowel | read as a reference, RUNS R25 / R25b | read (reference only) |
 | Vurma et al. 2025 (sung voiced consonant duration vs recognition) | — | — | checked, not read |
 
 ## Our model
-- `score.py` (one score): vowel targets, consonant overlays (virtual targets beyond the wall), tissue-speed gestures
-  (`SPEAKER_KIN`, on), contact anchored on singers' closure times, glottal abduction timing (`SPEAKER_GLOT`, fitted to
-  /t/ VOT), velum shut at stops, release per sample (`SPEAKER_RELTIME`, with the seal). Control rate 100 Hz chunks.
-- `lyrics.py`: text → phonemes (CMU dict, maximal onset).
-- Status: built, partial (speech kinematics, overlay rules, no jaw coordination).
+- `score.py` (one score, defaults as on `stage-b` 2026-11-08): vowel targets, consonant overlays (virtual targets beyond
+  the wall); **tissue-speed gestures with connected-speech times per articulator** (`SPEAKER_KIN=1`, `SPEAKER_KINSRC=ema`,
+  R25: lips 0.040 / 0.050 s, tip 0.050 / 0.060, body 0.040 / 0.060 close / open, 10-90 %, each divided by 0.507 for the
+  minimum-jerk path; `KINSRC=mri` = the old slow-VCV 0.096 / 0.120); contact anchored on the singers' closure times
+  (holds, `HOLD`); glottal abduction timing (`SPEAKER_GLOT`, fitted to /t/ VOT); velum shut at stops (`SPEAKER_VELSHUT`);
+  the line's **first onset before its first vowel** (`SPEAKER_LEAD=1`, R7); **stop release = Massey's rate decelerating
+  into the post-release shape** (`SPEAKER_RELSMOOTH=1`, R27); release per sample (`SPEAKER_RELTIME`, acts only with the
+  seal). Built, **off**: consonant takes over in its own hold (`SPEAKER_HOLDWIN`, R21: ear heard cuts after consonants) and
+  same-articulator cluster hand-over (`SPEAKER_CLUSTER`, R26: ear not better). Control rate 100 Hz chunks.
+- `lyrics.py`: text → phonemes (CMU dict, maximal onset) → syllables; **default score from text alone** (`default_notes` /
+  `parse_text`, R4): one note per syllable at MIDI 50, 0.347 s each, the last 0.69 s (NUS, R3).
+- Status: built, partial. Plan still wrong on the moon line: clusters with no vowel between (dh of "down the" / "and the",
+  s-t-r of "stream", v-m, l-d) and AH F2 (08); no jaw coordination (08, R11).
 
 ## Discoveries
 - 2026-11-03 Phase M: hand-picked durations replaced by NUS / GTS measurements; consonants do not stretch with notes.
@@ -46,13 +59,30 @@
   open lips 40 / 50, tip 50 / 60, body 40 / 60 ms 10-90 %) made "sells" "way more understandable"** (R25, default).
   TADA (D14) agrees (consonants 8 Hz critically damped ≈ 67 ms 10-90 %). Cluster takeover rules (R21, R26) not heard as
   better. The first onset before its vowel (R7).
+- 2026-11-05 R3 / R4 / R7 (C1): the default score from text (syllable period 0.347 s, last 0.69 s, measured on NUS); the first
+  syllable's onset used to start at the voice-start time inside the first note ("She" overlapped "sells", the first vowel
+  had no time) → onset before the vowel, first note longer by the lead: fresh lines were heard as words for the first time
+  (Whisper sells 0.00 → 0.17, moon 0.00 → 0.25). R2's "/s/ +24 dB, /g/ +24 dB" outliers were a scorecard artefact (R7b).
+- 2026-11-07 R19 / R20 (plan vs VTL's plan, same measure): near-closed time ours 96 ms vs VTL 65; clusters / nasals 190-210 vs
+  85-107 ms; opening ours 42 vs 14 ms; **/l/ closed in ours, 0.25 cm² open in VTL**. Through VTL's physics our releases are as
+  steep as the singers' or steeper → release speed is not a plan fault (R20).
+- 2026-11-08 R24 (M26): connected-speech gesture times measured on MOCHA (validated first: closing reproduces M19) — opening
+  is 1.2-1.5 × closing, both less than half of M11's slow VCV. R25 near-closed run 160 → 112 ms with every stop / nasal still
+  reaching 0; "sells" "way more understandable"; a click in the "str" of "stream" appeared (ear).
+- 2026-11-08 R25b: the sounds still shut after R25 are all in same-articulator clusters with no vowel between (dh of "down
+  the" 0, s of "stream" 0, v of "give me" 0.0003, dh of "and the" 0.0005, l of "cold" 0) → R26 hand-over opened four of five
+  but the ear heard the same clicks (t-l, t-r) and no better words; **R27: those clicks were a corner in the plan's release
+  (rate → 0 in one frame)**, fixed by the decelerating release, heard "mostly gone".
 
 ## Couplings
 - Drives 08 (articulator targets), 10 (velum), 04 (abduction, CT plan), 03 (breath plan).
 - Read by 02 (the ear integrates only on consonant-free stretches).
 
 ## Open questions
-- Sung (not spoken) articulator kinematics: no sung rtMRI read yet.
+- Sung (not spoken) articulator kinematics: no sung rtMRI read yet; the default gesture times are one man's connected
+  read speech (MOCHA, R24) — the 50 vs 96 ms disagreement (M19 vs M11) is settled by the ear (R25), not by sung data.
+- **Cluster timing** (no vowel between): the remaining plan fault on the moon line (R25b). Two overlay rules failed by ear
+  (R21 across vowels, R26 in clusters); TADA's sequential coupling is the published alternative (D14) — not built.
 - Coarticulation from data instead of overlay order: Birkholz 2013 (read) mixes three measured consonant shapes per context
   (not a dominance model — that is Birkholz et al.'s earlier work); needs consonant shapes in a / i / u (rtMRI VCV, 3 men, held).
 - Vowel-to-vowel and velum timing: not measured (`VV_TRANS`, `VP_LEAD` still hand-picked).

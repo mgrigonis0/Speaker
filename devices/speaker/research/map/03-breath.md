@@ -1,5 +1,7 @@
 # 03 Breath — lungs and subglottal tract
 
+Synced through: R27 (2026-11-08) — checked R1-R27: the model is unchanged; the hold flows of R13 / R14 are recorded below.
+
 ## Human
 - Subglottal pressure is the main control of loudness and is tied to pitch (Sundberg 1992, 1995); pressure raises F0
   ~0.5-6 Hz per cmH₂O (review PMC4842124); SPL +8-9 dB per doubling of excess pressure (Titze & Sundberg 1992).
@@ -28,6 +30,10 @@
   voiceless (abducted) glottis the release is driven by the full lung pressure.
 - 2026-11-04 code-literal audit: every note carries a hand-picked breath arch (0.85 + 0.30 sin², peak at 70 %, ±15 %) and a
   0.85 dip at note joins; per-note pressure clipped 0.6-1.6 × P0. Not from data; affects per-note level comparisons.
+- 2026-11-05 R13 (probe M23, mean flows over each stop hold, row line, cm³/s, glottis in): b 128, **t 399**, d 107 / 112,
+  n 170, m 134 — the voiceless /t/ takes 3-4 × the voiced flow (abducted glottis) and, with the velum unsupported, 230 of it
+  leaves through the velum membrane. R14 (velum held): /t/ glottal inflow 399 → 203 as the pressure builds behind the
+  closure. Steady voicing in the body needs ~100-130 cm³/s (cf. Rothenberg: 50-100 mL/s).
 
 ## Couplings
 - Drives 04 (Psub), 09 (pressure behind closures), 11 (jet speed cap = lung Bernoulli speed).

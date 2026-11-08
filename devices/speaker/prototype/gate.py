@@ -20,6 +20,8 @@ Checks (criteria fixed here; sources in research/notes/engine-architecture.md):
       singer's lower tract (worst |F1-F3 error| <= 10 %); stops and nasals closed at mid-hold (frames as played,
       count of open ones = 0); /r/ F3 in the lyric 1300-1800 Hz (worst); the lyric sung at 5.7 (sb_sing_lyric):
       |cents| <= 15 per note, click events, snap (same measures as PH)
+  MAP the body map is in step with the run log (map_check.py: stamps >= newest closed run, "- Map:" line on every closed run
+      after R27, named nodes stamped); criterion 0 problems
 Each value is also compared with gate_baseline.json (regression flagged if worse beyond a tolerance).
 Usage (from prototype/): python3 gate.py [--save-baseline] [--quick]   (--quick: S1 + S2 only)
 Slice 1 (2026-11-03): every sung check runs the shipping articulation (shipping.py; SPEAKER_ART=old for the old one,
@@ -272,6 +274,11 @@ def main():
                    f'{sys.executable} {__file__} --worker ph10 /tmp/gate_ph10.json && {sys.executable} {__file__} --worker lt /tmp/gate_lt.json')
             procs.append(subprocess.Popen(cmd, shell=True, cwd=HERE, stdout=subprocess.DEVNULL, stderr=open(f'/tmp/gate_{job}.err', 'w')))
     checks = check_s1() + check_s2() + check_ar()
+    import map_check                      # the body map must be in step with RUNS.md (CONVENTIONS "The body map")
+    mrows, mprob = map_check.gate_rows()
+    checks += mrows
+    for p_ in mprob:
+        print('MAP PROBLEM:', p_)
     for p in procs:
         p.wait()
     if not quick:

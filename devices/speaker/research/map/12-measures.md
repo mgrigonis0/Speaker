@@ -1,5 +1,7 @@
 # 12 Measures, references, yardsticks
 
+Synced through: R27 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
+
 > 2026-11-05: the list of data sets (IDs D1-D12, status, licence, fetch) lives in `../DATA.md`; the table below is the
 > older per-measure view, kept for its notes.
 
@@ -23,12 +25,22 @@
   10-20 kHz is a 12 kHz output filter. Kept (GPL, read / run only, `tools/vtl/README.md`) to see how a published
   method was implemented. (The earlier note "clicks 0; releases inside singers" came from `click_count.py`, which one big
   spike can fool; superseded by M16.)
+- **Since 2026-11-07 (PLAN §5b, user 14:55): VocalTractLab is a reference bench, still not a target.** Its physics is used to
+  hear our plan alone (plan bench, `tools/vtl/our_plan_in_vtl.py`) and its own plan to hear what a working plan does
+  (`tools/vtl/line_to_seg.py` + `vtl_render.py`); targets still come from the real singers (D1 NUS, D7 USC rtMRI, D2 VocalSet);
+  VTL's targets are German speech, one man's anatomy. GPL: run outside Speaker, nothing copied.
 
 ## Tools
 | Tool | Measures |
 |---|---|
-| `gate.py` (+ `gate_baseline.json`) | 34 regression checks (vowels, pitch, clicks, snap, bands …) |
-| `judge.py`, `judge_words.py` | per-note pitch / snap; Whisper word recognition (last run 2026-11-04, M16: singers 1.00, ours 0.33, VocalTractLab 0.22) |
+| `gate.py` (+ `gate_baseline.json`) | 34 regression checks (vowels, pitch, clicks, snap, bands …); **last full result 23 pass / 11 fail (iteration 0, R1, identical to 11-04; lyric clicks 45 → 26 on R12's body, `notes/routine1-2-2026-11-07.md`); not re-run since R25 / R27** |
+| `map_check.py` | **the map is in step with the runs** (BODY-MAP and node stamps vs the newest closed run, `Map:` line of every run after R27); called by `gate.py` |
+| `scorecard.py` (i0, i1…, `--rephone`) | the fixed scorecard (PLAN §5): Whisper words on the row line and two fresh lines, edges over p90 (`m16_edges.py`), per-phone measures inside the singers' IQR, worst note pitch; baselines `renders/scorecard_*.json`. Known faults: line-end vowel reference (final /t/ reads +32 dB) |
+| `tools/vtl/our_plan_in_vtl.py`, `compare_plans.py`, `line_to_seg.py`, `vtl_render.py` | plan bench: our plan through VTL's physics (seconds per line); the two plans compared (narrowest area, near-closed time, opening / closing rate); VTL's own plan from an ARPAbet line |
+| `m21_velum_hold.py` (pressure ratio — **misleading**, R13), `m23_hold_flows.py` (mean flows per hold: **the valid velum / leak probe**), `m22_closure_flow.py` (**unusable**: slow mean-flow state, R12), `m24_blowup.py` (**void**: fires on the voice onset, R16) | closure / velum probes |
+| `m25_nus_vowels.py` | formants of running sung vowels in the NUS men (5054 tokens) vs ours / VTL's (R23; validated on VTL's own plan first) |
+| `m26_mocha_open.py` | closing AND opening 10-90 % times per articulator on MOCHA EMA (R24; validated against M19's closing first) |
+| `judge.py`, `judge_words.py` | per-note pitch / snap; Whisper word recognition (M16 11-04: singers 1.00, ours 0.33, VocalTractLab 0.22). **Whisper only ranks versions; the ear decides** (R1: unseen text 0.00 where the row line's 0.33 leaned on Whisper knowing the song) |
 | `spectro_compare.py` | ours vs singers per consonant + spectrograms |
 | `m14_contact_check.py` | contact flow, pressure behind, release shape (any wav with `--wav`) |
 | `m15_release_hf.py` | release 10-20 kHz vs 2-10 kHz |
@@ -46,9 +58,24 @@
   files the 18 audio utterances do not map cleanly onto the 18 words (offsets scatter 0.1-0.9 s). Intensity-deficit
   apertures read a 2-4 mm floor at contact (relative, not absolute zeros). Tools: `m18_rtmri_edges.py`,
   `m18_summary.py` (per-man validation), `m18_qa_sheet.py`, `m18_larynx_pitch.py`.
+- 2026-11-05 R2 / R7b: the scorecard's token window held half of each 0.19 / 0.24 s gesture (tokens read 0.25-0.33 s, singers
+  0.05-0.15) and its vowel reference came from note-based windows that took the silence before the first onset as a vowel →
+  "/s/ +24 dB, /g/ +24 dB" were artefacts (withdrawn); fixed: token = the consonant's hold, vowels = the gaps between tokens.
+- 2026-11-05 R10: a **pressure ratio (nasal / oral) hid a 230 cm³/s vent** — the nose radiates the vented air freely (R13:
+  use flows, never pressure ratios, for venting). R12: the mean-flow probe state lags ~30 ms (M22 unusable). R16: M24's outlier
+  threshold fires on the ordinary voice onset (void). Common cause: probes used before a known-case check.
+- 2026-11-07 R20: measure the singers first — "are our releases too slow?" (ours 3 × slower in area) → through VTL's physics
+  our releases are as steep as the singers' or steeper: no plan change (a change was avoided). R23: the formant probe was
+  validated on VTL's own plan first (textbook values) before reading ours.
+- 2026-11-08 R27: **release steepness through VTL's physics is set by the physics whatever the plan's release does** (t 29.9 →
+  29.9; with the release at movement speed 30.2): not a plan measure — and the probe was not validated for the plan. The clicks
+  were found by ear, then traced to a corner in the plan's area (rate → 0 in one frame).
 
 ## Open questions
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click).
+- **A plan-bench measure that sees a corner in the plan's release** (area slope breaks per 1-ms frame works: R27) — validated
+  on a known case? Not yet.
+- Scorecard: the line-end vowel reference (final /t/ +32 dB), pitch on short notes (02); the gate re-run on today's body.
 
 ## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - **Closure snap** (S3b): p99 / median of > 6 kHz level in 2 ms frames; VocalSet 2.3-5.2, ≤ 6. Stage A: judged **per note**

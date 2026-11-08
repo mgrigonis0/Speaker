@@ -30,20 +30,22 @@ A run that cannot name its plan step and prediction is not run. Two attempts on 
 user can hear → stop, revert, Routine 2 (two-patch limit).
 
 ## 4. Which organ makes what (the responsibility table; measured weights come from the iterations' scorecards)
-| Organ (map node) | Makes in the sound | Weight for words (provisional) | Our body |
+| Organ (map node) | Makes in the sound | Weight for words (provisional) | State of our body |
 |---|---|---|---|
-| Lungs (03) | loudness; the pressure behind every consonant | indirect | built (pressure; no recoil) |
-| Vocal folds (04) | pitch, voice quality, voiced vs voiceless, breath noise after p t k | high (voicing contrasts; every vowel) | built and validated; breath noise a stand-in |
-| Larynx height / lower throat (05) | the singer's ring, vowel colour | low for words, high for realism | partly built |
-| Tongue (08) | vowels (F1, F2); places of t d n s z sh l r k g | **highest** | geometric, built; timing from speech MRI (open: 96 vs 50 ms) |
-| Jaw (08) | carries tongue and lower lip; vowel openness; 10-30 % of a closure | medium | **missing** (data: M19) |
-| Lips (08) | rounding; p b m f v w | medium-high | built |
-| Teeth (08 / 11) | obstacle that makes s and sh loud and sharp | high for s, sh | position only |
-| Velum and nose (10) | m n ng; keeps oral pressure for stops | medium | built; membrane unsupported; N1 high |
-| Walls (07) | voice during b d g closures; vowel damping | medium (voiced stops) | damping built; voice radiation off |
-| Air jets (11) | all hiss: s f sh th h; noise right after releases | **high** | stand-in law, late after releases |
-| Closures (09: tongue / lips in contact) | silence + pressure, then the release | medium (the release itself is 1-3 ms) | represented per 10 ms: the clicks (M20) |
-| Tract acoustics (06) | resonances; everything above 5 kHz | high for vowels; s sh detail | 1D, validated < 5 kHz |
+| Lungs (03) | loudness; the pressure behind every consonant | indirect | → `BODY-MAP.md` §2 |
+| Vocal folds (04) | pitch, voice quality, voiced vs voiceless, breath noise after p t k | high (voicing contrasts; every vowel) | → `BODY-MAP.md` §2 |
+| Larynx height / lower throat (05) | the singer's ring, vowel colour | low for words, high for realism | → `BODY-MAP.md` §2 |
+| Tongue (08) | vowels (F1, F2); places of t d n s z sh l r k g | **highest** | → `BODY-MAP.md` §2 |
+| Jaw (08) | carries tongue and lower lip; vowel openness; 10-30 % of a closure | medium | → `BODY-MAP.md` §2 |
+| Lips (08) | rounding; p b m f v w | medium-high | → `BODY-MAP.md` §2 |
+| Teeth (08 / 11) | obstacle that makes s and sh loud and sharp | high for s, sh | → `BODY-MAP.md` §2 |
+| Velum and nose (10) | m n ng; keeps oral pressure for stops | medium | → `BODY-MAP.md` §2 |
+| Walls (07) | voice during b d g closures; vowel damping | medium (voiced stops) | → `BODY-MAP.md` §2 |
+| Air jets (11) | all hiss: s f sh th h; noise right after releases | **high** | → `BODY-MAP.md` §2 |
+| Closures (09: tongue / lips in contact) | silence + pressure, then the release | medium (the release itself is 1-3 ms) | → `BODY-MAP.md` §2 |
+| Tract acoustics (06) | resonances; everything above 5 kHz | high for vowels; s sh detail | → `BODY-MAP.md` §2 |
+
+*The state of each organ (built / stand-in / off / missing) lives only in `BODY-MAP.md` §2 and the node's "Our model"; this table keeps what each organ makes and its weight for words. (2026-11-08: the old status column here had drifted from the code; one owner now.)*
 
 ## 5. How we get there: iterations, not one part at a time (user, 2026-11-05)
 Each **iteration** passes through **every component once**, gives each one exactly **one planned change** (one run with

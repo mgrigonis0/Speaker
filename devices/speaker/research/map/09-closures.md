@@ -1,5 +1,7 @@
 # 09 Closures — contact, pressure, release
 
+Synced through: R27 (2026-11-08) — "Our model" checked against `score.py` / `singer.py` defaults (R5-R6, R12-R15, R27).
+
 ## Human
 - A closure is tissue contact (zero area). Pressure behind it builds to about the subglottal pressure (Massey 1994 §2.1;
   his model uses 9 cmH₂O).
@@ -18,10 +20,19 @@
 | VocalTractLab full line | releases b .50 / d .24 / t .00; levels −22 / −18 / −10 dB; clicks 0 | `tools/vtl/`, `renders/vtl_row_full.mp3` | verified (measured) |
 
 ## Our model
-- Closure floor `A_CLOSED` 0.01 cm² (leaks 53-142 cm³/s) by default. M14 contact element (`SPEAKER_CONTACT=1`, off):
+- Closure floor `A_CLOSED` 0.01 cm² (leaks 40-142 cm³/s per stop) by default. M14 contact element (`SPEAKER_CONTACT=1`, off):
   flow 0 at contact, opens continuously (true open area, momentum-form inertance, implicit losses). Release per sample at
-  the published rate (`SPEAKER_RELTIME`). Glottal abduction timing (04), velum shut at stops (10).
-- Status: built behind switches; default leaks.
+  the published rate (`SPEAKER_RELTIME`, acts only with the contact element). Glottal abduction timing (04), velum shut at
+  stops (10).
+- **True areas per sample** (`SPEAKER_TRUE=1`, R5 / R6, **off**): the score is also built at 10 × the chunk rate (1 ms frames,
+  `TSUB` 10); the solver moves areas, volumes and inertances together per sample (cubic Hermite, monotone slopes); floor
+  `A_TRUE` 1e-4 cm² inside (lips keep 0.01 for their radiation); a boundary next to a cell at ≤ 1.1e-4 is contact (no flow).
+  R5 bench passes, R6 / R15 line misses (below).
+- **Release shape in the plan** (`SPEAKER_RELSMOOTH=1`, R27, default): after a stop release the opening rises as
+  A1 (1 − exp(−rate (t − t_off) / A1)): initial slope = Massey's rate (100 lab / alv, 25 velar cm²/s), asymptote = the
+  post-release shape A1, no corner; window 5 A1 / rate. The older linear rise capped at A1 stopped dead after 4-5 ms.
+- Lip / nostril exit jet loss (`SPEAKER_LIPEXIT=1`, R12, default; see 06).
+- Status: built behind switches; **default body leaks through the floor; the seal is built and off**.
 
 ## Discoveries
 - 2026-11-04 M13: the 0.01 cm² floor is a hole: 40-140 cm³/s through every "closed" stop; pressure stays low.
@@ -41,12 +52,31 @@
   (cause unknown; R16's probe void). The plan's release stopped dead after 4-5 ms (rate → 0 in one frame): **a
   decelerating release (Massey's initial rate, asymptote = the post-release shape) removed the heard clicks** at t-l,
   t-r (R27, default).
+- 2026-11-05 R5 (bench): closures as true areas moving per sample: stable, pressure behind = lung (5.72 cmH₂O), release −1.7 dB
+  re vowel (sealed with the old paths +10.8, fixed volume +3.7, leaking −1.9), silent hold, 10-20 kHz re 2-10 kHz −6.8 dB.
+- 2026-11-05 R6 (singer, `SPEAKER_TRUE=1`): **miss** — edges over p90 9 → 17 / 26, words 0.33 → 0.11, spikes at both releases
+  (t out 53, d out 69); the 1 ms geometry was checked and is as designed, so the fault is in how the seal meets the rest of the
+  body (bench: no folds, velum, jet, walls, controller).
+- 2026-11-05 R13 (probe M23, mean flows over holds, cm³/s glottis in / lips + nostrils out / velum membrane): b 128 / 54 / −31;
+  **t 399 / 304 / 230**; d 107 / 98 / 18; d 112 / 50 / 14; n 170 / 170 / 1; m 134 / 135 / −1 — the /t/ is vented through the
+  velum, /d/ leaks out of the mouth (92 %). R10's "no venting" withdrawn (a pressure ratio hid it).
+- 2026-11-05 R14 (velum held): membrane flow in /t/ 230 → 0.2, /t/ centroid 0.68 → 3.81 kHz (first noise on the stops), /d/
+  closure min −18.9 → −44.8 dB — but hold windows far too loud (t hf +6 dB re vowel; singers −27..−18): the 0.01 floor
+  becomes a jet at held pressure; edges over p90 +5 → off.
+- 2026-11-05 R15 (seal + velum held): closures deep (b min −38.8, d −52.4; VTL −45 / −53), out-flow in holds < 10 cm³/s,
+  **but** edges 18 / 10 / 18, hold windows loud above 2 kHz with no air leaving (sound made inside the sealed tube),
+  voicing stops in every closure (b d g 0.9-1.0 → 0.0). R16's "instability at the /g/ of Give" and the moon line's "+186 dB"
+  were scorecard / probe faults (void). R17 (slit term) much worse. Routine 2 stopped C3b: method → the physics bench (the
+  tube grown toward the singer one element at a time), **not built**.
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum
   sealed and supported), 11 (noise at release), 06 (front-cavity ring).
 
 ## Open questions
+- **Why the sealed tube that passes the bench (R5) clicks and rings in the singer (R6, R15)** — the first element that breaks
+  it is to be found on the physics bench (VTL's "ada" plan into our tube, elements added one at a time): not built.
+- **The stop as one subsystem** (velum held + seal + release + wall voice + burst noise, PLAN §5b): never run together.
 - Tissue contact that grows / peels gradually (contact area vs force); jaw share of the release.
 - Two-stage release (Hanson & Stevens) from the geometry.
 

@@ -3,6 +3,12 @@
 **Where things live (2026-11-05):** vision and plan `PLAN.md` · data `DATA.md` · run log `RUNS.md` · this map + `map/` ·
 history `notes/INDEX.md`.
 
+**Map synced through: R27 (2026-11-08).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
+(`notes/map-audit-2026-11-08.md`). This stamp is machine-checked: `python3 prototype/map_check.py` (also run by `gate.py`) fails
+when it is older than the newest closed run in `RUNS.md`, or when a node (or register) named in a run's `Map:` line is
+stamped older than that run. **A run is not closed until its `Map:` line in
+`RUNS.md` says what changed here (overview and nodes) — or why nothing did.**
+
 **Rule (user, 2026-11-04 20:45 / 20:53):** "always keep a mental note of how the whole process works" … "every time something
 new gets added or you make a discovery when building something, the map gets populated". This file is the overview; the
 **knowledge lives in the node files `map/01..12`** (human physiology with sources, the data we hold, our model, a dated
@@ -13,24 +19,26 @@ couplings found). Routine 1 and 2 check it. If the map and the code disagree, th
 ## 1. The chain (one body; arrows = what drives what)
 ```mermaid
 flowchart LR
-  subgraph CONTROL["Control (the singer's plan and reflexes, 100 Hz chunks)"]
-    SCORE["score: notes, lyrics, gesture times"]
+  subgraph CONTROL["Control = the plan (holds most of the word gap, R18 / R22) + reflexes, 100 Hz chunks"]
+    SCORE["score: notes, lyrics, consonant gesture times (connected-speech EMA, R25), smooth release (R27)"]
     EAR["ear: pitch + loudness reflexes"]
   end
   LUNGS["lungs: breath pressure Pl"] --> SUB["subglottal tree"]
   SUB --> GLOT["glottis: folds + posture (CT TA LCA IA PCA)"]
   GLOT --> TRACT["1D tract: pharynx, epilarynx, piriform, oral cavity"]
-  TRACT --> LIPS["lips: radiation"]
-  TRACT --> VEL["velum: port + membrane"] --> NOSE["nose + sinuses: radiation"]
-  JAW["jaw (MISSING)"] -.-> TONGUE["tongue"] --> TRACT
-  JAW -.-> LIPSHAPE["lip shape"] --> TRACT
+  TRACT --> LIPS["lips: radiation + exit jet loss (R12)"]
+  TRACT -- "oral pressure: vents 230 cm3/s in /t/ holds, no static support (R13)" --> VEL["velum: port + membrane (support built, OFF)"] --> NOSE["nose + sinuses: radiation"]
+  JAW["jaw (NOT BUILT: with skull-frame targets it changes no area, R11)"] -.-> TONGUE["tongue"]
+  JAW -.-> LIPSHAPE["lip shape"]
+  TONGUE --> CLOS["closures: leak floor 0.01 cm2 (seal built, OFF)"] --> TRACT
+  LIPSHAPE --> CLOS
   WALLS["yielding walls"] <--> TRACT
-  TRACT -- "flow through narrow openings" --> JET["jet noise (stand-in law)"] --> TRACT
+  TRACT -- "flow through narrow openings" --> JET["jet noise (sqrt-A law, 500 Hz speed, R8)"] --> TRACT
   GLOT -- "glottal flow" --> ASP["aspiration (stand-in)"] --> TRACT
   TRACT -- "pressure loads the folds" --> GLOT
   LIPS --> SOUND(("sound"))
   NOSE --> SOUND
-  WALLS -. "voice bar (OFF)" .-> SOUND
+  WALLS -. "voice bar (OFF, R9)" .-> SOUND
   SOUND --> EAR
   SCORE --> LUNGS & GLOT & TONGUE & LIPSHAPE & VEL
   EAR --> LUNGS & GLOT
@@ -39,17 +47,17 @@ flowchart LR
 ## 2. Parts: what each one is, what it reads, what it drives
 | Part | State / physics | Reads | Drives | Status |
 |---|---|---|---|---|
-| Score | notes, phones, gesture envelopes (rtMRI speeds, singers' closure times), velum, abduction | lyrics, MIDI | every articulator target per chunk | partial: speech kinematics; overlay rules |
+| Score | notes, phones, gesture envelopes; **consonant times per articulator from connected speech** (EMA: lips 40 / 50, tip 50 / 60, body 40 / 60 ms close / open, 10-90 %; one man, read speech — default since R25); holds anchored on singers' closure times; first onset before its vowel (R7); stop release decelerates from Massey's rate (R27); default score from text: 0.347 s per syllable, last 0.69 s, one pitch (NUS, R3); velum, abduction | lyrics (CMU dict), MIDI | every articulator target per chunk | partial: speech kinematics; moon line still unclear (AH F2, dh of "and the", clusters); cluster hand-over (R26) and hold take-over (R21) built, **off** (ear: not better / cuts) |
 | Ear / reflexes | pitch reflex (130 ms delay), loudness loop (157 ms); integrate only on consonant-free stretches | radiated sound | CT command, breath pressure | built |
 | Lungs | pressure source Pl (phrase onset 0.45 s) | score, loudness loop | subglottal pressure → everything downstream | built (no volume, no recoil) |
 | Glottis | layered-cover folds (12 × 5), contact, posture from 5 muscles, ripple | Psub, Psupra (tract), posture | glottal flow = voice source; abduction at voiceless sounds | built; aspiration a stand-in |
-| 1D tract | transmission line, 176.4 kHz, ~47 cells; losses (sqrt(f) to 8 kHz), Borda-Carnot at narrowings | areas per cell, flows | pressures / flows everywhere; back-pressure on the folds | built; valid < ~5 kHz |
-| Contact (M14) | closed cells pass no flow, open continuously | true open area | pressure build-up behind closures | built, OFF |
-| Walls | mass-spring-damper per cell (yield) | cell pressure | absorb volume; would radiate the voice bar | built; radiation OFF |
-| Velum | port area + Dang drum-head membrane | score, pressures | nasal coupling, transvelar voice bar | membrane has no static support |
+| 1D tract | transmission line, 176.4 kHz, ~47 cells; losses (sqrt(f) to 8 kHz), Borda-Carnot at narrowings **and at the lip / nostril exit (R12, default)** | areas per cell, flows | pressures / flows everywhere; back-pressure on the folds | built; valid < ~5 kHz; slit resistance in every section (R17) built, **off** (made the line much worse) |
+| Closures | every "closed" cell keeps a 0.01 cm² floor (solver needs A > 0) → **leaks 40-140 cm³/s per stop** (M13 / M23: /d/ 92 % of its flow leaves by the lips); release opening per sample at Massey's rate (100 lab / alv, 25 velar cm²/s) and decelerating into the post-release shape (R27, default) | true open area per cell | pressure build-up behind closures (t / d 2.5-3.8 cmH₂O; /b/ 0.61 after R12, lung is 5.7) | **leaks by default.** Seal (M14 contact `SPEAKER_CONTACT`; true areas per sample from 1 ms frames `SPEAKER_TRUE`, R5 bench passes, R6 / R15 line misses) built, **off**: holds, but the line clicks and rings (cause unknown) |
+| Walls | mass-spring-damper per cell (yield) | cell pressure | absorb volume; radiate the voice bar | built; radiation of tract + nose walls (R9, trachea excluded) built, **off**: +5-6 dB in leaking closures |
+| Velum | port area + Dang drum-head membrane; support during stop holds (R10 / R14) | score, pressures | nasal coupling, transvelar voice bar | **default body vents 230 cm³/s through the membrane in /t/ holds (R13)**; support stops it (0.2 cm³/s) but the line got worse while closures leak → **off** |
 | Nose | nasal tract + sinuses, radiation | velum | nasal murmur | built; N1 high |
-| Jet noise | statistical source, speed from 5 Hz mean flow, law ρv²(v/c) | flow through narrowings | hiss, part of bursts | stand-in; published: 500 Hz, v³√A, place colour |
-| Tongue / lips | geometric outline → area function; virtual targets beyond the wall | score | all areas | built; no jaw; no /l/ side channels |
+| Jet noise | statistical source: ρv²(v/c) at obstacles × the published √A factor (normalised at /s/, 0.07 cm²), jet speed from the flow low-passed at 500 Hz (R8, default); gains 0.19 / 0.10 fitted on men's s / f | flow through narrowings | hiss, noise right after releases (only once pressure is held, R14) | stand-in for the tract jets' source level; no place colour; **aspiration at the glottis keeps Story's stand-in** (same law there not done) |
+| Tongue / lips | geometric outline → area function; virtual targets beyond the wall | score | all areas | built; no jaw (R11: targets are in the skull frame, so a jaw changes no area unless it moves on its own clock); no /l/ side channels (/l/ is a 0.1 cm² midline gap); vowels inside the NUS sung ranges except **AH F2 ~1030-1140 vs 1285-1678 Hz** (R23) |
 | Radiation | lips + nostrils (piston) | exit flows | the sound | built; no 3D above 5 kHz |
 
 ## 3. Couplings that matter
@@ -66,17 +74,42 @@ measured here.
   brighter (S2e); singers regulate by ear [P].
 - **Constriction ↔ voicing** [M]: at /s/ the glottal drop collapses (0.11 cmH₂O) and voicing stops by itself (11-03 probe);
   a voiced constriction lowers F0 ~−130 c (/ð/, Stage B).
-- **Closure → pressure → voicing** [M]: a sealed closure brings oral pressure to lung pressure (M14); voicing stops unless
-  the cavity expands — expansion [P textbook / R], not built.
-- **Closure pressure → velum membrane → nose** [M]: with a seal the membrane bulges 2-14 cm³ and vents into the nose (rs3).
-  Any seal needs a supported velum [R].
-- **Closure → release → jet + front cavity** [M]: built pressure + opening rate make the burst; a 5 Hz jet speed leaves it
-  bare (M14); the front cavity rings at 14-18 kHz in the 1D tube (M15). Transient ∝ opening rate × √P [P: Massey].
+- **Closure → pressure → voicing** [M]: a sealed closure brings oral pressure to lung pressure (M14, R5); voicing stops in
+  every sealed closure (R15: b d g voiced share 0.9-1.0 → 0.0; singers 0.5-0.9) unless the cavity expands or the walls
+  radiate — expansion [P textbook / R], not built; wall radiation built, off (R9).
+- **Closure pressure → velum membrane → nose** [M]: **even without a seal** the unsupported membrane vents 230 cm³/s in
+  /t/ holds = 11 cm³ of displacement (R13; a pressure ratio had hidden it, R10 withdrawn); with a seal it bulged 2-14 cm³
+  (rs3). Support during holds stops the vent (R14). The basis is anatomy (a raised velum lies on the posterior pharyngeal
+  wall, R10; a real velum moves < 1 cm³, R13); the rtMRI velum measurement (M17) was invalid (M18), so there is no measured bound.
+- **Closure leak ↔ lip exit ↔ oral pressure** [M]: the lips' 0.01 cm² floor was an open pipe at DC (radiation load has no DC
+  resistance): /b/ held 0.14 cmH₂O; the exit loss raised it only to 0.61 (R10, R12) — another path is open (R13: /d/ 92 %
+  of its flow leaves by the lips).
+- **Closure → release → jet + front cavity** [M]: built pressure + opening rate make the burst; with the jet speed from a
+  500 Hz state (R8) the stops carry noise right after the release only once the pressure is held (R14: /t/ centroid 0.68 →
+  3.81 kHz, singers 0.86-4.37); the front cavity rings at 14-18 kHz in the 1D tube (M15). Transient ∝ opening rate × √P
+  [P: Massey].
+- **Held pressure + closure floor → jet** [M]: with the velum held and the pressure up, the 0.01 cm² floor of every "closed"
+  cell becomes a jet at full pressure (v ≈ 3000 cm/s) and hisses through the hold (R14: /t/ hf −32 → +6 dB re vowel);
+  sealing removes the air but not the loud hold (R15: sound made inside the sealed tube).
+- **Plan ↔ physics** [M, ear]: the same movements through VocalTractLab's physics are "cleaner and a bit more
+  understandable"; VTL's own plan on our timing gives the words (R18, R22). **The plan holds most of the word gap, the
+  physics the cleanliness** → every plan change is judged on the plan bench (PLAN §5b).
+- **Gesture time ↔ syllable length** [M]: slow read-VCV gestures (0.19 / 0.24 s) took more than a 0.35 s sung syllable and
+  squeezed the vowels; connected-speech times (R24) made "sells" "way more understandable" (R25).
+- **Cluster timing ↔ vowel room** [M, ear]: the sounds still shut after R25 are all in same-articulator clusters with no
+  vowel between (R25b); TADA couples them sequentially (D14). The hand-over rules built so far (R21 across vowels, R26 in
+  clusters) were not heard as better — open.
+- **Release shape in the plan ↔ clicks** [M, ear]: the opening grew at Massey's rate for 4-5 ms and then stopped dead (a
+  corner); replacing it by a decelerating rise removed the heard clicks (R27). The steepness through VTL's physics did not
+  change: it is set by the physics, not by the plan (R27, R20).
 - **Voiceless stops** [P: Löfqvist, Ridouane; M: M8]: abduction timing ↔ intraoral pressure ↔ aspiration (VOT).
 - **Nasal → following oral stop** [M]: velum open into the stop vented the pressure (M8, 4.13 s) → VEL_SHUT; with the seal
   the nasal flow + membrane made the 4.13 s spike chain (rs1).
 - **Jaw → tongue + lips** [P: rtMRI images; M10; EMA M19]: closures are made by jaw + tongue together; without the jaw the
-  tongue moved ~10× too fast and ~4× too far (M10). The jaw does 10-30 % of a closure (M19, one man). Jaw not built.
+  tongue moved ~10× too fast and ~4× too far (M10). The jaw does 10-30 % of a closure (M19, one man). Jaw not built:
+  our targets are positions in the skull frame, so a jaw carrying tongue and lower lip changes no area unless it moves on
+  its own clock (R11); the part of M19 that reaches the tube is the constriction's own speed — tip 50 ms (EMA, sentences)
+  vs our old 96 ms — now taken as the default gesture times (R24 / R25).
 - **Tongue / hyoid → larynx** [P]: intrinsic vowel pitch (+4-5 % for close vowels) comes from tongue / hyoid pull; ours is
   reversed (S3e). Not built.
 - **Nasal coupling → pitch** [M]: coupling the nose changed per-note pitch errors (M6).
@@ -91,6 +124,8 @@ measured here.
 | Vowel colour | tract areas (tongue, lips, larynx height), losses, piriform |
 | Loudness / brightness | breath, fold contact, epilarynx |
 | Voice bar in b / d / g | folds + cavity expansion + wall / velum radiation |
+| **Word clarity** (the aim's first step) | **the plan first** (consonant gesture times, targets, cluster timing: 01, 08), then the physics' cleanliness (closures, release, jets: 09, 10, 11, 06) — R18, R22, R25 |
+| **Clicks at releases** | the release's shape in the plan (R27) + how closures are represented (floor leak / seal, 09) + physics steepness (R27) |
 | Stop burst | seal + pressure (lungs, glottis) + release rate (tongue, jaw, tissue) + front cavity + jet |
 | Aspiration (t, p, k) | glottal abduction + glottal jet noise |
 | Frication (s, sh, f, th) | narrow opening (tongue / lips, teeth) + jet law + colour by place + > 5 kHz acoustics |
@@ -109,7 +144,16 @@ measured here.
 - Licence: VocalTractLab is GPL (read only, not a yardstick); MOCHA-TIMIT (D9) non-commercial: statistics only.
 
 ## 6. Change log
-Moved to `notes/body-map-changelog.md` (2026-11-05). Each change is now one line in `RUNS.md` or the node's dated log.
+Full history: `notes/body-map-changelog.md`. **Recent changes of this overview** (newest last; add a line here with every
+run that changes a part, a coupling or a status — the `Map:` line of the run says which):
+- 2026-11-05 (R1-R17, iteration 1 and the start of 2): jet law √A + 500 Hz (R8), lip exit loss (R12) default; seal, velum
+  support, wall radiation, slit built and **off** (R6 / R9 / R14 / R15 / R17); velum vent found (R13); jaw analysed (R11).
+- 2026-11-07 (R18-R23): split tests — the plan holds most of the word gap; vowels vs NUS singers (AH F2 low).
+- 2026-11-08 (R24-R27): connected-speech gesture times (R25) and smooth stop release (R27) default; cluster rules (R21, R26)
+  off; TADA read (D14).
+- 2026-11-08 (map reconciliation, `notes/map-audit-2026-11-08.md`): this overview, the "Our model" sections of nodes 01 /
+  06-12, the parameter register and the open-items register brought up to the code; stamps and `prototype/map_check.py` added
+  after the overview had not been revisited since 2026-11-05.
 
 ## 7. The goal, principles and acceptance (what everything is for)
 - **Aim (user, 2026-11-03):** the most organic and best engine possible — clear words and a voice as close to real as can
@@ -154,6 +198,15 @@ From `notes/plan-review-2026-11-03b.md` (user's guess confirmed), still true:
    path, releases, near-closed cells in holds — M20) → anything faster than 10 ms runs per sample inside the chunk; check every new per-chunk quantity.
 10. **Process**: background renders die when a turn ends; numba bakes module globals at compile time; data is wiped
     between sessions.
+11. **Probes used before they were validated** gave at least five wrong readings (2026-11-05..08): the scorecard's phone
+    window and vowel reference (R2, R7b), a pressure ratio that hid a 230 cm³/s vent (R10, R13), a mean-flow probe state
+    (M22, R12), an outlier threshold that fired on the voice onset (M24, R16), and R17 built on that. → validate on a known
+    case first (CONVENTIONS); a probe's reading never overrides the ear.
+12. **Coupled parts added to the full line one at a time** each made it worse (R6 → R17, five runs, nothing heard) → two
+    benches (PLAN §5b): plan changes on the plan bench, physics changes on the physics bench, subsystems judged together.
+13. **The map's overview was not revisited for three days of runs** (found 2026-11-08: the nodes got dated lines, the chain,
+    parts table and couplings did not; the 11-05 restructure had moved the overview's change log out and the run template
+    said "map nodes" only) → stamp + `prototype/map_check.py` in the gate + a required `Map:` line closing every run.
 
 ## 10. Precedents and ceilings (from `notes/voice-research.md`)
 - **Speed precedent (corrected 2026-11-04 after reading the paper; speed is now only waiting time):** Risse, Hélie & Silva 2025 (Frontiers) is ~600× SLOWER

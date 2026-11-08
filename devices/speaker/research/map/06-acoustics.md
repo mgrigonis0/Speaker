@@ -1,5 +1,7 @@
 # 06 Tract acoustics — 1D network, losses, radiation, above 5 kHz
 
+Synced through: R27 (2026-11-08) — "Our model" and discoveries checked against `phys_tract.py` / `phys_glottis.py` defaults.
+
 ## Human
 - Plane waves (1D) hold to ~4-5 kHz; above, transverse (3D) modes add resonances / anti-resonances (Freixes 2019; Arnela
   2016; Blandin 2015, 2021). Listeners preferred 3D highs for /o/ /u/ (Blandin, 1D vs 3D study).
@@ -21,6 +23,12 @@
 - `phys_tract.py`: branched transmission line at 176.4 kHz, ~47 tract cells; walls (07), sqrt(f) friction / thermal bands
   to 8 kHz (`HF_FC`, `HF_MULT`; continuation above 8 kHz `SPEAKER_HFX`, off), steady-flow friction, Borda-Carnot at
   narrowings (`KIN_LOSS`), subglottal tree, nose + sinuses, piriform; lip and nostril radiation (piston); 1D only.
+- **Exit jet loss at the lips and nostrils** (`SPEAKER_LIPEXIT=1`, R12, default): the flow leaving into free air pays its
+  dynamic pressure (Borda-Carnot with A_down → ∞, same fade KIN_A0 0.1 → KIN_A 0.3 cm² as inside; implicit). Before it the lip
+  end was an open pipe at DC (Flanagan's parallel R-L radiation has no DC resistance).
+- Built, **off**: slit (Poiseuille) resistance in every tract section (`SPEAKER_SLIT`, R17: much worse — applied to nose and
+  trachea too, where S / 2 is no slit width); true areas per sample (`SPEAKER_TRUE`, see 09); implicit Borda-Carnot everywhere
+  (`SPEAKER_IMPBC`, no effect); sqrt(f) losses above 8 kHz (`SPEAKER_HFX`, no effect).
 - Status: built; valid < ~5 kHz; no 3D layer (S5).
 
 ## Discoveries
@@ -40,6 +48,15 @@
   10 kHz; HFE limens 1-6 dB → our 20-35 dB release excess at 10-20 kHz (M15) is far above audibility.
 - 2026-11-04 K0.1: VocalTractLab runs at 44.1 kHz and low-passes its output at 12 kHz (8th-order Chebyshev): its clean
   10-20 kHz is a filter, not physics → no 1D recipe to copy; above 10 kHz only 3D data can guide (K0.7).
+- 2026-11-05 R5 (bench `m20_tube_release.py`, a tube with no folds / velum / jet): the true-area seal releases exactly at
+  Massey's physics — release −1.7 dB re vowel, peak / quasi-steady 0.0 dB, silent hold (2-8 kHz −122 dB re vowel), pressure
+  behind = lung (5.72); **10-20 kHz re 2-10 kHz −6.8 dB** (singers −13.5..−18.6; the bench has no frication to fill 2-10 kHz).
+  The same seal in the singer failed (R6, R15, see 09): the tube is not the fault.
+- 2026-11-05 R12: the lip exit loss raised the pressure behind /b/ 0.14 → 0.61 cmH₂O only (predicted ≥ 2.5): it is not what drains /b/.
+- 2026-11-07 R18 / R20 (plan bench): the same movements through **VocalTractLab's physics** (time-domain tube, 5 ms frames) are
+  "cleaner and a bit more understandable" than ours → the physics' share is cleanliness (closures, clicks), the plan's share is
+  words; through VTL's physics the releases of our plan are as steep as the singers' or steeper (t 29.8 vs p90 14.8 dB / 5 ms),
+  and R27 showed that steepness is set by VTL's physics, not by the plan.
 
 ## Couplings
 - Every source (04, 11) goes through it; loads the folds (04); front-cavity ring at releases (09); output (sound).

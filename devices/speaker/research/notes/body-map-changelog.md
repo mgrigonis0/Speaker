@@ -46,3 +46,8 @@
 - 2026-11-05..08 (RUNS R1-R27, `notes/routine1-2-2026-11-07.md`): iteration 1 closed; method changed to two VTL benches
   (PLAN §5b); plan timing rebuilt from connected speech (R25) and smooth releases (R27) — both heard as better; velum
   vent found (R13); vowels vs NUS (R23); TADA read (D14). Nodes 01 / 07 / 08 / 09 / 10 / 11 / 13, parameters.
+- 2026-11-08 (**full map audit and enforcement**, `notes/map-audit-2026-11-08.md`): the overview had stopped at ~R4 and nodes
+  06-12 / registers at 11-04 although the 11-05..08 entry above says nodes were updated — they were not all. Overview, nodes
+  01-13, parameters, open-items, code-literals brought up to the code and R1-R27; `PLAN.md` §4 status column now points to
+  `BODY-MAP.md` §2. Stamps `Synced through: R27` + `prototype/map_check.py` (in `gate.py`) + required `- Map:` line in every
+  run + `CONVENTIONS.md` paragraph + handoff step 4.

@@ -12,8 +12,13 @@ Template:
 - Prediction (before): <numbers and why>; course change if: <…>
 - Command / tool: …
 - Result (after): <numbers vs prediction>; heard by the user: <…>
-- Updates: map nodes / DATA / parameters / commit
+- Map: overview <what changed in BODY-MAP chain / parts / couplings / features | none, because …> · nodes <NN, NN (the
+  nodes' "Our model" / Discoveries now updated) | none, because …> · parameters / DATA <what | none, because …>
+- Commit: <hash or "same commit">
 ```
+A run is **not closed** until its `Map:` line is real (map_check.py, run by gate.py, fails otherwise) and every node it
+names carries `Synced through: R<this run>`. The overview's stamp moves with every closed run. Where map and code
+disagree, the code wins.
 
 ## R1 — 2026-11-05 — iteration 0 baseline scorecard
 - Iteration / component: I0 / all (C1-C8 unchanged) · Body parts / map nodes: the whole body as on `stage-b` (defaults)

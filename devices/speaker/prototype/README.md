@@ -17,7 +17,7 @@ Environment switches (`SPEAKER_*`) are listed with their defaults in `../researc
 | `articulate.py`, `story_vt.py`, `vt_model.py` | older articulation line (Story 2005 model, MRI vowels): baseline for the gate |
 
 ## Measures and judges (keep; re-run after model changes)
-`gate.py` (regression gate), `judge.py` / `judge_words.py` (pitch, Whisper words), `spectro_compare.py` (ours vs singers),
+`gate.py` (regression gate; also runs `map_check.py`), `map_check.py` (is the body map in step with `RUNS.md`: stamps, `Map:` lines), `judge.py` / `judge_words.py` (pitch, Whisper words), `spectro_compare.py` (ours vs singers),
 `click_count.py`, `m16_edges.py` (edges, spikes), `m14_contact_check.py` (seal, release shape), `m15_release_hf.py`,
 `m15_dbg_render.py` (per-sample record), `m20_tube_release.py` (bench release test), suites `s1_suite_mri.py`,
 `s2_suite.py`, `s3g_soft.py`, `iaif.py`.

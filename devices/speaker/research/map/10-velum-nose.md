@@ -1,5 +1,7 @@
 # 10 Velum and nose
 
+Synced through: R27 (2026-11-08) — "Our model" and "Open questions" checked against `singer.VEL_SUP` / `VEL_MEM` (R10, R13, R14).
+
 ## Human
 - Velopharyngeal port opens for nasals; many classical singers open it slightly on [a] (Sundberg 2007).
 - The velum is not an on/off switch: its vibration carries the voice bar into the nose; transvelar attenuation ~20 dB
@@ -16,7 +18,11 @@
 ## Our model
 - Port area from the score (nasals; shut at oral stops `SPEAKER_VELSHUT`); membrane (`SPEAKER_VEL`, on): one mass on
   2 springs / dampers between the velum cell and the nose; nose + paired sinuses; nostril radiation.
-- Status: built; N1 too high; membrane without static support.
+- **Static support during oral stop holds** (`SPEAKER_VELSUP=1`, R10 / R14, **off**): in chunks inside a stop hold (the score's
+  [t_on, t_off], port closed) the membrane's displacement toward the nose is held at 0 (contact, inelastic; toward the
+  mouth it stays free; outside holds nothing changes). No new number.
+- Status: built; N1 too high; **default body: membrane without static support → vents 230 cm³/s in /t/ holds (R13)**;
+  the support is built and works (R14) but is off because the line got worse while closures leak.
 
 ## Discoveries
 - 2026-11-03 M6: membrane matches the paper's attenuation below 1 kHz (−19.5..−21 dB); /b/ closure ~16 dB too loud.
@@ -42,7 +48,9 @@
 
 ## Open questions
 - Two asymmetric nasal passages (planned in the architecture, not built: one passage + paired sinuses).
-- Static support (contact with the pharyngeal wall, levator tension): data.
+- Static support (contact with the pharyngeal wall, levator tension): built as one-sided contact (R10 / R14); no measured
+  bound on how far a real velum moves under closure pressure (M17 invalid, M18 no bound) — the physics only says a free membrane
+  would bulge ~1 cm. To be switched on with the seal as one subsystem (09, PLAN §5b).
 - Second layer of Dang's model (above 1 kHz 5-15 dB small); N1.
 
 ## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)

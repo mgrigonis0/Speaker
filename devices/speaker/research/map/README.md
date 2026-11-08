@@ -20,6 +20,11 @@ understanding how to build the model so it starts working and replicating the wa
 as the work (a line in Data or Discoveries; Our model updated when the code changes). Before proposing a step, read the
 nodes it touches and their couplings. Routine 1 / 2 check that the map is current.
 
+**Stamp rule (added 2026-11-08, after the map was found 23 runs behind):** `../BODY-MAP.md` and every node carry a line
+`Map synced through: R<n> (date)`. Every closed run in `../RUNS.md` ends with a `- Map:` line naming what it changed in the
+overview, nodes and register (or "none, because …"). `prototype/map_check.py` fails when the overview's stamp lags the newest closed run or a node named in a `Map:` line lags that run,
+and `prototype/gate.py` runs it. A run is not closed until that line is written. Where the map and the code disagree, the code wins.
+
 | Node | File |
 |---|---|
 | Control: score, timing, gestures | `01-control.md` |

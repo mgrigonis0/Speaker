@@ -5,11 +5,17 @@ summary / secondary · **meas** = measured by us on real singers / scans · **ca
 once, validated held-out) · **hand** = hand-picked (flag; to replace) · **num** = numerical / solver choice.
 Update in the same commit as any change. (Created 2026-11-04 from the code; values as on `stage-b`.)
 
+Synced through: R27 (2026-11-08) — re-checked against the code defaults and `prototype/code_literals.py` (1 226 literals now,
+25 new since 11-04: the real numbers among them are registered below; the rest are the same numbers repeated in a table).
+
 | Node | Name (file) | Value | Kind | Source / note |
 |---|---|---|---|---|
 | 01 | HOLD (score) | stop vl 0.117, vd 0.078, fric vl 0.131, S 0.177, fric vd 0.062, nasal 0.090 s | meas | NUS / GTS (Phase M) |
 | 01 | TRANS r (score) | entry 0.153 / exit 0.104 s | meas | VocalSet row |
-| 01 | KIN_CLOSE / KIN_OPEN (score) | 0.189 / 0.237 s | meas | rtMRI USC (M11), speech |
+| 01 | KIN_CLOSE / KIN_OPEN (score) | 0.189 / 0.237 s (= 0.096 / 0.120 ÷ 0.507) | meas | rtMRI USC (M11), slow read VCV, 3 men: **used only with `SPEAKER_KINSRC=mri`** since R25 |
+| 01 | **KIN_EMA (score), default since R25** | 10-90 % close / open, ÷ 0.507 (min-jerk path): lips 0.040 / 0.050 s, tip 0.050 / 0.060, body 0.040 / 0.060 | meas | MOCHA-TIMIT msak0 EMA, connected read speech, **one man** (M26 / R24; closing reproduces M19; kept by the ear, R25); sung times unknown |
+| 01 | SYL_S / FINAL_S (lyrics) | 0.347 s / 0.69 s per syllable (last) | meas | NUS-48E men's sung phrases, vowel onset → vowel onset, n 4071 / 733 (R3) |
+| 01 | DEFAULT_MIDI (lyrics) | 50 (D3) | hand | one comfortable pitch inside the men's VocalSet row range, until notes are an input |
 | 01 | CV_TRANS (score / articulate) | 0.035 s (floor in clusters) | hand | published CV transitions 25-48 ms used as a floor |
 | 01 | GLIDE_TR (score) | 0.04 s | hand | flagged |
 | 01 | MAX_CONS (score) | 0.5 of a note | hand | flagged |
@@ -44,9 +50,11 @@ Update in the same commit as any change. (Created 2026-11-04 from the code; valu
 | 06 | DC_FC | 5 Hz | num | quasi-steady split for steady friction |
 | 06 | KIN_LOSS / KIN_A / KIN_A0 | 1.0 / 0.3 / 0.1 cm² | pub / hand | Borda-Carnot (pub); range limits hand-picked |
 | 06 | A_CLOSED | 0.01 cm² | num | solver floor (a leak: M13) |
+| 09 | TSUB / A_TRUE (singer; `SPEAKER_TRUE`, off) | 10 frames per chunk (1 ms) / 1e-4 cm² | num | resolution choice / numerical floor tested stable on the bench (R5); contact threshold `tshut` = 1.1 × A_TRUE (num) |
+| 09 | release window (score, `SPEAKER_RELSMOOTH`, default) | 5 A1 / rate after t_off | num | the decaying exponential A1 (1 − exp(−rate t / A1)) is spent after ~5 time constants (R27); rate = REL_RATE (pub), asymptote A1 = the post-release shape |
 | 07 | WALL_M / WALL_R (phys_tract) | 3.0 / 1375 | cal | Fant / Hanna (Stage A) |
 | 07 | A_WALL | 0.2 cm² | hand | wall coupling shrinks below |
-| 07 | WALL_RAD | 0 (off) | — | needs tissue data |
+| 07 | WALL_RAD (singer, `SPEAKER_WALLRAD`) | 0 (off) | — | R9 form built (tract + nose walls radiate, trachea excluded): +5-6 dB in leaking closures; Birkholz & Zhang 2025 radiate with no tissue attenuation; to be switched on with the seal |
 | 08 | PHAR / ORAL / LIPS (g_tract) | Baer 1991 power laws | pub | area rules |
 | 08 | vowel fit limits | posture mu ± 5 sd | hand | widened from ±3 sd after sung a / i hit them |
 | 08 | CONTACT (g_cons) | −0.1 cm (target beyond the wall) | hand | virtual target depth |
@@ -55,11 +63,13 @@ Update in the same commit as any change. (Created 2026-11-04 from the code; valu
 | 10 | VEL_A / VEL_M / VEL_K / VEL_R | 8.77 cm² / 5.894 g / 2 × 2.38e4 / 2 × 61.96 | pub | Dang 2016 Tables I / II |
 | 10 | VP_CLOSED | 1e-6 cm² | num | shut port |
 | 11 | JET_AD / JET_AQ | 0.19 / 0.10 | cal | men's s / f (M7); held-out sh z dh 2-7 dB |
+| 11 | JET_SQA (phys_glottis) | 0.07 cm² (default since R8) | cal (normalisation) | the √A factor (published, Birkholz 2014 / Stevens 1998) written √(A / 0.07): 0.07 = our /s/ constriction area, so the /s/ gain fitted on 11-04 carries over; not a new fit |
+| 11 | JET_FC (singer) | 500 Hz (default since R8) | pub | jet speed = flow low-passed at 500 Hz (Birkholz 2014); 0 = the old < 5 Hz mean flow |
 | 11 | OBS_RAMP | 0.4 | hand | flagged since M7 |
 | 11 | TEETH_REACH / TURB_TEETH | 2.0 / 1.1 cm | hand / pub? | VTL uses 2 cm (MAX_TEETH_DISTANCE); Birkholz 2014 D ≤ 2 cm |
 | 11 | TURB_REC | 1800 | pub? | "commonly used"; primary not read |
 | 11 | TURB_A / A_SHUT | 1.0 / 0.02 cm² | hand | source range gates |
-| 11 | jet speed filter | 5 Hz mean flow (500 Hz state off) | — | published 500 Hz (Birkholz 2014) |
+| 11 | jet speed filter | 500 Hz state (`JET_FC`, default since R8) | pub | Birkholz 2014; was the < 5 Hz mean flow (no noise right after a release) |
 
 ## Inside other modules (added 2026-11-04 full pass)
 | Node | Name (file) | Value | Kind | Source / note |
@@ -82,6 +92,8 @@ Update in the same commit as any change. (Created 2026-11-04 from the code; valu
 ## Further hand-picked numbers (from the audits, added in the completion pass)
 | Node | Name | Value | Kind | Note |
 |---|---|---|---|---|
+| 01 | cluster boundary tolerance (score, `SPEAKER_CLUSTER`, off) | 0.005 s | hand | two holds "touch" when they are within 5 ms (R26) |
+| 06 | slit resistance (phys_glottis, `SPEAKER_SLIT`, off) | R = 12 μ dx (S / 2)² / A³ | pub | Poiseuille slit as in the folds (Ishizaka & Flanagan 1972), width = half the cell perimeter (R17: made the line much worse) |
 | 01 | diphthong second target | at 70 % of the vowel | hand | slice 1 |
 | 01 | stop-release gap before a following consonant | 2 × CV_TRANS | hand | slice 1 |
 | 01 | first onset | at the computed voice onset | hand | slice 1 |
@@ -123,11 +135,11 @@ Update in the same commit as any change. (Created 2026-11-04 from the code; valu
 | 03 / 10 | female scale (phys_tract) | subglottis 0.87, nose 0.9 | hand | no female body yet |
 | 04 | arytenoid collision (posture) | 1e4 N/m penalty | hand (declared) | |
 
-## Switches (environment variables; default on `stage-b` 2026-11-04)
+## Switches (environment variables; defaults on `stage-b` as of 2026-11-08, checked against the code: `grep -n "environ" prototype/score.py prototype/singer.py prototype/phys_glottis.py`)
 | Switch | Default | Node | What |
 |---|---|---|---|
 | SPEAKER_ART | geo | 08 | articulation: geometric body (geo) or Story model (old) |
-| SPEAKER_KIN | 1 | 01 | tissue-speed gestures (rtMRI) |
+| SPEAKER_KIN | 1 | 01 | tissue-speed gestures (times from `SPEAKER_KINSRC`: ema by default since R25; mri = M11) |
 | SPEAKER_AREA | harm | 08 | continuous cell areas (series-inertance mean) |
 | SPEAKER_CVT | 0.035 | 01 | consonant gesture floor time |
 | SPEAKER_CPS | 100 | 01 | control chunks per second (500 tested: breaks pitch / loudness) |

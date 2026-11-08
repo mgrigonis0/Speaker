@@ -1,5 +1,7 @@
 # 07 Walls (yielding tissue) and the voice bar
 
+Synced through: R27 (2026-11-08) — "Our model" checked against `singer.WALL_RAD` / `WRADM` (R9).
+
 ## Human
 - Walls yield (mass-dominated, highly dissipative): closed-tract resonance 150-200 Hz, ~70 Hz of F1 bandwidth from walls
   (Fant 1972; Fujimura & Lindqvist 1971; House & Stevens).
@@ -18,9 +20,12 @@
 
 ## Our model
 - Mass-spring-damper per cell (wall coupling shrinks near closure: `A_WALL`); wall radiation implemented (`wrad`) but OFF
-  (`singer.WALL_RAD` 0: unattenuated radiation darkened vowels 4 dB and raised snap 4.4 → 16.8).
+  (`SPEAKER_WALLRAD=0`). The 11-03 form radiated every wall unattenuated: it darkened vowels 4 dB and raised snap 4.4 → 16.8
+  (the trachea's pulses). **R9 form** (`SPEAKER_WALLRAD=1`, mask `WRADM`): only the **tract and nose walls** radiate through
+  the mouth radiation (Birkholz & Zhang 2025), the trachea does not (it radiates through the chest): no snap, but still off —
+  with leaking closures it only adds 5-6 dB where the closure is already too loud (R9).
 - No active cavity expansion.
-- Status: walls built; voice bar via walls off; expansion missing.
+- Status: walls built; voice bar via walls built, off (its purpose needs sealed closures, 09); expansion missing.
 
 ## Discoveries
 - 2026-11-03 slice 1: wall radiation (unattenuated) tried and turned off; needs tissue data.
@@ -44,7 +49,12 @@
   offset, voiced − voiceless larynx 1.2 mm [0.2-2.6] lower and pharynx widening 0.1 mm [−1.7..1.7] (≤ half a pixel, IQR wider
   than the effect): **2D rtMRI cannot resolve the expansion**; Rothenberg 1968 (published, read) stays the source.
 - 2026-11-05 (R9): tract + nose wall radiation (Birkholz & Zhang 2025; trachea excluded: no snap) adds 5-6 dB in
-  leaking closures — the voice bar's source once closures seal. Off.
+  leaking closures — the voice bar's source once closures seal. Off. Numbers (closure min re vowel, row line): b −11.2 →
+  −5.2 (singers −37..−18), d −18.8 → −12.9, g −33.9 → −28.0, dh −20.6 → −15.9 — further from the singers because the
+  closures already leak (prediction ≤ 2 dB: missed); words unchanged 0.33 / 0.17 / 0.25, edges over p90 ±1.
+- 2026-11-05 R15: with the seal on, voicing stops in every closure (b d g voiced 0.9-1.0 → 0.0; singers 0.5-0.9) — the wall
+  voice (R9) was not on in that run; seal + wall voice together do not appear in the run log (R1-R27) — the stop subsystem
+  is to be built on the physics bench (PLAN §5b), which does not exist yet.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

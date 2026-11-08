@@ -34,6 +34,11 @@ questions). **Every source read, measurement, test or listening note is added to
 commit** (user, 2026-11-04: "every time something new gets added or you make a discovery … the map gets populated").
 Every proposal says where it sits on the map and which couplings it touches, and predicts their effect; every result
 updates the map. Routine 1 and Routine 2 check it.
+**Enforced, not just written (2026-11-08, after the Speaker overview was found 23 runs behind the code):** the overview and
+every node carry `Synced through: R<n>`; every closed run ends with a `- Map:` line (overview · nodes · parameters / DATA,
+or "none, because …"); the device's `map_check.py` fails when the overview lags the newest closed run or a node named in a
+`Map:` line lags that run, and the regression gate runs it. **A run is not closed until its `Map:` line is written and
+the stamps moved.** Where the map and the code disagree, the code wins and the map is fixed in the same commit.
 
 When modelling anything:
 1. **Start from the body, not the sound.** Name the organs and the physics that make the sound (e.g. lungs → glottis →

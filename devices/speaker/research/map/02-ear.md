@@ -1,5 +1,7 @@
 # 02 Ear and reflexes
 
+Synced through: R27 (2026-11-08) — no run changed the reflexes; checked R1-R27 (the pitch finding below is the only one that reaches this node).
+
 ## Human
 - Singers correct pitch from what they hear: involuntary reflex ~100-150 ms, voluntary 250-600 ms (Hain et al. 2000).
 - Loudness is regulated by breath; the ear tracks the planned swell.
@@ -19,6 +21,10 @@
 - 2026-11-02 Stage A: loudness reference taken after the phrase onset settles; before, it wound up and cut the voice.
 - 2026-11-02 Stage B: correction carried across notes wound up on quiet /u/ → reset per note.
 - 2026-11-02: articulated vowel glides swing pitch ±130 c → feed-forward over the articulated shape (`FF_ART`).
+- 2026-11-05 R1 / R7 (scorecard, fresh lines with the default 0.347 s syllables): **worst note pitch error 52 / 70 / 29 cents
+  on short notes** (row 13.6 c in the gate's lyric check); after R7 the 3rd note of "She sells sweet…" ("sweet") is **127 cents
+  off** (i0: 59) — the /s/ + /w/ cluster before it (−43 c in Stage B) on a 0.35 s note leaves the reflexes (130 ms delay,
+  consonant-free windows only) little room. Not touched by any run since; listed as a scorecard / iteration item.
 
 ## Couplings
 - Reads the whole sound (all nodes). Drives 03 (breath) and 04 (CT).

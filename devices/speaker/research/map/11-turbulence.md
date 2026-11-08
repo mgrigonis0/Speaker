@@ -1,5 +1,7 @@
 # 11 Turbulence — frication, aspiration, burst noise
 
+Synced through: R27 (2026-11-08) — "Our model" corrected against `singer.JET_FC` / `phys_glottis.JET_SQA` defaults (it still said "500 Hz off, no √A").
+
 ## Human
 - A jet through a constriction (v = Q / A) makes noise, much louder when it hits an obstacle (teeth) (Shadle); level grows
   with velocity: p_s = G |v|³ √A (Stevens 1998 p. 103, as used by Birkholz 2014; **verified via fetch**), v = flow
@@ -19,9 +21,14 @@
 
 ## Our model
 - Jet source option B (user-approved): statistical noise scaled by the body's jet speed, ρv²(v/c) at obstacles, ρv²(v/c)²
-  free jets (`JET_AD` 0.19 / `JET_AQ` 0.10, calibration on men's s / f; `OBS_RAMP` 0.4 hand-picked); speed from the
-  < 5 Hz mean flow (500 Hz state `SPEAKER_JETFC=500`, off); no √A; no place colour. Aspiration: filtered noise on Re.
-- Status: stand-in (declared); speed filter differs from the published 500 Hz.
+  free jets (`JET_AD` 0.19 / `JET_AQ` 0.10, calibration on men's s / f; `OBS_RAMP` 0.4 hand-picked).
+  **Since R8 (2026-11-05, default): jet speed from the flow low-passed at 500 Hz** (`SPEAKER_JETFC=500`; 0 = the old < 5 Hz
+  mean flow) **and the published √A factor** (p_s ∝ |v|³ √A, Birkholz 2014 after Stevens 1998) written as option-B × √(A / `JET_SQA`),
+  `SPEAKER_JET_SQA` = 0.07 cm² = our /s/ constriction area, so the /s/ gain fitted on 11-04 carries over (a normalisation, not
+  a new fit; 0 = off). Applied at the tract's jets only; no place colour.
+- **Aspiration at the glottis is unchanged: filtered noise on Re (Story's LeTalker source), not the same law.**
+- Status: stand-in for the source level (declared; gains fitted on men's s / f); speed filter and √A now published; glottis and
+  place colour not.
 
 ## Discoveries
 - 2026-11-03 slice 1: random-noise frication heard as static; noise following the instantaneous flow chopped at the voicing
@@ -36,13 +43,24 @@
   s/z mean 6133 Hz (11 kHz low-pass). NUS sung men (M4) agree within 2 dB → M4 reference independently supported.
 - 2026-11-05 (R8): √A jet law + 500 Hz jet speed (Birkholz 2014) default; /s/ /sh/ inside the singers; /t/ noise only
   appears once pressure is held (R14). The R2 "/s/ +24 dB" outlier was a vowel-reference artefact (R7b).
+  R8 numbers (row line, vs R7): /s/ /sh/ −15.1 / −8.7 dB re vowel (within ±2 dB, inside the singers); /t/ levels fell toward
+  the singers (row +3.8 → −7.0, sells −6.7 → −9.3 dB); words 0.33 / 0.17 / 0.25 (row up from 0.22); edges over p90 8 / 10 / 3;
+  **/t/ centroid unchanged at 0.56-0.68 kHz (predicted into the singers' 0.86-4.4 kHz: missed).** Reading: the high-frequency
+  noise after a /t/ release is mostly the aspiration at the glottis (VOT 47 ms), still on Story's stand-in (see 04).
+- 2026-11-05 R14: with the velum held the stops carry noise for the first time (/t/ centroid 0.68 → 3.81 kHz row, 0.61 → 2.73
+  sells; /k/ 1.1 → 3.9) — the jet speed at 500 Hz needs the pressure to be held behind the closure; but far too loud inside the
+  hold (t hf −32 → +6 dB): the 0.01 cm² floor becomes a jet at full pressure (M13). With the seal (R15) the holds stay loud
+  above 2 kHz with no air leaving — sound made inside the sealed tube, cause not found.
 
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).
 - Masks release transients (09); colours fricatives (sound).
 
 ## Open questions
-- One published law for every jet including the glottis; recalibrate (declared) after the speed change; held-out check.
+- One published law for every jet **including the glottis** (aspiration; R8 left it, the iteration-2 item "C4b"): not done.
+  The three declared gains (obstacle, wall, glottis) and their held-out check (f, θ, z, ʒ, women's /s/ centroid) are not done;
+  after the speed change the /s/ /sh/ levels stayed within ±2 dB, so no recalibration was needed yet (R8).
+- Why a sealed tube is loud above 2 kHz in holds with no air leaving (R15): not found.
 - Above 5 kHz the noise spectrum also depends on 3D acoustics (06).
 
 ## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)

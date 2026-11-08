@@ -1,5 +1,7 @@
 # 05 Lower tract — epilarynx, pharynx, piriform, larynx height
 
+Synced through: R27 (2026-11-08) — checked R1-R27: no run touched the lower tract (the 3.2 vs 2.4 cm epilarynx inconsistency below is still open).
+
 ## Human
 - Singer's formant (F3-F5 cluster near 2.5-3 kHz) needs the lower pharynx ≥ ~6× the epilarynx outlet (Sundberg 1974).
 - Singing vs speech (Mainka et al. 2015, 13 male singers, MRI, CC0): larynx −8 mm, hypopharynx area +21.9 %, epilarynx

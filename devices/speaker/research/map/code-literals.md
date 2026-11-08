@@ -5,8 +5,9 @@ score, g_tract, g_anatomy, g_tongue, g_vowels, sv_fit, articulate, story_vt, g_c
 m3_row_measure, s3g_soft). Extracted by AST walk (`prototype/code_literals.py`; rerun after any change). Trivial values
 (0-4, 0.5, 10, 100, small integers, epsilons) and array indices skipped.
 
-**Count: 1 201 non-trivial literals** = 516 inside data tables + 189 named module constants + 496 bare numbers inside code.
+**Count: 1 226 non-trivial literals** (re-extracted 2026-11-08) = 516 inside data tables + 205 named module constants + 505 bare numbers inside code.
 `parameters.md` is the register of named constants; this file covers the rest. Every bare literal was read in context.
+The 11-04 audit below covered 1 201; the 25 added since are listed in "Since 2026-11-04" at the end of this file.
 
 ## Summary by class
 | Class | Share (approx.) | Examples | Status |
@@ -55,3 +56,15 @@ HF_FC / HF_MULT (√f law, Stage A) · test melodies (lyrics, judge) · singer T
   (note arch, pressure clip, loop gains) and **geometry conventions** (perimeter slit, posterior gap, closure threshold).
 - One duplicate literal (3.2 cm) can silently diverge from its named twin: literals that restate a named constant
   should reference it.
+
+## Since 2026-11-04 (25 literals, runs R8–R27)
+Read in context; each is a declared or fitted value, none hides a behaviour switch.
+- `phys_tract`: TSUB / A_TRUE (true-closure subglottal-style constants, TRUE switch, off) · tshut 1.1 (closure shut threshold) ·
+  slit resistance 12.0 (two places; SLIT switch, off, R17 worse).
+- `score` KIN_EMA gesture times (EMA source, R24/R25): the per-organ close / open 10–90 % times and the 0.507 divisor
+  (10–90 % → exponential constant).
+- release window: 0.01, 1e-4 and 5.0 (decelerating release, R27: shape floor, rate floor, window = 5 × A1/rate).
+- cluster tolerance 0.005 (CLUSTER, off, R26).
+- `score` SYL_S 0.347 s, FINAL_S 0.69 s (R3 syllable period, final-syllable period) and DEFAULT_MIDI 50 (default note when
+  the lyric gives none).
+Exact lines: `python3 code_literals.py` and diff against the 11-04 snapshot (`lit_base.json` is scratch, not kept).
