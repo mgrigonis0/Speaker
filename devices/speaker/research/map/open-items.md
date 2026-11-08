@@ -1,6 +1,6 @@
 # Open-items register — everything planned, compromised or unverified, with its status now
 
-Synced through: R29 (2026-11-08) — every row below checked against RUNS R1-R28 and the code defaults (`notes/map-audit-2026-11-08.md`).
+Synced through: R29 (2026-11-08) — every row below checked against RUNS R1-R29 and the code defaults (`notes/map-audit-2026-11-08.md`).
 
 Built 2026-11-04 from every Routine 1 audit (11-01, 11-01b, 11-02 Stage B, 11-03, 11-03b, 11-04, 11-04b), the self-audit of
 11-01, Routine 2 (11-04 ×2) and the gap audit. Status: **open** · **fixed** (how) · **moot** (superseded) · **partly**.

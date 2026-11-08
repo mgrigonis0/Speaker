@@ -54,7 +54,7 @@ flowchart LR
 | 1D tract | transmission line, 176.4 kHz, ~47 cells; losses (sqrt(f) to 8 kHz), Borda-Carnot at narrowings **and at the lip / nostril exit (R12, default)** | areas per cell, flows | pressures / flows everywhere; back-pressure on the folds | built; valid < ~5 kHz; slit resistance in every section (R17) built, **off** (made the line much worse) |
 | Closures | every "closed" cell keeps a 0.01 cm² floor (solver needs A > 0) → **leaks 40-140 cm³/s per stop** (M13 / M23: /d/ 92 % of its flow leaves by the lips); release opening per sample at Massey's rate (100 lab / alv, 25 velar cm²/s) and decelerating into the post-release shape (R27, default) | true open area per cell | pressure build-up behind closures (t / d 2.5-3.8 cmH₂O; /b/ 0.61 after R12, lung is 5.7) | **leaks by default.** Seal (M14 contact `SPEAKER_CONTACT`; true areas per sample from 1 ms frames `SPEAKER_TRUE`, R5 bench passes, R6 / R15 line misses) built, **off**: holds, but the line clicks and rings (cause unknown) |
 | Walls | mass-spring-damper per cell (yield) | cell pressure | absorb volume; radiate the voice bar | built; radiation of tract + nose walls (R9, trachea excluded) built, **off**: +5-6 dB in leaking closures |
-| Velum | port area + Dang drum-head membrane; support during stop holds (R10 / R14) | score, pressures | nasal coupling, transvelar voice bar | **default body vents 230 cm³/s through the membrane in /t/ holds (R13)**; support stops it (0.2 cm³/s) but the line got worse while closures leak → **off** |
+| Velum | port area (swing time 35 ms, hand-picked: 0 ↔ 1.09 cm² = ~30 cm²/s) + Dang drum-head membrane; support during stop holds (R10 / R14) | score, pressures | nasal coupling, transvelar voice bar; **the loudest vowel clicks of the moon sit on the port's swings (R29)** | **default body vents 230 cm³/s through the membrane in /t/ holds (R13)**; support stops it (0.2 cm³/s) but the line got worse while closures leak → **off** |
 | Nose | nasal tract + sinuses, radiation | velum | nasal murmur | built; N1 high |
 | Jet noise | statistical source: ρv²(v/c) at obstacles × the published √A factor (normalised at /s/, 0.07 cm²), jet speed from the flow low-passed at 500 Hz (R8, default); gains 0.19 / 0.10 fitted on men's s / f | flow through narrowings | hiss, noise right after releases (only once pressure is held, R14) | stand-in for the tract jets' source level; no place colour; **aspiration at the glottis keeps Story's stand-in** (same law there not done) |
 | Tongue / lips | geometric outline → area function; virtual targets beyond the wall | score | all areas | built; no jaw (R11: targets are in the skull frame, so a jaw changes no area unless it moves on its own clock); no /l/ side channels (/l/ is a 0.1 cm² midline gap); vowels inside the NUS sung ranges except **AH F2 ~1030-1140 vs 1285-1678 Hz** (R23) |
@@ -102,6 +102,8 @@ measured here.
 - **Release shape in the plan ↔ clicks** [M, ear]: the opening grew at Massey's rate for 4-5 ms and then stopped dead (a
   corner); replacing it by a decelerating rise removed the heard clicks (R27). The steepness through VTL's physics did not
   change: it is set by the physics, not by the plan (R27, R20).
+- **Velum swing → clicks** [M, ear]: the port goes 0 ↔ 1.09 cm² in 35 ms; on the moon the four loudest clicks (+23...+31 dB) are inside
+  vowels on those swings; a 100 ms swing removes them (R29b, ear pending). The swing time was never measured.
 - **Voiceless stops** [P: Löfqvist, Ridouane; M: M8]: abduction timing ↔ intraoral pressure ↔ aspiration (VOT).
 - **Nasal → following oral stop** [M]: velum open into the stop vented the pressure (M8, 4.13 s) → VEL_SHUT; with the seal
   the nasal flow + membrane made the 4.13 s spike chain (rs1).
@@ -125,7 +127,7 @@ measured here.
 | Loudness / brightness | breath, fold contact, epilarynx |
 | Voice bar in b / d / g | folds + cavity expansion + wall / velum radiation |
 | **Word clarity** (the aim's first step) | **the plan first** (consonant gesture times, targets, cluster timing: 01, 08), then the physics' cleanliness (closures, release, jets: 09, 10, 11, 06) — R18, R22, R25 |
-| **Clicks at releases** | the release's shape in the plan (R27) + how closures are represented (floor leak / seal, 09) + physics steepness (R27) |
+| **Clicks at releases** | the release's shape in the plan (R27) + how closures are represented (floor leak / seal, 09) + physics steepness (R27) + the velum's swing (10, R29) |
 | Stop burst | seal + pressure (lungs, glottis) + release rate (tongue, jaw, tissue) + front cavity + jet |
 | Aspiration (t, p, k) | glottal abduction + glottal jet noise |
 | Frication (s, sh, f, th) | narrow opening (tongue / lips, teeth) + jet law + colour by place + > 5 kHz acoustics |
@@ -207,7 +209,8 @@ From `notes/plan-review-2026-11-03b.md` (user's guess confirmed), still true:
 11. **Probes used before they were validated** gave at least five wrong readings (2026-11-05..08): the scorecard's phone
     window and vowel reference (R2, R7b), a pressure ratio that hid a 230 cm³/s vent (R10, R13), a mean-flow probe state
     (M22, R12), an outlier threshold that fired on the voice onset (M24, R16), and R17 built on that. → validate on a known
-    case first (CONVENTIONS); a probe's reading never overrides the ear.
+    case first (CONVENTIONS); a probe's reading never overrides the ear. (R29: the gate's click counter missed the moon's clicks that the ear
+    heard — 1 ms frames, 18 dB — and R25 was kept on the plan bench's physics, not ours; `click_probe.py` was validated on singers first.)
 12. **Coupled parts added to the full line one at a time** each made it worse (R6 → R17, five runs, nothing heard) → two
     benches (PLAN §5b): plan changes on the plan bench, physics changes on the physics bench, subsystems judged together.
 13. **The map's overview was not revisited for three days of runs** (found 2026-11-08: the nodes got dated lines, the chain,
