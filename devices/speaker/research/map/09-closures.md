@@ -52,8 +52,6 @@ Synced through: R28 (2026-11-08) — "Our model" checked against `score.py` / `s
   (cause unknown; R16's probe void). The plan's release stopped dead after 4-5 ms (rate → 0 in one frame): **a
   decelerating release (Massey's initial rate, asymptote = the post-release shape) removed the heard clicks** at t-l,
   t-r (R27, default).
-- 2026-11-08 R28: the gate's lyric job gives the same 67 click events / snap 9.62 with `SPEAKER_RELSMOOTH=0` as with it on (the
-  smooth release changes nothing the gate counts; the rise from 26 follows R25's gesture times, 01).
 - 2026-11-05 R5 (bench): closures as true areas moving per sample: stable, pressure behind = lung (5.72 cmH₂O), release −1.7 dB
   re vowel (sealed with the old paths +10.8, fixed volume +3.7, leaking −1.9), silent hold, 10-20 kHz re 2-10 kHz −6.8 dB.
 - 2026-11-05 R6 (singer, `SPEAKER_TRUE=1`): **miss** — edges over p90 9 → 17 / 26, words 0.33 → 0.11, spikes at both releases
@@ -70,6 +68,8 @@ Synced through: R28 (2026-11-08) — "Our model" checked against `score.py` / `s
   voicing stops in every closure (b d g 0.9-1.0 → 0.0). R16's "instability at the /g/ of Give" and the moon line's "+186 dB"
   were scorecard / probe faults (void). R17 (slit term) much worse. Routine 2 stopped C3b: method → the physics bench (the
   tube grown toward the singer one element at a time), **not built**.
+- 2026-11-08 R28: the gate's lyric job gives the same 67 click events / snap 9.62 with `SPEAKER_RELSMOOTH=0` as with it on (the
+  smooth release changes nothing the gate counts; the rise from 26 follows R25's gesture times, 01).
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum

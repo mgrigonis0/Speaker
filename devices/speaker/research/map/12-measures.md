@@ -67,12 +67,12 @@ Synced through: R28 (2026-11-08) — tools, yardstick and "discoveries about mea
 - 2026-11-07 R20: measure the singers first — "are our releases too slow?" (ours 3 × slower in area) → through VTL's physics
   our releases are as steep as the singers' or steeper: no plan change (a change was avoided). R23: the formant probe was
   validated on VTL's own plan first (textbook values) before reading ours.
-- 2026-11-08 R28: the fetch script lacked the VocalSet long tones the gate's LT check reads ("failed to run" in every fresh sandbox);
-  added (male, /a/). Gate checks that rebuild a network from the phrase's mean length can differ by one section from the frames'
-  grid (`r1b_cons_in_context.tf` fixed; `score.build` grid now follows the same mean). numba installs here (0.68.1).
 - 2026-11-08 R27: **release steepness through VTL's physics is set by the physics whatever the plan's release does** (t 29.9 →
   29.9; with the release at movement speed 30.2): not a plan measure — and the probe was not validated for the plan. The clicks
   were found by ear, then traced to a corner in the plan's area (rate → 0 in one frame).
+- 2026-11-08 R28: the fetch script lacked the VocalSet long tones the gate's LT check reads ("failed to run" in every fresh sandbox);
+  added (male, /a/). Gate checks that rebuild a network from the phrase's mean length can differ by one section from the frames'
+  grid (`r1b_cons_in_context.tf` fixed; `score.build` grid now follows the same mean). numba installs here (0.68.1).
 
 ## Open questions
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click).
