@@ -1,6 +1,6 @@
 # 06 Tract acoustics — 1D network, losses, radiation, above 5 kHz
 
-Synced through: R33 (2026-11-08) — "Our model" and discoveries checked against `phys_tract.py` / `phys_glottis.py` defaults.
+Synced through: R36 (2026-11-08) — "Our model" and discoveries checked against `phys_tract.py` / `phys_glottis.py` defaults.
 
 ## Human
 - Plane waves (1D) hold to ~4-5 kHz; above, transverse (3D) modes add resonances / anti-resonances (Freixes 2019; Arnela
@@ -67,6 +67,12 @@ Synced through: R33 (2026-11-08) — "Our model" and discoveries checked against
   ~20 % of the moon's clicks (2.96 → 2.43 /s, `click_probe2.py`): a part, not the main source. Published replacement: Birkholz &
   Häsner 2024 (open PDF, read): at every section junction ΔP = k (ρ/2)(1/A₂² − 1/A₁²) U², k = 1 contracting, 0.29 expanding;
   viscous l R_ref (A_ref / A)^2.9 (R_ref 347 922 Pa s m⁻⁴); 14.9 % error on printed models. Not built.
+
+- 2026-11-08 R36 (engine v2, `prototype/v2.py`): one per-sample lumped line from the papers (Birkholz 2004 network, slit viscosity,
+  kinetic loss wide → narrow only and none at branches, 1e-4 floor, IF72 folds, implicit radiation) gives the uniform tube exactly
+  (477 / 1433 / 2390 Hz with the end correction) and the moon 0.81 clicks /s (old engine 2.96): **the old engine's clicks are mostly its
+  own construction**. The k click left is the displacement flow (Maeda) of 16 cells shutting together with no path out for their
+  air; without it 0.27 /s. Seals now silent: voice bar missing (07).
 
 ## Couplings
 - Every source (04, 11) goes through it; loads the folds (04); front-cavity ring at releases (09); output (sound).

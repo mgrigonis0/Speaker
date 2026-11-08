@@ -1,0 +1,420 @@
+"""R36 (2026-11-08) engine v2: the whole physics layer rebuilt in one consistent per-sample design.
+
+Written from the papers on the map (Birkholz 2004 lumped transmission line; Maeda 1982 moving walls; Ishizaka & Flanagan
+1972 two-mass folds; Flanagan piston radiation; Stevens 1998 / Birkholz 2014 jet law). VocalTractLab (GPL) was read for
+methods only (notes/web-search-2026-11-08.md); no code copied. Reads the plan from score.build (the old engine is untouched).
+
+Network: pressures live in cells (lumped tube sections), volume flows on edges between them. Every time-varying quantity
+(tract areas and length, velum port, rest glottis, pitch factor, lung pressure) moves per sample: monotone cubic through the
+plan's 10 ms frames. Air mass is tracked per cell, so the air pushed by a moving articulator enters continuity (Maeda).
+
+Switches (env, for the cause search of R36 check 3; all on = the design):
+  V2_DISP   1  displacement flow of moving walls in continuity (0 = VTL-like, pressure kept when the volume changes)
+  V2_SLIT   1  slit viscous rule in narrow sections (half-axis >= 0.6 cm), 0 = circular Poiseuille
+  V2_KIN    1  kinetic loss wide -> narrow (none at branches), full loss leaving lips / nostrils; 0 = off
+  V2_FLOOR  1e-4 cm^2 area floor (VTL's); the old engine used 1e-2
+Usage: python3 v2.py tube | vowel | moon [tag]
+"""
+import os, sys, time
+import numpy as np
+import numba as nb
+from scipy.signal import resample_poly, butter, sosfilt
+
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+REN = os.path.join(HERE, '..', 'renders')
+
+RHO = 0.00114; C = 35000.0; MU = 1.86e-4          # cgs (map 06)
+FS = 176400; DT = 1.0 / FS
+WALL_M, WALL_R = 3.0, 1375.0; WALL_K = WALL_M * (2 * np.pi * 30.0) ** 2      # Stage A (map 07)
+SG_M = 0.43; SG_R = SG_M * WALL_R / WALL_M; SG_K = SG_M * (2 * np.pi * 30.0) ** 2
+CMH2O = 980.665
+DISP = os.environ.get('V2_DISP', '1') == '1'
+SLIT = os.environ.get('V2_SLIT', '1') == '1'
+KIN = os.environ.get('V2_KIN', '1') == '1'
+FLOOR = float(os.environ.get('V2_FLOOR', '1e-4'))
+
+# IF72 two-mass constants (Ishizaka & Flanagan 1972), cgs
+M1, M2 = 0.125, 0.025; K1, K2, KC = 80000.0, 8000.0, 25000.0; D1, D2 = 0.25, 0.05; LG = 1.4
+ETA_K, ETA_H = 100.0, 500.0; Z1O, Z2O, Z1C, Z2C = 0.1, 0.6, 1.1, 1.9
+A_ADD, A_ABD = 0.05, 0.40        # rest glottal area adducted / fully abducted (cm^2; declared, IF72 normal 0.05)
+H_ADD = 0.35                     # the plan's addu at full abduction (score.H_ADD)
+
+# edge kinds
+E_TRACT, E_STATIC, E_PORT, E_RAD, E_GLOT, E_SRC = 1, 0, 2, 3, 4, 5
+
+
+def visc(A, l):
+    """viscous resistance of a section (dyn s / cm^5): ellipse with half-axis >= 0.6 cm (slit rule) or circle"""
+    a = np.sqrt(A / np.pi); b = a
+    if SLIT and a < 0.6:
+        a = 0.6; b = A / (np.pi * a)
+    return 2.0 * MU * l * (a * a + b * b) / (np.pi * a ** 3 * b ** 3)
+
+
+def resample(prof, L, dx=0.4):
+    n = max(1, int(round(L / dx)))
+    x = (np.arange(n) + 0.5) / n
+    return np.interp(x, np.linspace(0, 1, len(prof)), prof), L / n
+
+
+class Net:
+    def __init__(self):
+        self.cA, self.cl, self.cwall, self.cper, self.cwm = [], [], [], [], []
+        self.e = []      # (kind, a, b, length/aux, area/aux, kinflag)
+
+    def cells(self, areas, dx, wall=True, per=None, sg=False):
+        i0 = len(self.cA)
+        for k, A in enumerate(areas):
+            self.cA.append(A); self.cl.append(dx); self.cwall.append(1 if wall else 0)
+            self.cper.append(per[k] if per is not None else 2 * np.sqrt(np.pi * A)); self.cwm.append(1 if sg else 0)
+        return list(range(i0, i0 + len(areas)))
+
+    def chain(self, idx, kind=E_STATIC, kin=1):
+        for a, b in zip(idx[:-1], idx[1:]):
+            self.e.append((kind, a, b, 0.0, 0.0, kin))
+
+    def edge(self, kind, a, b, aux1=0.0, aux2=0.0, kin=0):
+        self.e.append((kind, a, b, aux1, aux2, kin)); return len(self.e) - 1
+
+
+def build(ncell, A0, L0, vp_frac=0.55, piri=True):
+    """-> Net and key indices. Tract cells first (dynamic), then the rest (static geometry from the map tables)."""
+    net = Net()
+    t = net.cells(A0, L0 / ncell)                              # tract, glottis -> lips
+    net.chain(t, E_TRACT, 1)
+    tr = net.cells(np.full(45, 2.5), 18.0 / 45, sg=True)        # trachea (uniform, declared)
+    net.chain(tr, E_STATIC, 0)
+    net.edge(E_SRC, -1, tr[0])                                  # lungs -> trachea
+    g = net.edge(E_GLOT, tr[-1], t[0])
+    for l_, a_ in (((1.75, 0.74), (1.75, 0.74)) if piri else ()):   # piriform fossae (Dang & Honda; map 05)
+        p = net.cells(np.full(4, a_), l_ / 4)
+        net.chain(p, E_STATIC, 0)
+        net.edge(E_STATIC, t[min(ncell - 1, int(round(2.0 / (L0 / ncell))))], p[0], 0.0, 0.0, 0)
+    prof = np.array([2.5, 2.8, 2.4, 1.8, 1.6, 1.8, 2.2, 2.4, 2.0, 1.6, 1.4])
+    na, ndx = resample(prof, 11.0)
+    xp = np.linspace(0, 1, len(na)); per = 6.0 + 9.0 * np.sin(np.pi * np.clip((xp - 0.1) / 0.75, 0, 1))
+    nz = net.cells(na, ndx, per=per)                            # nose (map 10)
+    net.chain(nz, E_STATIC, 1)
+    vel = t[int(vp_frac * (ncell - 1))]
+    port = net.edge(E_PORT, vel, nz[0], 0.5, 0.0, 0)
+    for name, pos, a_n, l_n, f, ns in (('max', 0.55, 0.05, 0.5, 450.0, 2), ('fro', 0.75, 0.04, 1.0, 1000.0, 2),
+                                         ('sph', 0.25, 0.06, 0.4, 1500.0, 1)):
+        V = a_n / l_n * (C / (2 * np.pi * f)) ** 2
+        for k in range(ns):
+            cv = net.cells([V], 1.0, wall=False)
+            net.edge(E_STATIC, nz[int(pos * (len(nz) - 1))], cv[0], l_n, a_n, 0)     # neck: own length / area
+    lip = net.edge(E_RAD, t[-1], -1)
+    nos = net.edge(E_RAD, nz[-1], -1)
+    return net, dict(t=t, tr=tr, nz=nz, glot=g, port=port, lip=lip, nos=nos, vel=vel)
+
+
+def arrays(net):
+    cA = np.array(net.cA, float); cl = np.array(net.cl, float)
+    E = np.array([(k, a, b) for k, a, b, *_ in net.e], np.int64)
+    eaux = np.array([(x1, x2, kf) for *_, x1, x2, kf in net.e], float)
+    # static L, R, kinetic coefficients (forward a->b, backward)
+    ne = len(E); eL = np.zeros(ne); eR = np.zeros(ne); kf = np.zeros(ne); kb = np.zeros(ne)
+    for j, (k, a, b) in enumerate(E):
+        if k == E_STATIC:
+            if eaux[j, 0] > 0:     # neck with its own geometry
+                l_n, a_n = eaux[j, 0], eaux[j, 1]
+                eL[j] = RHO * (l_n / a_n + cl[a] / (2 * cA[a]) + cl[b] / (2 * cA[b])); eR[j] = visc(a_n, l_n)
+            else:
+                eL[j] = RHO * (cl[a] / (2 * cA[a]) + cl[b] / (2 * cA[b]))
+                eR[j] = 0.5 * visc(cA[a], cl[a]) + 0.5 * visc(cA[b], cl[b])
+                if eaux[j, 2] > 0 and KIN:
+                    kf[j] = max(0.0, 1 / cA[b] ** 2 - 1 / cA[a] ** 2); kb[j] = max(0.0, 1 / cA[a] ** 2 - 1 / cA[b] ** 2)
+        elif k == E_SRC:
+            eL[j] = RHO * (cl[b] / (2 * cA[b])); eR[j] = 1.0
+    wm = np.array(net.cwm, np.int64)
+    Mw = np.where(wm == 1, SG_M, WALL_M); Bw = np.where(wm == 1, SG_R, WALL_R); Kw = np.where(wm == 1, SG_K, WALL_K)
+    return cA, cl, np.array(net.cwall, np.int64), np.array(net.cper, float), Mw, Bw, Kw, E, eL, eR, kf, kb, eaux
+
+
+def pchip_slopes(Y):
+    """Fritsch-Carlson monotone slopes along axis 0 (per frame), unit frame spacing"""
+    d = np.diff(Y, axis=0); m = np.zeros_like(Y)
+    m[1:-1] = np.where(d[:-1] * d[1:] > 0, 2 * d[:-1] * d[1:] / (d[:-1] + d[1:] + 1e-300), 0.0)
+    m[0] = d[0]; m[-1] = d[-1]
+    return m
+
+
+@nb.njit(cache=True, fastmath=False)
+def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
+        cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit):
+    nc = len(cA); ne = len(E)
+    A = cA.copy(); l = cl.copy(); V = A * l
+    mu = np.zeros(nc); p = np.zeros(nc); wy = np.zeros(nc); wv = np.zeros(nc); uw = np.zeros(nc)
+    u = np.zeros(ne); urad = np.zeros(ne)
+    x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0
+    out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)
+    vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT)
+    for n in range(N):
+        # ---- controls (monotone cubic between frames) ----
+        fr = n / spf; i0 = int(fr);
+        if i0 >= Af.shape[0] - 1:
+            i0 = Af.shape[0] - 2
+        s = fr - i0
+        if s > 1.0:
+            s = 1.0
+        h00 = 2 * s ** 3 - 3 * s ** 2 + 1; h10 = s ** 3 - 2 * s ** 2 + s; h01 = -2 * s ** 3 + 3 * s ** 2; h11 = s ** 3 - s ** 2
+        Ltot = h00 * Lf[i0] + h10 * Lm[i0] + h01 * Lf[i0 + 1] + h11 * Lm[i0 + 1]
+        for c in range(ncell):
+            a = h00 * Af[i0, c] + h10 * Am[i0, c] + h01 * Af[i0 + 1, c] + h11 * Am[i0 + 1, c]
+            if a < floor:
+                a = floor
+            A[c] = a; l[c] = Ltot / ncell
+            Vn = a * l[c]
+            if disp:
+                mu[c] -= RHO * (Vn - V[c])
+            V[c] = Vn
+        vp = h00 * vpf[i0] + h10 * vpm[i0] + h01 * vpf[i0 + 1] + h11 * vpm[i0 + 1]
+        if vp < floor:
+            vp = floor
+        a0 = a0s[n]; Q = qs[n]
+        # ---- folds geometry ----
+        A1 = a0 + 2 * LG * x1; A2 = a0 + 2 * LG * x2
+        Amin = min(A1, A2)
+        # ---- jet noise source: narrowest tract cell beyond the larynx ----
+        kmin = 4; amin = A[4]
+        for c in range(5, ncell):
+            if A[c] < amin:
+                amin = A[c]; kmin = c
+        # ---- edges ----
+        for j in range(ne):
+            k = E[j, 0]; a = E[j, 1]; b = E[j, 2]
+            uo = u[j]
+            if k == 1:     # tract interior
+                Lj = RHO * (l[a] / (2 * A[a]) + l[b] / (2 * A[b]))
+                Rj = 0.0
+                for cc in (a, b):
+                    aa = np.sqrt(A[cc] / np.pi); bb = aa
+                    if slit and aa < 0.6:
+                        aa = 0.6; bb = A[cc] / (np.pi * aa)
+                    Rj += 0.5 * 2.0 * MU * l[cc] * (aa * aa + bb * bb) / (np.pi * aa ** 3 * bb ** 3)
+                rk = 0.0
+                if kin:
+                    if uo > 0:
+                        d = 1 / A[b] ** 2 - 1 / A[a] ** 2
+                    else:
+                        d = 1 / A[a] ** 2 - 1 / A[b] ** 2
+                    if d > 0:
+                        rk = 0.5 * RHO * abs(uo) * d
+                dp = p[a] - p[b]
+                if a == kmin + 1 and uo > 0 and amin < 0.5:
+                    v_ = vj
+                    g_ = 1.0 if amin < 0.3 else (0.5 - amin) / 0.2
+                    dp += g_ * 0.19 * RHO * v_ * v_ * (v_ / C) * np.sqrt(amin / 0.07) * noise[n]
+                u[j] = (uo + DT / Lj * dp) / (1 + DT * (Rj + rk) / Lj)
+            elif k == 0:
+                rk = 0.0
+                if kin:
+                    rk = 0.5 * RHO * abs(uo) * (kf[j] if uo > 0 else kb[j])
+                u[j] = (uo + DT / eL[j] * (p[a] - p[b])) / (1 + DT * (eR[j] + rk) / eL[j])
+            elif k == 2:   # velum port (branch: no kinetic term)
+                lp = eaux[j, 0]
+                Lj = RHO * (lp / vp + l[a] / (2 * A[a]) + l[b] / (2 * A[b]))
+                aa = np.sqrt(vp / np.pi); bb = aa
+                if slit and aa < 0.6:
+                    aa = 0.6; bb = vp / (np.pi * aa)
+                Rj = 2.0 * MU * lp * (aa * aa + bb * bb) / (np.pi * aa ** 3 * bb ** 3)
+                u[j] = (uo + DT / Lj * (p[a] - p[b])) / (1 + DT * Rj / Lj)
+            elif k == 3:   # radiation (piston R-L parallel) with full kinetic loss on leaving
+                Ar = A[a]
+                RR = 128 * RHO * C / (9 * np.pi ** 2 * Ar); LR = 8 * RHO / (3 * np.pi * np.sqrt(np.pi * Ar))
+                Lj = RHO * l[a] / (2 * Ar)
+                rk = 0.5 * RHO * abs(uo) / (Ar * Ar) if kin else 0.0
+                g = DT * RR / LR                  # inductor branch solved implicitly with the flow (stiff when the lips shut)
+                Re_ = RR / (1 + g)
+                u[j] = (uo + DT / Lj * (p[a] + Re_ * urad[j])) / (1 + DT * (Re_ + rk) / Lj)
+                urad[j] = (urad[j] + g * u[j]) / (1 + g)
+            elif k == 4:   # glottis
+                if Amin <= 1e-6:
+                    u[j] = 0.0
+                else:
+                    A1c = max(A1, 1e-4); A2c = max(A2, 1e-4)
+                    Lj = RHO * (D1 / A1c + D2 / A2c + l[a] / (2 * A[a]) + l[b] / (2 * A[b]))
+                    Rj = 12 * MU * LG * LG * (D1 / A1c ** 3 + D2 / A2c ** 3)
+                    rk = 0.5 * RHO * abs(uo) * 1.37 / (Amin * Amin)
+                    Re = RHO * abs(uo) / (MU * LG)
+                    asp = 4e-6 * max(Re * Re - 1200.0 * 1200.0, 0.0) * anoise[n]
+                    u[j] = (uo + DT / Lj * (p[a] - p[b] + asp)) / (1 + DT * (Rj + rk) / Lj)
+            else:          # lungs
+                u[j] = (uo + DT / eL[j] * (pls[n] - p[b])) / (1 + DT * eR[j] / eL[j])
+        # jet speed at the narrowest cell, low-passed at 500 Hz (Birkholz 2014)
+        vj = aj * vj + (1 - aj) * abs(u[kmin]) / amin if kmin < ne else vj
+        # ---- continuity ----
+        net = np.zeros(nc)
+        for j in range(ne):
+            a = E[j, 1]; b = E[j, 2]
+            if a >= 0:
+                net[a] -= u[j]
+            if b >= 0:
+                net[b] += u[j]
+        for c in range(nc):
+            mu[c] += DT * RHO * (net[c] - uw[c])
+            p[c] = C * C * mu[c] / V[c]
+        # ---- walls (per unit area; surface = perimeter x length; tract perimeter of a circle of the current area) ----
+        for c in range(nc):
+            if cwall[c] == 1:
+                per = cper[c] if c >= ncell else 2 * np.sqrt(np.pi * A[c])
+                S = per * l[c]
+                wv[c] = (wv[c] + DT / Mw[c] * (p[c] - Kw[c] * wy[c])) / (1 + DT * Bw[c] / Mw[c])
+                wy[c] += DT * wv[c]
+                uw[c] = S * wv[c]
+        # ---- folds (IF72) ----
+        ug = u[kglot]; Ps = p[E[kglot, 1]]; Pt = p[E[kglot, 2]]
+        if A1 > 0 and A2 > 0:
+            # IF72 pressure drops along the glottis, scaled so that together they equal the actual transglottal drop
+            # (quasi-steady split; keeps the mass pressures between Ps and Pt when the area is tiny)
+            dA = 1.37 * 0.5 * RHO * (ug / A1) ** 2 + 0.5 * 12 * MU * LG * LG * D1 * abs(ug) / A1 ** 3
+            dB = 0.5 * 12 * MU * LG * LG * abs(ug) * (D1 / A1 ** 3 + D2 / A2 ** 3) + 0.5 * RHO * ug * ug * (1 / A2 ** 2 - 1 / A1 ** 2)
+            dC = 0.5 * 12 * MU * LG * LG * D2 * abs(ug) / A2 ** 3
+            tot = dA + dB + dC
+            if tot > 1e-9:
+                sc = (Ps - Pt) / tot
+                P1 = Ps - dA * sc; P2 = P1 - dB * sc
+            else:
+                P1 = Ps; P2 = Ps
+        elif A1 <= 0:
+            P1 = Ps; P2 = Pt
+        else:
+            P1 = Ps; P2 = Ps
+        F1 = P1 * LG * D1; F2 = P2 * LG * D2
+        m1 = M1 / Q; m2 = M2 / Q; k1 = K1 * Q; k2 = K2 * Q; kc = KC * Q
+        z1 = Z1C if A1 <= 0 else Z1O; z2 = Z2C if A2 <= 0 else Z2O
+        r1 = 2 * z1 * np.sqrt(m1 * k1); r2 = 2 * z2 * np.sqrt(m2 * k2)
+        f1 = F1 - r1 * v1 - k1 * x1 * (1 + ETA_K * x1 * x1) - kc * (x1 - x2)
+        f2 = F2 - r2 * v2 - k2 * x2 * (1 + ETA_K * x2 * x2) - kc * (x2 - x1)
+        if A1 < 0:
+            dd = -A1 / (2 * LG); f1 += 3 * k1 * dd * (1 + ETA_H * dd * dd)
+        if A2 < 0:
+            dd = -A2 / (2 * LG); f2 += 3 * k2 * dd * (1 + ETA_H * dd * dd)
+        v1 += DT * f1 / m1; v2 += DT * f2 / m2
+        x1 += DT * v1; x2 += DT * v2
+        out[n] = u[klip] + u[knos]; ug_o[n] = ug; a1_o[n] = Amin
+    return out, ug_o, a1_o
+
+
+def mono_frames(Y):
+    Y = np.asarray(Y, float); return Y, pchip_slopes(Y)
+
+
+def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None):
+    """frames at cps: areas (nf, ncell) glottis->lips, lens (nf), vp (nf), addu (nf), f0 target (nf, Hz), Pl per sample.
+    -> (sound at 44.1 kHz, glottal flow at FS, min glottal area at FS)"""
+    areas = np.maximum(np.asarray(areas, float), FLOOR); nf, ncell = areas.shape
+    spf = FS / cps; N = len(Pl)
+    net, key = build(ncell, areas[0], float(lens[0]))
+    cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux = arrays(net)
+    Af, Am = mono_frames(areas); Lf, Lm = mono_frames(lens); vpf, vpm = mono_frames(np.maximum(vp, FLOOR))
+    t = np.arange(N) / FS; tf = np.arange(nf) / cps
+    ad = np.interp(t, tf, addu); a0s = A_ADD + (1 - ad) / (1 - H_ADD) * (A_ABD - A_ADD)
+    qs = np.interp(t, tf, f0_frames) / F0_Q1
+    rng = np.random.default_rng(23)
+    sos = butter(2, [200, 10000], 'band', fs=FS, output='sos')
+    noise = sosfilt(sos, rng.standard_normal(N)); noise /= noise.std()
+    anoise = sosfilt(butter(2, [300, 3000], 'band', fs=FS, output='sos'), rng.standard_normal(N)); anoise /= anoise.std()
+    o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise,
+                    cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT)
+    y = np.diff(o, prepend=0.0) * FS            # radiated pressure ~ d/dt of the outflow
+    y = resample_poly(y, 1, 4)
+    return y, ug, ag
+
+
+F0_Q1 = float(os.environ.get('V2_F0Q1', '0') or 0) or 136.5     # F0 at Q = 1 (measured R36, held /u/ of "moon", P0 5.7) (calibrated by `python3 v2.py vowel`)
+
+
+def lung(N, P0, onset=0.45, release=0.25):
+    t = np.arange(N) / FS; T = N / FS
+    r = np.clip(t / onset, 0, 1); f = np.clip((T - t) / release, 0, 1)
+    return P0 * CMH2O * np.sin(0.5 * np.pi * r) ** 2 * np.sin(0.5 * np.pi * f) ** 2
+
+
+def save(y, name):
+    import wave, subprocess
+    y = np.asarray(y, float); y = y / (np.max(np.abs(y)) + 1e-12) * 0.89
+    out = os.path.join(REN, name)
+    with wave.open(out + '.wav', 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes((y * 32767).astype('<i2').tobytes())
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', out + '.wav', '-b:a', '160k', out + '.mp3'])
+    return out + '.wav'
+
+
+def f0_of(x, fs, lo=60, hi=400):
+    x = x - x.mean(); r = np.correlate(x, x, 'full')[len(x) - 1:]
+    a, b = int(fs / hi), int(fs / lo); k = a + np.argmax(r[a:b]); return fs / k
+
+
+def check_tube():
+    """check (1): uniform 17.5 cm tube, rigid closed glottis end, impulse flow -> resonances"""
+    import numpy.fft as F
+    global DISP
+    n = 44; L = 17.5
+    net, key = build(n, np.full(n, 3.0), L, piri=False)
+    cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux = arrays(net)
+    cwall[:] = 0
+    N = int(0.3 * FS)
+    Af = np.full((2, n), 3.0); Am = np.zeros((2, n)); Lf = np.full(2, L); Lm = np.zeros(2)
+    vpf = np.full(2, FLOOR); vpm = np.zeros(2)
+    a0s = np.full(N, -1.0)                    # glottis shut (negative rest area)
+    pls = np.zeros(N); pls[0] = 0.0
+    noise = np.zeros(N); anoise = np.zeros(N)
+    # impulse: one-sample lung pulse is blocked by the shut glottis, so excite with a pressure kick in the first tract cell
+    o, ug, ag = run_kick(N, n, Af, Am, Lf, Lm, vpf, vpm, a0s, cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key)
+    H = np.abs(F.rfft(np.diff(o) * np.hanning(len(o) - 1))); f = F.rfftfreq(len(o) - 1, DT)
+    pk = [f[i] for i in range(1, len(H) - 1) if H[i] > H[i - 1] and H[i] > H[i + 1] and 200 < f[i] < 4000 and H[i] > 0.002 * H.max()]
+    return pk
+
+
+def run_kick(N, n, Af, Am, Lf, Lm, vpf, vpm, a0s, cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key):
+    noise = np.zeros(N); noise[0] = 0
+    pls = np.zeros(N); pls[:20] = 0.0
+    # a short flow puff: open the glottis for 10 samples with lung pressure, then shut it for good
+    a0s = a0s.copy(); a0s[:8] = 0.2; pls[:8] = 1000.0
+    qs = np.full(N, 1.0)                       # folds shut after the puff (negative rest area)
+    return run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, noise,
+               cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
+               False, False, FLOOR, False)
+
+
+def plan(line='moon', P0=5.7):
+    import scorecard as SCD, lyrics as LY, score as SC, singer as S
+    text, notes = SCD.LINES[line]
+    art = SC.build(LY.parse(text, notes), S.CPS)
+    nf = len(art['lens']); cps = S.CPS
+    f0 = np.zeros(nf); t = 0.0
+    tn = []
+    for m, d in art['notes']:
+        tn.append((t, 440.0 * 2 ** ((m - 69) / 12))); t += d
+    tt = np.arange(nf) / cps
+    for (t0, f) in tn:
+        f0[tt >= t0] = f
+    areas = np.asarray(art['aopen'], float)
+    return art, areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f0, cps
+
+
+if __name__ == '__main__':
+    what = sys.argv[1]
+    if what == 'tube':
+        print('uniform 17.5 cm tube resonances (expect 500 / 1500 / 2500 / 3500):', [round(x) for x in check_tube()])
+    elif what == 'vowel':
+        art, areas, lens, vp, addu, f0, cps = plan()
+        k = int(1.2 * cps)                    # inside "moon"
+        nf = 60; A = np.repeat(areas[k:k + 1], nf, 0); L = np.full(nf, lens[k]); z = np.zeros(nf); one = np.ones(nf)
+        N = int(nf / cps * FS)
+        F0_Q1 = 130.0
+        y, ug, ag = synth(A, L, z, one, np.full(nf, 130.0), lung(N, 5.7))
+        f = f0_of(y[int(0.3 * 44100):int(0.55 * 44100)], 44100)
+        print('Q=1 F0 %.1f Hz; glottal flow mean %.0f cm3/s, AC %.0f' % (f, ug[N // 2:].mean(), ug[N // 2:].max() - ug[N // 2:].min()))
+        save(y, 'v2_vowel')
+    else:
+        tag = sys.argv[2] if len(sys.argv) > 2 else 'base'
+        art, areas, lens, vp, addu, f0, cps = plan(what)
+        N = int(len(lens) / cps * FS)
+        t0 = time.time()
+        y, ug, ag = synth(areas, lens, vp, addu, f0, lung(N, 5.7))
+        print('rendered %.2f s in %.0f s' % (N / FS, time.time() - t0))
+        np.save(os.path.join(REN, 'v2_%s_%s_ug.npy' % (what, tag)), ug[::4])
+        print('wrote', save(y, 'v2_%s_%s' % (what, tag)))

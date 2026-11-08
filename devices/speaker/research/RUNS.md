@@ -945,3 +945,51 @@ disagree, the code wins.
   (`SPEAKER_VPS`) · DATA none, because no data set changed
 - Commit: same commit
 
+
+## R36 — 2026-11-08 — engine v2: the whole physics layer rebuilt in one go (modelling, new engine beside the old)
+- Iteration / component: I2 / whole body (06 acoustics, 09 closures, 10 velum / nose, 04 folds, 07 walls, 11 turbulence) ·
+  Kind: modelling (new engine, `prototype/v2.py`; the old engine untouched, nothing default changes).
+- Why (user 18:00-18:04): the click on every consonant survived R29-R35b; patching one piece of a tube grown over weeks
+  cannot converge (lesson 12). Build the physics as ONE consistent per-sample design from the sources on the map and see how
+  close it gets; the comparison old vs new on the same plan tells which faults are the old engine's seams.
+- Design (from papers, not code; VTL GPL read for methods only, `notes/web-search-2026-11-08.md`): lumped transmission line
+  (Birkholz 2004 network: pressures in sections, flows at junctions), 176.4 kHz, every quantity per sample (areas, lengths, port,
+  rest glottis linearly interpolated between the plan's 10 ms frames); section mass tracked so the air pushed by a moving wall /
+  articulator is in the continuity equation (Maeda 1982); floor 1e-4 cm²; viscous loss with VTL's slit rule (half-axis ≥ 0.6 cm) in
+  tract and nose; kinetic loss only for flow from wide into narrow, none at branch junctions (velum port, piriform, sinuses);
+  full kinetic loss on leaving the lips / nostrils; yielding walls (Stage A M / R, 30 Hz); piston radiation (Flanagan R-L);
+  nose 11 cm + paired sinuses + piriform fossae (geometry tables from the map); subglottis a uniform 18 cm trachea; folds:
+  Ishizaka-Flanagan two-mass (IF72 constants, pitch by the Q factor; no reflexes); jet noise at the narrowest section and
+  aspiration at the glottis (Stevens 1998 / Birkholz 2014 forms, declared gains). Plan: the default `score.build` output.
+- Checks, in order, each on a known case first (prediction before):
+  (1) uniform 17.5 cm tube, glottis closed, impulse: F1-F3 within 3 % of 500 / 1500 / 2500 Hz (c / 4L odd multiples).
+  (2) held /a/ from the plan's vowel: F1 / F2 within the NUS IQR as the old engine (R23), voicing stable, F0 within 30 cents of
+      the note after one Q calibration.
+  (3) moon line: `click_probe2.py` ≤ 1.0 /s (old 2.96; our plan through VTL 0.54; singers 0.00); consonant cuts: the k of "cold"
+      not below −45 dB re vowels (old −73).
+  (4) ear vs `sc_i2end_moon`.
+  If (3) misses: the engine's own switches (displacement flow, slit, kinetic, floor) are turned off one at a time on the same
+  render to name the cause.
+- Command: `python3 v2.py tube | vowel | moon <tag>` (`V2_*` switches); `click_probe2.py`; 5 ms level dips (0.1-5 kHz).
+- Result (after): built in one pass (`prototype/v2.py`, ~400 lines, numba; moon 3.7 s renders in ~10 s, the old engine ~2 min).
+  Two numerical faults fixed on the way, both stiffness at near-zero areas: the IF72 mass pressures (u / A³ terms explode as the
+  glottis shuts → the drops are now scaled to the actual transglottal drop) and the lip radiation's inductor branch (explicit was
+  unstable once the lips shut → implicit with the flow).
+  (1) uniform tube: 477 / 1433 / 2390 / 3353 Hz = c / 4L with the piston end correction (0.85 r): 477 / 1432 / 2387 / 3342 —
+      **pass** (the 500 / 1500 / 2500 in the prediction forgot the end correction).
+  (2) held vowel of "moon" (1.2 s): F1 / F2 614 / 1103 Hz (old engine at the same frame 674 / 1028), voicing stable, Q = 1 gives
+      136.5 Hz; in the line F0 is −60...+61 cents off the note (no pitch reflexes in v2) — **pass for the vowel, pitch loose**.
+  (3) moon `click_probe2.py`: **all switches on 0.81 /s (3 clicks: g 0.27 +10, k of "cold" 2.32 +26, 2.39 +13); old 2.96; our
+      plan through VTL 0.54** — prediction ≤ 1.0: met. Cause search on the k: displacement flow off (`V2_DISP=0`) **0.27 /s, the k
+      clicks gone** (one left: g onset 0.27 +15); kinetic off 1.07 (k +51 dB: the kinetic loss damps the closure); slit off 0.54;
+      floor 1e-2 0.54. Reading: the k click is air pushed by the closing tongue body into cells that shut together (16 cells reach
+      the floor at once; their mass cannot leave), i.e. Maeda's term with no path for the squeezed air — VTL omits the term.
+      Candidate render `v2_moon_cand` = `V2_DISP=0`, Q calibrated in the line (`V2_F0Q1=147`): 0.27 /s, F0 −60...+61 cents.
+      **Cuts:** with real seals the closures are much deeper than the singers' (g −94 dB, n-d-dh −55, k −77; old −25 / −25 / −73;
+      singers −18...−27): voicing stops in a sealed stop (Ohala: 5-10 ms without cavity expansion) and v2 has no voice bar (wall
+      radiation, cavity expansion) — prediction k ≥ −45: **missed**. The cuts are the next piece, not the clicks.
+  (4) ear: `v2_moon_cand.mp3` sent (vs `sc_i2end_moon`).
+- Map: overview BODY-MAP §6 (stamp R36) · nodes 06 (engine v2: one consistent design clicks 4-10 × less than the old engine; the
+  displacement-flow / shut-cell finding) · parameters none, because v2's constants live in `v2.py` beside the old engine (the register
+  covers the shipping engine; v2 is not shipping yet) · DATA none, because no data set changed
+- Commit: same commit
