@@ -59,12 +59,13 @@ HF_FC / HF_MULT (√f law, Stage A) · test melodies (lyrics, judge) · singer T
 
 ## Since 2026-11-04 (25 literals, runs R8–R27)
 Read in context; each is a declared or fitted value, none hides a behaviour switch.
-- `phys_tract`: TSUB / A_TRUE (true-closure subglottal-style constants, TRUE switch, off) · tshut 1.1 (closure shut threshold) ·
-  slit resistance 12.0 (two places; SLIT switch, off, R17 worse).
+- `singer` / `phys_tract` (TRUE switch, off): TSUB 10 (frames per chunk) and A_TRUE 1e-4 cm² (true-area floor) · tshut 1.1
+  (contact threshold = 1.1 × A_TRUE) · slit resistance 12.0 (two places; SLIT switch, off, R17 worse).
 - `score` KIN_EMA gesture times (EMA source, R24/R25): the per-organ close / open 10–90 % times and the 0.507 divisor
   (10–90 % → exponential constant).
 - release window: 0.01, 1e-4 and 5.0 (decelerating release, R27: shape floor, rate floor, window = 5 × A1/rate).
 - cluster tolerance 0.005 (CLUSTER, off, R26).
-- `score` SYL_S 0.347 s, FINAL_S 0.69 s (R3 syllable period, final-syllable period) and DEFAULT_MIDI 50 (default note when
+- `lyrics` SYL_S 0.347 s, FINAL_S 0.69 s (R3 syllable period, final-syllable period) and DEFAULT_MIDI 50 (default note when
   the lyric gives none).
-Exact lines: `python3 code_literals.py` and diff against the 11-04 snapshot (`lit_base.json` is scratch, not kept).
+Exact lines: rerun `python3 prototype/code_literals.py` (the 11-04 list was not saved as a file, so the 25 were found by
+diffing against the 11-04 snapshot of the code).

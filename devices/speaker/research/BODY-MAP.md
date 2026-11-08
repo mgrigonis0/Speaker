@@ -11,7 +11,7 @@ stamped older than that run. **A run is not closed until its `Map:` line in
 
 **Rule (user, 2026-11-04 20:45 / 20:53):** "always keep a mental note of how the whole process works" … "every time something
 new gets added or you make a discovery when building something, the map gets populated". This file is the overview; the
-**knowledge lives in the node files `map/01..12`** (human physiology with sources, the data we hold, our model, a dated
+**knowledge lives in the node files `map/01..13`** (human physiology with sources, the data we hold, our model, a dated
 discovery log, couplings, open questions); how to add: `map/README.md`.
 Every proposal names where it sits on this map and which couplings it touches; every result updates the map (status,
 couplings found). Routine 1 and 2 check it. If the map and the code disagree, the code is measured and the map fixed.
