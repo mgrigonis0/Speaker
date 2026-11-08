@@ -1,6 +1,6 @@
 # 13 Listening log — what the user heard (the first measure)
 
-Synced through: R29 (2026-11-08) — listening notes through R27 (11-08 01:29) are in; no entry missing since the audit.
+Synced through: R30 (2026-11-08) — listening notes through R27 (11-08 01:29) are in; no entry missing since the audit.
 
 The user's ear is the test the whole body is judged by (CONVENTIONS: judge the whole by ear and spectrogram). Every
 listening note goes here, dated, with the render, the verdict in the user's words, and what it changed. Newest last.
@@ -33,10 +33,11 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-08 01:14 | plan bench R26 (`vtlplan_*_ema` vs `_cl`) | "t on gently and str on stream has those click and artifacts still. also, the new files didnt become more understandable" | R26 off |
 | 2026-11-08 01:29 | plan bench R27 (`vtlplan_row_ema` vs `_rs`) | clicks "mostly gone now" | R27 kept: smooth release default |
 | 2026-11-08 12:10 | iteration-end moon through our physics (`sc_i2end_moon`) | "the moon has many artifacts on consonants" | R29: confirmed by a validated click probe (26 clicks vs singers 0.2-0.4 /s); the loudest four are velum swings (R29b) |
+| 2026-11-08 12:30 | `sc_i2vpt_moon` vs `sc_i2end_moon` | "the sound sounds very nasal. i2vpt clearly has less prominent clicks" | the slow swing buys fewer clicks and costs nasal time (open vowel time 0.49 → 0.83 s): R30 centred swing `SPEAKER_VPC` |
 
 ## Pending
 - Iteration-end render i2end (R28, `sc_i2end_*`): moon heard (12:10, artifacts); row and sells not commented on yet.
-- `sc_i2vpt_moon` (R29b: velum swing 0.10 s) vs `sc_i2end_moon` — sent 12:40, not heard: do the clicks in the vowels after "me", "moon", "and" go, do the nasals smear?
+- `sc_i2vpc_moon` (R30: 0.10 s swing centred on the old midpoint, `SPEAKER_VPT=0.10 SPEAKER_VPC=1`) — sent 13:10, not heard: still nasal? the two strong clicks left (0.81 s, 1.53 s)? (`sc_i2vpt_moon` heard 12:30: fewer clicks, very nasal.)
 - No render has been heard with the seal (M14) — its numbers failed before listening.
 - Word judge (machine) last run 2026-11-04 (K0.1 / M16, `../notes/m16-k01-vtl-edges-2026-11-04.md`): singers 1.00, ours 0.33,
   VocalTractLab 0.22 (2026-11-03: ours 0). Stage K target K-a: ≥ 0.8 × the singers.

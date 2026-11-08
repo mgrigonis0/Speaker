@@ -11,7 +11,7 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
 2. Read `CONVENTIONS.md`, this file, `research/PLAN.md` (§5b = how every change is checked), the newest entries of
-   `research/RUNS.md` (R18-R29); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
+   `research/RUNS.md` (R18-R30); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
    notes are valid.
 3. The container is wiped between chats: re-fetch data (`research/DATA.md`; `tools/fetch_phase_data.sh` minus Mainka / Dresden
    is enough for scorecard and gate, ~10 min; `pip install numba` works); rebuild VocalTractLab
@@ -65,10 +65,11 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 
 ## Next step
 **Heard (12:10): the i2end moon has "many artifacts on consonants"** — true on our body (R25-R27 were heard only through VTL).
-R29: `click_probe.py` (validated: singers 0.2-0.4 clicks/s, ours 7/s) finds 26 clicks in the moon (17 with the slow gestures;
-R25 adds ~9); the loudest four are **velum swings** (port 0 ↔ 1.09 cm² in 35 ms). R29b: `SPEAKER_VPT=0.10` removes them (clicks
-near a port crossing 12 → 2) but the total is 22, the rest on oral closures / releases (k, d, dh, l). `renders/sc_i2vpt_moon.mp3`
-vs `sc_i2end_moon.mp3` is **waiting for the ear** (do the vowel clicks go; do the nasals smear?). Then: keep / change `VPT`
-(default is still 0.035 s, nothing changed in the default body), and the remaining clicks are the **physics bench** (VTL's "ada"
-plan into our tube, one element at a time, PLAN §5b) — R25's faster gestures only add ~9 of them; or (a) the plan bench moon
-line (AH F2, then the dh of "and the"). `click_probe.py` is not yet in the scorecard / gate: add it first so the next change has a number.
+**Heard (12:30): `sc_i2vpt_moon` has clearly fewer clicks but "sounds very nasal"** (R30: the 0.10 s swing keeps the port open
+0.83 s of the moon's vowels against 0.49 s). R29: `click_probe.py` (singers 0.2-0.4 clicks/s, ours 7/s) finds 26 clicks in the
+moon (R25 adds ~9); the loudest four are **velum swings**. R30: `SPEAKER_VPT=0.10 SPEAKER_VPC=1` (swing centred on the old
+midpoint) keeps the mean port area (0.162 vs 0.160 cm²), crossing-aligned clicks 12 → 3, total 23, but two strong clicks stay
+(0.81 s +20, 1.53 s +26 dB); `renders/sc_i2vpc_moon.mp3` is **waiting for the ear** (still nasal? the two clicks?). Default body
+unchanged (`VPT` 0.035 s, `VPC` 0). Then: keep / change; the remaining clicks on oral closures / releases (k, d, dh, l) are the
+**physics bench** (VTL's "ada" plan into our tube, one element at a time, PLAN §5b); lead not looked into: the moon's vowels are
+15-20 dB darker above 1.2 kHz than the NUS men's; `click_probe.py` is not yet in the scorecard / gate: add it first.

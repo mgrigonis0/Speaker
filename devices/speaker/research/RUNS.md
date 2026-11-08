@@ -718,3 +718,40 @@ disagree, the code wins.
   heard by the user; i2vpt awaiting the ear) · parameters (`SPEAKER_VPT` new, default unchanged), open-items (clicks row,
   velum time unmeasured) · DATA none, because no new data
 - Commit: same commit
+
+## R30 — 2026-11-08 — nasal sound with the slow velum swing (centred swing, switch SPEAKER_VPC)
+- Iteration / component: I2 / C2 (velum timing, 10) · Kind: modelling (one change, switch) · Follows R29b.
+- Trigger: the user heard `sc_i2vpt_moon` vs `sc_i2end_moon` (12:30): "the sound sounds very nasal"; i2vpt "clearly has less
+  prominent clicks".
+- Finding before the run (score only): R29b kept the swing's far end at the old instants, so a 0.10 s swing starts 65 ms
+  earlier and ends 65 ms later. Moon: time with the port > 0.1 cm² inside the vowels (outside consonant holds) 0.49 s at
+  the default → 0.83 s at VPT 0.10 (whole line 27 % → 37 %); "moon and" (1.31-2.0 s) is open almost throughout.
+- Design: new `SPEAKER_VPC` (default 0 = R29b's placement, nothing changes). `VPC=1`: the swing is centred on the instant the
+  old 35 ms swing had its midpoint (opening: t_on − VP_LEAD − CV_TRANS/2; closing: t_off + VP_LEAD + CV_TRANS/2), so the
+  port's area-time around each nasal is the same as at the default and only the edges are slower.
+- Prediction (before): moon, `SPEAKER_VPT=0.10 SPEAKER_VPC=1`: vowel time with the port > 0.1 cm² ≤ 0.55 s (default 0.49);
+  clicks within 25 ms of a velum crossing ≤ 4 (default 12); the strong four (0.78, 1.478, 1.56, 1.84) gone or < +15 dB;
+  total clicks ≤ 24. Whisper not lower than 0.125. Course change if: the strong four come back → the click needs the
+  early start (then a shorter swing, 0.06-0.07 s, centred); if the ear still hears nasal → the nasality is not this timing
+  (look at the nasal levels and the vowel colour: the vowels of this line are 15-20 dB darker above 1.2 kHz than the NUS
+  men's, measured 12:50, not yet understood).
+- Command: `SPEAKER_VPT=0.10 SPEAKER_VPC=1 python3 scorecard.py i2vpc moon`, `python3 click_probe.py ../renders/sc_i2vpc_moon.wav --th 12`.
+- Result (after): **placement fixed on paper, the strong clicks only half gone.** `VPT=0.10 VPC=1`: mean port area inside the
+  vowels 0.162 cm² (default 0.160, R29b 0.253: the area-time is the default's, met); vowel time with the port > 0.1 cm² 0.63 s
+  (default 0.49, R29b 0.83; predicted ≤ 0.55: **missed**, the slow swing's edges hold 0.1-0.5 cm² for longer); clicks within 25 ms
+  of a port crossing **3** (default 12, R29b 2; predicted ≤ 4: met); total **23** (default 26, R29b 22; predicted ≤ 24: met);
+  the strong four: 1.48 / 1.56 / 1.84 gone, **0.81 s (+20 dB, was 0.78 +30) and 1.53 s (+26 dB) remain** (predicted gone or
+  < +15 dB: **missed**) — the clicks follow the swing's middle, which now lands 20-30 ms later on a different vowel instant;
+  Whisper 0.00 (looped "LALALA…", the known ranker fault on this line, 0.125 at i2end: not a word read); edges over p90 3
+  (i2end 4); worst cents 11.6 (12.5); phones inside the IQR 28 / 72 (30 at i2end, 26 at R29b); 64 s/s. Default body unchanged
+  (vp bit-identical with `VPC` unset). Not heard yet (`sc_i2vpc_moon` sent 13:10).
+  Side measurement (12:50, not a run of its own): the vowels of this line, in the F1-region / F2-F3-region level difference
+  (450-1200 vs 1200-3500 Hz), sit at 20-27 dB for ah / uu / ow / aa where the NUS men's sung vowels sit at 5-9 dB (nasal-adjacent
+  and other alike: singers' nasal-adjacent vowels are not darker than their others), and the port-open vowels of the line
+  (vp > 0.5) read 22 dB against 13-14 dB for its port-shut ones. Crude band measure, not vowel-matched to the same words, so
+  only a lead: the line's vowels are darker than the singers' whether the port is open or not.
+- Map: overview BODY-MAP §2 / §9 (stamp R30; the velum row: swing placement) · nodes 10 (`SPEAKER_VPC`, the slow swing's extra
+  nasal time, R30), 13 (the listening row of the user's verdict on i2vpt; i2vpc not heard) · parameters (`SPEAKER_VPC` new, default unchanged),
+  open-items (velum time row names VPC; vowel darkness lead) · DATA none, because no new data
+- Commit: same commit
+

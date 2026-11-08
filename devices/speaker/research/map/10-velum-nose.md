@@ -1,6 +1,6 @@
 # 10 Velum and nose
 
-Synced through: R29 (2026-11-08) — "Our model" and "Open questions" checked against `singer.VEL_SUP` / `VEL_MEM` (R10, R13, R14).
+Synced through: R30 (2026-11-08) — "Our model" and "Open questions" checked against `singer.VEL_SUP` / `VEL_MEM` (R10, R13, R14).
 
 ## Human
 - Velopharyngeal port opens for nasals; many classical singers open it slightly on [a] (Sundberg 2007).
@@ -16,7 +16,7 @@ Synced through: R29 (2026-11-08) — "Our model" and "Open questions" checked ag
 | Nasal murmur of singers (NUS) | m −3.9 dB, n −4.5, ng −3.5 re vowel; centroid ~460-506 Hz | M4 | verified |
 
 ## Our model
-- Port area from the score (nasals; shut at oral stops `SPEAKER_VELSHUT`; **swing time `SPEAKER_VPT`, default = `CV_TRANS` 0.035 s: the whole 1.09 cm² in 35 ms, ~30 cm²/s, hand-picked, never measured**); membrane (`SPEAKER_VEL`, on): one mass on
+- Port area from the score (nasals; shut at oral stops `SPEAKER_VELSHUT`; **swing time `SPEAKER_VPT`, default = `CV_TRANS` 0.035 s (`SPEAKER_VPC=1` centres a slower swing on the old midpoint, R30): the whole 1.09 cm² in 35 ms, ~30 cm²/s, hand-picked, never measured**); membrane (`SPEAKER_VEL`, on): one mass on
   2 springs / dampers between the velum cell and the nose; nose + paired sinuses; nostril radiation.
 - **Static support during oral stop holds** (`SPEAKER_VELSUP=1`, R10 / R14, **off**): in chunks inside a stop hold (the score's
   [t_on, t_off], port closed) the membrane's displacement toward the nose is held at 0 (contact, inelastic; toward the
@@ -44,7 +44,12 @@ Synced through: R29 (2026-11-08) — "Our model" and "Open questions" checked ag
 - 2026-11-08 R29 / R29b (moon through our physics): the loudest clicks (+23...+31 dB, at 0.78, 1.48, 1.56, 1.84 s) sit inside
   vowels on a velum swing (shut at 0.78 / 1.47 / 1.82, open at 1.57); 12 of 26 clicks within 25 ms of a port crossing (chance
   17 %). With a 100 ms swing (`SPEAKER_VPT=0.10`) the crossing-aligned clicks fall 12 → 2 and the loudest four are gone; the
-  total only 26 → 22. Ear: `sc_i2vpt_moon` not heard yet.
+  total only 26 → 22. Ear (R30, 12:30): `sc_i2vpt_moon` "sounds very nasal", clicks "clearly less prominent".
+- 2026-11-08 R30: the nasal sound has a cause on paper: R29b's slow swing starts the opening 65 ms earlier and ends the closing 65 ms
+  later, so the port is open in the moon's vowels for 0.83 s against the default's 0.49 s ("moon and" open 1.3-2.0 s). New
+  `SPEAKER_VPC=1` (with `VPT=0.10`) centres the swing on the old one's midpoint: same mean port area in the vowels (0.162 vs
+  0.160 cm²), crossing-aligned clicks 12 → 3, total 26 → 23, but two strong clicks stay (0.81 s +20, 1.53 s +26 dB) and the
+  vowel time above 0.1 cm² is 0.63 s. Ear pending (`sc_i2vpc_moon`).
 
 ## Couplings
 - Reads 09 (oral pressure), 01 (port plan); drives the nose (sound), voice bar (07), pitch (nasal coupling changed note
@@ -52,7 +57,9 @@ Synced through: R29 (2026-11-08) — "Our model" and "Open questions" checked ag
 
 ## Open questions
 - **The velum's own swing time** (`VPT` / `CV_TRANS` 0.035 s hand-picked; 0.10 s is an assumption): not measured — rtMRI (D3, USC 75) has the
-  velum in its VCV items; sung nasals not read. Whether the ear prefers 0.10 s (R29b, pending).
+  velum in its VCV items; sung nasals not read. The ear on 0.10 s (R30): fewer clicks but "very nasal" (the swing's extra open time);
+  centred version `SPEAKER_VPC=1` pending the ear. Also: the moon's vowels read 15-20 dB darker above 1.2 kHz than the NUS men's (R30 lead,
+  vowel colour, not velum).
 - Two asymmetric nasal passages (planned in the architecture, not built: one passage + paired sinuses).
 - Static support (contact with the pharyngeal wall, levator tension): built as one-sided contact (R10 / R14); no measured
   bound on how far a real velum moves under closure pressure (M17 invalid, M18 no bound) — the physics only says a free membrane
