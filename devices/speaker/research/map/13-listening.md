@@ -1,6 +1,6 @@
 # 13 Listening log — what the user heard (the first measure)
 
-Synced through: R35b (2026-11-08) — listening notes through 17:48 (11-08) are in.
+Synced through: R35b (2026-11-08) — listening notes through 17:51 (11-08) are in.
 
 The user's ear is the test the whole body is judged by (CONVENTIONS: judge the whole by ear and spectrogram). Every
 listening note goes here, dated, with the render, the verdict in the user's words, and what it changed. Newest last.
@@ -36,9 +36,10 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-08 12:30 | `sc_i2vpt_moon` vs `sc_i2end_moon` | "the sound sounds very nasal. i2vpt clearly has less prominent clicks" | the slow swing buys fewer clicks and costs nasal time (open vowel time 0.49 → 0.83 s): R30 centred swing `SPEAKER_VPC` |
 | 2026-11-08 12:49 | `sc_i2vpc_moon` | "two remainign clicks? thers a click on every consonant" | my "two remaining" was the velum clicks only; R31: the same plan through VTL physics has a fifth of the clicks → the consonant clicks are our physics; the probe misses some the ear hears |
 | 2026-11-08 17:48 | `r32_vpms_moon` (R35b: `SPEAKER_VPM=1 SPEAKER_VPS=1`; the i2end comparison file was not sent) | "not only the artifacts didnt go away, but the vowels are cutting on consonants" | measured against `r32_base_moon` (= default body): level envelope (0.1-5 kHz, 5 ms) within 2 dB at every consonant, the same dips (g 0.31 s −25 dB; n-d-dh 2.00-2.11 s −25 dB; k of "cold" 2.33-2.49 s −73 dB, near digital silence; final t), edges over the singers' p90 4 → 3 → the cuts are in the default body too, not made by VPM / VPS; `m16_edges` does not see them (only 3-4 of 28 boundaries flagged) = a measure blind to what the ear hears. VPM / VPS stay off; `sc_i2end_moon` sent for the side-by-side |
+| 2026-11-08 17:51 | `sc_i2end_moon` (after `r32_vpms_moon`) | "yeah, massive clicks and, doesnt cut the vowels so much, but still a bit" | both have cuts, `r32_vpms_moon` more. Measured (12 bands 150 Hz-5 kHz, 5 ms): overall spectral change the same (median 0.86 vs 0.83 dB / 5 ms), but VPM + VPS sharpen the switch at the two nasal-oral-stop joins, n→d of "and the" 2.00 s (flux 8.2 → 10.9) and d→n of "cold night" 2.69 s (3.8 → 6.8): with the measured swing the port is still wide at the nasal's end and `VEL_SHUT` cuts it with the stop's own closing gesture. Velum at its two-patch limit: no third velum change; VPM / VPS stay off |
 
 ## Pending
-- `r32_vpms_moon` vs `sc_i2end_moon` side by side (17:48: heard vpms alone — clicks stay, vowels cut at consonants).
+- `r32_vpms_moon` vs `sc_i2end_moon`: heard 17:51 (i2end massive clicks, fewer cuts; vpms more cuts). Open: are vpms's clicks fewer / softer?
 - Iteration-end render i2end (R28, `sc_i2end_*`): moon heard (12:10, artifacts); row and sells not commented on yet.
 - `sc_i2vpc_moon` (R30: 0.10 s swing centred on the old midpoint, `SPEAKER_VPT=0.10 SPEAKER_VPC=1`) — heard 12:49: a click on every consonant (nasality not commented on yet) (`sc_i2vpt_moon` heard 12:30: fewer clicks, very nasal.)
 - No render has been heard with the seal (M14) — its numbers failed before listening.
