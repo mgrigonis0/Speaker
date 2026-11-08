@@ -1,6 +1,6 @@
 # 01 Control — score, timing, gestures
 
-Synced through: R29 (2026-11-08) — "Our model" and "Open questions" checked against the code defaults on `stage-b`.
+Synced through: R35b (2026-11-08) — "Our model" and "Open questions" checked against the code defaults on `stage-b`.
 
 ## Human
 - Consonants hardly stretch with the note; the note's extra time goes to the vowel (NUS, GTSinger).
@@ -82,6 +82,8 @@ Synced through: R29 (2026-11-08) — "Our model" and "Open questions" checked ag
   first time through ours. With a validated click probe the moon has 26 clicks (singers 0.2-0.4 /s); with the slow gestures 17 —
   so the base level was there before R25 and R25's fast gestures add ~9 (around k of "cold", l, 1.26 s). The loudest four are
   velum swings (10, R29b), not consonant gestures.
+- 2026-11-08 R34: velum timing measured (M27, 10): swing 10-90 % 0.07 s, opening complete at the nasal onset, closing starting at its
+  offset — replaces hand-picked `CV_TRANS` / `VP_LEAD` for the velum when `SPEAKER_VPM=1` (R35; default unchanged until the ear).
 
 ## Couplings
 - Drives 08 (articulator targets), 10 (velum), 04 (abduction, CT plan), 03 (breath plan).

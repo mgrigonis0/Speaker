@@ -65,6 +65,10 @@ VP_LEAD = AR.VP_LEAD
 VP_TRANS = float(os.environ.get('SPEAKER_VPT', CV_TRANS))
 # SPEAKER_VPC=1 (R30): centre the swing on the old CV_TRANS swing's midpoint (same port area-time, slower edges); 0 = R29b placement
 VP_CENTRE = os.environ.get('SPEAKER_VPC', '0') == '1'
+# SPEAKER_VPM=1 (R35): velum swing from MOCHA msak0 EMA (M27 / R34, kind meas, one man, read speech): 10-90 % 0.07 s
+# (min-jerk 0.07 / 0.507 s); opening's 90 % at the nasal closure, closing's 10 % at its release
+VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
+VP_M_T = 0.07 / 0.507
 # holds (s): NUS-48E men medians (stops / fricatives / nasals / h), VocalSet row acoustics (r), NUS labels (w, y, l)
 HOLD = {'stop_vl': 0.117, 'stop_vd': 0.078, 'fric_vl': 0.131, 'S': 0.177, 'fric_vd': 0.062, 'nasal': 0.090,
         'nasal_coda': 0.109, 'h': 0.083, 'r': 0.0, 'l': 0.104, 'w': 0.128, 'y': 0.162}
@@ -298,8 +302,12 @@ def build(sylls, cps, n_grid=None, P0=5.7):
         if k == 'nasal':
             anp = SV.CONS[PH[ph]][7]
             _sh = 0.5 * (VP_TRANS - CV_TRANS) if VP_CENTRE else 0.0    # R30: shift the slow swing so its midpoint stays where the old one's was
-            pr = _mj(tt, t_on - VP_LEAD - VP_TRANS + _sh, t_on - VP_LEAD + _sh)
-            pf = 1 - _mj(tt, t_off + VP_LEAD - _sh, t_off + VP_LEAD + VP_TRANS - _sh) if t_off < final else np.ones_like(tt)
+            if VP_MEAS:      # R35: 90 % point of the opening at t_on, 10 % point of the closing at t_off (min-jerk 10 % at tau 0.247)
+                pr = _mj(tt, t_on - 0.753 * VP_M_T, t_on + 0.247 * VP_M_T)
+                pf = 1 - _mj(tt, t_off - 0.247 * VP_M_T, t_off + 0.753 * VP_M_T) if t_off < final else np.ones_like(tt)
+            else:
+                pr = _mj(tt, t_on - VP_LEAD - VP_TRANS + _sh, t_on - VP_LEAD + _sh)
+                pf = 1 - _mj(tt, t_off + VP_LEAD - _sh, t_off + VP_LEAD + VP_TRANS - _sh) if t_off < final else np.ones_like(tt)
             vp = np.maximum(vp, anp * np.minimum(pr, pf)); nas.append((t_on, t_off, anp * np.minimum(pr, pf)))
         if k == 'stop':
             stops.append((ph, t_on, t_off, env.copy(), rise))

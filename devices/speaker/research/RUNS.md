@@ -865,3 +865,83 @@ disagree, the code wins.
   (`SPEAKER_KINLOSS` measurement switch) · DATA none, because no data set changed
 - Commit: same commit
 
+## R34 — 2026-11-08 — how fast and when a real velum moves around nasals (measurement, MOCHA EMA velum coil)
+- Iteration / component: I2 / C2 (velum timing, 10; control 01) · Kind: measurement (data) · Follows R33 (velum click = the
+  port gating a sounding branch; our swing time is hand-picked).
+- Data: D9 MOCHA-TIMIT msak0 v1.1 (user re-upload 17:29; one man, 460 read sentences, EMA 500 Hz, velum coil v, phone labels;
+  non-commercial: statistics only). maps0 (uploaded 17:25) has no velum coil and no labels (README): not used.
+- Ours now (`score.py`, `articulate.py`): the port swings 0 ↔ 1.09 cm² by minimum jerk over `CV_TRANS` 0.035 s (10-90 %
+  ≈ 18 ms), ending `VP_LEAD` 0.04 s before the nasal's oral closure (10 % point ≈ 67 ms before, 90 % ≈ 48 ms before), and
+  mirrored after the release. Both numbers hand-picked.
+- Method (`prototype/m27_mocha_velum.py`): for every nasal (m n ng) with a vowel before and / or after: lowering = previous
+  vowel's midpoint → the velum coil's lowest point inside the nasal; raising = that point → next vowel's midpoint; movement
+  ≥ 1 mm; 10-90 % time (`m19.rise`), and the times of the 10 % / 90 % points against the nasal's label onset / offset.
+  Known-case checks before reading: (a) the same code path reproduces M26's lip / tip / dorsum closing times; (b) the coil
+  is lower inside nasals than in the vowel midpoints around them in ≥ 90 % of tokens (sign and channel right).
+- Caveat stated before: the coil gives the velum's movement, not the port area — the port opens only after the velum has
+  dropped some way off the pharyngeal wall, so port opening is shorter and later than the coil's 10-90 % (to be mapped, not
+  assumed).
+- Prediction (before): velum 10-90 % lowering and raising medians 80-160 ms each (5-9 × our 18 ms); lowering's 10 % point
+  50-150 ms before the nasal onset (anticipatory, into the vowel); raising's 90 % point 50-150 ms after the nasal offset.
+- Result (after): check (a) passed — closing 10-90 % lips 0.04 / tip 0.05 / dorsum 0.04 s (M26 exactly). Check (b) **failed as
+  designed** (coil lower in the nasal than at the neighbouring vowel midpoint in 83 % of 1643, required ≥ 90 %): the vowels next to
+  nasals are already nasalised, so their midpoints sit partway down (movements read short, 0.05 s). Method changed after the failed
+  check (stated here, not hidden): reference = the coil's own high point near the nasal → (b2) 96.5 % of 2640 (passes); but its
+  medians moved with the search window (lowering 0.09 / 0.11 / 0.13 s at 0.2 / 0.3 / 0.4 s windows) — slow drift leaked in.
+  **Final marking: speed-based (onset / offset where the coil's speed falls below 20 % of its peak, standard kinematic marking)**:
+  durations independent of the window (0.3 / 0.4 / 0.6 s):
+  lowering 10-90 % **0.07 s** [IQR 0.05-0.09/0.10, n 1236-1265], 2.6 mm, peak 4.1 cm/s; its 90 % point **at the nasal onset**
+  (median −0.01 s [−0.07..+0.01] at w 0.3); its 10 % point 0.09-0.13 s before (window-dependent tail).
+  raising 10-90 % **0.07-0.08 s** [0.05-0.11, n 1128-1176], 2.3 mm, 3.3 cm/s; its 10 % point **at the nasal offset** (median 0.00
+  / +0.01 / +0.06 s; tail window-dependent), 90 % 0.11-0.16 s after.
+  vs ours: 10-90 % ≈ 18 ms (35 ms minimum jerk), complete 48 ms before the onset and starting 40 ms after the offset → **the real
+  velum swings ~4 × slower and its swing sits on the nasal's edges, not 40 ms outside them.** Prediction: durations 80-160 ms
+  **missed low** (70-80 ms); lowering's 10 % 50-150 ms before onset met (90-130); raising's 90 % 50-150 ms after offset met (110-160).
+  Caveat (stated before): coil movement, not port area; the port may open later than the coil starts moving. One man, read speech.
+- Map: overview BODY-MAP §2 / §3 / §6 (stamp R34: velum swing measured) · nodes 10 (velum timing measured), 01 (VP_LEAD /
+  CV_TRANS for the velum now have data) · parameters (velum swing and timing, kind meas, not yet used) · DATA (D9 re-uploaded;
+  maps0 has no velum coil)
+- Commit: same commit
+
+## R35 — 2026-11-08 — the velum swing from the data (modelling, switch SPEAKER_VPM)
+- Iteration / component: I2 / C2 (velum 10, control 01) · Kind: modelling (switch; default unchanged until the ear decides).
+- Change: `SPEAKER_VPM=1` replaces the hand-picked velum timing by R34's measurement: minimum-jerk swing whose 10-90 % is
+  0.07 s (full duration 0.07 / 0.507 = 0.138 s); opening's 90 % point at the nasal's oral closure (t_on), closing's 10 % point
+  at its release (t_off). (Port area assumed to follow the coil's movement: the caveat of R34.) `VP_LEAD` / `VP_TRANS` unused
+  when on.
+- Prediction (before): moon: port open time inside the vowels (> 0.1 cm²) ≤ 0.63 s (i2vpc) and ≥ 0.40 s; the four velum
+  clicks (0.78 / 1.48 / 1.56 / 1.84) each < +10 dB or gone in `click_probe2.py` (i2end +16...+26); total clicks ≤ 7 (i2end 11);
+  consonant clicks unchanged (they are not velum). Ear: fewer clicks than i2end, not "very nasal" like i2vpt.
+- Command: `SPEAKER_VPM=1 python3 r32_ablate.py vpm`; `click_probe2.py`.
+- Result (after): port open in the vowels 0.52 s (> 0.1 cm²; predicted 0.40-0.63: met; mean area 0.100 vs 0.160 cm² at the default).
+  Velum clicks: 1.48 / 1.56 / 1.84 gone, 1.53 +9 dB, **0.81 +17 dB** (i2end 0.78 +26; predicted each < +10: missed for 0.81); total
+  10 (predicted ≤ 7: missed — consonant clicks unchanged, as predicted, dh 2.08 now twice). The 0.81 click sits where the closing
+  after the m of "me" reaches zero: the per-chunk port values run 0.0667 → 0.0209 → 0.0024 → 0 cm² at 0.78-0.81 s and the solver
+  **interpolates the port area linearly within each 10 ms chunk**, so the curve hits zero with a finite slope and stops dead — a
+  corner at the shut instant (lesson 9: a chunk-rate quantity that must move per sample). The measured minimum-jerk curve itself
+  lands with zero slope. Not heard yet.
+- Map: overview BODY-MAP §2 / §6 (stamp R35) · nodes 10 (measured swing as a switch; the port's chunk-rate corner), 01 · parameters
+  (`SPEAKER_VPM`, `VP_M_T`) · DATA none, because no data set changed
+- Commit: same commit
+
+## R35b — 2026-11-08 — the velum port area per sample (modelling, switch SPEAKER_VPS)
+- Iteration / component: I2 / C2 (velum 10; control rate, lesson 9) · Kind: modelling (representation; switch, default unchanged).
+- Change: `SPEAKER_VPS=1`: the solver takes the port area per sample from a monotone cubic (PCHIP) through the per-chunk values
+  (no overshoot, zero slope where the curve flattens), instead of a straight line within each chunk. No new number.
+- Prediction (before): with `SPEAKER_VPM=1`: the 0.81 click < +10 dB or gone; the other velum clicks stay gone; consonant clicks
+  unchanged; total ≤ 8. With VPS alone (hand-picked 35 ms swing): the four velum clicks fall but not below +10 dB (the swing is
+  still 4 × too fast).
+- Command: `SPEAKER_VPM=1 SPEAKER_VPS=1 python3 r32_ablate.py vpms`; `SPEAKER_VPS=1 … vps`; `click_probe2.py`.
+- Result (after): **the corner was not the 0.81 click; prediction missed.** `click_probe2.py` (dB over the voice's own pulses):
+  base 11 clicks — velum 0.78 +26, 1.48 +17, 1.56 +16, 1.84 +23; VPS alone 10 — 0.78 +21, 1.48 +12, 1.84 +15 (1.56 gone; as
+  predicted, lower but not < +10); VPM 10 — 0.81 +17, 1.53 +9; **VPM + VPS 9 — 0.81 +18 only** (1.48 / 1.53 / 1.56 / 1.84 gone;
+  predicted 0.81 < +10: missed; total ≤ 8: missed by one). Consonant clicks unchanged throughout (g 0.28 / 0.35, n-d-dh 2.01, dh
+  2.08, k 2.32, l-d-n 2.71) and the line end 3.60.
+  Reading: data timing + per-sample port remove three of the four velum clicks; the one at the closing after "me" (port shut
+  ~0.80 s) survives both, so it is not the swing speed and not the chunk corner. **Two changes on the velum without removing it =
+  the two-patch limit: stop changing the velum here**; the remaining one goes back to physics (what the port's flow does in its
+  last ~0.01 cm², R33). `r32_vpms_moon.mp3` sent to the ear (vs `sc_i2end_moon`): fewer velum clicks, nasality?
+- Map: overview BODY-MAP §6 (stamp R35b) · nodes 10 (per-sample port; the surviving click) · parameters
+  (`SPEAKER_VPS`) · DATA none, because no data set changed
+- Commit: same commit
+

@@ -1086,7 +1086,7 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                        mem=np.zeros((1, 5)), memst=np.zeros(1), memrec=np.zeros((1, 2)), memsup=0.0, jetc=np.zeros(2),
                        gap0=np.zeros(1), gap1=np.zeros(1), ctst=np.zeros(1), dbg=np.zeros((1, 1)),
                        rt0=np.zeros(1), rrate=np.zeros(1), rcap=np.zeros(1), hfx=np.zeros(1),
-                       A_sub=np.zeros((1, 1)), M_sub=np.zeros((1, 1)), tshut=0.0):
+                       A_sub=np.zeros((1, 1)), M_sub=np.zeros((1, 1)), tshut=0.0, bpc=np.zeros(1), bpb=-1):
     """A_sub, M_sub, tshut (C3, iteration 1, 2026-11-05): optional per-sample tract areas. A_sub (m+1, ns) = the cell areas at
     m+1 evenly spaced instants across the chunk (the 1 ms geometry frames, ends included), M_sub their slopes (cm^2/s,
     monotone-limited by the caller); every sample takes the cubic Hermite area between its two frames and the wall
@@ -1254,7 +1254,10 @@ def simulate_bcm_chunk(A, dx, wall, S, wm, wr, wk, bl, br, bt, bA, blen, n, gb, 
                     Rr[b] = 128.0 * RHO * C / (9.0 * np.pi * np.pi * A[l])
                     Lr[b] = 8.0 * RHO / (3.0 * np.pi * np.sqrt(np.pi * A[l]))
                 elif bt[b] == 2:
-                    a_ = max(bA0[b] + (bA_end[b] - bA0[b]) * fr, 1e-6) if ramp_p else bA[b]
+                    if bpc.shape[0] == n and b == bpb:            # R35b: velum port area per sample (no chunk-edge corner)
+                        a_ = max(bpc[t], 1e-6)
+                    else:
+                        a_ = max(bA0[b] + (bA_end[b] - bA0[b]) * fr, 1e-6) if ramp_p else bA[b]
                     Ab[b] = a_
                     Lb[b] = RHO * (0.5 * dx[l] / A[l] + blen[b] / a_ + 0.5 * dx[r] / A[r])
                     Sp = 2.0 * np.sqrt(np.pi * a_)

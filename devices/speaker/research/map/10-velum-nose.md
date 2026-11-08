@@ -1,6 +1,6 @@
 # 10 Velum and nose
 
-Synced through: R33 (2026-11-08) — "Our model" and "Open questions" checked against `singer.VEL_SUP` / `VEL_MEM` (R10, R13, R14).
+Synced through: R35b (2026-11-08) — "Our model" and "Open questions" checked against `singer.VEL_SUP` / `VEL_MEM` (R10, R13, R14).
 
 ## Human
 - Velopharyngeal port opens for nasals; many classical singers open it slightly on [a] (Sundberg 2007).
@@ -55,6 +55,17 @@ Synced through: R33 (2026-11-08) — "Our model" and "Open questions" checked ag
   The port's inertance ∝ 1/a and resistance ∝ 1/a² choke the flow only in the last ~10 % of the area, so a 35 ms swing cuts the
   nasal branch within a millisecond. The modelling answer is the real velum's swing time and timing (MOCHA EMA velum coil, D9;
   USC rtMRI velum), not a smoother; R29b's 0.10 s was an assumption.
+- 2026-11-08 R34 (M27, MOCHA msak0 velum coil, 460 sentences; checks: M26 closing reproduced; coil lower in the nasal than its
+  own high point near it in 96.5 % of 2640): with speed-based marking (20 % of peak speed) the velum lowers in **0.07 s 10-90 %**
+  [0.05-0.10] (2.6 mm, 4.1 cm/s), its 90 % point **at the nasal's onset**; it rises in **0.07-0.08 s** [0.05-0.11], its 10 % point
+  **at the nasal's offset**. Ours (hand-picked): 18 ms, finished 48 ms before the onset / starting 40 ms after the offset → the real
+  swing is ~4 × slower and sits on the nasal's edges. (Coil movement, not port area; one man, read speech.) The vowel-midpoint
+  reference failed its check (83 %: vowels next to nasals are nasalised).
+- 2026-11-08 R35 / R35b: the measured swing (`SPEAKER_VPM=1`) and the port area per sample (`SPEAKER_VPS=1`, PCHIP through the
+  chunk values; the solver had interpolated the port linearly per 10 ms chunk) together remove three of the moon's four velum
+  clicks (1.48 / 1.53-1.56 / 1.84); the one at the closing after "me" (0.81 s, +18 dB) survives both — not the swing speed, not the
+  chunk corner. Two-patch limit reached on the velum; the last one goes back to the port's physics near closure. Ear pending
+  (`r32_vpms_moon`).
 
 ## Couplings
 - Reads 09 (oral pressure), 01 (port plan); drives the nose (sound), voice bar (07), pitch (nasal coupling changed note

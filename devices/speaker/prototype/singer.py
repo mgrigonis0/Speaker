@@ -364,6 +364,7 @@ def velum_membrane():
     return np.array([[va, vb, VEL_M / VEL_A ** 2, VEL_R / VEL_A ** 2, VEL_A ** 2 / VEL_K]])
 
 
+VP_SMOOTH = os.environ.get('SPEAKER_VPS', '0') == '1'   # R35b: velum port area per sample (PCHIP through the chunk values)
 DBG_WIN = None    # R33: (t0, t1) s: inside it DBG records every boundary flow and section pressure
 DBG = None        # diagnostics (M14): a list -> one (CH, 5) per-sample record per chunk (out, jet source, max contact-boundary
                   # flow, contact on, radiated flow)
@@ -809,6 +810,11 @@ def sing(notes, P0=5.7, feedback=True, ripple=True, seed=3, glide=0.04, aspirati
                 A_end = None
                 mv = {k: v for k, v in mv.items() if k not in ('dV0', 'dV1')}
                 tkw.update(mv)
+        if VP_SMOOTH and pb >= 0:                                   # R35b: port area per sample, monotone cubic through the chunk values
+            if i == 0 or _vpcurve is None:
+                from scipy.interpolate import PchipInterpolator
+                _vpcurve = np.maximum(PchipInterpolator(np.arange(nchunk), vp_c)((np.arange(nchunk * CH) + 1.0) / CH), PT.VP_CLOSED)      # solver frac = (t + 1) / n
+            tkw = dict(tkw, bpc=_vpcurve[i * CH:(i + 1) * CH].copy(), bpb=pb)
         o = G.simulate_bcm_chunk(arr['A'], arr['dx'], arr['wall'], arr['S'], arr['wm'], arr['wr'], arr['wk'],
                                  arr['bl'], arr['br'], arr['bt'], arr['bA'], arr['blen'], CH, keys['glottis_b'],
                                  Pchunk.copy(), prm, CD, np.interp(np.arange(CH) / CD, np.arange(len(ach)), ach), COLK, 1.0, TRI if USE_POSTURE else 1.0, *st,

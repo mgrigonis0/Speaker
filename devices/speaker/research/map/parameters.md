@@ -5,7 +5,7 @@ summary / secondary · **meas** = measured by us on real singers / scans · **ca
 once, validated held-out) · **hand** = hand-picked (flag; to replace) · **num** = numerical / solver choice.
 Update in the same commit as any change. (Created 2026-11-04 from the code; values as on `stage-b`.)
 
-Synced through: R33 (2026-11-08) — re-checked against the code defaults and `prototype/code_literals.py` (1 226 literals now,
+Synced through: R35b (2026-11-08) — re-checked against the code defaults and `prototype/code_literals.py` (1 226 literals now,
 25 new since 11-04: the real numbers among them are registered below; the rest are the same numbers repeated in a table).
 
 | Node | Name (file) | Value | Kind | Source / note |
@@ -20,7 +20,7 @@ Synced through: R33 (2026-11-08) — re-checked against the code defaults and `p
 | 01 | GLIDE_TR (score) | 0.04 s | hand | flagged |
 | 01 | MAX_CONS (score) | 0.5 of a note | hand | flagged |
 | 01 | VV_TRANS / VOWEL_TRANS | 0.12 s | hand | not measured |
-| 01 | VP_LEAD (articulate) | 0.04 s | hand | not measured |
+| 01 | VP_LEAD (articulate) | 0.04 s | hand | measured alternative R34 (M27): the swing sits on the nasal's edges (`SPEAKER_VPM`) |
 | 01 | GL_PEAK (score) | 0.010 s | pub? | Ridouane / Löfqvist ranges overlap (hand-picked within published) |
 | 01 | GL_READD (score) | 0.05 s | cal | fitted to NUS /t/ VOT 47 ms; /p/ fails, /k/ inside |
 | 01 | REL_RATE (score) | 100 lab/alv, 25 velar cm²/s | pub | Massey 1994 §2.3 / 2.6 (verified 2026-11-04) |
@@ -145,6 +145,8 @@ Synced through: R33 (2026-11-08) — re-checked against the code defaults and `p
 | SPEAKER_VPT | = CV_TRANS (0.035) | 10 | velum port swing time (R29b: 0.10 s tried; hand-picked, never measured) |
 | SPEAKER_VPC | 0 | 10 | 1 = a slower velum swing (`VPT`) is centred on the old `CV_TRANS` swing's midpoint (R30: same port area-time, slower edges); 0 = R29b placement |
 | SPEAKER_KINLOSS | 1.0 | 06 | measurement switch (R33): scales `KIN_LOSS`, the lumped Borda-Carnot loss behind constrictions and at the exit; 0 = off. Not a tuning knob |
+| SPEAKER_VPM | 0 | 10 | 1 = velum swing from MOCHA EMA (R34 / R35, meas, one man): min-jerk 0.07 / 0.507 s, opening's 90 % at the nasal closure, closing's 10 % at its release |
+| SPEAKER_VPS | 0 | 10 | 1 = velum port area per sample (PCHIP through the chunk values) instead of linear per 10 ms chunk (R35b) |
 | SPEAKER_CPS | 100 | 01 | control chunks per second (500 tested: breaks pitch / loudness) |
 | SPEAKER_GLOT / SPEAKER_GL_READD | 1 / 0.05 | 04 | glottal timing at voiceless stops / re-adduction time (fitted) |
 | SPEAKER_REL | 1 | 09 | release opening rate (Massey) on chunk edges |
