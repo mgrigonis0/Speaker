@@ -1,6 +1,6 @@
 # Open-items register — everything planned, compromised or unverified, with its status now
 
-Synced through: R28 (2026-11-08) — every row below checked against RUNS R1-R28 and the code defaults (`notes/map-audit-2026-11-08.md`).
+Synced through: R29 (2026-11-08) — every row below checked against RUNS R1-R28 and the code defaults (`notes/map-audit-2026-11-08.md`).
 
 Built 2026-11-04 from every Routine 1 audit (11-01, 11-01b, 11-02 Stage B, 11-03, 11-03b, 11-04, 11-04b), the self-audit of
 11-01, Routine 2 (11-04 ×2) and the gap audit. Status: **open** · **fixed** (how) · **moot** (superseded) · **partly**.
@@ -66,7 +66,8 @@ Update in the same commit as any work that touches an item. Node in brackets.
 ## B1. Found at R28 (iteration-end)
 | Item | Status |
 |---|---|
-| Lyric clicks 26 → 67 and snap 7.85 → 9.62 in the gate with R25's gesture times | open: ear vs counter (12); i2end not yet heard |
+| Lyric clicks 26 → 67 and snap 7.85 → 9.62 in the gate with R25's gesture times | **ear heard i2end (12:10): many artifacts on the moon's consonants → the counter was right on our body**; R29: base level 17 clicks (slow gestures) + ~9 from R25, singers 0.2-0.4 /s; loudest four = velum swing (R29b, ear pending); the rest at k / d / dh / l = closure / release (physics bench) |
+| Velum swing time (`VPT`, hand-picked 35 ms; 100 ms assumed in R29b) | open: not measured (rtMRI velum, sung nasals) |
 | Whisper looped on the row line at i2end ("O, O, O …", 0.00) while sells 0.50, moon 0.12 | open: the word judge is not a measure (R1, 12) |
 | Worst note cents sells 126.5 → 33.0, row 47.2 → 28.9 at i2end (prediction: unchanged) | open: cause not investigated (the "sweet" note) |
 | Score grid vs the singer's mean length (a line near a rounding edge stopped the render) | **fixed** (R28, `score.build`) |

@@ -11,14 +11,14 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
 2. Read `CONVENTIONS.md`, this file, `research/PLAN.md` (§5b = how every change is checked), the newest entries of
-   `research/RUNS.md` (R18-R28); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
+   `research/RUNS.md` (R18-R29); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
    notes are valid.
 3. The container is wiped between chats: re-fetch data (`research/DATA.md`; `tools/fetch_phase_data.sh` minus Mainka / Dresden
    is enough for scorecard and gate, ~10 min; `pip install numba` works); rebuild VocalTractLab
    (`tools/vtl/README.md`: g++ the library directly); **TADA must be re-attached by the user** (zip; unpack to
    `/home/claude/ref/tada`, never into git).
 4. **Check the map before anything else:** `cd prototype && python3 map_check.py` (0 problems expected; the overview and nodes
-   carry `Synced through: R28 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
+   carry `Synced through: R29 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
    needs its `- Map:` line in `RUNS.md` and the stamps moved in the same commit.
 5. Long jobs: run with the tool's background mode (not `&`, which dies), cache to `/home/claude/data`. Never
    `pkill -f` a pattern that also matches the command itself (it kills its own shell).
@@ -27,7 +27,7 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Current state
 - **Words:** the user's ear is the measure (Whisper only ranks versions). Through VTL's physics our plan now gives
   "sells" "way more understandable"; "moon" still unclear; row "a bit better". Our own physics has **not** been heard
-  with today's plan **by the user yet: R28 rendered it (`renders/sc_i2end_*.mp3`), waiting for the ear.**
+  with today's plan **by the user until R29: the i2end moon (`renders/sc_i2end_moon.mp3`) has many consonant artifacts (see Next step).**
 - **Default body** (switches in `research/map/parameters.md`): C1 text → score with the first onset before its vowel
   (`SPEAKER_LEAD`), connected-speech gesture times (`SPEAKER_KINSRC=ema`, R25), smooth stop release
   (`SPEAKER_RELSMOOTH`, R27), √A jet law at 500 Hz (R8), lip exit loss (R12). **Gate on today's body (R28): 35 checks,
@@ -64,8 +64,11 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 - Scorecard: line-end vowel reference wrong (final /t/ reads +32 dB); pitch on short notes ("sweet" 127 cents at i2c3a, 33 at i2end: cause not investigated).
 
 ## Next step
-The user listens to the i2end renders (`renders/sc_i2end_row|sells|moon.mp3`, today's body through our physics) — the first
-time our own physics is heard with today's plan; then decide on what they say. Open from R28: the gate's lyric clicks
-(26 → 67) against the ear that kept R25. After that, one of: (a) **plan bench, moon line**: one change for AH F2 (vowel
-target vs NUS, `score.py` / `g_vowels`), then the dh of "and the"; `tools/vtl/our_plan_in_vtl.py moon`, the ear on a pair;
-or (b) the **physics bench** (VTL's "ada" plan into our tube, one element at a time, PLAN §5b).
+**Heard (12:10): the i2end moon has "many artifacts on consonants"** — true on our body (R25-R27 were heard only through VTL).
+R29: `click_probe.py` (validated: singers 0.2-0.4 clicks/s, ours 7/s) finds 26 clicks in the moon (17 with the slow gestures;
+R25 adds ~9); the loudest four are **velum swings** (port 0 ↔ 1.09 cm² in 35 ms). R29b: `SPEAKER_VPT=0.10` removes them (clicks
+near a port crossing 12 → 2) but the total is 22, the rest on oral closures / releases (k, d, dh, l). `renders/sc_i2vpt_moon.mp3`
+vs `sc_i2end_moon.mp3` is **waiting for the ear** (do the vowel clicks go; do the nasals smear?). Then: keep / change `VPT`
+(default is still 0.035 s, nothing changed in the default body), and the remaining clicks are the **physics bench** (VTL's "ada"
+plan into our tube, one element at a time, PLAN §5b) — R25's faster gestures only add ~9 of them; or (a) the plan bench moon
+line (AH F2, then the dh of "and the"). `click_probe.py` is not yet in the scorecard / gate: add it first so the next change has a number.

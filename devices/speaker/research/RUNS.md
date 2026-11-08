@@ -668,3 +668,53 @@ disagree, the code wins.
   parameters / DATA: open-items (gate row, new rows for the lyric clicks and the grid fix), parameters none, because no number
   changed; DATA D2 (VocalSet) now includes the long-tone /a/ files in the fetch
 - Commit: same commit
+
+## R29 — 2026-11-08 — the moon line's consonant artifacts through our own physics (measurement + A/B; user 12:10)
+- Iteration / component: I2 / C3 (consonant release) · Body parts: tongue, lips (08), tract (06) · Kind: measurement
+- Trigger: after listening to `sc_i2end_moon` the user says "the moon has many artifacts on consonants". R25-R27 had only
+  been heard through VTL's physics (plan bench); i2end is the first time they went through our own body.
+- Data: `sc_i2end_moon.wav`; older moons (`sc_i0`, `sc_i1c5`, `sc_i2c3a`, mp3 → wav); VocalSet row, men 6 and 10 (singers).
+- Tool: new `click_probe.py` — 2 ms frames of the 6-20 kHz band, a click = > 12 dB over the median of ±25 ms. (The first
+  version with 0.5 ms frames fired on every voice pulse — 45-84 /s on our row and 0.5 /s on singers, no use; 2 ms fixed it.)
+  Validated on a known case first: singers' row 0.2 / 0.4 clicks/s (th 12), ours 7-8 /s. `click_count.py` finds 6 in this
+  moon (it needs 18 dB, 1 ms), the spectrogram shows many more.
+- Prediction (before the A/B render was heard): `SPEAKER_KINSRC=mri` (the old slow gestures) moon → clicks fall from 26 to
+  ≤ 17 (≈ i2c3a's 3.8 /s), still far above singers (0.4 /s); the same places stay (the base level was already there).
+- Command: `SPEAKER_KINSRC=mri python3 scorecard.py i2mri moon`; `python3 click_probe.py FILE.wav --th 12`.
+- Result (after): prediction met. `KINSRC=mri` moon: **17 clicks (4.6 /s; mp3 15)** vs i2end 26 (7.0 /s; mp3 22) vs i2c3a
+  3.8 /s (mp3); singers 0.2-0.4 /s. Whisper 0.25 vs 0.125, phones inside 32 vs 30, cents 14.8 vs 13.8, render 77 vs 34 s/s,
+  edges over p90 4 vs 4. So R25's faster gestures add ~9 clicks (all around the "k" hold 2.3-2.4 s, "l" 2.7, 1.26) but **the
+  base level is there with either timing**, at the same places. Where: the strongest (+24...+31 dB) are 0.78, 1.478, 1.56,
+  1.84 s — inside vowels, not at any oral consonant; each sits on a **velum swing** (the score's `vp`: port 1.09 cm² goes
+  0 <-> 1.09 in 35 ms, `CV_TRANS`): 0.78, 1.47, 1.82 shut; 1.57 opens. Share of clicks within 25 ms of a velum crossing:
+  i2end 12 / 26 (chance 17 %), the strong ones 5 / 8; mri 8 / 17, strong 6 / 10. A pattern, not yet a cause.
+- Reading: the user's "many artifacts on consonants" is real and was already there before R25 (the gate counter missed it:
+  1 ms frames and 18 dB). R25-R27 had only been heard through VTL. The next suspect is the velum swing (R29b).
+- Map: overview BODY-MAP §2 / §9 (stamp R29) · nodes 01, 12, 13 (see R29b: one commit) · parameters none, because no number
+  changed · DATA none, because no new data
+- Commit: same commit
+
+## R29b — 2026-11-08 — the velum swing as the source of the clicks (switch SPEAKER_VPT)
+- Iteration / component: I2 / C2 (velum timing, 10) · Kind: modelling (one change, switch) · Follows R29.
+- Design: the port's opening and closing use `CV_TRANS` 0.035 s (min-jerk) — the full 1.09 cm² in 35 ms, ~30 cm²/s; the
+  velum's own time was never measured (open item `VP_LEAD`). New `SPEAKER_VPT` (default = CV_TRANS, so nothing changes):
+  the port's swing time; the swing still ends / starts at the same instants (open by the oral closure, shut `VP_LEAD`
+  after the release), it only starts earlier / ends later. Try 0.10 s (tissue-like; an assumption, flagged).
+- Prediction (before): moon, `SPEAKER_VPT=0.10`: clicks within 25 ms of a velum crossing 12 → ≤ 4; the four strongest
+  (0.78, 1.478, 1.56, 1.84: +23...+30 dB) gone or < +15 dB; total clicks 26 → ≤ 16; clicks at the "k" and "l" stay (not
+  velum). Whisper words not lower than 0.125. Course change if: the strong four stay → the velum is not the cause (look at
+  the nasal branch itself); if "m" / "n" smear (ear) → shorter time.
+- Command: `SPEAKER_VPT=0.10 python3 scorecard.py i2vpt moon`, `python3 click_probe.py ../renders/sc_i2vpt_moon.wav --th 12`.
+- Result (after): **the four strongest clicks are gone, the total fell less than predicted.** moon, `SPEAKER_VPT=0.10`:
+  clicks within 25 ms of a velum crossing **12 → 2** (each run against its own crossings; predicted ≤ 4, met); the strong four
+  (0.78 +30, 1.478 +24, 1.56 +23, 1.84 +30 dB) all gone (a new +19 dB at 0.85, on the new crossing); total **26 → 22**
+  (predicted ≤ 16: **missed**); the ≥ 18 dB ones left are all at oral consonants (d 2.01, dh 2.08, k 2.32 / 2.39). Whisper 0.125
+  = i2end (0.25 with the slow gestures); edges over p90 4 = 4; worst cents 13.8 → 12.5; phones inside the IQR 30 → 26 of 72
+  (the nasals' tokens moved with the longer swing: ear to say); 66 s/s. Not heard yet (`sc_i2vpt_moon` vs `sc_i2end_moon`
+  sent 12:40). Reading: the velum swing is the cause of the loudest vowel clicks (a 30 cm²/s port is a source); the rest of
+  the base level sits on the oral consonants (k, d, dh, l) and is the release / closure problem (R14 / R15, the physics bench).
+- Map: overview BODY-MAP §2 / §9 (stamp R29; where the moon's clicks are) · nodes 01 (the moon's base clicks, R25 adds ~9),
+  10 (the velum swing is a click source; `SPEAKER_VPT`), 12 (the click probe, the old counter's blind spot), 13 (i2end
+  heard by the user; i2vpt awaiting the ear) · parameters (`SPEAKER_VPT` new, default unchanged), open-items (clicks row,
+  velum time unmeasured) · DATA none, because no new data
+- Commit: same commit

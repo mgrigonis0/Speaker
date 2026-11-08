@@ -1,6 +1,6 @@
 # 12 Measures, references, yardsticks
 
-Synced through: R28 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
+Synced through: R29 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
 
 > 2026-11-05: the list of data sets (IDs D1-D12, status, licence, fetch) lives in `../DATA.md`; the table below is the
 > older per-measure view, kept for its notes.
@@ -34,6 +34,7 @@ Synced through: R28 (2026-11-08) — tools, yardstick and "discoveries about mea
 | Tool | Measures |
 |---|---|
 | `gate.py` (+ `gate_baseline.json`) | 35 regression checks (vowels, pitch, clicks, snap, bands … and the MAP check); **last full result (R28, 2026-11-08, 623 s): 25 pass / 10 fail; against the 11-07 gate on R12's body (23 / 11) only the lyric job moved: click events 26 → 67, snap p99 7.85 → 9.62, max cents 13.6 → 14.5; LT now runs (2 bands outside, pass)**; the failing checks are the iteration-0 ones (piriform zero, nasal N1, snap, clicks, VC 100 Hz, sung bands, lyric clicks / snap) |
+| `click_probe.py` (R29) | **broadband clicks**: 2 ms frames of 6-20 kHz, > 12 dB over the ±25 ms median, merged within 2 ms; validated on singers (VocalSet row 0.2-0.4 /s) vs ours (moon 7 /s at i2end); the 0.5 ms version fired on every voice pulse (useless); times can be matched to the score's events / the velum `vp` crossings |
 | `map_check.py` | **the map is in step with the runs** (BODY-MAP and node stamps vs the newest closed run, `Map:` line of every run after R27); called by `gate.py` |
 | `scorecard.py` (i0, i1…, `--rephone`) | the fixed scorecard (PLAN §5): Whisper words on the row line and two fresh lines, edges over p90 (`m16_edges.py`), per-phone measures inside the singers' IQR, worst note pitch; baselines `renders/scorecard_*.json`. Known faults: line-end vowel reference (final /t/ reads +32 dB) |
 | `tools/vtl/our_plan_in_vtl.py`, `compare_plans.py`, `line_to_seg.py`, `vtl_render.py` | plan bench: our plan through VTL's physics (seconds per line); the two plans compared (narrowest area, near-closed time, opening / closing rate); VTL's own plan from an ARPAbet line |
@@ -73,9 +74,13 @@ Synced through: R28 (2026-11-08) — tools, yardstick and "discoveries about mea
 - 2026-11-08 R28: the fetch script lacked the VocalSet long tones the gate's LT check reads ("failed to run" in every fresh sandbox);
   added (male, /a/). Gate checks that rebuild a network from the phrase's mean length can differ by one section from the frames'
   grid (`r1b_cons_in_context.tf` fixed; `score.build` grid now follows the same mean). numba installs here (0.68.1).
+- 2026-11-08 R29: `click_count.py` (1 ms frames, 18 dB) found 6 clicks in the moon where the ear and the spectrogram show many
+  more — with 2 ms frames and 12 dB (`click_probe.py`) the moon has 26 (17 with the slow gestures, i2c3a 3.8 /s) against 0.2-0.4 /s
+  for singers. The gate's lyric counter has the same blind spot class: it rose 26 → 67 with R25 while the ear (on the VTL plan bench)
+  kept R25 — the ear on **our** body (i2end) hears the clicks.
 
 ## Open questions
-- A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click).
+- A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click): `click_probe.py` (R29) does it for the moon (singers 0.2-0.4 /s vs 7 /s); not yet in the scorecard or the gate.
 - **A plan-bench measure that sees a corner in the plan's release** (area slope breaks per 1-ms frame works: R27) — validated
   on a known case? Not yet.
 - Scorecard: the line-end vowel reference (final /t/ +32 dB), pitch on short notes (02). Whisper on the row line looped "O, O, O …" at i2end (0.00): a ranker fault, not a word read.

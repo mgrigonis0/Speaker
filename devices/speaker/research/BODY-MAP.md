@@ -3,7 +3,7 @@
 **Where things live (2026-11-05):** vision and plan `PLAN.md` · data `DATA.md` · run log `RUNS.md` · this map + `map/` ·
 history `notes/INDEX.md`.
 
-**Map synced through: R28 (2026-11-08).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
+**Map synced through: R29 (2026-11-08).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
 (`notes/map-audit-2026-11-08.md`). This stamp is machine-checked: `python3 prototype/map_check.py` (also run by `gate.py`) fails
 when it is older than the newest closed run in `RUNS.md`, or when a node (or register) named in a run's `Map:` line is
 stamped older than that run. **A run is not closed until its `Map:` line in
@@ -156,6 +156,7 @@ run that changes a part, a coupling or a status — the `Map:` line of the run s
   it on R25's faster gesture times, not R27's smooth release. Two shipping-path faults fixed: the grid of the score now follows the
   mean length the singer uses (a line near a rounding edge stopped the render), and the gate's own check; the fetch gained the
   VocalSet long tones the gate's LT check reads.
+- 2026-11-08 (R29, the moon's consonant artifacts through our physics): the user hears many on i2end; a validated click probe (`click_probe.py`) finds 26 clicks (singers 0.2-0.4 /s; 17 with the slow gestures, R25 adds ~9). The loudest four are velum swings (the port goes 0 ↔ 1.09 cm² in 35 ms, hand-picked): a 100 ms swing (`SPEAKER_VPT`) removes them (ear pending); the rest sit on oral closures / releases (k, d, dh, l) = the physics-bench question.
 - 2026-11-08 (map reconciliation, `notes/map-audit-2026-11-08.md`): this overview, the "Our model" sections of nodes 01 /
   06-12, the parameter register and the open-items register brought up to the code; stamps and `prototype/map_check.py` added
   after the overview had not been revisited since 2026-11-05.

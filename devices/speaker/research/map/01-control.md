@@ -1,6 +1,6 @@
 # 01 Control — score, timing, gestures
 
-Synced through: R28 (2026-11-08) — "Our model" and "Open questions" checked against the code defaults on `stage-b`.
+Synced through: R29 (2026-11-08) — "Our model" and "Open questions" checked against the code defaults on `stage-b`.
 
 ## Human
 - Consonants hardly stretch with the note; the note's extra time goes to the vowel (NUS, GTSinger).
@@ -78,6 +78,10 @@ Synced through: R28 (2026-11-08) — "Our model" and "Open questions" checked ag
   every other gate check is identical. The ear kept R25; the gate's counter reads single HF impulses (12). Open for the user.
   Also: the score's grid (`n_grid`) was taken from a 20-frame sample mean while the singer builds from the mean of all
   chunks — a line near a rounding edge stopped the render (the lyric after R25: 46 vs 47); now the same mean, unchanged elsewhere.
+- 2026-11-08 R29 (user hears i2end moon: "many artifacts on consonants"): R25-R27 had only been heard through VTL's physics, i2end is the
+  first time through ours. With a validated click probe the moon has 26 clicks (singers 0.2-0.4 /s); with the slow gestures 17 —
+  so the base level was there before R25 and R25's fast gestures add ~9 (around k of "cold", l, 1.26 s). The loudest four are
+  velum swings (10, R29b), not consonant gestures.
 
 ## Couplings
 - Drives 08 (articulator targets), 10 (velum), 04 (abduction, CT plan), 03 (breath plan).

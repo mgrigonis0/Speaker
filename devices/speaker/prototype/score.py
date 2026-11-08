@@ -61,6 +61,8 @@ VV_TRANS = AR.VV_TRANS
 TAIL = AR.TAIL
 H_ADD = AR.H_ADD
 VP_LEAD = AR.VP_LEAD
+# SPEAKER_VPT: the velum port's swing time (R29b; default = CV_TRANS, so nothing changes; the velum's own time is not measured)
+VP_TRANS = float(os.environ.get('SPEAKER_VPT', CV_TRANS))
 # holds (s): NUS-48E men medians (stops / fricatives / nasals / h), VocalSet row acoustics (r), NUS labels (w, y, l)
 HOLD = {'stop_vl': 0.117, 'stop_vd': 0.078, 'fric_vl': 0.131, 'S': 0.177, 'fric_vd': 0.062, 'nasal': 0.090,
         'nasal_coda': 0.109, 'h': 0.083, 'r': 0.0, 'l': 0.104, 'w': 0.128, 'y': 0.162}
@@ -293,8 +295,8 @@ def build(sylls, cps, n_grid=None, P0=5.7):
         busy = np.maximum(busy, env)
         if k == 'nasal':
             anp = SV.CONS[PH[ph]][7]
-            pr = _mj(tt, t_on - VP_LEAD - CV_TRANS, t_on - VP_LEAD)
-            pf = 1 - _mj(tt, t_off + VP_LEAD, t_off + VP_LEAD + CV_TRANS) if t_off < final else np.ones_like(tt)
+            pr = _mj(tt, t_on - VP_LEAD - VP_TRANS, t_on - VP_LEAD)
+            pf = 1 - _mj(tt, t_off + VP_LEAD, t_off + VP_LEAD + VP_TRANS) if t_off < final else np.ones_like(tt)
             vp = np.maximum(vp, anp * np.minimum(pr, pf)); nas.append((t_on, t_off, anp * np.minimum(pr, pf)))
         if k == 'stop':
             stops.append((ph, t_on, t_off, env.copy(), rise))
