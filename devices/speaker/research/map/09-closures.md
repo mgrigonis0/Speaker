@@ -1,6 +1,6 @@
 # 09 Closures — contact, pressure, release
 
-Synced through: R28 (2026-11-08) — "Our model" checked against `score.py` / `singer.py` defaults (R5-R6, R12-R15, R27).
+Synced through: R31 (2026-11-08) — "Our model" checked against `score.py` / `singer.py` defaults (R5-R6, R12-R15, R27).
 
 ## Human
 - A closure is tissue contact (zero area). Pressure behind it builds to about the subglottal pressure (Massey 1994 §2.1;
@@ -70,6 +70,10 @@ Synced through: R28 (2026-11-08) — "Our model" checked against `score.py` / `s
   tube grown toward the singer one element at a time), **not built**.
 - 2026-11-08 R28: the gate's lyric job gives the same 67 click events / snap 9.62 with `SPEAKER_RELSMOOTH=0` as with it on (the
   smooth release changes nothing the gate counts; the rise from 26 follows R25's gesture times, 01).
+
+- 2026-11-08 R31: the user hears a click on every consonant of the moon (i2vpc). The same plan through VTL's physics has about a
+  fifth of our clicks (1.3 vs 7.0 /s at 6-20 kHz; 0.8 vs 3.5 at 2-8 kHz; singers ~0) → **the consonant clicks are mostly our
+  physics**, not the plan. The physics bench (VTL's plan into our tube, elements one at a time) is where to find which part.
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum

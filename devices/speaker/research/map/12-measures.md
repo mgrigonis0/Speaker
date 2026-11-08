@@ -1,6 +1,6 @@
 # 12 Measures, references, yardsticks
 
-Synced through: R29 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
+Synced through: R31 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
 
 > 2026-11-05: the list of data sets (IDs D1-D12, status, licence, fetch) lives in `../DATA.md`; the table below is the
 > older per-measure view, kept for its notes.
@@ -78,6 +78,9 @@ Synced through: R29 (2026-11-08) — tools, yardstick and "discoveries about mea
   more — with 2 ms frames and 12 dB (`click_probe.py`) the moon has 26 (17 with the slow gestures, i2c3a 3.8 /s) against 0.2-0.4 /s
   for singers. The gate's lyric counter has the same blind spot class: it rose 26 → 67 with R25 while the ear (on the VTL plan bench)
   kept R25 — the ear on **our** body (i2end) hears the clicks.
+- 2026-11-08 R31: `click_probe.py` (6-20 kHz) finds a click at only 6 / 14 consonants of the moon where the user hears one on
+  every consonant: **not valid per consonant** (the clicks are mostly below 8 kHz, 11-04). `click_bands.py` compares bands:
+  ours 7.0 / 3.5 / 1.6 /s (6-20 / 2-8 / 0.5-4 kHz), our plan through VTL physics 1.3 / 0.8 / 0.5, singers ~0.
 
 ## Open questions
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click): `click_probe.py` (R29) does it for the moon (singers 0.2-0.4 /s vs 7 /s); not yet in the scorecard or the gate.

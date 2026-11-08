@@ -11,14 +11,14 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
 2. Read `CONVENTIONS.md`, this file, `research/PLAN.md` (§5b = how every change is checked), the newest entries of
-   `research/RUNS.md` (R18-R30); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
+   `research/RUNS.md` (R18-R31); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
    notes are valid.
 3. The container is wiped between chats: re-fetch data (`research/DATA.md`; `tools/fetch_phase_data.sh` minus Mainka / Dresden
    is enough for scorecard and gate, ~10 min; `pip install numba` works); rebuild VocalTractLab
    (`tools/vtl/README.md`: g++ the library directly); **TADA must be re-attached by the user** (zip; unpack to
    `/home/claude/ref/tada`, never into git).
 4. **Check the map before anything else:** `cd prototype && python3 map_check.py` (0 problems expected; the overview and nodes
-   carry `Synced through: R30 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
+   carry `Synced through: R31 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
    needs its `- Map:` line in `RUNS.md` and the stamps moved in the same commit.
 5. Long jobs: run with the tool's background mode (not `&`, which dies), cache to `/home/claude/data`. Never
    `pkill -f` a pattern that also matches the command itself (it kills its own shell).
@@ -65,6 +65,8 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 
 ## Next step
 **Heard (12:10): the i2end moon has "many artifacts on consonants"** — true on our body (R25-R27 were heard only through VTL).
+**Heard (12:49): a click on every consonant of `sc_i2vpc_moon`** — R31: the same plan through VTL's physics has a fifth of
+our clicks (1.3 vs 7.0 /s; singers ~0) → **the clicks are our physics**; next: the physics bench (below). The probe misses clicks the ear hears.
 **Heard (12:30): `sc_i2vpt_moon` has clearly fewer clicks but "sounds very nasal"** (R30: the 0.10 s swing keeps the port open
 0.83 s of the moon's vowels against 0.49 s). R29: `click_probe.py` (singers 0.2-0.4 clicks/s, ours 7/s) finds 26 clicks in the
 moon (R25 adds ~9); the loudest four are **velum swings**. R30: `SPEAKER_VPT=0.10 SPEAKER_VPC=1` (swing centred on the old

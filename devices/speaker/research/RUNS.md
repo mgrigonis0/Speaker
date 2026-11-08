@@ -755,3 +755,24 @@ disagree, the code wins.
   open-items (velum time row names VPC; vowel darkness lead) · DATA none, because no new data
 - Commit: same commit
 
+## R31 — 2026-11-08 — a click on every consonant: our plan or our physics? (measurement)
+- Iteration / component: I2 / C2-C3 (closures 09, measures 12) · Kind: measurement · Follows R30.
+- Trigger: the user (12:49) on i2vpc: "two remaining clicks? thers a click on every consonant" — my R30 report had named only
+  the two strong velum-swing clicks; the probe's 23 clicks are the line's consonants.
+- Logged right after it ran (a five-minute check on existing renders; the rule says before: noted).
+- Prediction (said before running, not written): the probe sees a click on most consonants; the same plan through VTL's
+  physics has far fewer clicks (plan bench heard "mostly gone", R27).
+- Tool: `prototype/click_bands.py` (new): click rate in three bands for ours (i2end, i2vpc), our plan through VTL physics
+  (`vtlplan_moon_rs`, the default plan of R27), VTL's own plan on our timing (`vtlown_moon`), VocalSet singers (6 files).
+- Result: per consonant, the 6-20 kHz probe finds a click at only **6 / 14** consonants of i2vpc (9 / 14 at i2end): g, n-d,
+  dh, k (six clicks), t — but not v, m, the first dh, n, l, d-n of "cold night": **the probe misses clicks the ear hears**
+  (the user's 11-04 note: the clicks are mostly below 8 kHz). Click rate /s, 6-20 / 2-8 / 0.5-4 kHz: ours i2vpc 7.0 / 3.5 /
+  1.6, i2end 8.1 / 4.3 / 1.6; **our plan through VTL's physics 1.3 / 0.8 / 0.5**; VTL's own plan 0.3 / 0.3 / 0.0; singers
+  0.0 / 0.0 / 0.0 (max 0.4 / 0.9 / 0.4). Reading: **the same plan through VTL's physics has about a fifth of our clicks →
+  the clicks on the consonants are mostly made by our physics**, not the plan; what the plan adds (1.3 vs 0.3) is smaller.
+  The probe is not yet a valid per-consonant click measure (misses what the ear hears): the ear stays the judge.
+- Map: overview BODY-MAP §3 / §6 (stamp R31; clicks = our physics) · nodes 09 (the click on every consonant is physics,
+  R31), 12 (click_bands tool; probe misses ear-heard clicks), 13 (12:49 row) · parameters / DATA none, because no number or
+  data set changed
+- Commit: same commit
+
