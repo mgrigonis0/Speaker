@@ -18,7 +18,7 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
    (`tools/vtl/README.md`: g++ the library directly); **TADA must be re-attached by the user** (zip; unpack to
    `/home/claude/ref/tada`, never into git).
 4. **Check the map before anything else:** `cd prototype && python3 map_check.py` (0 problems expected; the overview and nodes
-   carry `Synced through: R29 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
+   carry `Synced through: R30 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
    needs its `- Map:` line in `RUNS.md` and the stamps moved in the same commit.
 5. Long jobs: run with the tool's background mode (not `&`, which dies), cache to `/home/claude/data`. Never
    `pkill -f` a pattern that also matches the command itself (it kills its own shell).
