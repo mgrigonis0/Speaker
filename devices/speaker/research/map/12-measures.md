@@ -84,7 +84,7 @@ Synced through: R29 (2026-11-08) — tools, yardstick and "discoveries about mea
 - **A plan-bench measure that sees a corner in the plan's release** (area slope breaks per 1-ms frame works: R27) — validated
   on a known case? Not yet.
 - Scorecard: the line-end vowel reference (final /t/ +32 dB), pitch on short notes (02). Whisper on the row line looped "O, O, O …" at i2end (0.00): a ranker fault, not a word read.
-- The gate's click counter against the user's ear: the gate's lyric clicks rise 26 → 67 with R25's faster gestures while the ear kept R25 (sells more understandable); whether the counter or the ear is right about "str" and "t" is for the user.
+- The gate's click counter against the user's ear: **settled at R29** — the ear on our own body (i2end moon) hears the many clicks the gate counted (26 → 67 with R25's faster gestures); the counter is right, but blind to the broadband ones `click_probe.py` sees. Open: put the probe into the scorecard / gate.
 
 ## Full history (from `../notes/engine-architecture.md`, read in full 2026-11-04)
 - **Closure snap** (S3b): p99 / median of > 6 kHz level in 2 ms frames; VocalSet 2.3-5.2, ≤ 6. Stage A: judged **per note**
