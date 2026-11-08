@@ -1,6 +1,6 @@
 # Open-items register — everything planned, compromised or unverified, with its status now
 
-Synced through: R28 (2026-11-08) — every row below checked against RUNS R1-R27 and the code defaults (`notes/map-audit-2026-11-08.md`).
+Synced through: R28 (2026-11-08) — every row below checked against RUNS R1-R28 and the code defaults (`notes/map-audit-2026-11-08.md`).
 
 Built 2026-11-04 from every Routine 1 audit (11-01, 11-01b, 11-02 Stage B, 11-03, 11-03b, 11-04, 11-04b), the self-audit of
 11-01, Routine 2 (11-04 ×2) and the gap audit. Status: **open** · **fixed** (how) · **moot** (superseded) · **partly**.
@@ -61,7 +61,7 @@ Update in the same commit as any work that touches an item. Node in brackets.
 | Scorecard line-end vowel reference (final /t/ reads +32 dB) | open (R8 / R12 / R16) |
 | **Gate on today's body** | **re-run R28 (11-08): 25 pass / 10 fail (35 checks)**; vs the 11-07 gate only the lyric job moved — click events 26 → 67, snap 7.85 → 9.62 — with R25's gesture times (`SPEAKER_KINSRC=mri` gives 25 / 7.78; R27 makes no difference). **Open: the ear kept R25, the counter says clicks** |
 | "down" pitch (−93 c in the old render) | fixed later (lyric pitch 13.6 c, 11-04) |
-| Gate LT (VocalSet /a/ check) "fails to run" | check: references are on disk now |
+| Gate LT (VocalSet /a/ check) "fails to run" | **fixed (R28)**: the fetch script never downloaded the long-tone /a/ files; added; LT runs (2 bands outside, pass) |
 
 ## B1. Found at R28 (iteration-end)
 | Item | Status |
