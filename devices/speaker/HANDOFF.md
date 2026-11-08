@@ -11,14 +11,14 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
 2. Read `CONVENTIONS.md`, this file, `research/PLAN.md` (§5b = how every change is checked), the newest entries of
-   `research/RUNS.md` (R18-R35b); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
+   `research/RUNS.md` (R18-R36); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
    notes are valid.
 3. The container is wiped between chats: re-fetch data (`research/DATA.md`; `tools/fetch_phase_data.sh` minus Mainka / Dresden
    is enough for scorecard and gate, ~10 min; `pip install numba` works); rebuild VocalTractLab
    (`tools/vtl/README.md`: g++ the library directly); **TADA must be re-attached by the user** (zip; unpack to
    `/home/claude/ref/tada`, never into git).
 4. **Check the map before anything else:** `cd prototype && python3 map_check.py` (0 problems expected; the overview and nodes
-   carry `Synced through: R35b (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
+   carry `Synced through: R36 (2026-11-08)`). If it fails, fix the map first (code wins), then continue. Every run you close
    needs its `- Map:` line in `RUNS.md` and the stamps moved in the same commit.
 5. Long jobs: run with the tool's background mode (not `&`, which dies), cache to `/home/claude/data`. Never
    `pkill -f` a pattern that also matches the command itself (it kills its own shell).
@@ -64,12 +64,12 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 - Scorecard: line-end vowel reference wrong (final /t/ reads +32 dB); pitch on short notes ("sweet" 127 cents at i2c3a, 33 at i2end: cause not investigated).
 
 ## Next step
-**Heard (12:49): a click on every consonant of the moon.** Routine 2 (`research/notes/routine2-2026-11-08.md`), R33-R35b:
-- `click_probe.py` was invalid on our body; `click_probe2.py` is validated (singers 0 /s; ours moon 3.0; our plan in VTL 0.5).
-- **Velum:** measured on MOCHA msak0 (R34, `m27_mocha_velum.py`): swing 0.07 s 10-90 %, on the nasal's edges (ours 18 ms,
-  40 ms outside). `SPEAKER_VPM=1` (measured swing) + `SPEAKER_VPS=1` (port per sample) remove 3 of the 4 velum clicks;
-  the one after "me" (0.81 s) survives → two-patch limit on the velum. `renders/r32_vpms_moon.mp3` **waits for the ear**
-  (vs `sc_i2end_moon`): fewer clicks? nasal? If kept, VPM + VPS become default (then gate).
-- **Oral consonant clicks** (g, dh, n-d-dh, k, l-d-n): made at the moving constriction; lumped kinetic loss ~20 %. Next: Birkholz &
-  Häsner 2024 distributed loss on a bench tube with a moving constriction, then the closure representation (physics bench).
-- Default body unchanged (VPT, VPC, KINLOSS, VPM, VPS are switches). VTL rebuild was refused by the sandbox this session.
+**R36 (18:04-, user "go"): engine v2** (`prototype/v2.py`; the whole physics layer rebuilt in one per-sample design from the
+papers; old engine untouched, default unchanged). Uniform tube exact; moon **0.81 clicks /s** with every piece on (old 2.96,
+our plan through VTL 0.54), **0.27 /s** without the displacement flow of shut cells (`V2_DISP=0`: the k of "cold" was air
+squeezed out of 16 cells that shut together). So the old engine's clicks were mostly its own construction. With real seals
+the closures go silent (g −94, n-d-dh −55, k −77 dB; singers −18...−27): the **voice bar** (wall radiation, Birkholz & Zhang
+2025; cavity expansion, Rothenberg 1968) is the next piece, then pitch reflexes (v2 −60...+61 cents) and noise gains.
+`renders/v2_moon_cand.mp3` **waits for the ear** (vs `sc_i2end_moon`). VTL source (GPL, read-only) re-clone:
+`git clone --depth 1 https://github.com/TUD-STKS/VocalTractLabBackend-dev /home/claude/ref/vtlsrc`
+(`notes/web-search-2026-11-08.md`). Earlier: velum timing from MOCHA (R34-R35b, switches `SPEAKER_VPM` / `VPS`, off).
