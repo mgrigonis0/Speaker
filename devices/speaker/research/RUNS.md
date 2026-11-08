@@ -989,7 +989,7 @@ disagree, the code wins.
       singers −18...−27): voicing stops in a sealed stop (Ohala: 5-10 ms without cavity expansion) and v2 has no voice bar (wall
       radiation, cavity expansion) — prediction k ≥ −45: **missed**. The cuts are the next piece, not the clicks.
   (4) ear: `v2_moon_cand.mp3` sent (vs `sc_i2end_moon`).
-- Map: overview BODY-MAP §6 (stamp R36) · nodes 06 (engine v2: one consistent design clicks 4-10 × less than the old engine; the
+- Map: overview BODY-MAP §6 (stamp R36) · nodes 06 (engine v2: one consistent design clicks far less than the old engine; the
   displacement-flow / shut-cell finding) · parameters none, because v2's constants live in `v2.py` beside the old engine (the register
   covers the shipping engine; v2 is not shipping yet) · DATA none, because no data set changed
 - Commit: same commit
