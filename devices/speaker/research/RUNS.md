@@ -772,7 +772,7 @@ disagree, the code wins.
   the clicks on the consonants are mostly made by our physics**, not the plan; what the plan adds (1.3 vs 0.3) is smaller.
   The probe is not yet a valid per-consonant click measure (misses what the ear hears): the ear stays the judge.
 - Map: overview BODY-MAP §3 / §6 (stamp R31; clicks = our physics) · nodes 09 (the click on every consonant is physics,
-  R31), 12 (click_bands tool; probe misses ear-heard clicks), 13 (12:49 row) · parameters / DATA none, because no number or
+  R31), 12 (click_bands tool; probe misses ear-heard clicks), 13 (the listening row of the user's verdict on i2vpc) · parameters / DATA none, because no number or
   data set changed
 - Commit: same commit
 
