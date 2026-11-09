@@ -1,6 +1,6 @@
 # 12 Measures, references, yardsticks
 
-Synced through: R41 (2026-11-09) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
+Synced through: R42 (2026-11-09) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
 
 > 2026-11-05: the list of data sets (IDs D1-D12, status, licence, fetch) lives in `../DATA.md`; the table below is the
 > older per-measure view, kept for its notes.
@@ -48,6 +48,7 @@ Synced through: R41 (2026-11-09) — tools, yardstick and "discoveries about mea
 | `click_count.py` | HF impulses (caveat: fooled by one huge spike; read with release levels) |
 | `m15_dbg_render.py` / `singer.DBG` | per-sample network record |
 | **`human_bench.py` (R41)** | **the human bench**: v2 sings a NUS-48E phrase with the man's own phones, phone times and pitch (Praat; one declared pitch-correction pass); per phone: log-mel distance (40 bands 0.1-8 kHz, 5 ms, level re the file's vowels, floor −60 dB) mean and 5 ms peak, ours vs that man, the other man (same song) vs him, ours vs the other man; `render` / `batch` / `table` / `report` / `degrade` |
+| **`atlas.py` (R42)** | **the sound atlas**: every phone of the six NUS men (sung) → template (median of R41's features) and spread (leave-one-singer-out, p50 / p90); v2 on a-C-a / i-C-i / u-C-u and vowels alone, and in R41's lines; pass = within the men's p90; for failures a search over a simple constriction (place fixed per phone, degree / length / lips / timing free) asks whether the tube can make it; `refs` / `ours` / `search` / `report` (`renders/atlas/report_r42.txt`) |
 | **`phone_ear.py` (R41)** | **a listener trained on human speech**: wav2vec2 lv-60 espeak (CTC, IPA); per labelled phone, is the right phone the top token over its interval; men's sung phones 72 % right (vowels 48 %); weights in `/home/claude/data/hf` (not in git) |
 
 ## Discoveries about measuring
@@ -97,6 +98,11 @@ Synced through: R41 (2026-11-09) — tools, yardstick and "discoveries about mea
   ours vs man 11.0; added clicks / muffling are seen at the phones they touch; the recognizer hears the men 72 % right. **Not yet
   validated against the ear**: on the moon renders the user ranked, the recognizer gives 22-30 % for all (the moon has no human
   version, so only the recognizer applies there). First map: see RUNS R41.
+
+- 2026-11-09 R42: **a spectral distance can be matched by the wrong sound**: an unconstrained shape search made "f" from breath through an
+  open tract and "d" with nearly shut lips; with the place fixed per phone it is meaningful — but for stops a narrow leak (a
+  fricative) still beats a real closure because our closures are silent where the men's labelled stops carry burst + aspiration
+  energy: the verdict "a shape passes" is not valid for stops.
 
 ## Open questions
 - **The human bench against the ear**: does the bench's ranking of two versions follow the user's? (Pairs to be heard.)

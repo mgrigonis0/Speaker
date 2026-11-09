@@ -1,6 +1,6 @@
 # 11 Turbulence — frication, aspiration, burst noise
 
-Synced through: R38 (2026-11-09) — "Our model" corrected against `singer.JET_FC` / `phys_glottis.JET_SQA` defaults (it still said "500 Hz off, no √A").
+Synced through: R42 (2026-11-09) — "Our model" corrected against `singer.JET_FC` / `phys_glottis.JET_SQA` defaults (it still said "500 Hz off, no √A").
 
 ## Human
 - A jet through a constriction (v = Q / A) makes noise, much louder when it hits an obstacle (teeth) (Shadle); level grows
@@ -57,6 +57,11 @@ Synced through: R38 (2026-11-09) — "Our model" corrected against `singer.JET_F
   Bernoulli speed): those hisses gone; the k still counts as an obstacle jet (its plan contact edge is 1.8-2.2 cm behind the teeth).
   Sells on v2: sh −13.2 dB re vowel (NUS −9.5), s −25.5 / −19.3 (NUS −13), centroids 7.9-9.2 kHz (NUS s 6.6, sh 4.1): v2 needs its
   own calibration of the two gains and a check of the front-cavity spectrum.
+
+- 2026-11-09 R42 (sound atlas, a-C-a vs six NUS men): the noise sounds are too weak in v2 and no simple shape fixes them:
+  f −58 dB re vowel (men −41), th −53 (−41), s −50 (−34; a wider 0.22 cm² channel reaches the men's range), sh −34 (−28; colour),
+  z, hh −42 (−30; aspiration). Stops t / k are silent through the labelled stop (men −38 / −40: burst + aspiration). → the jet and
+  aspiration sources need v2's own level and colour (the next physics piece).
 
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).

@@ -1154,3 +1154,46 @@ disagree, the code wins.
   parameters none, because no engine number changed · DATA none, because NUS-48E (all 96 wavs) and the recognizer weights are fetched,
   not added to the data sets (weights in /home/claude/data/hf)
 - Commit: same commit
+
+## R42 — 2026-11-09 — the sound atlas: every vowel and consonant against real men, and can our tube make it at all
+- Iteration / component: I2 / 12 measures (+ 06 / 08 / 09 / 11 diagnosis) · Kind: measuring + diagnosis (no engine change).
+- Why: user 20:39 — find real recordings of every vowel and consonant, read their spectra, see whether the engine can produce each
+  one, and if not what it needs. R41 compares whole lines, where one bad sound is mixed with its neighbours.
+- Change: `prototype/atlas.py`. (1) **References**: every phone token of the six NUS men's sung files (24 files; all sounds have
+  ≥ 20 tokens except zh, 1 token: marked "no reference") → log-mel at 8 points across the phone (R41's features), level re the
+  file's vowels; template = median over tokens; human spread = each token's distance to the template of the *other five* men
+  (leave-one-singer-out), p50 / p90. (2) **Ours in isolation**: v2 sings a-C-a, i-C-i, u-C-u (consonant at the men's median length,
+  0.25 s vowels, 147 Hz) and each vowel alone; same features. (3) **Ours in lines**: R41's 64 phrases (the same phones, each in
+  its real context). (4) Grade: pass = our distance ≤ the human p90. (5) **Can the tube make it?** For each failed consonant, the
+  plan's own shape is replaced during the consonant by a simple constriction (place along the tract, length, narrowest area, lip
+  opening, transition time) and a search (~40 renders) finds the best one in a-C-a: reaches the human range → the physics can
+  make it, the plan's shape is wrong ("fix the plan"); stays outside → something is missing in the physics ("new physics").
+  Caveats: the constriction is a crude shape (no side channels, no tongue groove); vowels graded but not searched.
+- Prediction: human p90 ~9-12 dB; ours fail on ≥ 15 of 38 sounds; failures include w, hh, sh, k, d, f, t; of the failed consonants
+  roughly half reach the human range with a better shape (plan), the rest not (sh / s / f colour and hh: noise source; l: side
+  channels).
+- Command: `python3 atlas.py refs`, `python3 atlas.py ours`, `python3 atlas.py search`, `python3 atlas.py report`.
+- Result (after): references from 24 files of the six men (all sounds 20-1167 tokens; zh 1 → no reference); human spread
+  (leave-one-singer-out) p90 7.3 (sh) - 13.0 (t) dB. 38 sounds graded (`renders/atlas/report_r42.txt`):
+  **13 pass** (aa aw ay eh er ey ow uw · b dh n p r y);
+  **10 pass alone but fail in lines** (vowels ae ah ao ih iy uh oy · d g l): the sound itself is right, the joins to its neighbours
+  are not (R41's 5 ms jumps);
+  **14 fail alone** (ch f hh jh k m ng s sh t th v w z). Level alone vs the men (dB re vowel): w −42 / −21, ng −44 / −22,
+  f −58 / −41, s −50 / −34, t −50 / −38, k −49 / −40, hh −42 / −30, th −53 / −41, sh −34 / −28 → **most failures are consonants that
+  are too quiet or silent**, not mis-coloured. Shape search (place fixed per phone; lips of non-lip sounds ≥ 0.5 cm²; ~60 renders
+  each; an unconstrained first pass made "f" out of breath through an open tract and "d" with near-shut lips — discarded):
+  · **a simple shape passes → the plan's shape is wrong**: **w** (lips 2.5 cm² with a 0.22 cm² narrowing vs our full lip closure:
+    19.5 → 5.4 dB), **ng** (15.5 → 6.3), **m** (10.1 → 6.4), **v** (10.1 → 8.1), **s** (11.6 → 7.7, with a 0.22 cm² channel: wider
+    than our plan's — or the /s/ gain; not separable here), ch, jh (just inside);
+  · **passes only as a leaky narrowing, not as a closure**: **t, k** (best = 0.055-0.063 cm² open, a fricative): the men have energy
+    all through the labelled stop (burst + aspiration, −38 / −40 dB) where our sealed stop is silent → **physics**: burst / aspiration
+    too weak (not a plan fix, the search's verdict is misleading for stops);
+  · **no simple shape passes → physics**: **f** (12.6 vs 9.1), **th**, **z**, **sh** (7.9 vs 7.3); **hh** passes only at the edge
+    (12.6 vs 12.9) with a wide-open tract — its level gap (−42 vs −30) is the aspiration source → physics. All five are
+    noise-source sounds: v2's noise is too weak / mis-coloured at the lips, teeth and glottis (its gains were the old engine's, R38).
+  Prediction: human p90 9-12 (7.3-13.0: roughly); ≥ 15 of 38 fail (24 counting line-only, 14 alone: met); w hh sh k d f t among
+  them (met; d only in lines); about half plan / half physics (plan: w ng m v s ch jh; physics: f th z sh hh + t k: met).
+  Listening: `renders/atlas/atlas_w_s_now_vs_shape.mp3` (a-w-a now, a-w-a best shape, a-s-a now, a-s-a best shape).
+- Map: overview BODY-MAP §6 (stamp R42) · nodes 12 (the atlas: tool, references, grading), 08 (w / m / ng / v shapes), 11 (noise
+  sounds and stop bursts too weak in v2) · parameters none, because no engine number changed
+- Commit: same commit

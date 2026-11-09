@@ -1,6 +1,6 @@
 # 08 Articulators — tongue, jaw, lips, teeth (geometry)
 
-Synced through: R27 (2026-11-08) — "Our model" and "Open questions" checked against `g_*.py` and `score.py` (R11, R23).
+Synced through: R42 (2026-11-09) — "Our model" and "Open questions" checked against `g_*.py` and `score.py` (R11, R23).
 
 ## Human
 - Tongue (muscular hydrostat), jaw carrying tongue and lower lip, lips; the /t/ closure is made by the jaw and the whole
@@ -58,6 +58,11 @@ Synced through: R27 (2026-11-08) — "Our model" and "Open questions" checked ag
   vowels, s highest. Licence: non-commercial (statistics only; ask permission before any sale).
 - 2026-11-07 (R23, M25): NUS men sing English vowels central (iy 389 / 1976, uw 396 / 1312 fronted, ah 558 / 1437 Hz);
   ours inside their IQR except **AH F2 ~1030-1140 (low)**; VTL's German vowels are more extreme. Held, ours ≈ VocalSet.
+
+- 2026-11-09 R42 (sound atlas): **our w shuts the lips** (a-w-a −42 dB re vowel, men −21; heard as b / p in R41) — a simple shape
+  with the lips at 2.5 cm² and a 0.22 cm² narrowing passes (19.5 → 5.4 dB, men's p90 10.1). Also inside the men's range with a
+  better simple shape: ng (15.5 → 6.3), m (10.1 → 6.4), v (10.1 → 8.1), s (wider channel, 0.22 cm²), ch, jh. These are plan targets
+  (`g_cons`), not physics.
 
 ## Couplings
 - Driven by 01; makes the areas for 06 / 09 / 11; length changes with 05 (larynx) and lip protrusion.

@@ -11,14 +11,14 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
 2. Read `CONVENTIONS.md`, this file, `research/PLAN.md` (§5b = how every change is checked), the newest entries of
-   `research/RUNS.md` (R18-R41); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
+   `research/RUNS.md` (R18-R42); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
    notes are valid.
 3. The container is wiped between chats: re-fetch data (`research/DATA.md`; `tools/fetch_phase_data.sh` minus Mainka / Dresden
    is enough for scorecard and gate, ~10 min; `pip install numba` works); rebuild VocalTractLab
    (`tools/vtl/README.md`: g++ the library directly); **TADA must be re-attached by the user** (zip; unpack to
    `/home/claude/ref/tada`, never into git).
 4. **Check the map before anything else:** `cd prototype && python3 map_check.py` (0 problems expected; the overview and nodes
-   carry `Synced through: R41 (2026-11-09)`). If it fails, fix the map first (code wins), then continue. Every run you close
+   carry `Synced through: R42 (2026-11-09)`). If it fails, fix the map first (code wins), then continue. Every run you close
    needs its `- Map:` line in `RUNS.md` and the stamps moved in the same commit.
 5. Long jobs: run with the tool's background mode (not `&`, which dies), cache to `/home/claude/data`. Never
    `pkill -f` a pattern that also matches the command itself (it kills its own shell).
@@ -77,6 +77,7 @@ voicing kept through the d, gated on the breath being up); R40 triangular glotti
 consonant transients now stand out against the darker voice (dh frication, the k's closure-side jet burst; clicks 1.88 /s),
 /s/ 6-12 dB weak and fricatives too bright (v2 noise gains not calibrated on v2), the dh of "and the" nearly shut in the plan.
 `renders/v2_moon_r38/r39/r40.mp3` wait for the ear.
-**R41 (user 18:08): the human bench** (`prototype/human_bench.py`, `phone_ear.py`; needs all NUS wavs via `tools/fetch_nus_all_wavs.py` and `pip install torch transformers` from PyPI — the pytorch.org index is blocked here). v2 sings 64 NUS phrases with the men's own phones / times / pitch: 11.0 dB from the man vs 8.0 man to man; a recognizer of human speech hears 35 % of our phones vs 72 % of theirs; worst w, hh, f, t, sh→s, k→t, d→t; 5 ms jumps in every class. **Every engine change is measured here first** (`batch 8 <files>`, `table`, `report`); not yet checked against the ear (pairs `renders/hb_pair_*.mp3`). VTL source (GPL, read-only) re-clone:
+**R41 (user 18:08): the human bench** (`prototype/human_bench.py`, `phone_ear.py`; needs all NUS wavs via `tools/fetch_nus_all_wavs.py` and `pip install torch transformers` from PyPI — the pytorch.org index is blocked here). v2 sings 64 NUS phrases with the men's own phones / times / pitch: 11.0 dB from the man vs 8.0 man to man; a recognizer of human speech hears 35 % of our phones vs 72 % of theirs; worst w, hh, f, t, sh→s, k→t, d→t; 5 ms jumps in every class. **Every engine change is measured here first** (`batch 8 <files>`, `table`, `report`); Ear 20:37 agrees with the distance on the first pair, not with the recognizer.
+**R42 (user 20:39): the sound atlas** (`prototype/atlas.py`, `renders/atlas/report_r42.txt`): every sound of six NUS men vs v2 alone and in lines. 13 pass; 10 pass alone, fail in lines (vowels, d g l: joins); 14 fail alone, mostly too quiet / silent. Shape search: plan for w (lips shut instead of narrowed), ng, m, v, s, ch, jh; physics for f th z sh hh (noise too weak) and t k (burst / aspiration). **Next:** fix the plan's w / ng / m / v first (measured on atlas + R41 bench), then v2's noise sources, then the joins. VTL source (GPL, read-only) re-clone:
 `git clone --depth 1 https://github.com/TUD-STKS/VocalTractLabBackend-dev /home/claude/ref/vtlsrc`
 (`notes/web-search-2026-11-08.md`). Earlier: velum timing from MOCHA (R34-R35b, switches `SPEAKER_VPM` / `VPS`, off).
