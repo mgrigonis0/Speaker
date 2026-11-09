@@ -1,6 +1,6 @@
 # 13 Listening log — what the user heard (the first measure)
 
-Synced through: R36 (2026-11-09) — listening notes through 11-09 02:02 are in.
+Synced through: R37 (2026-11-09) — listening notes through 11-09 16:53 are in.
 
 The user's ear is the test the whole body is judged by (CONVENTIONS: judge the whole by ear and spectrogram). Every
 listening note goes here, dated, with the render, the verdict in the user's words, and what it changed. Newest last.
@@ -38,6 +38,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-08 17:48 | `r32_vpms_moon` (R35b: `SPEAKER_VPM=1 SPEAKER_VPS=1`; the i2end comparison file was not sent) | "not only the artifacts didnt go away, but the vowels are cutting on consonants" | measured against `r32_base_moon` (= default body): level envelope (0.1-5 kHz, 5 ms) within 2 dB at every consonant, the same dips (g 0.31 s −25 dB; n-d-dh 2.00-2.11 s −25 dB; k of "cold" 2.33-2.49 s −73 dB, near digital silence; final t), edges over the singers' p90 4 → 3 → the cuts are in the default body too, not made by VPM / VPS; `m16_edges` does not see them (only 3-4 of 28 boundaries flagged) = a measure blind to what the ear hears. VPM / VPS stay off; `sc_i2end_moon` sent for the side-by-side |
 | 2026-11-08 17:51 | `sc_i2end_moon` (after `r32_vpms_moon`) | "yeah, massive clicks and, doesnt cut the vowels so much, but still a bit" | both have cuts, `r32_vpms_moon` more. Measured (12 bands 150 Hz-5 kHz, 5 ms): overall spectral change the same (median 0.86 vs 0.83 dB / 5 ms), but VPM + VPS sharpen the switch at the two nasal-oral-stop joins, n→d of "and the" 2.00 s (flux 8.2 → 10.9) and d→n of "cold night" 2.69 s (3.8 → 6.8): with the measured swing the port is still wide at the nasal's end and `VEL_SHUT` cuts it with the stop's own closing gesture. Velum at its two-patch limit: no third velum change; VPM / VPS stay off |
 | 2026-11-09 02:02 | `v2_moon_cand` (R36, engine v2) vs `sc_i2end_moon` | "give me one, and then quite unintelligible. clicks not so apparent, but a bit of hissy points in places" | v2's clicks are down by ear too; the hiss is the voiced sound ~15 dB too bright at 4-12 kHz (no √f losses in v2; noise sources off change nothing); words lost after "give me" (silent seals, loose pitch). Next: v2 losses, then voice bar |
+| 2026-11-09 16:53 | `v2_moon_r37` (R37: √f losses, heat conduction, wall voice) | "sounds less synthetic, less hissy, but consonants are still artifacty and not natural, and, not really clicks, but short hisses are apparent, where the consonant is not comprised of an s sound" | losses kept; the short hisses are v2's jet noise (all gone with `V2_JET=0`): every narrowing gets the teeth-obstacle law at the /s/ gain — g / d / k releases and dh are non-strident; next: the noise law per place (obstacle only where the jet meets the teeth) |
 
 ## Pending
 - `r32_vpms_moon` vs `sc_i2end_moon`: heard 17:51 (i2end massive clicks, fewer cuts; vpms more cuts). Open: are vpms's clicks fewer / softer?

@@ -1029,7 +1029,14 @@ disagree, the code wins.
   lungs'). Predicted −20...−35: **missed**. Real singers keep voicing through b d g (voiced share 0.5-0.9, M4): the missing
   piece is the active cavity expansion (Rothenberg 1968: 6-10 ml, τ 70-90 ms; map 07), which no engine of ours has had.
   The remaining brightness points at the source: IF72's abrupt closure (the old engine's layered cover was tuned on VocalSet).
-  (5) ear: `v2_moon_r37.mp3` sent.
+  (5) ear (11-09 16:53): "sounds less synthetic, less hissy, but consonants are still artifacty and not natural, and, not
+      really clicks, but short hisses are apparent, where the consonant is not comprised of an s sound". Measured after (3-10 kHz
+      within 10 dB of the 0.1-5 kHz level, 5 ms frames): short hisses at the g release (0.37 s), dh of "the" (0.99-1.07), d-dh of
+      "and the" (2.03-2.12, up to −14 dB re loud level) and the k release (2.43, 45 ms); **all vanish with the jet noise off
+      (`V2_JET=0`), none with aspiration off**. Cause in v2's design: every narrowing gets the obstacle (teeth) dipole law with
+      the old engine's /s/ gain (0.19), at the narrowest cell, whatever the place — the old engine used it only where the jet
+      hits the teeth and the weaker free-jet law (ρv²(v/c)², 0.10) elsewhere; dh / stop releases are non-strident (Wilde:
+      −41 ± 4.7 vs strident −23 dB).
 - Map: overview BODY-MAP §6 (stamp R37) · nodes 06 (losses in v2: friction + heat conduction, bandwidths), 07 (the voice bar needs
   voicing in the seal: active expansion is the missing piece) · parameters none, because v2's constants live in `v2.py` (not
   shipping) · DATA none, because no data set changed
