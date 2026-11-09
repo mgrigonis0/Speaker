@@ -1,6 +1,6 @@
 # 04 Vocal folds and laryngeal posture
 
-Synced through: R27 (2026-11-08) — checked R1-R27: the folds, posture and abduction timing are unchanged; the aspiration stand-in is still in place (R8 left the glottis on Story's source).
+Synced through: R40 (2026-11-09) — checked R1-R27: the folds, posture and abduction timing are unchanged; the aspiration stand-in is still in place (R8 left the glottis on Story's source).
 
 ## Human
 - Self-oscillating layered folds (body-cover); five muscles (CT, TA, LCA, IA, PCA) set strain, adduction, stiffness
@@ -49,6 +49,10 @@ Synced through: R27 (2026-11-08) — checked R1-R27: the folds, posture and abdu
 - 2026-11-05 R15: in every sealed closure voicing stops (b d g voiced share 0.9-1.0 → 0.0, singers 0.5-0.9) — the folds lose
   their transglottal drop; the voice must be carried by the walls / cavity expansion (07), not by the folds. Not changed
   since: seal is off.
+
+- 2026-11-09 R36-R40 (engine v2): IF72 two-mass (rectangular glottis) made the voiced sound ~15 dB too bright at 4-12 kHz; with a
+  **triangular glottis** (rest gap 0 at the front, g0 at the back, so closure travels along the fold) −26.6 → −38.9 dB re loud level
+  (VocalSet men −36.2) and pitch −7...+14 cents with one Q calibration (no reflexes). Same lesson as S2b-2 on the old engine.
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).

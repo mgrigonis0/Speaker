@@ -155,6 +155,40 @@ def pchip_slopes(Y):
 
 
 @nb.njit(cache=True)
+def tri_area(x, a0):
+    """R40: glottal area of one mass of a triangular glottis (Titze 1984 / Birkholz 2011): rest half-gap 0 at the
+    anterior commissure growing to g0 at the back (a0 = LG g0); x = the mass's displacement (both folds symmetric).
+    A negative a0 (abducted? no: a0 < 0 = pressed) falls back to the rectangular form."""
+    if a0 <= 0:
+        return a0 + 2 * LG * x
+    g0 = a0 / LG
+    if x >= 0:
+        return 2 * LG * (x + 0.5 * g0)
+    if x > -g0:
+        return LG * (x + g0) ** 2 / g0
+    return -1e-9 + 2 * LG * (x + g0)       # fully shut (negative: penetration along the whole length)
+
+
+@nb.njit(cache=True)
+def contact(x, a0, k):
+    """collision force of one mass (IF72: 3 k with the hardening term) on the closed part of the fold only"""
+    g0 = a0 / LG if a0 > 0 else 0.0
+    if x >= 0 or (g0 > 0 and x >= 0) :
+        return 0.0
+    if a0 <= 0:
+        A = a0 + 2 * LG * x
+        if A >= 0:
+            return 0.0
+        dd = -A / (2 * LG)
+        return 3 * k * dd * (1 + ETA_H * dd * dd)
+    frac = min(1.0, -x / g0)                 # closed share of the fold length
+    dd = -x - 0.5 * g0 * frac                # mean penetration over the closed part
+    if dd <= 0:
+        return 0.0
+    return 3 * k * frac * dd * (1 + ETA_H * dd * dd)
+
+
+@nb.njit(cache=True)
 def blcorr(hs, j, u, k, Rv, L, fb):
     """explicit boundary-layer correction (pressure) for edge j: each band of the flow gets R = k sqrt(f_band) where that
     exceeds the steady friction Rv (already implicit); the slow (< 5 Hz) part keeps Rv only. Capped at 0.2 L / dt
@@ -210,8 +244,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         if vp < floor:
             vp = floor
         a0 = a0s[n]; Q = qs[n]
-        # ---- folds geometry ----
-        A1 = a0 + 2 * LG * x1; A2 = a0 + 2 * LG * x2
+        # ---- folds geometry (R40 triangular glottis: rest half-gap 0 at the front, g0 at the back) ----
+        A1 = tri_area(x1, a0); A2 = tri_area(x2, a0)
         Amin = min(A1, A2)
         # ---- jet noise source: narrowest tract cell beyond the larynx ----
         kmin = 4; amin = A[4]
@@ -353,10 +387,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         r1 = 2 * z1 * np.sqrt(m1 * k1); r2 = 2 * z2 * np.sqrt(m2 * k2)
         f1 = F1 - r1 * v1 - k1 * x1 * (1 + ETA_K * x1 * x1) - kc * (x1 - x2)
         f2 = F2 - r2 * v2 - k2 * x2 * (1 + ETA_K * x2 * x2) - kc * (x2 - x1)
-        if A1 < 0:
-            dd = -A1 / (2 * LG); f1 += 3 * k1 * dd * (1 + ETA_H * dd * dd)
-        if A2 < 0:
-            dd = -A2 / (2 * LG); f2 += 3 * k2 * dd * (1 + ETA_H * dd * dd)
+        f1 += contact(x1, a0, k1); f2 += contact(x2, a0, k2)
         v1 += DT * f1 / m1; v2 += DT * f2 / m2
         x1 += DT * v1; x2 += DT * v2
         o_ = u[klip] + u[knos]

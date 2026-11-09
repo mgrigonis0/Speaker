@@ -1089,3 +1089,26 @@ disagree, the code wins.
 - Map: overview BODY-MAP §6 (stamp R39) · nodes 07 (active expansion built in v2: voicing kept through the d; implosion when
   the breath is not up) · parameters none, because v2's constants live in `v2.py` (not shipping) · DATA none, because no data set changed
 - Commit: same commit
+
+## R40 — 2026-11-09 — engine v2: triangular glottis (closure zips from front to back)
+- Iteration / component: I2 / 04 folds · Kind: modelling (v2 source).
+- Why: v2's voiced sound 4-12 kHz −26.6 dB re loud level vs singers −36.2 (R37-R39); the losses gave 5 dB; the rest is the source:
+  IF72's rectangular glottis shuts along its whole length in one instant. The old engine's fold history (map 04, S2b-2): a triangular
+  glottis took the source tilt −4.6 → −18 dB and MFDR 2.9e6 → 1.1e6.
+- Change: each IF72 mass opens a triangular glottis (the rest half-gap grows linearly from 0 at the anterior commissure to g0 at the
+  vocal processes, A_rest = LG g0): A(x) = 2 LG (x + g0 / 2) for x ≥ 0, LG (x + g0)² / g0 for −g0 < x < 0, 0 below — so the
+  closure travels along the fold instead of happening at once (Titze 1984 / Birkholz 2011 triangular glottis; no new number).
+  Collision stiffness acts on the closed fraction.
+- Prediction: moon voiced 4-12 kHz −26.6 → between −40 and −32 dB; clicks ≤ 0.8 /s; voicing kept (F0 within the line after one
+  re-calibration of Q).
+- Command: `python3 v2.py vowel` (Q), `V2_DISP=0 V2_F0Q1=<new> python3 v2.py moon r40`; `v2_probe.py`.
+- Result (after): Q = 1 now gives 160.9 Hz on the held /u/ (rectangular 136.5); in the line `V2_F0Q1=173` → **F0 146-148 Hz for
+  the 146.8 Hz note (−7...+14 cents; R36-R39 −60...+61)**. Voiced 4-12 kHz re loud level **−26.6 → −38.9 dB** (singers −36.2
+  [−42.5...−27.7]; prediction −40...−32: met). Clicks **0.81 → 1.88 /s** (prediction ≤ 0.8: missed) — but the transients did not
+  grow: their 6-20 kHz peaks re the loud level are the same or lower (k closure −19.6 → −20.3, dh 0.99 −34.9 → −36.4, n 1.92 −22.8
+  → −35.8); the voice between them fell 12-17 dB (local median −33...−42 → −46...−59), so the same events stand out against a darker
+  voice. The ones now exposed: the dh frication (0.99, 1.05), the k closure-side jet burst (2.32, +33), n / v-m joins (1.92, 0.61).
+  Sells: levels within 1 dB of R39 (s −26.2 / −19.9, sh −14.2).
+- Map: overview BODY-MAP §6 (stamp R40) · nodes 04 (triangular glottis in v2: source tilt and pitch) · parameters none, because v2's
+  constants live in `v2.py` (not shipping) · DATA none, because no data set changed
+- Commit: same commit

@@ -3,7 +3,7 @@
 **Where things live (2026-11-05):** vision and plan `PLAN.md` · data `DATA.md` · run log `RUNS.md` · this map + `map/` ·
 history `notes/INDEX.md`.
 
-**Map synced through: R39 (2026-11-09).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
+**Map synced through: R40 (2026-11-09).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
 (`notes/map-audit-2026-11-08.md`). This stamp is machine-checked: `python3 prototype/map_check.py` (also run by `gate.py`) fails
 when it is older than the newest closed run in `RUNS.md`, or when a node (or register) named in a run's `Map:` line is
 stamped older than that run. **A run is not closed until its `Map:` line in
@@ -169,6 +169,7 @@ run that changes a part, a coupling or a status — the `Map:` line of the run s
 - 2026-11-09 (R37, v2 losses + voice bar): √f friction + wall heat conduction bring v2's bandwidths to B1 30-37 / B2 37 Hz (Hanna 45 / 60) and the hiss down 5 dB (still ~10 dB bright: the IF72 source). The voice bar does nothing because voicing stops within ~20 ms of every seal: active cavity expansion (Rothenberg 1968) is the missing piece.
 - 2026-11-09 (R38, v2 noise by place): the teeth-obstacle source only where the jet meets the teeth, a free jet elsewhere: the short hisses at g / dh / d-dh are gone (ear: "short hisses where the consonant is not an s"); /s/ is now 6-12 dB weak and fricatives too bright (v2 gains still the old engine's).
 - 2026-11-09 (R39, v2 active expansion): the pharynx enlarges 8 ml (τ 80 ms, Rothenberg 1968) in voiced obstruent holds: voicing now continues through the d of "and the" (glottal AC 9-52 % → 55-75 % of the vowel's); the dh after it stays nearly silent (its plan constriction barely opens); expanding a sealed cavity before the breath is up makes an implosive click (gated).
+- 2026-11-09 (R40, v2 triangular glottis): closure zips front to back: voiced 4-12 kHz −26.6 → −38.9 dB (singers −36), pitch within −7...+14 cents; the consonant transients now stand out against the darker voice (clicks 0.81 → 1.88 /s with unchanged absolute levels): dh frication and the k's closure-side jet burst are next.
 - 2026-11-08 (map reconciliation, `notes/map-audit-2026-11-08.md`): this overview, the "Our model" sections of nodes 01 /
   06-12, the parameter register and the open-items register brought up to the code; stamps and `prototype/map_check.py` added
   after the overview had not been revisited since 2026-11-05.
