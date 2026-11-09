@@ -988,7 +988,13 @@ disagree, the code wins.
       **Cuts:** with real seals the closures are much deeper than the singers' (g −94 dB, n-d-dh −55, k −77; old −25 / −25 / −73;
       singers −18...−27): voicing stops in a sealed stop (Ohala: 5-10 ms without cavity expansion) and v2 has no voice bar (wall
       radiation, cavity expansion) — prediction k ≥ −45: **missed**. The cuts are the next piece, not the clicks.
-  (4) ear: `v2_moon_cand.mp3` sent (vs `sc_i2end_moon`).
+  (4) ear (11-09 02:02): "give me one, and then quite unintelligible. clicks not so apparent, but a bit of hissy points in
+      places". Measured after: the hiss is not the noise sources (jet off / aspiration off leave 4-12 kHz unchanged); the voiced
+      sound itself is **~15 dB too bright at 4-12 kHz** (median re the loud level, voiced frames: v2 −20.8 dB, old engine −39.7,
+      VocalSet men −36.2 [−42.5...−27.7], n 15). v2 has no frequency-dependent losses (the old engine's Stage A √f friction /
+      thermal bands, calibrated on Hanna 2016 bandwidths) and IF72's abrupt closure. Words: lost after "give me" — silent
+      closures (above), loose pitch, too bright. Next pieces: √f losses (check: Hanna bandwidths), then the voice bar (check:
+      singers' closure depths).
 - Map: overview BODY-MAP §6 (stamp R36) · nodes 06 (engine v2: one consistent design clicks far less than the old engine; the
   displacement-flow / shut-cell finding) · parameters none, because v2's constants live in `v2.py` beside the old engine (the register
   covers the shipping engine; v2 is not shipping yet) · DATA none, because no data set changed

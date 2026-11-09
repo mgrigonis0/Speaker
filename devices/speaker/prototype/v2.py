@@ -32,6 +32,8 @@ DISP = os.environ.get('V2_DISP', '1') == '1'
 SLIT = os.environ.get('V2_SLIT', '1') == '1'
 KIN = os.environ.get('V2_KIN', '1') == '1'
 FLOOR = float(os.environ.get('V2_FLOOR', '1e-4'))
+JETG = float(os.environ.get('V2_JET', '0.19'))     # jet noise gain (old engine's men's s / f calibration; not re-fitted in v2)
+ASPG = float(os.environ.get('V2_ASP', '4e-6'))     # aspiration gain (declared, not fitted)
 
 # IF72 two-mass constants (Ishizaka & Flanagan 1972), cgs
 M1, M2 = 0.125, 0.025; K1, K2, KC = 80000.0, 8000.0, 25000.0; D1, D2 = 0.25, 0.05; LG = 1.4
@@ -313,8 +315,8 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None):
     qs = np.interp(t, tf, f0_frames) / F0_Q1
     rng = np.random.default_rng(23)
     sos = butter(2, [200, 10000], 'band', fs=FS, output='sos')
-    noise = sosfilt(sos, rng.standard_normal(N)); noise /= noise.std()
-    anoise = sosfilt(butter(2, [300, 3000], 'band', fs=FS, output='sos'), rng.standard_normal(N)); anoise /= anoise.std()
+    noise = sosfilt(sos, rng.standard_normal(N)); noise *= JETG / 0.19 / noise.std()
+    anoise = sosfilt(butter(2, [300, 3000], 'band', fs=FS, output='sos'), rng.standard_normal(N)); anoise *= ASPG / 4e-6 / anoise.std()
     o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
                     key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT)
