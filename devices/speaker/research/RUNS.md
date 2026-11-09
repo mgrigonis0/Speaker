@@ -999,3 +999,38 @@ disagree, the code wins.
   displacement-flow / shut-cell finding) · parameters none, because v2's constants live in `v2.py` beside the old engine (the register
   covers the shipping engine; v2 is not shipping yet) · DATA none, because no data set changed
 - Commit: same commit
+
+## R37 — 2026-11-09 — engine v2: frequency-dependent wall losses and the voice bar (modelling, v2 only)
+- Iteration / component: I2 / 06 acoustics (losses), 07 walls (voice bar) · Kind: modelling (v2 pieces missing from R36's
+  design; old engine untouched).
+- Why: R36 ear (02:02) "hissy points", words lost after "give me"; measured: v2's voiced sound 4-12 kHz −20.8 dB re the loud
+  level (singers −36.2, old −39.7) and closures 55-94 dB deep (singers −18...−27).
+- Change: (a) boundary-layer friction growing with √f (Fant 1972 / Flanagan: R = S l / A² √(π f ρ μ)), the flow split into
+  bands (5 Hz / 0.8 / 2 / 4 / 8 kHz one-pole low-passes, each band at its own centre frequency) with the Stage A loss factor
+  BL_LOSS 1.25 (declared calibration on Hanna 2016, map 06) — the same physics as the old engine's Stage A, written into v2's
+  edges; the slow (< 5 Hz) part keeps the steady (Poiseuille / slit) friction. (b) Voice bar: the tract and nose walls radiate
+  their volume velocity through the mouth (Birkholz & Zhang 2025: no tissue attenuation; trachea excluded, as R9).
+- Prediction (before): (1) closed-glottis bandwidths of an open vowel in v2's tube: before the change B1-B3 below Hanna's
+  (45 ± 5 / 60 ± 15 / 65 ± 20 Hz, men, closed glottis); after inside or within 1.5 × of them. (2) moon voiced 4-12 kHz
+  re loud level from −20.8 to between −42 and −28 dB (singers' range). (3) closure depths (5 ms, 0.1-5 kHz): n-d-dh of
+  "and the" −55 → −20...−35 dB; the k of "cold" (voiceless) stays ≤ −30. (4) clicks (`click_probe2.py`) stay ≤ 0.5 /s.
+  (5) ear: less hiss, cuts softer than R36.
+- Command: `python3 v2.py bw` (bandwidths), `V2_DISP=0 V2_F0Q1=147 python3 v2.py moon r37`; probes as R36.
+- Result (after): (a) needed a second published term to reach the bandwidths: heat conduction at the walls (Flanagan shunt
+  G = S l (γ − 1) / (ρ c²) √(π f κ), at 781 Hz as the old engine's Stage A) besides the √f friction. Closed-glottis bandwidths
+  (4 moon frames): no losses B1 23-31 / B2 30-32 Hz; friction 25-31 / 30-32; **friction + heat B1 30-37, B2 37** (Hanna 45 ± 5 /
+  60 ± 15; within 1.5 ×: B1 met, B2 just missed); B3 100-250 Hz (wider than Hanna's 65 ± 20). Uniform tube unchanged (477 / 1434 /
+  2390 Hz without losses).
+  Moon (`V2_DISP=0 V2_F0Q1=147`, `v2_probe.py`): voiced 4-12 kHz re loud level **−20.8 → −26.3 dB** (singers −36.2; predicted
+  −42...−28: missed by 2 dB, still ~10 dB bright); losses off −21.6 (so the losses give 5 dB). Clicks 0.27 → 0.54 /s (k of
+  "cold" 2.33 +13 dB back; ≤ 0.5 predicted: missed by one click). **Voice bar: no effect** — closures n-d-dh −51 → −65 dB, wall
+  radiation off −63: the walls have nothing to radiate because **voicing itself stops within ~20 ms of a seal** (glottal AC flow
+  300 → 21 cm³/s at 2.00-2.04 s; mean flow keeps ~70-100 cm³/s into the yielding walls until the oral pressure reaches the
+  lungs'). Predicted −20...−35: **missed**. Real singers keep voicing through b d g (voiced share 0.5-0.9, M4): the missing
+  piece is the active cavity expansion (Rothenberg 1968: 6-10 ml, τ 70-90 ms; map 07), which no engine of ours has had.
+  The remaining brightness points at the source: IF72's abrupt closure (the old engine's layered cover was tuned on VocalSet).
+  (5) ear: `v2_moon_r37.mp3` sent.
+- Map: overview BODY-MAP §6 (stamp R37) · nodes 06 (losses in v2: friction + heat conduction, bandwidths), 07 (the voice bar needs
+  voicing in the seal: active expansion is the missing piece) · parameters none, because v2's constants live in `v2.py` (not
+  shipping) · DATA none, because no data set changed
+- Commit: same commit

@@ -32,6 +32,8 @@ DISP = os.environ.get('V2_DISP', '1') == '1'
 SLIT = os.environ.get('V2_SLIT', '1') == '1'
 KIN = os.environ.get('V2_KIN', '1') == '1'
 FLOOR = float(os.environ.get('V2_FLOOR', '1e-4'))
+BLL = float(os.environ.get('V2_BL', '1.25'))       # R37: boundary-layer loss factor (Stage A BL_LOSS, Hanna 2016); 0 = off
+WRAD = os.environ.get('V2_WRAD', '1') == '1'       # R37: tract + nose walls radiate (Birkholz & Zhang 2025)
 JETG = float(os.environ.get('V2_JET', '0.19'))     # jet noise gain (old engine's men's s / f calibration; not re-fitted in v2)
 ASPG = float(os.environ.get('V2_ASP', '4e-6'))     # aspiration gain (declared, not fitted)
 
@@ -128,9 +130,17 @@ def arrays(net):
                     kf[j] = max(0.0, 1 / cA[b] ** 2 - 1 / cA[a] ** 2); kb[j] = max(0.0, 1 / cA[a] ** 2 - 1 / cA[b] ** 2)
         elif k == E_SRC:
             eL[j] = RHO * (cl[b] / (2 * cA[b])); eR[j] = 1.0
+    # R37 boundary-layer coefficient per static edge: R(f) = kbl sqrt(f), R = S l / A^2 sqrt(pi f rho mu) x BL_LOSS
+    per = np.array(net.cper, float); kbl = np.zeros(ne)
+    for j, (k, a, b) in enumerate(E):
+        if k == E_STATIC and eaux[j, 0] == 0:
+            kbl[j] = BLL * np.sqrt(np.pi * RHO * MU) * 0.5 * (per[a] * cl[a] / cA[a] ** 2 + per[b] * cl[b] / cA[b] ** 2)
+        elif k == E_STATIC:
+            l_n, a_n = eaux[j, 0], eaux[j, 1]
+            kbl[j] = BLL * np.sqrt(np.pi * RHO * MU) * 2 * np.sqrt(np.pi * a_n) * l_n / a_n ** 2
     wm = np.array(net.cwm, np.int64)
     Mw = np.where(wm == 1, SG_M, WALL_M); Bw = np.where(wm == 1, SG_R, WALL_R); Kw = np.where(wm == 1, SG_K, WALL_K)
-    return cA, cl, np.array(net.cwall, np.int64), np.array(net.cper, float), Mw, Bw, Kw, E, eL, eR, kf, kb, eaux
+    return cA, cl, np.array(net.cwall, np.int64), np.array(net.cper, float), Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kbl, wm
 
 
 def pchip_slopes(Y):
@@ -141,9 +151,23 @@ def pchip_slopes(Y):
     return m
 
 
+@nb.njit(cache=True)
+def blcorr(hs, j, u, k, Rv, L, fb):
+    """explicit boundary-layer correction (pressure) for edge j: each band of the flow gets R = k sqrt(f_band) where that
+    exceeds the steady friction Rv (already implicit); the slow (< 5 Hz) part keeps Rv only. Capped at 0.2 L / dt
+    (as the old engine's Stage B) so near-closures stay stable."""
+    c = (hs[j, 1] - hs[j, 0], hs[j, 2] - hs[j, 1], hs[j, 3] - hs[j, 2], hs[j, 4] - hs[j, 3], u - hs[j, 4])
+    cap = 0.2 * L / DT; d = 0.0
+    for q in range(5):
+        r = k * fb[q] - Rv
+        if r > 0:
+            d += min(r, cap) * c[q]
+    return d
+
+
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
-        cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit):
+        cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad):
     nc = len(cA); ne = len(E)
     A = cA.copy(); l = cl.copy(); V = A * l
     mu = np.zeros(nc); p = np.zeros(nc); wy = np.zeros(nc); wv = np.zeros(nc); uw = np.zeros(nc)
@@ -151,6 +175,10 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
     x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0
     out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)
     vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT)
+    # R37 band split of every edge flow: states = low-passes at 5 Hz, 0.8, 2, 4, 8 kHz
+    hs = np.zeros((ne, 5)); fcs = np.array([5.0, 800.0, 2000.0, 4000.0, 8000.0]); ah = 1.0 - np.exp(-2 * np.pi * fcs * DT)
+    fb = np.sqrt(np.array([500.0, 1265.0, 2828.0, 5657.0, 11314.0]))      # band centres: base 500 Hz below 0.8 kHz (Stage A)
+    spm = np.sqrt(np.pi * RHO * MU)
     for n in range(N):
         # ---- controls (monotone cubic between frames) ----
         fr = n / spf; i0 = int(fr);
@@ -207,12 +235,24 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
                     v_ = vj
                     g_ = 1.0 if amin < 0.3 else (0.5 - amin) / 0.2
                     dp += g_ * 0.19 * RHO * v_ * v_ * (v_ / C) * np.sqrt(amin / 0.07) * noise[n]
+                if bll > 0:
+                    sl = 0.0
+                    for cc in (a, b):
+                        aa = np.sqrt(A[cc] / np.pi); bb = aa
+                        if slit and aa < 0.6:
+                            aa = 0.6; bb = A[cc] / (np.pi * aa)
+                        pe = np.pi * (3 * (aa + bb) - np.sqrt((3 * aa + bb) * (aa + 3 * bb)))
+                        sl += 0.5 * pe * l[cc] / (A[cc] * A[cc])
+                    dp -= blcorr(hs, j, uo, bll * spm * sl, Rj, Lj, fb)
                 u[j] = (uo + DT / Lj * dp) / (1 + DT * (Rj + rk) / Lj)
             elif k == 0:
                 rk = 0.0
                 if kin:
                     rk = 0.5 * RHO * abs(uo) * (kf[j] if uo > 0 else kb[j])
-                u[j] = (uo + DT / eL[j] * (p[a] - p[b])) / (1 + DT * (eR[j] + rk) / eL[j])
+                dp = p[a] - p[b]
+                if bll > 0 and kbl[j] > 0:
+                    dp -= blcorr(hs, j, uo, kbl[j], eR[j], eL[j], fb)
+                u[j] = (uo + DT / eL[j] * dp) / (1 + DT * (eR[j] + rk) / eL[j])
             elif k == 2:   # velum port (branch: no kinetic term)
                 lp = eaux[j, 0]
                 Lj = RHO * (lp / vp + l[a] / (2 * A[a]) + l[b] / (2 * A[b]))
@@ -243,6 +283,9 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
                     u[j] = (uo + DT / Lj * (p[a] - p[b] + asp)) / (1 + DT * (Rj + rk) / Lj)
             else:          # lungs
                 u[j] = (uo + DT / eL[j] * (pls[n] - p[b])) / (1 + DT * eR[j] / eL[j])
+        for j in range(ne):
+            for q in range(5):
+                hs[j, q] += ah[q] * (u[j] - hs[j, q])
         # jet speed at the narrowest cell, low-passed at 500 Hz (Birkholz 2014)
         vj = aj * vj + (1 - aj) * abs(u[kmin]) / amin if kmin < ne else vj
         # ---- continuity ----
@@ -254,7 +297,11 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
             if b >= 0:
                 net[b] += u[j]
         for c in range(nc):
-            mu[c] += DT * RHO * (net[c] - uw[c])
+            uth = 0.0
+            if bll > 0 and cwall[c] == 1:      # R37 heat conduction at the walls (Flanagan shunt, at 781 Hz like Stage A)
+                pe = cper[c] if c >= ncell else 2 * np.sqrt(np.pi * A[c])
+                uth = bll * pe * l[c] * (1.4 - 1.0) / (RHO * C * C) * np.sqrt(np.pi * 781.0 * 0.22) * p[c]
+            mu[c] += DT * RHO * (net[c] - uw[c] - uth)
             p[c] = C * C * mu[c] / V[c]
         # ---- walls (per unit area; surface = perimeter x length; tract perimeter of a circle of the current area) ----
         for c in range(nc):
@@ -294,7 +341,12 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
             dd = -A2 / (2 * LG); f2 += 3 * k2 * dd * (1 + ETA_H * dd * dd)
         v1 += DT * f1 / m1; v2 += DT * f2 / m2
         x1 += DT * v1; x2 += DT * v2
-        out[n] = u[klip] + u[knos]; ug_o[n] = ug; a1_o[n] = Amin
+        o_ = u[klip] + u[knos]
+        if wrad:
+            for c in range(nc):
+                if cwall[c] == 1 and wm[c] == 0:
+                    o_ += uw[c]
+        out[n] = o_; ug_o[n] = ug; a1_o[n] = Amin
     return out, ug_o, a1_o
 
 
@@ -308,7 +360,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None):
     areas = np.maximum(np.asarray(areas, float), FLOOR); nf, ncell = areas.shape
     spf = FS / cps; N = len(Pl)
     net, key = build(ncell, areas[0], float(lens[0]))
-    cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux = arrays(net)
+    cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kbl, wm = arrays(net)
     Af, Am = mono_frames(areas); Lf, Lm = mono_frames(lens); vpf, vpm = mono_frames(np.maximum(vp, FLOOR))
     t = np.arange(N) / FS; tf = np.arange(nf) / cps
     ad = np.interp(t, tf, addu); a0s = A_ADD + (1 - ad) / (1 - H_ADD) * (A_ABD - A_ADD)
@@ -319,7 +371,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None):
     anoise = sosfilt(butter(2, [300, 3000], 'band', fs=FS, output='sos'), rng.standard_normal(N)); anoise *= ASPG / 4e-6 / anoise.std()
     o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD)
     y = np.diff(o, prepend=0.0) * FS            # radiated pressure ~ d/dt of the outflow
     y = resample_poly(y, 1, 4)
     return y, ug, ag
@@ -349,36 +401,40 @@ def f0_of(x, fs, lo=60, hi=400):
     a, b = int(fs / hi), int(fs / lo); k = a + np.argmax(r[a:b]); return fs / k
 
 
-def check_tube():
-    """check (1): uniform 17.5 cm tube, rigid closed glottis end, impulse flow -> resonances"""
-    import numpy.fft as F
-    global DISP
-    n = 44; L = 17.5
-    net, key = build(n, np.full(n, 3.0), L, piri=False)
-    cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux = arrays(net)
-    cwall[:] = 0
-    N = int(0.3 * FS)
-    Af = np.full((2, n), 3.0); Am = np.zeros((2, n)); Lf = np.full(2, L); Lm = np.zeros(2)
+def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4):
+    """closed-glottis impulse response of a fixed tube (glottis shut after a short puff): lip + nostril outflow at FS"""
+    n = len(areas)
+    net, key = build(n, np.asarray(areas, float), L, piri=piri)
+    cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kbl, wm = arrays(net)
+    if not walls:
+        cwall[:] = 0
+    N = int(dur * FS)
+    Af = np.vstack([areas, areas]).astype(float); Am = np.zeros_like(Af); Lf = np.full(2, L); Lm = np.zeros(2)
     vpf = np.full(2, FLOOR); vpm = np.zeros(2)
-    a0s = np.full(N, -1.0)                    # glottis shut (negative rest area)
-    pls = np.zeros(N); pls[0] = 0.0
-    noise = np.zeros(N); anoise = np.zeros(N)
-    # impulse: one-sample lung pulse is blocked by the shut glottis, so excite with a pressure kick in the first tract cell
-    o, ug, ag = run_kick(N, n, Af, Am, Lf, Lm, vpf, vpm, a0s, cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key)
-    H = np.abs(F.rfft(np.diff(o) * np.hanning(len(o) - 1))); f = F.rfftfreq(len(o) - 1, DT)
-    pk = [f[i] for i in range(1, len(H) - 1) if H[i] > H[i - 1] and H[i] > H[i + 1] and 200 < f[i] < 4000 and H[i] > 0.002 * H.max()]
-    return pk
+    a0s = np.full(N, -1.0); a0s[:8] = 0.2
+    pls = np.zeros(N); pls[:8] = 1000.0
+    z = np.zeros(N); qs = np.ones(N)
+    o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z,
+                    cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
+                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False)
+    return o
 
 
-def run_kick(N, n, Af, Am, Lf, Lm, vpf, vpm, a0s, cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key):
-    noise = np.zeros(N); noise[0] = 0
-    pls = np.zeros(N); pls[:20] = 0.0
-    # a short flow puff: open the glottis for 10 samples with lung pressure, then shut it for good
-    a0s = a0s.copy(); a0s[:8] = 0.2; pls[:8] = 1000.0
-    qs = np.full(N, 1.0)                       # folds shut after the puff (negative rest area)
-    return run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, noise,
-               cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
-               False, False, FLOOR, False)
+def peaks_bw(o, fmax=4000):
+    """resonance frequencies and -3 dB bandwidths of the outflow's spectrum"""
+    import numpy.fft as F
+    x = o[16:]; nf = 1 << 20
+    H = np.abs(F.rfft(x, nf)); f = F.rfftfreq(nf, DT); H2 = H ** 2
+    out = []
+    for i in range(2, len(H) - 2):
+        if f[i] > fmax:
+            break
+        if f[i] > 150 and H[i] > H[i - 1] and H[i] >= H[i + 1] and H[i] > 0.01 * H.max():
+            h = H2[i] / 2; lo = i; hi = i
+            while lo > 0 and H2[lo] > h: lo -= 1
+            while hi < len(H2) - 1 and H2[hi] > h: hi += 1
+            out.append((round(f[i]), round(f[hi] - f[lo], 1)))
+    return out
 
 
 def plan(line='moon', P0=5.7):
@@ -400,7 +456,15 @@ def plan(line='moon', P0=5.7):
 if __name__ == '__main__':
     what = sys.argv[1]
     if what == 'tube':
-        print('uniform 17.5 cm tube resonances (expect 500 / 1500 / 2500 / 3500):', [round(x) for x in check_tube()])
+        o = impulse(np.full(44, 3.0), 17.5, walls=False, bll=0.0, piri=False)
+        print('uniform 17.5 cm rigid tube, no friction (expect 477 / 1432 / 2387 / 3342 with end correction):', peaks_bw(o))
+    elif what == 'bw':
+        art, areas, lens, vp, addu, f0, cps = plan()
+        k = int(np.argmax(np.min(areas[:, 5:], 1)))              # the most open frame of the moon line
+        print('frame %.2f s, min area %.2f cm2' % (k / cps, areas[k, 5:].min()))
+        for bl_ in (0.0, BLL):
+            print('BL_LOSS %.2f:' % bl_, peaks_bw(impulse(areas[k], lens[k], bll=bl_)))
+        print('Hanna 2016 men, closed glottis: B1 45 +- 5, B2 60 +- 15, B3 65 +- 20 Hz')
     elif what == 'vowel':
         art, areas, lens, vp, addu, f0, cps = plan()
         k = int(1.2 * cps)                    # inside "moon"

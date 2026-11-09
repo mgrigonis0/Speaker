@@ -1,6 +1,6 @@
 # 07 Walls (yielding tissue) and the voice bar
 
-Synced through: R27 (2026-11-08) — "Our model" checked against `singer.WALL_RAD` / `WRADM` (R9).
+Synced through: R37 (2026-11-09) — "Our model" checked against `singer.WALL_RAD` / `WRADM` (R9).
 
 ## Human
 - Walls yield (mass-dominated, highly dissipative): closed-tract resonance 150-200 Hz, ~70 Hz of F1 bandwidth from walls
@@ -55,6 +55,11 @@ Synced through: R27 (2026-11-08) — "Our model" checked against `singer.WALL_RA
 - 2026-11-05 R15: with the seal on, voicing stops in every closure (b d g voiced 0.9-1.0 → 0.0; singers 0.5-0.9) — the wall
   voice (R9) was not on in that run; seal + wall voice together do not appear in the run log (R1-R27) — the stop subsystem
   is to be built on the physics bench (PLAN §5b), which does not exist yet.
+
+- 2026-11-09 R37 (engine v2, real seals): wall radiation (Birkholz & Zhang 2025) adds nothing in sealed voiced closures because
+  voicing stops within ~20 ms of the seal (glottal AC 300 → 21 cm³/s; the mean flow fills the yielding walls until the oral
+  pressure reaches the lungs'). Passive walls alone do not keep voicing: **active expansion (Rothenberg 1968: 6-10 ml, τ 70-90 ms)
+  is the missing piece** for the voice bar.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

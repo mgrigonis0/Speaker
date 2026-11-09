@@ -1,6 +1,6 @@
 # 06 Tract acoustics — 1D network, losses, radiation, above 5 kHz
 
-Synced through: R36 (2026-11-08) — "Our model" and discoveries checked against `phys_tract.py` / `phys_glottis.py` defaults.
+Synced through: R37 (2026-11-09) — "Our model" and discoveries checked against `phys_tract.py` / `phys_glottis.py` defaults.
 
 ## Human
 - Plane waves (1D) hold to ~4-5 kHz; above, transverse (3D) modes add resonances / anti-resonances (Freixes 2019; Arnela
@@ -73,6 +73,10 @@ Synced through: R36 (2026-11-08) — "Our model" and discoveries checked against
   (477 / 1433 / 2390 Hz with the end correction) and the moon 0.81 clicks /s (old engine 2.96): **the old engine's clicks are mostly its
   own construction**. The k click left is the displacement flow (Maeda) of 16 cells shutting together with no path out for their
   air; without it 0.27 /s. Seals now silent: voice bar missing (07).
+
+- 2026-11-09 R37 (v2): √f boundary-layer friction (banded, Stage A factor 1.25) alone gives closed-glottis B1 25-31 / B2 30-32 Hz;
+  with the wall heat-conduction shunt (Flanagan) B1 30-37 / B2 37 (Hanna 45 / 60); the moon's voiced 4-12 kHz −20.8 → −26.3 dB re
+  loud level (singers −36): the losses give 5 dB, the rest is the source (IF72 closure).
 
 ## Couplings
 - Every source (04, 11) goes through it; loads the folds (04); front-cavity ring at releases (09); output (sound).
