@@ -1068,3 +1068,24 @@ disagree, the code wins.
 - Map: overview BODY-MAP §6 (stamp R38) · nodes 11 (v2 noise by place; levels / centroids on v2) · parameters none, because v2's
   constants live in `v2.py` (not shipping) · DATA none, because no data set changed
 - Commit: same commit
+
+## R39 — 2026-11-09 — engine v2: active pharyngeal expansion in voiced obstruents (voice bar)
+- Iteration / component: I2 / 07 walls · 01 control (an active gesture) · Kind: modelling (v2).
+- Why: R37 — voicing stops within ~20 ms of every seal, so the walls have nothing to radiate; ear: cuts at consonants.
+- Change: during the hold of every voiced obstruent (b d g v dh z zh jh) the pharynx (2.4-8 cm above the glottis) enlarges by
+  V_E = 8 ml with a first-order time constant of 80 ms, and relaxes with the same constant after the release (Rothenberg 1968: active
+  expansion 6-8 ml, to 10; τ ~70-90 ms; map 07). Enters as extra cell volume (air pressure falls as the volume grows, mass kept).
+  No new fitted number; 8 ml / 80 ms are the published middles.
+- Prediction: moon closure dips (5 ms, 0.1-5 kHz re loud level): n-d-dh −69 → −20...−35 dB; glottal AC flow in the d / dh holds
+  (1.99-2.09 s) ≥ 30 % of the vowel's (R37: 7 %); clicks ≤ 0.6 /s; vowels unchanged (expansion only in holds).
+- Command: `V2_DISP=0 V2_F0Q1=147 python3 v2.py moon r39`; `v2_probe.py`; glottal AC from `renders/v2_moon_r39_ug.npy`.
+- Result (after): first try expanded also at the line-initial g of "Give" (breath not up yet): a sealed cavity enlarged with no
+  inflow made **+37 / +27 dB implosive clicks** at 0.28 / 0.36 s → expansion only for holds that start with the breath up
+  (lung ≥ 90 % of its plateau; declared: the gesture serves ongoing voicing). Then: glottal AC in the d of "and the" (2.00-2.02 s)
+  **52 / 17 / 9 % → 71 / 75 / 55 %** of the vowel's (prediction ≥ 30 %: met for the d); the dh after it (2.05-2.09) stays 3-19 %
+  (its plan constriction barely opens: 0.0005 cm², R25b — the known plan fault); v of "give" 110 % (unchanged). Closure dip n-d-dh
+  **−69 → −52 dB** (predicted −20...−35: missed — the dh holds the dip). Clicks **0.54 → 0.81 /s** (new: the d of "cold" 2.68 s,
+  +9 dB; prediction ≤ 0.6: missed). Sells z −13.7 → −10.3 dB; vowels / HF unchanged (−26.6 dB).
+- Map: overview BODY-MAP §6 (stamp R39) · nodes 07 (active expansion built in v2: voicing kept through the d; implosion when
+  the breath is not up) · parameters none, because v2's constants live in `v2.py` (not shipping) · DATA none, because no data set changed
+- Commit: same commit

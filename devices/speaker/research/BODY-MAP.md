@@ -3,7 +3,7 @@
 **Where things live (2026-11-05):** vision and plan `PLAN.md` · data `DATA.md` · run log `RUNS.md` · this map + `map/` ·
 history `notes/INDEX.md`.
 
-**Map synced through: R38 (2026-11-09).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
+**Map synced through: R39 (2026-11-09).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
 (`notes/map-audit-2026-11-08.md`). This stamp is machine-checked: `python3 prototype/map_check.py` (also run by `gate.py`) fails
 when it is older than the newest closed run in `RUNS.md`, or when a node (or register) named in a run's `Map:` line is
 stamped older than that run. **A run is not closed until its `Map:` line in
@@ -168,6 +168,7 @@ run that changes a part, a coupling or a status — the `Map:` line of the run s
 - 2026-11-08 (R36, engine v2): the whole physics layer rebuilt in one consistent per-sample design (`prototype/v2.py`, old engine untouched): uniform tube exact, moon 0.81 clicks /s with everything on (old 2.96, our plan in VTL 0.54), 0.27 /s without the displacement flow of shut cells (the k of "cold"). With real seals the closures are silent (no voice bar): the cuts are the next piece. Ear pending.
 - 2026-11-09 (R37, v2 losses + voice bar): √f friction + wall heat conduction bring v2's bandwidths to B1 30-37 / B2 37 Hz (Hanna 45 / 60) and the hiss down 5 dB (still ~10 dB bright: the IF72 source). The voice bar does nothing because voicing stops within ~20 ms of every seal: active cavity expansion (Rothenberg 1968) is the missing piece.
 - 2026-11-09 (R38, v2 noise by place): the teeth-obstacle source only where the jet meets the teeth, a free jet elsewhere: the short hisses at g / dh / d-dh are gone (ear: "short hisses where the consonant is not an s"); /s/ is now 6-12 dB weak and fricatives too bright (v2 gains still the old engine's).
+- 2026-11-09 (R39, v2 active expansion): the pharynx enlarges 8 ml (τ 80 ms, Rothenberg 1968) in voiced obstruent holds: voicing now continues through the d of "and the" (glottal AC 9-52 % → 55-75 % of the vowel's); the dh after it stays nearly silent (its plan constriction barely opens); expanding a sealed cavity before the breath is up makes an implosive click (gated).
 - 2026-11-08 (map reconciliation, `notes/map-audit-2026-11-08.md`): this overview, the "Our model" sections of nodes 01 /
   06-12, the parameter register and the open-items register brought up to the code; stamps and `prototype/map_check.py` added
   after the overview had not been revisited since 2026-11-05.
