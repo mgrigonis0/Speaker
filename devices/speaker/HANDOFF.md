@@ -11,14 +11,14 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
 2. Read `CONVENTIONS.md`, this file, `research/PLAN.md` (§5b = how every change is checked), the newest entries of
-   `research/RUNS.md` (R18-R37); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
+   `research/RUNS.md` (R18-R40); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
    notes are valid.
 3. The container is wiped between chats: re-fetch data (`research/DATA.md`; `tools/fetch_phase_data.sh` minus Mainka / Dresden
    is enough for scorecard and gate, ~10 min; `pip install numba` works); rebuild VocalTractLab
    (`tools/vtl/README.md`: g++ the library directly); **TADA must be re-attached by the user** (zip; unpack to
    `/home/claude/ref/tada`, never into git).
 4. **Check the map before anything else:** `cd prototype && python3 map_check.py` (0 problems expected; the overview and nodes
-   carry `Synced through: R37 (2026-11-09)`). If it fails, fix the map first (code wins), then continue. Every run you close
+   carry `Synced through: R40 (2026-11-09)`). If it fails, fix the map first (code wins), then continue. Every run you close
    needs its `- Map:` line in `RUNS.md` and the stamps moved in the same commit.
 5. Long jobs: run with the tool's background mode (not `&`, which dies), cache to `/home/claude/data`. Never
    `pkill -f` a pattern that also matches the command itself (it kills its own shell).
@@ -70,6 +70,12 @@ our plan through VTL 0.54), **0.27 /s** without the displacement flow of shut ce
 squeezed out of 16 cells that shut together). So the old engine's clicks were mostly its own construction. With real seals
 the closures go silent (g −94, n-d-dh −55, k −77 dB; singers −18...−27): the **voice bar** (wall radiation, Birkholz & Zhang
 2025; cavity expansion, Rothenberg 1968) is the next piece, then pitch reflexes (v2 −60...+61 cents) and noise gains.
-Ear on v2 (11-09 02:02): clicks down, words lost after "give me", hissy. **R37:** √f friction + wall heat conduction (B1 30-37 Hz, hiss −5 dB, still ~10 dB bright = IF72 source); the voice bar does nothing because voicing stops within ~20 ms of every seal → **next: active cavity expansion in voiced stops (Rothenberg 1968) and a softer-closing source**. `renders/v2_moon_r37.mp3` waits for the ear. VTL source (GPL, read-only) re-clone:
+v2 since (11-09): R37 √f friction + wall heat conduction; R38 noise by place (teeth dipole only near the teeth: the short
+hisses at g / dh / d-dh gone, ear 16:53 asked for it); R39 active pharyngeal expansion in voiced holds (Rothenberg: 8 ml, 80 ms;
+voicing kept through the d, gated on the breath being up); R40 triangular glottis (voiced 4-12 kHz −38.9 dB re loud, singers
+−36; pitch −7...+14 cents with `V2_F0Q1=173`). Render with `V2_DISP=0 V2_F0Q1=173 python3 v2.py moon <tag>`. Open: the
+consonant transients now stand out against the darker voice (dh frication, the k's closure-side jet burst; clicks 1.88 /s),
+/s/ 6-12 dB weak and fricatives too bright (v2 noise gains not calibrated on v2), the dh of "and the" nearly shut in the plan.
+`renders/v2_moon_r38/r39/r40.mp3` wait for the ear. VTL source (GPL, read-only) re-clone:
 `git clone --depth 1 https://github.com/TUD-STKS/VocalTractLabBackend-dev /home/claude/ref/vtlsrc`
 (`notes/web-search-2026-11-08.md`). Earlier: velum timing from MOCHA (R34-R35b, switches `SPEAKER_VPM` / `VPS`, off).
