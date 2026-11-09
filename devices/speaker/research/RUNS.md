@@ -1041,3 +1041,30 @@ disagree, the code wins.
   voicing in the seal: active expansion is the missing piece) · parameters none, because v2's constants live in `v2.py` (not
   shipping) · DATA none, because no data set changed
 - Commit: same commit
+
+## R38 — 2026-11-09 — engine v2: turbulence noise by place (obstacle only where the jet meets the teeth)
+- Iteration / component: I2 / 11 turbulence · Kind: modelling (v2; R36's simplification undone with the old engine's
+  published split).
+- Why: ear 16:53 "short hisses … where the consonant is not comprised of an s sound"; all four (g, dh, d-dh, k) are v2's jet
+  noise (R37 ear note): every narrowing got the teeth-obstacle dipole at the /s/ gain.
+- Change: source p = ρ v² √(A / 0.07) [w JET_AD (v / c) + (1 − w) JET_AQ (v / c)²] (Stevens 1998 / Shadle: dipole at an obstacle,
+  quadrupole for a free jet; JET_AD 0.19 / JET_AQ 0.10 the old engine's men's /s/ and /f/ calibration), w = 1 when the jet leaves
+  0.4-2 cm behind the teeth (the old engine's OBS_RAMP / TEETH_REACH, hand-picked, declared), ramping to 0 at the teeth and 0 beyond
+  2 cm; teeth from the plan (`art['teeth']`, cm behind the lip opening); the obstacle part enters at the teeth, the free part just
+  after the constriction.
+- Prediction: moon short hisses (3-10 kHz within 10 dB of the 0.1-5 kHz level) at g / dh / d-dh / k: peak −14 → ≤ −30 dB re the
+  loud level; sells line: /s/ and /sh/ hold levels re vowel within ±5 dB of NUS men (s −13, sh −9.5); clicks ≤ 0.6 /s.
+- Command: `V2_DISP=0 V2_F0Q1=147 python3 v2.py moon r38` / `… sells r38`; `v2_probe.py`, `v2_fric.py`.
+- Result (after): moon short hisses (`v2_probe.py` hiss frames): **g 0.37, dh 0.99-1.07, d-dh 2.03-2.12 gone** (r37 peak −14 dB);
+  left: the k of "cold" (2.33 closure −12, 2.43-2.44 release −11 dB) and the final t (−23). The k's front contact edge sits 3.6-4.0 cm
+  behind the lips in the plan (the velar closure spans 16 cells forward), i.e. 1.8-2.2 cm behind the teeth: inside the old
+  engine's 2 cm reach, so it is an obstacle jet by the rule; its release level is near the singers' k release (−8.5 dB, M5), the
+  closure-side burst (2.33) is not. Jet speed capped at the lungs' Bernoulli speed (old engine's cap): no change. Clicks 0.54 /s
+  (k 2.33 +18, 2.43 +16; prediction ≤ 0.6: met). Sells (`v2_fric.py`, hold level re vowel / centroid): **sh −13.2 dB** / 9.2 kHz
+  (NUS −9.5 / 4.1: level met, centroid 2 × high), **s −25.5 and −19.3** / 7.9-8.2 kHz (NUS −13 / 6.6: level missed by 6-12 dB),
+  t −25 / −11.5, z −13.7. Jet off: sh −74, s −33 / −43 (the noise is the whole fricative). Reading: the place split works for the
+  stops and dh; /s/ is weak and every fricative too bright — v2 places the obstacle source at the teeth edge but the spectrum
+  (front cavity) and the gains are the old engine's calibration on a different tube (to recalibrate on v2 with held-out checks).
+- Map: overview BODY-MAP §6 (stamp R38) · nodes 11 (v2 noise by place; levels / centroids on v2) · parameters none, because v2's
+  constants live in `v2.py` (not shipping) · DATA none, because no data set changed
+- Commit: same commit

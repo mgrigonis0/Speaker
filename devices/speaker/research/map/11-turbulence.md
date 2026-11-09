@@ -1,6 +1,6 @@
 # 11 Turbulence — frication, aspiration, burst noise
 
-Synced through: R27 (2026-11-08) — "Our model" corrected against `singer.JET_FC` / `phys_glottis.JET_SQA` defaults (it still said "500 Hz off, no √A").
+Synced through: R38 (2026-11-09) — "Our model" corrected against `singer.JET_FC` / `phys_glottis.JET_SQA` defaults (it still said "500 Hz off, no √A").
 
 ## Human
 - A jet through a constriction (v = Q / A) makes noise, much louder when it hits an obstacle (teeth) (Shadle); level grows
@@ -51,6 +51,12 @@ Synced through: R27 (2026-11-08) — "Our model" corrected against `singer.JET_F
   sells; /k/ 1.1 → 3.9) — the jet speed at 500 Hz needs the pressure to be held behind the closure; but far too loud inside the
   hold (t hf −32 → +6 dB): the 0.01 cm² floor becomes a jet at full pressure (M13). With the seal (R15) the holds stay loud
   above 2 kHz with no air leaving — sound made inside the sealed tube, cause not found.
+
+- 2026-11-09 R36-R38 (engine v2): R36 gave every narrowing the teeth dipole at the /s/ gain → short hisses at g / dh / d-dh / k
+  (ear 16:53). R38 restores the split (dipole only 0.4-2 cm behind the teeth, quadrupole elsewhere; jet speed capped at the lungs'
+  Bernoulli speed): those hisses gone; the k still counts as an obstacle jet (its plan contact edge is 1.8-2.2 cm behind the teeth).
+  Sells on v2: sh −13.2 dB re vowel (NUS −9.5), s −25.5 / −19.3 (NUS −13), centroids 7.9-9.2 kHz (NUS s 6.6, sh 4.1): v2 needs its
+  own calibration of the two gains and a check of the front-cavity spectrum.
 
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).

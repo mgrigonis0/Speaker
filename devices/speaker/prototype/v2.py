@@ -35,6 +35,7 @@ FLOOR = float(os.environ.get('V2_FLOOR', '1e-4'))
 BLL = float(os.environ.get('V2_BL', '1.25'))       # R37: boundary-layer loss factor (Stage A BL_LOSS, Hanna 2016); 0 = off
 WRAD = os.environ.get('V2_WRAD', '1') == '1'       # R37: tract + nose walls radiate (Birkholz & Zhang 2025)
 JETG = float(os.environ.get('V2_JET', '0.19'))     # jet noise gain (old engine's men's s / f calibration; not re-fitted in v2)
+JAQ = float(os.environ.get('V2_JAQ', '0.10'))      # R38 free-jet (quadrupole) gain: old engine's men's /f/ calibration
 ASPG = float(os.environ.get('V2_ASP', '4e-6'))     # aspiration gain (declared, not fitted)
 
 # IF72 two-mass constants (Ishizaka & Flanagan 1972), cgs
@@ -166,7 +167,7 @@ def blcorr(hs, j, u, k, Rv, L, fb):
 
 
 @nb.njit(cache=True, fastmath=False)
-def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
+def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad):
     nc = len(cA); ne = len(E)
     A = cA.copy(); l = cl.copy(); V = A * l
@@ -198,6 +199,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
             if disp:
                 mu[c] -= RHO * (Vn - V[c])
             V[c] = Vn
+        tth = teeth[min(i0, teeth.shape[0] - 1)]
+        kteeth = ncell - 1 - int(tth / (Ltot / ncell))
         vp = h00 * vpf[i0] + h10 * vpm[i0] + h01 * vpf[i0 + 1] + h11 * vpm[i0 + 1]
         if vp < floor:
             vp = floor
@@ -231,10 +234,20 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise,
                     if d > 0:
                         rk = 0.5 * RHO * abs(uo) * d
                 dp = p[a] - p[b]
-                if a == kmin + 1 and uo > 0 and amin < 0.5:
-                    v_ = vj
+                if amin < 0.5 and u[kmin] > 0:
+                    # R38: dipole where the jet meets the teeth (0.4-2 cm behind them, ramped), quadrupole otherwise
+                    v_ = min(vj, np.sqrt(2 * max(pls[n], 0.0) / RHO))   # no jet faster than the lungs' Bernoulli speed (old engine, map 03)
                     g_ = 1.0 if amin < 0.3 else (0.5 - amin) / 0.2
-                    dp += g_ * 0.19 * RHO * v_ * v_ * (v_ / C) * np.sqrt(amin / 0.07) * noise[n]
+                    dexit = (ncell - (kmin + 1)) * l[0]              # jet exit, cm behind the lip opening
+                    rel = dexit - tth
+                    w = 0.0
+                    if 0.0 < rel < 2.0:
+                        w = min(1.0, rel / 0.4)
+                    base = g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * noise[n]
+                    if a == kmin + 1:
+                        dp += (1.0 - w) * jaq * (v_ / C) ** 2 * base
+                    if a == kteeth and w > 0:
+                        dp += w * jad * (v_ / C) * base
                 if bll > 0:
                     sl = 0.0
                     for cc in (a, b):
@@ -354,7 +367,7 @@ def mono_frames(Y):
     Y = np.asarray(Y, float); return Y, pchip_slopes(Y)
 
 
-def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None):
+def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None, teeth=None):
     """frames at cps: areas (nf, ncell) glottis->lips, lens (nf), vp (nf), addu (nf), f0 target (nf, Hz), Pl per sample.
     -> (sound at 44.1 kHz, glottal flow at FS, min glottal area at FS)"""
     areas = np.maximum(np.asarray(areas, float), FLOOR); nf, ncell = areas.shape
@@ -367,9 +380,10 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None):
     qs = np.interp(t, tf, f0_frames) / F0_Q1
     rng = np.random.default_rng(23)
     sos = butter(2, [200, 10000], 'band', fs=FS, output='sos')
-    noise = sosfilt(sos, rng.standard_normal(N)); noise *= JETG / 0.19 / noise.std()
+    noise = sosfilt(sos, rng.standard_normal(N)); noise /= noise.std()
     anoise = sosfilt(butter(2, [300, 3000], 'band', fs=FS, output='sos'), rng.standard_normal(N)); anoise *= ASPG / 4e-6 / anoise.std()
-    o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise,
+    tt_ = np.full(nf, 1.9) if teeth is None else np.asarray(teeth, float)
+    o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
                     key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD)
     y = np.diff(o, prepend=0.0) * FS            # radiated pressure ~ d/dt of the outflow
@@ -414,7 +428,7 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4):
     a0s = np.full(N, -1.0); a0s[:8] = 0.2
     pls = np.zeros(N); pls[:8] = 1000.0
     z = np.zeros(N); qs = np.ones(N)
-    o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z,
+    o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
                     False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False)
     return o
@@ -480,7 +494,7 @@ if __name__ == '__main__':
         art, areas, lens, vp, addu, f0, cps = plan(what)
         N = int(len(lens) / cps * FS)
         t0 = time.time()
-        y, ug, ag = synth(areas, lens, vp, addu, f0, lung(N, 5.7))
+        y, ug, ag = synth(areas, lens, vp, addu, f0, lung(N, 5.7), teeth=art['teeth'])
         print('rendered %.2f s in %.0f s' % (N / FS, time.time() - t0))
         np.save(os.path.join(REN, 'v2_%s_%s_ug.npy' % (what, tag)), ug[::4])
         print('wrote', save(y, 'v2_%s_%s' % (what, tag)))
