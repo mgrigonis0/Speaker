@@ -1112,3 +1112,45 @@ disagree, the code wins.
 - Map: overview BODY-MAP §6 (stamp R40) · nodes 04 (triangular glottis in v2: source tilt and pitch) · parameters none, because v2's
   constants live in `v2.py` (not shipping) · DATA none, because no data set changed
 - Commit: same commit
+
+## R41 — 2026-11-09 — the human bench: our engine sings lines real men sang, compared sound by sound
+- Iteration / component: I2 / 12 measures · Kind: measuring (new yardstick; no engine change).
+- Why: user 18:08 — "you need as much live recordings of live humans as possible to try and measure how much the engine is able
+  to recreate what an actual human is saying by comparison". Every probe so far compares one chosen feature to singer averages;
+  our test lines (row / sells / moon) were never sung by a person, so no whole-sound comparison was possible and the ear carried
+  the judgement alone.
+- Change: `prototype/human_bench.py`. (1) A NUS-48E phrase (hand phone labels) sung by a man is rendered through v2 with **his**
+  phones, **his** phone times and **his** pitch track (Praat) — our body and gesture shapes, nothing else ours. (2) Per phone:
+  log-mel spectrum (40 bands 0.1-8 kHz, 5 ms), each file level-normalised by its own vowels, each phone resampled to 8 frames, mean
+  |dB| difference = the phone's distance. (3) A phone recognizer trained on human speech (wav2vec2 xlsr-53 espeak, CTC) scores
+  each labelled phone (posterior of the right phone inside its interval). Songs 05 / 11 / 15 / 20: each sung by two men, so
+  human-vs-human gives the floor.
+- Checks before any reading of ours (the yardstick must pass them): (a) man vs man on the same phrase < ours vs man; (b) a man's
+  file with clicks / muffling added scores worse than the clean one, at the phones touched; (c) the recognizer on the men's own
+  sung phones: right phone ranked first in ≥ 50 % (singing is harder than speech); (d) on our renders the user has judged (v2 R36 →
+  R37 and old i2end), the ranking follows his verdicts where he gave an order.
+- Prediction: man-vs-man per-phone distance median 4-7 dB; ours vs man 8-12 dB; our worst phones = stops and fricatives
+  (k, d, dh, s), vowels nearest; recognizer: men ≥ 50 % right, ours ≤ 25 %.
+- Command: `python3 human_bench.py` (renders + table into `renders/hb_*`).
+- Result (after): 64 phrases (songs 05 / 11 / 15 / 20, 8 phrases from each of the 8 men's files), 675 phones matched in both men;
+  v2 render ~10-20 s per phrase. Pitch: v2 sang ~1 semitone flat at 210-220 Hz (F0 command calibrated at 147 Hz) → one declared
+  open-loop correction pass (`HB_PITCHFIX`), after it within ~2 %. **Checks:** (a) man vs man per-phone distance median 8.0 dB,
+  ours vs the man whose timing / pitch we used 11.0, ours vs the other man the same (13.1 / 13.4 on the first phrase) — passes;
+  (b) clicks added to a man's phrase: touched phones 16-19 dB peak vs 0 untouched (8-9 on the neighbour whose window holds the
+  click), a 2 kHz low-pass 10-12 dB — passes; (c) the recognizer hears the men's phones right 72 % (other man 72 %; vowels 48 %,
+  consonants 83-97 %) — passes (≥ 50 %); (d) on our old moon renders it gives 22-30 % for all of them (i2end 26, v2 cand 22, R37 22,
+  R38 30, R39 26, R40 22): no order the ear gave can be checked — all near the floor, as the ear said ("quite unintelligible") —
+  **not validated against the ear yet**. Map (dB, median; peak = worst 5 ms point in the phone):
+  ALL ours 11.0 / man 8.0 (gap +3.0), peak 20.3 / 10.5, heard right ours 35 % vs man 72 %; vowels +1.7 (peak 21.5 vs 10.2; heard
+  16 % vs 48 %); stops +7.0 (49 % vs 88 %); fricatives +7.4 (39 % vs 83 %); nasals +2.1 (74 % vs 96 %); liquids / glides +3.7
+  (31 % vs 87 %). Largest gaps per phone: **w +13.2 (heard as b / p: 0 % right)**, f +11.8, t +10.9, **hh +9.7 (heard f / x, 0 %)**,
+  iy +5.7, s +5.5, k +5.3 (heard t: 21 %), b, **sh +5.2 (heard s: 6 %)**, ng, d (heard t: 32 %); l heard v / t / z (21 %); v, dh 0 %;
+  ay 0 % (men 44 %). Peaks: ours' worst 5 ms point is ~10 dB further from the man than his phones are from each other's, in every
+  class including vowels (jumps inside phones, not only at consonants).
+  Prediction: man-man 4-7 dB (8.0: missed, singers differ more); ours 8-12 (11.0: met); worst = stops / fricatives (met; the
+  single worst are w and hh); recognizer men ≥ 50 % (72: met), ours ≤ 25 % (35: missed).
+  Listening pairs (man, then ours, same words / timing / pitch): `renders/hb_pair_JLEE_sing_05_p01.mp3`, `hb_pair_JLEE_sing_15_p01.mp3`.
+- Map: overview BODY-MAP §6 (stamp R41) · nodes 12 (the human bench and the phone recognizer: tools, checks, the first map) ·
+  parameters none, because no engine number changed · DATA none, because NUS-48E (all 96 wavs) and the recognizer weights are fetched,
+  not added to the data sets (weights in /home/claude/data/hf)
+- Commit: same commit

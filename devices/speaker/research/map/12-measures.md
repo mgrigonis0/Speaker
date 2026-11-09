@@ -1,6 +1,6 @@
 # 12 Measures, references, yardsticks
 
-Synced through: R33 (2026-11-08) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
+Synced through: R41 (2026-11-09) — tools, yardstick and "discoveries about measuring" checked against `prototype/`, `tools/vtl/` and RUNS R1-R27.
 
 > 2026-11-05: the list of data sets (IDs D1-D12, status, licence, fetch) lives in `../DATA.md`; the table below is the
 > older per-measure view, kept for its notes.
@@ -47,6 +47,8 @@ Synced through: R33 (2026-11-08) — tools, yardstick and "discoveries about mea
 | `m15_release_hf.py` | release 10-20 kHz vs 2-10 kHz |
 | `click_count.py` | HF impulses (caveat: fooled by one huge spike; read with release levels) |
 | `m15_dbg_render.py` / `singer.DBG` | per-sample network record |
+| **`human_bench.py` (R41)** | **the human bench**: v2 sings a NUS-48E phrase with the man's own phones, phone times and pitch (Praat; one declared pitch-correction pass); per phone: log-mel distance (40 bands 0.1-8 kHz, 5 ms, level re the file's vowels, floor −60 dB) mean and 5 ms peak, ours vs that man, the other man (same song) vs him, ours vs the other man; `render` / `batch` / `table` / `report` / `degrade` |
+| **`phone_ear.py` (R41)** | **a listener trained on human speech**: wav2vec2 lv-60 espeak (CTC, IPA); per labelled phone, is the right phone the top token over its interval; men's sung phones 72 % right (vowels 48 %); weights in `/home/claude/data/hf` (not in git) |
 
 ## Discoveries about measuring
 - 2026-11-03: NUS label clock wrong (M4 `label_scale`); labels misplace bursts 20-40 ms → releases found in the audio.
@@ -91,7 +93,13 @@ Synced through: R33 (2026-11-08) — tools, yardstick and "discoveries about mea
   /s (max 0.93, 150 files), ours moon 2.96 / row 0.81 / sells 0.97, our plan in VTL 0.54 / 0.41 / 0.65, VTL's own plan 0.00. The
   per-boundary record: `singer.DBG_WIN = (t0, t1)` stores every boundary flow and section pressure per sample inside the window.
 
+- 2026-11-09 R41: **the human bench** (user 18:08: compare against live humans, not feature by feature). Checks: man vs man 8.0 dB <
+  ours vs man 11.0; added clicks / muffling are seen at the phones they touch; the recognizer hears the men 72 % right. **Not yet
+  validated against the ear**: on the moon renders the user ranked, the recognizer gives 22-30 % for all (the moon has no human
+  version, so only the recognizer applies there). First map: see RUNS R41.
+
 ## Open questions
+- **The human bench against the ear**: does the bench's ranking of two versions follow the user's? (Pairs to be heard.)
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click): `click_probe.py` (R29) does it for the moon (singers 0.2-0.4 /s vs 7 /s); not yet in the scorecard or the gate.
 - **A plan-bench measure that sees a corner in the plan's release** (area slope breaks per 1-ms frame works: R27) — validated
   on a known case? Not yet.
