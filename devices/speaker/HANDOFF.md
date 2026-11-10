@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-10, stage 1 open (branch `stage-b`)._
+_Last updated: 2026-11-11, planning brief written (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -21,17 +21,16 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 ## Current state
 - **Method (user, 2026-11-10): derive the body, fit the skill; one question per batch; the ear per stage** (`PLAN.md` §3).
 - **Live path:** `lyrics → score (plan) → g_* (geometry) → v2 (physics)`; everything else is in `prototype/archive/`.
-  Settings that differ from code defaults: `prototype/body.json` (now `V2_DISP=0`, `V2_F0Q1=173`).
+  Settings that differ from code defaults: `prototype/body.json` (now `V2_DISP=0`, `V2_F0Q1=173`, `V2_ASP=9`).
 - **Scoreboard:** `python3 bench.py run <tag> --fast [--set NAME=VALUE]` (8 phrases, ~2 min) or without `--fast`
-  (64 phrases + atlas); `bench.py diff A B`; results in `research/runs/<tag>/`. Baseline: `r41` (the default body:
-  10.99 dB from the man, man-to-man 8.03, recognizer 35 % vs 72 %). Candidate `r43` (10.85 dB; w gap +13.2 → +2.9).
-  Songs 05 / 11 are for fitting, 15 / 20 only judge. Since stage 1 the default body is `r41` plus the two source
-  fixes (fast run `s1_fix`: fricatives −0.31 dB against `r41`); a full run of it has not been made yet.
+  (64 phrases + atlas; `--no-atlas`); `bench.py diff A B`; results in `research/runs/<tag>/`. **Baseline: `s1_c2_asp9`**
+  (10.6 dB from the man, man-to-man 8.0; stop edges, test songs, 28.8). Songs 05 / 11 are for fitting, 15 / 20 only judge.
+  `r43` (w / velar shapes) got no ear preference: off.
 - **Gate:** `python3 gate.py` after every change to the body; `gate.py record` only when the plan or sound is meant to change.
 - **Stage 1 stops (2026-11-10 evening):** the bench released every stop at the end of the man's label, but the men's labels
   hold closure + release; measured release points (b .85 d .77 g .68 p .78 t .54 k .60 of the label, `human_bench.REL_FRAC`,
-  default) cut the stop-edge error on the test songs 80 → 34 dB and stops' distance 14.2 → 12.5 dB. Aspiration 9× (not default)
-  → 28.8. Both wait for session 2.
+  default) cut the stop-edge error on the test songs 80 → 34 dB and stops' distance 14.2 → 12.5 dB. Aspiration 9×
+  → 28.8; session 2 preferred it 5-0 (default, a calibration with an open question); timing + source fixes 2-3 (kept).
 - **Listening session 1 answered (16:14), read:** the bench distance does not rank phrases like the ear (rho +0.20, rule
   −0.6), nor the recognizer; R43 got no preference (stays off). The ear names consonant events — hiss at closures, cuts,
   missing p / t, wrong notes, muffled — and `prototype/stop_edges.py` measures all three stop faults on R43 against the men.
