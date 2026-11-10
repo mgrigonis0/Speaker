@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 01:30, S2 decided: plan revision 1; step 1 continues on Opus (branch `stage-b`)._
+_Last updated: 2026-11-11 01:30, step 1 done; step 2 (probes) on Opus (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -67,10 +67,13 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 2. **S2 decided (Fable, 2026-11-11 01:15): plan revision 1.** Step 1a's two criteria were ill-posed and are withdrawn;
    the yardsticks are a gap table (ours − man per class and feature), validated by known damage on the men's files
    (≥ 80 % of touched tokens, ≤ 30 % of untouched). The ear decides what is kept. Background: `research/runs/y1/note.md`.
-3. **Now (Opus), in order:** (i) `prototype/yardsticks.py`: add breath after the release, burst as rise over the hold,
-   pitch against the man's own track, 8-12 kHz in balance; widen `yardsticks_valid.py` to the nine damages of revision 1;
-   `run s1_c2_asp9 fast` and `full` → the gap table; (ii) 1b a woman's body by anatomy on the NUS women with a
-   woman-to-woman reference; (iii) 1c the 8 fast phrases from typed text, own timing, tracked only; (iv) step 2, probes
-   P1-P3 (P1 / P2 carry the lead of revision 1 §5: breath noise above 5 kHz in the voice) → stop point S1.
-4. Setup note: `tools/setup.sh` now also fetches the Ruthven MRI masks (the gate failed without them in a fresh container).
+3. **Step 1 done (Opus, 2026-11-11 03:00).** (a) yardsticks: `prototype/yardsticks.py run <tag> [fast|full]` gives the
+   gap table (ours − man per class / feature / phone), 19 of 21 known-damage checks pass (`runs/y1/note.md` § y1b);
+   baseline table `runs/s1_c2_asp9/yard.json`; pairs log `listening/agreement.json` (nothing decides alone yet).
+   (b) a woman's body: `V2_BODY=female`, `bench.py run <tag> --women` — the standing held-out test; `runs/w1`: gap +3.0
+   vs the men's +2.6; **her pitch is flat, 83 % of vowels > 50 cents, p90 209** (evidence for step 3). (c) typed text:
+   `prototype/typed.py`, `runs/typed`: glides / liquids get a third of the men's time.
+4. **Now: step 2, probes P1 aspiration, P2 muffled, P3 pitch** (plan + revision 1 §5) → stop point S1 (Fable: the fold
+   decision, where the muffled fix goes).
+5. Setup note: `tools/setup.sh` now also fetches the Ruthven MRI masks (the gate failed without them in a fresh container).
    torch / transformers (the recognizer) were not installed this session; nothing in steps 1-2 needs them.
