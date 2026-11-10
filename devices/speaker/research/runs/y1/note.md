@@ -74,4 +74,11 @@ not decided: (a) use the measures as per-class gap sizes (like the stop-edge tab
 already suggests; (c) re-run the check when the stops and glides are closer, where named and unnamed might separate.
 Steps 1b (women) and 1c (typed text) do not depend on this and are not started.
 
+**Decision (Fable, S2, 2026-11-11 01:15): `plan-2026-11-11.md` revision 1.** Both 1a criteria withdrawn as ill-posed
+(the notes name some faults, not all: unnamed ≠ good; the asp9 pairs differ only where few features look). The
+yardsticks become a gap table validated by known damage (≥ 80 % touched, ≤ 30 % untouched), with three fixes: breath
+after the release, burst as rise over the hold, pitch against the man's own track. Extra reading for it (existing
+renders, the 6 pairs): asp9 moved the p t k breath after the release −8.7 → −3.5 dB re the man and the vowels' 8-12 kHz
+band 4-14 dB toward him in 4 of 5 preferred pairs; 3-5 kHz unchanged — a lead for P1 / P2, post hoc.
+
 - Map: `map/12-measures.md` discovery log (2026-11-11 line); overview none, because no part of the body changed.

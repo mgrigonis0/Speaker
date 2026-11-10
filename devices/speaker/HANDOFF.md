@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 01:30, step 1a read, **stop point S2 reached** (branch `stage-b`)._
+_Last updated: 2026-11-11 01:30, S2 decided: plan revision 1; step 1 continues on Opus (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -64,12 +64,13 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 4, 5, 6;
    at its stop points S1-S5 the running model writes the run note, updates this file and tells the user
    "Stop point N reached — switch to Fable for this decision". No body changes until step 4.
-2. **Stop point S2 reached (2026-11-11 01:30): step 1a missed its prediction** — `research/runs/y1/note.md` (reading,
-   table, options a-c). Event measures (`prototype/yardsticks.py`: stop, fricative, glide, cut, pitch, balance; scaled by
-   the men's own spread) find ours beyond the men on 70-93 % of all tokens, so they cannot pick out the 48 events the ear
-   named (`research/listening/events.json`; AUC 0.40-0.56, glides 0.69), and none agrees with the ear's 5-0 for
-   aspiration 9× (≤ 3 of 6). **Fable decides** how step 1a's criteria / the yardsticks change.
-3. Not started, independent of that decision: 1b (a woman's body by anatomy on the NUS women, woman-to-woman reference),
-   1c (the 8 fast phrases from typed text, own timing, tracked only). Then step 2 (probes P1-P3) → S1.
+2. **S2 decided (Fable, 2026-11-11 01:15): plan revision 1.** Step 1a's two criteria were ill-posed and are withdrawn;
+   the yardsticks are a gap table (ours − man per class and feature), validated by known damage on the men's files
+   (≥ 80 % of touched tokens, ≤ 30 % of untouched). The ear decides what is kept. Background: `research/runs/y1/note.md`.
+3. **Now (Opus), in order:** (i) `prototype/yardsticks.py`: add breath after the release, burst as rise over the hold,
+   pitch against the man's own track, 8-12 kHz in balance; widen `yardsticks_valid.py` to the nine damages of revision 1;
+   `run s1_c2_asp9 fast` and `full` → the gap table; (ii) 1b a woman's body by anatomy on the NUS women with a
+   woman-to-woman reference; (iii) 1c the 8 fast phrases from typed text, own timing, tracked only; (iv) step 2, probes
+   P1-P3 (P1 / P2 carry the lead of revision 1 §5: breath noise above 5 kHz in the voice) → stop point S1.
 4. Setup note: `tools/setup.sh` now also fetches the Ruthven MRI masks (the gate failed without them in a fresh container).
    torch / transformers (the recognizer) were not installed this session; nothing in steps 1-2 needs them.
