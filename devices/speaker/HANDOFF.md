@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11, plan of 2026-11-11 in the repo, step 1 started (branch `stage-b`)._
+_Last updated: 2026-11-11 01:30, step 1a read, **stop point S2 reached** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -64,9 +64,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 4, 5, 6;
    at its stop points S1-S5 the running model writes the run note, updates this file and tells the user
    "Stop point N reached — switch to Fable for this decision". No body changes until step 4.
-2. **Now: step 1, yardsticks** (no body change): (a) event measures the ear already named — click / cut, burst colour
-   and hold voicing (d vs t), glide depth (w r l), fricative peak and level, pitch error, spectral balance — each checked
-   against the events of listening sessions 1-2 (flags ≥ 75 %, prefers aspiration 9× in ≥ 5 of 6 pairs); (b) a woman's
-   body by anatomy only on the NUS women's phrases, with a woman-to-woman reference; (c) the 8 fast phrases from typed
-   text with own timing, tracked only. Record: `research/runs/y1/note.md`.
-3. Then step 2 (probes P1 aspiration, P2 muffled, P3 pitch) → stop point S1.
+2. **Stop point S2 reached (2026-11-11 01:30): step 1a missed its prediction** — `research/runs/y1/note.md` (reading,
+   table, options a-c). Event measures (`prototype/yardsticks.py`: stop, fricative, glide, cut, pitch, balance; scaled by
+   the men's own spread) find ours beyond the men on 70-93 % of all tokens, so they cannot pick out the 48 events the ear
+   named (`research/listening/events.json`; AUC 0.40-0.56, glides 0.69), and none agrees with the ear's 5-0 for
+   aspiration 9× (≤ 3 of 6). **Fable decides** how step 1a's criteria / the yardsticks change.
+3. Not started, independent of that decision: 1b (a woman's body by anatomy on the NUS women, woman-to-woman reference),
+   1c (the 8 fast phrases from typed text, own timing, tracked only). Then step 2 (probes P1-P3) → S1.
+4. Setup note: `tools/setup.sh` now also fetches the Ruthven MRI masks (the gate failed without them in a fresh container).
+   torch / transformers (the recognizer) were not installed this session; nothing in steps 1-2 needs them.

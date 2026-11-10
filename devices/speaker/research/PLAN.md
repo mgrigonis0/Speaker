@@ -63,7 +63,7 @@ vowel pitch), the plan and the sound unchanged unless meant, the records in step
   edge measures against the men and by sound-level listening items; fricative shapes after.
 - **Planning brief for the next steps:** `brief-2026-11-11.md` (user 11-11 00:33: gather, re-evaluate, plan with Fable 5.2).
 - **The plan in force: `plan-2026-11-11.md`** (Fable 5.2, from the brief; 8 steps, stop points S1-S5 for Fable).
-  Step 1 (yardsticks, no body change) started 2026-11-11: `runs/y1/note.md`.
+  Step 1 (yardsticks, no body change) started 2026-11-11: `runs/y1/note.md`; 1a missed its prediction → stop point S2 (Fable).
 - State: `../HANDOFF.md`. Body: `BODY-MAP.md`, `map/`. Data: `DATA.md`. Runs R1-R43: `RUNS.md` (history).
 
 ## 6. Which organ makes what

@@ -1,0 +1,883 @@
+{
+ "about": "Events the ear named in listening sessions 1 (calib1) and 2 (s2), located to phones of the man's labels (index into the phrase's seg). Written 2026-11-11 for plan step 1a; family = the measure that should see it. tags = the renders the note was heard on (both of a pair unless the note names one).",
+ "events": [
+  {
+   "session": "calib1",
+   "item": "p03",
+   "phrase": "hb_VKOW_sing_20_p07",
+   "tags": [
+    "r41",
+    "r43"
+   ],
+   "family": "cut",
+   "what": "cut",
+   "idx": [
+    2,
+    4,
+    5,
+    7
+   ],
+   "phones": [
+    "k",
+    "n",
+    "v",
+    "s"
+   ],
+   "note": "can we stay articulation seems \"cut-ey\""
+  },
+  {
+   "session": "calib1",
+   "item": "p04",
+   "phrase": "hb_JLEE_sing_15_p02",
+   "tags": [
+    "r41",
+    "r43"
+   ],
+   "family": "stop",
+   "what": "weak release",
+   "idx": [
+    7
+   ],
+   "phones": [
+    "t"
+   ],
+   "note": "heat does[n't] sustain, under-emphasized"
+  },
+  {
+   "session": "calib1",
+   "item": "p04",
+   "phrase": "hb_JLEE_sing_15_p02",
+   "tags": [
+    "r41",
+    "r43"
+   ],
+   "family": "fric",
+   "what": "weak",
+   "idx": [
+    5
+   ],
+   "phones": [
+    "hh"
+   ],
+   "note": "heat does[n't] sustain, under-emphasized"
+  },
+  {
+   "session": "calib1",
+   "item": "p05",
+   "phrase": "hb_VKOW_sing_05_p01",
+   "tags": [
+    "r41",
+    "r43"
+   ],
+   "family": "cut",
+   "what": "cut",
+   "idx": null,
+   "phones": null,
+   "note": "A doesnt have as much cut in the consonants"
+  },
+  {
+   "session": "calib1",
+   "item": "p06",
+   "phrase": "hb_JTAN_sing_20_p07",
+   "tags": [
+    "r41",
+    "r43"
+   ],
+   "family": "cut",
+   "what": "cut",
+   "idx": null,
+   "phones": null,
+   "note": "consonants cut the sound"
+  },
+  {
+   "session": "calib1",
+   "item": "p07",
+   "phrase": "hb_JLEE_sing_05_p07",
+   "tags": [
+    "r41",
+    "r43"
+   ],
+   "family": "cut",
+   "what": "cut",
+   "idx": null,
+   "phones": null,
+   "note": "consonant cutting and artifacts"
+  },
+  {
+   "session": "calib1",
+   "item": "p08",
+   "phrase": "hb_JTAN_sing_15_p06",
+   "tags": [
+    "r41",
+    "r43"
+   ],
+   "family": "pitch",
+   "what": "wrong pitch",
+   "idx": null,
+   "phones": null,
+   "note": "pitch tracking isnt fully correct"
+  },
+  {
+   "session": "calib1",
+   "item": "p08",
+   "phrase": "hb_JTAN_sing_15_p06",
+   "tags": [
+    "r41",
+    "r43"
+   ],
+   "family": "cut",
+   "what": "artifacts",
+   "idx": [
+    13,
+    14,
+    15,
+    17,
+    18,
+    20
+   ],
+   "phones": [
+    "s",
+    "t",
+    "l",
+    "s",
+    "w",
+    "r"
+   ],
+   "note": "restless warrior the most problematic part"
+  },
+  {
+   "session": "calib1",
+   "item": "p09",
+   "phrase": "hb_VKOW_sing_11_p06",
+   "tags": [
+    "r41",
+    "r43"
+   ],
+   "family": "stop",
+   "what": "missing release",
+   "idx": [
+    0
+   ],
+   "phones": [
+    "p"
+   ],
+   "note": "P in please wasnt reproduced"
+  },
+  {
+   "session": "calib1",
+   "item": "r01",
+   "phrase": "hb_VKOW_sing_20_p00",
+   "tags": [
+    "r43"
+   ],
+   "family": "pitch",
+   "what": "wrong pitch",
+   "idx": [
+    7
+   ],
+   "phones": [
+    "ao"
+   ],
+   "note": "last note is off key"
+  },
+  {
+   "session": "calib1",
+   "item": "r01",
+   "phrase": "hb_VKOW_sing_20_p00",
+   "tags": [
+    "r43"
+   ],
+   "family": "balance",
+   "what": "muffled",
+   "idx": null,
+   "phones": null,
+   "note": "muffled"
+  },
+  {
+   "session": "calib1",
+   "item": "r02",
+   "phrase": "hb_JLEE_sing_15_p07",
+   "tags": [
+    "r43"
+   ],
+   "family": "balance",
+   "what": "muffled",
+   "idx": null,
+   "phones": null,
+   "note": "still muffled"
+  },
+  {
+   "session": "calib1",
+   "item": "r02",
+   "phrase": "hb_JLEE_sing_15_p07",
+   "tags": [
+    "r43"
+   ],
+   "family": "cut",
+   "what": "click or cut",
+   "idx": null,
+   "phones": null,
+   "note": "a click or a cut in the audio"
+  },
+  {
+   "session": "calib1",
+   "item": "r04",
+   "phrase": "hb_JLEE_sing_11_p04",
+   "tags": [
+    "r43"
+   ],
+   "family": "balance",
+   "what": "muffled",
+   "idx": null,
+   "phones": null,
+   "note": "muffled compared to man"
+  },
+  {
+   "session": "calib1",
+   "item": "r05",
+   "phrase": "hb_VKOW_sing_20_p03",
+   "tags": [
+    "r43"
+   ],
+   "family": "pitch",
+   "what": "wrong pitch",
+   "idx": null,
+   "phones": null,
+   "note": "note incorrect"
+  },
+  {
+   "session": "calib1",
+   "item": "r06",
+   "phrase": "hb_VKOW_sing_20_p01",
+   "tags": [
+    "r43"
+   ],
+   "family": "pitch",
+   "what": "odd glide",
+   "idx": null,
+   "phones": null,
+   "note": "pitch gliding a bit weird"
+  },
+  {
+   "session": "calib1",
+   "item": "r06",
+   "phrase": "hb_VKOW_sing_20_p01",
+   "tags": [
+    "r43"
+   ],
+   "family": "cut",
+   "what": "artifacts",
+   "idx": null,
+   "phones": null,
+   "note": "consonant artifacts"
+  },
+  {
+   "session": "calib1",
+   "item": "r07",
+   "phrase": "hb_JLEE_sing_11_p00",
+   "tags": [
+    "r43"
+   ],
+   "family": "cut",
+   "what": "quick switch",
+   "idx": [
+    8,
+    11,
+    20,
+    23
+   ],
+   "phones": [
+    "n",
+    "n",
+    "n",
+    "n"
+   ],
+   "note": "quick switches in sunshine, n after su, ne after shi"
+  },
+  {
+   "session": "calib1",
+   "item": "r09",
+   "phrase": "hb_JLEE_sing_11_p03",
+   "tags": [
+    "r43"
+   ],
+   "family": "stop",
+   "what": "missing release",
+   "idx": [
+    0
+   ],
+   "phones": [
+    "p"
+   ],
+   "note": "p is not reproduced in please"
+  },
+  {
+   "session": "calib1",
+   "item": "r10",
+   "phrase": "hb_JTAN_sing_15_p00",
+   "tags": [
+    "r43"
+   ],
+   "family": "cut",
+   "what": "clicks",
+   "idx": null,
+   "phones": null,
+   "note": "clicks and artifacts"
+  },
+  {
+   "session": "calib1",
+   "item": "r11",
+   "phrase": "hb_VKOW_sing_05_p02",
+   "tags": [
+    "r43"
+   ],
+   "family": "cut",
+   "what": "clicks",
+   "idx": null,
+   "phones": null,
+   "note": "consonant clicks and artifacts"
+  },
+  {
+   "session": "calib1",
+   "item": "r12",
+   "phrase": "hb_JLEE_sing_15_p00",
+   "tags": [
+    "r43"
+   ],
+   "family": "fric",
+   "what": "missing",
+   "idx": [
+    0
+   ],
+   "phones": [
+    "dh"
+   ],
+   "note": "T not produced in there's, feels like where"
+  },
+  {
+   "session": "calib1",
+   "item": "r13",
+   "phrase": "hb_VKOW_sing_11_p06",
+   "tags": [
+    "r43"
+   ],
+   "family": "stop",
+   "what": "missing release",
+   "idx": [
+    0
+   ],
+   "phones": [
+    "p"
+   ],
+   "note": "P not reproduced"
+  },
+  {
+   "session": "calib1",
+   "item": "r14",
+   "phrase": "hb_JTAN_sing_20_p00",
+   "tags": [
+    "r43"
+   ],
+   "family": "pitch",
+   "what": "wrong pitch",
+   "idx": null,
+   "phones": null,
+   "note": "wrong note"
+  },
+  {
+   "session": "calib1",
+   "item": "r15",
+   "phrase": "hb_JTAN_sing_20_p01",
+   "tags": [
+    "r43"
+   ],
+   "family": "stop",
+   "what": "closing hiss",
+   "idx": [
+    0,
+    6
+   ],
+   "phones": [
+    "d",
+    "d"
+   ],
+   "note": "D shouldn't have a hiss that high"
+  },
+  {
+   "session": "s2",
+   "item": "p01",
+   "phrase": "hb_JLEE_sing_15_p03",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "pitch",
+   "what": "wrong pitch",
+   "idx": null,
+   "phones": null,
+   "note": "pitches not correct"
+  },
+  {
+   "session": "s2",
+   "item": "p01",
+   "phrase": "hb_JLEE_sing_15_p03",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "glide",
+   "what": "missing",
+   "idx": [
+    10
+   ],
+   "phones": [
+    "w"
+   ],
+   "note": "W in away is just silent"
+  },
+  {
+   "session": "s2",
+   "item": "p01",
+   "phrase": "hb_JLEE_sing_15_p03",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "balance",
+   "what": "muffled",
+   "idx": null,
+   "phones": null,
+   "note": "it feels muffled"
+  },
+  {
+   "session": "s2",
+   "item": "p02",
+   "phrase": "hb_VKOW_sing_20_p05",
+   "tags": [
+    "s1_c2_asp9",
+    "s1_c1f"
+   ],
+   "family": "fric",
+   "what": "too full",
+   "idx": [
+    10
+   ],
+   "phones": [
+    "s"
+   ],
+   "note": "S sounds too full"
+  },
+  {
+   "session": "s2",
+   "item": "p03",
+   "phrase": "hb_VKOW_sing_20_p01",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "stop",
+   "what": "d like t",
+   "idx": [
+    0,
+    6
+   ],
+   "phones": [
+    "d",
+    "d"
+   ],
+   "note": "d sounds more like t in day"
+  },
+  {
+   "session": "s2",
+   "item": "p04",
+   "phrase": "hb_JTAN_sing_20_p05",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "fric",
+   "what": "artifact",
+   "idx": [
+    13
+   ],
+   "phones": [
+    "dh"
+   ],
+   "note": "the in \"the pain\" sounds artifacty"
+  },
+  {
+   "session": "s2",
+   "item": "p04",
+   "phrase": "hb_JTAN_sing_20_p05",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "fric",
+   "what": "dull",
+   "idx": [
+    9
+   ],
+   "phones": [
+    "s"
+   ],
+   "note": "s consonants sound too dull and muffled"
+  },
+  {
+   "session": "s2",
+   "item": "p05",
+   "phrase": "hb_JLEE_sing_05_p07",
+   "tags": [
+    "s1_c2_asp9",
+    "s1_c1f"
+   ],
+   "family": "stop",
+   "what": "d like t",
+   "idx": [
+    0
+   ],
+   "phones": [
+    "d"
+   ],
+   "note": "d in do has the same problem"
+  },
+  {
+   "session": "s2",
+   "item": "p05",
+   "phrase": "hb_JLEE_sing_05_p07",
+   "tags": [
+    "s1_c2_asp9",
+    "s1_c1f"
+   ],
+   "family": "glide",
+   "what": "hiss",
+   "idx": [
+    4
+   ],
+   "phones": [
+    "l"
+   ],
+   "note": "l in look ... has a hiss"
+  },
+  {
+   "session": "s2",
+   "item": "p06",
+   "phrase": "hb_JTAN_sing_20_p01",
+   "tags": [
+    "s1_c1f",
+    "s1_c2_asp9"
+   ],
+   "family": "stop",
+   "what": "d like t",
+   "idx": [
+    0,
+    4,
+    6
+   ],
+   "phones": [
+    "d",
+    "t",
+    "d"
+   ],
+   "note": "d and t, same problem"
+  },
+  {
+   "session": "s2",
+   "item": "p07",
+   "phrase": "hb_VKOW_sing_11_p06",
+   "tags": [
+    "s1_c1f",
+    "s1_c2_asp9"
+   ],
+   "family": "stop",
+   "what": "missing release",
+   "idx": [
+    0
+   ],
+   "phones": [
+    "p"
+   ],
+   "note": "p in please not produced"
+  },
+  {
+   "session": "s2",
+   "item": "p07",
+   "phrase": "hb_VKOW_sing_11_p06",
+   "tags": [
+    "s1_c1f",
+    "s1_c2_asp9"
+   ],
+   "family": "stop",
+   "what": "d like t",
+   "idx": [
+    4,
+    7
+   ],
+   "phones": [
+    "d",
+    "t"
+   ],
+   "note": "d in dont, t in take same problem"
+  },
+  {
+   "session": "s2",
+   "item": "p07",
+   "phrase": "hb_VKOW_sing_11_p06",
+   "tags": [
+    "s1_c1f",
+    "s1_c2_asp9"
+   ],
+   "family": "balance",
+   "what": "muffled",
+   "idx": null,
+   "phones": null,
+   "note": "overall sound sounds muffled"
+  },
+  {
+   "session": "s2",
+   "item": "p08",
+   "phrase": "hb_JLEE_sing_11_p01",
+   "tags": [
+    "s1_c2_asp9",
+    "s1_c1f"
+   ],
+   "family": "balance",
+   "what": "muffled",
+   "idx": null,
+   "phones": null,
+   "note": "muffled"
+  },
+  {
+   "session": "s2",
+   "item": "p08",
+   "phrase": "hb_JLEE_sing_11_p01",
+   "tags": [
+    "s1_c2_asp9",
+    "s1_c1f"
+   ],
+   "family": "pitch",
+   "what": "wrong pitch",
+   "idx": null,
+   "phones": null,
+   "note": "a bit wrong pitch"
+  },
+  {
+   "session": "s2",
+   "item": "p08",
+   "phrase": "hb_JLEE_sing_11_p01",
+   "tags": [
+    "s1_c2_asp9",
+    "s1_c1f"
+   ],
+   "family": "glide",
+   "what": "weak",
+   "idx": [
+    11
+   ],
+   "phones": [
+    "w"
+   ],
+   "note": "W in when is very low or wrong"
+  },
+  {
+   "session": "s2",
+   "item": "p09",
+   "phrase": "hb_JLEE_sing_11_p03",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "stop",
+   "what": "missing release",
+   "idx": [
+    0
+   ],
+   "phones": [
+    "p"
+   ],
+   "note": "p isnt produced in please"
+  },
+  {
+   "session": "s2",
+   "item": "p09",
+   "phrase": "hb_JLEE_sing_11_p03",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "stop",
+   "what": "d like t",
+   "idx": [
+    4
+   ],
+   "phones": [
+    "d"
+   ],
+   "note": "d in dont ... still not on point"
+  },
+  {
+   "session": "s2",
+   "item": "p10",
+   "phrase": "hb_JTAN_sing_15_p04",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "fric",
+   "what": "plain hiss",
+   "idx": [
+    4
+   ],
+   "phones": [
+    "ch"
+   ],
+   "note": "ch in enchanted sounds more like hiss"
+  },
+  {
+   "session": "s2",
+   "item": "p10",
+   "phrase": "hb_JTAN_sing_15_p04",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "glide",
+   "what": "muffled",
+   "idx": [
+    10,
+    12,
+    14
+   ],
+   "phones": [
+    "m",
+    "m",
+    "n"
+   ],
+   "note": "moment, all m's, n ... muffled"
+  },
+  {
+   "session": "s2",
+   "item": "p10",
+   "phrase": "hb_JTAN_sing_15_p04",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "stop",
+   "what": "muffled",
+   "idx": [
+    15
+   ],
+   "phones": [
+    "t"
+   ],
+   "note": "... and t are muffled"
+  },
+  {
+   "session": "s2",
+   "item": "p11",
+   "phrase": "hb_JLEE_sing_05_p03",
+   "tags": [
+    "s1_c1f",
+    "r41"
+   ],
+   "family": "pitch",
+   "what": "wrong pitch",
+   "idx": [
+    11
+   ],
+   "phones": [
+    "ah"
+   ],
+   "note": "wrong pitch on up in makeup"
+  },
+  {
+   "session": "s2",
+   "item": "p12",
+   "phrase": "hb_JTAN_sing_15_p03",
+   "tags": [
+    "s1_c1f",
+    "s1_c2_asp9"
+   ],
+   "family": "glide",
+   "what": "missing",
+   "idx": [
+    10
+   ],
+   "phones": [
+    "w"
+   ],
+   "note": "w is not really heard at all"
+  }
+ ],
+ "unlocated": [
+  {
+   "session": "calib1",
+   "item": "r16",
+   "phrase": "hb_JTAN_sing_20_p06",
+   "why": "\"next sounds like nest\": the man's labels have n ey s t, no k"
+  },
+  {
+   "session": "s2",
+   "item": "p11",
+   "phrase": "hb_JLEE_sing_05_p03",
+   "why": "\"H in her\": no hh in the labels (sh iy p uh s ah n er ...)"
+  },
+  {
+   "session": "s2",
+   "item": "p12",
+   "phrase": "hb_JTAN_sing_15_p03",
+   "why": "\"r in turned\": no r in the labels (t ah n d)"
+  },
+  {
+   "session": "calib1",
+   "item": "r03",
+   "phrase": "hb_JTAN_sing_15_p04",
+   "why": "\"the vowel seems to differ in moment\": vowel colour, no measure in step 1a"
+  },
+  {
+   "session": "calib1",
+   "item": "p01",
+   "phrase": "hb_JLEE_sing_05_p02",
+   "why": "\"what clothes bunched up\": joins, no measure in step 1a"
+  },
+  {
+   "session": "calib1",
+   "item": "r08",
+   "phrase": "hb_JLEE_sing_05_p04",
+   "why": "\"consonants changing quickly\": joins, phrase-level"
+  }
+ ],
+ "asp9_pairs": [
+  {
+   "item": "p02",
+   "phrase": "hb_VKOW_sing_20_p05",
+   "ear": "s1_c2_asp9"
+  },
+  {
+   "item": "p05",
+   "phrase": "hb_JLEE_sing_05_p07",
+   "ear": "s1_c2_asp9"
+  },
+  {
+   "item": "p06",
+   "phrase": "hb_JTAN_sing_20_p01",
+   "ear": "s1_c2_asp9"
+  },
+  {
+   "item": "p07",
+   "phrase": "hb_VKOW_sing_11_p06",
+   "ear": "same"
+  },
+  {
+   "item": "p08",
+   "phrase": "hb_JLEE_sing_11_p01",
+   "ear": "s1_c2_asp9"
+  },
+  {
+   "item": "p12",
+   "phrase": "hb_JTAN_sing_15_p03",
+   "ear": "s1_c2_asp9"
+  }
+ ]
+}

@@ -118,6 +118,12 @@ Synced through: R42 (2026-11-09) — tools, yardstick and "discoveries about mea
   fricatives −1.0 and stops −0.5 dB; off by default. My first reading (reverberation in all bands, "half the gap") was a hypothesis and
   was wrong on both counts when measured. `bench.py measure` re-measures stored renders (mp3-decoded: within 0.06 dB of the table).
   `noise_cal.py`: sounds alone against two groups of men (fit KENN SAMF ZHIY / test JLEE JTAN VKOW, `renders/atlas/refs_groups.npy`).
+- 2026-11-11 y1 (plan step 1a): **event measures do not pick out what the ear names** (`prototype/yardsticks.py`, `runs/y1/note.md`).
+  Per token, ours − the man on stop / fricative / glide / cut / pitch features, scaled by the men's own spread (other man of the song).
+  Ours is beyond the men on 70-93 % of all stop, fricative, glide and cut tokens; named vs unnamed AUC 0.40-0.56 (glides 0.69); none
+  agrees with the ear's 5-0 for aspiration 9× (≤ 3 of 6; most pairs differ only in breath noise). Known damage on the men's files:
+  clicks 74 %, removed bursts 40 % (weak), 3 kHz low-pass 100 %. Usable as per-class gap sizes, not as a judge. Named events:
+  `listening/events.json` (48 located, 6 not locatable — e.g. "next → nest": no k in the man's labels).
 
 ## Open questions
 - **The human bench against the ear**: does the bench's ranking of two versions follow the user's? (Pairs to be heard.)

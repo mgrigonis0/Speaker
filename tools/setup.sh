@@ -8,7 +8,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 D=/home/claude/data; mkdir -p $D/nus $D/nus_wav $D/hf
 cd "$ROOT"
-pip install --break-system-packages -q numba scipy matplotlib cmudict praat-parselmouth
+pip install --break-system-packages -q numba scipy matplotlib cmudict praat-parselmouth openpyxl
+# Ruthven rtMRI masks (Zenodo 10046815): the tract geometry (g_anatomy / g_tract) and so the gate read them (added 2026-11-11:
+# the gate failed in a fresh container without them)
+mkdir -p $D/ruthven
+[ -d $D/ruthven/data ] || (curl -sSL --retry 3 -o $D/ruthven/data.zip "https://zenodo.org/records/10046815/files/data.zip?download=1" && cd $D/ruthven && unzip -oq data.zip && rm -rf data.zip __MACOSX)
 python3 - "${1:-all}" <<'PY'
 import os, sys
 sys.path.insert(0, 'tools')

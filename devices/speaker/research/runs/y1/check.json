@@ -1,0 +1,1910 @@
+{
+ "events": [
+  {
+   "item": "calib1 p03",
+   "fn": "hb_VKOW_sing_20_p07_r41",
+   "family": "cut",
+   "what": "cut",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 2,
+     "ph": "k",
+     "hit": true,
+     "d": {
+      "jump": 11.1,
+      "dip": -27.7,
+      "crest": 53.8
+     }
+    },
+    {
+     "i": 4,
+     "ph": "n",
+     "hit": false,
+     "d": {
+      "jump": -0.0,
+      "dip": 0.8,
+      "crest": -9.5
+     }
+    },
+    {
+     "i": 5,
+     "ph": "v",
+     "hit": false,
+     "d": {
+      "jump": 1.2,
+      "dip": 1.1,
+      "crest": -8.9
+     }
+    },
+    {
+     "i": 7,
+     "ph": "s",
+     "hit": true,
+     "d": {
+      "jump": 4.4,
+      "dip": -14.3,
+      "crest": 15.8
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 p03",
+   "fn": "hb_VKOW_sing_20_p07_r43",
+   "family": "cut",
+   "what": "cut",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 2,
+     "ph": "k",
+     "hit": true,
+     "d": {
+      "jump": 3.2,
+      "dip": -27.7,
+      "crest": 77.7
+     }
+    },
+    {
+     "i": 4,
+     "ph": "n",
+     "hit": false,
+     "d": {
+      "jump": -0.1,
+      "dip": 0.9,
+      "crest": -7.6
+     }
+    },
+    {
+     "i": 5,
+     "ph": "v",
+     "hit": false,
+     "d": {
+      "jump": 1.3,
+      "dip": 1.4,
+      "crest": -6.7
+     }
+    },
+    {
+     "i": 7,
+     "ph": "s",
+     "hit": true,
+     "d": {
+      "jump": 4.4,
+      "dip": -14.5,
+      "crest": 15.9
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 p04",
+   "fn": "hb_JLEE_sing_15_p02_r41",
+   "family": "stop",
+   "what": "weak release",
+   "hit": false,
+   "tokens": []
+  },
+  {
+   "item": "calib1 p04",
+   "fn": "hb_JLEE_sing_15_p02_r43",
+   "family": "stop",
+   "what": "weak release",
+   "hit": false,
+   "tokens": []
+  },
+  {
+   "item": "calib1 p04",
+   "fn": "hb_JLEE_sing_15_p02_r41",
+   "family": "fric",
+   "what": "weak",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 5,
+     "ph": "hh",
+     "hit": true,
+     "d": {
+      "level": -16.4,
+      "peak_oct": 0.2,
+      "cent_oct": 0.2,
+      "voice": -29.8
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 p04",
+   "fn": "hb_JLEE_sing_15_p02_r43",
+   "family": "fric",
+   "what": "weak",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 5,
+     "ph": "hh",
+     "hit": true,
+     "d": {
+      "level": -16.5,
+      "peak_oct": 0.2,
+      "cent_oct": 0.2,
+      "voice": -30.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 p05",
+   "fn": "hb_VKOW_sing_05_p01_r41",
+   "family": "cut",
+   "what": "cut",
+   "hit": true,
+   "phrase": 0.7692307692307693
+  },
+  {
+   "item": "calib1 p05",
+   "fn": "hb_VKOW_sing_05_p01_r43",
+   "family": "cut",
+   "what": "cut",
+   "hit": true,
+   "phrase": 0.5384615384615384
+  },
+  {
+   "item": "calib1 p06",
+   "fn": "hb_JTAN_sing_20_p07_r41",
+   "family": "cut",
+   "what": "cut",
+   "hit": true,
+   "phrase": 0.7142857142857143
+  },
+  {
+   "item": "calib1 p06",
+   "fn": "hb_JTAN_sing_20_p07_r43",
+   "family": "cut",
+   "what": "cut",
+   "hit": true,
+   "phrase": 0.7142857142857143
+  },
+  {
+   "item": "calib1 p07",
+   "fn": "hb_JLEE_sing_05_p07_r41",
+   "family": "cut",
+   "what": "cut",
+   "hit": true,
+   "phrase": 0.6666666666666666
+  },
+  {
+   "item": "calib1 p07",
+   "fn": "hb_JLEE_sing_05_p07_r43",
+   "family": "cut",
+   "what": "cut",
+   "hit": true,
+   "phrase": 0.6666666666666666
+  },
+  {
+   "item": "calib1 p08",
+   "fn": "hb_JTAN_sing_15_p06_r41",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": false,
+   "phrase": 0.26666666666666666
+  },
+  {
+   "item": "calib1 p08",
+   "fn": "hb_JTAN_sing_15_p06_r43",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": false,
+   "phrase": 0.2
+  },
+  {
+   "item": "calib1 p08",
+   "fn": "hb_JTAN_sing_15_p06_r41",
+   "family": "cut",
+   "what": "artifacts",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 13,
+     "ph": "s",
+     "hit": true,
+     "d": {
+      "jump": 0.7,
+      "dip": -24.7,
+      "crest": -4.0
+     }
+    },
+    {
+     "i": 14,
+     "ph": "t",
+     "hit": true,
+     "d": {
+      "jump": 4.8,
+      "dip": -24.7,
+      "crest": 54.9
+     }
+    },
+    {
+     "i": 15,
+     "ph": "l",
+     "hit": true,
+     "d": {
+      "jump": 6.8,
+      "dip": -30.9,
+      "crest": 66.1
+     }
+    },
+    {
+     "i": 17,
+     "ph": "s",
+     "hit": true,
+     "d": {
+      "jump": 0.2,
+      "dip": -18.3,
+      "crest": 1.3
+     }
+    },
+    {
+     "i": 18,
+     "ph": "w",
+     "hit": true,
+     "d": {
+      "jump": 0.8,
+      "dip": -33.1,
+      "crest": 50.0
+     }
+    },
+    {
+     "i": 20,
+     "ph": "r",
+     "hit": false,
+     "d": {
+      "jump": 1.6,
+      "dip": 0.9,
+      "crest": 1.9
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 p08",
+   "fn": "hb_JTAN_sing_15_p06_r43",
+   "family": "cut",
+   "what": "artifacts",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 13,
+     "ph": "s",
+     "hit": true,
+     "d": {
+      "jump": 0.7,
+      "dip": -24.7,
+      "crest": -4.0
+     }
+    },
+    {
+     "i": 14,
+     "ph": "t",
+     "hit": true,
+     "d": {
+      "jump": 4.1,
+      "dip": -24.7,
+      "crest": 55.6
+     }
+    },
+    {
+     "i": 15,
+     "ph": "l",
+     "hit": true,
+     "d": {
+      "jump": 6.2,
+      "dip": -30.9,
+      "crest": 65.9
+     }
+    },
+    {
+     "i": 17,
+     "ph": "s",
+     "hit": true,
+     "d": {
+      "jump": 1.2,
+      "dip": -15.3,
+      "crest": 1.4
+     }
+    },
+    {
+     "i": 18,
+     "ph": "w",
+     "hit": true,
+     "d": {
+      "jump": 0.4,
+      "dip": -15.3,
+      "crest": 4.8
+     }
+    },
+    {
+     "i": 20,
+     "ph": "r",
+     "hit": false,
+     "d": {
+      "jump": 0.8,
+      "dip": 0.3,
+      "crest": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 p09",
+   "fn": "hb_VKOW_sing_11_p06_r41",
+   "family": "stop",
+   "what": "missing release",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "p",
+     "hit": true,
+     "d": {
+      "closing": -20.1,
+      "hold": -29.7,
+      "release": -35.6,
+      "hold_voice": -19.7,
+      "burst_oct": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 p09",
+   "fn": "hb_VKOW_sing_11_p06_r43",
+   "family": "stop",
+   "what": "missing release",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "p",
+     "hit": true,
+     "d": {
+      "closing": -20.1,
+      "hold": -29.7,
+      "release": -35.6,
+      "hold_voice": -19.7,
+      "burst_oct": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 r01",
+   "fn": "hb_VKOW_sing_20_p00_r43",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": false,
+   "tokens": [
+    {
+     "i": 7,
+     "ph": "ao",
+     "hit": false,
+     "d": {
+      "cents": -45.1,
+      "wobble": -14.0
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 r01",
+   "fn": "hb_VKOW_sing_20_p00_r43",
+   "family": "balance",
+   "what": "muffled",
+   "hit": true,
+   "phrase": [
+    3.4956984555744235,
+    -2.3540488038448393,
+    5.016968949655244,
+    -2.0397710697145044,
+    -3.7732694314509416,
+    -6.561297044760728
+   ]
+  },
+  {
+   "item": "calib1 r02",
+   "fn": "hb_JLEE_sing_15_p07_r43",
+   "family": "balance",
+   "what": "muffled",
+   "hit": true,
+   "phrase": [
+    1.6617009548077677,
+    -4.621013845710216,
+    -1.7716901498078563,
+    -4.041675624515701,
+    -9.699001217957818,
+    1.2030456723388738
+   ]
+  },
+  {
+   "item": "calib1 r02",
+   "fn": "hb_JLEE_sing_15_p07_r43",
+   "family": "cut",
+   "what": "click or cut",
+   "hit": true,
+   "phrase": 0.5
+  },
+  {
+   "item": "calib1 r04",
+   "fn": "hb_JLEE_sing_11_p04_r43",
+   "family": "balance",
+   "what": "muffled",
+   "hit": true,
+   "phrase": [
+    7.296425493463692,
+    3.5455486196176262,
+    0.9512867360975328,
+    -0.7077349190310542,
+    -2.1339612039615616,
+    -11.61787797318955
+   ]
+  },
+  {
+   "item": "calib1 r05",
+   "fn": "hb_VKOW_sing_20_p03_r43",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": false,
+   "phrase": 0.2
+  },
+  {
+   "item": "calib1 r06",
+   "fn": "hb_VKOW_sing_20_p01_r43",
+   "family": "pitch",
+   "what": "odd glide",
+   "hit": false,
+   "phrase": 0.0
+  },
+  {
+   "item": "calib1 r06",
+   "fn": "hb_VKOW_sing_20_p01_r43",
+   "family": "cut",
+   "what": "artifacts",
+   "hit": true,
+   "phrase": 1.0
+  },
+  {
+   "item": "calib1 r07",
+   "fn": "hb_JLEE_sing_11_p00_r43",
+   "family": "cut",
+   "what": "quick switch",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 8,
+     "ph": "n",
+     "hit": true,
+     "d": {
+      "jump": 1.2,
+      "dip": -13.6,
+      "crest": -11.5
+     }
+    },
+    {
+     "i": 11,
+     "ph": "n",
+     "hit": false,
+     "d": {
+      "jump": 3.4,
+      "dip": 5.1,
+      "crest": -3.2
+     }
+    },
+    {
+     "i": 20,
+     "ph": "n",
+     "hit": false,
+     "d": {
+      "jump": -0.6,
+      "dip": -3.4,
+      "crest": -11.6
+     }
+    },
+    {
+     "i": 23,
+     "ph": "n",
+     "hit": true,
+     "d": {
+      "jump": -2.1,
+      "dip": 22.0,
+      "crest": -8.2
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 r09",
+   "fn": "hb_JLEE_sing_11_p03_r43",
+   "family": "stop",
+   "what": "missing release",
+   "hit": false,
+   "tokens": []
+  },
+  {
+   "item": "calib1 r10",
+   "fn": "hb_JTAN_sing_15_p00_r43",
+   "family": "cut",
+   "what": "clicks",
+   "hit": true,
+   "phrase": 0.5
+  },
+  {
+   "item": "calib1 r11",
+   "fn": "hb_VKOW_sing_05_p02_r43",
+   "family": "cut",
+   "what": "clicks",
+   "hit": true,
+   "phrase": 0.8571428571428571
+  },
+  {
+   "item": "calib1 r12",
+   "fn": "hb_JLEE_sing_15_p00_r43",
+   "family": "fric",
+   "what": "missing",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "dh",
+     "hit": true,
+     "d": {
+      "level": 7.9,
+      "peak_oct": -0.1,
+      "cent_oct": -1.4,
+      "voice": 8.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 r13",
+   "fn": "hb_VKOW_sing_11_p06_r43",
+   "family": "stop",
+   "what": "missing release",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "p",
+     "hit": true,
+     "d": {
+      "closing": -20.1,
+      "hold": -29.7,
+      "release": -35.6,
+      "hold_voice": -19.7,
+      "burst_oct": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "item": "calib1 r14",
+   "fn": "hb_JTAN_sing_20_p00_r43",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": true,
+   "phrase": 0.4
+  },
+  {
+   "item": "calib1 r15",
+   "fn": "hb_JTAN_sing_20_p01_r43",
+   "family": "stop",
+   "what": "closing hiss",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": 13.8,
+      "hold": -8.8,
+      "release": -10.8,
+      "hold_voice": -50.4,
+      "burst_oct": 1.0
+     }
+    },
+    {
+     "i": 6,
+     "ph": "d",
+     "hit": false,
+     "d": {
+      "closing": -1.7,
+      "hold": -2.0,
+      "release": -11.3,
+      "hold_voice": -12.1,
+      "burst_oct": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p01",
+   "fn": "hb_JLEE_sing_15_p03_s1_c1f",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": true,
+   "phrase": 0.4
+  },
+  {
+   "item": "s2 p01",
+   "fn": "hb_JLEE_sing_15_p03_r41",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": true,
+   "phrase": 0.4
+  },
+  {
+   "item": "s2 p01",
+   "fn": "hb_JLEE_sing_15_p03_s1_c1f",
+   "family": "glide",
+   "what": "missing",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 10,
+     "ph": "w",
+     "hit": true,
+     "d": {
+      "depth": -61.5,
+      "hiss": 25.5,
+      "cent_lo": 1.4,
+      "cent_mid": -0.3
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p01",
+   "fn": "hb_JLEE_sing_15_p03_r41",
+   "family": "glide",
+   "what": "missing",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 10,
+     "ph": "w",
+     "hit": true,
+     "d": {
+      "depth": -61.9,
+      "hiss": 25.5,
+      "cent_lo": 0.4,
+      "cent_mid": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p01",
+   "fn": "hb_JLEE_sing_15_p03_s1_c1f",
+   "family": "balance",
+   "what": "muffled",
+   "hit": true,
+   "phrase": [
+    0.24519507376369054,
+    -2.599275252781334,
+    -6.09859220642468,
+    -5.862717127112845,
+    1.3562520067075,
+    -14.024216105853363
+   ]
+  },
+  {
+   "item": "s2 p01",
+   "fn": "hb_JLEE_sing_15_p03_r41",
+   "family": "balance",
+   "what": "muffled",
+   "hit": true,
+   "phrase": [
+    0.24452828086270406,
+    -2.603238556693669,
+    -6.099114243446616,
+    -5.85225739540828,
+    1.460007808788113,
+    -14.289563322955381
+   ]
+  },
+  {
+   "item": "s2 p02",
+   "fn": "hb_VKOW_sing_20_p05_s1_c2_asp9",
+   "family": "fric",
+   "what": "too full",
+   "hit": false,
+   "tokens": [
+    {
+     "i": 10,
+     "ph": "s",
+     "hit": false,
+     "d": {
+      "level": 0.0,
+      "peak_oct": 0.5,
+      "cent_oct": -0.0,
+      "voice": 3.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p02",
+   "fn": "hb_VKOW_sing_20_p05_s1_c1f",
+   "family": "fric",
+   "what": "too full",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 10,
+     "ph": "s",
+     "hit": true,
+     "d": {
+      "level": -19.4,
+      "peak_oct": 0.5,
+      "cent_oct": -0.0,
+      "voice": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p03",
+   "fn": "hb_VKOW_sing_20_p01_s1_c1f",
+   "family": "stop",
+   "what": "d like t",
+   "hit": false,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "d",
+     "hit": false,
+     "d": {
+      "closing": 11.9,
+      "hold": -15.7,
+      "release": -11.1,
+      "hold_voice": -19.1,
+      "burst_oct": 0.7
+     }
+    },
+    {
+     "i": 6,
+     "ph": "d",
+     "hit": false,
+     "d": {
+      "closing": -1.1,
+      "hold": 0.0,
+      "release": -6.8,
+      "hold_voice": -10.9,
+      "burst_oct": -1.7
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p03",
+   "fn": "hb_VKOW_sing_20_p01_r41",
+   "family": "stop",
+   "what": "d like t",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "d",
+     "hit": false,
+     "d": {
+      "closing": 12.2,
+      "hold": -15.7,
+      "release": -11.4,
+      "hold_voice": -35.4,
+      "burst_oct": 0.8
+     }
+    },
+    {
+     "i": 6,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": 20.5,
+      "hold": 0.0,
+      "release": -12.7,
+      "hold_voice": -21.5,
+      "burst_oct": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p04",
+   "fn": "hb_JTAN_sing_20_p05_s1_c1f",
+   "family": "fric",
+   "what": "artifact",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 13,
+     "ph": "dh",
+     "hit": true,
+     "d": {
+      "level": -2.0,
+      "peak_oct": -0.1,
+      "cent_oct": -0.9,
+      "voice": 13.6
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p04",
+   "fn": "hb_JTAN_sing_20_p05_r41",
+   "family": "fric",
+   "what": "artifact",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 13,
+     "ph": "dh",
+     "hit": true,
+     "d": {
+      "level": -5.2,
+      "peak_oct": -0.1,
+      "cent_oct": -0.9,
+      "voice": 11.6
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p04",
+   "fn": "hb_JTAN_sing_20_p05_s1_c1f",
+   "family": "fric",
+   "what": "dull",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 9,
+     "ph": "s",
+     "hit": true,
+     "d": {
+      "level": -19.4,
+      "peak_oct": 0.9,
+      "cent_oct": 0.3,
+      "voice": -3.6
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p04",
+   "fn": "hb_JTAN_sing_20_p05_r41",
+   "family": "fric",
+   "what": "dull",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 9,
+     "ph": "s",
+     "hit": true,
+     "d": {
+      "level": -20.6,
+      "peak_oct": 0.9,
+      "cent_oct": 0.4,
+      "voice": -3.9
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p05",
+   "fn": "hb_JLEE_sing_05_p07_s1_c2_asp9",
+   "family": "stop",
+   "what": "d like t",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": -5.2,
+      "hold": -40.8,
+      "release": 0.8,
+      "hold_voice": 14.8,
+      "burst_oct": -1.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p05",
+   "fn": "hb_JLEE_sing_05_p07_s1_c1f",
+   "family": "stop",
+   "what": "d like t",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": -5.2,
+      "hold": -40.8,
+      "release": 0.8,
+      "hold_voice": 14.8,
+      "burst_oct": -1.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p05",
+   "fn": "hb_JLEE_sing_05_p07_s1_c2_asp9",
+   "family": "glide",
+   "what": "hiss",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 4,
+     "ph": "l",
+     "hit": true,
+     "d": {
+      "depth": -7.3,
+      "hiss": -3.2,
+      "cent_lo": -0.2,
+      "cent_mid": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p05",
+   "fn": "hb_JLEE_sing_05_p07_s1_c1f",
+   "family": "glide",
+   "what": "hiss",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 4,
+     "ph": "l",
+     "hit": true,
+     "d": {
+      "depth": -7.3,
+      "hiss": -3.2,
+      "cent_lo": -0.2,
+      "cent_mid": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p06",
+   "fn": "hb_JTAN_sing_20_p01_s1_c1f",
+   "family": "stop",
+   "what": "d like t",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": 12.7,
+      "hold": -8.8,
+      "release": -9.1,
+      "hold_voice": -49.2,
+      "burst_oct": -0.4
+     }
+    },
+    {
+     "i": 4,
+     "ph": "t",
+     "hit": true,
+     "d": {
+      "closing": -17.0,
+      "hold": -33.0,
+      "release": -2.1,
+      "hold_voice": -8.8,
+      "burst_oct": 0.6
+     }
+    },
+    {
+     "i": 6,
+     "ph": "d",
+     "hit": false,
+     "d": {
+      "closing": -2.4,
+      "hold": -2.0,
+      "release": -4.8,
+      "hold_voice": -13.2,
+      "burst_oct": -1.3
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p06",
+   "fn": "hb_JTAN_sing_20_p01_s1_c2_asp9",
+   "family": "stop",
+   "what": "d like t",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": 12.7,
+      "hold": -8.8,
+      "release": -9.2,
+      "hold_voice": -49.2,
+      "burst_oct": -0.4
+     }
+    },
+    {
+     "i": 4,
+     "ph": "t",
+     "hit": true,
+     "d": {
+      "closing": -17.0,
+      "hold": -33.0,
+      "release": -2.0,
+      "hold_voice": -8.8,
+      "burst_oct": 0.6
+     }
+    },
+    {
+     "i": 6,
+     "ph": "d",
+     "hit": false,
+     "d": {
+      "closing": -2.5,
+      "hold": -2.0,
+      "release": -4.8,
+      "hold_voice": -13.3,
+      "burst_oct": -1.3
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p07",
+   "fn": "hb_VKOW_sing_11_p06_s1_c1f",
+   "family": "stop",
+   "what": "missing release",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "p",
+     "hit": true,
+     "d": {
+      "closing": -20.1,
+      "hold": -29.7,
+      "release": -35.6,
+      "hold_voice": -17.1,
+      "burst_oct": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p07",
+   "fn": "hb_VKOW_sing_11_p06_s1_c2_asp9",
+   "family": "stop",
+   "what": "missing release",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 0,
+     "ph": "p",
+     "hit": true,
+     "d": {
+      "closing": -20.1,
+      "hold": -29.7,
+      "release": -35.6,
+      "hold_voice": -17.1,
+      "burst_oct": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p07",
+   "fn": "hb_VKOW_sing_11_p06_s1_c1f",
+   "family": "stop",
+   "what": "d like t",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 4,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": -31.0,
+      "hold": -14.9,
+      "release": -15.0,
+      "hold_voice": -31.3,
+      "burst_oct": 0.2
+     }
+    },
+    {
+     "i": 7,
+     "ph": "t",
+     "hit": true,
+     "d": {
+      "closing": -2.3,
+      "hold": -37.3,
+      "release": 3.1,
+      "hold_voice": -7.1,
+      "burst_oct": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p07",
+   "fn": "hb_VKOW_sing_11_p06_s1_c2_asp9",
+   "family": "stop",
+   "what": "d like t",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 4,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": -31.0,
+      "hold": -14.9,
+      "release": -15.0,
+      "hold_voice": -31.3,
+      "burst_oct": 0.2
+     }
+    },
+    {
+     "i": 7,
+     "ph": "t",
+     "hit": true,
+     "d": {
+      "closing": -2.3,
+      "hold": -36.4,
+      "release": 3.2,
+      "hold_voice": -7.1,
+      "burst_oct": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p07",
+   "fn": "hb_VKOW_sing_11_p06_s1_c1f",
+   "family": "balance",
+   "what": "muffled",
+   "hit": true,
+   "phrase": [
+    -0.45866244622278596,
+    12.380937703969169,
+    2.7674269981088475,
+    1.9723431389860195,
+    4.29517739962148,
+    -7.956693414040629
+   ]
+  },
+  {
+   "item": "s2 p07",
+   "fn": "hb_VKOW_sing_11_p06_s1_c2_asp9",
+   "family": "balance",
+   "what": "muffled",
+   "hit": true,
+   "phrase": [
+    -0.4593780122594653,
+    12.38232191871627,
+    2.7695830815828923,
+    1.9693604589183717,
+    4.303203441062195,
+    -7.942783972035528
+   ]
+  },
+  {
+   "item": "s2 p08",
+   "fn": "hb_JLEE_sing_11_p01_s1_c2_asp9",
+   "family": "balance",
+   "what": "muffled",
+   "hit": true,
+   "phrase": [
+    6.452448703470489,
+    5.310285418689467,
+    -5.5355178434876855,
+    -5.322288792586656,
+    -6.84160088361379,
+    -2.8814191405191885
+   ]
+  },
+  {
+   "item": "s2 p08",
+   "fn": "hb_JLEE_sing_11_p01_s1_c1f",
+   "family": "balance",
+   "what": "muffled",
+   "hit": true,
+   "phrase": [
+    6.441924523798579,
+    5.302971435608766,
+    -5.5402544785539725,
+    -5.335000125361658,
+    -10.280793159200673,
+    -16.625127908958866
+   ]
+  },
+  {
+   "item": "s2 p08",
+   "fn": "hb_JLEE_sing_11_p01_s1_c2_asp9",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": false,
+   "phrase": 0.3333333333333333
+  },
+  {
+   "item": "s2 p08",
+   "fn": "hb_JLEE_sing_11_p01_s1_c1f",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": false,
+   "phrase": 0.2222222222222222
+  },
+  {
+   "item": "s2 p08",
+   "fn": "hb_JLEE_sing_11_p01_s1_c2_asp9",
+   "family": "glide",
+   "what": "weak",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 11,
+     "ph": "w",
+     "hit": true,
+     "d": {
+      "depth": -21.1,
+      "hiss": 4.1,
+      "cent_lo": -0.2,
+      "cent_mid": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p08",
+   "fn": "hb_JLEE_sing_11_p01_s1_c1f",
+   "family": "glide",
+   "what": "weak",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 11,
+     "ph": "w",
+     "hit": true,
+     "d": {
+      "depth": -21.1,
+      "hiss": 4.2,
+      "cent_lo": -0.2,
+      "cent_mid": -0.5
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p09",
+   "fn": "hb_JLEE_sing_11_p03_s1_c1f",
+   "family": "stop",
+   "what": "missing release",
+   "hit": false,
+   "tokens": []
+  },
+  {
+   "item": "s2 p09",
+   "fn": "hb_JLEE_sing_11_p03_r41",
+   "family": "stop",
+   "what": "missing release",
+   "hit": false,
+   "tokens": []
+  },
+  {
+   "item": "s2 p09",
+   "fn": "hb_JLEE_sing_11_p03_s1_c1f",
+   "family": "stop",
+   "what": "d like t",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 4,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": -27.9,
+      "hold": -29.1,
+      "release": -8.7,
+      "hold_voice": -27.4,
+      "burst_oct": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p09",
+   "fn": "hb_JLEE_sing_11_p03_r41",
+   "family": "stop",
+   "what": "d like t",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 4,
+     "ph": "d",
+     "hit": true,
+     "d": {
+      "closing": -27.9,
+      "hold": -29.1,
+      "release": -7.6,
+      "hold_voice": -28.1,
+      "burst_oct": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p10",
+   "fn": "hb_JTAN_sing_15_p04_s1_c1f",
+   "family": "fric",
+   "what": "plain hiss",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 4,
+     "ph": "ch",
+     "hit": true,
+     "d": {
+      "level": -13.1,
+      "peak_oct": 1.8,
+      "cent_oct": 1.2,
+      "voice": -13.4
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p10",
+   "fn": "hb_JTAN_sing_15_p04_r41",
+   "family": "fric",
+   "what": "plain hiss",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 4,
+     "ph": "ch",
+     "hit": true,
+     "d": {
+      "level": -38.1,
+      "peak_oct": 1.8,
+      "cent_oct": 1.1,
+      "voice": -10.9
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p10",
+   "fn": "hb_JTAN_sing_15_p04_s1_c1f",
+   "family": "glide",
+   "what": "muffled",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 10,
+     "ph": "m",
+     "hit": true,
+     "d": {
+      "depth": 8.7,
+      "hiss": -3.2,
+      "cent_lo": 0.1,
+      "cent_mid": -0.0
+     }
+    },
+    {
+     "i": 12,
+     "ph": "m",
+     "hit": true,
+     "d": {
+      "depth": 1.8,
+      "hiss": -10.0,
+      "cent_lo": 0.3,
+      "cent_mid": -0.5
+     }
+    },
+    {
+     "i": 14,
+     "ph": "n",
+     "hit": true,
+     "d": {
+      "depth": 0.5,
+      "hiss": 2.3,
+      "cent_lo": 0.3,
+      "cent_mid": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p10",
+   "fn": "hb_JTAN_sing_15_p04_r41",
+   "family": "glide",
+   "what": "muffled",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 10,
+     "ph": "m",
+     "hit": true,
+     "d": {
+      "depth": 6.4,
+      "hiss": 0.7,
+      "cent_lo": 0.3,
+      "cent_mid": -0.0
+     }
+    },
+    {
+     "i": 12,
+     "ph": "m",
+     "hit": true,
+     "d": {
+      "depth": 1.9,
+      "hiss": -9.9,
+      "cent_lo": 0.3,
+      "cent_mid": -0.5
+     }
+    },
+    {
+     "i": 14,
+     "ph": "n",
+     "hit": true,
+     "d": {
+      "depth": 0.5,
+      "hiss": -0.1,
+      "cent_lo": 0.3,
+      "cent_mid": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p10",
+   "fn": "hb_JTAN_sing_15_p04_s1_c1f",
+   "family": "stop",
+   "what": "muffled",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 15,
+     "ph": "t",
+     "hit": true,
+     "d": {
+      "closing": -1.6,
+      "hold": -29.4,
+      "release": 3.0,
+      "hold_voice": -16.2,
+      "burst_oct": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p10",
+   "fn": "hb_JTAN_sing_15_p04_r41",
+   "family": "stop",
+   "what": "muffled",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 15,
+     "ph": "t",
+     "hit": true,
+     "d": {
+      "closing": -1.6,
+      "hold": -29.4,
+      "release": -39.1,
+      "hold_voice": -1.8,
+      "burst_oct": -0.3
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p11",
+   "fn": "hb_JLEE_sing_05_p03_s1_c1f",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": false,
+   "tokens": [
+    {
+     "i": 11,
+     "ph": "ah",
+     "hit": false,
+     "d": {
+      "cents": -78.7,
+      "wobble": -4.3
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p11",
+   "fn": "hb_JLEE_sing_05_p03_r41",
+   "family": "pitch",
+   "what": "wrong pitch",
+   "hit": false,
+   "tokens": [
+    {
+     "i": 11,
+     "ph": "ah",
+     "hit": false,
+     "d": {
+      "cents": -78.7,
+      "wobble": -4.3
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p12",
+   "fn": "hb_JTAN_sing_15_p03_s1_c1f",
+   "family": "glide",
+   "what": "missing",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 10,
+     "ph": "w",
+     "hit": true,
+     "d": {
+      "depth": -59.2,
+      "hiss": 36.5,
+      "cent_lo": 0.1,
+      "cent_mid": -0.2
+     }
+    }
+   ]
+  },
+  {
+   "item": "s2 p12",
+   "fn": "hb_JTAN_sing_15_p03_s1_c2_asp9",
+   "family": "glide",
+   "what": "missing",
+   "hit": true,
+   "tokens": [
+    {
+     "i": 10,
+     "ph": "w",
+     "hit": true,
+     "d": {
+      "depth": -59.2,
+      "hiss": 36.5,
+      "cent_lo": 0.1,
+      "cent_mid": -0.2
+     }
+    }
+   ]
+  }
+ ],
+ "by_family": {
+  "stop": {
+   "n": 23,
+   "hit": 0.7391304347826086,
+   "token_events": 23,
+   "token_hit": 0.7391304347826086,
+   "phrase_hit": null
+  },
+  "fric": {
+   "n": 11,
+   "hit": 0.9090909090909091,
+   "token_events": 11,
+   "token_hit": 0.9090909090909091,
+   "phrase_hit": null
+  },
+  "glide": {
+   "n": 10,
+   "hit": 1.0,
+   "token_events": 10,
+   "token_hit": 1.0,
+   "phrase_hit": null
+  },
+  "cut": {
+   "n": 15,
+   "hit": 1.0,
+   "token_events": 5,
+   "token_hit": 1.0,
+   "phrase_hit": 1.0
+  },
+  "pitch": {
+   "n": 12,
+   "hit": 0.25,
+   "token_events": 3,
+   "token_hit": 0.0,
+   "phrase_hit": 0.3333333333333333
+  },
+  "balance": {
+   "n": 9,
+   "hit": 1.0,
+   "token_events": 0,
+   "token_hit": null,
+   "phrase_hit": 1.0
+  }
+ },
+ "control": {
+  "stop": {
+   "tokens": 107,
+   "token_flag_rate": 0.8317757009345794,
+   "phrases": 0,
+   "phrase_flag_rate": null
+  },
+  "fric": {
+   "tokens": 105,
+   "token_flag_rate": 0.9333333333333333,
+   "phrases": 0,
+   "phrase_flag_rate": null
+  },
+  "glide": {
+   "tokens": 146,
+   "token_flag_rate": 0.6917808219178082,
+   "phrases": 0,
+   "phrase_flag_rate": null
+  },
+  "cut": {
+   "tokens": 385,
+   "token_flag_rate": 0.7090909090909091,
+   "phrases": 40,
+   "phrase_flag_rate": 0.975
+  },
+  "pitch": {
+   "tokens": 290,
+   "token_flag_rate": 0.2482758620689655,
+   "phrases": 41,
+   "phrase_flag_rate": 0.14634146341463414
+  },
+  "balance": {
+   "tokens": 0,
+   "token_flag_rate": null,
+   "phrases": 41,
+   "phrase_flag_rate": 0.8292682926829268
+  }
+ },
+ "pairs": {
+  "hb_VKOW_sing_20_p05": {
+   "ear": "s1_c2_asp9",
+   "stop": {
+    "asp9": 84.91,
+    "x1": 85.4,
+    "prefers": "same"
+   },
+   "fric": {
+    "asp9": 29.77,
+    "x1": 36.99,
+    "prefers": "asp9"
+   },
+   "glide": {
+    "asp9": 32.05,
+    "x1": 31.89,
+    "prefers": "same"
+   },
+   "cut": {
+    "asp9": 92.42,
+    "x1": 102.56,
+    "prefers": "asp9"
+   },
+   "pitch": {
+    "asp9": 16.46,
+    "x1": 11.03,
+    "prefers": "x1"
+   },
+   "balance": {
+    "asp9": 2.82,
+    "x1": 3.66,
+    "prefers": "asp9"
+   }
+  },
+  "hb_JLEE_sing_05_p07": {
+   "ear": "s1_c2_asp9",
+   "stop": {
+    "asp9": 50.8,
+    "x1": 50.8,
+    "prefers": "same"
+   },
+   "fric": {
+    "asp9": 0,
+    "x1": 0,
+    "prefers": "same"
+   },
+   "glide": {
+    "asp9": 32.66,
+    "x1": 32.55,
+    "prefers": "same"
+   },
+   "cut": {
+    "asp9": 55.33,
+    "x1": 55.39,
+    "prefers": "same"
+   },
+   "pitch": {
+    "asp9": 146.49,
+    "x1": 146.49,
+    "prefers": "same"
+   },
+   "balance": {
+    "asp9": 6.29,
+    "x1": 6.83,
+    "prefers": "asp9"
+   }
+  },
+  "hb_JTAN_sing_20_p01": {
+   "ear": "s1_c2_asp9",
+   "stop": {
+    "asp9": 33.48,
+    "x1": 33.5,
+    "prefers": "same"
+   },
+   "fric": {
+    "asp9": 42.04,
+    "x1": 42.03,
+    "prefers": "same"
+   },
+   "glide": {
+    "asp9": 0,
+    "x1": 0,
+    "prefers": "same"
+   },
+   "cut": {
+    "asp9": 78.53,
+    "x1": 79.0,
+    "prefers": "same"
+   },
+   "pitch": {
+    "asp9": 8.09,
+    "x1": 8.09,
+    "prefers": "same"
+   },
+   "balance": {
+    "asp9": 4.34,
+    "x1": 2.64,
+    "prefers": "x1"
+   }
+  },
+  "hb_VKOW_sing_11_p06": {
+   "ear": "same",
+   "stop": {
+    "asp9": 72.12,
+    "x1": 72.26,
+    "prefers": "same"
+   },
+   "fric": {
+    "asp9": 23.12,
+    "x1": 23.12,
+    "prefers": "same"
+   },
+   "glide": {
+    "asp9": 35.53,
+    "x1": 35.53,
+    "prefers": "same"
+   },
+   "cut": {
+    "asp9": 62.37,
+    "x1": 63.08,
+    "prefers": "same"
+   },
+   "pitch": {
+    "asp9": 12.38,
+    "x1": 12.38,
+    "prefers": "same"
+   },
+   "balance": {
+    "asp9": 6.2,
+    "x1": 6.2,
+    "prefers": "same"
+   }
+  },
+  "hb_JLEE_sing_11_p01": {
+   "ear": "s1_c2_asp9",
+   "stop": {
+    "asp9": 59.9,
+    "x1": 52.89,
+    "prefers": "x1"
+   },
+   "fric": {
+    "asp9": 38.76,
+    "x1": 56.74,
+    "prefers": "asp9"
+   },
+   "glide": {
+    "asp9": 60.67,
+    "x1": 60.94,
+    "prefers": "same"
+   },
+   "cut": {
+    "asp9": 111.78,
+    "x1": 118.74,
+    "prefers": "asp9"
+   },
+   "pitch": {
+    "asp9": 50.24,
+    "x1": 44.09,
+    "prefers": "x1"
+   },
+   "balance": {
+    "asp9": 6.49,
+    "x1": 8.38,
+    "prefers": "asp9"
+   }
+  },
+  "hb_JTAN_sing_15_p03": {
+   "ear": "s1_c2_asp9",
+   "stop": {
+    "asp9": 49.97,
+    "x1": 54.58,
+    "prefers": "asp9"
+   },
+   "fric": {
+    "asp9": 0,
+    "x1": 0,
+    "prefers": "same"
+   },
+   "glide": {
+    "asp9": 41.45,
+    "x1": 41.46,
+    "prefers": "same"
+   },
+   "cut": {
+    "asp9": 66.48,
+    "x1": 64.62,
+    "prefers": "x1"
+   },
+   "pitch": {
+    "asp9": 17.14,
+    "x1": 17.14,
+    "prefers": "same"
+   },
+   "balance": {
+    "asp9": 3.01,
+    "x1": 3.03,
+    "prefers": "same"
+   }
+  }
+ },
+ "pairs_summary": {
+  "stop": 1,
+  "fric": 2,
+  "glide": 0,
+  "cut": 2,
+  "pitch": 0,
+  "balance": 3
+ }
+}
