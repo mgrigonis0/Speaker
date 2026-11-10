@@ -1,0 +1,55 @@
+{
+ "session": "s2",
+ "answers": {
+  "_at": "2026-11-10T22:20:37.013Z",
+  "_overall": "",
+  "p01": {
+   "note": "pitches not correct. W in away is just silent. and it feels muffled.",
+   "pick": "same"
+  },
+  "p02": {
+   "note": "sounds less muffled at the start, the muffles, the not muffled again. S sounds too full, but overall not bad. pitches almost to the point.",
+   "pick": "A"
+  },
+  "p03": {
+   "note": "d sounds more like t in day. d should have its own frequency to fill to sound like a d. pitch almost good. ",
+   "pick": "A"
+  },
+  "p04": {
+   "note": "The in \"the pain\" sounds artifacty, like a tongue roll or something. also the s consonants sound too dull and muffled",
+   "pick": "A"
+  },
+  "p05": {
+   "note": "d in do has the same problem I mentioned earlier. l in look isnt sounding like a correct l too - instead it has a hiss.",
+   "pick": "A"
+  },
+  "p06": {
+   "note": "d and t, same problem. B variant - end \"day\" sounds more natural and not muffled in the frequency spectrum.",
+   "pick": "B"
+  },
+  "p07": {
+   "note": "p in please not produced. d in dont same problem. t in take same problem. overall sound sounds muffled.",
+   "pick": "same"
+  },
+  "p08": {
+   "note": "muffled and a bit wrong pitch. W in when is either very low in sound or is pronounced incorrectly. A start sounds more natural - \"you make me happy\", then muffles.",
+   "pick": "A"
+  },
+  "p09": {
+   "note": "p isnt produced in please. d in dont sounds a bit better here in A, but still not on point. B variant a little better d in dont.",
+   "pick": "B"
+  },
+  "p10": {
+   "note": "ch in enchanted sounds more like hiss, but ch has a different frequency composition in reality. ch in enchanted in cariant B sounds a bit better. word moment, all m's, n and t are muffled and not pronounced, almost misunderstandable.",
+   "pick": "B"
+  },
+  "p11": {
+   "note": "wrong pitch on up in\"makeup\". B not as muffled in certain places so better. H in her not pronounced enough.",
+   "pick": "B"
+  },
+  "p12": {
+   "note": "word away, same problem w is not really heard at all. and r in turned also not really heard. B variant a bit better.",
+   "pick": "B"
+  }
+ }
+}
