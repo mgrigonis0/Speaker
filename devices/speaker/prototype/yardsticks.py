@@ -1,19 +1,20 @@
-"""Yardsticks (plan-2026-11-11 step 1a; research/runs/y1/note.md): event measures for what the ear named.
+"""Yardsticks (plan-2026-11-11 step 1a, revision 1): a gap table per class and feature, ours - the same man at the same timing.
 
-    python3 yardsticks.py tol                    the men's tolerances (man2 vs man1 on the 64 bench phrases) -> y1/tol.json
-    python3 yardsticks.py check                  hit rate on research/listening/events.json + the 6 asp9 pairs -> y1/check.json
-    python3 yardsticks.py run <tag> [fast|full]  per family: share of tokens beyond the men's tolerance -> runs/<tag>/yard.json
+    python3 yardsticks.py tol                     the men's spread (other man of the song, 64 bench phrases) -> runs/y1/tol.json
+    python3 yardsticks.py run <tag> [fast|full]   the gap table -> runs/<tag>/yard.json (and printed)
+    python3 yardsticks.py agree                   every answered listening pair vs every feature -> listening/agreement.json
+    python3 yardsticks_valid.py                   known damage on the men's own files: which features see it -> runs/y1/valid.json
 
-Every measure is ours - the same man at the same timing, per token (a phone of his labels), in dB, octaves or cents.
-Families (what the ear named, session 1-2 notes): cut (clicks, cuts, quick switches), stop (closing hiss, dead hold,
-missing release, d heard as t), glide (w r l y m n ng: depth, hiss, colour), fric (level, peak, colour, voicing),
-pitch (per vowel), balance (vowel spectrum re 100-500 Hz, per phrase).
-Scale per feature and phone: the median of |man2 - man1| over his tokens of that phone (other man of the same song,
-aligned by label as human_bench.compare does), pooled over the family when a phone has fewer than MIN_N pairs. A token's
-score is its worst feature in those scales; it is flagged above the p75 of the men's own scores in the family, so the
-other man is flagged on 25 % of his tokens by construction (per-feature p75s with "any feature" flagged him on > 50 %).
-Nothing here is fitted to the events: the windows are the ones stop_edges.py and the brief already used, or the
-phone's own interval.
+Per token (a phone of the man's labels) and feature: ours - man, in dB, octaves or cents. Families (what the ear named,
+sessions 1-2): stop (closing hiss, hold, hold voicing = d vs t, burst rise over the hold, burst colour, breath after the
+release, 10-40 ms after the burst), fric (level, peak, colour, voicing), glide (w r l y m n ng: depth re the vowels, hiss, colour), cut (largest
+2 ms level step, deepest level, 4-10 kHz crest; every consonant +-30 ms), pitch (per vowel against the man's own track:
+median offset and the p90 deviation inside the vowel), balance (vowel spectrum re 100-500 Hz, per phrase, six bands).
+A feature is "beyond the men" on a token when |ours - man| exceeds the p75 of |man2 - man1| for that phone (other man of
+the same song, aligned by label as human_bench.compare does; pooled over the family below MIN_N tokens). Pitch: 50 cents
+(the plan's number for an audible wrong note; two men phrase a note differently, so their spread is not the yardstick).
+y1's first version (worst-feature score, events check) is in git at f34ccd1; its record is runs/y1/check.json.
+The measures size gaps; the ear decides what is kept (plan revision 1).
 """
 import os, sys, json, glob
 import numpy as np
@@ -29,11 +30,18 @@ FLOOR = -60.0
 FAM = {**{p: 'stop' for p in ('b', 'd', 'g', 'p', 't', 'k')},
        **{p: 'fric' for p in ('f', 'th', 's', 'sh', 'v', 'dh', 'z', 'zh', 'hh', 'ch', 'jh')},
        **{p: 'glide' for p in ('w', 'r', 'l', 'y', 'm', 'n', 'ng')}}
-FEATS = dict(stop=('closing', 'hold', 'release', 'hold_voice', 'burst_oct'),
-             fric=('level', 'peak_oct', 'cent_oct', 'voice'),
-             glide=('depth', 'hiss', 'cent_lo', 'cent_mid'),
+FEATS = dict(stop=('closing', 'hold_voice', 'breath'),
+             fric=('level', 'cent_oct', 'voice'),
+             glide=('depth', 'hiss'),
              cut=('jump', 'dip', 'crest'),
-             pitch=('cents', 'wobble'))
+             pitch=('cents', 'dev90'))
+# Kept: features that pass the known-damage test (yardsticks_valid.py, 64 men's phrases; runs/y1/valid.json).
+# Dropped 2026-11-11 (still computed, not in the table): burst level and burst rise over the hold (a removed burst seen
+# on 58-59 % after three detector fixes: the next vowel's onset is then read as the burst; needs a detector that knows
+# where the vowel starts); the hold's 3-8 kHz level (hiss in the hold seen on 77 %: two men's holds differ by 12.6 dB at
+# p75; dead holds are covered by cut.dip); burst colour, fricative peak, glide colours (no damage test for them yet).
+PITCH_THR = 50.0   # cents (plan step 2 P3 / y1 revision 1)
+NOT_VALID = ('0.5-1', '2-3')     # balance bands whose damage test failed (79.7 %, 38 %): their level is reported, not their flags
 BANDS = ((500, 1000), (1000, 2000), (2000, 3000), (3000, 5000), (5000, 8000), (8000, 12000))
 
 
@@ -44,9 +52,15 @@ class Sig:
         self.x, self.sr, self.seg = x, sr, seg
         nper = int(0.008 * sr); hop = int(0.002 * sr)
         f, t, Z = stft(x, sr, nperseg=nper, noverlap=nper - hop, boundary=None, padded=False)
-        self.f, self.t, self.P = f, t + 0.004, np.abs(Z) ** 2 + 1e-20
+        self.f, self.t, self.P = f, t, np.abs(Z) ** 2 + 1e-20      # t = window centres (boundary=None)
         lf = self.band(100, 5000)
         self.ref = np.median([np.mean(lf[(self.t >= a) & (self.t < b)]) for a, b, p in seg if p in HB.VOWELS and b - a > 0.02])
+
+    def hp(self):
+        if not hasattr(self, '_hp'):
+            from scipy.signal import butter, sosfiltfilt
+            self._hp = sosfiltfilt(butter(4, [4000, 10000], 'band', fs=self.sr, output='sos'), self.x)
+        return self._hp
 
     def band(self, lo, hi):
         k = (self.f >= lo) & (self.f < hi)
@@ -84,18 +98,33 @@ def vowel_level(S, seg, i, side):
     return None
 
 
+
+def release_time(S, a, b):
+    """the burst: the first 2 ms frame (2-8 kHz, inside the label) whose level is 15 dB above the lowest level before it —
+    stage 1 batch C's rule (a 15 dB rise after the closure minimum), scanned forward so that what follows the burst cannot
+    move it; if nothing rises 15 dB, the largest level after the minimum. The same detector for the man and for ours."""
+    br = S.band(2000, 8000); m = (S.t >= a) & (S.t < b + 0.005)
+    if m.sum() < 3: return b
+    t = S.t[m]; L = 10 * np.log10(np.convolve(br[m], np.ones(3) / 3, 'same') + 1e-30)
+    up = np.nonzero(L >= np.minimum.accumulate(L) + 15)[0]
+    if len(up): return float(t[up[0]])
+    k0 = int(np.argmin(L)); return float(t[k0 + int(np.argmax(L[k0:]))])
+
+
 # ------------------------------------------------------------------ features per token
 def feats(S, seg, i, fam):
     a, b, p = seg[i]; d = b - a
     if fam == 'stop':
         hf, vf = S.band(3000, 8000), S.band(100, 1000)
-        # the release: the frame of the largest 2-8 kHz level in the last 60 % of the label and 20 ms after (a burst detector
-        # that treats the man and ours alike; the men's labels hold closure and release, stage 1 batch C)
-        br = S.band(2000, 8000); m = (S.t >= a + 0.4 * d) & (S.t < b + 0.02)
-        tr = S.t[m][np.argmax(br[m])] if m.any() else b
+        tr = release_time(S, a, b)
         h0, h1 = a + 0.015, max(a + 0.02, tr - 0.01)
-        return dict(closing=S.db(hf, a, a + 0.015), hold=S.db(hf, h0, h1, np.median), release=S.db(hf, tr - 0.005, tr + 0.01),
-                    hold_voice=S.db(vf, h0, h1, np.median), burst_oct=S.cent(tr - 0.005, tr + 0.01, 1000, 10000))
+        hold = S.db(hf, h0, h1, np.median)
+        b0, b1 = tr + 0.01, tr + 0.04                          # breath / aspiration: 10-40 ms after the burst (labels end
+        #   a median 5 ms after it, so the label's end cannot bound the window; English VOT of p t k is 40-80 ms)
+        # closing: frames whose 8 ms window lies inside the first 15 ms of the stop
+        return dict(closing=S.db(hf, a + 0.004, a + 0.011), hold=hold, hold_voice=S.db(vf, h0, h1, np.median),
+                    burst=S.db(hf, tr - 0.005, tr + 0.01), rise=S.db(hf, tr - 0.005, tr + 0.01) - hold, burst_oct=S.cent(tr - 0.005, tr + 0.01, 1000, 10000),
+                    breath=S.db(hf, b0, b1))
     if fam == 'fric':
         m0, m1 = a + 0.25 * d, b - 0.25 * d
         if p in ('ch', 'jh'): m0 = a + 0.5 * d                       # the fricative half of the affricate
@@ -108,28 +137,20 @@ def feats(S, seg, i, fam):
         return dict(depth=lv - (np.mean(nb) if nb else 0.0), hiss=S.db(S.band(3000, 8000), m0, m1) - lv,
                     cent_lo=S.cent(m0, m1, 300, 3000), cent_mid=S.cent(m0, m1, 1500, 3500))
     if fam == 'cut':
-        # the consonant and 30 ms either side: largest broadband level step between 2 ms frames, the deepest level, and the
-        # crest of the 4-10 kHz band (a click is a spike above its surroundings)
         w0, w1 = a - 0.03, b + 0.03; m = (S.t >= w0) & (S.t < w1)
         L = 10 * np.log10(S.band(100, 10000)[m] / S.ref + 1e-20); L = np.maximum(L, FLOOR)
-        hb = S.band(4000, 10000)[m]
+        # crest of the 4-10 kHz band at 1 ms resolution (an 8 ms frame smears a 1 ms click: 79.6 % seen at 8 ms)
+        k0, k1 = max(0, int(w0 * S.sr)), min(len(S.x), int(w1 * S.sr)); h = S.hp()[k0:k1]; nf = len(h) // int(0.001 * S.sr)
+        e = (h[:nf * int(0.001 * S.sr)] ** 2).reshape(nf, -1).mean(1) if nf > 2 else np.ones(3)
         return dict(jump=float(np.max(np.abs(np.diff(L)))) if len(L) > 1 else 0.0, dip=float(L.min()) if len(L) else FLOOR,
-                    crest=float(10 * np.log10(hb.max() / (np.median(hb) + 1e-20))) if len(hb) else 0.0)
+                    crest=float(10 * np.log10(e.max() / (np.median(e) + 1e-20))))
     raise ValueError(fam)
 
 
-def pitch_feats(x, sr, seg):
+def pitch_track(x, sr):
     import parselmouth
     p = parselmouth.Sound(np.asarray(x, float), sr).to_pitch(time_step=0.005, pitch_floor=70, pitch_ceiling=500)
-    tt, ff = p.xs(), p.selected_array['frequency']
-    out = {}
-    for i, (a, b, ph) in enumerate(seg):
-        if ph not in HB.VOWELS or b - a < 0.08: continue
-        m = (tt >= a + 0.2 * (b - a)) & (tt < b - 0.2 * (b - a)) & (ff > 0)
-        if m.sum() < 4: continue
-        c = 1200 * np.log2(ff[m])
-        out[i] = dict(cents=float(np.median(c)), wobble=float(np.std(c - np.polyval(np.polyfit(tt[m], c, 1), tt[m]))))
-    return out
+    return p.xs(), p.selected_array['frequency']
 
 
 def balance(S, seg):
@@ -143,18 +164,34 @@ def balance(S, seg):
 
 
 def tokens(S):
-    """all features of one file: {(family, index): {feature: value}} + pitch + balance"""
+    """all features of one file: {(family, index): {feature: value}}, the pitch track, the balance"""
     out = {}; seg = S.seg
     for i, (a, b, p) in enumerate(seg):
         if b - a < 0.03: continue
         fam = FAM.get(p)
         if fam: out[(fam, i)] = feats(S, seg, i, fam)
         if p not in HB.VOWELS: out[('cut', i)] = feats(S, seg, i, 'cut')
-    for i, v in pitch_feats(S.x, S.sr, seg).items(): out[('pitch', i)] = v
-    return out, balance(S, seg)
+    return out, pitch_track(S.x, S.sr), balance(S, seg)
 
 
-# ------------------------------------------------------------------ files
+def pitch_diff(seg, po, pm):
+    """per vowel (>= 80 ms, middle 60 %, both voiced on >= 4 frames): median ours - man in cents, and the p90 of the
+    deviation from that median (an odd glide or wobble inside the note)"""
+    (to, fo), (tm, fm) = po, pm
+    out = {}
+    for i, (a, b, p) in enumerate(seg):
+        if p not in HB.VOWELS or b - a < 0.08: continue
+        q = np.arange(a + 0.2 * (b - a), b - 0.2 * (b - a), 0.005)
+        o = np.interp(q, to, fo, left=0, right=0); m = np.interp(q, tm, fm, left=0, right=0)
+        # interp across an unvoiced (0) frame gives a false value: keep frames where both neighbours are voiced
+        vo = np.interp(q, to, (fo > 0).astype(float)) > 0.999; vm = np.interp(q, tm, (fm > 0).astype(float)) > 0.999
+        k = vo & vm
+        if k.sum() < 4: continue
+        c = 1200 * np.log2(o[k] / m[k]); med = float(np.median(c))
+        out[('pitch', i)] = dict(cents=med, dev90=float(np.percentile(np.abs(c - med), 90)))
+    return out
+
+
 def load(fn):
     J = json.load(open(os.path.join(HB.REN, fn + '.json'))); HB.ensure_files(fn, J)
     seg = [(a + J['off'], b + J['off'], p) for a, b, p in J['seg']]
@@ -184,189 +221,159 @@ def other_man(J):
     return tokens(Sig(x2c, sr, s2)), HB.align(s1, s2)
 
 
-# ------------------------------------------------------------------ tolerances from the men
+# ------------------------------------------------------------------ the men's spread
 def tol():
     import bench
-    D = {}                  # (family, phone, feature) -> [|m2 - m1|]
-    B = []                  # per phrase: |m2 - m1| per band
-    PH = {}                 # per phrase and family: the m2 token diffs (to set the phrase-level reference afterwards)
+    D = {}; B = []
     for f, i in bench.FULL:
         fn = 'hb_%s_p%02d_r41' % (f, i)
         J, seg = load(fn)
-        (T1, b1) = man_of(J, seg); (T2, b2), pairs = other_man(J)
-        mp = dict(pairs)
-        c1 = {k: v['cents'] for k, v in T1.items() if k[0] == 'pitch'}
-        off = [c1[('pitch', a)] - T2[('pitch', b)]['cents'] for a, b in pairs if ('pitch', a) in c1 and ('pitch', b) in T2]
-        key_off = float(np.median(off)) if off else 0.0          # the other man may sing in another key: compare intonation
-        rows = []
+        T1, _, b1 = man_of(J, seg); (T2, _, b2), pairs = other_man(J)
+        mp = dict(pairs); n = 0
         for (fam, a), v1 in T1.items():
             if a not in mp or (fam, mp[a]) not in T2: continue
-            v2 = T2[(fam, mp[a])]; p = seg[a][2]
-            dd = {}
+            v2 = T2[(fam, mp[a])]; p = seg[a][2]; n += 1
             for k in FEATS[fam]:
-                x = v2[k] - v1[k] + (key_off if k == 'cents' else 0.0)
-                D.setdefault((fam, p, k), []).append(abs(x)); dd[k] = x
-            rows.append((fam, p, dd))
-        PH[fn] = rows
+                D.setdefault((fam, p, k), []).append(abs(v2[k] - v1[k]))
         B.append(np.abs(np.array(b2) - np.array(b1)))
-        print('  %s: %d tokens' % (fn, len(rows)), flush=True)
+        print('  %s: %d tokens' % (fn, n), flush=True)
+    res = dict(q=Q, min_n=MIN_N, thr={}, n={}, balance=np.percentile(np.array(B), Q, 0).tolist(), bands=BANDS)
     T = {}
-    for (fam, p, k), v in D.items():
-        T.setdefault(fam, {}).setdefault(k, {})[p] = v
-    res = dict(q=Q, min_n=MIN_N, scale={}, n={}, balance=np.percentile(np.array(B), Q, 0).tolist())
+    for (fam, p, k), v in D.items(): T.setdefault(fam, {}).setdefault(k, {})[p] = v
     for fam, kk in T.items():
         for k, byp in kk.items():
             pooled = np.concatenate(list(byp.values()))
             for p, v in byp.items():
-                res['scale'].setdefault(fam, {}).setdefault(p, {})[k] = float(np.median(v if len(v) >= MIN_N else pooled))
+                res['thr'].setdefault(fam, {}).setdefault(p, {})[k] = float(np.percentile(v if len(v) >= MIN_N else pooled, Q))
                 res['n'].setdefault(fam, {})[p] = len(v)
-            res['scale'][fam].setdefault('_pooled', {})[k] = float(np.median(pooled))
-    res['thr'] = {}; share = {}
-    for fam in FEATS:
-        sc = [score(res, fam, p, dd) for rows in PH.values() for f_, p, dd in rows if f_ == fam]
-        if sc: res['thr'][fam] = float(np.percentile(sc, Q))
-    for fn, rows in PH.items():          # phrase-level reference: per phrase, the share of the other man's tokens flagged
-        for fam in FEATS:
-            R = [r for r in rows if r[0] == fam]
-            if R: share.setdefault(fam, []).append(np.mean([flagged(res, fam, p, dd) for _, p, dd in R]))
-    res['phrase_share'] = {fam: float(np.percentile(v, Q)) for fam, v in share.items()}
-    res['phrase_share_median'] = {fam: float(np.median(v)) for fam, v in share.items()}
+            res['thr'][fam].setdefault('_pooled', {})[k] = float(np.percentile(pooled, Q))
     os.makedirs(OUT, exist_ok=True); json.dump(res, open(os.path.join(OUT, 'tol.json'), 'w'), indent=1)
     return res
 
 
-def scale_of(TL, fam, p, k):
-    t = TL['scale'][fam]
-    return max((t.get(p) or t['_pooled'])[k], 1e-6)
+def thr(TL, fam, p, k):
+    if fam == 'pitch': return PITCH_THR
+    t = TL['thr'][fam]
+    return (t.get(p) or t['_pooled'])[k]
 
 
-def score(TL, fam, p, dd):
-    """the token's worst feature, in the men's median spreads"""
-    return max(abs(dd[k]) / scale_of(TL, fam, p, k) for k in dd)
-
-
-def flagged(TL, fam, p, dd):
-    return score(TL, fam, p, dd) > TL['thr'][fam]
-
-
-def excess(TL, fam, p, dd):
-    """for the pairs test (y1 note: "summed |ours - man| over its tokens"): the token's |ours - man| summed over its
-    features, each in the men's median spread; summed over a phrase's tokens. (The worst feature alone hid what aspiration
-    changes behind a feature it does not touch.)"""
-    return sum(abs(dd[k]) / scale_of(TL, fam, p, k) for k in dd)
+def beyond(TL, fam, p, k, x):
+    return abs(x) > thr(TL, fam, p, k)
 
 
 # ------------------------------------------------------------------ ours vs the man
+def compare(T_o, T_m, seg):
+    """feature differences ours - man: {(family, i): {feature: diff}} (pitch included), balance diff per band"""
+    (To, po, bo), (Tm, pm, bm) = T_o, T_m
+    D = {k: {f: To[k][f] - Tm[k][f] for f in FEATS[k[0]]} for k in To if k in Tm}
+    D.update(pitch_diff(seg, po, pm))
+    return D, (np.array(bo) - np.array(bm)).tolist()
+
+
 def diffs(fn):
     J, seg = load(fn)
-    To, bo = sig(os.path.join(HB.REN, fn + '.wav'), seg); Tm, bm = man_of(J, seg)
-    D = {k: {f: To[k][f] - Tm[k][f] for f in To[k]} for k in To if k in Tm}
-    return seg, D, (np.array(bo) - np.array(bm)).tolist()
+    return (seg,) + compare(sig(os.path.join(HB.REN, fn + '.wav'), seg), man_of(J, seg), seg)
 
 
-def phrase_flag(TL, fam, seg, D, bal):
-    if fam == 'balance':
-        return any(abs(x) > t for x, t in zip(bal, TL['balance'])), bal
-    R = [(seg[i][2], dd) for (f, i), dd in D.items() if f == fam]
-    share = float(np.mean([flagged(TL, fam, p, dd) for p, dd in R])) if R else 0.0
-    return share > TL['phrase_share'][fam], share
-
-
-def check():
-    TL = json.load(open(os.path.join(OUT, 'tol.json')))
-    E = json.load(open(os.path.join(HB.HERE, '..', 'research', 'listening', 'events.json')))
-    res = dict(events=[], by_family={}, control={}, pairs={})
-    named = {}          # (fn, family) -> set of named phone indices (to leave them out of the control)
-    for e in E['events']:
-        for tag in e['tags']:
-            fn = '%s_%s' % (e['phrase'], tag)
-            seg, D, bal = diffs(fn)
-            fam = 'cut' if e['family'] == 'cut' else e['family']
-            if e['idx']:
-                hits = []
-                for i in e['idx']:
-                    k = (fam, i)
-                    if fam == 'glide' and FAM.get(seg[i][2]) != 'glide': k = (FAM.get(seg[i][2]), i)
-                    if fam == 'stop' and FAM.get(seg[i][2]) == 'fric': k = ('fric', i)
-                    if k in D:
-                        hits.append(dict(i=i, ph=seg[i][2], hit=bool(flagged(TL, k[0], seg[i][2], D[k])),
-                                         d={f: round(v, 1) for f, v in D[k].items()}))
-                        named.setdefault((fn, k[0]), set()).add(i)
-                hit = bool(any(h['hit'] for h in hits))
-                res['events'].append(dict(item=e['session'] + ' ' + e['item'], fn=fn, family=fam, what=e['what'], hit=hit, tokens=hits))
-            else:
-                hit, v = phrase_flag(TL, fam, seg, D, bal)
-                named.setdefault((fn, fam), set()).add('phrase')
-                res['events'].append(dict(item=e['session'] + ' ' + e['item'], fn=fn, family=fam, what=e['what'], hit=bool(hit),
-                                          phrase=v if isinstance(v, list) else float(v)))
-    # control: in the same heard renders, the tokens of the family's phones (and phrases) nobody named
-    heard = sorted({ev['fn'] for ev in res['events']})
-    for fam in ('stop', 'fric', 'glide', 'cut', 'pitch', 'balance'):
-        tok, phr = [], []
-        for fn in heard:
-            seg, D, bal = diffs(fn); nm = named.get((fn, fam), set())
-            if fam != 'balance':
-                tok += [flagged(TL, fam, seg[i][2], dd) for (f, i), dd in D.items() if f == fam and i not in nm]
-            if 'phrase' not in nm and fam in ('cut', 'pitch', 'balance'):
-                phr.append(bool(phrase_flag(TL, fam, seg, D, bal)[0]))
-        ev = [x for x in res['events'] if x['family'] == fam]
-        res['by_family'][fam] = dict(n=len(ev), hit=float(np.mean([x['hit'] for x in ev])) if ev else None,
-                                     token_events=sum(1 for x in ev if 'tokens' in x),
-                                     token_hit=float(np.mean([x['hit'] for x in ev if 'tokens' in x])) if any('tokens' in x for x in ev) else None,
-                                     phrase_hit=float(np.mean([x['hit'] for x in ev if 'phrase' in x])) if any('phrase' in x for x in ev) else None)
-        res['control'][fam] = dict(tokens=len(tok), token_flag_rate=float(np.mean(tok)) if tok else None,
-                                   phrases=len(phr), phrase_flag_rate=float(np.mean(phr)) if phr else None)
-    # pairs: asp9 vs 1x, per family, summed excess over the family's tokens (balance: summed band excess)
-    for pr in E['asp9_pairs']:
-        row = dict(ear=pr['ear'])
-        for fam in ('stop', 'fric', 'glide', 'cut', 'pitch', 'balance'):
-            sc = {}
-            for tag in ('s1_c2_asp9', 's1_c1f'):
-                seg, D, bal = diffs('%s_%s' % (pr['phrase'], tag))
-                if fam == 'balance':
-                    sc[tag] = sum(abs(x) / t for x, t in zip(bal, TL['balance']))
-                else:
-                    sc[tag] = sum(excess(TL, fam, seg[i][2], dd) for (f, i), dd in D.items() if f == fam)
-            a, b = sc['s1_c2_asp9'], sc['s1_c1f']
-            row[fam] = dict(asp9=round(a, 2), x1=round(b, 2),
-                            prefers='same' if abs(a - b) <= 0.02 * max(a, b, 1e-9) else ('asp9' if a < b else 'x1'))
-        res['pairs'][pr['phrase']] = row
-    res['pairs_summary'] = {fam: sum(1 for r in res['pairs'].values() if r[fam]['prefers'] == 'asp9')
-                            for fam in ('stop', 'fric', 'glide', 'cut', 'pitch', 'balance')}
-    json.dump(res, open(os.path.join(OUT, 'check.json'), 'w'), indent=1)
-    return res
-
-
-def print_check(res):
-    print('%-8s %3s %6s %6s %6s | %s' % ('family', 'n', 'hit', 'tok', 'phr', 'control: tokens flagged / phrases flagged   | pairs asp9 of 6'))
-    for fam, v in res['by_family'].items():
-        c = res['control'][fam]; f = lambda x: '   -  ' if x is None else '%5.0f%%' % (100 * x)
-        print('%-8s %3d %s %s %s | %s of %4d   %s of %3d        | %d' % (fam, v['n'], f(v['hit']), f(v['token_hit']), f(v['phrase_hit']),
-              f(c['token_flag_rate']), c['tokens'], f(c['phrase_flag_rate']), c['phrases'], res['pairs_summary'][fam]))
-
-
-def run(tag, which='fast'):
+def run(tag, which='fast', quiet=False):
+    """the gap table: per family and feature, n, median signed ours - man, median |ours - man|, the men's p75 (median over
+    the phones present), share of tokens beyond the men; balance per band"""
     import bench
     TL = json.load(open(os.path.join(OUT, 'tol.json')))
     ph = dict(fast=bench.FAST, full=bench.FULL)[which]
-    out = {}
-    for fam in ('stop', 'fric', 'glide', 'cut', 'pitch', 'balance'):
-        tok, phr = [], []
-        for f, i in ph:
-            seg, D, bal = diffs(bench.fn_of(f, i, tag))
-            if fam != 'balance': tok += [flagged(TL, fam, seg[k][2], dd) for (ff, k), dd in D.items() if ff == fam]
-            phr.append(bool(phrase_flag(TL, fam, seg, D, bal)[0]))
-        out[fam] = dict(token_flag=float(np.mean(tok)) if tok else None, phrase_flag=float(np.mean(phr)))
+    acc, bal = {}, []
+    for f, i in ph:
+        seg, D, b = diffs(bench.fn_of(f, i, tag)); bal.append(b)
+        for (fam, k), dd in D.items():
+            for ft, x in dd.items():
+                acc.setdefault((fam, ft), []).append((x, thr(TL, fam, seg[k][2], ft), seg[k][2]))
+    out = dict(tag=tag, which=which, phrases=len(ph), table={}, balance={})
+    for fam in ('stop', 'fric', 'glide', 'cut', 'pitch'):
+        for ft in FEATS[fam]:
+            v = acc.get((fam, ft), [])
+            if not v: continue
+            x = np.array([a for a, _, _ in v]); t = np.array([b for _, b, _ in v])
+            out['table'].setdefault(fam, {})[ft] = dict(n=len(v), median=float(np.median(x)), abs=float(np.median(np.abs(x))),
+                                                       men=float(np.median(t)), beyond=float(np.mean(np.abs(x) > t)))
+    for (fam, ft), v in acc.items():                    # per phone (n >= 5): the numbers steps 4-6 set their criteria in
+        if ft not in FEATS.get(fam, ()): continue
+        for p in sorted({q for _, _, q in v}):
+            w = [(a, b) for a, b, q in v if q == p]
+            if len(w) < 5: continue
+            x = np.array([a for a, _ in w]); t = np.array([b for _, b in w])
+            out.setdefault('by_phone', {}).setdefault(fam, {}).setdefault(p, {})[ft] = dict(
+                n=len(w), median=float(np.median(x)), beyond=float(np.mean(np.abs(x) > t)))
+    B = np.array(bal)
+    for (lo, hi), col, t in zip(BANDS, B.T, TL['balance']):
+        out['balance']['%g-%g kHz' % (lo / 1000, hi / 1000)] = dict(median=float(np.median(col)), men=t, beyond=float(np.mean(np.abs(col) > t)))
     d = os.path.join(HB.HERE, '..', 'research', 'runs', tag); os.makedirs(d, exist_ok=True)
-    json.dump(out, open(os.path.join(d, 'yard.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(d, 'yard%s.json' % ('' if which == 'full' else '_fast')), 'w'), indent=1)
+    if not quiet: print_table(out)
+    return out
+
+
+def print_table(out):
+    print('%s (%s, %d phrases): ours - man; |.| median; men p75; share beyond the men' % (out['tag'], out['which'], out['phrases']))
+    for fam, ff in out['table'].items():
+        for ft, v in ff.items():
+            print('  %-6s %-10s n %4d  %+7.2f  |%6.2f|  men %5.2f  beyond %3.0f%%' % (fam, ft, v['n'], v['median'], v['abs'], v['men'], 100 * v['beyond']))
+    for b, v in out['balance'].items():
+        nv = any(b.startswith(q + ' ') for q in NOT_VALID)
+        print('  balance %-11s %+6.1f dB  men %4.1f  beyond %3.0f%%%s' % (b, v['median'], v['men'], 100 * v['beyond'], '  (not validated)' if nv else ''))
+
+
+# ------------------------------------------------------------------ the ear's pairs against every feature
+def agree():
+    """every answered pair (sessions in listening/): per feature, which version is closer to the man (sum over the phrase's
+    tokens of |ours - man| in the men's p75), and whether that is the ear's pick. Logged; a feature may decide small changes
+    alone after 10 of 12 fresh pairs in which it differs (plan revision 1)."""
+    TL = json.load(open(os.path.join(OUT, 'tol.json')))
+    L = os.path.join(HB.HERE, '..', 'research', 'listening')
+    rows = []
+    for sess in ('calib1', 's2'):
+        key = json.load(open(os.path.join(L, sess + '.key.json')))['pairs']; ans = json.load(open(os.path.join(L, sess + '.answers.json')))['answers']
+        for item, v in sorted(key.items()):
+            a = ans.get(item, {}).get('pick')
+            if a is None: continue
+            ear = v[a] if a in 'AB' else 'same'
+            sc = {}
+            for side in ('A', 'B'):
+                seg, D, bal = diffs('%s_%s' % (v['fn'], v[side]))
+                for (fam, k), dd in D.items():
+                    for ft, x in dd.items():
+                        sc.setdefault((fam, ft), {}).setdefault(side, 0.0)
+                        sc[(fam, ft)][side] += abs(x) / max(thr(TL, fam, seg[k][2], ft), 1e-6)
+                for j, (x, t) in enumerate(zip(bal, TL['balance'])):
+                    sc.setdefault(('balance', '%g-%g' % (BANDS[j][0] / 1000, BANDS[j][1] / 1000)), {})[side] = abs(x) / t
+            feat = {}
+            for (fam, ft), s in sc.items():
+                if len(s) < 2: continue
+                A, B = s['A'], s['B']
+                pick = 'same' if abs(A - B) <= 0.02 * max(A, B, 1e-9) else (v['A'] if A < B else v['B'])
+                feat['%s.%s' % (fam, ft)] = pick
+            rows.append(dict(session=sess, item=item, phrase=v['fn'], A=v['A'], B=v['B'], ear=ear, features=feat))
+    summ = {}
+    for r in rows:
+        if r['ear'] == 'same': continue
+        for f, p in r['features'].items():
+            s = summ.setdefault(f, dict(differs=0, agrees=0))
+            if p != 'same':
+                s['differs'] += 1; s['agrees'] += p == r['ear']
+    out = dict(about='Each answered listening pair against each feature (yardsticks.agree). differs = pairs with an ear pick '
+               '(not same) in which the feature also picks one; agrees = of those, the same as the ear. Rule (plan revision 1): '
+               'a feature may decide small changes alone after agreeing on 10 of 12 fresh pairs in which it differs.',
+               pairs=rows, summary=summ)
+    json.dump(out, open(os.path.join(L, 'agreement.json'), 'w'), indent=1)
     return out
 
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'tol':
-        r = tol(); print(json.dumps(r['phrase_share'])); print('balance', [round(x, 1) for x in r['balance']])
-    elif cmd == 'check':
-        print_check(check())
+        tol()
     elif cmd == 'run':
-        print(json.dumps(run(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 'fast'), indent=1))
+        run(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 'fast')
+    elif cmd == 'agree':
+        o = agree()
+        for f, s in sorted(o['summary'].items(), key=lambda kv: -kv[1]['agrees'] / max(kv[1]['differs'], 1)):
+            print('  %-22s agrees %2d of %2d' % (f, s['agrees'], s['differs']))

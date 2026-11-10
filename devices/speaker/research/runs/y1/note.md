@@ -82,3 +82,52 @@ renders, the 6 pairs): asp9 moved the p t k breath after the release −8.7 → 
 band 4-14 dB toward him in 4 of 5 preferred pairs; 3-5 kHz unchanged — a lead for P1 / P2, post hoc.
 
 - Map: `map/12-measures.md` discovery log (2026-11-11 line); overview none, because no part of the body changed.
+
+---
+
+## y1b — revision 1 carried out (Opus, 2026-11-11 01:20-02:00)
+
+**Done:** the yardsticks rewritten as a gap table (`prototype/yardsticks.py`), validated by known damage on the men's own
+recordings (`prototype/yardsticks_valid.py`, 64 phrases, `valid.json`), the baseline's table (`runs/s1_c2_asp9/yard.json`,
+`yard_fast.json`), and every answered pair logged against every feature (`listening/agreement.json`).
+
+**Found while validating (measurement bugs, fixed):** the frame times were shifted 4 ms late, so a frame stamped at a
+stop's start read the vowel before it (closing hiss 45 % → 89 % seen); the burst detector took the largest level and
+landed on the next vowel's onset (median 0.92 of the label, up to 1.32) — replaced by stage 1's rule (first 15 dB rise
+above the minimum so far); the breath window ended at the label's end, a median 5 ms after the burst — now 10-40 ms
+after it (breath 30 % → 93 %); the click crest smeared a 1 ms click over 8 ms frames — now 1 ms (80 % → 92 %).
+
+**Known-damage test (pass: ≥ 80 % of touched tokens, ≤ 30 % of untouched):** 19 of 21 checks pass.
+Kept: stop closing 89 %, hold voicing 91 %, breath 93 %; fricative level 100 %, colour 81 %, voicing 100 %; glide depth
+100 % (filled in and silenced), hiss 95 %; cut jump 98 %, dip 90 %, crest 92 %; pitch offset 100 %, wobble 84 %; balance
+1-2, 3-5, 5-8, 8-12 kHz 98-100 %. Untouched tokens: 0 % everywhere.
+Dropped: burst level and burst rise (a removed burst seen 58-59 % after three detector fixes: with the burst gone the
+detector reads the vowel's onset — a burst measure needs to know where the vowel starts; for step 4); the hold's
+3-8 kHz level (77 %: two men's holds differ by 12.6 dB; dead holds are covered by cut dip); burst colour, fricative
+peak, glide colours (no damage test). Reported but not validated: balance 0.5-1 kHz (79.7 %) and 2-3 kHz (38 %).
+Two damages added beyond revision 1's list: a 10 ms cut, and a w made silent (the session 2 complaint; "filled in" is
+the opposite direction).
+
+**The gap table of the baseline** (`s1_c2_asp9`, 64 phrases; ours − man, median; share beyond the men's p75):
+
+| | feature | median | beyond |
+|---|---|---|---|
+| stop | closing (3-8 kHz) | −10.5 dB | 64 % |
+| | hold voicing (0.1-1 kHz) | **−18.7** | 70 % |
+| | breath after the release | −2.1 | 70 % |
+| fricative | level | −6.3 | **80 %** |
+| | voicing | −7.5 | 70 % |
+| glide/nasal | depth re the vowels | −0.7 | 37 % |
+| cut | deepest level | −5.5 | 57 % |
+| pitch | offset (\|.\| median 20 cents) | −17 cents | 27 % > 50 |
+| balance | 0.5-1 / 1-2 / 3-5 / 8-12 kHz | +3.6 / +3.1 / −1.5 / −1.3 | 58 / 52 / 27 / 20 % |
+
+By phone (where the ear's notes sit): **w depth −29.5 dB** (88 % beyond: "w is just silent"); **f level −35 dB**,
+z −16, s −10, hh **+18** (ours louder at 9×); t closing −22; p and k hold voicing −23 (dead holds), their breath
++8 / +9 (louder than the men at 9×); d hold voicing −7.5, b −8.7. Glides other than w and nasals: within the men.
+
+**Pairs log (sessions 1-2, 21 pairs):** no feature yet differs on 12 pairs. Best so far: stop closing 5 of 6,
+cut jump 8 of 11, glide depth 5 of 7; worst: cut crest 4 of 12, stop breath 6 of 13. Nothing decides alone.
+
+**Step 1a closes on revision 1's criteria:** every kept feature passes the damage test, the dropped ones have a line
+why, the table exists (fast and full). Next: 1b.

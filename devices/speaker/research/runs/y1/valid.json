@@ -1,0 +1,185 @@
+{
+ "which": "full",
+ "cents": 75.0,
+ "result": {
+  "click": {
+   "cut.crest": {
+    "touched": 0.9226069246435845,
+    "n_touched": 491,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   }
+  },
+  "cut 10 ms": {
+   "cut.jump": {
+    "touched": 0.9755600814663951,
+    "n_touched": 491,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   },
+   "cut.dip": {
+    "touched": 0.9022403258655805,
+    "n_touched": 491,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   }
+  },
+  "no hold voicing": {
+   "stop.hold_voice": {
+    "touched": 0.9090909090909091,
+    "n_touched": 22,
+    "untouched": 0.0,
+    "n_untouched": 77,
+    "passes": true
+   }
+  },
+  "closing hiss": {
+   "stop.closing": {
+    "touched": 0.8888888888888888,
+    "n_touched": 99,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   }
+  },
+  "no breath": {
+   "stop.breath": {
+    "touched": 0.9333333333333333,
+    "n_touched": 60,
+    "untouched": 0.0,
+    "n_untouched": 39,
+    "passes": true
+   }
+  },
+  "fricative dull": {
+   "fric.level": {
+    "touched": 1.0,
+    "n_touched": 161,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   },
+   "fric.cent_oct": {
+    "touched": 0.8136645962732919,
+    "n_touched": 161,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   }
+  },
+  "fricative devoiced": {
+   "fric.voice": {
+    "touched": 1.0,
+    "n_touched": 41,
+    "untouched": 0.0,
+    "n_untouched": 120,
+    "passes": true
+   }
+  },
+  "glide filled": {
+   "glide.depth": {
+    "touched": 1.0,
+    "n_touched": 15,
+    "untouched": 0.0,
+    "n_untouched": 216,
+    "passes": true
+   }
+  },
+  "glide silent": {
+   "glide.depth": {
+    "touched": 1.0,
+    "n_touched": 87,
+    "untouched": 0.0,
+    "n_untouched": 144,
+    "passes": true
+   }
+  },
+  "glide hiss": {
+   "glide.hiss": {
+    "touched": 0.948051948051948,
+    "n_touched": 231,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   }
+  },
+  "pitch +75 cents": {
+   "pitch.cents": {
+    "touched": 1.0,
+    "n_touched": 202,
+    "untouched": 0.0,
+    "n_untouched": 166,
+    "passes": true
+   }
+  },
+  "pitch wobble": {
+   "pitch.dev90": {
+    "touched": 0.8433734939759037,
+    "n_touched": 166,
+    "untouched": 0.0,
+    "n_untouched": 202,
+    "passes": true
+   }
+  },
+  "low-pass 3 kHz": {
+   "balance.3-5": {
+    "touched": 1.0,
+    "n_touched": 64,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   },
+   "balance.5-8": {
+    "touched": 1.0,
+    "n_touched": 64,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   },
+   "balance.8-12": {
+    "touched": 1.0,
+    "n_touched": 64,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   },
+   "fric.cent_oct": {
+    "touched": 0.8136645962732919,
+    "n_touched": 161,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   }
+  },
+  "0.5-1 kHz +6 dB": {
+   "balance.0.5-1": {
+    "touched": 0.796875,
+    "n_touched": 64,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": false
+   }
+  },
+  "1-2 kHz +6 dB": {
+   "balance.1-2": {
+    "touched": 1.0,
+    "n_touched": 64,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": true
+   }
+  },
+  "2-3 kHz -6 dB": {
+   "balance.2-3": {
+    "touched": 0.375,
+    "n_touched": 64,
+    "untouched": null,
+    "n_untouched": 0,
+    "passes": false
+   }
+  }
+ }
+}
