@@ -25,7 +25,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - **Scoreboard:** `python3 bench.py run <tag> --fast [--set NAME=VALUE]` (8 phrases, ~2 min) or without `--fast`
   (64 phrases + atlas); `bench.py diff A B`; results in `research/runs/<tag>/`. Baseline: `r41` (the default body:
   10.99 dB from the man, man-to-man 8.03, recognizer 35 % vs 72 %). Candidate `r43` (10.85 dB; w gap +13.2 → +2.9).
-  Songs 05 / 11 are for fitting, 15 / 20 only judge.
+  Songs 05 / 11 are for fitting, 15 / 20 only judge. Since stage 1 the default body is `r41` plus the two source
+  fixes (fast run `s1_fix`: fricatives −0.31 dB against `r41`); a full run of it has not been made yet.
 - **Gate:** `python3 gate.py` after every change to the body; `gate.py record` only when the plan or sound is meant to change.
 - **Stage 0 is built; it waits for the user's listening session 1** (private page "Speaker listening session 1";
   answers are saved in the page's store, document `listening/calib1`). Read them with
