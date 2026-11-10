@@ -176,7 +176,7 @@ if __name__ == '__main__':
         t0 = time.time(); n = render_all(tag, phrases, env, jobs, force)
         print('rendered %d phrases in %.0f s' % (n, time.time() - t0), flush=True)
         rows = table(tag, phrases)
-        atl = atlas_board(tag, env) if ('--atlas' in args or not fast) else None
+        atl = atlas_board(tag, env) if ('--atlas' in args or (not fast and '--no-atlas' not in args)) else None
         write(tag, rows, scoreboard(rows), atl, sets, phrases, 'fast' if fast else 'full')
         b = baseline()
         if b and b != tag:

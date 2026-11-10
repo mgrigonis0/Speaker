@@ -64,3 +64,57 @@ fricatives as one subsystem: per sound a few shape numbers within anatomical bou
 area, lip opening / rounding; for z v dh the glottal opening) together with the three shared gains, on the fit men;
 judged on the other three men and the test songs; then an audition (the gains raise aspiration 11 times: the ear must
 say whether that is breath or hiss).
+
+
+---
+
+## Batch C — the stop as one subsystem (opened 2026-11-10 19:56, user "go" after listening session 1)
+
+**Question.** Session 1's notes name three stop faults — hiss at closures, dead holds ("cuts"), missing p / t — and
+`stop_edges.py` measures all three on R43 (mean |error| per stop 76 dB fit songs / 81 test songs, sum of four numbers).
+Where do they come from, and does putting each part where the men put it fix them?
+
+**Found before predicting (measurements, not changes).**
+- The bench maps a man's stop label straight onto the closure: closed from the label start to its end, released at the
+  end (`human_bench.timeline_from`; plan checked frame by frame). The men's labels hold closure **and** release: a burst
+  detector (2-8 kHz rise of 15 dB after the closure minimum), checked on our own renders where the release is known to
+  be at the label end (reads 0.97, 0.90-1.00 by stop), finds the men's release at **b 0.82, d 0.74, g 0.65, p 0.75,
+  t 0.51, k 0.57** of the label (fit men KENN SAMF ZHIY, 73-249 tokens per stop). So our closures last 1.2-2 times too
+  long and the release lands where the men are already in the next vowel; for t and k half of the label that is burst
+  and aspiration in the men is silence in ours.
+- The glottal opening of p t k is timed to the release (widest 10 ms before it, re-adducting over 50 ms after, M9), so
+  it moves with it: aspiration should appear once the release is in the right place.
+
+**Prediction (batch C1: release where the men release; skill timing, measured, + 0.03 for the detector's bias).**
+Closure = label start → start + f × duration, f = b 0.85, d 0.77, g 0.68, p 0.78, t 0.54, k 0.60.
+- `stop_edges.py`, test songs: hold (3-8 kHz) error of t and k from −40 / −36 dB to within ±15 dB; mean |error| per stop
+  81 → below 55 dB. p: its release stays weak (it was −60 dB, absent, in R43; a separate fault).
+- Closing hiss (b d g k +7...+19 dB) unchanged: not addressed by this batch.
+- Fast bench: stops' distance down by at least 1 dB; no class worse by more than 0.3 dB. Gate: plan and sound unchanged
+  (the bench mapping is not the body).
+
+**Reading C1 (full 64 lines, current body; `runs/s1_c0` old mapping, `runs/s1_c1f` new; `edges.json` in each).**
+- Stop edges, mean |error| per stop: fit songs 76.0 → 41.6 dB, **test songs 80.0 → 34.0** (prediction < 55: met).
+  t hold error (test) −40 → −8 dB, k −36 → +3 (prediction within ±15: met). p release (test) −24 → −7 dB: better than
+  predicted (it was the timing, not only a missing source).
+- Bench distance (gross check): stops 14.2 → 12.5 dB, all 11.0 → 10.6, test songs −0.48; 11 sounds better, none worse.
+  Vowels next to stops improve too (aa −1.9, uh −1.7, ih −1.0): the vowel now starts where the man's starts.
+- Gate unchanged (the mapping is not the body). Kept: `HB_RELFRAC=1` (default).
+- Left: closing hiss (d +15 fit / +3 test, k +9 test, b +6 / +10; g +27 on 2 tokens); aspiration after p t k weak
+  (holds: p −17, t −8 dB test); a-k-a traced sample by sample: the closing hiss of k is the jet source (−18 dB with it,
+  −42 without), the gap after the burst is the aspiration source 25 dB below the men's.
+
+**Prediction C2 (aspiration level; written while the scan renders, before any result is read).** V2_ASP 3 and 9 (the
+gain fit of batch B said 11.2) with the new mapping. At 9: p t k hold (3-8 kHz, test songs) within ±6 dB of the men;
+hh distance down by more than 1 dB; vowels' distance within ±0.3 dB (aspiration also flows during voicing: a worse
+vowel would mean breathiness). The level is chosen on the fit songs, read on the test songs; the ear decides.
+
+**Reading C2 (`runs/s1_c2_asp3`, `runs/s1_c2_asp9`, against `s1_c1f`).** Chosen on the fit songs: stop edges 41.6 (ASP 1)
+→ 40.7 (3) → **37.7 (9)**. Read on the test songs at 9: 34.0 → **28.8**; holds p −17 → +2, t −8 → −6, k +3 → +3 dB
+(prediction ±6: met, t at the line); hh distance −0.63 dB (prediction > 1: missed; at 3 it was −1.5); vowels −0.01
+(prediction ±0.3: met, no sign of breathiness on the bench); all +0.07. **Not made default yet: the ear decides**
+(session 2). Batch B's level (11.2) and this one (9, from different sounds) agree within 2 dB.
+
+**Listening session 2** (page "Speaker listening session 2 — stops", spec `../../listening/s2.json`, key `s2.key.json`):
+6 blind pairs R41 vs C1 (today's source fixes + release timing) and 6 pairs C1 vs C1 + aspiration 9×, stop-rich lines, half
+from the test songs. Pairs, not ratings: session 1 showed ratings are too compressed to rank, while pairs decide a change.

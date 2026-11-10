@@ -28,6 +28,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
   Songs 05 / 11 are for fitting, 15 / 20 only judge. Since stage 1 the default body is `r41` plus the two source
   fixes (fast run `s1_fix`: fricatives −0.31 dB against `r41`); a full run of it has not been made yet.
 - **Gate:** `python3 gate.py` after every change to the body; `gate.py record` only when the plan or sound is meant to change.
+- **Stage 1 stops (2026-11-10 evening):** the bench released every stop at the end of the man's label, but the men's labels
+  hold closure + release; measured release points (b .85 d .77 g .68 p .78 t .54 k .60 of the label, `human_bench.REL_FRAC`,
+  default) cut the stop-edge error on the test songs 80 → 34 dB and stops' distance 14.2 → 12.5 dB. Aspiration 9× (not default)
+  → 28.8. Both wait for session 2.
 - **Listening session 1 answered (16:14), read:** the bench distance does not rank phrases like the ear (rho +0.20, rule
   −0.6), nor the recognizer; R43 got no preference (stays off). The ear names consonant events — hiss at closures, cuts,
   missing p / t, wrong notes, muffled — and `prototype/stop_edges.py` measures all three stop faults on R43 against the men.
@@ -58,11 +62,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - The fast set is harder than the full set (11.8 vs 11.0 dB): compare fast with fast.
 
 ## Next step
-1. **Waiting for the user's choice** of how stage 1 goes on. Recommended: the stop as one subsystem — quiet closing (the
-   jet noise now turns on at any gap under 0.5 cm², closing or opening alike: hypothesis for the closing hiss), a hold that
-   is not dead (voicing through b d g, burst / aspiration timing in p t k), a release burst — judged by `stop_edges.py`
-   against the men and by a short listening session of single words / a-C-a items. The two source fixes of stage 1 are
-   default but unheard: include them in that session.
-2. Then fricative shapes with the gains (`research/runs/stage1/note.md`, proposed batch). Pitch: several "wrong note"
-   notes on the bench lines (p90 22-153 cents vs the man): the bench's open-loop pitch pass, and v2 has no pitch reflex.
-3. Optional measure: `HB_ROOM=1` adds the recordings' measured 100-300 Hz tail to our side (`room.py`); off by default.
+1. **Read listening session 2** when the user has answered (page "Speaker listening session 2 — stops", artifact
+   88ccbf27-c800-4ce8-8a45-8577f8029aff, document `listening/s2`; `python3 tools/listening_read.py s2 <answers.json>`,
+   tags r41 / s1_c1f / s1_c2_asp9). If C1 wins: today's changes stand (they are already default). If aspiration 9× wins:
+   set `V2_ASP` 9 in `body.json`, `gate.py record`, baseline → `s1_c2_asp9`.
+2. **Stage 1, stops, still open:** the closing hiss (d +15 fit / +3 test, k +9 test, b +6 / +10 dB at the closing edge):
+   for k it is the jet source while the constriction passes 0.3 → 0 cm² over ~20-30 ms (`/tmp`-free trace in the note).
+   Candidate, physics not a gain: the jet speed is taken from flow / area and capped at the lungs' Bernoulli speed; the
+   pressure drop across the constriction is what sets it. Plan it in `research/runs/stage1/note.md` first.
+3. Then fricative shapes with the gains (batch B's proposal). Pitch: "wrong note" notes on the bench lines.

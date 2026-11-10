@@ -36,6 +36,13 @@ def phrases(name):
     return out
 
 
+# stage 1 batch C (2026-11-10): where inside a man's stop label the release falls (fit men KENN SAMF ZHIY, burst detector
+# checked on our own renders, + 0.03 for its bias; research/runs/stage1/note.md). The label holds closure AND release /
+# aspiration; the closure is mapped to the first fraction only. HB_RELFRAC=0 restores the old mapping (closure = label).
+REL_FRAC = dict(B=0.85, D=0.77, G=0.68, P=0.78, T=0.54, K=0.60)
+RELFRAC = os.environ.get('HB_RELFRAC', '1') == '1'
+
+
 def timeline_from(seg):
     """the man's phones and times -> score.timeline's (notes, vowel targets, consonant events, end)"""
     import score as SC, articulate as AR
@@ -52,6 +59,8 @@ def timeline_from(seg):
         elif P in AR.AFFRIC:                    # stop half, fricative half (as score.timeline expands them)
             s, f = AR.AFFRIC[P]; m = 0.5 * (a + b)
             ev.append(('stop', s, a, m)); ev.append((SC.kind(f)[0], f, m, b))
+        elif RELFRAC and P in REL_FRAC:
+            ev.append(('stop', P, a, a + REL_FRAC[P] * (b - a)))
         else:
             ev.append((SC.kind(P)[0], P, a, b))
     if not vt:

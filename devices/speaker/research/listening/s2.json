@@ -1,0 +1,69 @@
+{
+ "id": "s2",
+ "seed": 20261111,
+ "title": "Speaker listening session 2 \u2014 stops",
+ "intro": "About 10 minutes, 12 pairs. Each pair: the man, then two versions of ours in blind order. Pick the one closer to the man (or 'same'), and note what you hear, especially at p, t, k, b, d, g: clicks, cuts, hiss, missing sounds. Today's changes are in these: stops now close and release where the men do, a breath source at the folds and a lip source were repaired, and in some pairs the breath after p, t, k is louder. Headphones help.",
+ "rate": [],
+ "pairs": [
+  {
+   "fn": "hb_JTAN_sing_20_p05",
+   "a": "r41",
+   "b": "s1_c1f"
+  },
+  {
+   "fn": "hb_JLEE_sing_15_p03",
+   "a": "r41",
+   "b": "s1_c1f"
+  },
+  {
+   "fn": "hb_JLEE_sing_11_p03",
+   "a": "r41",
+   "b": "s1_c1f"
+  },
+  {
+   "fn": "hb_VKOW_sing_20_p01",
+   "a": "r41",
+   "b": "s1_c1f"
+  },
+  {
+   "fn": "hb_JLEE_sing_05_p03",
+   "a": "r41",
+   "b": "s1_c1f"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p04",
+   "a": "r41",
+   "b": "s1_c1f"
+  },
+  {
+   "fn": "hb_VKOW_sing_20_p05",
+   "a": "s1_c1f",
+   "b": "s1_c2_asp9"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p03",
+   "a": "s1_c1f",
+   "b": "s1_c2_asp9"
+  },
+  {
+   "fn": "hb_VKOW_sing_11_p06",
+   "a": "s1_c1f",
+   "b": "s1_c2_asp9"
+  },
+  {
+   "fn": "hb_JTAN_sing_20_p01",
+   "a": "s1_c1f",
+   "b": "s1_c2_asp9"
+  },
+  {
+   "fn": "hb_JLEE_sing_05_p07",
+   "a": "s1_c1f",
+   "b": "s1_c2_asp9"
+  },
+  {
+   "fn": "hb_JLEE_sing_11_p01",
+   "a": "s1_c1f",
+   "b": "s1_c2_asp9"
+  }
+ ]
+}
