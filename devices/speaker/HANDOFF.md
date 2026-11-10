@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11, planning brief written (branch `stage-b`)._
+_Last updated: 2026-11-11, plan of 2026-11-11 in the repo, step 1 started (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -61,8 +61,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - The fast set is harder than the full set (11.8 vs 11.0 dB): compare fast with fast.
 
 ## Next step
-1. **Planning (user, 2026-11-11 00:33):** the brief `research/brief-2026-11-11.md` (concise problem list, model audit,
-   measures, data, open questions) goes to Fable 5.2 for a plan; then back to Opus to run the tests. Nothing is built
-   until that plan is agreed.
-2. Pending from stage 1 (may be reordered by the plan): the closing hiss of stops; d heard as t; fricative shapes with
-   gains; pitch; the women's held-out test.
+1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 4, 5, 6;
+   at its stop points S1-S5 the running model writes the run note, updates this file and tells the user
+   "Stop point N reached — switch to Fable for this decision". No body changes until step 4.
+2. **Now: step 1, yardsticks** (no body change): (a) event measures the ear already named — click / cut, burst colour
+   and hold voicing (d vs t), glide depth (w r l), fricative peak and level, pitch error, spectral balance — each checked
+   against the events of listening sessions 1-2 (flags ≥ 75 %, prefers aspiration 9× in ≥ 5 of 6 pairs); (b) a woman's
+   body by anatomy only on the NUS women's phrases, with a woman-to-woman reference; (c) the 8 fast phrases from typed
+   text with own timing, tracked only. Record: `research/runs/y1/note.md`.
+3. Then step 2 (probes P1 aspiration, P2 muffled, P3 pitch) → stop point S1.
