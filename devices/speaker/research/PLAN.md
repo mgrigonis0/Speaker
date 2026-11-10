@@ -55,9 +55,12 @@ vowel pitch), the plan and the sound unchanged unless meant, the records in step
 | later | C++ port of the frozen kernel; a woman's body; notes / rhythm | |
 
 ## 5. Now
-- **Stage 0**: built 2026-11-10 (`runs/stage0/note.md`). Open: the user's listening session 1 (checks the scoreboard
-  against the ear; decides R43's w and velar shapes). Baseline = the default body (`runs/r41`); `runs/r43` is the candidate.
-- **Next: stage 1**, after the session is read.
+- **Stage 0** built 2026-11-10; listening session 1 read 16:14: the scoreboard's distance **does not follow the ear**
+  (`runs/stage0/note.md`), so it decides nothing alone; R43 stays off. The ear names consonant events: hiss at closures,
+  dead holds (cuts), weak releases (missing p / t), wrong notes. Measured on R43 (`prototype/stop_edges.py`): all three.
+- **Stage 1** open (`runs/stage1/note.md`): two source faults fixed (default, not yet heard); gain fit not default.
+  Proposed re-aim: the stop as one subsystem (quiet closing, a hold that is not dead, a release burst), judged by the
+  edge measures against the men and by sound-level listening items; fricative shapes after.
 - State: `../HANDOFF.md`. Body: `BODY-MAP.md`, `map/`. Data: `DATA.md`. Runs R1-R43: `RUNS.md` (history).
 
 ## 6. Which organ makes what

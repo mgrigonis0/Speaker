@@ -18,5 +18,9 @@ per-phone distances as the stored R41 / R43 tables to within 0.01 dB; a fast ben
   (sound print identical). Tube 477 / 1434 / 2394 / 3359 Hz (c / 4L: 477 / 1432 / 2387 / 3342), bandwidths 36.5 / 37.2 Hz
   as R37 measured.
 - Baseline for what follows: the default body = `r41` (R43's shapes are still switches, waiting for the ear).
-- Listening session 1 (`listening/calib1.json`): 16 phrases to rate (spanning the bench's range) and 9 blind pairs
-  R41 / R43. Rule fixed before listening: PLAN §3. Not answered yet.
+- Listening session 1 (answered 16:14; `listening/calib1.result.json`): **the scoreboard does not follow the ear.** Bench
+  distance vs closeness rho +0.20 (rule: −0.6 or stronger), recognizer −0.62 (wrong sign); two measures declared before
+  looking also fail (consonant-edge error +0.13, pitch error −0.04). The ratings were compressed (ten 3s), so phrase-level
+  ranking was a weak test; the notes carry the information and name events (hiss at consonants, cuts, missing p / t,
+  wrong notes). R43: no preference by ear → stays off. **Consequence: the distance decides nothing on its own; listening
+  moves to short sound-level items, and the scoreboard gets event measures that match what the ear names (stop_edges.py).**

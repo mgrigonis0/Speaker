@@ -28,10 +28,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
   Songs 05 / 11 are for fitting, 15 / 20 only judge. Since stage 1 the default body is `r41` plus the two source
   fixes (fast run `s1_fix`: fricatives −0.31 dB against `r41`); a full run of it has not been made yet.
 - **Gate:** `python3 gate.py` after every change to the body; `gate.py record` only when the plan or sound is meant to change.
-- **Stage 0 is built; it waits for the user's listening session 1** (private page "Speaker listening session 1";
-  answers are saved in the page's store, document `listening/calib1`). Read them with
-  `python3 tools/listening_read.py calib1 <answers.json>`: part 1 says whether the bench distance follows the ear
-  (rule in `PLAN.md` §3), part 2 whether R43's switches (`SPEAKER_VELAR2=1 SPEAKER_WLIP=0.25`) become defaults.
+- **Listening session 1 answered (16:14), read:** the bench distance does not rank phrases like the ear (rho +0.20, rule
+  −0.6), nor the recognizer; R43 got no preference (stays off). The ear names consonant events — hiss at closures, cuts,
+  missing p / t, wrong notes, muffled — and `prototype/stop_edges.py` measures all three stop faults on R43 against the men.
+  Results: `research/listening/calib1.result.json`, `map/13-listening.md`.
 - **What fails, by the atlas (R42) and stage 1:** fricatives' shapes and levels (s at the teeth edge, sh without a front
   cavity, f a long lip tube, z without flow), t k (no noise inside the labelled stop); vowels and d g l right alone but wrong in lines (the joins); w still heard as "m".
 
@@ -51,22 +51,18 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - Whisper as the word judge; the recognizer alone as a line ranker; pressure ratios for velum venting.
 
 ## Known issues
-- The bench distance has been compared with the ear on one pair only, until session 1 is read.
+- The bench's per-phone distance does not follow the ear at phrase level (session 1); use it for gross checks only.
 - `map/open-items.md` is re-read only for rows touched by R36-R43; the rest is as of R30.
 - `map/parameters.md` and `code-literals.md` describe the old engine's numbers; v2's constants are in `v2.py` and
   `body.json` (to be generated into the register when stage 1 declares its calibrated gains).
 - The fast set is harder than the full set (11.8 vs 11.0 dB): compare fast with fast.
 
 ## Next step
-1. Read listening session 1 when the user has answered (not answered at 2026-11-10 16:30); write
-   `research/listening/calib1.result.json`, one row in `map/13-listening.md`, and make R43 the default (and the
-   baseline) if the ear picks it.
-2. **Stage 1, noise sources — open; read `research/runs/stage1/note.md` first.** Done: two source faults fixed and kept
-   (aspiration is now a flow source; jets at the lips have a source). A joint fit of the three gains
-   (`python3 noise_cal.py fit`: JET 1.4, JAQ 0.35, ASP 11.2) takes fricatives in held-out lines from +7.1 to +3.8 dB
-   above man-vs-man but is **not default**: the same teeth gain makes sh 13 dB too loud, because the plan's s sits at
-   the teeth edge. **Proposed next batch, waiting for the user's go:** fit fricative shapes (place, channel area, lip
-   opening; glottal opening for z v dh) together with the three gains on the fit men (KENN SAMF ZHIY), judge on the
-   test men and test songs, then an audition. Files: `noise_cal.py`, `atlas.py` (`shape_hook`, `search`), `g_cons.py`
-   (the targets), `v2.py` (jet block at the top of the sample loop in `run`).
+1. **Waiting for the user's choice** of how stage 1 goes on. Recommended: the stop as one subsystem — quiet closing (the
+   jet noise now turns on at any gap under 0.5 cm², closing or opening alike: hypothesis for the closing hiss), a hold that
+   is not dead (voicing through b d g, burst / aspiration timing in p t k), a release burst — judged by `stop_edges.py`
+   against the men and by a short listening session of single words / a-C-a items. The two source fixes of stage 1 are
+   default but unheard: include them in that session.
+2. Then fricative shapes with the gains (`research/runs/stage1/note.md`, proposed batch). Pitch: several "wrong note"
+   notes on the bench lines (p90 22-153 cents vs the man): the bench's open-loop pitch pass, and v2 has no pitch reflex.
 3. Optional measure: `HB_ROOM=1` adds the recordings' measured 100-300 Hz tail to our side (`room.py`); off by default.

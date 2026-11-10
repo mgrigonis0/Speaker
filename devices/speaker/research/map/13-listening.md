@@ -1,6 +1,6 @@
 # 13 Listening log — what the user heard (the first measure)
 
-Synced through: R43 (2026-11-10) — listening notes through 11-10 12:59 are in.
+Synced through: R43 (2026-11-10) — listening notes through 11-10 16:14 (session 1) are in.
 
 The user's ear is the test the whole body is judged by (CONVENTIONS: judge the whole by ear and spectrogram). Every
 listening note goes here, dated, with the render, the verdict in the user's words, and what it changed. Newest last.
@@ -42,8 +42,8 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-09 20:37 | human bench pairs (R41): `hb_pair_JLEE_sing_05_p01` ("she's wandering"), `hb_pair_JLEE_sing_15_p01` ("to the rush of day"); the man first, then v2 on his phones / times / pitch | "shes wondering what is pretty bad. to the rush of day sounds better" | first ear check of the bench: the per-phone distance agrees (13.4 vs 9.8 dB; men 8.8 / 7.2), the recognizer does not (ours 36 % vs 12 % right) → the recognizer is not a line ranker on its own; one pair, not yet a validation |
 | 2026-11-10 12:59 | `atlas_w_s_now_vs_shape` (R42: a-w-a now / best simple shape, a-s-a now / best shape) | "second asa sounded more like asa, first awa sounded a bit more like agua, the second more like awa (but still not quite)" (11-09 23:19: "Asa sounds correct") | the atlas's "a better shape passes" verdict agrees with the ear for w and s; our w is heard as a closure (agua); → R43 plan shapes (w lips, velar contact) |
 
+| 2026-11-10 16:14 | listening session 1 (`../listening/calib1*`): 16 phrases man vs ours (R43), 9 blind pairs R41 / R43 | overall: "Its still the consonant artifacts and hisses on consonants where the hiss shouldn't be either as high or as apparent." Notes: clicks / cuts at consonants, p in "please" and t in "there's" missing, d with too much hiss, wrong notes, muffled | the bench distance does not follow the ear (rho +0.20; rule −0.6), nor the recognizer (−0.62) — phrase ratings too compressed to rank any measure; pairs: no preference for R43 (same 4, R41 3, R43 2) → R43 stays off. Measured after (`../../prototype/stop_edges.py`): at b g k closures our 3-8 kHz hiss is 7-18 dB above the men's; holds are near silent (p t k 0.1-5 kHz −50...−66 dB vs the men's −19...−26); releases weak (p −70 vs −32, b −49 vs −30): the ear's "hiss where it shouldn't be", "cuts" and "p not reproduced" |
 ## Pending
-- **Listening session 1** (2026-11-10, page "Speaker listening session 1"; spec `../listening/calib1.json`, key `calib1.key.json`): 16 phrases rated man vs ours (does the bench distance follow the ear?) and 9 blind pairs R41 / R43 (the w and velar shapes). Read with `tools/listening_read.py`; from now on sessions are recorded in `../listening/<id>.result.json` and summarised here in one row.
 - `r32_vpms_moon` vs `sc_i2end_moon`: heard 17:51 (i2end massive clicks, fewer cuts; vpms more cuts). Open: are vpms's clicks fewer / softer?
 - Iteration-end render i2end (R28, `sc_i2end_*`): moon heard (12:10, artifacts); row and sells not commented on yet.
 - `sc_i2vpc_moon` (R30: 0.10 s swing centred on the old midpoint, `SPEAKER_VPT=0.10 SPEAKER_VPC=1`) — heard 12:49: a click on every consonant (nasality not commented on yet) (`sc_i2vpt_moon` heard 12:30: fewer clicks, very nasal.)

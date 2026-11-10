@@ -1,0 +1,383 @@
+{
+ "session": "calib1",
+ "overall": "Its still the consonant artifacts and hisses on consonants where the hiss shouldn't be either as high or as apparent.",
+ "at": "2026-11-10T14:14:31.424Z",
+ "rate": [
+  {
+   "id": "r01",
+   "fn": "hb_VKOW_sing_20_p00",
+   "tag": "r43",
+   "close": 3,
+   "words": 2,
+   "note": "similar, not alike, last note is off key. understandable, but muffled.",
+   "n": 5,
+   "dist": 7.914419069941194,
+   "mean": 8.637017226177283,
+   "peak": 17.525180628195095,
+   "man": 7.648878035974946,
+   "heard": 0.4
+  },
+  {
+   "id": "r02",
+   "fn": "hb_JLEE_sing_15_p07",
+   "tag": "r43",
+   "close": 3,
+   "words": 2,
+   "note": "Its getting there, but still muffled. I can hear improvement, but consonants still contain artifacts, that feel like either a click or a cut in the audio.",
+   "n": 18,
+   "dist": 10.618792981402304,
+   "mean": 11.531053176891994,
+   "peak": 19.56312798244728,
+   "man": 8.664691813355638,
+   "heard": 0.3888888888888889
+  },
+  {
+   "id": "r03",
+   "fn": "hb_JTAN_sing_15_p04",
+   "tag": "r43",
+   "close": 2,
+   "words": 1,
+   "note": "an enchanted is good, but then the vowel seems to differ in \"moment\". also consonants have artifacts.",
+   "n": 7,
+   "dist": 9.812413912543718,
+   "mean": 10.834271217596475,
+   "peak": 13.06328044232598,
+   "man": 8.769789286067242,
+   "heard": 0.8571428571428571
+  },
+  {
+   "id": "r04",
+   "fn": "hb_JLEE_sing_11_p04",
+   "tag": "r43",
+   "close": 3,
+   "words": 2,
+   "note": "understandable, but muffled compared to man.",
+   "n": 11,
+   "dist": 10.798228749143133,
+   "mean": 11.18827176370205,
+   "peak": 21.649070559293115,
+   "man": 6.9926305730673315,
+   "heard": 0.2727272727272727
+  },
+  {
+   "id": "r05",
+   "fn": "hb_VKOW_sing_20_p03",
+   "tag": "r43",
+   "close": 3,
+   "words": 3,
+   "note": "voice is terrible reproduced. and note incorrect",
+   "n": 7,
+   "dist": 8.980338632487884,
+   "mean": 9.875628265668622,
+   "peak": 15.583069966582253,
+   "man": 7.420642304535221,
+   "heard": 0.2857142857142857
+  },
+  {
+   "id": "r06",
+   "fn": "hb_VKOW_sing_20_p01",
+   "tag": "r43",
+   "close": 4,
+   "words": 3,
+   "note": "not bad, but pitch gliding a bit weird and consonant artifacts.",
+   "n": 7,
+   "dist": 13.781720471439273,
+   "mean": 14.49546768674136,
+   "peak": 26.803258518735312,
+   "man": 9.00737105321877,
+   "heard": 0.14285714285714285
+  },
+  {
+   "id": "r07",
+   "fn": "hb_JLEE_sing_11_p00",
+   "tag": "r43",
+   "close": 3,
+   "words": 3,
+   "note": "I hear these quick switches in the word sunshine between vowel and consonants n after su, and ne after shi.",
+   "n": 12,
+   "dist": 9.957677683381064,
+   "mean": 10.840198594060604,
+   "peak": 14.933552168615968,
+   "man": 6.382187053387613,
+   "heard": 0.25
+  },
+  {
+   "id": "r08",
+   "fn": "hb_JLEE_sing_05_p04",
+   "tag": "r43",
+   "close": 3,
+   "words": 1,
+   "note": "a lot of consonants changing quickly, so the intelligibility drops significantly.",
+   "n": 15,
+   "dist": 12.98311848362276,
+   "mean": 13.474838990921373,
+   "peak": 19.200756971758796,
+   "man": 7.573283065115682,
+   "heard": 0.4
+  },
+  {
+   "id": "r09",
+   "fn": "hb_JLEE_sing_11_p03",
+   "tag": "r43",
+   "close": 3,
+   "words": 2,
+   "note": "p is not reproduced in \"please\"",
+   "n": 8,
+   "dist": 12.348583276683,
+   "mean": 12.427547111520258,
+   "peak": 24.106999757898137,
+   "man": 6.912052719467173,
+   "heard": 0.5
+  },
+  {
+   "id": "r10",
+   "fn": "hb_JTAN_sing_15_p00",
+   "tag": "r43",
+   "close": 2,
+   "words": 1,
+   "note": "clicks and artifacts, intelligibility not high.",
+   "n": 11,
+   "dist": 10.269839175592724,
+   "mean": 11.444128855609696,
+   "peak": 16.569700054857158,
+   "man": 7.538132458132448,
+   "heard": 0.45454545454545453
+  },
+  {
+   "id": "r11",
+   "fn": "hb_VKOW_sing_05_p02",
+   "tag": "r43",
+   "close": 3,
+   "words": 2,
+   "note": "yeah, getting apparent that the consonant clicks and artifacts are what downgrade the continuity of the sung lyrics.",
+   "n": 11,
+   "dist": 10.732453837787425,
+   "mean": 10.956807662617098,
+   "peak": 22.0272157475363,
+   "man": 7.85181820545133,
+   "heard": 0.36363636363636365
+  },
+  {
+   "id": "r12",
+   "fn": "hb_JLEE_sing_15_p00",
+   "tag": "r43",
+   "close": 3,
+   "words": 3,
+   "note": "T not produced in \"there's\", feels like \"where\" instead of \"there\". not bad overall apart from clicks and artifacts. I suspect the organic parts reponsible for opening and closing of valves are responsible for these (correct me if wrong).",
+   "n": 11,
+   "dist": 11.531036660823759,
+   "mean": 11.611673413215284,
+   "peak": 16.556095945453386,
+   "man": 7.573496800674405,
+   "heard": 0.45454545454545453
+  },
+  {
+   "id": "r13",
+   "fn": "hb_VKOW_sing_11_p06",
+   "tag": "r43",
+   "close": 3,
+   "words": 2,
+   "note": "same comments. P not reproduced.",
+   "n": 8,
+   "dist": 15.325471875426768,
+   "mean": 14.56304982185674,
+   "peak": 28.741432697454826,
+   "man": 6.904865547125942,
+   "heard": 0.5
+  },
+  {
+   "id": "r14",
+   "fn": "hb_JTAN_sing_20_p00",
+   "tag": "r43",
+   "close": 4,
+   "words": 3,
+   "note": "wrong note.",
+   "n": 5,
+   "dist": 9.580365835917833,
+   "mean": 9.39258403353102,
+   "peak": 19.031623849733087,
+   "man": 7.646025738275665,
+   "heard": 0.4
+  },
+  {
+   "id": "r15",
+   "fn": "hb_JTAN_sing_20_p01",
+   "tag": "r43",
+   "close": 4,
+   "words": 3,
+   "note": "pretty good in understanding and note reproduction. Althought the consonant D shouldn't have a hiss that high in reality.",
+   "n": 7,
+   "dist": 11.355908029528841,
+   "mean": 13.857789273050296,
+   "peak": 27.087853286148782,
+   "man": 9.002967018951455,
+   "heard": 0.2857142857142857
+  },
+  {
+   "id": "r16",
+   "fn": "hb_JTAN_sing_20_p06",
+   "tag": "r43",
+   "close": 2,
+   "words": 2,
+   "note": "pretty bad. next sounds like nest.",
+   "n": 13,
+   "dist": 10.93428045331818,
+   "mean": 11.644036028944535,
+   "peak": 18.51542665660429,
+   "man": 7.947819788734031,
+   "heard": 0.5384615384615384
+  }
+ ],
+ "pairs": [
+  {
+   "id": "p01",
+   "fn": "hb_JLEE_sing_05_p02",
+   "ear": "same",
+   "bench": "r43",
+   "dist": {
+    "r41": 15.36970187405094,
+    "r43": 12.836037254773796
+   },
+   "note": "\"what clothes\" seems to be bunched up and not articulated enough to feel seperate."
+  },
+  {
+   "id": "p02",
+   "fn": "hb_JLEE_sing_05_p01",
+   "ear": "r41",
+   "bench": "r43",
+   "dist": {
+    "r43": 11.394461664281664,
+    "r41": 13.36201121175134
+   },
+   "note": "B seems a bit less bunched up and articulated a tad bit better."
+  },
+  {
+   "id": "p03",
+   "fn": "hb_VKOW_sing_20_p07",
+   "ear": "same",
+   "bench": "r41",
+   "dist": {
+    "r41": 9.881641281843384,
+    "r43": 10.286061977159232
+   },
+   "note": "can we stay articulation seems \"cut-ey\"."
+  },
+  {
+   "id": "p04",
+   "fn": "hb_JLEE_sing_15_p02",
+   "ear": "same",
+   "bench": "r43",
+   "dist": {
+    "r43": 10.719207973287489,
+    "r41": 12.081565762132854
+   },
+   "note": "heat does sustain as much as it should, sounds under-emphasized."
+  },
+  {
+   "id": "p05",
+   "fn": "hb_VKOW_sing_05_p01",
+   "ear": "r43",
+   "bench": "r43",
+   "dist": {
+    "r43": 11.53000377711637,
+    "r41": 12.619939202248835
+   },
+   "note": "A doesnt have as much cut in the consonants."
+  },
+  {
+   "id": "p06",
+   "fn": "hb_JTAN_sing_20_p07",
+   "ear": "same",
+   "bench": "r41",
+   "dist": {
+    "r41": 9.581614447043338,
+    "r43": 10.934974147133202
+   },
+   "note": "consonants cut the sound."
+  },
+  {
+   "id": "p07",
+   "fn": "hb_JLEE_sing_05_p07",
+   "ear": "r41",
+   "bench": "r43",
+   "dist": {
+    "r43": 13.912817029141575,
+    "r41": 14.321566571514248
+   },
+   "note": "B slightly bit better on the consonant cutting and artifacts."
+  },
+  {
+   "id": "p08",
+   "fn": "hb_JTAN_sing_15_p06",
+   "ear": "r43",
+   "bench": "r43",
+   "dist": {
+    "r41": 13.04080874020936,
+    "r43": 11.332857762517833
+   },
+   "note": "restless warrior the most problematic part. B a bit better. but the pitch tracking isnt fully correct."
+  },
+  {
+   "id": "p09",
+   "fn": "hb_VKOW_sing_11_p06",
+   "ear": "r41",
+   "bench": "same",
+   "dist": {
+    "r43": 15.325471875426768,
+    "r41": 15.325471875426768
+   },
+   "note": "B has a little less artifacts. P in please wasnt reproduced."
+  }
+ ],
+ "correlations": {
+  "close~dist": {
+   "rho": 0.19926334924652142,
+   "n": 16
+  },
+  "close~mean": {
+   "rho": 0.17712297710801908,
+   "n": 16
+  },
+  "close~peak": {
+   "rho": 0.5313689313240572,
+   "n": 16
+  },
+  "close~heard": {
+   "rho": -0.6231460864611265,
+   "n": 16
+  },
+  "words~dist": {
+   "rho": -0.03805211953235953,
+   "n": 16
+  },
+  "words~mean": {
+   "rho": -0.03329560459081458,
+   "n": 16
+  },
+  "words~peak": {
+   "rho": 0.0634201992205992,
+   "n": 16
+  },
+  "words~heard": {
+   "rho": -0.5586020911271551,
+   "n": 16
+  }
+ },
+ "distance_follows_ear": false,
+ "pair_votes": {
+  "same": 4,
+  "r41": 3,
+  "r43": 2
+ },
+ "extra_measures_declared_before_looking": {
+  "consonant_edge_error": {
+   "rho_close": 0.13,
+   "rho_words": 0.1
+  },
+  "pitch_error_p90_cents": {
+   "rho_close": -0.04,
+   "rho_words": -0.18
+  }
+ },
+ "reading": "No automatic number ranks the 16 phrases like the ear: bench distance +0.20 (rule needs -0.6 or stronger), recognizer -0.62 (wrong sign), two measures declared before looking (consonant-edge error, pitch error) +0.13 / -0.04. The ratings have little spread (ten 3s, three 2s, three 4s), so 16 phrases cannot rank a measure. The information is in the notes: consonant artefacts (clicks / cuts), hiss where there should be little, missing p and t, wrong notes, muffled. Pairs R41 / R43: same 4, R41 3, R43 2: R43 not made default."
+}
