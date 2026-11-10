@@ -1,7 +1,21 @@
 {
  "_about": "Declared settings of the body that differ from the code's built-in defaults. cfg.py puts them into the environment; an explicit environment variable overrides one for a single experiment. Each entry: value, kind (design / calibration / plan), since (run), why.",
- "V2_DISP": {"value": "0", "kind": "design", "since": "R36",
-  "why": "displacement flow of moving walls left out of continuity (as VocalTractLab): with it, cells that shut together squeeze air with no path out (the k of 'cold' clicked)"},
- "V2_F0Q1": {"value": "173", "kind": "calibration", "since": "R40",
-  "why": "F0 at Q = 1 in a sung line with the triangular glottis (146.8 Hz note sung within -7..+14 cents); the bench of R41-R43 was rendered with it"}
+ "V2_DISP": {
+  "value": "0",
+  "kind": "design",
+  "since": "R36",
+  "why": "displacement flow of moving walls left out of continuity (as VocalTractLab): with it, cells that shut together squeeze air with no path out (the k of 'cold' clicked)"
+ },
+ "V2_F0Q1": {
+  "value": "173",
+  "kind": "calibration",
+  "since": "R40",
+  "why": "F0 at Q = 1 in a sung line with the triangular glottis (146.8 Hz note sung within -7..+14 cents); the bench of R41-R43 was rendered with it"
+ },
+ "V2_ASP": {
+  "value": "9",
+  "kind": "calibration",
+  "since": "stage1 C2",
+  "why": "aspiration level x9 re Story's LeTalker source as implemented: chosen on the fit songs (stop edges 41.6 -> 37.7), read on the test songs (28.8 vs 34.0; p t k holds within 6 dB of the men), preferred by ear 5 of 6 pairs, 0 against (session 2). OPEN: why the published level is ~19 dB short is not known; a constant that hides a scaling error may not carry to a woman's body"
+ }
 }

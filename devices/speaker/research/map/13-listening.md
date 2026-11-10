@@ -1,6 +1,6 @@
 # 13 Listening log — what the user heard (the first measure)
 
-Synced through: R43 (2026-11-10) — listening notes through 11-10 16:14 (session 1) are in.
+Synced through: R43 (2026-11-10) — listening notes through 11-11 00:20 (session 2) are in.
 
 The user's ear is the test the whole body is judged by (CONVENTIONS: judge the whole by ear and spectrogram). Every
 listening note goes here, dated, with the render, the verdict in the user's words, and what it changed. Newest last.
@@ -43,6 +43,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-10 12:59 | `atlas_w_s_now_vs_shape` (R42: a-w-a now / best simple shape, a-s-a now / best shape) | "second asa sounded more like asa, first awa sounded a bit more like agua, the second more like awa (but still not quite)" (11-09 23:19: "Asa sounds correct") | the atlas's "a better shape passes" verdict agrees with the ear for w and s; our w is heard as a closure (agua); → R43 plan shapes (w lips, velar contact) |
 
 | 2026-11-10 16:14 | listening session 1 (`../listening/calib1*`): 16 phrases man vs ours (R43), 9 blind pairs R41 / R43 | overall: "Its still the consonant artifacts and hisses on consonants where the hiss shouldn't be either as high or as apparent." Notes: clicks / cuts at consonants, p in "please" and t in "there's" missing, d with too much hiss, wrong notes, muffled | the bench distance does not follow the ear (rho +0.20; rule −0.6), nor the recognizer (−0.62) — phrase ratings too compressed to rank any measure; pairs: no preference for R43 (same 4, R41 3, R43 2) → R43 stays off. Measured after (`../../prototype/stop_edges.py`): at b g k closures our 3-8 kHz hiss is 7-18 dB above the men's; holds are near silent (p t k 0.1-5 kHz −50...−66 dB vs the men's −19...−26); releases weak (p −70 vs −32, b −49 vs −30): the ear's "hiss where it shouldn't be", "cuts" and "p not reproduced" |
+| 2026-11-11 00:20 | listening session 2 (stops; `../listening/s2*`): 6 pairs R41 vs C1, 6 pairs C1 vs C1 + aspiration 9× | d heard as t, p missing, w silent, r weak, l hiss, ch plain hiss, s dull, h weak, muffled, some wrong notes | aspiration 9× 5-0 (default); C1 vs R41 2-3 (no preference) |
 ## Pending
 - `r32_vpms_moon` vs `sc_i2end_moon`: heard 17:51 (i2end massive clicks, fewer cuts; vpms more cuts). Open: are vpms's clicks fewer / softer?
 - Iteration-end render i2end (R28, `sc_i2end_*`): moon heard (12:10, artifacts); row and sells not commented on yet.

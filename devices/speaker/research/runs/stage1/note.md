@@ -118,3 +118,15 @@ vowel would mean breathiness). The level is chosen on the fit songs, read on the
 **Listening session 2** (page "Speaker listening session 2 — stops", spec `../../listening/s2.json`, key `s2.key.json`):
 6 blind pairs R41 vs C1 (today's source fixes + release timing) and 6 pairs C1 vs C1 + aspiration 9×, stop-rich lines, half
 from the test songs. Pairs, not ratings: session 1 showed ratings are too compressed to rank, while pairs decide a change.
+
+**Reading of listening session 2** (answered 2026-11-11 00:20; `../../listening/s2.answers.json`).
+- Aspiration 9× vs without: **5 of 6 for 9×, 1 same, 0 against** ("less muffled", "end 'day' more natural"). Made default
+  (`body.json` V2_ASP 9, kind calibration, with its open question); gate re-recorded; baseline → `s1_c2_asp9`.
+- R41 vs C1 (source fixes + release timing): **C1 2, R41 3, same 1**: no preference by ear. Kept: the source fixes repair
+  real errors and the release points are measured, but neither is confirmed by ear.
+- Notes name, again or newly: d heard as t ("d should have its own frequency"), p in "please" missing, w silent / too low
+  ("away", "when"), r weak, l with a hiss, ch as plain hiss, s dull, h weak, m n t in "moment" muffled, wrong pitch on
+  some notes, muffled overall.
+- **Transfer check of the one skill number measured today:** release points on the six NUS women (ADIZ MCUR MPOL MPUR NJAT
+  PMAR, not used anywhere before): b .82 (men .82), d .74 (.74), g .67 (.65), p .70 (.75), t .41 (.51), k .55 (.57).
+  The timing carries to women except t (10 points earlier) and p (5).
