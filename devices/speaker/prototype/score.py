@@ -84,6 +84,10 @@ VOWEL = {'AA': 'aa', 'AH': 'ah', 'UW': 'uu', 'IH': 'ih', 'IY': 'ii', 'EH': 'eh',
 DIPH = {'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ih'), 'AY': ('aa', 'ih'), 'OY': ('aw', 'ih'), 'AW': ('aa', 'uh')}
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
+# /w/ lip opening (cm²). 0.07 (Espy-Wilson 1992 glide relation, as used since slice 1) gave a silent w (R42: −42 dB re vowel,
+# men −21; heard "agua"). R43: declared calibration on the sound atlas (isolated a-w-a / i-w-i / u-w-u), checked held-out on the
+# R41 lines.
+W_LIP = float(os.environ.get('SPEAKER_WLIP', '0.07'))
 
 
 def targets():
@@ -94,7 +98,7 @@ def targets():
         for v, c in CARD.items(): _T[v] = np.array(G[c]['x'])
         for v, r in M.items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
-        w = _T['uu'].copy(); w[7] = GC.h_lips(0.07); _T['w'] = w
+        w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
     return _T

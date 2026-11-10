@@ -3,7 +3,7 @@
 **Where things live (2026-11-05):** vision and plan `PLAN.md` · data `DATA.md` · run log `RUNS.md` · this map + `map/` ·
 history `notes/INDEX.md`.
 
-**Map synced through: R42 (2026-11-09).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
+**Map synced through: R43 (2026-11-10).** Checked against the code defaults on `stage-b` and every run in `RUNS.md`
 (`notes/map-audit-2026-11-08.md`). This stamp is machine-checked: `python3 prototype/map_check.py` (also run by `gate.py`) fails
 when it is older than the newest closed run in `RUNS.md`, or when a node (or register) named in a run's `Map:` line is
 stamped older than that run. **A run is not closed until its `Map:` line in
@@ -172,6 +172,7 @@ run that changes a part, a coupling or a status — the `Map:` line of the run s
 - 2026-11-09 (R40, v2 triangular glottis): closure zips front to back: voiced 4-12 kHz −26.6 → −38.9 dB (singers −36), pitch within −7...+14 cents; the consonant transients now stand out against the darker voice (clicks 0.81 → 1.88 /s with unchanged absolute levels): dh frication and the k's closure-side jet burst are next.
 - 2026-11-09 (R41, the human bench; user 18:08 "you need ... recordings of live humans ... to measure how much the engine is able to recreate what an actual human is saying"): v2 sings 64 phrases real men sang (NUS-48E) with their phones, times and pitch; compared phone by phone (log-mel distance) and by a phone recognizer trained on human speech. Ours 11.0 dB from the man vs 8.0 man to man; the recognizer hears 35 % of our phones right vs 72 % of theirs. Worst: w (heard b / p), hh (heard f / x), f, t, sh (heard s), k (heard t), d (heard t); every class has 5 ms jumps ~10 dB beyond the men's. Not yet checked against the ear (all old renders sit near the floor).
 - 2026-11-09 (R42, the sound atlas; user 20:39 "find sounds for each vowel and consonant ... see if our engine is capable of producing them, and if not, what to do"): every sound of six NUS men as a reference; v2 in a-C-a / alone and in lines; graded against the men's own spread. 13 pass, 10 pass alone but fail in lines (vowels, d g l: the joins), 14 fail alone — mostly consonants too quiet or silent. A search over simple shapes (place fixed) says: **plan** for w (lips shut instead of narrowed), ng, m, v, s, ch, jh; **physics** for f, th, z, sh, hh (noise sources too weak) and t, k (burst / aspiration too weak).
+- 2026-11-10 (R43, the plan's w and velar shapes from the atlas; ear 12:59: the atlas's better w / s shapes sound closer): w lips 0.07 → 0.25 cm² (declared calibration on the atlas) and velar contacts kept on the velum, in front of the velopharyngeal port (they had run past it next to /a/, cutting the nose off: ng silent), root not pushed into the pharynx. Held-out lines: w gap +13.2 → +2.9 dB, ng +5.1 → +2.9, overall 11.0 → 10.8; the recognizer still does not hear a w (now "m"). Behind switches until heard.
 - 2026-11-08 (map reconciliation, `notes/map-audit-2026-11-08.md`): this overview, the "Our model" sections of nodes 01 /
   06-12, the parameter register and the open-items register brought up to the code; stamps and `prototype/map_check.py` added
   after the overview had not been revisited since 2026-11-05.

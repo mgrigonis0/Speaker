@@ -5,7 +5,7 @@ summary / secondary · **meas** = measured by us on real singers / scans · **ca
 once, validated held-out) · **hand** = hand-picked (flag; to replace) · **num** = numerical / solver choice.
 Update in the same commit as any change. (Created 2026-11-04 from the code; values as on `stage-b`.)
 
-Synced through: R35b (2026-11-08) — re-checked against the code defaults and `prototype/code_literals.py` (1 226 literals now,
+Synced through: R43 (2026-11-10) — re-checked against the code defaults and `prototype/code_literals.py` (1 226 literals now,
 25 new since 11-04: the real numbers among them are registered below; the rest are the same numbers repeated in a table).
 
 | Node | Name (file) | Value | Kind | Source / note |
@@ -58,6 +58,10 @@ Synced through: R35b (2026-11-08) — re-checked against the code defaults and `
 | 08 | PHAR / ORAL / LIPS (g_tract) | Baer 1991 power laws | pub | area rules |
 | 08 | vowel fit limits | posture mu ± 5 sd | hand | widened from ±3 sd after sung a / i hit them |
 | 08 | CONTACT (g_cons) | −0.1 cm (target beyond the wall) | hand | virtual target depth |
+| 08 | W_LIP (score, `SPEAKER_WLIP`) | 0.07 cm² default; **0.25 with R43** | cal | /w/ lip area: 0.07 (Espy-Wilson 1992 relation) made w silent; 0.25 = smallest area within 0.5 dB of the plateau on the sound atlas (a-w-a / i-w-i / u-w-u vs six NUS men), held-out check on the R41 lines (R43) |
+| 08 | VEL_FRONT (g_cons) | 3.5 cm behind the incisor | hand | front end allowed for a velar contact (= S_VEL[0] − 0.5); `SPEAKER_VELAR2` only (R43) |
+| 08 | port junction (g_cons.port_s) | 8.15 cm behind the incisor (computed) | meas | where the outer wall (velum raised, Ruthven S4) turns steeply down onto the posterior pharyngeal wall; a velar contact must end in front of it (R43) |
+| 08 | velar airway rule (g_cons) | ≥ 0.15 cm² from 15 % of the tract to the network's velum branch (0.55) | hand | a velar may not pinch the pharynx behind the nasal branch (R43 first pass: 0.02-0.06 cm²) |
 | 08 | MALE_LIP / LIP_A / V_MIN_A (g_vowels) | 1.47 / (0.11, 5.03) / 0.09 | meas / pub | lip geometry |
 | 08 | /l/ gap | 0.1 cm² midline | pub? | Story's lateral (no side channels) |
 | 10 | VEL_A / VEL_M / VEL_K / VEL_R | 8.77 cm² / 5.894 g / 2 × 2.38e4 / 2 × 61.96 | pub | Dang 2016 Tables I / II |
@@ -147,6 +151,8 @@ Synced through: R35b (2026-11-08) — re-checked against the code defaults and `
 | SPEAKER_KINLOSS | 1.0 | 06 | measurement switch (R33): scales `KIN_LOSS`, the lumped Borda-Carnot loss behind constrictions and at the exit; 0 = off. Not a tuning knob |
 | SPEAKER_VPM | 0 | 10 | 1 = velum swing from MOCHA EMA (R34 / R35, meas, one man): min-jerk 0.07 / 0.507 s, opening's 90 % at the nasal closure, closing's 10 % at its release |
 | SPEAKER_VPS | 0 | 10 | 1 = velum port area per sample (PCHIP through the chunk values) instead of linear per 10 ms chunk (R35b) |
+| SPEAKER_VELAR2 | 0 | 08 | 1 = velar contact kept between 3.5 cm behind the incisor and the velopharyngeal port junction, root never moves back, airway behind the nasal branch kept open (R43) |
+| SPEAKER_WLIP | 0.07 | 08 | /w/ lip area (cm²); R43 uses 0.25 |
 | SPEAKER_CPS | 100 | 01 | control chunks per second (500 tested: breaks pitch / loudness) |
 | SPEAKER_GLOT / SPEAKER_GL_READD | 1 / 0.05 | 04 | glottal timing at voiceless stops / re-adduction time (fitted) |
 | SPEAKER_REL | 1 | 09 | release opening rate (Massey) on chunk edges |

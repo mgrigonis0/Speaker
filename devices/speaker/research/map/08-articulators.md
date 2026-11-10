@@ -1,6 +1,6 @@
 # 08 Articulators — tongue, jaw, lips, teeth (geometry)
 
-Synced through: R42 (2026-11-09) — "Our model" and "Open questions" checked against `g_*.py` and `score.py` (R11, R23).
+Synced through: R43 (2026-11-10) — "Our model" and "Open questions" checked against `g_*.py` and `score.py` (R11, R23).
 
 ## Human
 - Tongue (muscular hydrostat), jaw carrying tongue and lower lip, lips; the /t/ closure is made by the jaw and the whole
@@ -63,6 +63,14 @@ Synced through: R42 (2026-11-09) — "Our model" and "Open questions" checked ag
   with the lips at 2.5 cm² and a 0.22 cm² narrowing passes (19.5 → 5.4 dB, men's p90 10.1). Also inside the men's range with a
   better simple shape: ng (15.5 → 6.3), m (10.1 → 6.4), v (10.1 → 8.1), s (wider channel, 0.22 cm²), ch, jh. These are plan targets
   (`g_cons`), not physics.
+
+- 2026-11-10 R43: **velar contacts ran past the velopharyngeal port**: next to /a/ the shifted body circle (R 3.24 cm) lay on the wall
+  3.4-9.4 cm behind the incisor, past the junction of velum and posterior pharyngeal wall (8.15 cm, from the wall's heading) → the
+  closure sat behind the nasal branch (ng silent); next to /u/ it ran forward to 1.2 cm. Published lingua-velar contact ~5-6 cm from the
+  lip opening (ICPhS 1995 p13.3). `SPEAKER_VELAR2`: smallest forward / back move keeping the contact 3.5-8.15 cm behind the incisor,
+  root never moves back, airway behind the branch ≥ 0.15 cm² (first pass pinched it to 0.02-0.06). /w/ lips 0.07 → 0.25 cm²
+  (`SPEAKER_WLIP`, calibrated on the atlas). Atlas: w 19.5 → 7.5 dB (passes), a-ng-a 15.5 → 8.8; lines (held out): w gap +13.2 → +2.9,
+  ng +5.1 → +2.9. Off until heard.
 
 ## Couplings
 - Driven by 01; makes the areas for 06 / 09 / 11; length changes with 05 (larynx) and lip protrusion.

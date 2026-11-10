@@ -35,6 +35,14 @@ PLACE = {   # consonant -> (place, gap cm or 'lips' h)
     'k': ('velar', CONTACT), 'g': ('velar', CONTACT), 'ng': ('velar', CONTACT),
 }
 _W = {}
+# R43 (2026-11-10, sound atlas R42): a velar closure is the tongue dorsum against the velum. With /a/-like vowels the shifted body
+# circle (R 3.24 cm) lay on the wall from 3.4 to 9.4 cm behind the incisor, i.e. past the junction of velum and posterior
+# pharyngeal wall (the velopharyngeal port): the nasal branch was cut off from the voice (ng silent, -44 dB re vowel; men -22) and
+# k / g had a 6 cm closure. Published: lingua-velar contact about 5-6 cm from the lip opening (ICPhS 1995 p13.3, MRI + EPG).
+# Rule (declared geometry): the body is moved forward in 1 mm steps until its contact ends in front of the port junction, and
+# tip / blade are lowered until the contact starts no further forward than VEL_FRONT.
+VELAR2 = os.environ.get('SPEAKER_VELAR2', '0') == '1'
+VEL_FRONT = 3.5           # cm behind the incisor: the front end allowed for a velar contact (S_VEL[0] - 0.5)
 
 
 def wall():
@@ -46,6 +54,28 @@ def wall():
         n = np.where((n[:, 1] < 0)[:, None], n, -n)
         _W.update(A=A, O=O, s=s, n=n)
     return _W
+
+
+def port_s():
+    """arc length (cm behind the incisor) of the velopharyngeal port junction: where the outer wall (velum raised) turns down
+    onto the posterior pharyngeal wall (heading below -110 deg for the first time behind the velar region)"""
+    W = wall()
+    if 'port' not in W:
+        t = np.gradient(W['O'], axis=0); ang = np.degrees(np.arctan2(t[:, 1], t[:, 0]))
+        k = np.nonzero((W['s'] > S_VEL[1]) & (ang < -60) & (ang > -120))[0]      # heading steeply down
+        W['port'] = float(W['s'][k[0]]) if len(k) else 8.0
+    return W['port']
+
+
+def contact_s(x, R):
+    """(first, last) arc length of outer-wall points inside the tongue, or None"""
+    from matplotlib.path import Path
+    W = wall(); low = 3.0
+    I = GTR.inner_wall(x[:7], R, low)
+    poly = np.vstack([I, I[-1] + [0.0, -4.0], I[0] + [0.0, -4.0]])
+    ins = Path(poly).contains_points(W['O'])
+    k = np.nonzero(ins)[0]
+    return (float(W['s'][k].min()), float(W['s'][k].max())) if len(k) else None
 
 
 def _at(s0):
@@ -80,13 +110,38 @@ def target(cons, x):
             Pb, nb = _at(s0 + 1.0); x[3:5] = Pb + nb * (max(g, 0.0) + 0.4)
         return x
     if place == 'velar':
-        C = x[0:2]; sel = (W['s'] >= S_VEL[0]) & (W['s'] <= S_VEL[1])
-        Os = W['O'][sel]; k = int(np.argmin(np.hypot(*(Os - C).T))); P = Os[k]
-        u = (P - C) / np.linalg.norm(P - C)
-        Cn = P - u * (R + g)                                # g < 0: the circle reaches 0.1 cm past the wall
-        d = Cn - C
-        x[0:2] += d; x[3:5] += d; x[5:7] += d; x[2] += 0.5 * d[0]
-        return x
+        x0 = x.copy()
+
+        def lay(fwd):
+            y = x0.copy(); y[0] += fwd
+            C = y[0:2]; sel = (W['s'] >= S_VEL[0]) & (W['s'] <= S_VEL[1])
+            Os = W['O'][sel]; k = int(np.argmin(np.hypot(*(Os - C).T))); P = Os[k]
+            u = (P - C) / np.linalg.norm(P - C)
+            Cn = P - u * (R + g)                            # g < 0: the circle reaches 0.1 cm past the wall
+            d = Cn - C
+            y[0:2] += d; y[3:5] += d; y[5:7] += d
+            y[2] += (0.5 * d[0]) if not VELAR2 else max(0.0, 0.5 * d[0] + 0.5 * fwd)   # R43: the root never moves back
+            return y
+        if not VELAR2:
+            return lay(0.0)
+        sp = port_s()
+
+        def open_behind(yy):
+            """the airway from the glottis to the port stays open (>= 0.15 cm²): a velar must not pinch the pharynx"""
+            a, sg = GTR.area_function(W['A'], yy[:7], R, yy[7], yy[8], sing=True)
+            fr = np.cumsum(sg) / sg.sum()
+            return a[(fr > 0.15) & (fr < 0.56)].min() >= 0.15        # 0.55 = the network's velum branch
+        ok = lambda c: c is not None and c[1] <= sp and c[0] >= VEL_FRONT
+        y = lay(0.0)
+        for fwd in sorted(np.round(np.arange(-2.0, 2.01, 0.1), 2), key=abs):     # smallest move that keeps it velar
+            yy = lay(fwd); c = contact_s(yy, R)
+            if c is not None and c[1] <= sp and open_behind(yy):
+                y = yy
+                if ok(c): break
+        for drop in np.arange(0.0, 1.51, 0.1):          # tip / blade down until the contact starts behind VEL_FRONT
+            z = y.copy(); z[4] -= drop; z[6] -= drop; c = contact_s(z, R)
+            if c is None or c[0] >= VEL_FRONT: break
+        return z
     raise KeyError(cons)
 
 

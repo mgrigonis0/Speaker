@@ -13,6 +13,7 @@ NUS_LAB = os.environ.get('NUS_DIR', '/home/claude/data/nus')
 NUS_WAV = os.environ.get('NUS_WAV', '/home/claude/data/nus_wav')
 REN = os.path.join(HERE, '..', 'renders')
 LEAD = 0.40          # s of breath before the phrase's first phone (v2 lung onset 0.45 s, raised cosine; voice from ~0.3 s)
+TAG = os.environ.get('HB_TAG', 'r41')
 PITCH_FIX = os.environ.get('HB_PITCHFIX', '1') == '1'
 PAIRS = {'05': ('JLEE', 'VKOW'), '11': ('JLEE', 'VKOW'), '15': ('JLEE', 'JTAN'), '20': ('JTAN', 'VKOW')}
 
@@ -266,7 +267,7 @@ CLASS = {**{v: 'vowel' for v in VOWELS}, **{p: 'stop' for p in ('p', 't', 'k', '
 
 def report(path=None):
     """the distance map: per class and per phone, ours vs the two men against man vs man; the recognizer on all three"""
-    R = json.load(open(path or os.path.join(REN, 'hb_r41_table.json')))
+    R = json.load(open(path or os.path.join(REN, 'hb_%s_table.json' % TAG)))
     def line(rows, lab):
         g = lambda k: np.median([w[k] for w in rows])
         rt = lambda k: np.mean([w[k] for w in rows if w.get(k) is not None]) * 100
@@ -302,7 +303,7 @@ if __name__ == '__main__':
             for i in range(min(int(sys.argv[2]), len(phrases(name)))):
                 t0 = time.time()
                 try:
-                    print(render(name, i), '%.0f s' % (time.time() - t0), flush=True)
+                    print(render(name, i, TAG), '%.0f s' % (time.time() - t0), flush=True)
                 except Exception as e:
                     print('skip', name, i, repr(e)[:120], flush=True)
     elif sys.argv[1] == 'compare':
@@ -317,7 +318,7 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'table':
         import glob
         allr = []
-        for j in sorted(glob.glob(os.path.join(REN, 'hb_*_r41.json'))):
+        for j in sorted(glob.glob(os.path.join(REN, 'hb_*_%s.json' % TAG))):
             fn = os.path.basename(j)[:-5]
             try:
                 r = compare(fn)
@@ -325,7 +326,7 @@ if __name__ == '__main__':
                 print('skip', fn, repr(e)[:100]); continue
             for w in r['rows']: w['fn'] = fn
             allr += r['rows']; print(fn, len(r['rows']), flush=True)
-        json.dump(allr, open(os.path.join(REN, 'hb_r41_table.json'), 'w'))
+        json.dump(allr, open(os.path.join(REN, 'hb_%s_table.json' % TAG), 'w'))
     elif sys.argv[1] == 'report':
         print(report())
     elif sys.argv[1] == 'degrade':

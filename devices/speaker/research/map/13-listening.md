@@ -1,6 +1,6 @@
 # 13 Listening log — what the user heard (the first measure)
 
-Synced through: R41 (2026-11-09) — listening notes through 11-09 20:37 are in.
+Synced through: R43 (2026-11-10) — listening notes through 11-10 12:59 are in.
 
 The user's ear is the test the whole body is judged by (CONVENTIONS: judge the whole by ear and spectrogram). Every
 listening note goes here, dated, with the render, the verdict in the user's words, and what it changed. Newest last.
@@ -40,6 +40,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-09 02:02 | `v2_moon_cand` (R36, engine v2) vs `sc_i2end_moon` | "give me one, and then quite unintelligible. clicks not so apparent, but a bit of hissy points in places" | v2's clicks are down by ear too; the hiss is the voiced sound ~15 dB too bright at 4-12 kHz (no √f losses in v2; noise sources off change nothing); words lost after "give me" (silent seals, loose pitch). Next: v2 losses, then voice bar |
 | 2026-11-09 16:53 | `v2_moon_r37` (R37: √f losses, heat conduction, wall voice) | "sounds less synthetic, less hissy, but consonants are still artifacty and not natural, and, not really clicks, but short hisses are apparent, where the consonant is not comprised of an s sound" | losses kept; the short hisses are v2's jet noise (all gone with `V2_JET=0`): every narrowing gets the teeth-obstacle law at the /s/ gain — g / d / k releases and dh are non-strident; next: the noise law per place (obstacle only where the jet meets the teeth) |
 | 2026-11-09 20:37 | human bench pairs (R41): `hb_pair_JLEE_sing_05_p01` ("she's wandering"), `hb_pair_JLEE_sing_15_p01` ("to the rush of day"); the man first, then v2 on his phones / times / pitch | "shes wondering what is pretty bad. to the rush of day sounds better" | first ear check of the bench: the per-phone distance agrees (13.4 vs 9.8 dB; men 8.8 / 7.2), the recognizer does not (ours 36 % vs 12 % right) → the recognizer is not a line ranker on its own; one pair, not yet a validation |
+| 2026-11-10 12:59 | `atlas_w_s_now_vs_shape` (R42: a-w-a now / best simple shape, a-s-a now / best shape) | "second asa sounded more like asa, first awa sounded a bit more like agua, the second more like awa (but still not quite)" (11-09 23:19: "Asa sounds correct") | the atlas's "a better shape passes" verdict agrees with the ear for w and s; our w is heard as a closure (agua); → R43 plan shapes (w lips, velar contact) |
 
 ## Pending
 - `r32_vpms_moon` vs `sc_i2end_moon`: heard 17:51 (i2end massive clicks, fewer cuts; vpms more cuts). Open: are vpms's clicks fewer / softer?

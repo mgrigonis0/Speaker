@@ -1197,3 +1197,41 @@ disagree, the code wins.
 - Map: overview BODY-MAP §6 (stamp R42) · nodes 12 (the atlas: tool, references, grading), 08 (w / m / ng / v shapes), 11 (noise
   sounds and stop bursts too weak in v2) · parameters none, because no engine number changed
 - Commit: same commit
+
+## R43 — 2026-11-10 — the plan's w and velar shapes, from the sound atlas
+- Iteration / component: I2 / 08 articulators (plan targets) · Kind: plan change (two patches), physics untouched.
+- Why: R42 + ear 11-10 12:59 ("second asa sounded more like asa, first awa sounded a bit more like agua, the second more like awa
+  (but still not quite)"): the better shapes move toward the real sounds. Two plan faults found while looking at the shapes:
+  (1) **w**: lips at 0.07 cm² → the w is silent (−42 dB re vowel, men −21). (2) **velars**: next to /a/-like vowels the shifted
+  tongue body (R 3.24 cm) lies on the wall from 3.4 to 9.4 cm behind the incisor — past the velum / posterior-pharyngeal-wall
+  junction (8.15 cm, from the wall's heading): the closure sits behind the nasal branch, so ng is silent (−44 vs −22) and k / g
+  are 6 cm long closures; next to /u/ the contact runs forward to 1.2 cm (alveolar). Published: lingua-velar contact ~5-6 cm
+  from the lip opening (ICPhS 1995 p13.3, MRI + EPG).
+- Change: `SPEAKER_VELAR2=1` (g_cons: the body is moved forward / back in 1 mm steps, smallest move, until the contact lies
+  between 3.5 cm behind the incisor and the port junction; tip / blade lowered if the contact still starts further forward; the root never moves back and the airway from the glottis to
+  the network's velum branch stays ≥ 0.15 cm² — a first pass pinched the pharynx to 0.02-0.06 cm² behind the branch, so the nose
+  still got no voice) and
+  `SPEAKER_WLIP` (score: /w/ lip area). W_LIP is a **declared calibration** on the atlas (isolated a-w-a / i-w-i / u-w-u, scan
+  0.07 / 0.15 / 0.25 / 0.4 / 0.6 / 0.9 cm²: median distance 19.5 / 9.9 / 7.5 / 7.1 / 7.1 / 6.6 dB, men's p90 10.1): **0.25**, the
+  smallest area within 0.5 dB of the plateau (wider turns w into u); held-out check on the R41 lines.
+- Prediction: atlas alone: w ≤ 8 dB (was 19.5), ng ≤ 9.7 (was 15.5), k / g / ng levels within 6 dB of the men's; nothing else
+  moves by more than 1 dB; R41 lines (held out): w gap +13.2 → ≤ +5 dB, ng / k / g gaps down, recognizer w 0 % → ≥ 30 %, overall
+  distance 11.0 → ≤ 10.6 dB.
+- Command: `SPEAKER_VELAR2=1 SPEAKER_WLIP=0.25 ATLAS_TAG=r43 python3 atlas.py ours`; `HB_TAG=r43 ... human_bench.py batch / table / report`.
+- Result (after): **atlas (isolated, dB, median of a / i / u contexts)**: w 19.5 → 7.5 (men's p90 10.1: now passes); ng 15.5 → 10.8
+  (p90 9.7; a-ng-a 15.5 → 8.8 passes, i-ng-i 17.1 is the nasal-in-/i/ level seen for m and n too: our nasals read 12 dB louder
+  re an /i/ than the men's pooled template); k 11.3 → 11.3, g 10.0 → 9.9; nothing else moved > 0.3 dB. The first pass (contact in
+  front of the port only) made u-ng-u silent: the body's backward move pushed the root into the pharynx (0.04 cm² at the
+  hypopharynx) → root never moves back + open-airway rule (same patch).
+  **R41 lines (held out, 64 phrases, 675 phones)**: all 11.0 → 10.8 dB (gap to man-vs-man +3.0 → +2.8); **w 22.1 → 11.9 (gap
+  +13.2 → +2.9)**, liquids / glides +3.7 → +2.4, **ng +5.1 → +2.9** (recognizer 33 → 44 %), nasals 74 → 77 %, b +5.3 → +4.6, ih +2.1 →
+  +0.9; k +5.3 → +5.7 (recognizer 21 → 29 %); everything else within ±0.1. Recognizer on w: 0 → 0 % (heard b / p / k → now m / b):
+  closer in spectrum, not yet a w to a listener of human speech (ear 12:59: "still not quite").
+  Prediction: atlas w ≤ 8 (7.5: met), ng ≤ 9.7 (10.8: missed; a-context met), k / g / ng levels within 6 dB (ng a-context −33 → ?,
+  not re-read), nothing else > 1 dB (met); lines w gap ≤ +5 (+2.9: met), ng / k / g down (ng met, k up 0.4: missed), recognizer w
+  ≥ 30 % (0: missed), overall ≤ 10.6 (10.8: missed).
+  Listening: `renders/hb_trio_JLEE_sing_05_p01_man_r41_r43.mp3` ("she's wandering": the man, R41, R43).
+  Kept behind switches (`SPEAKER_VELAR2=1 SPEAKER_WLIP=0.25`) until the ear has heard it; two-patch limit on the plan's consonant
+  shapes reached.
+- Map: overview BODY-MAP §6 (stamp R43) · nodes 08 (w and velar shapes), 13 (the ear on the atlas clips) · parameters (W_LIP, VEL_FRONT, port junction, velar airway rule, two switches)
+- Commit: same commit

@@ -13,6 +13,8 @@ import human_bench as HB
 
 REN = HB.REN
 OUT = os.path.join(REN, 'atlas')
+TAG = os.environ.get('ATLAS_TAG', '')            # '' = R42's files; 'r43' etc. for later runs
+SFX = ('_' + TAG) if TAG else ''
 MEN = ('JLEE', 'JTAN', 'KENN', 'SAMF', 'VKOW', 'ZHIY')
 F0 = 147.0
 VDUR = 0.25
@@ -102,25 +104,25 @@ def ours():
         if r['n'] < 10: continue
         try:
             if p in HB.VOWELS:
-                path, s = render_seg([(0.0, 0.5, p)], 'v_%s' % p)
+                path, s = render_seg([(0.0, 0.5, p)], 'v_%s%s' % (p, SFX))
                 res[p] = dict(iso=[dist(score_file(path, s, 0), r)])
             else:
                 ds = []
                 for v in CTX:
-                    path, s = render_seg(vcv(v, p, r['dur']), '%s_%s_%s' % (v, p, v))
+                    path, s = render_seg(vcv(v, p, r['dur']), '%s_%s_%s%s' % (v, p, v, SFX))
                     ds.append(dist(score_file(path, s, 1), r))
                 res[p] = dict(iso=ds)
         except Exception as e:
             print('skip', p, repr(e)[:100]); continue
         print(p, np.round(res[p]['iso'], 1), 'human p90 %.1f' % r['p90'], flush=True)
     # the same phones in R41's lines (their real contexts)
-    for j in sorted(glob.glob(os.path.join(REN, 'hb_*_r41.json'))):
+    for j in sorted(glob.glob(os.path.join(REN, 'hb_*_%s.json' % (TAG or 'r41')))):
         J = json.load(open(j)); fn = os.path.basename(j)[:-5]
         s1 = [(a + J['off'], b + J['off'], p) for a, b, p in J['seg']]
         sr, x = HB.read_wav(os.path.join(REN, fn + '.wav'))
         for (p, F) in feats_of(x, sr, s1):
             if p in res: res[p].setdefault('line', []).append(dist(F, refs_[p]))
-    json.dump(res, open(os.path.join(OUT, 'ours.json'), 'w'))
+    json.dump(res, open(os.path.join(OUT, 'ours%s.json' % SFX), 'w'))
     return res
 
 
@@ -200,7 +202,7 @@ def level(F):
 
 
 def report():
-    refs_ = load_refs(); O = json.load(open(os.path.join(OUT, 'ours.json')))
+    refs_ = load_refs(); O = json.load(open(os.path.join(OUT, 'ours%s.json' % SFX)))
     S = {}
     for f in glob.glob(os.path.join(OUT, 'search_*.json')):
         S[os.path.basename(f)[7:-5]] = json.load(open(f))
@@ -219,7 +221,7 @@ def report():
             v = 'fails'
             if p in S: v += ' -> ' + ('a simple shape passes: fix the plan' if sh <= r['p90'] else 'no simple shape passes: physics')
         # level of our isolated a-C-a (or vowel) vs the men's template
-        ctx = '%s_%s_%s' % ('aa', p, 'aa') if p not in HB.VOWELS else 'v_%s' % p
+        ctx = ('%s_%s_%s' % ('aa', p, 'aa') if p not in HB.VOWELS else 'v_%s' % p) + SFX
         try:
             seg = vcv('aa', p, r['dur']) if p not in HB.VOWELS else [(0.0, 0.5, p)]
             off = HB.LEAD - seg[0][0]; sf = [(a + off, b + off, q) for a, b, q in seg]
