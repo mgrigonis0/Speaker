@@ -95,6 +95,9 @@ def vcv(v, c, dur):
 
 def score_file(path, seg, which):
     sr, x = HB.read_wav(path)
+    if HB.ROOM:                                   # ours only: the recordings' measured low-frequency tail (room.py)
+        import room
+        x = room.tail(x, sr); x = x / (np.abs(x).max() + 1e-12)
     return [F for p, F in feats_of(x, sr, seg)][which]
 
 

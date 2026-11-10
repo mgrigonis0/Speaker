@@ -113,6 +113,12 @@ Synced through: R42 (2026-11-09) — tools, yardstick and "discoveries about mea
   check: a check that prints nothing must fail loudly — the gate now does. Excitation replaced by a wall step above the shut
   glottis; tube 477 / 1434 / 2394 / 3359 Hz, bandwidths 36.5 / 37.2 Hz (R37's values).
 
+- 2026-11-10 stage 1: **the recordings carry a low-frequency tail** (100-300 Hz: −24 dB at 40 ms, −35 dB at 130 ms into p t k holds, the
+  same for six men; nothing above 300 Hz) — the room, measured, `prototype/room.py`. On our side of the comparison (`HB_ROOM=1`) it moves
+  fricatives −1.0 and stops −0.5 dB; off by default. My first reading (reverberation in all bands, "half the gap") was a hypothesis and
+  was wrong on both counts when measured. `bench.py measure` re-measures stored renders (mp3-decoded: within 0.06 dB of the table).
+  `noise_cal.py`: sounds alone against two groups of men (fit KENN SAMF ZHIY / test JLEE JTAN VKOW, `renders/atlas/refs_groups.npy`).
+
 ## Open questions
 - **The human bench against the ear**: does the bench's ranking of two versions follow the user's? (Pairs to be heard.)
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click): `click_probe.py` (R29) does it for the moon (singers 0.2-0.4 /s vs 7 /s); not yet in the scorecard or the gate.

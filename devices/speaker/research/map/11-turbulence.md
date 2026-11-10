@@ -63,6 +63,15 @@ Synced through: R42 (2026-11-09) — "Our model" corrected against `singer.JET_F
   z, hh −42 (−30; aspiration). Stops t / k are silent through the labelled stop (men −38 / −40: burst + aspiration). → the jet and
   aspiration sources need v2's own level and colour (the next physics piece).
 
+- 2026-11-10 stage 1 (`../runs/stage1/note.md`): **two faults in v2's sources, found by switching each off on sounds alone.**
+  (1) Aspiration was Story's noise flow added as a pressure: no effect (hh unchanged with it off) → now a flow source at the
+  published level. (2) A jet leaving at the lips had no edge for its source and its speed came from a trachea edge: f and v had
+  no noise at all → the free-jet term acts on the lip radiation edge. Joint fit of the three gains on three men (JET 1.4, JAQ 0.35,
+  ASP 11.2): fricatives in held-out lines +7.1 → +3.8 dB from man-vs-man, s z hh pass alone on the other three men — **not default**:
+  the same teeth gain makes sh 13 dB too loud. The plan's s ends 0.14 cm behind the teeth edge (35 % of the teeth source by the
+  hand-picked 0.4 cm ramp), sh 0.9 cm behind (100 %). sh has no front cavity (lips 5 cm²): peak at 7 kHz, the men's at 3 kHz.
+  f is a 1.5 cm lip tube of 0.1 cm². Gains alone leave the distance almost flat: shapes and gains have to be fitted together.
+
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).
 - Masks release transients (09); colours fricatives (sound).

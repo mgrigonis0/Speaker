@@ -40,7 +40,7 @@ JETG = float(os.environ.get('V2_JET', '0.19'))     # jet noise gain (old engine'
 JAQ = float(os.environ.get('V2_JAQ', '0.10'))      # R38 free-jet (quadrupole) gain: old engine's men's /f/ calibration
 EXPV = float(os.environ.get('V2_EXP', '8.0'))       # R39 active pharyngeal expansion in voiced obstruent holds, ml (Rothenberg 1968; 0 = off)
 EXPT = 0.08                                          # its time constant, s (Rothenberg 1968: ~70-90 ms)
-ASPG = float(os.environ.get('V2_ASP', '4e-6'))     # aspiration gain (declared, not fitted)
+ASPG = float(os.environ.get('V2_ASP', '1.0'))      # aspiration level re Story's LeTalker source (1 = published; stage 1: now a flow source)
 
 # IF72 two-mass constants (Ishizaka & Flanagan 1972), cgs
 M1, M2 = 0.125, 0.025; K1, K2, KC = 80000.0, 8000.0, 25000.0; D1, D2 = 0.25, 0.05; LG = 1.4
@@ -254,6 +254,26 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         for c in range(5, ncell):
             if A[c] < amin:
                 amin = A[c]; kmin = c
+        # ---- jet noise (stage 1, 2026-11-10: computed once per sample; R38's law unchanged) ----
+        # dipole where the jet meets the teeth (leaves 0.4-2 cm behind them, ramped), quadrupole (free jet) otherwise.
+        # The free-jet term acts on the first edge downstream of the constriction; when the constriction is the last
+        # cells (lips, lip-teeth: f v, closing b p m) that edge is the lip radiation edge. Before stage 1 such a jet
+        # had no edge to act on, so f and v had no noise source at all, and its speed was read from a trachea edge.
+        sq = 0.0; sd = 0.0; eq = -1
+        ucon = u[kmin] if kmin <= ncell - 2 else u[klip]          # flow leaving the constriction cell
+        if amin < 0.5 and ucon > 0:
+            v_ = min(vj, np.sqrt(2 * max(pls[n], 0.0) / RHO))     # no jet faster than the lungs' Bernoulli speed (map 03)
+            g_ = 1.0 if amin < 0.3 else (0.5 - amin) / 0.2
+            dexit = (ncell - (kmin + 1)) * l[0]                   # jet exit, cm behind the lip opening
+            rel = dexit - tth
+            w = 0.0
+            if 0.0 < rel < 2.0:
+                w = min(1.0, rel / 0.4)
+            base = g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * noise[n]
+            sq = (1.0 - w) * jaq * (v_ / C) ** 2 * base
+            sd = w * jad * (v_ / C) * base
+            eq = kmin + 1 if kmin + 1 <= ncell - 2 else -2        # -2: the lip radiation edge
+        uasp = 0.0
         # ---- edges ----
         for j in range(ne):
             k = E[j, 0]; a = E[j, 1]; b = E[j, 2]
@@ -275,20 +295,10 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     if d > 0:
                         rk = 0.5 * RHO * abs(uo) * d
                 dp = p[a] - p[b]
-                if amin < 0.5 and u[kmin] > 0:
-                    # R38: dipole where the jet meets the teeth (0.4-2 cm behind them, ramped), quadrupole otherwise
-                    v_ = min(vj, np.sqrt(2 * max(pls[n], 0.0) / RHO))   # no jet faster than the lungs' Bernoulli speed (old engine, map 03)
-                    g_ = 1.0 if amin < 0.3 else (0.5 - amin) / 0.2
-                    dexit = (ncell - (kmin + 1)) * l[0]              # jet exit, cm behind the lip opening
-                    rel = dexit - tth
-                    w = 0.0
-                    if 0.0 < rel < 2.0:
-                        w = min(1.0, rel / 0.4)
-                    base = g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * noise[n]
-                    if a == kmin + 1:
-                        dp += (1.0 - w) * jaq * (v_ / C) ** 2 * base
-                    if a == kteeth and w > 0:
-                        dp += w * jad * (v_ / C) * base
+                if a == eq:
+                    dp += sq
+                if a == kteeth:
+                    dp += sd
                 if bll > 0:
                     sl = 0.0
                     for cc in (a, b):
@@ -322,7 +332,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 rk = 0.5 * RHO * abs(uo) / (Ar * Ar) if kin else 0.0
                 g = DT * RR / LR                  # inductor branch solved implicitly with the flow (stiff when the lips shut)
                 Re_ = RR / (1 + g)
-                u[j] = (uo + DT / Lj * (p[a] + Re_ * urad[j])) / (1 + DT * (Re_ + rk) / Lj)
+                ps = sq if (eq == -2 and j == klip) else 0.0
+                u[j] = (uo + DT / Lj * (p[a] + ps + Re_ * urad[j])) / (1 + DT * (Re_ + rk) / Lj)
                 urad[j] = (urad[j] + g * u[j]) / (1 + g)
             elif k == 4:   # glottis
                 if Amin <= 1e-6:
@@ -332,16 +343,20 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     Lj = RHO * (D1 / A1c + D2 / A2c + l[a] / (2 * A[a]) + l[b] / (2 * A[b]))
                     Rj = 12 * MU * LG * LG * (D1 / A1c ** 3 + D2 / A2c ** 3)
                     rk = 0.5 * RHO * abs(uo) * 1.37 / (Amin * Amin)
+                    # aspiration: a noise FLOW beside the glottal flow, (Re^2 - Re_c^2) x band-limited noise (Story's LeTalker
+                    # source, as the old engine applied it; map 11). R36-R43 added the same number as a pressure
+                    # (dyn/cm^2) in the edge: wrong unit, ~no effect (stage 1 diagnosis: hh unchanged with it off).
                     Re = RHO * abs(uo) / (MU * LG)
-                    asp = 4e-6 * max(Re * Re - 1200.0 * 1200.0, 0.0) * anoise[n]
-                    u[j] = (uo + DT / Lj * (p[a] - p[b] + asp)) / (1 + DT * (Rj + rk) / Lj)
+                    uasp = max(Re * Re - 1200.0 * 1200.0, 0.0) * anoise[n]
+                    u[j] = (uo + DT / Lj * (p[a] - p[b])) / (1 + DT * (Rj + rk) / Lj)
             else:          # lungs
                 u[j] = (uo + DT / eL[j] * (pls[n] - p[b])) / (1 + DT * eR[j] / eL[j])
         for j in range(ne):
             for q in range(5):
                 hs[j, q] += ah[q] * (u[j] - hs[j, q])
         # jet speed at the narrowest cell, low-passed at 500 Hz (Birkholz 2014)
-        vj = aj * vj + (1 - aj) * abs(u[kmin]) / amin if kmin < ne else vj
+        ucon = u[kmin] if kmin <= ncell - 2 else u[klip]
+        vj = aj * vj + (1 - aj) * abs(ucon) / amin
         # ---- continuity ----
         net = np.zeros(nc)
         for j in range(ne):
@@ -350,6 +365,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 net[a] -= u[j]
             if b >= 0:
                 net[b] += u[j]
+        net[E[kglot, 1]] -= uasp; net[E[kglot, 2]] += uasp
         for c in range(nc):
             uth = 0.0
             if bll > 0 and cwall[c] == 1:      # R37 heat conduction at the walls (Flanagan shunt, at 781 Hz like Stage A)
@@ -419,7 +435,8 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None, teeth=None,
     rng = np.random.default_rng(23)
     sos = butter(2, [200, 10000], 'band', fs=FS, output='sos')
     noise = sosfilt(sos, rng.standard_normal(N)); noise /= noise.std()
-    anoise = sosfilt(butter(2, [300, 3000], 'band', fs=FS, output='sos'), rng.standard_normal(N)); anoise *= ASPG / 4e-6 / anoise.std()
+    # LeTalker's level: uniform noise of +-2e-6 at 44.1 kHz (same spectral density at FS), then the 300-3000 Hz band-pass
+    anoise = sosfilt(butter(2, [300, 3000], 'band', fs=FS, output='sos'), rng.uniform(-2e-6, 2e-6, N) * np.sqrt(FS / 44100.0)) * ASPG
     tt_ = np.full(nf, 1.9) if teeth is None else np.asarray(teeth, float)
     # R39 active expansion: first-order (EXPT) toward EXPV during voiced obstruent holds, spread over the pharynx 2.4-8 cm
     ve = np.zeros(N); cexp = np.zeros(ncell)

@@ -182,6 +182,14 @@ if __name__ == '__main__':
         if b and b != tag:
             txt = diff(b, tag); open(os.path.join(RUNS, tag, 'diff.txt'), 'w').write(txt + '\n'); print(txt)
         print('total %.0f s -> research/runs/%s/' % (time.time() - t0, tag))
+    elif cmd == 'measure':        # measure <render tag> <record tag>: the scoreboard of existing renders, measured again
+        import human_bench as HB    # (e.g. HB_ROOM=1 HB_EAR=0 bench.py measure r41 r41_room); nothing is rendered
+        src, tag = sys.argv[2], sys.argv[3]
+        ph = [(f, i) for f, i in FULL if os.path.exists(os.path.join(REN, fn_of(f, i, src) + '.json'))]
+        rows = table(src, ph)
+        sets = dict(cfg.settings(), HB_ROOM=dict(value=os.environ.get('HB_ROOM', '0'), source='run'), renders=dict(value=src, source='run'))
+        S = write(tag, rows, scoreboard(rows), None, sets, ph, 'measure of %s renders (%d phrases)' % (src, len(ph)))
+        print(json.dumps(S['bench']['all'])); print(json.dumps(S['bench']['classes']))
     elif cmd == 'board':
         tag = sys.argv[2]
         rows = json.load(open(os.path.join(REN, 'hb_%s_table.json' % tag)))

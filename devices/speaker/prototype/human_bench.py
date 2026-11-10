@@ -123,6 +123,21 @@ def render(name, idx, tag='r41'):
     return fn
 
 
+def ensure_files(fn, J):
+    """the two wavs a comparison reads, rebuilt when only the stored mp3 / the NUS file is there (wavs are not in git):
+    ours decoded from its mp3, the man's phrase cut again from his file exactly as render() cut it"""
+    import subprocess
+    w = os.path.join(REN, fn + '.wav')
+    if not os.path.exists(w) and os.path.exists(w[:-4] + '.mp3'):
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w[:-4] + '.mp3', '-ar', '44100', '-ac', '1', w], check=True)
+    m = os.path.join(REN, 'hb_%s_p%02d_man.wav' % (J['name'], J['idx']))
+    if not os.path.exists(m):
+        import v2
+        sr, x = read_wav(os.path.join(NUS_WAV, J['name'] + '.wav'))
+        a = int(max(0.0, J['t0'] - LEAD) * sr); b = int((J['t1'] + 0.25) * sr)
+        v2.save(np.concatenate([np.zeros(int(max(0.0, LEAD - J['t0']) * sr)), x[a:b]]), 'hb_%s_p%02d_man' % (J['name'], J['idx']))
+
+
 # ---------------------------------------------------------------- comparison
 HOP = 0.005; NB = 40; FLO, FHI = 100.0, 8000.0; NSEG = 8; FLOOR_DB = -60.0
 VOWELS = {'aa', 'ae', 'ah', 'ao', 'aw', 'ay', 'eh', 'er', 'ey', 'ih', 'iy', 'ow', 'oy', 'uh', 'uw'}
@@ -157,8 +172,14 @@ def phone_frames(M, t, a, b, n=NSEG):
     return np.stack([np.interp(q, t, M[:, j]) for j in range(M.shape[1])], 1)
 
 
-def load_spec(path, seg):
+ROOM = os.environ.get('HB_ROOM', '0') == '1'       # stage 1: add the recordings' measured 100-300 Hz tail to OUR side (room.py)
+
+
+def load_spec(path, seg, ours=False):
     sr, x = read_wav(path)
+    if ours and ROOM:
+        import room
+        x = room.tail(x, sr); x = x / (np.abs(x).max() + 1e-12)
     M, t = melspec(x, sr)
     return norm_level(M, t, seg), t
 
@@ -207,8 +228,9 @@ def compare(fn):
     J = json.load(open(os.path.join(REN, fn + '.json')))
     name, idx = J['name'], J['idx']
     s1 = [(a + J['off'], b + J['off'], p) for a, b, p in J['seg']]
+    ensure_files(fn, J)
     M1, t1 = load_spec(os.path.join(REN, 'hb_%s_p%02d_man.wav' % (name, idx)), s1)
-    MO, tO = load_spec(os.path.join(REN, fn + '.wav'), s1)
+    MO, tO = load_spec(os.path.join(REN, fn + '.wav'), s1, ours=True)
     name2 = other_man(name)
     n, k2, a2, b2, seg2 = match_phrase(J['seg'], name2)
     sr, x2 = read_wav(os.path.join(NUS_WAV, name2 + '.wav'))

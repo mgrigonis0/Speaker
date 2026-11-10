@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-10, after stage 0 (branch `stage-b`)._
+_Last updated: 2026-11-10, stage 1 open (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -31,8 +31,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
   answers are saved in the page's store, document `listening/calib1`). Read them with
   `python3 tools/listening_read.py calib1 <answers.json>`: part 1 says whether the bench distance follows the ear
   (rule in `PLAN.md` §3), part 2 whether R43's switches (`SPEAKER_VELAR2=1 SPEAKER_WLIP=0.25`) become defaults.
-- **What fails, by the atlas (R42):** too quiet / silent consonants — f th z sh hh (noise sources), t k (no burst /
-  aspiration); vowels and d g l right alone but wrong in lines (the joins); w still heard as "m".
+- **What fails, by the atlas (R42) and stage 1:** fricatives' shapes and levels (s at the teeth edge, sh without a front
+  cavity, f a long lip tube, z without flow), t k (no noise inside the labelled stop); vowels and d g l right alone but wrong in lines (the joins); w still heard as "m".
 
 ## Decisions (and why)
 - Skill fitted to singers by constrained search, physics derived: the hand-written plan held most of the word gap, and
@@ -57,8 +57,15 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - The fast set is harder than the full set (11.8 vs 11.0 dB): compare fast with fast.
 
 ## Next step
-1. Read listening session 1 when the user has answered; write `research/listening/calib1.result.json`, one row in
-   `map/13-listening.md`, and make R43 the default (and the baseline) if the ear picks it.
-2. **Stage 1, noise sources** (needs the user's go on its plan): `research/runs/stage1/note.md` first — joint calibration
-   of v2's source gains (`V2_JET`, `V2_JAQ`, `V2_ASP`, burst) on sounds alone from three men, judged on the other three
-   and on the test songs. Files: `v2.py` (the jet and aspiration terms in `run`), `atlas.py` (`ours`, `search`), `bench.py`.
+1. Read listening session 1 when the user has answered (not answered at 2026-11-10 16:30); write
+   `research/listening/calib1.result.json`, one row in `map/13-listening.md`, and make R43 the default (and the
+   baseline) if the ear picks it.
+2. **Stage 1, noise sources — open; read `research/runs/stage1/note.md` first.** Done: two source faults fixed and kept
+   (aspiration is now a flow source; jets at the lips have a source). A joint fit of the three gains
+   (`python3 noise_cal.py fit`: JET 1.4, JAQ 0.35, ASP 11.2) takes fricatives in held-out lines from +7.1 to +3.8 dB
+   above man-vs-man but is **not default**: the same teeth gain makes sh 13 dB too loud, because the plan's s sits at
+   the teeth edge. **Proposed next batch, waiting for the user's go:** fit fricative shapes (place, channel area, lip
+   opening; glottal opening for z v dh) together with the three gains on the fit men (KENN SAMF ZHIY), judge on the
+   test men and test songs, then an audition. Files: `noise_cal.py`, `atlas.py` (`shape_hook`, `search`), `g_cons.py`
+   (the targets), `v2.py` (jet block at the top of the sample loop in `run`).
+3. Optional measure: `HB_ROOM=1` adds the recordings' measured 100-300 Hz tail to our side (`room.py`); off by default.
