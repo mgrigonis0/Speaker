@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-08 (branch `stage-b`)._
+_Last updated: 2026-11-10 (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -14,9 +14,11 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
    `research/RUNS.md` (R18-R43); the map node of the part in hand (`research/map/`). `research/notes/INDEX.md` says which
    notes are valid.
 3. The container is wiped between chats: re-fetch data (`research/DATA.md`; `tools/fetch_phase_data.sh` minus Mainka / Dresden
-   is enough for scorecard and gate, ~10 min; `pip install numba` works); rebuild VocalTractLab
-   (`tools/vtl/README.md`: g++ the library directly); **TADA must be re-attached by the user** (zip; unpack to
-   `/home/claude/ref/tada`, never into git).
+   is enough for scorecard and gate, ~10 min; `pip install numba` works). **For the human bench and the sound atlas (the
+   current way of measuring):** all 96 NUS wavs (`python3 tools/fetch_nus_all_wavs.py`, ~15 min) and
+   `pip install --break-system-packages torch transformers praat-parselmouth` from PyPI (the pytorch.org index is blocked;
+   the recognizer weights download themselves into `/home/claude/data/hf` on first use). VocalTractLab and TADA are not needed
+   for the current work (VTL: `tools/vtl/README.md`; TADA must be re-attached by the user).
 4. **Check the map before anything else:** `cd prototype && python3 map_check.py` (0 problems expected; the overview and nodes
    carry `Synced through: R43 (2026-11-10)`). If it fails, fix the map first (code wins), then continue. Every run you close
    needs its `- Map:` line in `RUNS.md` and the stamps moved in the same commit.
@@ -24,21 +26,22 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
    `pkill -f` a pattern that also matches the command itself (it kills its own shell).
 6. Every run into `RUNS.md` first (plan step, body part, data, numeric prediction). The ear decides what is kept.
 
-## Current state
-- **Words:** the user's ear is the measure (Whisper only ranks versions). Through VTL's physics our plan now gives
-  "sells" "way more understandable"; "moon" still unclear; row "a bit better". Our own physics has **not** been heard
-  with today's plan **by the user until R29: the i2end moon (`renders/sc_i2end_moon.mp3`) has many consonant artifacts (see Next step).**
-- **Default body** (switches in `research/map/parameters.md`): C1 text → score with the first onset before its vowel
-  (`SPEAKER_LEAD`), connected-speech gesture times (`SPEAKER_KINSRC=ema`, R25), smooth stop release
-  (`SPEAKER_RELSMOOTH`, R27), √A jet law at 500 Hz (R8), lip exit loss (R12). **Gate on today's body (R28): 35 checks,
-  25 pass / 10 fail** (the iteration-0 failures); against the 11-07 gate only the lyric job moved — click events 26 → 67, snap
-  p99 7.85 → 9.62 — and that follows R25's gesture times (`SPEAKER_KINSRC=mri` gives 25 / 7.78), not R27. Scorecard i2end:
-  words 0.00* / 0.50 / 0.12 (*Whisper looped on the row line), edges over p90 9 / 9 / 4, worst cents 29 / 33 / 14.
-- **Built, off** (each logged with why): seal / true areas (`SPEAKER_TRUE`: holds ring, line clicks), velum support
-  (`SPEAKER_VELSUP`: stops a 230 cm³/s vent, line worse while closures leak), wall voice (`SPEAKER_WALLRAD`), slit
-  resistance (`SPEAKER_SLIT`), cluster rules (`SPEAKER_HOLDWIN`, `SPEAKER_CLUSTER`: ear not better / cuts).
-- **Benches** (`tools/vtl/README.md`): plan bench `our_plan_in_vtl.py` (our plan through VTL physics, seconds);
-  `line_to_seg.py` + `vtl_render.py` (VTL's own plan, understood on our timing); physics bench not built.
+## Current state (2026-11-10)
+- **Engine:** `prototype/v2.py` (R36-R40), the per-sample rebuild of the physics layer; the old engine (`singer.py`) is kept
+  but no longer worked on. Render: `V2_DISP=0 V2_F0Q1=173 python3 v2.py moon <tag>`.
+- **How work is judged now (user 11-09 18:08):** against real men singing the same words, not one feature at a time.
+  - `prototype/human_bench.py` (R41): v2 sings 64 NUS phrases with the men's own phones / times / pitch; per-phone log-mel
+    distance vs the man and man vs man, plus a phone recognizer trained on human speech (`phone_ear.py`). R43: ours 10.8 dB
+    from the man, man-to-man 8.0; recognizer hears 36 % of our phones, 72 % of theirs.
+  - `prototype/atlas.py` (R42): every sound of six NUS men vs v2 alone (a-C-a) and in lines; a shape search says per failure
+    "plan" or "physics". Report: `renders/atlas/report_r42.txt`.
+  - The ear decides; the distance agreed with the ear on its first pair, the recognizer did not (13-listening, 11-09 20:37).
+- **Switched on only by environment (not default yet):** `SPEAKER_VELAR2=1 SPEAKER_WLIP=0.25` (R43, waiting for the ear).
+  Bench renders of a run are tagged `HB_TAG=<run>` / `ATLAS_TAG=<run>`.
+- **What fails, by the atlas:** too quiet / silent consonants — f th z sh hh (noise sources), t k (no burst / aspiration);
+  vowels and d g l right alone but wrong in lines (the joins, 5 ms jumps); w still heard as "m".
+- Older benches (VTL plan bench, scorecard, gate) are described in `research/map/12-measures.md`; the gate was last run at
+  R28 on the old engine.
 
 ## Decisions (and why)
 - Two benches (PLAN §5b): a plan change is heard through VTL's clean physics, a physics change against VTL's plan; full
@@ -64,6 +67,14 @@ an offline Python / numba prototype (`prototype/`); the C++ engine and the devic
 - Scorecard: line-end vowel reference wrong (final /t/ reads +32 dB); pitch on short notes ("sweet" 127 cents at i2c3a, 33 at i2end: cause not investigated).
 
 ## Next step
+1. **Ear:** `renders/hb_trio_JLEE_sing_05_p01_man_r41_r43.mp3` (rebuild it with `human_bench.py` if the session was wiped:
+   man / R41 / R43 of "she's wandering") — if the w is better, make `SPEAKER_VELAR2=1 SPEAKER_WLIP=0.25` the default (R44).
+2. **Physics, v2's noise sources** (atlas: f th z sh hh 12-17 dB too quiet, t k silent through the stop): v2's jet and
+   aspiration gains are still the old engine's; calibrate them on the atlas (isolated sounds), check held-out on the 64 lines,
+   then the ear. Plan it in `RUNS.md` first.
+3. Then the joins (vowels and d g l right alone, wrong in lines) and the w that is still heard as "m".
+
+## History of the last runs
 **R36 (18:04-, user "go"): engine v2** (`prototype/v2.py`; the whole physics layer rebuilt in one per-sample design from the
 papers; old engine untouched, default unchanged). Uniform tube exact; moon **0.81 clicks /s** with every piece on (old 2.96,
 our plan through VTL 0.54), **0.27 /s** without the displacement flow of shut cells (`V2_DISP=0`: the k of "cold" was air

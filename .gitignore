@@ -6,3 +6,7 @@ devices/speaker/prototype/real/
 *.npy
 *.wav
 devices/speaker/prototype/refs/
+# human bench: anything holding the NUS singers' own audio stays out of git (licence: statistics only)
+devices/speaker/renders/hb_*_man.*
+devices/speaker/renders/hb_pair_*
+devices/speaker/renders/hb_trio_*
