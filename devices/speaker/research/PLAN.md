@@ -61,6 +61,7 @@ vowel pitch), the plan and the sound unchanged unless meant, the records in step
 - **Stage 1** open (`runs/stage1/note.md`): two source faults fixed (default, not yet heard); gain fit not default.
   Proposed re-aim: the stop as one subsystem (quiet closing, a hold that is not dead, a release burst), judged by the
   edge measures against the men and by sound-level listening items; fricative shapes after.
+- **Planning brief for the next steps:** `brief-2026-11-11.md` (user 11-11 00:33: gather, re-evaluate, plan with Fable 5.2).
 - State: `../HANDOFF.md`. Body: `BODY-MAP.md`, `map/`. Data: `DATA.md`. Runs R1-R43: `RUNS.md` (history).
 
 ## 6. Which organ makes what

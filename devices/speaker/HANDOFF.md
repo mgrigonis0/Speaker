@@ -62,12 +62,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - The fast set is harder than the full set (11.8 vs 11.0 dB): compare fast with fast.
 
 ## Next step
-1. **Read listening session 2** when the user has answered (page "Speaker listening session 2 — stops", artifact
-   88ccbf27-c800-4ce8-8a45-8577f8029aff, document `listening/s2`; `python3 tools/listening_read.py s2 <answers.json>`,
-   tags r41 / s1_c1f / s1_c2_asp9). If C1 wins: today's changes stand (they are already default). If aspiration 9× wins:
-   set `V2_ASP` 9 in `body.json`, `gate.py record`, baseline → `s1_c2_asp9`.
-2. **Stage 1, stops, still open:** the closing hiss (d +15 fit / +3 test, k +9 test, b +6 / +10 dB at the closing edge):
-   for k it is the jet source while the constriction passes 0.3 → 0 cm² over ~20-30 ms (`/tmp`-free trace in the note).
-   Candidate, physics not a gain: the jet speed is taken from flow / area and capped at the lungs' Bernoulli speed; the
-   pressure drop across the constriction is what sets it. Plan it in `research/runs/stage1/note.md` first.
-3. Then fricative shapes with the gains (batch B's proposal). Pitch: "wrong note" notes on the bench lines.
+1. **Planning (user, 2026-11-11 00:33):** the brief `research/brief-2026-11-11.md` (concise problem list, model audit,
+   measures, data, open questions) goes to Fable 5.2 for a plan; then back to Opus to run the tests. Nothing is built
+   until that plan is agreed.
+2. Pending from stage 1 (may be reordered by the plan): the closing hiss of stops; d heard as t; fricative shapes with
+   gains; pitch; the women's held-out test.
