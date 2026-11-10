@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITLE--></title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: one narrow column of numbered rows; each row = players on the left, answer chips on the right */
+:root {
+  --bg: #f4f5f2; --panel: #ffffff; --ink: #1c2321; --muted: #5f6b66; --line: #d9ddd6;
+  --accent: #0f6e5c; --accent-ink: #ffffff; --man: #3b4a8f; --done: #e3efe9;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141917; --panel: #1c2321; --ink: #e8ece8; --muted: #9aa7a1; --line: #2e3835;
+    --accent: #4fc3a8; --accent-ink: #0c1512; --man: #9aa8ee; --done: #1f2f2a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141917; --panel: #1c2321; --ink: #e8ece8; --muted: #9aa7a1; --line: #2e3835;
+  --accent: #4fc3a8; --accent-ink: #0c1512; --man: #9aa8ee; --done: #1f2f2a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); }
+main { max-width: 760px; margin: 0 auto; padding: 28px 16px 80px; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+p { margin: 0; max-width: 65ch; }
+.muted { color: var(--muted); }
+.bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line);
+  padding: 10px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 14px; }
+.bar b { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+section { display: flex; flex-direction: column; gap: 12px; }
+.item { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px;
+  display: grid; grid-template-columns: 44px 1fr; gap: 10px 12px; }
+.item.done { background: var(--done); }
+.num { font-family: var(--mono); color: var(--muted); font-size: 14px; padding-top: 8px; }
+.body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lab { font-size: 13px; color: var(--muted); min-width: 92px; }
+button { font: 500 14px var(--body); border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
+  color: var(--ink); padding: 8px 12px; cursor: pointer; min-height: 38px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.play { min-width: 84px; }
+button.play.man { border-color: var(--man); color: var(--man); }
+button.play.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+input[type=text] { flex: 1 1 220px; min-width: 0; font: 14px var(--body); padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+textarea { width: 100%; min-height: 120px; font: 12px/1.4 var(--mono); padding: 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.scale { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="bar"><span><b id="count">0 / 0</b> answered</span><span id="save" class="muted">answers stay on this device until saved</span></div>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <p id="intro" class="muted"></p>
+  </header>
+  <section id="rate">
+    <div><h2>Part 1: how close is ours to the man?</h2>
+      <p class="muted">Play the man, then ours. Same words, timing and pitch. Rate ours, and say how much of the words you would understand without having heard him. Replay as often as you like.</p></div>
+  </section>
+  <section id="pairs">
+    <div><h2>Part 2: which version is closer to the man?</h2>
+      <p class="muted">Two of our versions in hidden order. Pick the one closer to the man, or "no difference".</p></div>
+  </section>
+  <section>
+    <h2>Anything else you noticed</h2>
+    <input type="text" id="overall" placeholder="Optional: overall impression in your own words">
+    <p class="muted">Your answers save as you go. If the status above says they could not be saved, copy the text below into the chat.</p>
+    <textarea id="dump" readonly aria-label="Answers as text"></textarea>
+    <div class="row"><button id="copy">Copy answers</button><span id="copied" class="muted"></span></div>
+  </section>
+</main>
+<script>
+const D = /*DATA*/;
+const KEY = 'speaker-listen-' + D.id;
+let A = {};
+try { A = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { A = {}; }
+document.getElementById('title').textContent = D.title;
+document.getElementById('intro').textContent = D.intro;
+
+let cur = null, curBtn = null;
+function play(src, btn) {
+  const was = curBtn === btn && cur && !cur.paused && !cur.ended;
+  if (cur) { cur.pause(); if (curBtn) curBtn.classList.remove('on'); }
+  cur = null; curBtn = null;
+  if (was) return;
+  const a = new Audio(src); cur = a; curBtn = btn; btn.classList.add('on');
+  a.onended = function () { btn.classList.remove('on'); };
+  a.play().catch(function () { btn.classList.remove('on'); });
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function playBtn(label, src, man) { const b = el('button', 'play' + (man ? ' man' : ''), label); b.type = 'button'; b.onclick = function () { play(src, b); }; return b; }
+function chips(id, field, opts, onset) {
+  const row = el('div', 'row');
+  opts.forEach(function (o) {
+    const b = el('button', 'chip', o[1]); b.type = 'button';
+    b.setAttribute('aria-pressed', String((A[id] || {})[field] === o[0]));
+    b.onclick = function () {
+      A[id] = A[id] || {}; A[id][field] = o[0];
+      row.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      onset();
+    };
+    row.appendChild(b);
+  });
+  return row;
+}
+function note(id, onset) {
+  const i = el('input'); i.type = 'text'; i.id = 'note-' + id; i.placeholder = 'Optional note (what you heard)';
+  i.value = (A[id] || {}).note || '';
+  i.oninput = function () { A[id] = A[id] || {}; A[id].note = i.value; onset(); };
+  return i;
+}
+const items = [];
+function isDone(it) { const a = A[it.id] || {}; return it.kind === 'rate' ? (a.close != null && a.words != null) : a.pick != null; }
+function refresh() {
+  let n = 0;
+  items.forEach(function (it) { const d = isDone(it); if (d) n++; it.node.classList.toggle('done', d); });
+  document.getElementById('count').textContent = n + ' / ' + items.length;
+  A._overall = document.getElementById('overall').value;
+  A._at = new Date().toISOString();
+  document.getElementById('dump').value = JSON.stringify({ session: D.id, answers: A });
+  try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {}
+  queueSave();
+}
+function add(section, it, kind, k) {
+  const node = el('div', 'item'); it.kind = kind; it.node = node; items.push(it);
+  node.appendChild(el('div', 'num', (kind === 'rate' ? '1.' : '2.') + (k + 1)));
+  const body = el('div', 'body'); node.appendChild(body);
+  const pr = el('div', 'row'); pr.appendChild(playBtn('Man', it.man, true));
+  if (kind === 'rate') {
+    pr.appendChild(playBtn('Ours', it.ours));
+    body.appendChild(pr);
+    const r1 = el('div', 'row'); r1.appendChild(el('span', 'lab', 'Closeness'));
+    r1.appendChild(chips(it.id, 'close', [[1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5']], refresh));
+    r1.appendChild(el('span', 'scale', '1 = nothing alike, 5 = nearly the same'));
+    body.appendChild(r1);
+    const r2 = el('div', 'row'); r2.appendChild(el('span', 'lab', 'Words in ours'));
+    r2.appendChild(chips(it.id, 'words', [[0, 'none'], [1, 'some'], [2, 'most'], [3, 'all']], refresh));
+    body.appendChild(r2);
+  } else {
+    pr.appendChild(playBtn('A', it.a)); pr.appendChild(playBtn('B', it.b));
+    body.appendChild(pr);
+    const r1 = el('div', 'row'); r1.appendChild(el('span', 'lab', 'Closer to him'));
+    r1.appendChild(chips(it.id, 'pick', [['A', 'A'], ['B', 'B'], ['same', 'no difference']], refresh));
+    body.appendChild(r1);
+  }
+  body.appendChild(note(it.id, refresh));
+  document.getElementById(section).appendChild(node);
+}
+D.rate.forEach(function (it, k) { add('rate', it, 'rate', k); });
+D.pairs.forEach(function (it, k) { add('pairs', it, 'pair', k); });
+if (!D.rate.length) document.getElementById('rate').hidden = true;
+if (!D.pairs.length) document.getElementById('pairs').hidden = true;
+document.getElementById('overall').value = A._overall || '';
+document.getElementById('overall').oninput = refresh;
+document.getElementById('copy').onclick = function () {
+  const t = document.getElementById('dump'); t.select();
+  navigator.clipboard.writeText(t.value).then(function () { document.getElementById('copied').textContent = 'copied'; },
+    function () { document.getElementById('copied').textContent = 'select the text and copy it by hand'; });
+};
+
+// saving: one document per session in the artifact's store; one write at a time, only after a change
+let db = null, timer = null, busy = false, dirty = false;
+const saveEl = document.getElementById('save');
+function queueSave() { if (!db) return; dirty = true; clearTimeout(timer); timer = setTimeout(doSave, 900); }
+function doSave() {
+  if (!db || busy || !dirty) return;
+  busy = true; dirty = false; saveEl.textContent = 'saving...';
+  db.doc('listening/' + D.id).set({ session: D.id, answers: JSON.parse(JSON.stringify(A)) }).then(function () {
+    busy = false; saveEl.textContent = 'saved'; if (dirty) queueSave();
+  }, function () { busy = false; saveEl.textContent = 'could not save: use "Copy answers" at the bottom'; });
+}
+(function () { let n = 0; items.forEach(function (it) { if (isDone(it)) n++; it.node.classList.toggle('done', isDone(it)); });
+  document.getElementById('count').textContent = n + ' / ' + items.length;
+  document.getElementById('dump').value = JSON.stringify({ session: D.id, answers: A }); })();
+if (window.claude && window.claude.use) {
+  window.claude.use('db').then(function (x) {
+    if (!x) { saveEl.textContent = 'not connected: use "Copy answers" at the bottom'; return; }
+    db = x; saveEl.textContent = 'ready to save';
+    if (Object.keys(A).length) queueSave();
+  }, function () { saveEl.textContent = 'not connected: use "Copy answers" at the bottom'; });
+} else { saveEl.textContent = 'not connected: use "Copy answers" at the bottom'; }
+</script>
+</body>
+</html>

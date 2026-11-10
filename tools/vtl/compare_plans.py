@@ -9,7 +9,7 @@ import os, sys, ctypes as C, re, tempfile
 import numpy as np
 VTL = os.environ.get('VTL_DIR', '/home/claude/ref/vtl')
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-sys.path.insert(0, os.path.join(REPO, 'devices', 'speaker', 'prototype'))
+sys.path.insert(0, os.path.join(REPO, 'devices', 'speaker', 'prototype', 'archive')); sys.path.insert(0, os.path.join(REPO, 'devices', 'speaker', 'prototype'))
 
 CONS = {'p', 'b', 't', 'd', 'k', 'g', 'm', 'n', 'N', 'f', 'v', 's', 'z', 'S', 'Z', 'T', 'D', 'l', 'r', 'R', 'j', 'w', 'h', 'C', 'x', 'pf', 'ts', 'tS', 'dZ'}
 

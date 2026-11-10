@@ -2,6 +2,8 @@
 
 Synced through: R30 (2026-11-08) — every row below checked against RUNS R1-R30 and the code defaults (`notes/map-audit-2026-11-08.md`).
 
+**2026-11-10 (stage 0), rows touched by R36-R43 only; the other rows are as of R30 and are re-read when their stage opens:** the live engine is v2 — wall radiation is on in v2 (R37), active cavity expansion is built in v2 (R39), the jet law is split by place (R38) with gains still the old engine's (stage 1), the physics bench is moot (v2 replaced the tube it was meant to debug), cluster timing and the stop subsystem are stage 3. New: w heard as m (R43), noise sources 12-17 dB weak and t / k silent (R42 → stage 1), joins (R41 / R42 → stage 3).
+
 Built 2026-11-04 from every Routine 1 audit (11-01, 11-01b, 11-02 Stage B, 11-03, 11-03b, 11-04, 11-04b), the self-audit of
 11-01, Routine 2 (11-04 ×2) and the gap audit. Status: **open** · **fixed** (how) · **moot** (superseded) · **partly**.
 Update in the same commit as any work that touches an item. Node in brackets.

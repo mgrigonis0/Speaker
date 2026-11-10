@@ -34,6 +34,9 @@ questions). **Every source read, measurement, test or listening note is added to
 commit** (user, 2026-11-04: "every time something new gets added or you make a discovery … the map gets populated").
 Every proposal says where it sits on the map and which couplings it touches, and predicts their effect; every result
 updates the map. Routine 1 and Routine 2 check it.
+**From 2026-11-10 (user): the map is updated when a stage closes or when a result changes the understanding of a part**
+(a discovery), not for every batch; registers of numbers are taken from `prototype/body.json`. The rules below hold for the
+runs R1-R43 and for stage closes.
 **Enforced, not just written (2026-11-08, after the Speaker overview was found 23 runs behind the code):** the overview and
 every node carry `Synced through: R<n>`; every closed run ends with a `- Map:` line (overview · nodes · parameters / DATA,
 or "none, because …"); the device's `map_check.py` fails when the overview lags the newest closed run or a node named in a
@@ -53,7 +56,8 @@ When modelling anything:
    a synthetic artefact (the random-noise "frication" of 2026-11-03 was heard as static).
 6. **Judge the whole sound by ear and spectrogram** against real singers, never by one number.
 7. **Two-patch limit.** If a second fix to the same part has not given an improvement the user can hear, stop, revert
-   to the last version the user approved, and go back to data and physics.
+   to the last version the user approved, and go back to data and physics. (From 2026-11-10 the unit is the batch: two
+   batches on one question without a gain on the scoreboard or to the ear.)
 
 Workflow guards that enforce it:
 - **Every new number declared at birth**, in its code comment and the commit message: measured (from what), published
@@ -63,14 +67,25 @@ Workflow guards that enforce it:
   real singer before calling anything "in range". A number passing never counts if the sound got worse.
 - **Chats:** the user decides when to move to a new chat (user, 2026-11-05). Do not suggest it; keep the handoff current
   so a move is possible at any time.
-- **Every run is planned and logged first** (user rule, 2026-11-05; Speaker: `devices/speaker/research/RUNS.md`): before
-  any render, measurement or test, write the plan step it serves, the body part(s) it touches, the data it uses (or the
-  research that gets missing data), a numeric prediction with its reason, and whether it is modelling, measurement or
-  research. Only real modelling changes the body: no duct-tape fixes. After the run: result vs prediction, and the map,
-  data and parameter updates in the same commit. A run that cannot name its plan step and prediction is not run.
-- **Where Speaker's knowledge lives:** `research/PLAN.md` (vision, plan, run rule; §5b the two benches), `research/DATA.md`
-  (every data set, status, needs), `research/RUNS.md`, `research/BODY-MAP.md` + `research/map/` (the body),
-  `research/notes/` (history, `INDEX.md` gives each note's status), `tools/vtl/README.md` (reference benches).
+- **One question per batch, planned first** (user, 2026-11-10; replaces "every run is planned and logged first" of
+  2026-11-05, whose runs R1-R43 stay in `devices/speaker/research/RUNS.md` as history): the unit of work is a question
+  answered by a designed batch of renders (a scan, an ablation grid, a search). Before it runs, `research/runs/<tag>/note.md`
+  gets the question, the stage it serves and **one numeric prediction with its reason**; after it, the reading in a few
+  lines. The numbers, the settings in force and the commit are written by the tool (`prototype/bench.py`). Only real
+  modelling changes the body: no duct-tape fixes. A batch that cannot name its question and prediction is not run.
+- **Derive the body, fit the skill** (user, 2026-11-10): the body's structure and physical constants are derived
+  (kinds a / c below); the control — target shapes, gesture times, overlap — is a learned skill (kind b) and may be
+  **fitted to recordings of real singers by constrained search**: anatomical bounds on every fitted value, fitted on some
+  singers / songs and judged on others, declared in `prototype/body.json` with what it was fitted on. A value that ends
+  at its bound is a gap in the physics to report, not a result.
+- **The ear per stage** (user, 2026-11-10): the user listens when a stage closes, on a listening page (blind pairs,
+  answers saved as data), not after every run. Between sessions the scoreboard decides small changes only if a listening
+  session has shown that it follows the ear (rule and result in `research/PLAN.md` §3, `research/listening/`).
+- **Where Speaker's knowledge lives:** `research/PLAN.md` (aim, method, stages), `research/runs/` (one folder per batch;
+  `BASELINE` names the run every other is compared with), `research/listening/` (sessions and the user's answers),
+  `research/DATA.md` (every data set, status, needs), `research/BODY-MAP.md` + `research/map/` (the body),
+  `research/RUNS.md` (runs R1-R43, history), `research/notes/` (history, `INDEX.md` gives each note's status),
+  `prototype/body.json` (the body's declared settings), `tools/vtl/README.md` (reference benches).
 - **Check a change where it can be heard alone** (user-approved method, 2026-11-07): coupled parts are built and judged
   as one subsystem on a bench that holds the other layers fixed and known-good; full-device renders only at the end of
   an iteration.
@@ -94,7 +109,7 @@ Workflow guards that enforce it:
 - Discuss and propose first; build only after an explicit "go".
 - **Approval per stage, not per step** (user rule, 2026-11-02): the user agrees a stage's plan and pass criteria once; Claude then runs the stage's steps without a "go" each, and stops only for listening checks, taste decisions, or a failed criterion that needs a design choice. Within that, settle each step fully (its criteria measured) before the next.
 - Short replies, short bullets.
-- **Regression gate** (2026-11-02): after every model change run the device's gate (Speaker: `devices/speaker/prototype/gate.py`) and fix any failure before asking the user to listen. Comparisons with recordings use the full singer (breath noise, ripple, reflexes), never bare steady simulations.
+- **Regression gate** (2026-11-02): after every model change run the device's gate (Speaker: `devices/speaker/prototype/gate.py`, from 2026-11-10 the gate of the live body; then a fast `bench.py` run) and fix any failure before asking the user to listen. Comparisons with recordings use the full singer (breath noise, ripple, reflexes), never bare steady simulations.
 - Answer the user's questions before doing anything else.
 - Explain in plain words with small examples.
 - The UI comes first: show a mockup and get it approved before any final build.

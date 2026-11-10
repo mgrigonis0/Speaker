@@ -67,14 +67,14 @@ def dist(F, ref):
 # ------------------------------------------------------------------ our renders
 def render_seg(seg, fn, hook=None):
     """v2 sings the phone list seg (times from 0) at F0; hook(art, areas) may change the areas; -> (wav path, seg in file clock)"""
-    import score as SC, singer as S, v2
+    import score as SC, v2
     real = SC.timeline
     SC.timeline = lambda sylls, P0=5.7: HB.timeline_from(seg)
     try:
-        art = SC.build([], S.CPS)
+        art = SC.build([], v2.CPS)
     finally:
         SC.timeline = real
-    cps = S.CPS; nf = len(art['lens'])
+    cps = v2.CPS; nf = len(art['lens'])
     areas = np.array(art['aopen'], float)
     if hook is not None:
         areas = hook(art, areas)
@@ -133,8 +133,8 @@ def shape_hook(seg_file, k, xc, lc, ac, al, tr):
     a, b, _ = seg_file[k]
 
     def hook(art, areas):
-        import singer as S
-        cps = S.CPS; nf, nc = areas.shape
+        import v2
+        cps = v2.CPS; nf, nc = areas.shape
         t = np.arange(nf) / cps
         w = np.clip(np.minimum((t - (a - tr)) / tr, ((b + tr) - t) / tr), 0, 1); w = 0.5 - 0.5 * np.cos(np.pi * w)
         out = areas.copy()

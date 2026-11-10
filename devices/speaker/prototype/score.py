@@ -15,6 +15,7 @@ Tiers:
 Timing (Phase M, renders/control_measurements.json; men): holds per class from NUS-48E; r from the singers' acoustics
 (half-depth 0.118 s, entry 0.153 s, exit 0.104 s); onset consonants end on the note change (row: b release at +0 ms,
 closure middle -20 ms); stop / fricative / nasal transitions 35 ms (published 25-48 ms, cited not read: flagged)."""
+import cfg                                        # body.json -> environment, before any switch is read
 import os, json
 import numpy as np
 import g_tract as GTR, g_vowels as GV, g_cons as GC, story_vt as SV
@@ -50,6 +51,7 @@ _ART = {**{p: 'lips' for p in ('p', 'b', 'm', 'f', 'v', 'w')},
 # (opening), peak speed 23 / 19 cm/s. A minimum-jerk path covers 10-90 % in 0.507 of its time, so the whole gesture is
 # 0.096 / 0.507 = 0.189 s closing, 0.120 / 0.507 = 0.237 s opening (was CV_TRANS 0.035 s both ways, hand-picked).
 # Read speech, not singing (declared). SPEAKER_KIN=0 restores CV_TRANS.
+ONSET = 0.45        # s, the breath's rise at a phrase onset (the old engine's singer.ONSET; v2.lung uses the same)
 KIN_MRI = os.environ.get('SPEAKER_KIN', '1') == '1'
 KIN_CLOSE, KIN_OPEN = 0.096 / 0.507, 0.120 / 0.507
 # R25 (2026-11-08): connected-speech gesture times (MOCHA-TIMIT msak0 EMA, M26 / R24): 10-90 % medians close / open,
@@ -135,9 +137,8 @@ P_ONSET_THR = 3.88        # cmH2O, onset threshold of our folds (gate S2, measur
 
 
 def t_voice(P0=5.7):
-    import singer as S
     r = min(P_ONSET_THR / P0, 1.0)
-    return float(S.ONSET / np.pi * np.arccos(1.0 - 2.0 * r))
+    return float(ONSET / np.pi * np.arccos(1.0 - 2.0 * r))
 
 
 def timeline(sylls, P0=5.7):

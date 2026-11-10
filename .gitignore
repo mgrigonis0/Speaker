@@ -10,3 +10,6 @@ devices/speaker/prototype/refs/
 devices/speaker/renders/hb_*_man.*
 devices/speaker/renders/hb_pair_*
 devices/speaker/renders/hb_trio_*
+# bench working renders (stage 0, 2026-11-10): rebuilt by bench.py; only files a listening note names are added by hand
+devices/speaker/renders/hb_*
+devices/speaker/research/listening/*.answers.json

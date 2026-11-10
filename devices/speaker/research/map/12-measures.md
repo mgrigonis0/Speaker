@@ -104,6 +104,15 @@ Synced through: R42 (2026-11-09) — tools, yardstick and "discoveries about mea
   fricative) still beats a real closure because our closures are silent where the men's labelled stops carry burst + aspiration
   energy: the verdict "a shape passes" is not valid for stops.
 
+- 2026-11-10 stage 0 (`../runs/stage0/note.md`): **one scoreboard** `prototype/bench.py` (fast 8 phrases ~2 min / full 64 + atlas;
+  fit songs 05 / 11, test songs 15 / 20; `runs/<tag>/`), **a gate for the live body** `prototype/gate.py` (the old gate is
+  `archive/gate.py`), **listening sessions on a page** (`tools/listening_page.py`, `tools/listening_read.py`,
+  `../listening/`). The restructured code reproduces the stored R41 table to +0.00 dB on the fast set.
+- 2026-11-10 **a check that had gone blind:** `v2.py tube` / `bw` printed no resonances from R40 to R43 (the test puff needed the
+  rectangular glottis's collision force to get through; R40's log did not re-run them). Lesson 11 again, on our own known-case
+  check: a check that prints nothing must fail loudly — the gate now does. Excitation replaced by a wall step above the shut
+  glottis; tube 477 / 1434 / 2394 / 3359 Hz, bandwidths 36.5 / 37.2 Hz (R37's values).
+
 ## Open questions
 - **The human bench against the ear**: does the bench's ranking of two versions follow the user's? (Pairs to be heard.)
 - A per-consonant "edge" measure at the 1-ms scale that separates real singers from ours (the user's click): `click_probe.py` (R29) does it for the moon (singers 0.2-0.4 /s vs 7 /s); not yet in the scorecard or the gate.

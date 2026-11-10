@@ -2,7 +2,9 @@
 
 One list of every data set and published source the body or its measures rest on. Update in the same commit as any run
 that adds, uses or invalidates data (`RUNS.md`). Data files are not in git; the container is wiped between sessions:
-re-fetch with the tool named. Licences: data marked **non-commercial** give statistics only, never shipped audio or
+re-fetch with the tool named. **For the bench: `tools/setup.sh` (one command: packages, NUS labels, the bench's eight sung
+files first, then every NUS wav, then torch for the recognizer); the atlas's templates of the six men (`renders/atlas/refs.npy`,
+statistics, not audio) are in git.** Licences: data marked **non-commercial** give statistics only, never shipped audio or
 tables; if Speaker is ever sold, ask the authors or replace the source.
 
 ## 1. Data sets (recordings, scans, measurements)

@@ -8,7 +8,7 @@ Usage: python3 line_to_seg.py LINE  -> tools/vtl/<LINE>_own.seg, then vtl_render
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, os.path.join(REPO, 'devices', 'speaker', 'prototype'))
+sys.path.insert(0, os.path.join(REPO, 'devices', 'speaker', 'prototype', 'archive')); sys.path.insert(0, os.path.join(REPO, 'devices', 'speaker', 'prototype'))
 import lyrics as LY, score as SC, singer as S, scorecard as K   # noqa: E402
 
 V = {'IY': 'i:', 'IH': 'I', 'EH': 'E', 'AE': 'E', 'AA': 'a:', 'AH': 'a', 'AO': 'O', 'UH': 'U', 'UW': 'u:', 'ER': '96',

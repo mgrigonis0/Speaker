@@ -1,42 +1,35 @@
-# Speaker prototype — what each file is (2026-11-05)
+# Speaker prototype — what each file is (2026-11-10, stage 0)
 
-Python / numba offline prototype of the singing body. Run everything from this folder. Data paths: `../research/DATA.md`.
-Environment switches (`SPEAKER_*`) are listed with their defaults in `../research/map/parameters.md`.
+Python / numba offline prototype of the singing body. Run everything from this folder. Fresh container: `tools/setup.sh`
+(from the repo root). Method and stages: `../research/PLAN.md`.
 
-## The body (what a render runs)
+## The live path (what a render runs)
+`lyrics → score (the plan) → geometry → v2 (the physics) → sound`
+
 | File | Role |
 |---|---|
-| `phys_tract.py` | acoustic network: tract, subglottal tree, nose + sinuses, piriform, walls, losses, radiation (176.4 kHz) |
-| `phys_glottis.py` | folds (layered cover) inside the network; `simulate_bcm_chunk` = the solver every render uses (contact element, velum membrane, jet source, aspiration) |
-| `posture.py`, `glottis_posture.py` | five-muscle laryngeal posture → fold settings |
-| `mu_pool.py` | motor-unit ripple (jitter / shimmer) |
-| `singer.py` | the singer: breath, pitch and loudness reflexes, feed-forward, chunked render (`sing`) |
-| `score.py` | one gesture score: vowels, consonant overlays, glottal and velum timing → per-chunk articulator state and areas |
-| `g_anatomy.py`, `g_tongue.py`, `g_tract.py`, `g_vowels.py`, `g_vowels_more.py`, `g_cons.py` | geometry: measured walls, tongue, lips → area function; vowel and consonant targets |
-| `lyrics.py`, `shipping.py` | text → syllables; the shipping articulation (geometric) |
-| `articulate.py`, `story_vt.py`, `vt_model.py` | older articulation line (Story 2005 model, MRI vowels): baseline for the gate |
+| `lyrics.py`, `lines.py` | text → syllables; the three test lines |
+| `score.py` | the movement plan: one gesture score (vowels, consonant overlays, glottal and velum timing) → areas per 10 ms frame |
+| `g_anatomy.py`, `g_tongue.py`, `g_tract.py`, `g_vowels.py`, `g_cons.py` | geometry: measured walls, tongue, lips → area function; vowel and consonant targets |
+| `articulate.py`, `story_vt.py`, `vt_model.py`, `phys_tract.py`, `sv_fit.py`, `story*.json` | tables and helpers the plan still imports (Story vowel shapes, timing constants) |
+| `v2.py` | the physics, per sample at 176.4 kHz: tract, nose, sinuses, piriform, trachea, walls, losses, radiation, two-mass folds, jet and aspiration noise |
+| `body.json`, `cfg.py` | the body's declared settings (every value that differs from a code default, with kind / since / why); `cfg` puts them in force. An environment variable overrides one for a single experiment (`bench.py --set NAME=VALUE`) |
 
-## Measures and judges (keep; re-run after model changes)
-`gate.py` (regression gate; also runs `map_check.py`), `map_check.py` (is the body map in step with `RUNS.md`: stamps, `Map:` lines), `judge.py` / `judge_words.py` (pitch, Whisper words), `spectro_compare.py` (ours vs singers),
-`click_count.py`, `m16_edges.py` (edges, spikes), `m14_contact_check.py` (seal, release shape), `m15_release_hf.py`,
-`m15_dbg_render.py` (per-sample record), `m20_tube_release.py` (bench release test), suites `s1_suite_mri.py`,
-`s2_suite.py`, `s3g_soft.py`, `iaif.py`.
+## Measuring
+| File | Role |
+|---|---|
+| `gate.py` | after every change to the body (under a minute): tube, losses, vowel pitch, plan and sound unchanged unless meant (`gate.py record`), records in step |
+| `bench.py` | the scoreboard: `run <tag> [--fast] [--set ...]`, `diff A B`, `baseline`; writes `../research/runs/<tag>/` |
+| `human_bench.py` | v2 sings a man's phrase with his phones, times and pitch; per-phone distance to him and between two men |
+| `atlas.py` | every sound alone and in lines against six men; shape search (`search`) |
+| `phone_ear.py` | recognizer of human speech (wav2vec2, needs torch) |
+| `map_check.py` | are the records in step |
 
-## Reference measurements of real singers / scans (results in `../renders/*.json`)
-`m1_*`, `m2_*`, `m3_row_measure.py`, `m4_consonant_reference.py`, `m5_release_reference.py`, `m8_vot_reference.py`,
-`m11_rtmri_kinematics.py`, `m18_*` (rtMRI edges; valid on sub004 only), `m19_mocha_jaw.py`, `sv_vowel_targets*.py`,
-`vocalset_brightness_vs_level.py`, `g_dvtd*.py`. `m17_*` is invalid (kept as a record).
-`scorecard.py` (PLAN §5 fixed scorecard: words, edges, phones, pitch on three lines; `--rephone`); `m21_velum_hold.py`
-(pressures either side of the velum in holds — NB pressure hides a vent: use M23); `m23_hold_flows.py` (mean flows in
-each stop hold: glottis in, lips + nose out, velum membrane); `m25_nus_vowels.py` (NUS men's vowel formants, running sung
-English); `m26_mocha_open.py` (MOCHA EMA gesture times closing / opening). **Invalid as written:** `m22_closure_flow.py`
-(slow `ulp` state), `m24_blowup.py` (threshold fires on voice onset).
+Listening sessions: `tools/listening_page.py` builds the page, `tools/listening_read.py` reads the answers against the bench.
 
-## One-off diagnostics of finished steps (history; run only to reproduce a note)
-`s1_*`, `s1b_*`, `s2_*`, `s2b_*`, `s2x_*`, `s2y_*`, `s2z_*`, `sa_*`, `sb_*`, `r1b_*`, `probe_consonants.py`, `m6_*`, `m7_*`,
-`m9_*`, `sv_fit.py`, `sv_ring_scan.py`, `g_story_check.py`, `code_literals.py`.
-
-## Legacy engines (2026-10-31, before the physical body; not used by renders)
-`voice_engine*.py`, `tube_engine*.py`, `song*.py`, `backing.py`, `tube_ab*.py`, `tube_tests.py`, `shimmer_ab.py`,
-`listen_step1.py`, `analyze.py`, `audit_tests.py`, `perf_*.py`, `harm_*.py`, `ref_analysis.py` (some S2 diagnostics
-still import `tube_engine` for its LF source).
+## `archive/`
+Everything else, kept runnable for the notes that cite it (run from inside `archive/`; the links `out`, `real`, `refs`
+there and `renders`, `research` here keep the old relative paths working): the old engine (`singer.py`, `phys_glottis.py`,
+posture, motor units), its gate and scorecard, the judges (Whisper, clicks, edges), the reference measurements of singers
+and scans (`m*_`, `sv_*`, `g_dvtd*`), one-off diagnostics of finished steps (`s1_*` … `sb_*`, `r1b_*`, `r32_*`, `v2_probe.py`,
+`v2_fric.py`), and the first engines of 2026-10-31. Its own index: `archive/README.md`.

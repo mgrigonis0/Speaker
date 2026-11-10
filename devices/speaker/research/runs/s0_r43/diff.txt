@@ -1,0 +1,11 @@
+r43 -> s0_r43   111 phones in 8 phrases (common)
+                   n  ours A ours B change    gap A  gap B   heard right A -> B
+ALL              111    11.2   11.2  +0.00     +3.0   +3.0    40% ->  40%
+fit songs         55    11.1   11.1  +0.00     +2.6   +2.6    29% ->  29%
+test songs        56    11.5   11.5  +0.00     +3.4   +3.4    52% ->  52%
+vowel             43    10.1   10.1  +0.00     +1.7   +1.7    14% ->  14%
+stop              17    14.4   14.4  +0.00     +6.0   +6.0    59% ->  59%
+fricative         21    14.7   14.7  +0.00     +7.2   +7.2    57% ->  57%
+nasal             13    10.4   10.4  +0.00     +2.2   +2.2    77% ->  77%
+liquid/glide      17    10.8   10.8  +0.00     +2.2   +2.2    41% ->  41%
+-- sounds that moved by 0.3 dB or more (n >= 3): 0 better, 0 worse

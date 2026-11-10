@@ -1,5 +1,5 @@
 """Read members of a remote zip via HTTP range requests (no full download)."""
-import io, sys, zipfile, urllib.request
+import io, sys, time, zipfile, urllib.request
 class HTTPFile(io.RawIOBase):
     def __init__(self, url):
         self.url = url; self.pos = 0
@@ -18,7 +18,13 @@ class HTTPFile(io.RawIOBase):
         if n == 0 or self.pos >= self.size: return b''
         end = min(self.size, self.pos + n) - 1
         req = urllib.request.Request(self.url, headers={'Range': f'bytes={self.pos}-{end}'})
-        with urllib.request.urlopen(req) as r: data = r.read()
+        for k in range(6):                         # the host answers 500 now and then (2026-11-10): retry with a pause
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r: data = r.read()
+                break
+            except Exception:
+                if k == 5: raise
+                time.sleep(2 * (k + 1))
         self.pos += len(data); return data
 def open_zip(url):
     return zipfile.ZipFile(io.BufferedReader(HTTPFile(url), buffer_size=1 << 20))

@@ -15,6 +15,7 @@ Switches (env, for the cause search of R36 check 3; all on = the design):
   V2_FLOOR  1e-4 cm^2 area floor (VTL's); the old engine used 1e-2
 Usage: python3 v2.py tube | vowel | moon [tag]
 """
+import cfg                                        # body.json -> environment, before any switch is read
 import os, sys, time
 import numpy as np
 import numba as nb
@@ -25,6 +26,7 @@ REN = os.path.join(HERE, '..', 'renders')
 
 RHO = 0.00114; C = 35000.0; MU = 1.86e-4          # cgs (map 06)
 FS = 176400; DT = 1.0 / FS
+CPS = FS / 1760.0                                   # plan frames per second (1760 samples, the old engine's chunk: singer.CPS)
 WALL_M, WALL_R = 3.0, 1375.0; WALL_K = WALL_M * (2 * np.pi * 30.0) ** 2      # Stage A (map 07)
 SG_M = 0.43; SG_R = SG_M * WALL_R / WALL_M; SG_K = SG_M * (2 * np.pi * 30.0) ** 2
 CMH2O = 980.665
@@ -474,10 +476,16 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4):
     N = int(dur * FS)
     Af = np.vstack([areas, areas]).astype(float); Am = np.zeros_like(Af); Lf = np.full(2, L); Lm = np.zeros(2)
     vpf = np.full(2, FLOOR); vpm = np.zeros(2)
-    a0s = np.full(N, -1.0); a0s[:8] = 0.2
-    pls = np.zeros(N); pls[:8] = 1000.0
+    # Excitation (stage 0, 2026-11-10): the glottis stays shut and the first tract cell's wall steps in by 1e-3 cm^3 over
+    # 4 samples (the R39 volume path), i.e. a short flow pulse just above the folds. The earlier puff from the lungs through a
+    # glottis opened for 8 samples only passed because the rectangular collision force threw the folds open; with the
+    # triangular glottis (R40) nothing came through and `tube` / `bw` printed no resonances (found by gate.py).
+    a0s = np.full(N, -1.0)
+    pls = np.zeros(N)
     z = np.zeros(N); qs = np.ones(N)
-    o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, z, np.zeros(n),
+    vex = np.zeros(N); vex[8:12] = -1e-3 * np.arange(1, 5) / 4.0; vex[12:] = -1e-3
+    cex = np.zeros(n); cex[0] = 1.0
+    o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, vex, cex,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
                     False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False)
     return o
@@ -501,10 +509,10 @@ def peaks_bw(o, fmax=4000):
 
 
 def plan(line='moon', P0=5.7):
-    import scorecard as SCD, lyrics as LY, score as SC, singer as S
-    text, notes = SCD.LINES[line]
-    art = SC.build(LY.parse(text, notes), S.CPS)
-    nf = len(art['lens']); cps = S.CPS
+    import lines as LN, lyrics as LY, score as SC
+    text, notes = LN.LINES[line]
+    art = SC.build(LY.parse(text, notes), CPS)
+    nf = len(art['lens']); cps = CPS
     f0 = np.zeros(nf); t = 0.0
     tn = []
     for m, d in art['notes']:

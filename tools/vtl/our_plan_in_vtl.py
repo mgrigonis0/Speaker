@@ -19,7 +19,7 @@ VTL = os.environ.get('VTL_DIR', '/home/claude/ref/vtl')
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PROTO = os.path.join(REPO, 'devices', 'speaker', 'prototype')
 REN = os.path.join(REPO, 'devices', 'speaker', 'renders')
-sys.path.insert(0, PROTO)
+sys.path.insert(0, os.path.join(PROTO, 'archive')); sys.path.insert(0, PROTO)
 import singer as S, lyrics as LY, score as SC, scorecard as K   # noqa: E402
 
 A_MIN = 1e-4          # cm^2, our numerical floor for a closed cell (R5); VTL treats it as closed

@@ -1,4 +1,7 @@
-# Speaker — run log (live, from 2026-11-05)
+# Speaker — run log R1-R43 (2026-11-05 to 2026-11-10; history)
+
+**Closed at R43 (2026-11-10).** From stage 0 on, work is recorded per batch in `runs/<tag>/` (`note.md` by hand,
+`scoreboard.json` / `diff.txt` by `prototype/bench.py`); the method is in `PLAN.md` §3. Nothing is added below.
 
 Rule (`PLAN.md` §3, user 2026-11-05): every render, measurement or test is entered here **before** it runs. Newest last.
 Earlier runs are recorded in their notes (`notes/INDEX.md`).

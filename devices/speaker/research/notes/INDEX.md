@@ -1,7 +1,7 @@
 # Notes archive — index (2026-11-05)
 
 Dated working notes, kept as the record (git holds the history too). **The live documents are `../PLAN.md`,
-`../DATA.md`, `../RUNS.md`, `../BODY-MAP.md` and `../map/`**; read a note here only when a live document points to it.
+`../DATA.md`, `../runs/`, `../listening/`, `../BODY-MAP.md` and `../map/`** (`../RUNS.md`: runs R1-R43, closed 11-10); read a note here only when a live document points to it.
 Status: **ref** = still the reference for its numbers · **hist** = history, superseded by a live document ·
 **invalid** = its results must not be used · **partly** = see the live document for which parts still hold.
 Notes written before 2026-11-05 assume a real-time device; that assumption is withdrawn (user, 2026-11-05: the device
@@ -45,3 +45,5 @@ renders offline).
 | m19-mocha-jaw-2026-11-05.md | jaw from EMA (one man) | ref |
 | m20-tube-release-2026-11-05.md | bench test of the release; where the clicks come from | ref |
 | routine1-2-2026-11-07.md | Routine 1 + 2: plan's consonant timing is the gap (correction in RUNS R24: not a double count, slow VCV gestures); recommend gestural-score timing | ref |
+| review-2026-11-10.md | review of plan, repo, process; the method agreed 11-10 (batches, fitted skill, ear per stage) | ref → `../PLAN.md` |
+| plan-2026-11-05-iterations.md | the plan of 11-05 (iterations, scorecard, two benches §5b) | hist → `../PLAN.md` |

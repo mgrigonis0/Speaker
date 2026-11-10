@@ -13,6 +13,7 @@ below the wall; for velars the whole tongue (body, blade, tip) shifts until the 
 /r/ and /j/: fitted to acoustic targets with the posture prior (as g_vowels): r F2 960-1050, F3 1500-1710 (VocalSet
 "row"); j F2 1575-1817. /w/: /u/ with the lips narrowed to 0.07 cm^2 (the earlier glide relation, Espy-Wilson 1992).
 Output: renders/g_cons.json (r, j fits). Run: python3 g_cons.py fit"""
+import cfg                                        # body.json -> environment, before any switch is read
 import os, sys, json
 import numpy as np
 import g_tract as GTR, g_vowels as GV, g_tongue as GT

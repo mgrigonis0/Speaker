@@ -15,6 +15,7 @@ REN = os.path.join(HERE, '..', 'renders')
 LEAD = 0.40          # s of breath before the phrase's first phone (v2 lung onset 0.45 s, raised cosine; voice from ~0.3 s)
 TAG = os.environ.get('HB_TAG', 'r41')
 PITCH_FIX = os.environ.get('HB_PITCHFIX', '1') == '1'
+EAR = os.environ.get('HB_EAR', '1') == '1'
 PAIRS = {'05': ('JLEE', 'VKOW'), '11': ('JLEE', 'VKOW'), '15': ('JLEE', 'JTAN'), '20': ('JTAN', 'VKOW')}
 
 
@@ -81,15 +82,15 @@ def read_wav(path):
 
 
 def render(name, idx, tag='r41'):
-    import score as SC, singer as S, v2
+    import score as SC, v2
     t0, t1, seg = phrases(name)[idx]
     real = SC.timeline
     SC.timeline = lambda sylls, P0=5.7: timeline_from(seg)
     try:
-        art = SC.build([], S.CPS)
+        art = SC.build([], v2.CPS)
     finally:
         SC.timeline = real
-    cps = S.CPS; nf = len(art['lens'])
+    cps = v2.CPS; nf = len(art['lens'])
     sr, x = read_wav(os.path.join(NUS_WAV, name + '.wav'))
     f_man = pitch_track(x, sr, t0, t1, cps)
     f0 = np.full(nf, f_man[0]); i0 = int(LEAD * cps)
@@ -216,12 +217,16 @@ def compare(fn):
     x2c = np.concatenate([np.zeros(int(max(0.0, LEAD - a2) * sr)), x2[c:int((b2 + 0.25) * sr)]])
     M2, t2 = melspec(x2c, sr); M2 = norm_level(M2, t2, s2)
     pairs = align(s1, s2)
-    import phone_ear as PE
     srm, xm = read_wav(os.path.join(REN, 'hb_%s_p%02d_man.wav' % (name, idx))); sro, xo = read_wav(os.path.join(REN, fn + '.wav'))
-    ear = {}
-    for k_, (xx, ss_, rr) in dict(m1=(xm, s1, srm), o=(xo, s1, sro), m2=(x2c, s2, sr)).items():
-        P, tp = PE.posteriors(xx, rr)
-        ear[k_] = {(round(w['a'], 4)): w for w in PE.score(P, tp, ss_)}
+    ear = {'m1': {}, 'o': {}, 'm2': {}}
+    if EAR:                               # the phone recognizer (needs torch + transformers; HB_EAR=0 or a missing package: distances only)
+        try:
+            import phone_ear as PE
+            for k_, (xx, ss_, rr) in dict(m1=(xm, s1, srm), o=(xo, s1, sro), m2=(x2c, s2, sr)).items():
+                P, tp = PE.posteriors(xx, rr)
+                ear[k_] = {(round(w['a'], 4)): w for w in PE.score(P, tp, ss_)}
+        except ImportError:
+            pass
     rows = []
     for i, j in pairs:
         n = max(NSEG, int(round((s1[i][1] - s1[i][0]) / HOP)))       # one point per 5 ms of the man's phone

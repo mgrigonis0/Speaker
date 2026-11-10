@@ -121,7 +121,36 @@ def check():
             s = stamp_of(os.path.join(MAP_DIR, fn))
             if s is None or s < n:
                 problems.append(f'{label}: Map line names {fn}, but its stamp is R{s} (< R{n})')
+    problems += batch_records()
     return problems, notes
+
+
+def batch_records():
+    """Rule 5 (2026-11-10, PLAN §3): the batches under research/runs/. Every folder holds a scoreboard.json or a note.md;
+    every note.md has its three parts (Question, Prediction, Reading); every scoreboard's tag is named in some note.md
+    (its own or its stage's), except r41 / r43, which were read in from the R41 / R43 tables; BASELINE names a run that exists."""
+    d = os.path.join(RES, 'runs'); out = []
+    if not os.path.isdir(d):
+        return out
+    tags = sorted(t for t in os.listdir(d) if os.path.isdir(os.path.join(d, t)))
+    notes_txt = ''
+    for t in tags:
+        n = os.path.join(d, t, 'note.md')
+        if os.path.exists(n):
+            txt = open(n, encoding='utf-8').read(); notes_txt += txt
+            for part in ('Question', 'Prediction', 'Reading'):
+                if ('**%s' % part) not in txt:
+                    out.append(f'runs/{t}/note.md: no "{part}" part')
+        elif not os.path.exists(os.path.join(d, t, 'scoreboard.json')):
+            out.append(f'runs/{t}: neither note.md nor scoreboard.json')
+    for t in tags:
+        if os.path.exists(os.path.join(d, t, 'scoreboard.json')) and t not in ('r41', 'r43') \
+                and not os.path.exists(os.path.join(d, t, 'note.md')) and ('runs/%s' % t) not in notes_txt:
+            out.append(f'runs/{t}: a scoreboard with no note (own note.md, or named as `runs/{t}` in its stage\'s note)')
+    b = os.path.join(d, 'BASELINE')
+    if os.path.exists(b) and open(b).read().strip() not in tags:
+        out.append('runs/BASELINE names a run that does not exist')
+    return out
 
 
 def gate_rows():
@@ -138,7 +167,7 @@ def main():
         print('PROBLEM:', p)
     rr = runs()
     newest = max((r[0] for r in rr if r[3]), default=0)
-    print(f'map_check: newest closed run R{newest}; {len(problems)} problem(s)')
+    print(f'map_check: runs R1-R{newest} and the batches under research/runs; {len(problems)} problem(s)')
     return 1 if problems else 0
 
 

@@ -43,6 +43,7 @@ listening note goes here, dated, with the render, the verdict in the user's word
 | 2026-11-10 12:59 | `atlas_w_s_now_vs_shape` (R42: a-w-a now / best simple shape, a-s-a now / best shape) | "second asa sounded more like asa, first awa sounded a bit more like agua, the second more like awa (but still not quite)" (11-09 23:19: "Asa sounds correct") | the atlas's "a better shape passes" verdict agrees with the ear for w and s; our w is heard as a closure (agua); → R43 plan shapes (w lips, velar contact) |
 
 ## Pending
+- **Listening session 1** (2026-11-10, page "Speaker listening session 1"; spec `../listening/calib1.json`, key `calib1.key.json`): 16 phrases rated man vs ours (does the bench distance follow the ear?) and 9 blind pairs R41 / R43 (the w and velar shapes). Read with `tools/listening_read.py`; from now on sessions are recorded in `../listening/<id>.result.json` and summarised here in one row.
 - `r32_vpms_moon` vs `sc_i2end_moon`: heard 17:51 (i2end massive clicks, fewer cuts; vpms more cuts). Open: are vpms's clicks fewer / softer?
 - Iteration-end render i2end (R28, `sc_i2end_*`): moon heard (12:10, artifacts); row and sells not commented on yet.
 - `sc_i2vpc_moon` (R30: 0.10 s swing centred on the old midpoint, `SPEAKER_VPT=0.10 SPEAKER_VPC=1`) — heard 12:49: a click on every consonant (nasality not commented on yet) (`sc_i2vpt_moon` heard 12:30: fewer clicks, very nasal.)

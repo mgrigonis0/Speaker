@@ -1,0 +1,119 @@
+{
+ "id": "calib1",
+ "seed": 20261110,
+ "title": "Speaker listening session 1",
+ "intro": "Two short parts, about 15 minutes. Part 1 checks whether the bench number follows your ear. Part 2 decides the w and velar change (R43). Headphones help. There are no right answers.",
+ "rate": [
+  {
+   "fn": "hb_VKOW_sing_20_p00",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_VKOW_sing_20_p03",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JTAN_sing_20_p00",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p04",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JLEE_sing_11_p00",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p00",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JLEE_sing_15_p07",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_VKOW_sing_05_p02",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JLEE_sing_11_p04",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JTAN_sing_20_p06",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JTAN_sing_20_p01",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JLEE_sing_15_p00",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JLEE_sing_11_p03",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_JLEE_sing_05_p04",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_VKOW_sing_20_p01",
+   "tag": "r43"
+  },
+  {
+   "fn": "hb_VKOW_sing_11_p06",
+   "tag": "r43"
+  }
+ ],
+ "pairs": [
+  {
+   "fn": "hb_JLEE_sing_05_p02",
+   "a": "r41",
+   "b": "r43"
+  },
+  {
+   "fn": "hb_JLEE_sing_05_p01",
+   "a": "r41",
+   "b": "r43"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p06",
+   "a": "r41",
+   "b": "r43"
+  },
+  {
+   "fn": "hb_JLEE_sing_15_p02",
+   "a": "r41",
+   "b": "r43"
+  },
+  {
+   "fn": "hb_VKOW_sing_05_p01",
+   "a": "r41",
+   "b": "r43"
+  },
+  {
+   "fn": "hb_JTAN_sing_20_p07",
+   "a": "r41",
+   "b": "r43"
+  },
+  {
+   "fn": "hb_VKOW_sing_20_p07",
+   "a": "r41",
+   "b": "r43"
+  },
+  {
+   "fn": "hb_JLEE_sing_05_p07",
+   "a": "r41",
+   "b": "r43"
+  },
+  {
+   "fn": "hb_VKOW_sing_11_p06",
+   "a": "r41",
+   "b": "r43"
+  }
+ ]
+}
