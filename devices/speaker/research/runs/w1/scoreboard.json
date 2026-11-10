@@ -1,0 +1,537 @@
+{
+ "tag": "w1",
+ "kind": "full",
+ "date": "2026-11-11 01:45",
+ "commit": "092c7dd",
+ "phrases": [
+  "hb_PMAR_sing_05_p00",
+  "hb_PMAR_sing_05_p01",
+  "hb_PMAR_sing_05_p02",
+  "hb_PMAR_sing_05_p03",
+  "hb_PMAR_sing_05_p04",
+  "hb_PMAR_sing_05_p05",
+  "hb_PMAR_sing_05_p06",
+  "hb_PMAR_sing_05_p07",
+  "hb_MPOL_sing_05_p00",
+  "hb_MPOL_sing_05_p01",
+  "hb_MPOL_sing_05_p02",
+  "hb_MPOL_sing_05_p03",
+  "hb_MPOL_sing_05_p04",
+  "hb_MPOL_sing_05_p05",
+  "hb_MPOL_sing_05_p06",
+  "hb_MPOL_sing_05_p07",
+  "hb_PMAR_sing_11_p00",
+  "hb_PMAR_sing_11_p01",
+  "hb_PMAR_sing_11_p02",
+  "hb_PMAR_sing_11_p03",
+  "hb_PMAR_sing_11_p04",
+  "hb_PMAR_sing_11_p05",
+  "hb_PMAR_sing_11_p06",
+  "hb_PMAR_sing_11_p07",
+  "hb_MPOL_sing_11_p00",
+  "hb_MPOL_sing_11_p01",
+  "hb_MPOL_sing_11_p02",
+  "hb_MPOL_sing_11_p03",
+  "hb_MPOL_sing_11_p04",
+  "hb_MPOL_sing_11_p05",
+  "hb_MPOL_sing_11_p06",
+  "hb_MPOL_sing_11_p07",
+  "hb_PMAR_sing_15_p00",
+  "hb_PMAR_sing_15_p01",
+  "hb_PMAR_sing_15_p02",
+  "hb_PMAR_sing_15_p03",
+  "hb_PMAR_sing_15_p04",
+  "hb_PMAR_sing_15_p05",
+  "hb_PMAR_sing_15_p06",
+  "hb_PMAR_sing_15_p07",
+  "hb_NJAT_sing_15_p00",
+  "hb_NJAT_sing_15_p01",
+  "hb_NJAT_sing_15_p02",
+  "hb_NJAT_sing_15_p03",
+  "hb_NJAT_sing_15_p04",
+  "hb_NJAT_sing_15_p05",
+  "hb_NJAT_sing_15_p06",
+  "hb_NJAT_sing_15_p07",
+  "hb_NJAT_sing_20_p00",
+  "hb_NJAT_sing_20_p01",
+  "hb_NJAT_sing_20_p02",
+  "hb_NJAT_sing_20_p03",
+  "hb_NJAT_sing_20_p04",
+  "hb_NJAT_sing_20_p05",
+  "hb_NJAT_sing_20_p06",
+  "hb_NJAT_sing_20_p07",
+  "hb_MPOL_sing_20_p00",
+  "hb_MPOL_sing_20_p01",
+  "hb_MPOL_sing_20_p02",
+  "hb_MPOL_sing_20_p03",
+  "hb_MPOL_sing_20_p04",
+  "hb_MPOL_sing_20_p05",
+  "hb_MPOL_sing_20_p06",
+  "hb_MPOL_sing_20_p07"
+ ],
+ "settings": {
+  "V2_ASP": {
+   "value": "9",
+   "source": "body.json"
+  },
+  "V2_BODY": {
+   "value": "female",
+   "source": "run"
+  },
+  "V2_DISP": {
+   "value": "0",
+   "source": "body.json"
+  },
+  "V2_F0Q1": {
+   "value": "173",
+   "source": "body.json"
+  }
+ },
+ "bench": {
+  "all": {
+   "n": 702,
+   "ours": 12.6,
+   "man": 9.58,
+   "gap": 3.02,
+   "peak_ours": 19.97,
+   "peak_man": 12.69,
+   "heard_ours": null,
+   "heard_man": null
+  },
+  "fit_songs": {
+   "n": 379,
+   "ours": 12.39,
+   "man": 9.81,
+   "gap": 2.58,
+   "peak_ours": 20.32,
+   "peak_man": 12.76,
+   "heard_ours": null,
+   "heard_man": null
+  },
+  "test_songs": {
+   "n": 323,
+   "ours": 12.91,
+   "man": 9.13,
+   "gap": 3.79,
+   "peak_ours": 19.86,
+   "peak_man": 12.63,
+   "heard_ours": null,
+   "heard_man": null
+  },
+  "classes": {
+   "vowel": {
+    "n": 271,
+    "ours": 12.57,
+    "man": 10.63,
+    "gap": 1.95,
+    "peak_ours": 21.62,
+    "peak_man": 13.08,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "stop": {
+    "n": 89,
+    "ours": 10.72,
+    "man": 8.91,
+    "gap": 1.8,
+    "peak_ours": 21.82,
+    "peak_man": 18.29,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "fricative": {
+    "n": 120,
+    "ours": 13.81,
+    "man": 7.01,
+    "gap": 6.8,
+    "peak_ours": 20.34,
+    "peak_man": 10.23,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "nasal": {
+    "n": 118,
+    "ours": 11.06,
+    "man": 9.43,
+    "gap": 1.63,
+    "peak_ours": 14.41,
+    "peak_man": 12.05,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "liquid/glide": {
+    "n": 104,
+    "ours": 13.89,
+    "man": 9.71,
+    "gap": 4.18,
+    "peak_ours": 20.71,
+    "peak_man": 12.33,
+    "heard_ours": null,
+    "heard_man": null
+   }
+  },
+  "phones": {
+   "aa": {
+    "n": 1,
+    "ours": 12.84,
+    "man": 11.54,
+    "gap": 1.31,
+    "peak_ours": 26.69,
+    "peak_man": 14.46,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "ae": {
+    "n": 4,
+    "ours": 15.72,
+    "man": 9.55,
+    "gap": 6.17,
+    "peak_ours": 22.88,
+    "peak_man": 12.69,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "ah": {
+    "n": 48,
+    "ours": 14.4,
+    "man": 10.88,
+    "gap": 3.51,
+    "peak_ours": 24.71,
+    "peak_man": 12.75,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "ao": {
+    "n": 8,
+    "ours": 15.82,
+    "man": 10.9,
+    "gap": 4.91,
+    "peak_ours": 24.53,
+    "peak_man": 13.03,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "aw": {
+    "n": 5,
+    "ours": 11.15,
+    "man": 11.06,
+    "gap": 0.08,
+    "peak_ours": 24.88,
+    "peak_man": 13.39,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "ay": {
+    "n": 33,
+    "ours": 12.17,
+    "man": 11.6,
+    "gap": 0.57,
+    "peak_ours": 22.23,
+    "peak_man": 14.35,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "b": {
+    "n": 8,
+    "ours": 10.49,
+    "man": 7.08,
+    "gap": 3.41,
+    "peak_ours": 17.14,
+    "peak_man": 15.44,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "ch": {
+    "n": 3,
+    "ours": 22.5,
+    "man": 7.94,
+    "gap": 14.56,
+    "peak_ours": 29.2,
+    "peak_man": 12.96,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "d": {
+    "n": 10,
+    "ours": 10.69,
+    "man": 13.38,
+    "gap": -2.69,
+    "peak_ours": 20.28,
+    "peak_man": 19.89,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "dh": {
+    "n": 2,
+    "ours": 10.14,
+    "man": 14.01,
+    "gap": -3.88,
+    "peak_ours": 13.9,
+    "peak_man": 18.61,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "eh": {
+    "n": 36,
+    "ours": 11.08,
+    "man": 10.32,
+    "gap": 0.77,
+    "peak_ours": 17.68,
+    "peak_man": 12.7,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "er": {
+    "n": 16,
+    "ours": 11.72,
+    "man": 9.23,
+    "gap": 2.49,
+    "peak_ours": 16.68,
+    "peak_man": 11.05,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "ey": {
+    "n": 31,
+    "ours": 11.22,
+    "man": 10.47,
+    "gap": 0.74,
+    "peak_ours": 22.3,
+    "peak_man": 13.36,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "f": {
+    "n": 12,
+    "ours": 12.31,
+    "man": 7.2,
+    "gap": 5.11,
+    "peak_ours": 18.92,
+    "peak_man": 12.32,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "g": {
+    "n": 4,
+    "ours": 10.83,
+    "man": 7.09,
+    "gap": 3.74,
+    "peak_ours": 24.24,
+    "peak_man": 13.15,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "hh": {
+    "n": 17,
+    "ours": 18.04,
+    "man": 8.58,
+    "gap": 9.46,
+    "peak_ours": 25.5,
+    "peak_man": 10.77,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "ih": {
+    "n": 26,
+    "ours": 12.91,
+    "man": 10.92,
+    "gap": 1.99,
+    "peak_ours": 19.45,
+    "peak_man": 13.13,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "iy": {
+    "n": 27,
+    "ours": 21.82,
+    "man": 10.45,
+    "gap": 11.37,
+    "peak_ours": 26.8,
+    "peak_man": 12.92,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "jh": {
+    "n": 2,
+    "ours": 17.98,
+    "man": 5.97,
+    "gap": 12.01,
+    "peak_ours": 25.52,
+    "peak_man": 8.54,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "k": {
+    "n": 24,
+    "ours": 10.15,
+    "man": 8.2,
+    "gap": 1.95,
+    "peak_ours": 23.54,
+    "peak_man": 18.91,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "l": {
+    "n": 30,
+    "ours": 16.68,
+    "man": 9.57,
+    "gap": 7.1,
+    "peak_ours": 21.21,
+    "peak_man": 12.46,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "m": {
+    "n": 27,
+    "ours": 10.57,
+    "man": 10.58,
+    "gap": -0.01,
+    "peak_ours": 14.82,
+    "peak_man": 12.55,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "n": {
+    "n": 84,
+    "ours": 11.06,
+    "man": 9.31,
+    "gap": 1.75,
+    "peak_ours": 14.23,
+    "peak_man": 11.79,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "ng": {
+    "n": 7,
+    "ours": 14.17,
+    "man": 8.73,
+    "gap": 5.44,
+    "peak_ours": 18.55,
+    "peak_man": 11.29,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "ow": {
+    "n": 13,
+    "ours": 11.3,
+    "man": 11.69,
+    "gap": -0.39,
+    "peak_ours": 17.71,
+    "peak_man": 15.09,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "oy": {
+    "n": 2,
+    "ours": 14.1,
+    "man": 12.61,
+    "gap": 1.49,
+    "peak_ours": 24.01,
+    "peak_man": 18.07,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "p": {
+    "n": 12,
+    "ours": 8.39,
+    "man": 7.67,
+    "gap": 0.72,
+    "peak_ours": 21.27,
+    "peak_man": 15.68,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "r": {
+    "n": 25,
+    "ours": 11.54,
+    "man": 9.7,
+    "gap": 1.84,
+    "peak_ours": 15.59,
+    "peak_man": 12.56,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "s": {
+    "n": 64,
+    "ours": 14.16,
+    "man": 6.3,
+    "gap": 7.85,
+    "peak_ours": 20.56,
+    "peak_man": 9.96,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "sh": {
+    "n": 15,
+    "ours": 13.44,
+    "man": 6.52,
+    "gap": 6.92,
+    "peak_ours": 19.47,
+    "peak_man": 10.79,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "t": {
+    "n": 26,
+    "ours": 13.39,
+    "man": 11.35,
+    "gap": 2.04,
+    "peak_ours": 21.41,
+    "peak_man": 19.62,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "uw": {
+    "n": 21,
+    "ours": 10.18,
+    "man": 9.99,
+    "gap": 0.18,
+    "peak_ours": 14.36,
+    "peak_man": 12.79,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "v": {
+    "n": 8,
+    "ours": 10.77,
+    "man": 7.63,
+    "gap": 3.14,
+    "peak_ours": 14.56,
+    "peak_man": 11.09,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "w": {
+    "n": 30,
+    "ours": 17.07,
+    "man": 10.12,
+    "gap": 6.96,
+    "peak_ours": 26.75,
+    "peak_man": 12.66,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "y": {
+    "n": 19,
+    "ours": 13.11,
+    "man": 9.38,
+    "gap": 3.73,
+    "peak_ours": 18.27,
+    "peak_man": 11.35,
+    "heard_ours": null,
+    "heard_man": null
+   },
+   "z": {
+    "n": 2,
+    "ours": 15.42,
+    "man": 6.42,
+    "gap": 9.0,
+    "peak_ours": 19.05,
+    "peak_man": 9.27,
+    "heard_ours": null,
+    "heard_man": null
+   }
+  }
+ },
+ "atlas": null
+}

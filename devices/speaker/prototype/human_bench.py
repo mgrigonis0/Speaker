@@ -17,6 +17,14 @@ TAG = os.environ.get('HB_TAG', 'r41')
 PITCH_FIX = os.environ.get('HB_PITCHFIX', '1') == '1'
 EAR = os.environ.get('HB_EAR', '1') == '1'
 PAIRS = {'05': ('JLEE', 'VKOW'), '11': ('JLEE', 'VKOW'), '15': ('JLEE', 'JTAN'), '20': ('JTAN', 'VKOW')}
+# plan step 1b (2026-11-11): the NUS women on the same four songs, two per song (the woman-to-woman reference). A woman's
+# phrase is compared with the other woman of her song; her pitch is tracked up to 800 Hz (the men's 400 would cut her notes)
+WOMEN = {'ADIZ', 'MCUR', 'MPOL', 'MPUR', 'NJAT', 'PMAR'}
+PAIRS_W = {'05': ('PMAR', 'MPOL'), '11': ('PMAR', 'MPOL'), '15': ('PMAR', 'NJAT'), '20': ('NJAT', 'MPOL')}
+
+
+def f0_hi(name):
+    return 800 if name.split('_')[0] in WOMEN else 400
 
 
 def labels(name):
@@ -101,7 +109,7 @@ def render(name, idx, tag='r41'):
         SC.timeline = real
     cps = v2.CPS; nf = len(art['lens'])
     sr, x = read_wav(os.path.join(NUS_WAV, name + '.wav'))
-    f_man = pitch_track(x, sr, t0, t1, cps)
+    f_man = pitch_track(x, sr, t0, t1, cps, hi=f0_hi(name))
     f0 = np.full(nf, f_man[0]); i0 = int(LEAD * cps)
     n = min(len(f_man), nf - i0); f0[i0:i0 + n] = f_man[:n]; f0[i0 + n:] = f_man[n - 1]
     areas = np.asarray(art['aopen'], float)
@@ -115,7 +123,7 @@ def render(name, idx, tag='r41'):
     # Declared, so that the comparison is about the sound and not a semitone of detuning.
     if PITCH_FIX:
         import parselmouth
-        p = parselmouth.Sound(np.asarray(y, float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=400)
+        p = parselmouth.Sound(np.asarray(y, float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=f0_hi(name))
         fo = np.interp(np.arange(nf) / cps, p.xs(), p.selected_array['frequency'])
         r = np.where((fo > 0) & (np.arange(nf) >= i0) & (np.arange(nf) < i0 + n), f0 / np.maximum(fo, 1), np.nan)
         ok = ~np.isnan(r)
@@ -218,7 +226,7 @@ def dist_pairs(MA, tA, sA, MB, tB, sB, pairs):
 
 def other_man(name):
     singer, _, song = name.split('_')
-    a, b = PAIRS[song]
+    a, b = (PAIRS_W if singer in WOMEN else PAIRS)[song]
     return '%s_sing_%s' % (b if singer == a else a, song)
 
 

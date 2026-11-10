@@ -203,9 +203,21 @@ def _mj(t, t0, t1):
     return SV.minjerk((t - t0) / max(t1 - t0, 1e-9))
 
 
+_BODYKW = {}
+def body_kw():
+    """plan step 1b (2026-11-11): V2_BODY=female scales the walls by Vorperian et al. 2011's female / male ratios about
+    the glottis end of the posterior wall, with the female lip thickness and the epilarynx length scaled by the vertical
+    ratio — exactly as g_vowels validates them on VocalSet women (g_vowels.FEM; no new number). Male: no keywords."""
+    if not _BODYKW and os.environ.get('V2_BODY', 'male') == 'female':
+        T = targets(); O = GTR.outer_wall(T['A'])
+        _BODYKW.update(scale=dict(x=GV.FEM['x'], y=GV.FEM['y'], about=(O[-1, 0], O[-1, 1])), lip_th=GV.FEM['lip_th'],
+                       epi=(GTR.EPI[0] * GV.FEM['y'], GTR.EPI[1]))
+    return _BODYKW
+
+
 def frame_areas(x, n):
     T = targets()
-    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=True)
+    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=True, **body_kw())
     s = np.r_[0, np.cumsum(seg)]; L = s[-1]; c = 0.5 * (s[:-1] + s[1:])
     if HARM_AREA:
         # 2026-11-04 (click root cause): the min-preserving point sampling below is a DISCRETE switch: as the tube length shifts by
@@ -231,7 +243,7 @@ def frame_open(x, n):
     contact is 0 (no flow can pass a touching wall), and the value grows continuously from 0 as the walls part. The network
     keeps frame_areas (floored) for the cell VOLUMES; the boundary flows use this. No new number."""
     T = targets()
-    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=True, floor=0.0)
+    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=True, floor=0.0, **body_kw())
     s = np.r_[0, np.cumsum(seg)]; L = s[-1]
     # contact segments: an infinite series inertance; any cell containing (part of) one is closed
     shut = a <= 0.0

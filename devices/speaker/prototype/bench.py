@@ -22,6 +22,12 @@ FILES = ['JLEE_sing_05', 'VKOW_sing_05', 'JLEE_sing_11', 'VKOW_sing_11', 'JLEE_s
 FULL = [(f, i) for f in FILES for i in range(8)]
 FAST = [('JLEE_sing_05', 1), ('VKOW_sing_05', 3), ('JLEE_sing_11', 7), ('VKOW_sing_11', 3),
         ('JTAN_sing_15', 6), ('JLEE_sing_15', 3), ('JTAN_sing_20', 5), ('VKOW_sing_20', 7)]
+# plan step 1b: the same songs and phrase numbers sung by the NUS women (JLEE -> PMAR, VKOW -> MPOL, JTAN -> NJAT, and
+# MPOL for VKOW on song 20); `run --women` renders them with V2_BODY=female (a woman's body by anatomy, no refit)
+FILES_W = ['PMAR_sing_05', 'MPOL_sing_05', 'PMAR_sing_11', 'MPOL_sing_11', 'PMAR_sing_15', 'NJAT_sing_15', 'NJAT_sing_20', 'MPOL_sing_20']
+FULL_W = [(f, i) for f in FILES_W for i in range(8)]
+FAST_W = [('PMAR_sing_05', 1), ('MPOL_sing_05', 3), ('PMAR_sing_11', 7), ('MPOL_sing_11', 3),
+          ('NJAT_sing_15', 6), ('PMAR_sing_15', 3), ('NJAT_sing_20', 5), ('MPOL_sing_20', 7)]
 FIT_SONGS, TEST_SONGS = ('05', '11'), ('15', '20')      # anything fitted uses the first two songs; the other two judge it
 CLASSES = ('vowel', 'stop', 'fricative', 'nasal', 'liquid/glide')
 
@@ -167,19 +173,20 @@ if __name__ == '__main__':
         tag = sys.argv[2]; args = sys.argv[3:]
         fast = '--fast' in args; force = '--force' in args
         jobs = int(args[args.index('--jobs') + 1]) if '--jobs' in args else 2
-        env = dict(os.environ)
+        env = dict(os.environ); women = '--women' in args
+        if women: env['V2_BODY'] = 'female'
         for i, a in enumerate(args):
             if a == '--set': k, v = args[i + 1].split('=', 1); env[k] = v
         sets = {k: dict(value=v, source='body.json' if str(cfg.BODY.get(k, {}).get('value')) == v else 'run')
                 for k, v in sorted(env.items()) if k.startswith(('SPEAKER_', 'V2_', 'HB_PITCHFIX'))}
-        phrases = FAST if fast else FULL
+        phrases = (FAST_W if fast else FULL_W) if women else (FAST if fast else FULL)
         t0 = time.time(); n = render_all(tag, phrases, env, jobs, force)
         print('rendered %d phrases in %.0f s' % (n, time.time() - t0), flush=True)
         rows = table(tag, phrases)
-        atl = atlas_board(tag, env) if ('--atlas' in args or (not fast and '--no-atlas' not in args)) else None
+        atl = atlas_board(tag, env) if not women and ('--atlas' in args or (not fast and '--no-atlas' not in args)) else None
         write(tag, rows, scoreboard(rows), atl, sets, phrases, 'fast' if fast else 'full')
         b = baseline()
-        if b and b != tag:
+        if b and b != tag and not women:
             txt = diff(b, tag); open(os.path.join(RUNS, tag, 'diff.txt'), 'w').write(txt + '\n'); print(txt)
         print('total %.0f s -> research/runs/%s/' % (time.time() - t0, tag))
     elif cmd == 'measure':        # measure <render tag> <record tag>: the scoreboard of existing renders, measured again

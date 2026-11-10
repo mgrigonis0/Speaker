@@ -53,6 +53,11 @@ Synced through: R40 (2026-11-09) — checked R1-R27: the folds, posture and abdu
 - 2026-11-09 R36-R40 (engine v2): IF72 two-mass (rectangular glottis) made the voiced sound ~15 dB too bright at 4-12 kHz; with a
   **triangular glottis** (rest gap 0 at the front, g0 at the back, so closure travels along the fold) −26.6 → −38.9 dB re loud level
   (VocalSet men −36.2) and pitch −7...+14 cents with one Q calibration (no reflexes). Same lesson as S2b-2 on the old engine.
+- 2026-11-11 (plan step 1b, `runs/w1`): **a woman's body by anatomy alone** (`V2_BODY=female`: fold length × 1/1.6,
+  Titze 1989; mass, stiffness, rest gap with length; tract Vorperian 2011; airways × 0.87). Glottal flow swing 209 vs 289
+  cm³/s; F0 at Q = 1 167.7 vs 160.9 Hz. On the NUS women's notes she sings **flat, more so the higher the note**
+  (−36 cents below 250 Hz → −178 above 400 Hz; 83 % of vowels > 50 cents off): the linear Q → F0 map breaks at Q ≈ 2-3.
+  Evidence for step 3 (fold decision) and P3.
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).

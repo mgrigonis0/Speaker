@@ -44,6 +44,16 @@ ASPG = float(os.environ.get('V2_ASP', '1.0'))      # aspiration level re Story's
 
 # IF72 two-mass constants (Ishizaka & Flanagan 1972), cgs
 M1, M2 = 0.125, 0.025; K1, K2, KC = 80000.0, 8000.0, 25000.0; D1, D2 = 0.25, 0.05; LG = 1.4
+# plan step 1b (2026-11-11): the body's size. V2_BODY=female scales by anatomy alone (no refit):
+#   folds: membranous length x 1/1.6 (Titze 1989: male / female factor ~1.6; map 04: 17-21 mm men, 11-15 mm women) —
+#     published; masses, stiffnesses and the rest gap area scale with the length (the same tissue per cm), thickness
+#     D1 / D2 unchanged — hand-picked (no female fold mass / thickness data read yet).
+#   airways below and beside the tract (trachea, piriform fossae, nose, sinuses): x 0.87 in length and diameter — the old
+#     engine's female subglottal factor, validated on Lulich 2012's female Sg1-3 (phys_tract.subglottal); applied to the
+#     nose and sinuses too — hand-picked (isometry; no female nasal data read).
+#   tract: score / g_tract with Vorperian 2011's ratios (g_vowels.FEM, validated on VocalSet women).
+BODY = os.environ.get('V2_BODY', 'male')
+FOLD_L, AIR_K = (1.0 / 1.6, 0.87) if BODY == 'female' else (1.0, 1.0)
 ETA_K, ETA_H = 100.0, 500.0; Z1O, Z2O, Z1C, Z2C = 0.1, 0.6, 1.1, 1.9
 A_ADD, A_ABD = 0.05, 0.40        # rest glottal area adducted / fully abducted (cm^2; declared, IF72 normal 0.05)
 H_ADD = 0.35                     # the plan's addu at full abduction (score.H_ADD)
@@ -91,23 +101,24 @@ def build(ncell, A0, L0, vp_frac=0.55, piri=True):
     net = Net()
     t = net.cells(A0, L0 / ncell)                              # tract, glottis -> lips
     net.chain(t, E_TRACT, 1)
-    tr = net.cells(np.full(45, 2.5), 18.0 / 45, sg=True)        # trachea (uniform, declared)
+    tr = net.cells(np.full(45, 2.5 * AIR_K ** 2), 18.0 * AIR_K / 45, sg=True)        # trachea (uniform, declared)
     net.chain(tr, E_STATIC, 0)
     net.edge(E_SRC, -1, tr[0])                                  # lungs -> trachea
     g = net.edge(E_GLOT, tr[-1], t[0])
     for l_, a_ in (((1.75, 0.74), (1.75, 0.74)) if piri else ()):   # piriform fossae (Dang & Honda; map 05)
-        p = net.cells(np.full(4, a_), l_ / 4)
+        p = net.cells(np.full(4, a_ * AIR_K ** 2), l_ * AIR_K / 4)
         net.chain(p, E_STATIC, 0)
         net.edge(E_STATIC, t[min(ncell - 1, int(round(2.0 / (L0 / ncell))))], p[0], 0.0, 0.0, 0)
     prof = np.array([2.5, 2.8, 2.4, 1.8, 1.6, 1.8, 2.2, 2.4, 2.0, 1.6, 1.4])
-    na, ndx = resample(prof, 11.0)
-    xp = np.linspace(0, 1, len(na)); per = 6.0 + 9.0 * np.sin(np.pi * np.clip((xp - 0.1) / 0.75, 0, 1))
+    na, ndx = resample(prof, 11.0 * AIR_K); na = na * AIR_K ** 2
+    xp = np.linspace(0, 1, len(na)); per = (6.0 + 9.0 * np.sin(np.pi * np.clip((xp - 0.1) / 0.75, 0, 1))) * AIR_K
     nz = net.cells(na, ndx, per=per)                            # nose (map 10)
     net.chain(nz, E_STATIC, 1)
     vel = t[int(vp_frac * (ncell - 1))]
     port = net.edge(E_PORT, vel, nz[0], 0.5, 0.0, 0)
     for name, pos, a_n, l_n, f, ns in (('max', 0.55, 0.05, 0.5, 450.0, 2), ('fro', 0.75, 0.04, 1.0, 1000.0, 2),
                                          ('sph', 0.25, 0.06, 0.4, 1500.0, 1)):
+        a_n, l_n, f = a_n * AIR_K ** 2, l_n * AIR_K, f / AIR_K       # isometric: a Helmholtz resonance goes as 1 / size
         V = a_n / l_n * (C / (2 * np.pi * f)) ** 2
         for k in range(ns):
             cv = net.cells([V], 1.0, wall=False)
@@ -157,7 +168,7 @@ def pchip_slopes(Y):
 
 
 @nb.njit(cache=True)
-def tri_area(x, a0):
+def tri_area(x, a0, LG):
     """R40: glottal area of one mass of a triangular glottis (Titze 1984 / Birkholz 2011): rest half-gap 0 at the
     anterior commissure growing to g0 at the back (a0 = LG g0); x = the mass's displacement (both folds symmetric).
     A negative a0 (abducted? no: a0 < 0 = pressed) falls back to the rectangular form."""
@@ -172,7 +183,7 @@ def tri_area(x, a0):
 
 
 @nb.njit(cache=True)
-def contact(x, a0, k):
+def contact(x, a0, k, LG):
     """collision force of one mass (IF72: 3 k with the hardening term) on the closed part of the fold only"""
     g0 = a0 / LG if a0 > 0 else 0.0
     if x >= 0 or (g0 > 0 and x >= 0) :
@@ -206,7 +217,8 @@ def blcorr(hs, j, u, k, Rv, L, fb):
 
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, vexp, cexp,
-        cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad):
+        cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
+        LG, fsz):
     nc = len(cA); ne = len(E)
     A = cA.copy(); l = cl.copy(); V = A * l
     mu = np.zeros(nc); p = np.zeros(nc); wy = np.zeros(nc); wv = np.zeros(nc); uw = np.zeros(nc)
@@ -247,7 +259,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             vp = floor
         a0 = a0s[n]; Q = qs[n]
         # ---- folds geometry (R40 triangular glottis: rest half-gap 0 at the front, g0 at the back) ----
-        A1 = tri_area(x1, a0); A2 = tri_area(x2, a0)
+        A1 = tri_area(x1, a0, LG); A2 = tri_area(x2, a0, LG)
         Amin = min(A1, A2)
         # ---- jet noise source: narrowest tract cell beyond the larynx ----
         kmin = 4; amin = A[4]
@@ -400,12 +412,12 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         else:
             P1 = Ps; P2 = Ps
         F1 = P1 * LG * D1; F2 = P2 * LG * D2
-        m1 = M1 / Q; m2 = M2 / Q; k1 = K1 * Q; k2 = K2 * Q; kc = KC * Q
+        m1 = fsz * M1 / Q; m2 = fsz * M2 / Q; k1 = fsz * K1 * Q; k2 = fsz * K2 * Q; kc = fsz * KC * Q
         z1 = Z1C if A1 <= 0 else Z1O; z2 = Z2C if A2 <= 0 else Z2O
         r1 = 2 * z1 * np.sqrt(m1 * k1); r2 = 2 * z2 * np.sqrt(m2 * k2)
         f1 = F1 - r1 * v1 - k1 * x1 * (1 + ETA_K * x1 * x1) - kc * (x1 - x2)
         f2 = F2 - r2 * v2 - k2 * x2 * (1 + ETA_K * x2 * x2) - kc * (x2 - x1)
-        f1 += contact(x1, a0, k1); f2 += contact(x2, a0, k2)
+        f1 += contact(x1, a0, k1, LG); f2 += contact(x2, a0, k2, LG)
         v1 += DT * f1 / m1; v2 += DT * f2 / m2
         x1 += DT * v1; x2 += DT * v2
         o_ = u[klip] + u[knos]
@@ -430,7 +442,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None, teeth=None,
     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kbl, wm = arrays(net)
     Af, Am = mono_frames(areas); Lf, Lm = mono_frames(lens); vpf, vpm = mono_frames(np.maximum(vp, FLOOR))
     t = np.arange(N) / FS; tf = np.arange(nf) / cps
-    ad = np.interp(t, tf, addu); a0s = A_ADD + (1 - ad) / (1 - H_ADD) * (A_ABD - A_ADD)
+    ad = np.interp(t, tf, addu); a0s = (A_ADD + (1 - ad) / (1 - H_ADD) * (A_ABD - A_ADD)) * FOLD_L
     qs = np.interp(t, tf, f0_frames) / F0_Q1
     rng = np.random.default_rng(23)
     sos = butter(2, [200, 10000], 'band', fs=FS, output='sos')
@@ -453,13 +465,17 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None, teeth=None,
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L)
     y = np.diff(o, prepend=0.0) * FS            # radiated pressure ~ d/dt of the outflow
     y = resample_poly(y, 1, 4)
     return y, ug, ag
 
 
 F0_Q1 = float(os.environ.get('V2_F0Q1', '0') or 0) or 136.5     # F0 at Q = 1 (measured R36, held /u/ of "moon", P0 5.7) (calibrated by `python3 v2.py vowel`)
+# plan step 1b (2026-11-11): the female body's F0 at Q = 1 is the male calibration times the measured ratio of the two bodies
+# on the same held /u/ of "moon" (gate procedure, command 130 Hz at Q = 1): female 167.7 / male 160.9 Hz (the shorter
+# tract loads the folds less). Measured on the model, not fitted to women's recordings.
+if BODY == 'female': F0_Q1 *= 167.7 / 160.9
 
 
 def lung(N, P0, onset=0.45, release=0.25):
@@ -504,7 +520,7 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4):
     cex = np.zeros(n); cex[0] = 1.0
     o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, vex, cex,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
-                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False)
+                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, LG * FOLD_L, FOLD_L)
     return o
 
 
