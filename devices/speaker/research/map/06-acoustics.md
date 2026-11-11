@@ -77,6 +77,10 @@ Synced through: R37 (2026-11-09) — "Our model" and discoveries checked against
 - 2026-11-09 R37 (v2): √f boundary-layer friction (banded, Stage A factor 1.25) alone gives closed-glottis B1 25-31 / B2 30-32 Hz;
   with the wall heat-conduction shunt (Flanagan) B1 30-37 / B2 37 (Hanna 45 / 60); the moon's voiced 4-12 kHz −20.8 → −26.3 dB re
   loud level (singers −36): the losses give 5 dB, the rest is the source (IF72 closure).
+- 2026-11-11 m1 (`runs/m1`): **the narrow resonances are audible.** While voicing ours are B1 50-80 / B2 60-80 Hz (×1.6-1.9 the
+  closed glottis), at the floor of Hanna 2016's 50-90 *without* phonation. On 380 sung vowels the 0.5-1 / 1-2 kHz bands
+  stand +4.1 / +3.0 dB over the men (re 100-500 Hz; men's medians within 0.5), H1−A1 −3.8 (open vowels −5.1, close
+  −1.4), H1−H2 right (−0.6). Not the room (≤ 0.3 dB). To stop point S3 (plan revision 3).
 
 ## Couplings
 - Every source (04, 11) goes through it; loads the folds (04); front-cavity ring at releases (09); output (sound).

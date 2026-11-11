@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 03:50, **stop point S2 reached in step 3b-1 — switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-11 03:45, **stop point S3 reached after batch `m1` — switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -103,3 +103,24 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
    0.5-2 kHz excess? consonants?), whether 3b-1 is dropped or the breath becomes a per-singer effort, and whether 3b-2 /
    3b-3 go ahead unchanged (likely: they do not depend on 3b-1; `pitch_map2.py` written, not run).
    Code kept, default off, gate green: `score.breath` (`SPEAKER_BREATH_P`), `b1_fit.py`.
+8. **S2 decided (Fable, 2026-11-11): plan revision 3** (project doc `claude/speaker-plan-2026-11-11.md`; **first action
+   (Opus): copy it over `research/plan-2026-11-11.md` and this item into the repo's HANDOFF**). 3b-1 as a brightness fit
+   is dropped: 5.7 cmH2O stays, no per-singer effort. Re-read of `b1/grid.json`: the 0.5-2 kHz offset is on 31 of 32
+   phrases with both men, and re that band the upper spectrum is short (2-3 kHz −4.6, 3-5 −5.3, 8-12 −8.4 dB): the
+   reference band, not the pressure, was the problem. 3b-3 does depend on the breath (k would end at its bound at a
+   constant 5.7), so the breath keeps its rise with pitch (s = 1.0 published, cap 15, nothing fitted) inside 3b-3.
+   **Next (Opus): batch `m1`** (measuring only: is the offset the pulse, the resonances' loss while voicing, or the
+   recordings' low end; prediction: the resonances) → **stop point S3 if a cause is named** → 3b-2 → 3b-3 → listening
+   page → step 4. At most one body batch on "muffled" after `m1`; then step 4 regardless.
+9. **Batch `m1` (Opus, 2026-11-11 03:25-03:45) → STOP POINT S3: a cause named, in the body** (`runs/m1/note.md`,
+   `prototype/m1.py`; nothing in the body changed, gate green, baseline re-rendered as `runs/m1_base` = `s1_c2_asp9`).
+   Two causes, C (room / recording) is out:
+   - **The resonances are too sharp (B):** while voicing B1 50-80 / B2 60-80 Hz, at the floor of Hanna 2016's men
+     *without* phonation (50-90); closed glottis B1 30-51, B2 37-49. On 380 vowels 0.5-1 / 1-2 kHz stand +4.1 / +3.0 dB
+     over the men; H1−A1 −3.8 (open −5.1, close −1.4); H1−H2 right (−0.6).
+   - **The pulse is too steep above 1 kHz:** the flow falls −16 to −17 dB/oct (Fant's modal −12); MFDR ×1.9 the one human
+     reference, no leak. 2-5 kHz sits 5-6.5 dB short against the vowel's body (A1−A3 +4.6): "muffled" proper.
+   **Fable decides:** which loss (and which source fault) is missing in the physics, whether the one allowed body batch
+   takes B, the slope, or both, and how calibrations made on the narrow tract (ASP ×9, jet gains) are handled. Couplings:
+   wider B1 should loosen S1's F0-F1 lock (good). Per-token balance flags cannot see a 5 dB offset (known damage); the
+   medians can.

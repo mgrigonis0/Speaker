@@ -66,6 +66,10 @@ Synced through: R40 (2026-11-09) — checked R1-R27: the folds, posture and abdu
   525 Hz (/a/, 8 cmH2O) and 646 (12); every shape stops just under its own F1 (top / F1 0.87-0.98; /i/ 320 for F1 366), and moving
   /i/ /u/ toward /a/ lifts the top note with F1. At 20 cmH2O /i/ jumps from 371 to 660 Hz: no note in between. Same in the man and
   in the speech posture. Debt: the fold-tract coupling holds F0 below F1 more firmly than in people. Plan: vowel opening (3b-3).
+- 2026-11-11 m1 (`runs/m1`, `m1.py pulse`): **the pulse is too steep above 1 kHz.** Held aa at 7.76 cmH2O / 141 Hz: AC 510 mL/s
+  (human 507), OQ 0.55 (0.63), MFDR 1013 L/s² (544: ×1.9), no leak (23 mL/s); the flow spectrum falls −15.5 to −17 dB/oct over
+  0.5-4 kHz (Fant's modal −12). On sung vowels 2-5 kHz sits 5-6.5 dB short re the vowel's 0.5-2 kHz (A1−A3 +4.6), while H1−H2
+  is right (−0.6). With the narrow resonances (map 06) this is the "muffled" voice. To stop point S3.
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).
