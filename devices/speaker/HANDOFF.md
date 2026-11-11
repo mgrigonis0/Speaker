@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 21:00, **revision 5 row 1 done (Opus): the code, gate green, no re-record; next row `b2_ear2`** (branch `stage-b`)._
+_Last updated: 2026-11-11 21:50, **revision 5 row 2 `b2_ear2` read (Opus): pitch and stops hold, vowel bands miss (the breath); question to the user before 3b-3** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -184,4 +184,15 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - `s2_probe.py` keeps the b2 rule as `breath_b2` for its rows B / C, and patches the new guard line.
     **Next (Opus): row 2, `b2_ear2`** = `bench.py run b2_ear2 --set SPEAKER_PITCHMAP=1 --set SPEAKER_BREATH_P=5.7
     --set SPEAKER_EAR_N=2` (64 phrases) + `b2_eval` / `stop_edges` / balance / diff against `b2_map1`; prediction in
-    revision 5. Needs the NUS data (`tools/setup.sh`). Commit is local only (not pushed).
+    revision 5. Needs the NUS data (`tools/setup.sh`). (Pushed.)
+15. **Row 2 `b2_ear2` (Opus, 2026-11-11 21:10-21:45): four of five parts hold, the vowel bands miss; no formal stop**
+    (`runs/b2_ear2/note.md`; check row `runs/b2_ear1`; `runs/b2/eval.json`, `balance.json` gain both). Reproduces the
+    probe's D2 / D1 to the decimal: **failing 3.0 %, p90 16** (fit 4.9 / test 1.1 %), stop edges 40.3 / **32.1**, stops'
+    class +0.10, test songs' gap +0.0, scoreboard −0.35 dB vs `b2_map1`. **Missed: vowel bands ±1 dB** — they rise
+    +0.4 … +5.8 dB from 0.5 to 12 kHz; **the breath's floor, not the second pass** (one pass within 0.3 dB): b2's rule
+    darkened the low notes and hid the rise. Mostly toward the men (2-3 / 3-5 / 8-12 kHz), away at 1-2 (+2.7 → +3.8)
+    and 5-8 (+0.5 → +3.4). Watch: ng +5.8 dB (9 tokens, the breath); nasals +0.05. Gate green; nothing default changed.
+    **Open (asked of the user, 21:50):** revision 3's close rule for 3b says "the balance not worse in any band": the
+    breath as decided already breaks it at 1-2 and 5-8 kHz, before 3b-3. Recommended: Fable decides (accept the
+    breath's brightening as P2's physics and amend the rule, or not) before 3b-3 fits k on these settings.
+    Data: `tools/setup.sh quick` done (the men's 8 files); the full fetch (women) was started and may not have finished.
