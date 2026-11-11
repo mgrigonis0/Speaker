@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 01:30, steps 1-2 done; **stop point S1 — switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-11 02:40, **S1 decided (Fable): folds stay, step 3b next — back to Opus** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -61,7 +61,7 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - The fast set is harder than the full set (11.8 vs 11.0 dB): compare fast with fast.
 
 ## Next step
-1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 4, 5, 6;
+1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 3b, 4, 5, 6;
    at its stop points S1-S5 the running model writes the run note, updates this file and tells the user
    "Stop point N reached — switch to Fable for this decision". No body changes until step 4.
 2. **S2 decided (Fable, 2026-11-11 01:15): plan revision 1.** Step 1a's two criteria were ill-posed and are withdrawn;
@@ -88,3 +88,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
    New switches (defaults unchanged, gate green): `HB_P0`, `HB_PITCHFIX_N`, `V2_SING`, `V2_BODY`.
 5. Setup note: `tools/setup.sh` now also fetches the Ruthven MRI masks (the gate failed without them in a fresh container).
    torch / transformers (the recognizer) were not installed this session; nothing in steps 1-2 needs them.
+6. **S1 decided (Fable, 2026-11-11 02:40): plan revision 2** (`research/plan-2026-11-11.md`; run note `runs/s1/note.md`). **IF72 + Q stays through steps 4-6.** A probe on held vowels showed the
+   woman's folds reach 525 Hz at 8 cmH2O and 646 at 12 on open vowels; her silent notes are close vowels sung above their
+   F1 — F0 locks just under F1 (top note / F1 = 0.87-0.98) and opening the vowel lifts the ceiling one for one. Debt
+   declared: the fold-tract coupling is stronger than in people (forbidden band 371 → 660 Hz).
+   Probe `prototype/f1_lock.py`. **Next (Opus): step 3b** before step 4: 3b-1 lung pressure per note in
+   `score` (the "muffled" fix), 3b-2 the pitch command through the body's own map, 3b-3 vowel opening with pitch;
+   then a short listening page. Stop point S3 if a fitted number ends at its bound or the women still fail > 10 %.

@@ -62,6 +62,10 @@ Synced through: R40 (2026-11-09) — checked R1-R27: the folds, posture and abdu
   346 Hz target; Q 3.2 → 345 for 554) and depends on the vowel (/i/ tops out at ~270-300 Hz, near its F1). Three open-loop
   correction passes converge wherever the note is reachable (men: 5 % of vowels > 50 cents or silent); above ~330-430 Hz the folds
   **stop voicing** when Q is pushed (the woman's body: 11 of 54 vowels silent, 22 %); 10 cmH2O does not rescue them.
+- 2026-11-11 S1 (`runs/s1`, `f1_lock.py`): **the ceiling is the vowel's F1, not the folds.** On held vowels the woman's folds voice to
+  525 Hz (/a/, 8 cmH2O) and 646 (12); every shape stops just under its own F1 (top / F1 0.87-0.98; /i/ 320 for F1 366), and moving
+  /i/ /u/ toward /a/ lifts the top note with F1. At 20 cmH2O /i/ jumps from 371 to 660 Hz: no note in between. Same in the man and
+  in the speech posture. Debt: the fold-tract coupling holds F0 below F1 more firmly than in people. Plan: vowel opening (3b-3).
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).
