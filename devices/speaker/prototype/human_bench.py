@@ -16,6 +16,7 @@ LEAD = 0.40          # s of breath before the phrase's first phone (v2 lung onse
 TAG = os.environ.get('HB_TAG', 'r41')
 PITCH_FIX = os.environ.get('HB_PITCHFIX', '1') == '1'
 EAR = os.environ.get('HB_EAR', '1') == '1'
+P0 = float(os.environ.get('HB_P0', '5.7'))   # lung pressure, cmH2O, of bench renders (P2 scan, 2026-11-11; 5.7 = the plan's speech level)
 PAIRS = {'05': ('JLEE', 'VKOW'), '11': ('JLEE', 'VKOW'), '15': ('JLEE', 'JTAN'), '20': ('JTAN', 'VKOW')}
 # plan step 1b (2026-11-11): the NUS women on the same four songs, two per song (the woman-to-woman reference). A woman's
 # phrase is compared with the other woman of her song; her pitch is tracked up to 800 Hz (the men's 400 would cut her notes)
@@ -116,20 +117,25 @@ def render(name, idx, tag='r41'):
     N = int(nf / cps * v2.FS)
     hv = [(a, b) for k, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f,
-                            v2.lung(N, 5.7), teeth=art['teeth'], holds=hv)
+                            v2.lung(N, P0), teeth=art['teeth'], holds=hv)
     y, ug, ag = go(f0)
     # v2 has no pitch reflex yet: its command -> pitch map is calibrated at one note (V2_F0Q1). A singer corrects by ear; here
     # one open-loop pass does it: the command is scaled by (his pitch / ours) per frame where both are voiced, smoothed 50 ms.
     # Declared, so that the comparison is about the sound and not a semitone of detuning.
     if PITCH_FIX:
+        # P3 (2026-11-11): HB_PITCHFIX_N passes (default 1 = as before); each pass multiplies the command by (his / ours),
+        # clipped to 0.8-1.25 per pass, so N passes can move it by 0.8^N ... 1.25^N
         import parselmouth
-        p = parselmouth.Sound(np.asarray(y, float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=f0_hi(name))
-        fo = np.interp(np.arange(nf) / cps, p.xs(), p.selected_array['frequency'])
-        r = np.where((fo > 0) & (np.arange(nf) >= i0) & (np.arange(nf) < i0 + n), f0 / np.maximum(fo, 1), np.nan)
-        ok = ~np.isnan(r)
-        if ok.sum() > 5:
+        cmd = f0.copy()
+        for _ in range(int(os.environ.get('HB_PITCHFIX_N', '1'))):
+            p = parselmouth.Sound(np.asarray(y, float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=f0_hi(name))
+            fo = np.interp(np.arange(nf) / cps, p.xs(), p.selected_array['frequency'])
+            r = np.where((fo > 0) & (np.arange(nf) >= i0) & (np.arange(nf) < i0 + n), f0 / np.maximum(fo, 1), np.nan)
+            ok = ~np.isnan(r)
+            if ok.sum() <= 5: break
             r = np.interp(np.arange(nf), np.nonzero(ok)[0], r[ok]); r = np.convolve(r, np.ones(5) / 5, 'same')
-            y, ug, ag = go(f0 * np.clip(r, 0.8, 1.25))
+            cmd = cmd * np.clip(r, 0.8, 1.25)
+            y, ug, ag = go(cmd)
     fn = 'hb_%s_p%02d_%s' % (name, idx, tag)
     v2.save(y, fn)
     # the man's own phrase, cut the same way (LEAD before the first phone), for listening side by side

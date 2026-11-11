@@ -71,6 +71,11 @@ Synced through: R42 (2026-11-09) — "Our model" corrected against `singer.JET_F
   the same teeth gain makes sh 13 dB too loud. The plan's s ends 0.14 cm behind the teeth edge (35 % of the teeth source by the
   hand-picked 0.4 cm ramp), sh 0.9 cm behind (100 %). sh has no front cavity (lips 5 cm²): peak at 7 kHz, the men's at 3 kHz.
   f is a 1.5 cm lip tube of 0.1 cm². Gains alone leave the distance almost flat: shapes and gains have to be fitted together.
+- 2026-11-11 P1 (`runs/p1`): **aspiration × 9 is not the band-pass skirt.** v2 carries LeTalker's source exactly (pyLeTalker
+  read: (Re² − 1200²) × noise, variance (4e-6)²/12 per sample at 44.1 kHz, 300-3000 Hz). At 1× the breath after p t k is ~21 dB
+  short in 0.3-3 and 3-8 kHz alike; h is 11 dB short in 0.3-3 kHz but right above 1 kHz, because our h's high band is the
+  jet-noise source at the glottis (mean frequency 5.4 kHz vs the men's 2.4). × 9 overshoots h (+8 / +18 dB) to fill the stops.
+  Our post-release noise is too bright (t 6.9 vs 4.8 kHz, k 5.1 vs 2.4).
 
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).

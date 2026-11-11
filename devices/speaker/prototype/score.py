@@ -203,6 +203,9 @@ def _mj(t, t0, t1):
     return SV.minjerk((t - t0) / max(t1 - t0, 1e-9))
 
 
+# the singer's technique in the tract (g_tract: larynx lowered 0.8 cm, hypopharynx widened; Mainka 2015). V2_SING=0 = speech
+# posture (P2 scan, 2026-11-11)
+SING = os.environ.get('V2_SING', '1') == '1'
 _BODYKW = {}
 def body_kw():
     """plan step 1b (2026-11-11): V2_BODY=female scales the walls by Vorperian et al. 2011's female / male ratios about
@@ -217,7 +220,7 @@ def body_kw():
 
 def frame_areas(x, n):
     T = targets()
-    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=True, **body_kw())
+    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=SING, **body_kw())
     s = np.r_[0, np.cumsum(seg)]; L = s[-1]; c = 0.5 * (s[:-1] + s[1:])
     if HARM_AREA:
         # 2026-11-04 (click root cause): the min-preserving point sampling below is a DISCRETE switch: as the tube length shifts by
@@ -243,7 +246,7 @@ def frame_open(x, n):
     contact is 0 (no flow can pass a touching wall), and the value grows continuously from 0 as the walls part. The network
     keeps frame_areas (floored) for the cell VOLUMES; the boundary flows use this. No new number."""
     T = targets()
-    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=True, floor=0.0, **body_kw())
+    a, seg = GTR.area_function(T['A'], x[:7], T['R'], x[7], x[8], sing=SING, floor=0.0, **body_kw())
     s = np.r_[0, np.cumsum(seg)]; L = s[-1]
     # contact segments: an infinite series inertance; any cell containing (part of) one is closed
     shut = a <= 0.0

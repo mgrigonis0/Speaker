@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 01:30, step 1 done; step 2 (probes) on Opus (branch `stage-b`)._
+_Last updated: 2026-11-11 01:30, steps 1-2 done; **stop point S1 — switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -73,7 +73,18 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
    (b) a woman's body: `V2_BODY=female`, `bench.py run <tag> --women` — the standing held-out test; `runs/w1`: gap +3.0
    vs the men's +2.6; **her pitch is flat, 83 % of vowels > 50 cents, p90 209** (evidence for step 3). (c) typed text:
    `prototype/typed.py`, `runs/typed`: glides / liquids get a third of the men's time.
-4. **Now: step 2, probes P1 aspiration, P2 muffled, P3 pitch** (plan + revision 1 §5) → stop point S1 (Fable: the fold
-   decision, where the muffled fix goes).
+4. **Step 2 done (Opus, 2026-11-11 04:20) → STOP POINT S1 reached: Fable decides step 3** (the fold decision; where the
+   "muffled" fix goes). The three probes, each with a named cause:
+   - **P1 aspiration** (`runs/p1/note.md`): not the band-pass skirt — at 1× the breath after p t k is ~21 dB short in
+     both bands; v2 carries LeTalker's source exactly (pyLeTalker read). One constant serves h (11 dB short at 1×, 8 dB
+     too loud at 9×) and the stops (21 short at 1×, 15 at 9×); our post-release noise is too bright. `V2_ASP` stays debt.
+   - **P2 muffled** (`runs/p2/note.md`): **lung pressure** — 5.7 → 10 cmH2O moves 3-5 kHz +8 dB (past the men; ~7-8 would
+     match), vowels' gap +2.2 → +0.8, nasals worse +2.2 → +4.6. The 0.5-1 kHz excess (+3.3) is a second, unmoved cause.
+     The singer's larynx posture off brings vowels closer (+2.2 → +1.2).
+   - **P3 pitch** (`runs/p3/note.md`): the Q map is strongly sublinear and vowel-dependent; three correction passes
+     converge on the men (5 % failing) but **the woman's folds fall silent on her notes above ~330 Hz** (22 % failing;
+     26 % at 10 cmH2O). Plan step 3's test "female-scaled folds hold the women's notes, p90 < 50" fails once the silent
+     notes are counted (p90 34 on the notes that voice).
+   New switches (defaults unchanged, gate green): `HB_P0`, `HB_PITCHFIX_N`, `V2_SING`, `V2_BODY`.
 5. Setup note: `tools/setup.sh` now also fetches the Ruthven MRI masks (the gate failed without them in a fresh container).
    torch / transformers (the recognizer) were not installed this session; nothing in steps 1-2 needs them.

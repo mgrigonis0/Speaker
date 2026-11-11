@@ -34,6 +34,9 @@ Synced through: R27 (2026-11-08) — checked R1-R27: the model is unchanged; the
   n 170, m 134 — the voiceless /t/ takes 3-4 × the voiced flow (abducted glottis) and, with the velum unsupported, 230 of it
   leaves through the velum membrane. R14 (velum held): /t/ glottal inflow 399 → 203 as the pressure builds behind the
   closure. Steady voicing in the body needs ~100-130 cm³/s (cf. Rothenberg: 50-100 mL/s).
+- 2026-11-11 P2 (`runs/p2`): **the bench sings at a speech lung pressure, and that is most of "muffled".** 5.7 → 10 cmH2O moves the
+  vowel spectrum at 3-5 kHz by +8.1 dB re 100-500 Hz (ours −3.5 → +4.6 vs the men; ~7-8 cmH2O would match) and 8-12 kHz by +15;
+  vowel distance +2.2 → +0.8 dB, nasals +2.2 → +4.6. The 0.5-1 kHz excess (+3.3) does not move with pressure.
 
 ## Couplings
 - Drives 04 (Psub), 09 (pressure behind closures), 11 (jet speed cap = lung Bernoulli speed).

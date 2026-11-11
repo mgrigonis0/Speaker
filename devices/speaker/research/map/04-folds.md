@@ -58,6 +58,10 @@ Synced through: R40 (2026-11-09) — checked R1-R27: the folds, posture and abdu
   cm³/s; F0 at Q = 1 167.7 vs 160.9 Hz. On the NUS women's notes she sings **flat, more so the higher the note**
   (−36 cents below 250 Hz → −178 above 400 Hz; 83 % of vowels > 50 cents off): the linear Q → F0 map breaks at Q ≈ 2-3.
   Evidence for step 3 (fold decision) and P3.
+- 2026-11-11 P3 (`runs/p3`): **the Q command has a ceiling.** F0 grows much slower than Q (male /a/, 5.7 cmH2O: Q 2 → 285 Hz for a
+  346 Hz target; Q 3.2 → 345 for 554) and depends on the vowel (/i/ tops out at ~270-300 Hz, near its F1). Three open-loop
+  correction passes converge wherever the note is reachable (men: 5 % of vowels > 50 cents or silent); above ~330-430 Hz the folds
+  **stop voicing** when Q is pushed (the woman's body: 11 of 54 vowels silent, 22 %); 10 cmH2O does not rescue them.
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).
