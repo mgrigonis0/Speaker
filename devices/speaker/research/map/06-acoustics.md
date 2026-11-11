@@ -81,6 +81,12 @@ Synced through: R37 (2026-11-09) — "Our model" and discoveries checked against
   closed glottis), at the floor of Hanna 2016's 50-90 *without* phonation. On 380 sung vowels the 0.5-1 / 1-2 kHz bands
   stand +4.1 / +3.0 dB over the men (re 100-500 Hz; men's medians within 0.5), H1−A1 −3.8 (open vowels −5.1, close
   −1.4), H1−H2 right (−0.6). Not the room (≤ 0.3 dB). To stop point S3 (plan revision 3).
+- 2026-11-11 s3 / m2 (`runs/s3`, `runs/m2`): **Hanna 2016 re-read: lips sealed on the impedance head, no radiation
+  in their widths.** With ours lossless (`v2.impulse(rad=False)`), `V2_BL` 2.25 (×1.8) gives the neutral shape 46 / 58 /
+  29 / 72 Hz (Hanna 45 ± 5 / 60 ± 15 / 65 ± 20 / 75 ± 25) and ii B1 72 (F & L ~70); voiced widths 70-90 / 90-110
+  (Hanna phonating 85 ± 30 / 90 ± 25). B3 is short at every value (one factor on √f cannot give Hanna's flat widths).
+  On the bench it takes 0.5-2 kHz ~1 dB toward the men, 2-12 kHz 2-4 dB away, stop edges 28.8 → 32.9: **not default**;
+  the 3b listening page decides. Lip radiation adds ~200 Hz to aa's B3 (36 → 248): to check against open-mouth data.
 
 ## Couplings
 - Every source (04, 11) goes through it; loads the folds (04); front-cavity ring at releases (09); output (sound).

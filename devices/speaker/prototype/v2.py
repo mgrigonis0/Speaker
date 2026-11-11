@@ -55,7 +55,10 @@ M1, M2 = 0.125, 0.025; K1, K2, KC = 80000.0, 8000.0, 25000.0; D1, D2 = 0.25, 0.0
 BODY = os.environ.get('V2_BODY', 'male')
 FOLD_L, AIR_K = (1.0 / 1.6, 0.87) if BODY == 'female' else (1.0, 1.0)
 ETA_K, ETA_H = 100.0, 500.0; Z1O, Z2O, Z1C, Z2C = 0.1, 0.6, 1.1, 1.9
-A_ADD, A_ABD = 0.05, 0.40        # rest glottal area adducted / fully abducted (cm^2; declared, IF72 normal 0.05)
+A_ABD = 0.40                     # rest glottal area fully abducted (cm^2; declared)
+# m2 (2026-11-11): the rest area at full adduction is the singer's adduction (control, kind b): V2_AADD, default the
+# IF72 "normal" 0.05 carried over in R40 (never checked against a flow measure); fitted in runs/m2
+A_ADD = float(os.environ.get('V2_AADD', '0.05'))
 H_ADD = 0.35                     # the plan's addu at full abduction (score.H_ADD)
 
 # edge kinds
@@ -218,7 +221,7 @@ def blcorr(hs, j, u, k, Rv, L, fb):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz):
+        LG, fsz, rrk):
     nc = len(cA); ne = len(E)
     A = cA.copy(); l = cl.copy(); V = A * l
     mu = np.zeros(nc); p = np.zeros(nc); wy = np.zeros(nc); wv = np.zeros(nc); uw = np.zeros(nc)
@@ -339,7 +342,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 u[j] = (uo + DT / Lj * (p[a] - p[b])) / (1 + DT * Rj / Lj)
             elif k == 3:   # radiation (piston R-L parallel) with full kinetic loss on leaving
                 Ar = A[a]
-                RR = 128 * RHO * C / (9 * np.pi ** 2 * Ar); LR = 8 * RHO / (3 * np.pi * np.sqrt(np.pi * Ar))
+                RR = rrk * 128 * RHO * C / (9 * np.pi ** 2 * Ar); LR = 8 * RHO / (3 * np.pi * np.sqrt(np.pi * Ar))
                 Lj = RHO * l[a] / (2 * Ar)
                 rk = 0.5 * RHO * abs(uo) / (Ar * Ar) if kin else 0.0
                 g = DT * RR / LR                  # inductor branch solved implicitly with the flow (stiff when the lips shut)
@@ -465,7 +468,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None, teeth=None,
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0)
     y = np.diff(o, prepend=0.0) * FS            # radiated pressure ~ d/dt of the outflow
     y = resample_poly(y, 1, 4)
     return y, ug, ag
@@ -499,8 +502,10 @@ def f0_of(x, fs, lo=60, hi=400):
     a, b = int(fs / hi), int(fs / lo); k = a + np.argmax(r[a:b]); return fs / k
 
 
-def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4):
-    """closed-glottis impulse response of a fixed tube (glottis shut after a short puff): lip + nostril outflow at FS"""
+def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4, rad=True):
+    """closed-glottis impulse response of a fixed tube (glottis shut after a short puff): lip + nostril outflow at FS.
+    rad=False makes the lip / nostril radiation lossless (resistance x 1e6: an open end with its mass only), as in
+    Hanna 2016's measurement with the lips sealed on the impedance head (m2, 2026-11-11; measurement only)"""
     n = len(areas)
     net, key = build(n, np.asarray(areas, float), L, piri=piri)
     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kbl, wm = arrays(net)
@@ -520,7 +525,7 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4):
     cex = np.zeros(n); cex[0] = 1.0
     o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, vex, cex,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
-                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, LG * FOLD_L, FOLD_L)
+                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, LG * FOLD_L, FOLD_L, 1.0 if rad else 1e6)
     return o
 
 

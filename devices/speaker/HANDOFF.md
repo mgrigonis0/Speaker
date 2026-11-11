@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 03:45, **stop point S3 reached after batch `m1` — switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-11 16:10, **batch `m2` done (Opus): missed, no default changed — next is 3b-2** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -124,3 +124,27 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
    takes B, the slope, or both, and how calibrations made on the narrow tract (ASP ×9, jet gains) are handled. Couplings:
    wider B1 should loosen S1's F0-F1 lock (good). Per-token balance flags cannot see a 5 dB offset (known damage); the
    medians can.
+10. **S3 decided (Fable, 2026-11-11 14:50): plan revision 4** (project doc `claude/speaker-plan-2026-11-11.md`; **first
+    action (Opus): copy it over `research/plan-2026-11-11.md` and this item into the repo's HANDOFF; save its appendix
+    as `prototype/s3_probe.py` and its table as `runs/s3/note.md`**). A probe on held vowels (nothing in the repo
+    changed) showed: the missing loss is the visco-thermal loss at the walls, ×2 (`V2_BL` 2.5 gives closed B1 / B2
+    49 / 63 on aa and B1 77 on ii: Hanna's and Fujimura & Lindqvist's values; Hanna re-read: lips sealed, no
+    radiation in their widths — with ours made lossless 2.5 gives 47 / 52, B3 36 short of 65 ± 20), but it moves 0.5-1 kHz only ~−1 dB and
+    1-2 kHz ~−2; the slope above 1 kHz is the adduction (rest gap 0.05 → 0.015 cm²: −16 → −12 dB/oct, 2-5 kHz +4 to
+    +8 dB); `m1` counted the +4 offset twice (re 100-500 Hz the men's 2-5 kHz gap is −0.9 / −2.6); wider resonances do
+    **not** loosen the F0-F1 lock (woman's ii 0.82 → 0.78). **Next (Opus): batch `m2`**, the one body batch:
+    (a) `V2_BL` calibrated on Hanna's closed-glottis table (expected 2.5), (b) `A_ADD` fitted to the men's 2-5 kHz
+    (expected 0.028-0.035), judged on songs 15 / 20 and the women; prediction, pass and keep rules in revision 4.
+    **Declared debt:** ~+3 dB at 0.5-1 kHz stays (the pulse closes ×1.9 fast for its size: the fold question, step 8);
+    5-12 kHz will fall 5-8 dB (breath noise: `V2_ASP`, P1's debt). No gain is refitted in `m2`; steps 4 and 6 fit on
+    the new tract. Then 3b-2 → 3b-3 → listening page (two extra pair sets: old vs a, old vs a + b) → step 4.
+11. **Batch `m2` (Opus, 2026-11-11 14:45-16:10): missed; no default changed** (`runs/m2/note.md`, `prototype/m2_fit.py`;
+    S3 probe saved as `prototype/s3_probe.py`, `runs/s3/note.md`; gate green, nothing recorded). (a) `V2_BL` 2.25 (not
+    2.5) matches Hanna's neutral-vowel table with the lips sealed (46 / 58 / 72 Hz; B3 short at every value) and the
+    phonating widths; on the bench it is not better: test songs +0.06, vowels +0.17, stop edges 28.8 → 32.9, women
+    +0.16; 0.5-2 kHz ~1 dB toward the men, 2-12 kHz 2-4 dB away. (b) `V2_AADD` is not identified by the men: on the fit
+    songs the baseline already sits on them at 2-5 kHz (−0.4 / −0.6), on the test songs 3-5 kHz is −4.1; tightening
+    lifts 1-2 kHz with 2-5; best ~0.04 gains nothing → stays 0.05. **Not default: `V2_BL` 2.25 goes on the 3b
+    listening page as one pair set (old vs new); the ear decides.** The cap holds: "muffled" waits for step 8 with the
+    fold question. New switches (defaults unchanged): `V2_AADD`, `v2.impulse(rad=False)`. **Next (Opus): 3b-2** (the
+    pitch map on the default tract), 3b-3, listening page, step 4.

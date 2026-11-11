@@ -70,6 +70,12 @@ Synced through: R40 (2026-11-09) — checked R1-R27: the folds, posture and abdu
   (human 507), OQ 0.55 (0.63), MFDR 1013 L/s² (544: ×1.9), no leak (23 mL/s); the flow spectrum falls −15.5 to −17 dB/oct over
   0.5-4 kHz (Fant's modal −12). On sung vowels 2-5 kHz sits 5-6.5 dB short re the vowel's 0.5-2 kHz (A1−A3 +4.6), while H1−H2
   is right (−0.6). With the narrow resonances (map 06) this is the "muffled" voice. To stop point S3.
+- 2026-11-11 s3 / m2 (`runs/s3`, `runs/m2`): **the rest gap at full adduction sets the source slope.** IF72's "normal"
+  0.05 cm² carried into the triangular glottis (R40) gives a flow falling −16 dB/oct above 0.5 kHz; 0.03 → −14.8,
+  0.015 → −12 (Fant's modal). Tighter adduction also sharpens the pulse (MFDR / AC 2.05 → 3.1 per ms; the one human
+  1.07) and lifts 1-2 kHz with 2-5. Fitted on the men (`V2_AADD`, m2): not identified — the men's 2-5 kHz differs by
+  4 dB between the fit and the test songs; the best point (~0.04) gains nothing. Stays 0.05; returns with styles (step 8)
+  against measured flow. Wider tract resonances do **not** loosen the F0-F1 lock (woman's ii 0.82 → 0.78).
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).
