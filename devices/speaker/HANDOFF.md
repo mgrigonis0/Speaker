@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 17:10, **STOP POINT S2 after 3b-2 (`runs/b2`) — switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-11 20:30, **S2 after 3b-2 decided (Fable): plan revision 5 — back to Opus** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -59,6 +59,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - `map/parameters.md` and `code-literals.md` describe the old engine's numbers; v2's constants are in `v2.py` and
   `body.json` (to be generated into the register when stage 1 declares its calibrated gains).
 - The fast set is harder than the full set (11.8 vs 11.0 dB): compare fast with fast.
+- `v2.synth` gives voiced stops their pharynx expansion only when the lung pressure is >= 0.9 x the phrase's highest: with
+  a breath that follows the notes their holds go dead (S2 probe, 2026-11-11). To be fixed by revision 5's first code step.
 
 ## Next step
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 3b, 4, 5, 6;
@@ -157,3 +159,17 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     ±1 dB but moves the stop edges 29.1 → 43.2 dB at unchanged gains (test songs +0.18). **Fable decides:** accept the
     map at 8.7 / 7.1 % and go to 3b-3, or one batch on the in-line scatter; whether the breath goes in before step 4
     (stops then fitted on it). Nothing default changed; gate green. Pushed to `origin/stage-b` with `m2`.
+13. **S2 after 3b-2 decided (Fable, 2026-11-11 20:30): plan revision 5** (`research/plan-2026-11-11.md`; run note `runs/s2b/note.md`,
+    probe `prototype/s2_probe.py`). A probe on the 64
+    phrases (in memory, nothing in the repo changed, gate green) reproduced `b2` and showed: **the breath did not cost
+    the stops** — `v2.synth`'s expansion guard compares the pressure with the phrase's maximum, so voiced stops below
+    the top note went dead; with the guard read from the breath's envelope and the pressure rising only above the
+    reference note the stop edges are the map's own (test songs 28.9 against 29.1; `b2` had 43.2). The rule as coded
+    fell to 2.9-3.9 cmH2O on low notes (onset threshold 3.88). A second ear pass gives **3.0 % failing, p90 16** (test
+    songs 1.1 %); what one pass leaves sits where the second harmonic meets F1 (note / F1 0.45-0.55: 18 %, sharp) and
+    under the lock. **Decided:** the map is accepted, no scatter batch; the ear's correction moves into `score`, two
+    passes, for the bench and typed text alike; the breath goes in before step 4 as 5.7 x 2^(max(0, octaves above the
+    reference note)), cap 15 (s = 1.0: Sundberg, Titze & Scherer 1993; floor and cap hand-picked, declared).
+    **Next (Opus):** (1) the code of revision 5's table row 1, gate green without a re-record; (2) row `b2_ear2`
+    (prediction: failing <= 4 %, p90 <= 25, stop edges test 32 +- 2, bands +- 1 dB) — holds: no stop; (3) 3b-3;
+    (4) 3b closes, listening page; (5) step 4 on the map, the breath and two passes. Nothing default changed; gate green.
