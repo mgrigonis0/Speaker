@@ -116,8 +116,10 @@ def render(name, idx, tag='r41'):
     areas = np.asarray(art['aopen'], float)
     N = int(nf / cps * v2.FS)
     hv = [(a, b) for k, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
+    # 3b-1: the breath follows the man's notes (score.breath) when SPEAKER_BREATH_P is set; else the constant HB_P0
+    Pl = SC.breath(f0, cps, N) if SC.BREATH_P > 0 else v2.lung(N, P0)
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f,
-                            v2.lung(N, P0), teeth=art['teeth'], holds=hv)
+                            Pl, teeth=art['teeth'], holds=hv)
     y, ug, ag = go(f0)
     # v2 has no pitch reflex yet: its command -> pitch map is calibrated at one note (V2_F0Q1). A singer corrects by ear; here
     # one open-loop pass does it: the command is scaled by (his pitch / ours) per frame where both are voiced, smoothed 50 ms.

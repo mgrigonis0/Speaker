@@ -81,7 +81,7 @@ def render_seg(seg, fn, hook=None):
     N = int(nf / cps * v2.FS)
     hv = [(a, b) for k, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
     y, ug, ag = v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), np.full(nf, F0),
-                         v2.lung(N, 5.7), teeth=art['teeth'], holds=hv)
+                         SC.breath(np.full(nf, F0), cps, N), teeth=art['teeth'], holds=hv)
     path = os.path.join(OUT, fn + '.wav')
     from scipy.io import wavfile
     y = np.asarray(y, float); wavfile.write(path, 44100, (y / (np.abs(y).max() + 1e-12) * 0.9 * 32767).astype(np.int16))

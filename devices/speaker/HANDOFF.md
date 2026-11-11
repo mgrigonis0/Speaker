@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 02:40, **S1 decided (Fable): folds stay, step 3b next — back to Opus** (branch `stage-b`)._
+_Last updated: 2026-11-11 03:50, **stop point S2 reached in step 3b-1 — switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -95,3 +95,11 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
    Probe `prototype/f1_lock.py`. **Next (Opus): step 3b** before step 4: 3b-1 lung pressure per note in
    `score` (the "muffled" fix), 3b-2 the pitch command through the body's own map, 3b-3 vowel opening with pitch;
    then a short listening page. Stop point S3 if a fitted number ends at its bound or the women still fail > 10 %.
+7. **Step 3b-1 (Opus, 2026-11-11 03:05-03:45) → STOP POINT S2: prediction missed** (`runs/b1/note.md`). On the 32
+   fit-song phrases the vowels' 2-8 kHz band is already +1.4 dB past the men at 5.7 cmH2O; every added cmH2O moves it
+   further (6.5: +3.3, 8.5: +5.9 at 3-5 kHz); P2's −3.5 was the 8-phrase fast set. The two reference men differ by
+   8-9 dB in that band (JLEE −3 / −5, VKOW +6 / +2). The steady excess is **0.5-2 kHz, +3.5 to +7.8 dB**, unmoved by
+   pressure. 5 of the ear's 11 "muffled" notes name consonants. **Fable decides:** where "muffled" goes now (the
+   0.5-2 kHz excess? consonants?), whether 3b-1 is dropped or the breath becomes a per-singer effort, and whether 3b-2 /
+   3b-3 go ahead unchanged (likely: they do not depend on 3b-1; `pitch_map2.py` written, not run).
+   Code kept, default off, gate green: `score.breath` (`SPEAKER_BREATH_P`), `b1_fit.py`.

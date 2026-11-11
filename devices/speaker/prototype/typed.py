@@ -66,7 +66,7 @@ def render(tag='typed'):
         N = int(nf / cps * v2.FS)
         hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
         y, ug, ag = v2.synth(np.asarray(art['aopen'], float), np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']),
-                             f0, v2.lung(N, 5.7), teeth=art['teeth'], holds=hv)
+                             f0, SC.breath(f0, cps, N), teeth=art['teeth'], holds=hv)
         fn = 'ty_%s_p%02d_%s' % (name, idx, tag); v2.save(y, fn)
         ev = [(str(k_), str(ph), float(a), float(b)) for k_, ph, a, b, p in art['events']]
         json.dump(dict(name=name, idx=idx, text=text, notes=notes, man_vowels=nv, syllables=n_syl, events=ev),

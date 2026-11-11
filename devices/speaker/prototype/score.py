@@ -135,6 +135,35 @@ def trans(ph):
 
 P_ONSET_THR = 3.88        # cmH2O, onset threshold of our folds (gate S2, measured)
 
+# plan step 3b-1 (2026-11-11, revision 2): the singer's breath per note (skill, kind b). Lung pressure follows the note:
+# P = BREATH_P x 2^(BREATH_S x octaves above F_REF); singers roughly double the pressure per octave (map 03 / 04). Fitted on
+# the fit songs (runs/b1); 0 = off (the old constant 5.7 cmH2O of every caller). F_REF: the men's median note on the fit
+# songs (measured: 195 Hz, p10-p90 147-258, NUS JLEE / VKOW songs 05 / 11); a body's reference moves with its fold length
+# (Titze 1989: F0 x 1.6 for the female folds, v2.FOLD_L) - anatomy, not a refit. The breath follows the note, not vibrato:
+# the target pitch is smoothed over BREATH_TAU (hand-picked: the breath muscles are slower than the larynx; 0.1 s).
+BREATH_P = float(os.environ.get('SPEAKER_BREATH_P', '0'))
+BREATH_S = float(os.environ.get('SPEAKER_BREATH_S', '1.0'))
+F_REF = 195.0
+BREATH_TAU = 0.10
+
+
+def breath(f0_frames, cps, N):
+    """lung pressure per sample (dyn / cm^2) for a target pitch per frame (Hz); off -> v2.lung(N, 5.7)"""
+    import v2
+    if BREATH_P <= 0:
+        return v2.lung(N, 5.7)
+    f = np.asarray(f0_frames, float).copy(); ok = f > 0
+    if not ok.any():
+        return v2.lung(N, BREATH_P)
+    f = np.interp(np.arange(len(f)), np.nonzero(ok)[0], f[ok])
+    lf = np.log2(f); k = max(1, int(BREATH_TAU * cps))
+    pad = np.r_[np.full(k, lf[0]), lf, np.full(k, lf[-1])]
+    lf = np.convolve(pad, np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
+    ref = F_REF / v2.FOLD_L
+    P = BREATH_P * 2.0 ** (BREATH_S * (lf - np.log2(ref)))
+    Ps = np.interp(np.arange(N) / v2.FS, np.arange(len(P)) / cps, P)
+    return v2.lung(N, 1.0) * Ps
+
 
 def t_voice(P0=5.7):
     r = min(P_ONSET_THR / P0, 1.0)
