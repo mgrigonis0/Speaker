@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 21:50, **revision 5 row 2 `b2_ear2` read (Opus): pitch and stops hold, vowel bands miss (the breath); question to the user before 3b-3** (branch `stage-b`)._
+_Last updated: 2026-11-11 23:15, **S2 after `b2_ear2` decided (Fable): plan revision 6 — the breath accepted as coded, 3b's close rule amended, 3b-3 goes ahead; back to Opus** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -60,7 +60,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
   `body.json` (to be generated into the register when stage 1 declares its calibrated gains).
 - The fast set is harder than the full set (11.8 vs 11.0 dB): compare fast with fast.
 - `v2.synth` gives voiced stops their pharynx expansion only when the lung pressure is >= 0.9 x the phrase's highest: with
-  a breath that follows the notes their holds go dead (S2 probe, 2026-11-11). To be fixed by revision 5's first code step.
+  a breath that follows the notes their holds go dead (S2 probe, 2026-11-11). Fixed 2026-11-11 (item 14): the guard reads the breath's envelope.
+- Two of the nine ng tokens of the bench are silent at any lung pressure (JLEE 05 p04, VKOW 05 p03); our ng is 4-19 dB
+  louder re its vowels than the men's (`runs/s6`). Step 5.
+- The scoreboard's per-sound number is a median: with fewer than ~15 tokens read the tokens (`table.json`), not the number.
 
 ## Next step
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 3b, 4, 5, 6;
@@ -196,3 +199,19 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     breath as decided already breaks it at 1-2 and 5-8 kHz, before 3b-3. Recommended: Fable decides (accept the
     breath's brightening as P2's physics and amend the rule, or not) before 3b-3 fits k on these settings.
     Data: `tools/setup.sh quick` done (the men's 8 files); the full fetch (women) was started and may not have finished.
+16. **S2 after `b2_ear2` decided (Fable, 2026-11-11 22:35): plan revision 6** (`research/plan-2026-11-11.md`; run note
+    `runs/s6/note.md`, probe `prototype/s6_probe.py`, its per-token output `runs/s6/tokens.json`: `s6_probe.py read`
+    prints every table without a render). A probe per vowel token against the man's note (380 tokens, in memory, gate
+    green) reproduced `b2_map1` / `b2_ear1` and showed: **at constant 5.7 cmH2O our voice darkens with the note and the
+    men's does not** (gap at 3-5 kHz −2.0 dB under 175 Hz → −18.5 at ≥ 270 Hz, −11 dB per octave; 8-12 kHz −19); **the
+    breath removes the tilt** (slope −0.5 / −0.1 / +0.8 dB per octave at 2-3 / 3-5 / 5-8 kHz, the gap's spread narrower
+    in every band) and moves nothing under the reference note (0.0 dB). The median over all notes had been near the men
+    because two opposite errors cancelled. The published rule both ways (falling below the reference, floor 4.5) puts
+    the notes under 175 Hz 3-15 dB under the men: the floor stays.
+    **Decided:** the breath is accepted as coded; revision 3's close rule ("not worse in any band") is replaced by the
+    gap's slope against the note and its spread, the median only against the men's own spread; 1-2 kHz and 5-8 kHz
+    are the declared debts uncovered (the pulse, step 8; `V2_ASP`, re-read at step 4); ng's +5.8 is a median over 9
+    tokens (mean +2.1; two silent in every row; ours 4-19 dB too loud re its vowels) → step 5; one more pair set on
+    the 3b page (constant 5.7 against the breath). Records done and pushed by Fable (revision 6's row 1; `score.py`: a
+    comment only; gate green, no re-record). **Next (Opus):** (2) the by-note table in `m1.py balance`; (3) **3b-3 on
+    these settings** (needs the women's files: `tools/setup.sh`, full); (4) 3b closes, listening page; (5) step 4.

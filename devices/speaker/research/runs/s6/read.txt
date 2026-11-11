@@ -1,0 +1,87 @@
+median ours - man per vowel token (bands re 100-500 Hz; level re the phrase's vowel median)
+                                           0.5-1  1-2  2-3  3-5  5-8  8-12  level
+A all                              n 380   +3.7  +2.7  -1.5  -3.5  +0.5  -7.9  +0.2
+A < 175 Hz  P 5.7                  n 107   +5.1  +5.0  -0.9  -2.0  +2.7  +0.1  +2.3
+A 175-195   P 5.7                  n  73   +5.4  +2.6  +0.8  +0.3  +0.6  -6.0  +1.8
+A 195-230   P 5.7                  n 122   +3.7  +3.3  -1.1  -2.5  +1.3  -8.9  -1.5
+A 230-270   P 5.7                  n  59   +1.8  -0.9  -5.6  -6.9  -2.6 -17.0  -2.4
+A >= 270    P 5.7                  n  19   -3.4  -8.5 -10.8 -18.5 -12.5 -24.4  -3.8
+D all                              n 380   +4.3  +3.7  +0.5  -1.2  +3.7  -2.4  +0.3
+D < 175 Hz  P 5.7                  n 107   +5.1  +5.0  -0.9  -2.0  +2.7  +0.1  +1.9
+D 175-195   P 5.7                  n  73   +5.4  +2.8  +0.8  +0.3  +1.3  -5.8  +1.0
+D 195-230   P 6.1                  n 122   +3.7  +3.8  +0.7  -0.5  +4.0  -4.3  -1.2
+D 230-270   P 7.0                  n  59   +2.6  +3.0  +1.5  -1.1  +6.0  +0.7  -1.1
+D >= 270    P 8.4                  n  19   -2.5  -1.2  +1.2  -0.9  +5.9  -2.6  -1.8
+E all                              n 380   +4.0  +3.1  -0.7  -2.2  +1.5  -7.3  +0.4
+E < 175 Hz  P 4.7                  n 107   +4.8  +3.6  -3.1  -5.2  -4.5 -14.6  +1.3
+E 175-195   P 5.3                  n  73   +5.3  +2.6  -0.9  -1.6  +0.5 -10.4  +1.2
+E 195-230   P 6.1                  n 122   +3.7  +3.8  +0.7  -0.5  +3.8  -4.4  -0.6
+E 230-270   P 7.0                  n  59   +2.6  +3.0  +1.5  -1.2  +6.0  +0.7  -0.7
+E >= 270    P 8.4                  n  19   -2.5  -1.2  +1.2  -0.9  +5.9  -2.6  -0.9
+
+slope of (ours - man) against the note, dB per octave (least squares, all vowel tokens; +- 1 s.e.)
+A  -5.9±0.7  -9.8±1.3  -9.1±1.5 -11.0±1.6 -11.1±1.8 -19.0±1.9  -8.3±1.0
+D  -4.5±0.7  -4.5±1.2  -0.5±1.4  -0.1±1.3  +0.8±1.6  -3.2±1.9  -4.5±0.8
+E  -4.2±0.7  -2.7±1.2  +2.8±1.4  +4.2±1.4 +11.1±1.7 +14.0±2.0  -3.0±0.8
+
+the men themselves and ours alone: slope of the token's own value against the note, dB per octave
+man   +3.5  +2.9  +2.3  +1.2  +1.1  -2.5  +5.4
+ours A  -2.4  -6.9  -6.8  -9.9 -10.0 -21.5  -2.9
+ours D  -0.9  -1.6  +1.8  +1.1  +1.8  -5.7  +0.9
+ours E  -0.7  +0.2  +5.1  +5.3 +12.2 +11.5  +2.4
+
+spread of the gap over tokens (p75 - p25), dB
+A   5.2   9.4  10.6  11.5  13.6  16.8   5.2
+D   5.1   8.6   9.4  10.0  11.2  13.6   4.6
+E   5.1   8.0  10.1  11.1  12.6  17.1   4.1
+
+per token, row - A (median): below / above the reference note
+D < 195   n 180   +0.0  +0.0  +0.0  +0.0  -0.0  +0.0  -0.0
+D >= 195  n 200   +0.3  +1.0  +2.3  +3.6  +3.0  +5.5  +0.5
+E < 195   n 180   -0.1  -0.6  -1.8  -2.1  -4.5  -9.0  -0.8
+E >= 195  n 200   +0.3  +1.0  +2.3  +3.6  +3.0  +5.6  +1.1
+
+by song group and man (all vowel tokens, median gap)
+A fit 05/11                        n 184   +4.6  +4.2  -0.9  -1.2  +0.5  -7.4  +0.4
+A test 15/20                       n 196   +2.6  +1.4  -1.9  -5.2  +0.5  -8.9  +0.1
+A JLEE                             n 143   +4.4  +3.0  -3.1  -5.1  -3.9 -10.9  +0.1
+A VKOW                             n 131   +4.5  +5.1  +2.3  +2.3  +4.1  -7.6  +0.4
+A JTAN                             n 106   +1.9  +0.7  -3.2  -5.8  +3.8  -4.0  +0.2
+D fit 05/11                        n 184   +5.1  +4.9  +0.8  +0.8  +3.7  -2.5  +0.6
+D test 15/20                       n 196   +2.7  +2.5  -0.1  -2.8  +3.6  -2.2  +0.0
+D JLEE                             n 143   +4.9  +4.0  -1.6  -1.6  -0.3  -4.0  +0.0
+D VKOW                             n 131   +4.6  +6.2  +3.1  +3.0  +5.7  -4.4  +0.6
+D JTAN                             n 106   +2.0  +1.1  -1.4  -5.0  +5.7  +1.3  +0.3
+E fit 05/11                        n 184   +4.8  +4.5  -0.6  -0.6  +1.5  -7.9  +0.4
+E test 15/20                       n 196   +2.8  +2.0  -0.9  -3.9  +1.6  -6.8  +0.4
+E JLEE                             n 143   +4.8  +3.5  -2.9  -3.9  -3.5  -8.2  -0.0
+E VKOW                             n 131   +4.6  +5.9  +2.0  +2.4  +3.4  -8.0  +0.4
+E JTAN                             n 106   +2.0  +1.0  -1.6  -5.9  +4.5  -4.9  +0.6
+
+pitch (vowels >= 80 ms): failing > 50 cents or silent
+A all      n 368 failing  8.7 %  median +3 cents
+A < 150 Hz n  40 failing  2.5 %  median +2 cents
+A 150-195  n 135 failing  1.5 %  median +1 cents
+A >= 195   n 193 failing 15.0 %  median +4 cents
+D all      n 368 failing  7.3 %  median +2 cents
+D < 150 Hz n  40 failing  2.5 %  median +2 cents
+D 150-195  n 135 failing  1.5 %  median +1 cents
+D >= 195   n 193 failing 12.4 %  median +4 cents
+E all      n 368 failing  7.3 %  median +2 cents
+E < 150 Hz n  40 failing  2.5 %  median +2 cents
+E 150-195  n 135 failing  1.5 %  median +1 cents
+E >= 195   n 193 failing 12.4 %  median +4 cents
+
+nasals (m n ng): median gap, and ng per token (level ours / man, voiced share)
+A m n ng                           n 111  +10.5  +9.8  +5.6  +3.0  +6.9  -0.4  +1.7
+D m n ng                           n 111  +10.6 +10.1  +7.7  +4.7  +8.2  +3.1  +1.6
+E m n ng                           n 111  +10.4  +9.7  +6.1  +4.2  +3.0  -6.2  +1.5
+JLEE_sing_05 0 4.59 s 353 ms note 299 | A P 5.7 lev -0.3 (man -14.2) 3-5k -57.0 (man -42.1) 5-8k -50.0 (man -48.1) voiced 1.00 | D P 8.7 lev +5.0 (man -14.2) 3-5k -31.6 (man -42.1) 5-8k -31.7 (man -48.1) voiced 1.00 | E P 8.7 lev +5.1 (man -14.2) 3-5k -31.6 (man -42.1) 5-8k -31.7 (man -48.1) voiced 1.00
+JLEE_sing_05 1 1.44 s 156 ms note 268 | A P 5.7 lev +2.4 (man -5.5) 3-5k -52.1 (man -27.5) 5-8k -55.0 (man -39.5) voiced 1.00 | D P 7.7 lev +1.2 (man -5.5) 3-5k -25.8 (man -27.5) 5-8k -29.3 (man -39.5) voiced 1.00 | E P 7.7 lev +1.2 (man -5.5) 3-5k -25.8 (man -27.5) 5-8k -29.3 (man -39.5) voiced 1.00
+JLEE_sing_05 4 2.24 s 357 ms note 219 | A P 5.7 lev -111.2 (man -3.2) 3-5k -63.0 (man -26.3) 5-8k -61.3 (man -28.8) voiced 0.00 | D P 6.4 lev -97.8 (man -3.2) 3-5k -74.4 (man -26.3) 5-8k -71.0 (man -28.8) voiced 0.00 | E P 6.4 lev -97.8 (man -3.2) 3-5k -74.4 (man -26.3) 5-8k -71.0 (man -28.8) voiced 0.00
+VKOW_sing_05 0 4.51 s 451 ms note 236 | A P 5.7 lev -1.3 (man -4.2) 3-5k -32.0 (man -45.7) 5-8k -29.0 (man -51.1) voiced 1.00 | D P 6.9 lev +0.2 (man -4.2) 3-5k -26.8 (man -45.7) 5-8k -24.7 (man -51.1) voiced 1.00 | E P 6.9 lev +0.2 (man -4.2) 3-5k -26.8 (man -45.7) 5-8k -24.7 (man -51.1) voiced 1.00
+VKOW_sing_05 1 1.61 s 127 ms note 209 | A P 5.7 lev -3.6 (man -0.3) 3-5k -19.8 (man -42.4) 5-8k -25.1 (man -43.5) voiced 1.00 | D P 6.0 lev -3.1 (man -0.3) 3-5k -19.2 (man -42.4) 5-8k -24.6 (man -43.5) voiced 1.00 | E P 6.0 lev -2.5 (man -0.3) 3-5k -19.2 (man -42.4) 5-8k -24.6 (man -43.5) voiced 1.00
+VKOW_sing_05 3 2.28 s 254 ms note 177 | A P 5.7 lev -92.7 (man -4.0) 3-5k -80.6 (man -34.7) 5-8k -80.1 (man -38.5) voiced 0.00 | D P 5.7 lev -93.2 (man -4.0) 3-5k -79.8 (man -34.7) 5-8k -79.2 (man -38.5) voiced 0.00 | E P 5.2 lev -94.0 (man -4.0) 3-5k -76.4 (man -34.7) 5-8k -72.3 (man -38.5) voiced 0.00
+JLEE_sing_11 6 2.76 s 161 ms note 133 | A P 5.7 lev -3.9 (man -9.1) 3-5k -28.2 (man -27.4) 5-8k -30.2 (man -41.0) voiced 1.00 | D P 5.7 lev -3.9 (man -9.1) 3-5k -28.2 (man -27.4) 5-8k -30.2 (man -41.0) voiced 1.00 | E P 4.5 lev -4.3 (man -9.1) 3-5k -31.9 (man -27.4) 5-8k -39.7 (man -41.0) voiced 1.00
+JLEE_sing_15 2 2.64 s 199 ms note 169 | A P 5.7 lev +0.3 (man -7.1) 3-5k -31.4 (man -23.2) 5-8k -31.4 (man -30.6) voiced 1.00 | D P 5.7 lev -1.4 (man -7.1) 3-5k -31.3 (man -23.2) 5-8k -31.2 (man -30.6) voiced 1.00 | E P 4.9 lev -3.0 (man -7.1) 3-5k -33.9 (man -23.2) 5-8k -38.8 (man -30.6) voiced 1.00
+JTAN_sing_15 2 2.91 s 137 ms note 154 | A P 5.7 lev -0.5 (man -13.2) 3-5k -30.1 (man -34.0) 5-8k -30.8 (man -41.0) voiced 1.00 | D P 5.7 lev -1.7 (man -13.2) 3-5k -30.0 (man -34.0) 5-8k -30.7 (man -41.0) voiced 1.00 | E P 4.5 lev -2.8 (man -13.2) 3-5k -34.2 (man -34.0) 5-8k -38.2 (man -41.0) voiced 1.00

@@ -146,6 +146,8 @@ P_ONSET_THR = 3.88        # cmH2O, onset threshold of our folds (gate S2, measur
 # - no fall below F_REF, hand-picked (revision 5, decision 3): people do lower the pressure on low notes, but our folds'
 #   onset threshold (P_ONSET_THR 3.88) is above people's there; the rule as first coded gave 2.9-3.9 cmH2O on the lowest
 #   notes and they drifted flat (runs/s2b). Debt for step 8 with the fold question.
+#   Checked on the men (revision 6, runs/s6): with the rule falling below F_REF too (floor 4.5) the notes under 175 Hz
+#   stand 3-15 dB under the men from 2 to 12 kHz; with this floor the gap does not tilt with the note.
 # - BREATH_CAP 15 cmH2O, hand-picked (revision 3): the S1 probe's folds are steady at 12 and jump at 20; also the top of
 #   the pitch map's measured range (pitch_map2.PS). Nothing in the bench reaches it (s2b: max 9.7).
 # The breath follows the note, not vibrato: the target pitch is smoothed over BREATH_TAU (hand-picked: the breath muscles

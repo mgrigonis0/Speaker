@@ -38,6 +38,8 @@ stop edges > 35 or failing > 5 %, neither met). The code reproduces the probe's 
   from the breath noise) are both touched: the second partly paid by the breath.
 - The check row's scoreboard is `runs/b2_ear1` (same settings, `SPEAKER_EAR_N=1`; run to attribute the band move).
 - Watch: **ng** +5.8 dB (9 tokens; with one pass +5.6, with b2's rule +2.2: the breath); nasals as a class +0.05.
+  Read per token at the stop point (plan revision 6, reading 6; `runs/s6`): the number is a median over 9 tokens
+  (mean +2.1); two ng are silent in every row; not a breath problem → step 5.
 
 - Map: none here (no part's understanding changed; the breath's effect on the bands is P2's); the discovery lines go in
   when 3b closes, with s2b's.
