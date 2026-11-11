@@ -7,7 +7,8 @@ What a user would give the device: the words (CMU dictionary pronunciation; a br
 vowel count differs from the sung line, as lyrics.parse allows) and one note per syllable. The notes are taken from the man
 (his median pitch over each vowel, rounded to the nearest semitone; a syllable lasts from his vowel onset to the next one)
 so that the melody is the song's and only the timing inside the syllables is ours: `score.timeline`, no human_bench
-mapping (no REL_FRAC, no pitch correction). Tracked only (plan): nothing is fitted to this.
+mapping (no REL_FRAC). The pitch goes through `score.pitch_command` and `score.ear` like the bench's (revision 5; both off
+by default until step 3b closes). Tracked only (plan): nothing is fitted to this.
 """
 import os, sys, json
 import numpy as np
@@ -65,8 +66,13 @@ def render(tag='typed'):
             f0[tt >= t] = 440.0 * 2 ** ((m - 69) / 12); t += d
         N = int(nf / cps * v2.FS)
         hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
-        y, ug, ag = v2.synth(np.asarray(art['aopen'], float), np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']),
-                             f0, SC.breath(f0, cps, N), teeth=art['teeth'], holds=hv)
+        areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N)
+        go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f, Pl,
+                                teeth=art['teeth'], holds=hv)
+        # plan revision 5: the score's notes through the body's pitch map (SPEAKER_PITCHMAP) and the singer's ear
+        # (SPEAKER_EAR_N passes, listening over the notes' span); both off by default = the target itself, no pass
+        cmd = SC.pitch_command(f0, areas, art['lens'], cps)
+        (y, ug, ag), _ = SC.ear(go, cmd, f0, tt < t, cps, HB.f0_hi(name))
         fn = 'ty_%s_p%02d_%s' % (name, idx, tag); v2.save(y, fn)
         ev = [(str(k_), str(ph), float(a), float(b)) for k_, ph, a, b, p in art['events']]
         json.dump(dict(name=name, idx=idx, text=text, notes=notes, man_vowels=nv, syllables=n_syl, events=ev),

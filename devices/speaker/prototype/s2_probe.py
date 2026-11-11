@@ -13,7 +13,7 @@ from scipy.signal import butter, sosfiltfilt
 from concurrent.futures import ProcessPoolExecutor
 
 # the expansion guard of v2.synth made swappable (same code otherwise)
-_OLD = "Pl[min(int(a_ * FS), len(Pl) - 1)] >= 0.9 * np.max(Pl)"
+_OLD = "env[min(int(a_ * FS), N - 1)] >= 0.9 * emax"     # v2.synth's guard since revision 5 (before: Pl against its max)
 _src = inspect.getsource(v2.synth); assert _OLD in _src
 exec(compile(_src.replace(_OLD, "GUARD(Pl, a_)"), 'v2_synth_probe', 'exec'), v2.__dict__)
 OLD_GUARD = lambda Pl, a_: Pl[min(int(a_ * v2.FS), len(Pl) - 1)] >= 0.9 * np.max(Pl)
@@ -23,6 +23,12 @@ def breath_floor(f0_frames, cps):          # score.breath_frames with the rise o
     lf = np.log2(f); k = max(1, int(SC.BREATH_TAU * cps)); pad = np.r_[np.full(k, lf[0]), lf, np.full(k, lf[-1])]
     lf = np.convolve(pad, np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
     return np.minimum(15.0, 5.7 * 2.0 ** (SC.BREATH_S * np.maximum(0.0, lf - np.log2(SC.F_REF / v2.FOLD_L))))
+
+def breath_b2(f0_frames, cps):             # the rule as coded in b2 (no floor, no cap): rows B, C (score has the floor since revision 5)
+    f = np.asarray(f0_frames, float).copy(); ok = f > 0; f = np.interp(np.arange(len(f)), np.nonzero(ok)[0], f[ok])
+    lf = np.log2(f); k = max(1, int(SC.BREATH_TAU * cps)); pad = np.r_[np.full(k, lf[0]), lf, np.full(k, lf[-1])]
+    lf = np.convolve(pad, np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
+    return 5.7 * 2.0 ** (SC.BREATH_S * (lf - np.log2(SC.F_REF / v2.FOLD_L)))
 
 def edges(x, sr, seg):                     # stop_edges.measure on an array
     x = x / (np.abs(x).max() + 1e-12)
@@ -52,7 +58,7 @@ def one(arg):
     hv = [(a, b) for k, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
     out = dict(name=name, idx=idx, rows={})
     for row in rows:
-        SC.BREATH_P = 0.0 if row == 'A' else 5.7; SC.breath_frames = breath_floor if row == 'D' else real_bf
+        SC.BREATH_P = 0.0 if row == 'A' else 5.7; SC.breath_frames = breath_floor if row == 'D' else breath_b2 if row in 'BC' else real_bf
         v2.GUARD = (lambda Pl, a_: env[min(int(a_ * v2.FS), N - 1)] >= 0.9) if row in 'CD' else OLD_GUARD
         Pl = SC.breath(f0, cps, N) if SC.BREATH_P > 0 else v2.lung(N, 5.7)
         go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f, Pl, teeth=art['teeth'], holds=hv)[0]

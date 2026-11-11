@@ -457,10 +457,15 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None, teeth=None,
     ve = np.zeros(N); cexp = np.zeros(ncell)
     if holds and EXPV > 0:
         tgt = np.zeros(N)
+        # "is the breath up" is read from the breath's onset / release envelope (lung's shape, every caller's), not from
+        # the pressure against the phrase's highest: with a breath that follows the notes the old test left every voiced
+        # hold below the top note without its expansion (plan revision 5, decision 4; runs/s2b). Identical at constant
+        # pressure (Pl = P0 x lung's shape), so the gate's sound print does not move.
+        env = lung(N, 1.0); emax = float(env.max())
         for a_, b_ in holds:
             # expansion serves ongoing voicing: no expansion before the breath is up (a sealed cavity enlarged with no
             # inflow sucks: the line-initial g of "Give" made a +37 dB implosive release)
-            if Pl[min(int(a_ * FS), len(Pl) - 1)] >= 0.9 * np.max(Pl):
+            if env[min(int(a_ * FS), N - 1)] >= 0.9 * emax:
                 tgt[int(a_ * FS):int(b_ * FS)] = EXPV
         from scipy.signal import lfilter
         al = 1 - np.exp(-1 / (EXPT * FS)); ve = lfilter([al], [1, -(1 - al)], tgt)

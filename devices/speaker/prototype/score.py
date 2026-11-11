@@ -135,16 +135,26 @@ def trans(ph):
 
 P_ONSET_THR = 3.88        # cmH2O, onset threshold of our folds (gate S2, measured)
 
-# plan step 3b-1 (2026-11-11, revision 2): the singer's breath per note (skill, kind b). Lung pressure follows the note:
-# P = BREATH_P x 2^(BREATH_S x octaves above F_REF); singers roughly double the pressure per octave (map 03 / 04). Fitted on
-# the fit songs (runs/b1); 0 = off (the old constant 5.7 cmH2O of every caller). F_REF: the men's median note on the fit
-# songs (measured: 195 Hz, p10-p90 147-258, NUS JLEE / VKOW songs 05 / 11); a body's reference moves with its fold length
-# (Titze 1989: F0 x 1.6 for the female folds, v2.FOLD_L) - anatomy, not a refit. The breath follows the note, not vibrato:
-# the target pitch is smoothed over BREATH_TAU (hand-picked: the breath muscles are slower than the larynx; 0.1 s).
+# plan step 3b (revision 5, 2026-11-11): the singer's breath per note (skill, kind b). Lung pressure follows the note:
+# P = BREATH_P x 2^(BREATH_S x max(0, octaves above F_REF)), capped at BREATH_CAP. 0 = off (the old constant 5.7 cmH2O of
+# every caller). Nothing fitted (the b1 fit is dropped, revision 3):
+# - BREATH_P 5.7 cmH2O: the plan's speech level (every earlier caller's constant).
+# - BREATH_S 1.0, published: Sundberg, Titze & Scherer 1993 (J. Voice 7; ten singers about doubled Ps per octave;
+#   Bjorkner 2008 the same for opera and musical-theatre men).
+# - F_REF: the men's median note on the fit songs (measured: 195 Hz, p10-p90 147-258, NUS JLEE / VKOW songs 05 / 11); a
+#   body's reference moves with its fold length (Titze 1989: F0 x 1.6 for the female folds, v2.FOLD_L) - anatomy, not a refit.
+# - no fall below F_REF, hand-picked (revision 5, decision 3): people do lower the pressure on low notes, but our folds'
+#   onset threshold (P_ONSET_THR 3.88) is above people's there; the rule as first coded gave 2.9-3.9 cmH2O on the lowest
+#   notes and they drifted flat (runs/s2b). Debt for step 8 with the fold question.
+# - BREATH_CAP 15 cmH2O, hand-picked (revision 3): the S1 probe's folds are steady at 12 and jump at 20; also the top of
+#   the pitch map's measured range (pitch_map2.PS). Nothing in the bench reaches it (s2b: max 9.7).
+# The breath follows the note, not vibrato: the target pitch is smoothed over BREATH_TAU (hand-picked: the breath muscles
+# are slower than the larynx; 0.1 s).
 BREATH_P = float(os.environ.get('SPEAKER_BREATH_P', '0'))
 BREATH_S = float(os.environ.get('SPEAKER_BREATH_S', '1.0'))
 F_REF = 195.0
 BREATH_TAU = 0.10
+BREATH_CAP = 15.0
 
 
 def breath_frames(f0_frames, cps):
@@ -158,7 +168,7 @@ def breath_frames(f0_frames, cps):
     pad = np.r_[np.full(k, lf[0]), lf, np.full(k, lf[-1])]
     lf = np.convolve(pad, np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
     ref = F_REF / v2.FOLD_L
-    return BREATH_P * 2.0 ** (BREATH_S * (lf - np.log2(ref)))
+    return np.minimum(BREATH_CAP, BREATH_P * 2.0 ** (BREATH_S * np.maximum(0.0, lf - np.log2(ref))))
 
 
 def breath(f0_frames, cps, N):
@@ -199,6 +209,37 @@ def pitch_command(f0_frames, areas, lens, cps):
     F1 = np.clip(F1, 250.0, 900.0)                                       # the map's vowels span F1 ~330-690 Hz
     k = max(1, int(0.05 * cps)); F1 = np.convolve(np.r_[np.full(k, F1[0]), F1, np.full(k, F1[-1])], np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
     return PM.command(f0, breath_frames(f0, cps), F1)
+
+
+# plan revision 5, decision 2 (2026-11-11): the singer's ear (control, kind b; render time is free). The body sings, hears
+# its own note, and scales the pitch command by target / heard per frame where both are voiced; the ratio is smoothed over
+# 50 ms and clipped to EAR_CLIP per pass (the bench's code since R41, moved here unchanged so the bench and typed text use
+# the same ear). EAR_N passes; 0 = off. Default 0 until step 3b closes (then 2: runs/s2b, 3.0 % of the men's vowels
+# failing with the map and the breath, against 8.7 % with one pass). Clip and smoothing: the bench's values (R41 / P3),
+# carried over unchanged, not re-derived here.
+EAR_N = int(os.environ.get('SPEAKER_EAR_N', '0'))
+EAR_CLIP = (0.8, 1.25)
+EAR_SMOOTH = 0.05          # s
+
+
+def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None):
+    """the ear's correction: go(cmd) -> (sound at 44.1 kHz, ...); target pitch per frame (Hz); mask: frames the ear
+    listens to (where the target means a note). out: go(cmd) if already rendered. -> (go's output, command) after n passes."""
+    import parselmouth
+    n = EAR_N if n is None else int(n)
+    cmd = np.asarray(cmd, float).copy(); target = np.asarray(target, float); nf = len(cmd); fr = np.arange(nf)
+    out = go(cmd) if out is None else out
+    k = max(1, int(round(EAR_SMOOTH * cps)))
+    for _ in range(n):
+        p = parselmouth.Sound(np.asarray(out[0], float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=f0_hi)
+        fo = np.interp(fr / cps, p.xs(), p.selected_array['frequency'])
+        r = np.where((fo > 0) & np.asarray(mask, bool), target / np.maximum(fo, 1), np.nan)
+        ok = ~np.isnan(r)
+        if ok.sum() <= 5: break
+        r = np.interp(fr, np.nonzero(ok)[0], r[ok]); r = np.convolve(r, np.ones(k) / k, 'same')
+        cmd = cmd * np.clip(r, *EAR_CLIP)
+        out = go(cmd)
+    return out, cmd
 
 
 def t_voice(P0=5.7):

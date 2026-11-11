@@ -126,19 +126,12 @@ def render(name, idx, tag='r41'):
     # one open-loop pass does it: the command is scaled by (his pitch / ours) per frame where both are voiced, smoothed 50 ms.
     # Declared, so that the comparison is about the sound and not a semitone of detuning.
     if PITCH_FIX:
-        # P3 (2026-11-11): HB_PITCHFIX_N passes (default 1 = as before); each pass multiplies the command by (his / ours),
-        # clipped to 0.8-1.25 per pass, so N passes can move it by 0.8^N ... 1.25^N
-        import parselmouth
-        cmd = f0c.copy()
-        for _ in range(int(os.environ.get('HB_PITCHFIX_N', '1'))):
-            p = parselmouth.Sound(np.asarray(y, float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=f0_hi(name))
-            fo = np.interp(np.arange(nf) / cps, p.xs(), p.selected_array['frequency'])
-            r = np.where((fo > 0) & (np.arange(nf) >= i0) & (np.arange(nf) < i0 + n), f0 / np.maximum(fo, 1), np.nan)
-            ok = ~np.isnan(r)
-            if ok.sum() <= 5: break
-            r = np.interp(np.arange(nf), np.nonzero(ok)[0], r[ok]); r = np.convolve(r, np.ones(5) / 5, 'same')
-            cmd = cmd * np.clip(r, 0.8, 1.25)
-            y, ug, ag = go(cmd)
+        # P3 (2026-11-11): each pass multiplies the command by (his / ours), clipped to 0.8-1.25 per pass. Revision 5: the
+        # pass is the singer's ear in score (SC.ear); its passes are SPEAKER_EAR_N when set (> 0), else HB_PITCHFIX_N
+        # (default 1 = as before). The ear listens where the man sings (his track's frames).
+        npass = SC.EAR_N if SC.EAR_N > 0 else int(os.environ.get('HB_PITCHFIX_N', '1'))
+        fr = np.arange(nf)
+        (y, ug, ag), _ = SC.ear(go, f0c, f0, (fr >= i0) & (fr < i0 + n), cps, f0_hi(name), n=npass, out=(y, ug, ag))
     fn = 'hb_%s_p%02d_%s' % (name, idx, tag)
     v2.save(y, fn)
     # the man's own phrase, cut the same way (LEAD before the first phone), for listening side by side

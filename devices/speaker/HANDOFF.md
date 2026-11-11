@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 20:30, **S2 after 3b-2 decided (Fable): plan revision 5 — back to Opus** (branch `stage-b`)._
+_Last updated: 2026-11-11 21:00, **revision 5 row 1 done (Opus): the code, gate green, no re-record; next row `b2_ear2`** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -173,3 +173,15 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     **Next (Opus):** (1) the code of revision 5's table row 1, gate green without a re-record; (2) row `b2_ear2`
     (prediction: failing <= 4 %, p90 <= 25, stop edges test 32 +- 2, bands +- 1 dB) — holds: no stop; (3) 3b-3;
     (4) 3b closes, listening page; (5) step 4 on the map, the breath and two passes. Nothing default changed; gate green.
+14. **Revision 5, row 1 done (Opus, 2026-11-11 21:00): the code, no physics changed; gate green, no re-record.**
+    - `v2.synth`: the expansion guard reads the breath's envelope (`lung`'s shape ≥ 0.9 × its peak), not `Pl` against
+      the phrase's max; identical at constant pressure (checked: same answer on 400 hold starts at 4.5 / 5.7 / 9 cmH2O).
+    - `score.breath_frames`: `5.7 × 2^(s × max(0, octaves above F_REF))`, capped at `BREATH_CAP` 15 (floor and cap
+      hand-picked and declared in the comment; s 1.0 published). Still off unless `SPEAKER_BREATH_P` is set.
+    - `score.ear(go, cmd, target, mask, cps, f0_hi, n)`: the bench's pass moved unchanged; `SPEAKER_EAR_N` (default 0).
+      `human_bench.render` uses it (passes: `SPEAKER_EAR_N` if > 0, else `HB_PITCHFIX_N`, default 1 = as before);
+      `typed.py` now goes through `score.pitch_command` and `score.ear` (both off by default = renders as before).
+    - `s2_probe.py` keeps the b2 rule as `breath_b2` for its rows B / C, and patches the new guard line.
+    **Next (Opus): row 2, `b2_ear2`** = `bench.py run b2_ear2 --set SPEAKER_PITCHMAP=1 --set SPEAKER_BREATH_P=5.7
+    --set SPEAKER_EAR_N=2` (64 phrases) + `b2_eval` / `stop_edges` / balance / diff against `b2_map1`; prediction in
+    revision 5. Needs the NUS data (`tools/setup.sh`). Commit is local only (not pushed).
