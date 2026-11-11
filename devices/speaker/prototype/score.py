@@ -147,22 +147,58 @@ F_REF = 195.0
 BREATH_TAU = 0.10
 
 
-def breath(f0_frames, cps, N):
-    """lung pressure per sample (dyn / cm^2) for a target pitch per frame (Hz); off -> v2.lung(N, 5.7)"""
+def breath_frames(f0_frames, cps):
+    """the breath's target pressure per frame (cmH2O), before the onset / release envelope: 5.7 when the rule is off"""
     import v2
-    if BREATH_P <= 0:
-        return v2.lung(N, 5.7)
     f = np.asarray(f0_frames, float).copy(); ok = f > 0
-    if not ok.any():
-        return v2.lung(N, BREATH_P)
+    if BREATH_P <= 0 or not ok.any():
+        return np.full(len(f), BREATH_P if BREATH_P > 0 else 5.7)
     f = np.interp(np.arange(len(f)), np.nonzero(ok)[0], f[ok])
     lf = np.log2(f); k = max(1, int(BREATH_TAU * cps))
     pad = np.r_[np.full(k, lf[0]), lf, np.full(k, lf[-1])]
     lf = np.convolve(pad, np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
     ref = F_REF / v2.FOLD_L
-    P = BREATH_P * 2.0 ** (BREATH_S * (lf - np.log2(ref)))
+    return BREATH_P * 2.0 ** (BREATH_S * (lf - np.log2(ref)))
+
+
+def breath(f0_frames, cps, N):
+    """lung pressure per sample (dyn / cm^2) for a target pitch per frame (Hz); off -> v2.lung(N, 5.7)"""
+    import v2
+    if BREATH_P <= 0:
+        return v2.lung(N, 5.7)
+    P = breath_frames(f0_frames, cps)
     Ps = np.interp(np.arange(N) / v2.FS, np.arange(len(P)) / cps, P)
     return v2.lung(N, 1.0) * Ps
+
+
+# 3b-2 (runs/b2, 2026-11-11): the pitch command through the body's own map F0(Q, pressure, F1) (pitch_map2.py, measured on
+# held vowels, nothing fitted), inverted per frame. 0 = the old linear command f0 (Q = f0 / V2_F0Q1).
+PITCHMAP = os.environ.get('SPEAKER_PITCHMAP', '0') == '1'
+F1_STEP = 5            # F1 read every 5th frame (formants4 costs ~50 ms) and smoothed over 100 ms; hand-picked: vowels
+                       # move over 50-100 ms, the pitch command does not need the consonants' F1
+
+
+def pitch_command(f0_frames, areas, lens, cps):
+    """target pitch per frame (Hz) -> the f0 command v2 needs (Hz, = Q x F0_Q1). Off: the target itself."""
+    f0 = np.asarray(f0_frames, float)
+    if not PITCHMAP:
+        return f0
+    import pitch_map2 as PM, sv_fit
+    nf = len(f0); A = np.asarray(areas, float)
+    # F1 only where the tract is open (narrowest cell beyond the larynx >= 0.15 cm^2: vowels, glides); closures and
+    # fricatives are bridged by interpolation (their own F1 means nothing to the folds' note, and the estimate fails shut)
+    idx = [i for i in range(0, nf, F1_STEP) if A[i, 5:].min() >= 0.15]
+    F1v = []
+    for i in idx:
+        try:
+            F1v.append(float(sv_fit.formants4(A[i], float(lens[i]))[0]))
+        except (ZeroDivisionError, FloatingPointError, ValueError):
+            F1v.append(np.nan)
+    idx = np.array(idx, int); F1v = np.array(F1v, float); ok = np.isfinite(F1v)
+    F1 = np.interp(np.arange(nf), idx[ok], F1v[ok]) if ok.sum() else np.full(nf, 500.0)
+    F1 = np.clip(F1, 250.0, 900.0)                                       # the map's vowels span F1 ~330-690 Hz
+    k = max(1, int(0.05 * cps)); F1 = np.convolve(np.r_[np.full(k, F1[0]), F1, np.full(k, F1[-1])], np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
+    return PM.command(f0, breath_frames(f0, cps), F1)
 
 
 def t_voice(P0=5.7):

@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 16:10, **batch `m2` done (Opus): missed, no default changed — next is 3b-2** (branch `stage-b`)._
+_Last updated: 2026-11-11 17:10, **STOP POINT S2 after 3b-2 (`runs/b2`) — switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -148,3 +148,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     listening page as one pair set (old vs new); the ear decides.** The cap holds: "muffled" waits for step 8 with the
     fold question. New switches (defaults unchanged): `V2_AADD`, `v2.impulse(rad=False)`. **Next (Opus): 3b-2** (the
     pitch map on the default tract), 3b-3, listening page, step 4.
+12. **Step 3b-2 (Opus, 2026-11-11 15:45-17:10) → STOP POINT S2: prediction missed** (`runs/b2/note.md`). The body's
+    pitch map (held vowels, 4.5-15 cmH2O, `pitch_map2.py`, `renders/pitch_map_male.json`) inverted per frame in
+    `score.pitch_command` (`SPEAKER_PITCHMAP`, default 0). Men, 64 phrases, vowels failing (> 50 cents or silent):
+    today's linear command + 1 pass 26.9 %; **map + 1 pass 8.7 %, p90 45** (predicted ≤ 5 % / ≤ 35); map, no pass
+    35.9 % (predicted ≤ 15: the static map scatters in lines); map + 1 pass + breath s = 1.0 **7.1 %**, p90 41. The
+    residual sits on 250-300 Hz notes (where ii / uu end at 5.7 cmH2O). The breath rule keeps the vowel bands within
+    ±1 dB but moves the stop edges 29.1 → 43.2 dB at unchanged gains (test songs +0.18). **Fable decides:** accept the
+    map at 8.7 / 7.1 % and go to 3b-3, or one batch on the in-line scatter; whether the breath goes in before step 4
+    (stops then fitted on it). Nothing default changed; gate green. Pushed to `origin/stage-b` with `m2`.

@@ -76,6 +76,11 @@ Synced through: R40 (2026-11-09) — checked R1-R27: the folds, posture and abdu
   1.07) and lifts 1-2 kHz with 2-5. Fitted on the men (`V2_AADD`, m2): not identified — the men's 2-5 kHz differs by
   4 dB between the fit and the test songs; the best point (~0.04) gains nothing. Stays 0.05; returns with styles (step 8)
   against measured flow. Wider tract resonances do **not** loosen the F0-F1 lock (woman's ii 0.82 → 0.78).
+- 2026-11-11 b2 (`runs/b2`): **the body's own pitch map**, held vowels, 4.5-15 cmH2O (`renders/pitch_map_male.json`):
+  usable tops at 5.7 cmH2O ii 244, uu 298, aa 328 Hz; at 15 ii 299, aa 549 (F0 stays under F1). Inverted per frame it
+  lands held notes within −11 … +38 cents (linear Q: +48 … −357), but in lines it scatters (no correction pass: 36 %
+  of vowels > 50 cents, p90 131; one pass: 8.7 %, p90 45; with the breath rising with pitch 7.1 %). Off by default
+  (`SPEAKER_PITCHMAP`); to stop point S2.
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).

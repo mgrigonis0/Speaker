@@ -120,7 +120,8 @@ def render(name, idx, tag='r41'):
     Pl = SC.breath(f0, cps, N) if SC.BREATH_P > 0 else v2.lung(N, P0)
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f,
                             Pl, teeth=art['teeth'], holds=hv)
-    y, ug, ag = go(f0)
+    f0c = SC.pitch_command(f0, areas, art['lens'], cps)       # 3b-2: through the body's map when SPEAKER_PITCHMAP=1
+    y, ug, ag = go(f0c)
     # v2 has no pitch reflex yet: its command -> pitch map is calibrated at one note (V2_F0Q1). A singer corrects by ear; here
     # one open-loop pass does it: the command is scaled by (his pitch / ours) per frame where both are voiced, smoothed 50 ms.
     # Declared, so that the comparison is about the sound and not a semitone of detuning.
@@ -128,7 +129,7 @@ def render(name, idx, tag='r41'):
         # P3 (2026-11-11): HB_PITCHFIX_N passes (default 1 = as before); each pass multiplies the command by (his / ours),
         # clipped to 0.8-1.25 per pass, so N passes can move it by 0.8^N ... 1.25^N
         import parselmouth
-        cmd = f0.copy()
+        cmd = f0c.copy()
         for _ in range(int(os.environ.get('HB_PITCHFIX_N', '1'))):
             p = parselmouth.Sound(np.asarray(y, float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=f0_hi(name))
             fo = np.interp(np.arange(nf) / cps, p.xs(), p.selected_array['frequency'])

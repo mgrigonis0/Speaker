@@ -11,7 +11,7 @@ import os, sys, json, numpy as np
 import cfg  # noqa: F401
 from concurrent.futures import ProcessPoolExecutor
 SHAPES = ('ii', 'uu', 'ow1', 'eh', 'aa')
-PS = (5.0, 7.5, 10.0, 12.5)
+PS = (4.5, 5.7, 7.5, 10.0, 12.5, 15.0)          # b2: the range the breath rule gives (revision 3)
 QS = (0.6, 0.8, 1.0, 1.3, 1.6, 2.0, 2.5, 3.0, 3.5, 4.2, 5.0)
 HERE = os.path.dirname(os.path.abspath(__file__))
 def path(body): return os.path.join(HERE, '..', 'renders', 'pitch_map_%s.json' % body)
