@@ -141,8 +141,14 @@ P_ONSET_THR = 3.88        # cmH2O, onset threshold of our folds (gate S2, measur
 # - BREATH_P 5.7 cmH2O: the plan's speech level (every earlier caller's constant).
 # - BREATH_S 1.0, published: Sundberg, Titze & Scherer 1993 (J. Voice 7; ten singers about doubled Ps per octave;
 #   Bjorkner 2008 the same for opera and musical-theatre men).
-# - F_REF: the men's median note on the fit songs (measured: 195 Hz, p10-p90 147-258, NUS JLEE / VKOW songs 05 / 11); a
-#   body's reference moves with its fold length (Titze 1989: F0 x 1.6 for the female folds, v2.FOLD_L) - anatomy, not a refit.
+# - F_REF: the men's median note on the fit songs (measured: 195 Hz, p10-p90 147-258, NUS JLEE / VKOW songs 05 / 11), i.e.
+#   tension Q 1.13 on the man's folds. Plan revision 7 (decision 2, runs/s7): a body's reference is the note ITS OWN folds
+#   sing at that tension, F_REF x F0_Q1(body) / F0_Q1(man): 195 Hz for the man, 203 Hz for the woman as built (no new
+#   number). Revision 5 took 195 / v2.FOLD_L = 312 Hz from the published length ratio (Titze 1989: 1.6), but step 1b's
+#   folds do not sing 1.6 x higher (her F0 at Q 1 is the man's x 1.04): at 312 her breath stayed at 5.7 cmH2O up to
+#   312 Hz on folds with a man's threshold. DECLARED DEBT: until the fold question (step 8) gives her folds their 1.6,
+#   she sings her notes as a man sings the top of his range (9-15 cmH2O where the published rule gives a woman 5.7-9.6);
+#   when it does, this line gives 312 again. SPEAKER_BREATH_REF=length: revision 5's 312 (the 3b page's women's pair).
 # - no fall below F_REF, hand-picked (revision 5, decision 3): people do lower the pressure on low notes, but our folds'
 #   onset threshold (P_ONSET_THR 3.88) is above people's there; the rule as first coded gave 2.9-3.9 cmH2O on the lowest
 #   notes and they drifted flat (runs/s2b). Debt for step 8 with the fold question.
@@ -155,6 +161,7 @@ P_ONSET_THR = 3.88        # cmH2O, onset threshold of our folds (gate S2, measur
 BREATH_P = float(os.environ.get('SPEAKER_BREATH_P', '0'))
 BREATH_S = float(os.environ.get('SPEAKER_BREATH_S', '1.0'))
 F_REF = 195.0
+BREATH_REF = os.environ.get('SPEAKER_BREATH_REF', 'folds')
 BREATH_TAU = 0.10
 BREATH_CAP = 15.0
 
@@ -169,7 +176,7 @@ def breath_frames(f0_frames, cps):
     lf = np.log2(f); k = max(1, int(BREATH_TAU * cps))
     pad = np.r_[np.full(k, lf[0]), lf, np.full(k, lf[-1])]
     lf = np.convolve(pad, np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
-    ref = F_REF / v2.FOLD_L
+    ref = F_REF / v2.FOLD_L if BREATH_REF == 'length' else F_REF * v2.F0_Q1 / v2.F0_Q1_MAN
     return np.minimum(BREATH_CAP, BREATH_P * 2.0 ** (BREATH_S * np.maximum(0.0, lf - np.log2(ref))))
 
 
@@ -220,6 +227,9 @@ def pitch_command(f0_frames, areas, lens, cps):
 # failing with the map and the breath, against 8.7 % with one pass). Clip and smoothing: the bench's values (R41 / P3),
 # carried over unchanged, not re-derived here.
 EAR_N = int(os.environ.get('SPEAKER_EAR_N', '0'))
+# plan revision 7 (c), 2026-11-12: the command (pitch_map2.command and the ear's passes) never above the highest tension the
+# body's pitch map measured (Q 5.0 x F0_Q1: no new number; runs/s7 fault 3). 0 = unbounded, as before.
+CMDTOP = os.environ.get('SPEAKER_CMDTOP', '1') == '1'
 EAR_CLIP = (0.8, 1.25)
 EAR_SMOOTH = 0.05          # s
 
@@ -240,6 +250,9 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None):
         if ok.sum() <= 5: break
         r = np.interp(fr, np.nonzero(ok)[0], r[ok]); r = np.convolve(r, np.ones(k) / k, 'same')
         cmd = cmd * np.clip(r, *EAR_CLIP)
+        if CMDTOP:            # revision 7 (c): the ear never commands past the tension the body's map measured
+            import pitch_map2 as PM
+            cmd = np.minimum(cmd, PM.top())
         out = go(cmd)
     return out, cmd
 

@@ -60,11 +60,24 @@ def _q_at(f0, P, F1):
     o = np.argsort(w)[:4]; ww = 1.0 / (np.array(w)[o] + 0.05)
     return float(np.sum(ww * np.array(est)[o]) / np.sum(ww))
 
+def top():
+    """plan revision 7 (c): the highest command the map measured (its top tension Q x F0_Q1, Hz); inf without a map.
+    Above it the inversion extrapolated to Q 225 (runs/s7, fault 3), where the folds' own explicit step fails."""
+    import v2
+    if 'top' not in _M:
+        p = path(v2.BODY)
+        if not os.path.exists(p): return float('inf')
+        D = json.load(open(p)); _M['top'] = max(r[0] for R in D['rows'] for r in R['rows']) * D['F0_Q1']
+    return _M['top']
+
 def command(f0, P, F1):
-    """per frame: target f0 (Hz), lung pressure (cmH2O), F1 (Hz) -> the f0 command v2 needs (Q x F0_Q1)"""
+    """per frame: target f0 (Hz), lung pressure (cmH2O), F1 (Hz) -> the f0 command v2 needs (Q x F0_Q1), never above
+    the map's measured top (revision 7 (c); SPEAKER_CMDTOP=0: unbounded, as before)"""
     M = _load(); f0 = np.asarray(f0, float); out = np.zeros_like(f0)
     for i, (a, b, c) in enumerate(zip(f0, np.broadcast_to(P, f0.shape), np.broadcast_to(F1, f0.shape))):
         out[i] = np.exp(_q_at(a, b, c)) * M['F0_Q1'] if a > 0 else 0.0
+    if os.environ.get('SPEAKER_CMDTOP', '1') == '1':
+        out = np.minimum(out, top())
     return out
 
 if __name__ == '__main__':

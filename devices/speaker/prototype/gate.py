@@ -11,6 +11,8 @@ Checks (each on a known case; about a minute):
   vowel    the held vowel voices, and its pitch at Q = 1 is the calibrated one (R40: 160.9 Hz)
   plan     the three test lines' movement plans are the recorded ones (hash)
   sound    the moon line renders with no NaN, twice the same, and its sound print matches the recorded one
+  finite   the woman's held aa with an h at 12.5 cmH2O stays finite (plan revision 7: it diverged before the repairs;
+           s7_probe.py gate, in its own process with V2_BODY=female)
 The scoreboard against the men is bench.py (a fast run after every change to the body); this gate only says that
 nothing broke.
 """
@@ -119,7 +121,21 @@ def checks(record=False):
         bad = [l for l in hs if hs[l] != ref['plan'].get(l)]
         add('plan', not bad, 'all three lines as recorded' if not bad else 'changed: ' + ', '.join(bad))
 
-    y1 = moon(); y2 = moon()
+    try:
+        y1 = moon(); y2 = moon()
+    except v2.NonFinite as e:                       # revision 7 (d): v2 raises on a non-finite render
+        add('sound', False, str(e)); y1 = y2 = None
+    if y1 is not None:
+        _sound(ref, record, add, y1, y2)
+    r = subprocess.run([sys.executable, os.path.join(HERE, 's7_probe.py'), 'gate'], capture_output=True, text=True, cwd=HERE,
+                       env=dict(os.environ, V2_BODY='female'))
+    add('finite', r.returncode == 0, (r.stdout.strip().splitlines() or [r.stderr.strip()[-110:]])[-1][:110])
+    if record or not os.path.exists(REF):
+        json.dump(ref, open(REF, 'w'))
+    return res
+
+
+def _sound(ref, record, add, y1, y2):
     same = bool(np.array_equal(y1, y2)); fin = bool(np.all(np.isfinite(y1)))
     sp = sound_print(y1 / (np.abs(y1).max() + 1e-12))
     if record or 'sound' not in ref:
@@ -128,9 +144,6 @@ def checks(record=False):
         R = np.array(ref['sound'])
         d = float(np.max(np.abs(sp - R)[np.maximum(sp, R) > -60])) if sp.shape == R.shape else 99.0
         add('sound', fin and same and d <= 0.5, 'finite %s, repeatable %s, sound print within %.2f dB of the recorded one (limit 0.5)' % (fin, same, d))
-    if record or not os.path.exists(REF):
-        json.dump(ref, open(REF, 'w'))
-    return res
 
 
 if __name__ == '__main__':

@@ -52,6 +52,17 @@ def render_all(tag, phrases, env, jobs=2, force=False):
     return len(todo)
 
 
+def nonfinite(tag, phrases):
+    """plan revision 7 (d): the renders of a row that were not finite (each render's JSON `health`): [(phrase, t s)]"""
+    out = []
+    for f, i in phrases:
+        p = os.path.join(REN, fn_of(f, i, tag) + '.json')
+        if not os.path.exists(p): continue
+        t = (json.load(open(p)).get('health') or {}).get('nonfinite_at')
+        if t is not None: out.append(('%s p%02d' % (f, i), round(float(t), 3)))
+    return out
+
+
 def table(tag, phrases):
     import human_bench as HB
     rows = []
@@ -108,12 +119,12 @@ def atlas_read(tag):
     return out
 
 
-def write(tag, rows, board, atl, sets, phrases, kind):
+def write(tag, rows, board, atl, sets, phrases, kind, bad=None):
     d = os.path.join(RUNS, tag); os.makedirs(d, exist_ok=True)
     try: commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=HERE, capture_output=True, text=True).stdout.strip()
     except Exception: commit = ''
     S = dict(tag=tag, kind=kind, date=time.strftime('%Y-%m-%d %H:%M'), commit=commit, phrases=[fn_of(f, i, '')[:-1] for f, i in phrases],
-             settings=sets, bench=board, atlas=atl)
+             settings=sets, bench=board, atlas=atl, nonfinite=bad)
     json.dump(S, open(os.path.join(d, 'scoreboard.json'), 'w'), indent=1)
     json.dump(rows, open(os.path.join(d, 'table.json'), 'w'))
     return S
@@ -135,7 +146,8 @@ def diff(a, b):
     ka = {key(w): w for w in Ra}; kb = {key(w): w for w in Rb}
     common = sorted(set(ka) & set(kb))
     A = scoreboard([ka[k] for k in common]); B = scoreboard([kb[k] for k in common])
-    L = ['%s -> %s   %d phones in %d phrases (common)' % (a, b, len(common), len({k[0] for k in common})),
+    nf_ = lambda S: '' if not S.get('nonfinite') else ' [%d NON-FINITE]' % len(S['nonfinite'])
+    L = ['%s%s -> %s%s   %d phones in %d phrases (common)' % (a, nf_(Sa), b, nf_(Sb), len(common), len({k[0] for k in common})),
          '%-14s %5s  %6s %6s %6s   %6s %6s   %s' % ('', 'n', 'ours A', 'ours B', 'change', 'gap A', 'gap B', 'heard right A -> B')]
     def line(lab, x, y):
         if not x or not y: return None
@@ -184,12 +196,15 @@ if __name__ == '__main__':
             keep = args[args.index('--songs') + 1].split(','); phrases = [(f, i) for f, i in phrases if f.split('_')[2] in keep]
         t0 = time.time(); n = render_all(tag, phrases, env, jobs, force)
         print('rendered %d phrases in %.0f s' % (n, time.time() - t0), flush=True)
+        bad = nonfinite(tag, phrases)
         rows = table(tag, phrases)
         atl = atlas_board(tag, env) if not women and ('--atlas' in args or (not fast and '--no-atlas' not in args)) else None
-        write(tag, rows, scoreboard(rows), atl, sets, phrases, 'fast' if fast else 'full')
+        kind = ('fast' if fast else 'full') + (' -- NON-FINITE renders: %d' % len(bad) if bad else '')
+        write(tag, rows, scoreboard(rows), atl, sets, phrases, kind, bad)
         b = baseline()
         if b and b != tag and not women:
             txt = diff(b, tag); open(os.path.join(RUNS, tag, 'diff.txt'), 'w').write(txt + '\n'); print(txt)
+        print('non-finite renders: %d of %d%s' % (len(bad), len(phrases), ''.join('\n  NON-FINITE %s at %.3f s (written as silence)' % b for b in bad)))
         print('total %.0f s -> research/runs/%s/' % (time.time() - t0, tag))
     elif cmd == 'measure':        # measure <render tag> <record tag>: the scoreboard of existing renders, measured again
         import human_bench as HB    # (e.g. HB_ROOM=1 HB_EAR=0 bench.py measure r41 r41_room); nothing is rendered

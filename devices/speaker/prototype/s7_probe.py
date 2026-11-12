@@ -9,6 +9,8 @@ V2_ASP in the environment sets the breath noise's level as usual (body.json: 9; 
     V2_BODY=female python3 s7_probe.py held [old|smooth] [vowels aa,ae,ii] [cmH2O 5.7,8,10,12.5,15]
         per row: first divergence (s) or the h's bands (0.1-0.5 / 0.5-2 / 2-5 / 5-12 kHz, dB), the h's glottal flow
         (median, sd, cm3/s)
+    V2_BODY=female python3 s7_probe.py gate
+        revision 7's finiteness check for gate.py: her held aa + h at 12.5 cmH2O on v2 as it is
     V2_BODY=female python3 s7_probe.py trace [cmH2O 10]
         the state of the last samples before the divergence on aa: glottal flow, fold positions, pressures below / above
 
@@ -21,8 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 
 
 def v2_variant(smooth, debug=False, branch=False):
-    """v2.py's text with the Reynolds number of the breath noise read from the smoothed flow (and, for `trace`, the
-    fold state written out); compiled as its own module"""
+    """v2 compiled as its own module with revision 7's switches set (old: V2_ASPLP / V2_BRANCH 0 = v2 before the
+    repairs; smooth: the Reynolds number from the smoothed flow; branch: the branch edge from the cell's area now), the
+    loud failure off (the probe studies the divergence), and for `trace` the fold state written out. Since revision 7's
+    row 1 the variants are switches in v2.py; only `trace` still edits its text."""
     s = open(os.path.join(HERE, 'v2.py')).read()
 
     def rep(a, b):
@@ -31,24 +35,31 @@ def v2_variant(smooth, debug=False, branch=False):
         s = s.replace(a, b)
     s = s.replace("cache=True", "cache=False")          # a module made from text has no file to cache beside
     rep("HERE = os.path.dirname(os.path.abspath(__file__))", "HERE = %r" % HERE)
-    if smooth:
-        rep("                    Re = RHO * abs(uo) / (MU * LG)\n", "                    Re = RHO * ugl / (MU * LG)\n")
-        a = "        vj = aj * vj + (1 - aj) * abs(ucon) / amin\n"
-        rep(a, a + "        ugl = aj * ugl + (1 - aj) * abs(u[kglot])\n")
-        rep("    vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT)\n", "    vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT); ugl = 0.0\n")
-    if branch:       # the side branches' edges (piriform fossae): the tract cell's half of the inertance from its area now
-        rep("                u[j] = (uo + DT / eL[j] * dp) / (1 + DT * (eR[j] + rk) / eL[j])\n",
-            "                Lj = eL[j]\n"
-            "                if a >= 0 and a < ncell and eaux[j, 0] == 0:\n"
-            "                    Lj = RHO * (l[a] / (2 * A[a]) + cl[b] / (2 * cA[b]))\n"
-            "                u[j] = (uo + DT / Lj * dp) / (1 + DT * (eR[j] + rk) / Lj)\n")
+    env = dict(V2_ASPLP='1' if smooth else '0', V2_BRANCH='1' if branch else '0', V2_NONFINITE_OK='1')
+    old = {k: os.environ.get(k) for k in env}; os.environ.update(env)
     if debug:
         rep("out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)", "out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros((N, 4))")
         rep("        out[n] = o_; ug_o[n] = ug; a1_o[n] = Amin\n",
             "        out[n] = o_; ug_o[n] = ug; a1_o[n, 0] = x1; a1_o[n, 1] = x2; a1_o[n, 2] = Ps; a1_o[n, 3] = Pt\n")
     m = types.ModuleType('v2_s7'); m.__file__ = os.path.join(HERE, 'v2.py')
-    exec(compile(s, 'v2_s7', 'exec'), m.__dict__)
+    try:
+        exec(compile(s, 'v2_s7', 'exec'), m.__dict__)
+    finally:
+        for k, v in old.items():
+            if v is None: os.environ.pop(k, None)
+            else: os.environ[k] = v
     return m
+
+
+def gate_check():
+    """revision 7 (d), for gate.py: the woman's held aa with an h at 12.5 cmH2O on v2 as it is (V2_ASP from body.json)
+    stays finite (before the repairs it diverged at 0.434 s, held.txt). -> (finite, text)"""
+    import v2
+    try:
+        y, ug, ag = held(v2, 'aa', 12.5, 1.9)
+    except v2.NonFinite as e:
+        return False, 'her held aa + h at 12.5 cmH2O: non-finite at %.3f s' % e.t
+    return True, 'her held aa + h at 12.5 cmH2O finite (flow sd in the h %.0f cm3/s)' % ug[int(0.47 * v2.FS):int(0.67 * v2.FS)].std()
 
 
 def held(v2, v, P0, q, dur=0.9):
@@ -79,6 +90,8 @@ if __name__ == '__main__':
                 b = ' '.join('%6.1f' % (10 * np.log10(p[(f >= lo) & (f < hi)].sum() + 1e-30)) for lo, hi in ((100, 500), (500, 2000), (2000, 5000), (5000, 12000)))
                 u = ug[int(0.47 * v2.FS):int(0.67 * v2.FS)]
                 print('%-3s %4.1f  h bands %s   flow %4.0f sd %3.0f' % (v, P0, b, np.median(u), u.std()), flush=True)
+    elif cmd == 'gate':           # V2_BODY=female python3 s7_probe.py gate  (gate.py runs it)
+        ok, txt = gate_check(); print(txt); sys.exit(0 if ok else 1)
     elif cmd == 'trace':
         P0 = float(sys.argv[2]) if len(sys.argv) > 2 else 10.0
         v2 = v2_variant(False, debug=True)

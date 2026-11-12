@@ -41,6 +41,24 @@ JAQ = float(os.environ.get('V2_JAQ', '0.10'))      # R38 free-jet (quadrupole) g
 EXPV = float(os.environ.get('V2_EXP', '8.0'))       # R39 active pharyngeal expansion in voiced obstruent holds, ml (Rothenberg 1968; 0 = off)
 EXPT = 0.08                                          # its time constant, s (Rothenberg 1968: ~70-90 ms)
 ASPG = float(os.environ.get('V2_ASP', '1.0'))      # aspiration level re Story's LeTalker source (1 = published; stage 1: now a flow source)
+# plan revision 7, row 1 (2026-11-12; runs/s7): three faults outside the folds made the woman's renders diverge. Repairs,
+# no new number; the old behaviour stays behind the switches (0 = as before revision 7).
+#   V2_ASPLP  1  the breath noise's Reynolds number from the glottal flow low-passed at 500 Hz (the jet speed's own
+#                smoothing, Birkholz 2014), not from the same sample's flow: read from the same sample, a negative noise
+#                swing over ~half the flow raised the drop, the flow and Re^2 together (+12 % per sample; s7 fault 1)
+#   V2_BRANCH 1  a side branch joined to a tract cell (the piriform fossae) takes that cell's half of its edge (inertance,
+#                viscous and boundary-layer terms) from the cell's area now, as every tract edge does; built from the first
+#                frame, a narrowing cell's resonance passed the explicit step's limit (s7 fault 2)
+#   V2_NONFINITE_OK 0  a render that is not finite raises NonFinite (1 = return it, for probes that study the divergence)
+ASPLP = os.environ.get('V2_ASPLP', '1') == '1'
+BRANCH = os.environ.get('V2_BRANCH', '1') == '1'
+NONFINITE_OK = os.environ.get('V2_NONFINITE_OK', '0') == '1'
+
+
+class NonFinite(RuntimeError):
+    """a render that is not finite (plan revision 7: a loud failure). .t = first non-finite time (s)"""
+    def __init__(self, t, what='sound'):
+        super().__init__('v2: non-finite %s from %.3f s' % (what, t)); self.t = t
 
 # IF72 two-mass constants (Ishizaka & Flanagan 1972), cgs
 M1, M2 = 0.125, 0.025; K1, K2, KC = 80000.0, 8000.0, 25000.0; D1, D2 = 0.25, 0.05; LG = 1.4
@@ -205,6 +223,15 @@ def contact(x, a0, k, LG):
 
 
 @nb.njit(cache=True)
+def visc_nb(A, l, slit):
+    """visc() inside run (revision 7 (b)): the same slit / circle rule"""
+    a = np.sqrt(A / np.pi); b = a
+    if slit and a < 0.6:
+        a = 0.6; b = A / (np.pi * a)
+    return 2.0 * MU * l * (a * a + b * b) / (np.pi * a ** 3 * b ** 3)
+
+
+@nb.njit(cache=True)
 def blcorr(hs, j, u, k, Rv, L, fb):
     """explicit boundary-layer correction (pressure) for edge j: each band of the flow gets R = k sqrt(f_band) where that
     exceeds the steady friction Rv (already implicit); the slow (< 5 Hz) part keeps Rv only. Capped at 0.2 L / dt
@@ -221,14 +248,14 @@ def blcorr(hs, j, u, k, Rv, L, fb):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz, rrk):
+        LG, fsz, rrk, asplp, branch):
     nc = len(cA); ne = len(E)
     A = cA.copy(); l = cl.copy(); V = A * l
     mu = np.zeros(nc); p = np.zeros(nc); wy = np.zeros(nc); wv = np.zeros(nc); uw = np.zeros(nc)
     u = np.zeros(ne); urad = np.zeros(ne)
     x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0
     out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)
-    vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT)
+    vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT); ugl = 0.0        # ugl: |glottal flow| low-passed at 500 Hz (rev. 7)
     # R37 band split of every edge flow: states = low-passes at 5 Hz, 0.8, 2, 4, 8 kHz
     hs = np.zeros((ne, 5)); fcs = np.array([5.0, 800.0, 2000.0, 4000.0, 8000.0]); ah = 1.0 - np.exp(-2 * np.pi * fcs * DT)
     fb = np.sqrt(np.array([500.0, 1265.0, 2828.0, 5657.0, 11314.0]))      # band centres: base 500 Hz below 0.8 kHz (Stage A)
@@ -329,9 +356,18 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 if kin:
                     rk = 0.5 * RHO * abs(uo) * (kf[j] if uo > 0 else kb[j])
                 dp = p[a] - p[b]
-                if bll > 0 and kbl[j] > 0:
-                    dp -= blcorr(hs, j, uo, kbl[j], eR[j], eL[j], fb)
-                u[j] = (uo + DT / eL[j] * dp) / (1 + DT * (eR[j] + rk) / eL[j])
+                Lj = eL[j]; Rj = eR[j]; kj = kbl[j]
+                if branch and a >= 0 and a < ncell and eaux[j, 0] == 0:
+                    # revision 7 (b): a branch off a tract cell (piriform fossae): the cell's half of the edge from its
+                    # area now (inertance, viscous with the slit rule, boundary layer), the branch's half as built
+                    Lj = RHO * (l[a] / (2 * A[a]) + cl[b] / (2 * cA[b]))
+                    Rj = eR[j] + 0.5 * (visc_nb(A[a], l[a], slit) - visc_nb(cA[a], cl[a], slit))     # now - as built
+                    if kj > 0:
+                        s0 = cper[a] * cl[a] / cA[a] ** 2 + cper[b] * cl[b] / cA[b] ** 2
+                        kj = kj * (2 * np.sqrt(np.pi * A[a]) * l[a] / A[a] ** 2 + cper[b] * cl[b] / cA[b] ** 2) / s0
+                if bll > 0 and kj > 0:
+                    dp -= blcorr(hs, j, uo, kj, Rj, Lj, fb)
+                u[j] = (uo + DT / Lj * dp) / (1 + DT * (Rj + rk) / Lj)
             elif k == 2:   # velum port (branch: no kinetic term)
                 lp = eaux[j, 0]
                 Lj = RHO * (lp / vp + l[a] / (2 * A[a]) + l[b] / (2 * A[b]))
@@ -361,7 +397,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     # aspiration: a noise FLOW beside the glottal flow, (Re^2 - Re_c^2) x band-limited noise (Story's LeTalker
                     # source, as the old engine applied it; map 11). R36-R43 added the same number as a pressure
                     # (dyn/cm^2) in the edge: wrong unit, ~no effect (stage 1 diagnosis: hh unchanged with it off).
-                    Re = RHO * abs(uo) / (MU * LG)
+                    Re = RHO * (ugl if asplp else abs(uo)) / (MU * LG)      # revision 7 (a): smoothed flow
                     uasp = max(Re * Re - 1200.0 * 1200.0, 0.0) * anoise[n]
                     u[j] = (uo + DT / Lj * (p[a] - p[b])) / (1 + DT * (Rj + rk) / Lj)
             else:          # lungs
@@ -372,6 +408,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         # jet speed at the narrowest cell, low-passed at 500 Hz (Birkholz 2014)
         ucon = u[kmin] if kmin <= ncell - 2 else u[klip]
         vj = aj * vj + (1 - aj) * abs(ucon) / amin
+        ugl = aj * ugl + (1 - aj) * abs(u[kglot])
         # ---- continuity ----
         net = np.zeros(nc)
         for j in range(ne):
@@ -473,7 +510,11 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None, teeth=None,
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH)
+    if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
+        bad = np.nonzero(~(np.isfinite(o) & np.isfinite(ug)))[0]
+        if len(bad):
+            raise NonFinite(bad[0] / FS)
     y = np.diff(o, prepend=0.0) * FS            # radiated pressure ~ d/dt of the outflow
     y = resample_poly(y, 1, 4)
     return y, ug, ag
@@ -483,6 +524,7 @@ F0_Q1 = float(os.environ.get('V2_F0Q1', '0') or 0) or 136.5     # F0 at Q = 1 (m
 # plan step 1b (2026-11-11): the female body's F0 at Q = 1 is the male calibration times the measured ratio of the two bodies
 # on the same held /u/ of "moon" (gate procedure, command 130 Hz at Q = 1): female 167.7 / male 160.9 Hz (the shorter
 # tract loads the folds less). Measured on the model, not fitted to women's recordings.
+F0_Q1_MAN = F0_Q1                  # the man's (plan revision 7: the breath's reference note reads the ratio)
 if BODY == 'female': F0_Q1 *= 167.7 / 160.9
 
 
@@ -494,7 +536,10 @@ def lung(N, P0, onset=0.45, release=0.25):
 
 def save(y, name):
     import wave, subprocess
-    y = np.asarray(y, float); y = y / (np.max(np.abs(y)) + 1e-12) * 0.89
+    y = np.asarray(y, float)
+    if not np.all(np.isfinite(y)):      # revision 7 (d): never written as silence or noise
+        raise NonFinite(float(np.argmax(~np.isfinite(y))) / 44100.0, 'sound to save')
+    y = y / (np.max(np.abs(y)) + 1e-12) * 0.89
     out = os.path.join(REN, name)
     with wave.open(out + '.wav', 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes((y * 32767).astype('<i2').tobytes())
@@ -530,7 +575,7 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4, rad=True):
     cex = np.zeros(n); cex[0] = 1.0
     o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, vex, cex,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
-                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, LG * FOLD_L, FOLD_L, 1.0 if rad else 1e6)
+                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, LG * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH)
     return o
 
 

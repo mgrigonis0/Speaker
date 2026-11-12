@@ -123,6 +123,29 @@ def render(name, idx, tag='r41'):
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f,
                             Pl, teeth=art['teeth'], holds=hv)
     f0c = SC.pitch_command(f0, areas, art['lens'], cps)       # 3b-2: through the body's map when SPEAKER_PITCHMAP=1
+    fn = 'hb_%s_p%02d_%s' % (name, idx, tag)
+    try:
+        y, ug, ag = _render(go, f0c, f0, nf, i0, n, cps, name)
+        nonfinite = None
+    except v2.NonFinite as e:
+        # plan revision 7 (d): a non-finite render is a loud failure. The phrase is written as silence so the bench's
+        # tables keep their rows (as b3's "silent"), and its JSON says so; bench.py counts, prints and marks the row.
+        print('NON-FINITE %s at %.3f s' % (fn, e.t), file=sys.stderr, flush=True)
+        y = np.zeros(int(len(art['lens']) / cps * 44100)); nonfinite = float(e.t)
+    ya = np.asarray(y, float)
+    health = dict(nonfinite_at=nonfinite, crest=float(np.abs(ya).max() / (np.sqrt(np.mean(ya ** 2)) + 1e-30)) if nonfinite is None else None)
+    v2.save(y, fn)
+    # the man's own phrase, cut the same way (LEAD before the first phone), for listening side by side
+    a = int(max(0.0, t0 - LEAD) * sr); b = int((t1 + 0.25) * sr)
+    v2.save(np.concatenate([np.zeros(int(max(0.0, LEAD - t0) * sr)), x[a:b]]), 'hb_%s_p%02d_man' % (name, idx))
+    json.dump(dict(name=name, idx=idx, t0=t0, t1=t1, off=LEAD - t0, seg=seg, f0_man=[float(v) for v in f_man],
+                   opening=art.get('opening', []), health=health),
+              open(os.path.join(REN, fn + '.json'), 'w'))
+    return fn
+
+
+def _render(go, f0c, f0, nf, i0, n, cps, name):
+    import score as SC
     y, ug, ag = go(f0c)
     # v2 has no pitch reflex yet: its command -> pitch map is calibrated at one note (V2_F0Q1). A singer corrects by ear; here
     # one open-loop pass does it: the command is scaled by (his pitch / ours) per frame where both are voiced, smoothed 50 ms.
@@ -134,21 +157,9 @@ def render(name, idx, tag='r41'):
         npass = SC.EAR_N if SC.EAR_N > 0 else int(os.environ.get('HB_PITCHFIX_N', '1'))
         fr = np.arange(nf)
         (y, ug, ag), _ = SC.ear(go, f0c, f0, (fr >= i0) & (fr < i0 + n), cps, f0_hi(name), n=npass, out=(y, ug, ag))
-    fn = 'hb_%s_p%02d_%s' % (name, idx, tag)
-    # b3 (2026-11-12): the woman's folds can diverge numerically (explicit step, runs/b3); v2.save turns a non-finite
-    # render into silence and a finite blow-up squashes the phrase under the pitch tracker's threshold, so each render
-    # records its own state: first non-finite time (s, None if finite) and the crest (peak / rms of the finite part)
-    ya = np.asarray(y, float); bad = np.nonzero(~np.isfinite(ya))[0]; yf = ya[np.isfinite(ya)]
-    health = dict(nonfinite_at=float(bad[0] / 44100.0) if len(bad) else None,
-                  crest=float(np.abs(yf).max() / (np.sqrt(np.mean(yf ** 2)) + 1e-30)) if len(yf) else None)
-    v2.save(y, fn)
-    # the man's own phrase, cut the same way (LEAD before the first phone), for listening side by side
-    a = int(max(0.0, t0 - LEAD) * sr); b = int((t1 + 0.25) * sr)
-    v2.save(np.concatenate([np.zeros(int(max(0.0, LEAD - t0) * sr)), x[a:b]]), 'hb_%s_p%02d_man' % (name, idx))
-    json.dump(dict(name=name, idx=idx, t0=t0, t1=t1, off=LEAD - t0, seg=seg, f0_man=[float(v) for v in f_man],
-                   opening=art.get('opening', []), health=health),
-              open(os.path.join(REN, fn + '.json'), 'w'))
-    return fn
+    # b3 (2026-11-12) / revision 7: each render records its state: first non-finite time (s, None if finite; v2 now
+    # raises) and the crest (peak / rms: a finite blow-up squashes the phrase under the pitch tracker's threshold)
+    return y, ug, ag
 
 
 def ensure_files(fn, J):
