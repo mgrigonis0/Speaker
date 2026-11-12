@@ -17,5 +17,29 @@
   "kind": "calibration",
   "since": "stage1 C2",
   "why": "aspiration level x9 re Story's LeTalker source as implemented: chosen on the fit songs (stop edges 41.6 -> 37.7), read on the test songs (28.8 vs 34.0; p t k holds within 6 dB of the men), preferred by ear 5 of 6 pairs, 0 against (session 2). OPEN: why the published level is ~19 dB short is not known; a constant that hides a scaling error may not carry to a woman's body"
+ },
+ "SPEAKER_PITCHMAP": {
+  "value": "1",
+  "kind": "plan",
+  "since": "b2 (plan revision 5; 3b closed, revision 8)",
+  "why": "the pitch command through the body's own map F0(Q, pressure, F1) (pitch_map2.py, measured on held vowels 4.5-15 cmH2O, nothing fitted; renders/pitch_map_<body>.json), inverted per frame; men failing vowels 26.9 -> 8.7 % with one ear pass (runs/b2). Bounded at the map's top tension (SPEAKER_CMDTOP, code default 1, revision 7)"
+ },
+ "SPEAKER_BREATH_P": {
+  "value": "5.7",
+  "kind": "plan",
+  "since": "b2_ear2 (plan revisions 5-7; 3b closed, revision 8)",
+  "why": "the singer's breath per note: 5.7 x 2^(max(0, octaves above the reference note)), cap 15 cmH2O (score.breath_frames). 5.7 the speech level every caller had; s 1.0 published (Sundberg, Titze & Scherer 1993); floor and cap hand-picked, the floor checked on the men (runs/s6); the reference note is the body's own folds' at Q 1.13 (195 Hz man, 203 woman as built; revision 7, runs/s7). Removes the gap's tilt with the note at 2-8 kHz (runs/s6). DEBT: the woman sings as a man at the top of his range until step 8 scales her folds"
+ },
+ "SPEAKER_EAR_N": {
+  "value": "2",
+  "kind": "plan",
+  "since": "b2_ear2 (plan revision 5; 3b closed, revision 8)",
+  "why": "the singer's ear, two passes (score.ear; control, kind b, clip and smoothing the bench's since R41): men failing vowels 3.0 %, p90 16 with the map and the breath (runs/b2_ear2), against 8.7 % with one pass; the same ear for the bench and typed text"
+ },
+ "SPEAKER_OPEN_K": {
+  "value": "1.15",
+  "kind": "plan",
+  "since": "r7 / s8 (plan revision 8)",
+  "why": "vowel opening with the note (resonance tuning, kind b): a vowel opens toward its row's open vowel until F1 = k x its note. HELD, NOT FITTED: on the women's fit songs (05 / 11) the declared objective (vowel distance) is flat from 1.15 to 1.30 and falls to the bound 1.2 (runs/r7, runs/s8); 1.15 is the last grid value whose gain over no opening is outside the noise; judged on songs 15 / 20 (women 8.4 % failing) and the men (1 of 488 targets opens). Bounds 1.0-1.2 kept. DEBT (step 8, the lock's depth in lines): close vowels at 400-450 Hz stay locked (13 of 17 of the women's 64 fail); k 1.30 would give 4.2 %, the size of the debt, not an option"
  }
 }

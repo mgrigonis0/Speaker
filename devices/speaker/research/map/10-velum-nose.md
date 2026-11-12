@@ -66,6 +66,9 @@ Synced through: R35b (2026-11-08) — "Our model" and "Open questions" checked a
   clicks (1.48 / 1.53-1.56 / 1.84); the one at the closing after "me" (0.81 s, +18 dB) survives both — not the swing speed, not the
   chunk corner. Two-patch limit reached on the velum; the last one goes back to the port's physics near closure. Ear pending
   (`r32_vpms_moon`).
+- 2026-11-12 s8 (`runs/s8` § 2): after revision 7's three repairs the men's nasals moved −0.082 ± 0.015 dB, paired per
+  token (11 of 108 tokens by more than 0.3 dB, largest 0.54 on n, all toward the singer); liquids did not move (the
+  class median's −0.13 was two tokens swapping). Which repair (the branch edge or the noise's smoothing): not traced.
 
 ## Couplings
 - Reads 09 (oral pressure), 01 (port plan); drives the nose (sound), voice bar (07), pitch (nasal coupling changed note

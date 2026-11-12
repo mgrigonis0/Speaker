@@ -64,12 +64,12 @@ textarea { width: 100%; min-height: 120px; font: 12px/1.4 var(--mono); padding: 
     <p id="intro" class="muted"></p>
   </header>
   <section id="rate">
-    <div><h2>Part 1: how close is ours to the man?</h2>
-      <p class="muted">Play the man, then ours. Same words, timing and pitch. Rate ours, and say how much of the words you would understand without having heard him. Replay as often as you like.</p></div>
+    <div><h2>Part 1: how close is ours to the singer?</h2>
+      <p class="muted">Play the singer, then ours. Same words, timing and pitch. Rate ours, and say how much of the words you would understand without having heard the singer. Replay as often as you like.</p></div>
   </section>
   <section id="pairs">
-    <div><h2>Part 2: which version is closer to the man?</h2>
-      <p class="muted">Two of our versions in hidden order. Pick the one closer to the man, or "no difference".</p></div>
+    <div><h2>Part 2: which version is closer to the singer?</h2>
+      <p class="muted">Two of our versions in hidden order. Pick the one closer to the singer, or "no difference".</p></div>
   </section>
   <section>
     <h2>Anything else you noticed</h2>
@@ -135,7 +135,7 @@ function add(section, it, kind, k) {
   const node = el('div', 'item'); it.kind = kind; it.node = node; items.push(it);
   node.appendChild(el('div', 'num', (kind === 'rate' ? '1.' : '2.') + (k + 1)));
   const body = el('div', 'body'); node.appendChild(body);
-  const pr = el('div', 'row'); pr.appendChild(playBtn('Man', it.man, true));
+  const pr = el('div', 'row'); pr.appendChild(playBtn('Singer', it.man, true));
   if (kind === 'rate') {
     pr.appendChild(playBtn('Ours', it.ours));
     body.appendChild(pr);

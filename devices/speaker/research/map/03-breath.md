@@ -37,6 +37,21 @@ Synced through: R27 (2026-11-08) — checked R1-R27: the model is unchanged; the
 - 2026-11-11 P2 (`runs/p2`): **the bench sings at a speech lung pressure, and that is most of "muffled".** 5.7 → 10 cmH2O moves the
   vowel spectrum at 3-5 kHz by +8.1 dB re 100-500 Hz (ours −3.5 → +4.6 vs the men; ~7-8 cmH2O would match) and 8-12 kHz by +15;
   vowel distance +2.2 → +0.8 dB, nasals +2.2 → +4.6. The 0.5-1 kHz excess (+3.3) does not move with pressure.
+- 2026-11-11 s2b (`runs/s2b`): the published breath rule (5.7 × 2^(octaves above the reference note), s 1.0,
+  Sundberg, Titze & Scherer 1993) as first coded fell to 2.9-3.9 cmH2O on the lowest notes, under our folds' onset
+  threshold (3.88): they drifted flat. The breath rises only above the reference note (floor 5.7, hand-picked).
+- 2026-11-11 s6 (`runs/s6`): **at a constant 5.7 cmH2O our vowels darken with the note; the men's do not.** Gap at
+  3-5 kHz −2.0 dB under 175 Hz → −18.5 at ≥ 270 Hz (−11 dB / octave; 8-12 kHz −19): the folds' threshold rises with the
+  note, so the pressure above it and the flow swing shrink (held aa 383 → 224 cm³/s, 130 → 290 Hz). The breath removes
+  the tilt (−0.1 dB / octave at 3-5 kHz) and moves nothing under the reference note: in this body range and brightness
+  are one control. The rule falling below the reference too (floor 4.5) puts notes under 175 Hz 3-15 dB under the men
+  at 2-12 kHz: the floor is checked on the men.
+- 2026-11-12 s7 / r7 (`runs/s7`, `runs/r7`): a body's reference note is the note its own folds sing at the reference
+  tension (Q 1.13): 195 Hz for the man, **203 Hz for the woman as built** (not the length ratio's 312: her folds do not
+  sing 1.6 × higher, node 04). Her breath then reaches 9-15 cmH2O on her notes (Titze's threshold would give a woman
+  5.7-9.6): declared debt until step 8 scales her folds. Failing 19.3 → 12.2 % with the command's bound (node 04).
+- 2026-11-12 **3b closed** (plan revision 8): `body.json` declares the breath (`SPEAKER_BREATH_P` 5.7, with the map,
+  two ear passes and k 1.15); the 3b listening page holds a pair set constant 5.7 vs the breath and her 312 vs 203.
 
 ## Couplings
 - Drives 04 (Psub), 09 (pressure behind closures), 11 (jet speed cap = lung Bernoulli speed).

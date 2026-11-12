@@ -81,6 +81,24 @@ Synced through: R40 (2026-11-09) — checked R1-R27: the folds, posture and abdu
   lands held notes within −11 … +38 cents (linear Q: +48 … −357), but in lines it scatters (no correction pass: 36 %
   of vowels > 50 cents, p90 131; one pass: 8.7 %, p90 45; with the breath rising with pitch 7.1 %). Off by default
   (`SPEAKER_PITCHMAP`); to stop point S2.
+- 2026-11-11 s2b (`runs/s2b`): **the second harmonic on the first resonance.** After one ear pass, vowels with note /
+  F1 0.45-0.55 fail 18 %, sharp (held uu / eh through the inverse +20 to +40 cents at 0.46-0.50); the map's grid is too
+  coarse to carry the crossing; a second pass removes most of it (two passes + the breath: 3.0 % failing, p90 16).
+- 2026-11-12 s7 (`runs/s7`): **her folds have the man's pitch and threshold.** 174 against 168 Hz at Q 1; aa tops at 351
+  against 328 Hz at 5.7 cmH2O: step 1b scaled mass and stiffness alike with length, which leaves the pitch. People:
+  a woman needs 3.5 cmH2O at 350 Hz, a man 6.6 (Titze 1992); ours 5.7 in either body. Step 8.
+- 2026-11-12 r7 (`runs/r7`): above the map's last usable point the inverted command extrapolated to Q 225 (measured to
+  5.3) and the folds' step failed; the command and the ear are bounded at Q 5.0 × F0_Q1 (`SPEAKER_CMDTOP`, default 1).
+  That bound carries the whole of her 19.3 → 12.2 % (ablation `r7_w0c0`).
+- 2026-11-12 s8 (`runs/s8`): **the lock's depth in lines.** Her close vowels at 400-450 Hz (11-12.6 cmH2O) fail 13 / 11 / 5
+  of 17 at k 1.15 / 1.20 / 1.30 and release at F1 / note 1.30-1.34: in lines F0 locks near 0.77-0.80 × F1, against
+  0.88-0.90 on held vowels at the same pressures and about 0.9-1.0 × R1 in people (Joliveau, Smith & Wolfe 2004). Why
+  deeper in lines (neighbours lowering F1, the note arriving from below): not traced. A second residue at every k: five
+  vowels at F1 / note 1.87-2.22, 115-447 cents sharp (the s2b crossing, in her body). Step 8's test: the 17 fail ≤ 3 at
+  k ≤ 1.15.
+- 2026-11-12 **3b closed** (plan revision 8): `body.json` declares the map (`SPEAKER_PITCHMAP` 1), two ear passes
+  (`SPEAKER_EAR_N` 2) and the vowel opening `SPEAKER_OPEN_K` 1.15, **held, not fitted** (the objective is flat 1.15-1.30
+  and falls to the bound 1.2). Men failing 2.7 %, p90 16; women 8.2 %, p90 40.5.
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).

@@ -21,7 +21,11 @@ LEAD = 0.40
 
 def man_clip(fn, out):
     """the man's phrase cut as human_bench.render cuts it (LEAD before the first phone, 0.25 s after the last)"""
-    J = json.load(open(os.path.join(REN, fn + '_r41.json')))
+    p = os.path.join(REN, fn + '_r41.json')
+    if not os.path.exists(p):      # the women's phrases have no r41 render (2026-11-12): any render's JSON holds the same cut
+        import glob
+        p = sorted(glob.glob(os.path.join(REN, fn + '_*.json')))[0]
+    J = json.load(open(p))
     from scipy.io import wavfile
     sr, x = wavfile.read(os.path.join(NUS_WAV, J['name'] + '.wav')); x = x.astype(float)
     if x.ndim > 1: x = x.mean(1)

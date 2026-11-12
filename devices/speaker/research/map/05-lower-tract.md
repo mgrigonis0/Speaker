@@ -28,6 +28,10 @@ Synced through: R27 (2026-11-08) — checked R1-R27: no run touched the lower tr
   were a speaker's, not a singer's → recalibrated to VocalSet singers.
 - 2026-11-03: Mainka's measured technique replaces the fitted one (−1.2 cm, ×1.45 was too much).
 - 2026-11-01 S2n: ~12 kHz part of the kazoo is the tract (piriform resonances, 1D limit → 06 / S5).
+- 2026-11-12 r7 (`runs/s7`, `runs/r7`): **the piriform branch edge.** The branches' inertance was built from the first
+  frame; when the tract cell they join narrows, its resonance passes the explicit step's limit (1 of 256 renders at her
+  pressures). That cell's half of the edge (inertance, viscous and boundary-layer terms) is now read from its area now
+  (`V2_BRANCH`, default 1); the men within 0.02 dB.
 
 ## Couplings
 - Loads the folds (04: epilarynx sets interaction strength); sets vowel colour and ring (06); larynx height changes length (08).

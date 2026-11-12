@@ -124,6 +124,10 @@ Synced through: R42 (2026-11-09) — tools, yardstick and "discoveries about mea
   agrees with the ear's 5-0 for aspiration 9× (≤ 3 of 6; most pairs differ only in breath noise). Known damage on the men's files:
   clicks 74 %, removed bursts 40 % (weak), 3 kHz low-pass 100 %. Usable as per-class gap sizes, not as a judge. Named events:
   `listening/events.json` (48 located, 6 not locatable — e.g. "next → nest": no k in the man's labels).
+- 2026-11-12 s8 (`runs/s8` § 2): **a difference of two class medians can move 0.1 dB with no token moving.** "The men
+  unchanged" is read per class on the common tokens, paired: mean within ±0.1 dB and no token by more than 1 dB
+  (`s8_probe.py paired A B`; both hand-picked, plan revision 8). The women's balance by note gets her own note bands
+  (< 270, 270-330, 330-400, 400-470, ≥ 470 Hz; `m1.py balance / bynote --women`).
 
 ## Open questions
 - **The human bench against the ear**: does the bench's ranking of two versions follow the user's? (Pairs to be heard.)

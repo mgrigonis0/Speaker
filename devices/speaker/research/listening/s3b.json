@@ -1,0 +1,105 @@
+{
+ "id": "s3b",
+ "seed": 20261112,
+ "title": "Speaker listening session 3 \u2014 pitch, breath, high notes",
+ "intro": "About 15 minutes, 16 pairs. Each pair: the singer, then two versions of ours in blind order. Pick the one closer to the singer (or 'no difference') and note what you hear. Since the last session ours sings its notes through its own folds' pitch map, corrects them by ear twice, and takes more breath on high notes. Twelve pairs are the men, four are women (sung with a woman's tract on folds not yet scaled for her). Listen especially for: muffled or bright, harsh or hissy on the high notes, wrong notes, and which one sounds more like the singer. Headphones help.",
+ "rate": [],
+ "pairs": [
+  {
+   "fn": "hb_JLEE_sing_15_p03",
+   "a": "b3c_m",
+   "b": "b3c_m_p57",
+   "set": "breath"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p07",
+   "a": "b3c_m",
+   "b": "b3c_m_p57",
+   "set": "breath"
+  },
+  {
+   "fn": "hb_JLEE_sing_05_p05",
+   "a": "b3c_m",
+   "b": "b3c_m_p57",
+   "set": "breath"
+  },
+  {
+   "fn": "hb_VKOW_sing_05_p04",
+   "a": "b3c_m",
+   "b": "b3c_m_p57",
+   "set": "breath"
+  },
+  {
+   "fn": "hb_VKOW_sing_20_p06",
+   "a": "b3c_m",
+   "b": "b3c_m_bl",
+   "set": "V2_BL 2.25"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p06",
+   "a": "b3c_m",
+   "b": "b3c_m_bl",
+   "set": "V2_BL 2.25"
+  },
+  {
+   "fn": "hb_JLEE_sing_11_p05",
+   "a": "b3c_m",
+   "b": "b3c_m_bl",
+   "set": "V2_BL 2.25"
+  },
+  {
+   "fn": "hb_VKOW_sing_05_p02",
+   "a": "b3c_m",
+   "b": "b3c_m_bl",
+   "set": "V2_BL 2.25"
+  },
+  {
+   "fn": "hb_VKOW_sing_20_p07",
+   "a": "b3c_m",
+   "b": "b3c_m_ns",
+   "set": "V2_SING 0"
+  },
+  {
+   "fn": "hb_JTAN_sing_20_p02",
+   "a": "b3c_m",
+   "b": "b3c_m_ns",
+   "set": "V2_SING 0"
+  },
+  {
+   "fn": "hb_JLEE_sing_05_p07",
+   "a": "b3c_m",
+   "b": "b3c_m_ns",
+   "set": "V2_SING 0"
+  },
+  {
+   "fn": "hb_VKOW_sing_11_p04",
+   "a": "b3c_m",
+   "b": "b3c_m_ns",
+   "set": "V2_SING 0"
+  },
+  {
+   "fn": "hb_PMAR_sing_15_p03",
+   "a": "b3c_w",
+   "b": "b3c_w312",
+   "set": "women 203 / 312"
+  },
+  {
+   "fn": "hb_NJAT_sing_15_p04",
+   "a": "b3c_w",
+   "b": "b3c_w312",
+   "set": "women 203 / 312"
+  },
+  {
+   "fn": "hb_MPOL_sing_11_p01",
+   "a": "b3c_w",
+   "b": "b3c_w312",
+   "set": "women 203 / 312"
+  },
+  {
+   "fn": "hb_PMAR_sing_05_p04",
+   "a": "b3c_w",
+   "b": "b3c_w312",
+   "set": "women 203 / 312"
+  }
+ ]
+}

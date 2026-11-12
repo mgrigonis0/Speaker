@@ -5,7 +5,8 @@
                                      man2 - man; by vowel height and by man; with the room tail on our side as well; and
                                      (revision 6) the by-note table: five note bands, slope +- s.e., spread, both references
                                      -> research/runs/<tag>/balance[_women].json, balance_tokens[_women].json
-    python3 m1.py bynote <src> ...   the by-note table from stored tokens (<tag>, <tag>:women, s6:A / s6:D / s6:E), no render
+    python3 m1.py bynote <src> ...   the by-note table from stored tokens (<tag>, <tag>:women, s6:A / s6:D / s6:E), no render;
+                                     the women's rows get their own note bands (< 270, 270-330, 330-400, 400-470, >= 470 Hz)
     python3 m1.py rule <tag> [--const s6:A] [--prev <tag>]
                                      revision 6, decision 2 on the men's vowels (exit 1 if it breaks)
     python3 m1.py damage             (a) known damage on the men's own files: a 3 kHz low-pass, a +5 dB shelf under 500 Hz
@@ -101,7 +102,7 @@ def balance(tag, women=False):
     os.makedirs(d, exist_ok=True)
     json.dump(rows, open(os.path.join(d, 'balance_tokens%s.json' % sfx), 'w'))
     out = summary(rows, d)
-    out['by_note'] = bynote(rows, lab=tag + sfx)
+    out['by_note'] = bynote(rows, lab=tag + sfx, women=women)
     json.dump(out, open(os.path.join(d, 'balance%s.json' % sfx), 'w'), indent=1)
 
 
@@ -110,6 +111,10 @@ def balance(tag, women=False):
 # least squares over tokens, +- 1 s.e.) and the spread (p75 - p25), for both references. Replaces "the balance is not worse
 # in any band" (revision 3) as 3b's close rule. Note bands and the octave origin (195 Hz = score.F_REF) are s6_probe's.
 NOTE_BANDS = ((0, 175, '< 175 Hz'), (175, 195, '175-195'), (195, 230, '195-230'), (230, 270, '230-270'), (270, 1e9, '>= 270'))
+# the women's own note bands (plan revision 8, row 1): with the men's, 342 of her 437 tokens fell in '>= 270'. Edges
+# hand-picked to split her notes into five bands of usable size; 400-470 holds the close vowels of step 8's lock test.
+# The slope is read against log2(note / 195) in both bodies; a slope does not depend on that origin.
+NOTE_BANDS_W = ((0, 270, '< 270 Hz'), (270, 330, '270-330'), (330, 400, '330-400'), (400, 470, '400-470'), (470, 1e9, '>= 470'))
 COLS = BN + ['level']
 
 
@@ -127,14 +132,14 @@ def slope(x, y):
     return float(c[0]), float(np.sqrt(rss / (len(x) - 2) / np.sum((x - x.mean()) ** 2)))
 
 
-def bynote(rows, show=True, lab=''):
+def bynote(rows, show=True, lab='', women=False):
     out = {}
     for ref in ('100-500', '0.5-2k'):
         nt, g = gaps(rows, ref)
         if not len(g): continue
         x = np.log2(nt / 195.0)
         o = dict(n=len(g), all=np.round(np.median(g, 0), 1).tolist(), bands={})
-        for lo, hi, name in NOTE_BANDS:
+        for lo, hi, name in (NOTE_BANDS_W if women else NOTE_BANDS):
             q = (nt >= lo) & (nt < hi)
             o['bands'][name] = dict(n=int(q.sum()), median=np.round(np.median(g[q], 0), 1).tolist() if q.any() else None)
         sl = [slope(x, g[:, j]) for j in range(7)]
@@ -144,7 +149,8 @@ def bynote(rows, show=True, lab=''):
         o['men_p75_abs'] = np.round(np.percentile(np.abs(np.array(m2)), 75, 0), 1).tolist() if m2 else None
         out[ref] = o
         if show:
-            print('\n== %s by the man\'s note, reference %s: median ours - man, dB' % (lab, ref))
+            print('\n== %s by the %s note, reference %s: median ours - %s, dB' % (lab, 'singer\'s' if women else 'man\'s', ref,
+                                                                              'singer' if women else 'man'))
             print('%-18s %4s ' % ('', 'n') + ' '.join('%6s' % c for c in COLS))
             print('%-18s %4d ' % ('all', o['n']) + ' '.join('%+6.1f' % v for v in o['all']))
             for name, b in o['bands'].items():
@@ -152,7 +158,7 @@ def bynote(rows, show=True, lab=''):
             print('%-18s      ' % 'slope dB/oct' + ' '.join('%+6.1f' % v for v in o['slope']))
             print('%-18s      ' % ' +- 1 s.e.' + ' '.join('%6.1f' % v for v in o['se']))
             print('%-18s      ' % 'spread p75-p25' + ' '.join('%6.1f' % v for v in o['spread']))
-            if o['men_p75_abs']: print('%-18s      ' % 'men p75 |m2-m|' + ' '.join('%6.1f' % v for v in o['men_p75_abs']))
+            if o['men_p75_abs']: print('%-18s      ' % ('women p75 |w2-w|' if women else 'men p75 |m2-m|') + ' '.join('%6.1f' % v for v in o['men_p75_abs']))
     return out
 
 
@@ -402,7 +408,7 @@ if __name__ == '__main__':
     if w == 'balance': balance(sys.argv[2], '--women' in sys.argv)
     elif w == 'summary': summary(json.load(open(os.path.join(OUT, 'balance_tokens.json'))))
     elif w == 'bynote':                     # from stored tokens, no render: m1.py bynote <tag | s6:A | s6:D> ...
-        for src in sys.argv[2:]: bynote(load_rows(src), lab=src)
+        for src in sys.argv[2:]: bynote(load_rows(src), lab=src, women=src.endswith(':women'))
     elif w == 'rule':                       # m1.py rule <tag> [--const s6:A] [--prev <tag>]
         a = sys.argv[2:]; kw = {k[2:]: a[a.index(k) + 1] for k in ('--const', '--prev') if k in a}
         sys.exit(0 if rule(a[0], **kw) else 1)

@@ -76,6 +76,12 @@ Synced through: R42 (2026-11-09) — "Our model" corrected against `singer.JET_F
   short in 0.3-3 and 3-8 kHz alike; h is 11 dB short in 0.3-3 kHz but right above 1 kHz, because our h's high band is the
   jet-noise source at the glottis (mean frequency 5.4 kHz vs the men's 2.4). × 9 overshoots h (+8 / +18 dB) to fill the stops.
   Our post-release noise is too bright (t 6.9 vs 4.8 kHz, k 5.1 vs 2.4).
+- 2026-11-12 s7 / r7 (`runs/s7`, `runs/r7`): **the breath noise fed itself.** The aspiration source is a flow ∝ Re² with
+  Re read from the same sample's glottal flow; at `V2_ASP` 9 a negative swing over about half the flow grows 12 % per
+  sample (the woman's h / s / sh / t diverged in 11-13 of 64 renders; the men's noise share is half hers). Re is now read
+  from the flow low-passed at 500 Hz, the jet speed's own smoothing (`V2_ASPLP`, default 1): 0 non-finite; voiced breath
+  noise above 8 kHz ~2 dB lower. With `V2_ASP` 9 her h is ~7 dB over the man's at the same pressure, and her 5-8 kHz
+  rises +6.1 dB / octave with her note (`runs/s8`): `V2_ASP`'s re-read in step 4.
 
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).

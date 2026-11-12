@@ -54,6 +54,13 @@ _ART = {**{p: 'lips' for p in ('p', 'b', 'm', 'f', 'v', 'w')},
 ONSET = 0.45        # s, the breath's rise at a phrase onset (the old engine's singer.ONSET; v2.lung uses the same)
 KIN_MRI = os.environ.get('SPEAKER_KIN', '1') == '1'
 KIN_CLOSE, KIN_OPEN = 0.096 / 0.507, 0.120 / 0.507
+# Step 4 (st4-a, 2026-11-12; runs/st4): people's lips and tongue are near their PEAK speed at the instant of closure and
+# keep moving into the contact (tissue compression; Löfqvist & Gracco 1997 lips, 2002 tongue tip / body): the virtual
+# target lies well beyond the wall. Ours for p t d b sat just past it (contact at gesture share 0.95-0.985), so the
+# min-jerk path eased into the wall and the gap spent 8-14 ms at 0.01-0.1 cm² (closing rate at contact 0.17 of its peak;
+# st4_probe.py plan). SPEAKER_VTGT=1 moves a stop's target out along its own direction so that contact falls at share
+# 0.5, the min-jerk path's peak speed (no new number); contact stays anchored on the singer's closure. Default 0.
+STOP_VT = os.environ.get('SPEAKER_VTGT', '0') == '1'
 # R25 (2026-11-08): connected-speech gesture times (MOCHA-TIMIT msak0 EMA, M26 / R24): 10-90 % medians close / open,
 # lips 40 / 50 ms, tongue tip 50 / 60, tongue body 40 / 60 (M11's slow read VCV: 96 / 120). SPEAKER_KINSRC=ema.
 KIN_SRC = os.environ.get('SPEAKER_KINSRC', 'ema')   # R25: default since the ear kept it (11-08)
@@ -223,8 +230,8 @@ def pitch_command(f0_frames, areas, lens, cps):
 # plan revision 5, decision 2 (2026-11-11): the singer's ear (control, kind b; render time is free). The body sings, hears
 # its own note, and scales the pitch command by target / heard per frame where both are voiced; the ratio is smoothed over
 # 50 ms and clipped to EAR_CLIP per pass (the bench's code since R41, moved here unchanged so the bench and typed text use
-# the same ear). EAR_N passes; 0 = off. Default 0 until step 3b closes (then 2: runs/s2b, 3.0 % of the men's vowels
-# failing with the map and the breath, against 8.7 % with one pass). Clip and smoothing: the bench's values (R41 / P3),
+# the same ear). EAR_N passes; 0 = off (the code's default). body.json declares 2 since 3b closed (plan revision 8; runs/s2b,
+# runs/b2_ear2: 3.0 % of the men's vowels failing with the map and the breath, against 8.7 % with one pass). Clip and smoothing: the bench's values (R41 / P3),
 # carried over unchanged, not re-derived here.
 EAR_N = int(os.environ.get('SPEAKER_EAR_N', '0'))
 # plan revision 7 (c), 2026-11-12: the command (pitch_map2.command and the ear's passes) never above the highest tension the
@@ -261,7 +268,10 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None):
 # under the vowel's first resonance and cannot cross it (S1 probe: top note / F1 0.87-0.98; opening the vowel lifts the
 # ceiling one for one), so a singer whose note nears F1 opens the vowel until F1 = OPEN_K x the note. Sopranos tune R1 to
 # just above F0 on high notes (Joliveau, Smith & Wolfe 2004; Henrich, Smith & Wolfe 2011). 0 = off.
-# - OPEN_K: fitted (bounds 1.0-1.2, plan revision 2) on the women's fit songs, judged on their test songs and the men.
+# - OPEN_K: bounds 1.0-1.2 (plan revision 2), searched on the women's fit songs, judged on their test songs and the men.
+#   body.json declares 1.15, HELD, NOT FITTED (plan revision 8, runs/r7, runs/s8): the objective is flat from 1.15 to 1.30
+#   and falls to the bound; 1.15 is the last grid value with a gain over no opening outside the noise. Debt (step 8):
+#   in lines the lock sits near 0.77-0.80 x F1 at her top notes, so close vowels at 400-450 Hz stay locked.
 # - the open neighbour: the open vowel of the same row (front -> ae, back and central -> aa), along the straight line in
 #   the nine shape numbers (as the S1 probe moved ii / uu toward aa); hand-picked: the plan names "its open neighbour",
 #   the row keeps F2 (front stays front). Already open vowels (aa, ae) do not move.
@@ -465,7 +475,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     vp = np.zeros(nchunk); addu = np.ones(nchunk); busy = np.zeros(nchunk); son = []
     final = Tend - TAIL - 1e-6
     stops = []; nas = []
-    ov_key = []; ov_hold = []; ov_rise = []; ov_art = []; ov_tin = []
+    ov_key = []; ov_hold = []; ov_rise = []; ov_art = []; ov_tin = []; ov_ext = []
     overlays = []                         # (envelope, consonant): applied per chunk weakest first, so the consonant
                                           # nearest its full target wins an overlap (the r entry of "stream" had
                                           # overwritten s and t when applied last)
@@ -480,6 +490,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             prev_off = max(prev_off, t_off)
         rise = _mj(tt, t_on - tin, t_on)
         fall = 1 - _mj(tt, t_off, t_off + tout) if t_off < final else np.ones_like(tt)
+        ext = 1.0
         if KIN_MRI and k in ('stop', 'nasal'):
             # M11: the consonant targets lie beyond the wall (a virtual target), so contact comes before the gesture ends:
             # with the slower measured gestures the closure began ~50 ms before the score's closure time. Anchor the
@@ -494,6 +505,8 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     if frame_areas(xc + (tg - xc) * m_, 40)[0].min() <= A_CONTACT: hi_ = m_
                     else: lo_ = m_
                 ec = hi_
+                if STOP_VT and k == 'stop' and ec > 0.5:
+                    ext = ec / 0.5; ec = 0.5           # the same direction, reached twice as far: contact at share 0.5
                 ss = np.linspace(0, 1, 2001); mj_ = SV.minjerk(ss)
                 tau_c = ss[np.searchsorted(mj_, ec)]; tau_o = ss[np.searchsorted(mj_, 1.0 - ec)]
                 rise = _mj(tt, t_on - tin * tau_c, t_on - tin * tau_c + tin)
@@ -510,7 +523,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             if k == 'h': continue
         if k in ('nasal', 'liquid', 'glide'):
             son.append((ph, k, env.copy()))
-        overlays.append((env, PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower())); ov_tin.append(tin)
+        overlays.append((env, PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower())); ov_tin.append(tin); ov_ext.append(ext)
         busy = np.maximum(busy, env)
         if k == 'nasal':
             anp = SV.CONS[PH[ph]][7]
@@ -560,7 +573,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                         e *= 1.0 - ov_rise[q][i]
                 if e > 1e-4:
                     tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
-                    x[i] = x[i] + (tgt - x[i]) * e
+                    x[i] = x[i] + (tgt - x[i]) * (e * ov_ext[j])
             continue
         for e, c in act:
             tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])

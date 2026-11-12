@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-12 16:30, **S3 after 3b-3's second fit decided (Fable): plan revision 8 — k = 1.15, held and declared (the bound is the lock's depth in lines: step 8); the men's two class moves do not count; back to Opus: 3b closes, then step 4** (branch `stage-b`)._
+_Last updated: 2026-11-12 21:00, **3b closed (Opus): the closing rows reproduce `s8_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 sent, not answered. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -21,10 +21,11 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 ## Current state
 - **Method (user, 2026-11-10): derive the body, fit the skill; one question per batch; the ear per stage** (`PLAN.md` §3).
 - **Live path:** `lyrics → score (plan) → g_* (geometry) → v2 (physics)`; everything else is in `prototype/archive/`.
-  Settings that differ from code defaults: `prototype/body.json` (now `V2_DISP=0`, `V2_F0Q1=173`, `V2_ASP=9`).
+  Settings that differ from code defaults: `prototype/body.json` (now `V2_DISP=0`, `V2_F0Q1=173`, `V2_ASP=9`, and since 3b
+  closed `SPEAKER_PITCHMAP=1`, `SPEAKER_BREATH_P=5.7`, `SPEAKER_EAR_N=2`, `SPEAKER_OPEN_K=1.15`).
 - **Scoreboard:** `python3 bench.py run <tag> --fast [--set NAME=VALUE]` (8 phrases, ~2 min) or without `--fast`
-  (64 phrases + atlas; `--no-atlas`); `bench.py diff A B`; results in `research/runs/<tag>/`. **Baseline: `s1_c2_asp9`**
-  (10.6 dB from the man, man-to-man 8.0; stop edges, test songs, 28.8). Songs 05 / 11 are for fitting, 15 / 20 only judge.
+  (64 phrases + atlas; `--no-atlas`); `bench.py diff A B`; results in `research/runs/<tag>/`. **Baseline: `b3c_m`**
+  (since 2026-11-12, 3b closed: 10.38 dB from the man, man-to-man 8.03; failing vowels 2.7 %; stop edges, test songs, 31.5). Songs 05 / 11 are for fitting, 15 / 20 only judge.
   `r43` (w / velar shapes) got no ear preference: off.
 - **Gate:** `python3 gate.py` after every change to the body; `gate.py record` only when the plan or sound is meant to change.
 - **Stage 1 stops (2026-11-10 evening):** the bench released every stop at the end of the man's label, but the men's labels
@@ -322,3 +323,27 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     (the map, the breath with its reference rule, two passes, k 1.15), the closing rows from `body.json` alone
     (prediction: `s8_mk115` / `s8_wk115` to the decimal: men 10.38 dB, gap +2.35, failing 2.7 %, stop edges test 31.5 ±
     0.5; women 8.2 %, +1.41), gate re-recorded once, baseline named, the listening page, the discovery lines; (3) step 4.
+21. **Revision 8 rows 1-3 (Opus, 2026-11-12 16:20-21:00): 3b closed; step 4 started → STOP POINT S2 after batch st4-a**
+    (`runs/b3c/note.md`, `runs/st4/note.md`; `prototype/asp_bynote.py`, `prototype/st4_probe.py`).
+    - **Row 1:** `m1.py balance / bynote --women` uses her own note bands (< 270 … ≥ 470 Hz); Fable's table to the decimal.
+    - **Row 2, 3b closed:** `body.json` declares the map, the breath, two ear passes and k 1.15 (held, not fitted). The
+      closing rows from `body.json` alone, `runs/b3c_m` / `runs/b3c_w`, **reproduce `s8_mk115` / `s8_wk115` to the
+      decimal** (men 10.38 dB, gap +2.35, failing 2.7 %, p90 16.3, stop edges test 31.5; women failing 8.2 %, gap +1.41,
+      0 non-finite; every class and phone identical). The gate's reference did not move on re-record (its lines do not go
+      through 3b's path). Baseline → `b3c_m`. Discovery lines in map nodes 03 04 05 10 11 12. **Listening session 3**
+      (`research/listening/s3b.json`, key `s3b.key.json`): 16 blind pairs, four sets (the breath, `V2_BL` 2.25, `V2_SING` 0,
+      her 203 / 312), sent to the user as a zip; **not answered yet** — revisions 6 / 7's rules on the breath and 312 sets
+      apply when it is (constant or 312 preferred in ≥ 3 of 4 → S2).
+    - **Row 3, step 4:** (1) P1's table by note: the men's numbers stand (h +8 / +16 dB, breath after p t k −16 / −14, flat
+      with the note); **hers grow with her note** (breath after p t k +13 dB / octave at 3-8 kHz; h +14 / +20 at every note)
+      — her pressure, written down for step 8. (2) **The closing probe:** the 10 ms frames are the release's error (gap
+      opens twice as slowly, 3 ms early), not the closing hiss's; **our closure eases into the wall** (closing rate at
+      contact 0.17 of peak, 9.6 ms at 0.01-0.1 cm²) where people's lips and tongue are near peak speed (Löfqvist & Gracco
+      1997, 2002). (3) **Batch st4-a** (`SPEAKER_VTGT=1`, contact at the path's peak speed, default 0): stop edges test
+      31.5 → **26.5**, fit 40.2 → 35.3 (t, p, k toward the men; t test 30.3 → 15.3), failing 2.7 %, 0 non-finite — but the
+      **voiced closing edge got louder** (d fit +13 → +24 dB), the plan numbers missed (6.1 ms, 0.37), and the vowels moved
+      −0.13 ± 0.05 dB paired (toward the singer, outside ±0.1). Not default.
+    **Stop point S2 reached — switch to Fable for this decision:** is contact at peak speed the design for step 4 (with the
+    voiced closing as its own question), do finer control frames come first, and which pairs does the ear get. The 3b page
+    answers can come in before or after.
+

@@ -1,6 +1,6 @@
 """Stop edges (2026-11-10, after listening session 1; stage 1 stops batch).
 
-    python3 stop_edges.py <render tag> [fast|full|calib]     -> research/runs/<tag>/edges.json and a table
+    python3 stop_edges.py <render tag> [fast|full|women|calib]     -> research/runs/<tag>/edges.json and a table
 
 For every b d g p t k in the bench lines, ours and the man at the same timing: 3-8 kHz level at the closing edge (first
 15 ms of the stop), in the hold, at the release (last 15 ms + 15 ms after), and the 0.1-5 kHz level in the hold, all dB re
@@ -33,7 +33,7 @@ def measure(path, seg):
 
 def run(tag, which='fast'):
     import bench
-    ph = dict(fast=bench.FAST, full=bench.FULL).get(which)
+    ph = dict(fast=bench.FAST, full=bench.FULL, women=bench.FULL_W).get(which)   # women: step 4, both bodies (2026-11-12)
     files = sorted(glob.glob(os.path.join(HB.REN, 'hb_*_%s.json' % tag)))
     if ph is not None:
         want = {'hb_%s_p%02d_%s.json' % (f, i, tag) for f, i in ph}
