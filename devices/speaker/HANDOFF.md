@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-12 21:00, **3b closed (Opus): the closing rows reproduce `s8_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 sent, not answered. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-12 21:00, **3b closed (Opus): the closing rows reproduce `s8_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -333,7 +333,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       through 3b's path). Baseline → `b3c_m`. Discovery lines in map nodes 03 04 05 10 11 12. **Listening session 3**
       (`research/listening/s3b.json`, key `s3b.key.json`): 16 blind pairs, four sets (the breath, `V2_BL` 2.25, `V2_SING` 0,
       her 203 / 312), sent to the user as a zip; **not answered yet** — revisions 6 / 7's rules on the breath and 312 sets
-      apply when it is (constant or 312 preferred in ≥ 3 of 4 → S2).
+      apply when it is (constant or 312 preferred in ≥ 3 of 4 → S2). **Answered 21:42:** the breath 4 of 4, her 203 4 of 4
+      (both stay, no S2); `V2_BL` 2.25 2-2 and `V2_SING` 0 1 of 4 (defaults stay). 3b closed by the ear too.
     - **Row 3, step 4:** (1) P1's table by note: the men's numbers stand (h +8 / +16 dB, breath after p t k −16 / −14, flat
       with the note); **hers grow with her note** (breath after p t k +13 dB / octave at 3-8 kHz; h +14 / +20 at every note)
       — her pressure, written down for step 8. (2) **The closing probe:** the 10 ms frames are the release's error (gap

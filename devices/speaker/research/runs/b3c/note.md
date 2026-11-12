@@ -45,6 +45,13 @@ why. `score.py`'s comments on `EAR_N` and `OPEN_K` say so. Nothing else in the b
    lines, 3b's settings), 05 (the branch edge), 10 (the men's nasals −0.08 dB paired), 11 (the noise source's feedback),
    12 (paired tokens; her note bands).
 
+**Listening session 3, answered (user, 2026-11-12 21:42; `../../listening/s3b.answers.json`, scored against `s3b.key.json`).**
+- the breath: **the breath preferred 4 of 4** over constant 5.7 → the breath stays; no S2.
+- the women's reference: **203 preferred 4 of 4** over 312 → the reference by her own folds stays; no S2.
+- `V2_BL` 2.25: 2 of 4 each way → no preference; the code's default stays.
+- `V2_SING` 0: on preferred 2, off 1, no difference 1 → stays on.
+No notes written. 3b is closed by the ear as well.
+
 **For step 8 (the woman's voice, written down here, not acted on).**
 - Her h is **+14.0 dB (0.3-3 kHz) / +19.9 dB (1-10 kHz) over the singer** on 3b's settings, against the men's +7.7 /
   +16.4, at every note band (`runs/b3c_w/asp_bynote.json`, `runs/st4`); her breath after p t k rises **+9.9 / +13.3 dB per
