@@ -65,6 +65,11 @@ Synced through: R39 (2026-11-09) — "Our model" checked against `singer.WALL_RA
   continues through the d of "and the" (glottal AC 55-75 % of the vowel's, was 9-52 %); the closure dip there −69 → −52 dB because the
   following dh is nearly shut in the plan. Expanding a sealed cavity with no inflow (line start, breath not up) makes an implosive
   click (+37 dB): the gesture is gated on the breath being up.
+- 2026-11-13 s9 (`runs/s9`): **the active expansion (R39) switches on as a step in its volume rate at the label's onset**
+  and the pressure step radiates through a mouth not yet sealed: +26 dB at dh's onset (no closure at all), +14.5 at z,
+  +14.5 at b d g with a fast closure; the men +1 to +6. Smoothed (probe only), the transient goes and the voiced holds
+  fall 5-13 dB further: the step's ringing was part of their level. The expansion is keyed to the label, not to the seal,
+  and has no onset dynamics (plan revision 9, batch st4-b).
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

@@ -81,6 +81,12 @@ Synced through: R33 (2026-11-08) — "Our model" checked against `score.py` / `s
 - 2026-11-08 R33 (per-boundary record): the k click of "cold" is made at the moving velar constriction (HF jump ~0 dB from the
   glottis to mid-tract, rising from section ~27-36 of 47 toward the lips), not at the source; the term is not found yet; the lumped
   kinetic loss is ~20 % of all clicks (06).
+- 2026-11-13 s9 (`runs/s9`, plan revision 9): **the posture past the wall is not heard; the speed at contact is.** st4-a's
+  target twice as far and the same command with the body stopped at its target sound alike (vowels −0.001 dB paired,
+  d's closing ±1 dB); contact at the path's peak speed with the EMA's gesture times kept takes the men's stop edges on
+  the judge songs 29.2 → 25.3 (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired). **Our voiced holds are
+  dead:** the men voice 75 % of a b d g hold (Praat, 2 ms frames), ours 14 % (43 % with the fast closure); hold level
+  10-16 dB under the men.
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum

@@ -60,6 +60,10 @@ KIN_CLOSE, KIN_OPEN = 0.096 / 0.507, 0.120 / 0.507
 # min-jerk path eased into the wall and the gap spent 8-14 ms at 0.01-0.1 cm² (closing rate at contact 0.17 of its peak;
 # st4_probe.py plan). SPEAKER_VTGT=1 moves a stop's target out along its own direction so that contact falls at share
 # 0.5, the min-jerk path's peak speed (no new number); contact stays anchored on the singer's closure. Default 0.
+# Plan revision 9 (runs/s9): the body stops at its target (the posture past the wall was inaudible: vowels -0.001 dB),
+# and the gesture time is stretched so that the 10-90 % of the path the body does travel takes the measured (EMA) time
+# (min-jerk arithmetic, no new number). st4-a's first form (the posture travelling twice as far, the approach ~2x the
+# measured speed) is retired.
 STOP_VT = os.environ.get('SPEAKER_VTGT', '0') == '1'
 # R25 (2026-11-08): connected-speech gesture times (MOCHA-TIMIT msak0 EMA, M26 / R24): 10-90 % medians close / open,
 # lips 40 / 50 ms, tongue tip 50 / 60, tongue body 40 / 60 (M11's slow read VCV: 96 / 120). SPEAKER_KINSRC=ema.
@@ -508,6 +512,9 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 if STOP_VT and k == 'stop' and ec > 0.5:
                     ext = ec / 0.5; ec = 0.5           # the same direction, reached twice as far: contact at share 0.5
                 ss = np.linspace(0, 1, 2001); mj_ = SV.minjerk(ss)
+                if ext > 1.0:          # revision 9: the travelled 10-90 % (shares 0.1 / ext .. 0.9 / ext) takes the measured time
+                    _s = 0.507 / (ss[np.searchsorted(mj_, 0.9 / ext)] - ss[np.searchsorted(mj_, 0.1 / ext)])
+                    tin = tin * _s; tout = tout * _s
                 tau_c = ss[np.searchsorted(mj_, ec)]; tau_o = ss[np.searchsorted(mj_, 1.0 - ec)]
                 rise = _mj(tt, t_on - tin * tau_c, t_on - tin * tau_c + tin)
                 if t_off < final:
@@ -573,7 +580,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                         e *= 1.0 - ov_rise[q][i]
                 if e > 1e-4:
                     tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
-                    x[i] = x[i] + (tgt - x[i]) * (e * ov_ext[j])
+                    x[i] = x[i] + (tgt - x[i]) * min(e * ov_ext[j], 1.0)      # revision 9: the body stops at its target
             continue
         for e, c in act:
             tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])

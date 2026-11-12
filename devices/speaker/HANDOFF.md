@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-12 21:00, **3b closed (Opus): the closing rows reproduce `s8_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-13 01:50, **S2 after st4-a decided (Opus 5.5 at the user's word; Fable's limit ran out): plan revision 9 — the sound's clock fixed (default), baseline `s9_base`; contact at peak speed is step 4's closing design (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired); next: batch st4-b, the voiced hold** (branch `stage-b`)_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -347,4 +347,24 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     **Stop point S2 reached — switch to Fable for this decision:** is contact at peak speed the design for step 4 (with the
     voiced closing as its own question), do finer control frames come first, and which pairs does the ear get. The 3b page
     answers can come in before or after.
-
+22. **S2 after st4-a decided (Fable then Opus, 2026-11-12 21:50 – 2026-11-13 01:50): plan revision 9** (`runs/s9/note.md`,
+    probe `prototype/s9_probe.py`; Fable ran the first rows, Opus finished at the user's word when Fable's limit ran out).
+    - **The sound's clock:** `v2.synth` defaulted to 100 frames / s while every plan is built at `v2.CPS` = 100.227; since
+      R36 the sound ran 0.227 % behind its plan and the singer's labels (3.6 ms at the median stop, 15.7 at most). **Fixed
+      (default `cps` = `CPS`)**: men stop edges all 34.2 → 28.9, test 31.5 → 29.2, failing vowels 2.7 → 1.9 %, vowels
+      −0.06 dB paired; women gap +1.41 → +1.31, failing 8.2 → 6.8 %. Gate re-recorded once (sound print), green.
+      **Baseline → `s9_base`** (= the probe's `s9_c` to the decimal). Compare only rows rendered after the fix.
+    - **Contact at peak speed is the closing design**, in the form that keeps the EMA's gesture times:
+      `SPEAKER_VTGT=1` (score) now = target moved out so contact is at share 0.5, the body stopped at its target, the
+      travelled 10-90 % at the measured time (st4-a's form retired: its posture past the wall was inaudible). Men test
+      29.2 → 25.3; women test 32.9 → 29.2 but b's closing +38 dB. **Default 0** until the voiced hold is repaired.
+    - **The voiced closing's rise was the active expansion (R39) switching on as a step at the label's onset** (dh +26 dB
+      at its onset, no closure at all); smoothing it removes the transient and shows **dead voiced holds**: the men voice
+      75 % of a b d g hold, ours 14 %.
+    - **Finer frames (2.5 ms) gain nothing once the clock is right**: they stay with step 7.
+    **Next (Opus), revision 9's table:** batch **st4-b, the voiced hold** — the expansion starts at the plan's contact
+    (the seal; the label onset for fricatives) and rises in two one-pole stages (no step); prediction in revision 9
+    (onset peaks within +6 dB, b d g voiced ≥ 0.40 of the hold, d's hold within 10 dB of the men, stop edges test ≤ 29.2,
+    vowels ±0.1); S2 if the holds stay dead with the onset fixed. Then `SPEAKER_VTGT=1` on it, both bodies, and the
+    listening page (three sets: the clock, the path, the hold). Rows: run with `HB_EAR=0` (setup now installs the
+    recognizer, which is slow and not in any compared row).

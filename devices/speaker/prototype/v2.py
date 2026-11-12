@@ -473,9 +473,13 @@ def mono_frames(Y):
     Y = np.asarray(Y, float); return Y, pchip_slopes(Y)
 
 
-def synth(areas, lens, vp, addu, f0_frames, Pl, cps=100, ncell=None, teeth=None, holds=None):
-    """frames at cps: areas (nf, ncell) glottis->lips, lens (nf), vp (nf), addu (nf), f0 target (nf, Hz), Pl per sample.
-    -> (sound at 44.1 kHz, glottal flow at FS, min glottal area at FS)"""
+def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None, holds=None):
+    """frames at cps (default CPS, the rate every plan is built at): areas (nf, ncell) glottis->lips, lens (nf), vp (nf),
+    addu (nf), f0 target (nf, Hz), Pl per sample. -> (sound at 44.1 kHz, glottal flow at FS, min glottal area at FS)"""
+    # plan revision 9 (2026-11-13, runs/s9): the default was 100 while every caller builds its plan at CPS = 100.227
+    # (1760 samples): since R36 the sound ran 0.227 % behind its own plan and the singer's labels (3.6 ms at the median
+    # stop of the bench, 15.7 at most). No new number.
+    cps = CPS if cps is None else cps
     areas = np.maximum(np.asarray(areas, float), FLOOR); nf, ncell = areas.shape
     spf = FS / cps; N = len(Pl)
     net, key = build(ncell, areas[0], float(lens[0]))

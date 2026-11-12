@@ -55,7 +55,10 @@ def patch():
     if CLOCK:
         real = v2.synth
         v2.synth = lambda *a, **k: real(*a, **dict(k, cps=v2.CPS))
-    if VT >= 2:
+    if VT >= 2 and 'min(e * ov_ext[j], 1.0)' in inspect.getsource(SC.build):
+        # plan revision 9: score.py now holds S9_VT=3 as SPEAKER_VTGT=1; S9_VT=2 (no time stretch) is not reproducible
+        assert VT == 3, 'S9_VT=2 predates revision 9: check out the commit before it'
+    elif VT >= 2:
         src = inspect.getsource(SC.build)
         a = 'x[i] = x[i] + (tgt - x[i]) * (e * ov_ext[j])'
         assert src.count(a) == 1

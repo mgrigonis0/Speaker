@@ -128,6 +128,11 @@ Synced through: R42 (2026-11-09) — tools, yardstick and "discoveries about mea
   unchanged" is read per class on the common tokens, paired: mean within ±0.1 dB and no token by more than 1 dB
   (`s8_probe.py paired A B`; both hand-picked, plan revision 8). The women's balance by note gets her own note bands
   (< 270, 270-330, 330-400, 400-470, ≥ 470 Hz; `m1.py balance / bynote --women`).
+- 2026-11-13 s9 (`runs/s9`): **the sound ran 0.227 % behind its plan since R36.** `v2.synth`'s default frame rate was 100
+  while every plan is built at `v2.CPS` = 100.227 (1760 samples): at the bench's stops the sound lagged the singer's
+  labels by 3.6 ms in the median, 15.7 at most, inside 15 ms edge windows. Fixed (default `CPS`): men stop edges all
+  34.2 → 28.9, failing vowels 2.7 → 1.9 %; women gap +1.41 → +1.31, failing 8.2 → 6.8 %. Numbers before revision 9 were
+  measured on the slow clock; compare only rows rendered after it.
 
 ## Open questions
 - **The human bench against the ear**: does the bench's ranking of two versions follow the user's? (Pairs to be heard.)
