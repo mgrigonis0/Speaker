@@ -276,7 +276,7 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     closes at ≤ 12 % if the rest is close vowels at 400 Hz and above; S3 if k at 1.2 or > 12 %); (4) 3b closes,
     listening page; (5) step 4. Needs the women's files (`tools/setup.sh`, full).
 19. **Revision 7 rows 1-3 (Opus, 2026-11-12 12:40-15:00) → STOP POINT S3: k ends at its bound** (`runs/r7/note.md`;
-    rows `runs/r7_*`; commit on `stage-b`, **not pushed: this session had no push access**).
+    rows `runs/r7_*`; commits `125a891`, `fb517c0` on `stage-b`, pushed).
     - **Row 1 done, holds** (one narrow miss): `V2_ASPLP`, `V2_BRANCH` (inertance, viscous and boundary-layer halves),
       `SPEAKER_CMDTOP` (Q ≤ 5.0 × F0_Q1), all default 1 (0 = before); `v2.NonFinite` raised by `synth` / `save`
       (`V2_NONFINITE_OK=1` for probes); bench counts / prints / marks; gate `finite` (fails on the old code at 0.434 s).
