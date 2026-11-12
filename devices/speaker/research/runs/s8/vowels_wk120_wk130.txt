@@ -1,0 +1,46 @@
+vowels: n, failing, silent s8_wk120           s8_wk130          
+all                    n 425  27 ( 6.4 %) sil  4   18 ( 4.2 %) sil  2
+fit songs              n 222  11 ( 5.0 %) sil  0    6 ( 2.7 %) sil  0
+test songs             n 203  16 ( 7.9 %) sil  4   12 ( 5.9 %) sil  2
+close vowels           n 115  17 (14.8 %) sil  3   11 ( 9.6 %) sil  1
+other vowels           n 310  10 ( 3.2 %) sil  1    7 ( 2.3 %) sil  1
+by note and vowel type (close = iy ih uw uh): n, failing A, failing B
+  0-250 Hz   close n  17   1 ->  1   other n  36   0 ->  0
+250-300 Hz   close n  24   1 ->  2   other n  69   2 ->  2
+300-350 Hz   close n  35   3 ->  2   other n  93   2 ->  2
+350-400 Hz   close n  16   0 ->  0   other n  60   1 ->  1
+400-450 Hz   close n  17  11 ->  5   other n  42   4 ->  0
+450-900 Hz   close n   6   1 ->  1   other n  10   1 ->  2
+vowels whose verdict differs (13): key, vowel, note, cents A -> B, opening A -> B, F1 B / note
+  PMAR_sing_15_p06@0.400     ih    262 Hz    -28.3 ->   151.4   a 0.094 -> 0.191   F1/note 2.05
+  NJAT_sing_20_p06@1.102     iy    348 Hz     51.8 ->    17.1   a 0.113 -> 0.18   F1/note 1.42
+  PMAR_sing_15_p03@0.888     iy    414 Hz     99.2 ->    -3.7   a 0.211 -> 0.301   F1/note 1.34
+  MPOL_sing_11_p00@4.116     iy    418 Hz     88.1 ->    27.2   a 0.199 -> 0.277   F1/note 1.30
+  MPOL_sing_11_p02@1.518     ow    419 Hz     92.0 ->    15.7   a 0.109 -> 0.227   F1/note 1.32
+  MPOL_sing_20_p06@2.525     uw    420 Hz    131.2 ->     6.3   a 0.145 -> 0.277   F1/note 1.32
+  MPOL_sing_11_p06@1.560     ow    422 Hz    100.3 ->    19.4   a 0.125 -> 0.227   F1/note 1.31
+  PMAR_sing_15_p03@1.842     ow    423 Hz    154.7 ->    32.8   a 0.012 -> 0.102   F1/note 1.31
+  PMAR_sing_11_p03@2.033     ih    441 Hz    217.3 ->     3.4   a 0.191 -> 0.316   F1/note 1.32
+  MPOL_sing_20_p07@1.560     ey    441 Hz    214.4 ->     4.0   a 0.191 -> 0.336   F1/note 1.33
+  PMAR_sing_11_p03@2.406     ih    445 Hz    202.8 ->     1.4   a 0.207 -> 0.336   F1/note 1.32
+  PMAR_sing_11_p02@2.042     iy    445 Hz    181.8 ->     0.4   a 0.289 -> 0.391   F1/note 1.33
+  MPOL_sing_11_p06@3.648     ah    468 Hz     32.1 ->   150.8   a 0.0 -> 0.0   F1/note 1.32
+failing in both (16):
+  PMAR_sing_05_p01@0.536     ih    206 Hz    447.3 ->   447.3   a 0.0 -> 0.0   F1/note 2.22
+  NJAT_sing_20_p02@3.182     ih    266 Hz    198.0 ->   194.9   a 0.0 -> 0.0   F1/note 1.72
+  PMAR_sing_05_p07@1.687     ah    292 Hz    204.6 ->   204.1   a 0.0 -> 0.0   F1/note 2.12
+  MPOL_sing_11_p00@0.879     ah    300 Hz    115.5 ->   115.5   a 0.0 -> 0.0   F1/note 2.06
+  PMAR_sing_15_p06@0.888     ih    309 Hz     52.6 ->    53.5   a 0.0 -> 0.0   F1/note 1.48
+  PMAR_sing_15_p06@3.150     ah    328 Hz    121.6 ->   121.6   a 0.0 -> 0.0   F1/note 1.89
+  MPOL_sing_20_p00@0.772     ah    331 Hz    137.6 ->   137.6   a 0.0 -> 0.0   F1/note 1.87
+  NJAT_sing_15_p07@5.629     iy    345 Hz     None ->    60.0   a 0.098 -> 0.16   F1/note 1.40
+  NJAT_sing_20_p06@1.490     ow    385 Hz     None ->    None   a 0.0 -> 0.086   F1/note 1.31
+  NJAT_sing_15_p07@5.364     ih    408 Hz     63.7 ->   -88.0   a 0.059 -> 0.164   F1/note 1.29
+  MPOL_sing_20_p07@1.238     iy    417 Hz     None ->    67.5   a 0.199 -> 0.277   F1/note 1.31
+  PMAR_sing_15_p07@1.761     ih    417 Hz     None ->    None   a 0.082 -> 0.18   F1/note 1.28
+  MPOL_sing_20_p06@1.500     uw    423 Hz    479.1 ->   106.4   a 0.156 -> 0.277   F1/note 1.31
+  MPOL_sing_11_p06@3.965     ih    424 Hz    279.3 ->   240.9   a 0.109 -> 0.223   F1/note 1.29
+  PMAR_sing_11_p02@3.305     eh    453 Hz    493.8 ->   504.3   a 0.0 -> 0.074   F1/note 1.31
+  NJAT_sing_15_p07@0.400     ih    497 Hz     80.6 ->    58.7   a 0.461 -> 0.641   F1/note 1.35
+s8_wk120: vowels with a target 425, opened 92 (22 %), opened > 0.5 of the way 5, all the way 0; median opening of the opened 0.10
+s8_wk130: vowels with a target 425, opened 116 (27 %), opened > 0.5 of the way 11, all the way 3; median opening of the opened 0.17

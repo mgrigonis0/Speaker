@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-12 15:00, **revision 7 rows 1-2 done, row 3 → STOP POINT S3 (k ends at its bound, 1.20): Fable decides** (branch `stage-b`)._
+_Last updated: 2026-11-12 16:30, **S3 after 3b-3's second fit decided (Fable): plan revision 8 — k = 1.15, held and declared (the bound is the lock's depth in lines: step 8); the men's two class moves do not count; back to Opus: 3b closes, then step 4** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -74,6 +74,11 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
   phrase-initial h's (crest up to 19.6, `runs/r7`). Step 4.
 - The smoothed breath-noise source (revision 7) takes the voiced breath noise above 8 kHz down ~2 dB (gate re-recorded).
 - The pitch map is per body: `renders/pitch_map_<body>.json` (female built 2026-11-12, `V2_BODY=female pitch_map2.py build`).
+- **k (the vowel opening) is held at 1.15, not fitted** (`runs/s8`, revision 8): the objective falls to its bound and
+  past it. In lines the F0-F1 lock sits near 0.77-0.80 × F1 at her top notes (held vowels: 0.88-0.90; people about
+  0.9-1.0): close vowels at 400-450 Hz stay locked (13 of 17 at k 1.15; 5 at 1.30). Step 8.
+- A difference of two class medians on the scoreboard can move 0.1 dB with no token moving (`runs/s8` § 2): read
+  "unchanged" on paired tokens (`s8_probe.py paired A B`).
 
 ## Next step
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 3b, 4, 5, 6;
@@ -292,3 +297,28 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - **Fable decides:** k (1.20 at the bound, or 1.15 with the bound read as the low-pressure lock, step 8), whether the
       men's −0.12 / −0.13 counts; then row 4 (3b closes, listening page with the women's 312 / 203 pair set) and step 4.
       Not run: the 64 at k 1.20 (women, men), `m1.py balance --women`.
+20. **S3 after 3b-3's second fit decided (Fable, 2026-11-12 16:30): plan revision 8** (`research/plan-2026-11-11.md`; run
+    note `runs/s8/note.md` with `vowels_*.txt`, `paired.txt`; probe `prototype/s8_probe.py`). The rows `r7` left out
+    were rendered with `bench.py` as it is (women and men, 64 phrases, k 1.15 and 1.20; a diagnostic row at k 1.30);
+    nothing in the body changed, gate green, no re-record. Rows `runs/s8_*`, pitch in `runs/b2/eval.json` (renders are
+    deterministic: `s8_wk115` = `r7_wk115` to the decimal). Records pushed by Fable.
+    - **The bound's gain does not carry to the judge songs:** women failing at k 1.15 → 1.20, fit songs 8.1 → 5.0 %
+      (7 vowels), test songs 8.4 → 7.9 % (1 vowel); all 64: 8.2 → 6.4 %, her gap +1.41 → +1.36 dB. The vowel distance
+      cannot tell 1.15, 1.20 and 1.30 apart (9.32 / 9.19 / 9.21 dB, each step inside its bootstrap interval); failing
+      falls past the bound (4.2 % at 1.30).
+    - **The bound hides the lock's depth in lines, not low pressure:** close vowels at 400-450 Hz (11-12.6 cmH2O) fail
+      13 / 11 / 5 of 17 at k 1.15 / 1.20 / 1.30; they release at F1 / note 1.30-1.34, so the lock sits near 0.77-0.80 ×
+      F1 (held vowels 0.88-0.90; people about 0.9-1.0). Five more vowels fail at every k with the second harmonic on F1.
+    - **Men unchanged at either k** (1 / 2 of 488 targets open; every class to two decimals; failing 2.7 %, p90 16.3).
+    - **The men's two class moves** (`b3_m0` → `r7_m0`), paired per token: liquids +0.009 ± 0.005 dB, no token over
+      0.3 dB (two medians, not a move); nasals −0.082 ± 0.015 dB, 11 of 108 tokens over 0.3 dB, all toward the singer
+      (real, small).
+    - Her bands by note (k 1.15): all inside the women's own spread; 5-8 kHz rises with her note (+6.1 dB per octave).
+    **Decided:** k = 1.15, declared in `body.json` as held, not fitted, with its debt; the bounds stay 1.0-1.2; rows
+    1-2 of revision 7 stand; "the men unchanged" is read on paired tokens (class mean within ±0.1 dB, no token over
+    1 dB); step 8's item becomes the lock's depth in lines (test: the 17 close vowels at 400-450 Hz fail ≤ 3 at
+    k ≤ 1.15); the listening page keeps four pair sets, the women's 312 / 203 set at k 1.15 on both sides.
+    **Next (Opus), revision 8's table:** (1) her note bands in `m1.py` (the records are in); (2) 3b closes — `body.json`
+    (the map, the breath with its reference rule, two passes, k 1.15), the closing rows from `body.json` alone
+    (prediction: `s8_mk115` / `s8_wk115` to the decimal: men 10.38 dB, gap +2.35, failing 2.7 %, stop edges test 31.5 ±
+    0.5; women 8.2 %, +1.41), gate re-recorded once, baseline named, the listening page, the discovery lines; (3) step 4.
