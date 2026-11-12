@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-12 04:20, **3b-3 (Opus) → STOP POINT S3: the women fail > 10 % at every k; most of their silence is a numerical blow-up of the woman's folds while abducted — switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-12 09:00, **S3 after 3b-3 decided (Fable): plan revision 7 — the divergences are three faults outside the folds (repaired next), the breath's reference is read from the body's own folds, 3b-3's fit runs again; back to Opus** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -64,9 +64,14 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - Two of the nine ng tokens of the bench are silent at any lung pressure (JLEE 05 p04, VKOW 05 p03); our ng is 4-19 dB
   louder re its vowels than the men's (`runs/s6`). Step 5.
 - The scoreboard's per-sound number is a median: with fewer than ~15 tokens read the tokens (`table.json`), not the number.
-- **The woman's folds diverge numerically while abducted** (h, s, sh, t; `runs/b3`): 11-13 of her 64 bench renders blow
-  up, at 5.7 cmH2O too; the man's never (0 of 192). `v2.save` turns a NaN render into silence, so `w1` / `p3` / `b3`'s
-  women's numbers hold these as "silent". Each render now records `health` (first non-finite time, crest) in its JSON.
+- **The woman's renders diverge** (`runs/b3`, cause in `runs/s7`): not the folds — the breath noise's flow source
+  feeding itself at `V2_ASP` 9 (h, s, sh, t; 11-13 of her 64), a tract cell at the piriform junction passing the
+  step's limit (rare), and a pitch command without a top (at 9-15 cmH2O). Repairs: revision 7, row 1. Until they are
+  in, `v2.save` turns a NaN render into silence: read `health` in the render's JSON. `w1` / `p3` / `b3`'s women's
+  numbers hold such renders as "silent".
+- **The woman's folds have the man's pitch and threshold** (`runs/s7` § 3): step 1b's scaling. Her breath's reference
+  is therefore read from her own folds (203 Hz, revision 7); the fold question (step 8) owns the scaling.
+- With `V2_ASP` 9 her h is about 7 dB over the man's at the same pressure (`runs/s7/held.txt`). Step 4.
 - The pitch map is per body: `renders/pitch_map_<body>.json` (female built 2026-11-12, `V2_BODY=female pitch_map2.py build`).
 
 ## Next step
@@ -241,3 +246,31 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - **Fable decides:** the fold solver's divergence (a body change: the plan reserves it), whether 5.7 cmH2O is the
       woman's floor given her ceiling, and k (1.15 by the objective; the close vowels' lock wants > 1.2). Then 3b
       closes (row 4: body.json, gate re-record, baseline, map 03 / 04, listening page) and step 4.
+18. **S3 after 3b-3 decided (Fable, 2026-11-12): plan revision 7** (`research/plan-2026-11-11.md`; run note
+    `runs/s7/note.md` with `held.txt`, `trace.txt`, `women_by_note.txt`, `eval.json`, `scratch.diff`; probe
+    `prototype/s7_probe.py`). Held shapes in memory and 64-phrase rows on a scratch copy; nothing in the body changed,
+    gate green, no re-record.
+    - **The divergences are three faults, none the folds' contact force.** (a) The breath noise at the glottis feeds
+      itself: a flow ∝ Re² read from the same sample's flow; at `V2_ASP` 9 a negative swing over about half the flow
+      grows 12 % per sample (h, s, sh, t: `b3`'s 11-13 renders). Re from the flow smoothed at 500 Hz: 0 of her 64
+      non-finite, the men's row within 0.02 dB of `b3_m0`. (b) The tract cell where the piriform branches join passes
+      the step's limit when it narrows, because the branch edge keeps the first frame's area (1 of 256): with the
+      cell's area now, finite; men still within 0.02 dB, stop edges 31.5. (c) `score.pitch_command` extrapolates above
+      the map's top to tension Q 225 (seen at 9-15 cmH2O only): to be bounded.
+    - **On finite renders she fails 20.0 % (k off), 17.6 / 14.4 % at k 1.15 / 1.20, and it is the lock**: 49 of 74
+      silent vowels are close vowels above 300 Hz (under 300 Hz: 6.8 %). At her 5.7-7.5 cmH2O the lock sits at
+      0.69-0.80 × F1, out of k's reach.
+    - **Her folds are the man's in pitch and threshold** (174 against 168 Hz at Q 1; aa tops at 351 against 328 Hz at
+      5.7 cmH2O): step 1b scaled mass and stiffness alike. People: a woman needs 3.5 cmH2O at 350 Hz, a man 6.6
+      (Titze 1992); ours 5.7 in either body.
+    - **With the breath's reference read from her own folds (203 Hz, the man's tension at 195; no number fitted) and
+      k 1.15: failing 11.1 %, her gap to the women +3.5 → +1.7 dB** (the men's own: +2.4); nasals +1.5 dB worse.
+    **Decided:** the three repairs go in now, with a loud failure on any non-finite render; 5.7 cmH2O stays and the
+    breath's reference is `F_REF × F0_Q1(body) / F0_Q1(man)` (declared debt: she sings as a man at the top of his
+    range until step 8 scales her folds; one women's pair set on the 3b page checks it by ear); `b3`'s k is not
+    accepted — 3b-3's fit runs again on the repaired body; step 8 gains the woman's fold scaling and the lock's depth
+    at low pressure; step 4 re-reads `V2_ASP` on the repaired source, her h included.
+    **Next (Opus), revision 7's table:** (1) the three repairs + the loud failure (men within ±0.1 dB of `b3_m0`,
+    women 0 non-finite); (2) the breath's reference rule; (3) 3b-3's fit again (prediction: k 1.10-1.15, women ≤ 10 %;
+    closes at ≤ 12 % if the rest is close vowels at 400 Hz and above; S3 if k at 1.2 or > 12 %); (4) 3b closes,
+    listening page; (5) step 4. Needs the women's files (`tools/setup.sh`, full).

@@ -97,6 +97,11 @@ inside the bounds — but not a smooth curve (1.10 worse than 1.05): 8-9 of the 
    not the tool. Read against 0.5-2 kHz, the breath's slope at 2-8 kHz is +3.6 to +4.9 dB per octave (re 100-500: ~0):
    the rule holds there too, with less margin.
 
+**Corrected by `runs/s7` (Fable, 2026-11-12).** Reading 2's cause is not the folds: the breath noise's flow source
+feeds itself (the folds are thrown apart afterwards). On finite renders most of her silence is the lock after all (49 of
+74 silent vowels are close vowels above 300 Hz), and reading 3's ceiling is the model's fold scaling (her folds have the
+man's pitch and threshold). Decisions: plan revision 7.
+
 **Prediction:** women's silent 22 % → ≤ 3 %: missed (10-23 %); failing ≤ 10 %: missed; p90 < 50: held (20-28); k not
 at 1.2: held by the declared objective (1.15), though failing alone is lowest at 1.20; men unchanged: held; women's
 high bands: not read (the blown phrases spoil the medians). Mine, k 1.10-1.20: held, for a reason I did not have —

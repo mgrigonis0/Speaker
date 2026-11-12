@@ -1,0 +1,86 @@
+--- prototype/v2.py	2026-11-12 02:28:23.714886879 +0200
++++ scratch/v2.py	2026-11-12 03:34:49.061829217 +0200
+@@ -40,6 +40,8 @@
+ JAQ = float(os.environ.get('V2_JAQ', '0.10'))      # R38 free-jet (quadrupole) gain: old engine's men's /f/ calibration
+ EXPV = float(os.environ.get('V2_EXP', '8.0'))       # R39 active pharyngeal expansion in voiced obstruent holds, ml (Rothenberg 1968; 0 = off)
+ EXPT = 0.08                                          # its time constant, s (Rothenberg 1968: ~70-90 ms)
++ASPLP = os.environ.get('V2_ASPLP', '0') == '1'
++BRANCH = os.environ.get('V2_BRANCH', '0') == '1'
+ ASPG = float(os.environ.get('V2_ASP', '1.0'))      # aspiration level re Story's LeTalker source (1 = published; stage 1: now a flow source)
+ 
+ # IF72 two-mass constants (Ishizaka & Flanagan 1972), cgs
+@@ -221,14 +223,14 @@
+ @nb.njit(cache=True, fastmath=False)
+ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, vexp, cexp,
+         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
+-        LG, fsz, rrk):
++        LG, fsz, rrk, asplp, branch):
+     nc = len(cA); ne = len(E)
+     A = cA.copy(); l = cl.copy(); V = A * l
+     mu = np.zeros(nc); p = np.zeros(nc); wy = np.zeros(nc); wv = np.zeros(nc); uw = np.zeros(nc)
+     u = np.zeros(ne); urad = np.zeros(ne)
+     x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0
+     out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)
+-    vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT)
++    vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT); ugl = 0.0
+     # R37 band split of every edge flow: states = low-passes at 5 Hz, 0.8, 2, 4, 8 kHz
+     hs = np.zeros((ne, 5)); fcs = np.array([5.0, 800.0, 2000.0, 4000.0, 8000.0]); ah = 1.0 - np.exp(-2 * np.pi * fcs * DT)
+     fb = np.sqrt(np.array([500.0, 1265.0, 2828.0, 5657.0, 11314.0]))      # band centres: base 500 Hz below 0.8 kHz (Stage A)
+@@ -331,7 +333,10 @@
+                 dp = p[a] - p[b]
+                 if bll > 0 and kbl[j] > 0:
+                     dp -= blcorr(hs, j, uo, kbl[j], eR[j], eL[j], fb)
+-                u[j] = (uo + DT / eL[j] * dp) / (1 + DT * (eR[j] + rk) / eL[j])
++                Lj = eL[j]
++                if branch and a >= 0 and a < ncell and eaux[j, 0] == 0:
++                    Lj = RHO * (l[a] / (2 * A[a]) + cl[b] / (2 * cA[b]))
++                u[j] = (uo + DT / Lj * dp) / (1 + DT * (eR[j] + rk) / Lj)
+             elif k == 2:   # velum port (branch: no kinetic term)
+                 lp = eaux[j, 0]
+                 Lj = RHO * (lp / vp + l[a] / (2 * A[a]) + l[b] / (2 * A[b]))
+@@ -361,7 +366,7 @@
+                     # aspiration: a noise FLOW beside the glottal flow, (Re^2 - Re_c^2) x band-limited noise (Story's LeTalker
+                     # source, as the old engine applied it; map 11). R36-R43 added the same number as a pressure
+                     # (dyn/cm^2) in the edge: wrong unit, ~no effect (stage 1 diagnosis: hh unchanged with it off).
+-                    Re = RHO * abs(uo) / (MU * LG)
++                    Re = RHO * (ugl if asplp else abs(uo)) / (MU * LG)
+                     uasp = max(Re * Re - 1200.0 * 1200.0, 0.0) * anoise[n]
+                     u[j] = (uo + DT / Lj * (p[a] - p[b])) / (1 + DT * (Rj + rk) / Lj)
+             else:          # lungs
+@@ -372,6 +377,7 @@
+         # jet speed at the narrowest cell, low-passed at 500 Hz (Birkholz 2014)
+         ucon = u[kmin] if kmin <= ncell - 2 else u[klip]
+         vj = aj * vj + (1 - aj) * abs(ucon) / amin
++        ugl = aj * ugl + (1 - aj) * abs(u[kglot])
+         # ---- continuity ----
+         net = np.zeros(nc)
+         for j in range(ne):
+@@ -473,7 +479,7 @@
+         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
+     o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, ve, cexp,
+                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
+-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0)
++                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH)
+     y = np.diff(o, prepend=0.0) * FS            # radiated pressure ~ d/dt of the outflow
+     y = resample_poly(y, 1, 4)
+     return y, ug, ag
+@@ -530,7 +536,7 @@
+     cex = np.zeros(n); cex[0] = 1.0
+     o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, vex, cex,
+                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
+-                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, LG * FOLD_L, FOLD_L, 1.0 if rad else 1e6)
++                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, LG * FOLD_L, FOLD_L, 1.0 if rad else 1e6, False, False)
+     return o
+ 
+ 
+--- prototype/score.py	2026-11-12 02:28:23.714886879 +0200
++++ scratch/score.py	2026-11-12 03:11:59.211218812 +0200
+@@ -169,7 +169,7 @@
+     lf = np.log2(f); k = max(1, int(BREATH_TAU * cps))
+     pad = np.r_[np.full(k, lf[0]), lf, np.full(k, lf[-1])]
+     lf = np.convolve(pad, np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
+-    ref = F_REF / v2.FOLD_L
++    ref = float(os.environ.get('S7_FREF', '0')) or F_REF / v2.FOLD_L
+     return np.minimum(BREATH_CAP, BREATH_P * 2.0 ** (BREATH_S * np.maximum(0.0, lf - np.log2(ref))))
+ 
+ 

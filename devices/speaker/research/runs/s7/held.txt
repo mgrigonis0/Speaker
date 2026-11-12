@@ -1,0 +1,32 @@
+female, V2_ASP 9, old
+aa   5.7  h bands   71.3   99.4   95.3  107.8   flow  534 sd  71
+aa   8.0  diverges at 0.484 s
+aa  12.5  diverges at 0.434 s
+ii   5.7  h bands   41.8   55.3   76.9   80.3   flow  234 sd   5
+ii   8.0  h bands   47.7   61.0   82.4   85.8   flow  281 sd   9
+ii  12.5  h bands   53.8   66.9   88.1   91.3   flow  358 sd  18
+female, V2_ASP 9, smooth
+aa   5.7  h bands   64.8   94.8   91.9  103.0   flow  540 sd  46
+aa   8.0  h bands   69.4   98.3   95.5  106.3   flow  650 sd  68
+aa  12.5  h bands   75.2  103.0  100.1  110.4   flow  830 sd 112
+ii   5.7  h bands   41.6   55.1   76.7   80.0   flow  234 sd   5
+ii   8.0  h bands   47.4   60.7   82.2   85.4   flow  281 sd   9
+ii  12.5  h bands   53.2   66.3   87.6   90.6   flow  358 sd  17
+male, V2_ASP 9, old
+aa   5.7  h bands   58.6   87.8   88.2   99.2   flow  747 sd  36
+aa   8.0  h bands   63.5   91.8   92.2  102.9   flow  907 sd  57
+aa  12.5  h bands   70.4   97.5   97.7  108.4   flow 1174 sd 109
+ii   5.7  h bands   37.9   66.1   67.3   73.3   flow  345 sd   3
+ii   8.0  h bands   44.3   72.5   73.8   79.8   flow  415 sd   7
+ii  12.5  h bands   50.2   78.4   79.9   85.8   flow  527 sd  15
+male, V2_ASP 9, smooth
+aa   5.7  h bands   58.3   87.3   87.9   98.8   flow  748 sd  35
+aa   8.0  h bands   62.9   91.0   91.6  102.3   flow  910 sd  53
+aa  12.5  h bands   68.6   95.7   96.3  106.7   flow 1181 sd  92
+ii   5.7  h bands   37.9   66.0   67.2   73.3   flow  345 sd   3
+ii   8.0  h bands   44.2   72.4   73.7   79.7   flow  415 sd   7
+ii  12.5  h bands   50.0   78.2   79.7   85.6   flow  527 sd  15
+female, V2_ASP 1, old
+aa   8.0  h bands   50.3   79.3   76.4   87.2   flow  653 sd   8
+aa  12.5  h bands   56.1   83.9   81.0   91.4   flow  836 sd  13
+aa  15.0  h bands   58.4   85.8   82.8   93.1   flow  927 sd  16

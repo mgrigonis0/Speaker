@@ -1,0 +1,105 @@
+s7_w0 n 425 failing 20.0 % silent 74
+    0-300 Hz close n  41 silent   2  > 50 c  3  failing  12 %   note / ceiling at its breath: 0.74
+    0-300 Hz other n 105 silent   4  > 50 c  1  failing   5 %   note / ceiling at its breath: 0.75
+  300-350 Hz close n  35 silent  19  > 50 c  0  failing  54 %   note / ceiling at its breath: 0.88
+  300-350 Hz other n  93 silent   6  > 50 c  1  failing   8 %   note / ceiling at its breath: 0.88
+  350-400 Hz close n  16 silent   7  > 50 c  1  failing  50 %   note / ceiling at its breath: 0.88
+  350-400 Hz other n  60 silent   7  > 50 c  0  failing  12 %   note / ceiling at its breath: 0.88
+  400-450 Hz close n  17 silent  17  > 50 c  0  failing 100 %   note / ceiling at its breath: 0.87
+  400-450 Hz other n  42 silent   2  > 50 c  4  failing  14 %   note / ceiling at its breath: 0.87
+  450-525 Hz close n   3 silent   3  > 50 c  0  failing 100 %   note / ceiling at its breath: 0.88
+  450-525 Hz other n   6 silent   3  > 50 c  0  failing  50 %   note / ceiling at its breath: 0.88
+  525-900 Hz close n   3 silent   3  > 50 c  0  failing 100 %   note / ceiling at its breath: 0.89
+  525-900 Hz other n   4 silent   1  > 50 c  1  failing  50 %   note / ceiling at its breath: 0.89
+  fit: n 222 failing 18.9 % silent 37
+  test: n 203 failing 21.2 % silent 37
+s7_wk115 n 425 failing 17.6 % silent 60
+    0-300 Hz close n  41 silent   2  > 50 c  2  failing  10 %   note / ceiling at its breath: 0.74
+    0-300 Hz other n 105 silent   4  > 50 c  1  failing   5 %   note / ceiling at its breath: 0.75
+  300-350 Hz close n  35 silent  16  > 50 c  1  failing  49 %   note / ceiling at its breath: 0.88
+  300-350 Hz other n  93 silent   8  > 50 c  1  failing  10 %   note / ceiling at its breath: 0.88
+  350-400 Hz close n  16 silent   2  > 50 c  0  failing  12 %   note / ceiling at its breath: 0.88
+  350-400 Hz other n  60 silent   9  > 50 c  0  failing  15 %   note / ceiling at its breath: 0.88
+  400-450 Hz close n  17 silent   9  > 50 c  5  failing  82 %   note / ceiling at its breath: 0.87
+  400-450 Hz other n  42 silent   3  > 50 c  5  failing  19 %   note / ceiling at its breath: 0.87
+  450-525 Hz close n   3 silent   1  > 50 c  0  failing  33 %   note / ceiling at its breath: 0.88
+  450-525 Hz other n   6 silent   3  > 50 c  0  failing  50 %   note / ceiling at its breath: 0.88
+  525-900 Hz close n   3 silent   1  > 50 c  0  failing  33 %   note / ceiling at its breath: 0.89
+  525-900 Hz other n   4 silent   2  > 50 c  0  failing  50 %   note / ceiling at its breath: 0.89
+  fit: n 222 failing 18.9 % silent 35
+  test: n 203 failing 16.3 % silent 25
+s7_wk120 n 425 failing 14.4 % silent 45
+    0-300 Hz close n  41 silent   2  > 50 c  2  failing  10 %   note / ceiling at its breath: 0.74
+    0-300 Hz other n 105 silent   4  > 50 c  1  failing   5 %   note / ceiling at its breath: 0.75
+  300-350 Hz close n  35 silent  12  > 50 c  1  failing  37 %   note / ceiling at its breath: 0.88
+  300-350 Hz other n  93 silent   6  > 50 c  1  failing   8 %   note / ceiling at its breath: 0.88
+  350-400 Hz close n  16 silent   2  > 50 c  0  failing  12 %   note / ceiling at its breath: 0.88
+  350-400 Hz other n  60 silent   8  > 50 c  0  failing  13 %   note / ceiling at its breath: 0.88
+  400-450 Hz close n  17 silent   7  > 50 c  4  failing  65 %   note / ceiling at its breath: 0.87
+  400-450 Hz other n  42 silent   1  > 50 c  7  failing  19 %   note / ceiling at its breath: 0.87
+  450-525 Hz close n   3 silent   0  > 50 c  0  failing   0 %   note / ceiling at its breath: 0.88
+  450-525 Hz other n   6 silent   3  > 50 c  0  failing  50 %   note / ceiling at its breath: 0.88
+  525-900 Hz close n   3 silent   0  > 50 c  0  failing   0 %   note / ceiling at its breath: 0.89
+  525-900 Hz other n   4 silent   0  > 50 c  0  failing   0 %   note / ceiling at its breath: 0.89
+  fit: n 222 failing 14.0 % silent 21
+  test: n 203 failing 14.8 % silent 24
+s7b_wk115 n 425 failing 16.2 % silent 52
+    0-300 Hz close n  41 silent   2  > 50 c  2  failing  10 %   note / ceiling at its breath: 0.74
+    0-300 Hz other n 105 silent   4  > 50 c  1  failing   5 %   note / ceiling at its breath: 0.75
+  300-350 Hz close n  35 silent  16  > 50 c  1  failing  49 %   note / ceiling at its breath: 0.88
+  300-350 Hz other n  93 silent   6  > 50 c  1  failing   8 %   note / ceiling at its breath: 0.88
+  350-400 Hz close n  16 silent   2  > 50 c  0  failing  12 %   note / ceiling at its breath: 0.88
+  350-400 Hz other n  60 silent   8  > 50 c  0  failing  13 %   note / ceiling at its breath: 0.88
+  400-450 Hz close n  17 silent   9  > 50 c  5  failing  82 %   note / ceiling at its breath: 0.87
+  400-450 Hz other n  42 silent   1  > 50 c  7  failing  19 %   note / ceiling at its breath: 0.87
+  450-525 Hz close n   3 silent   1  > 50 c  0  failing  33 %   note / ceiling at its breath: 0.88
+  450-525 Hz other n   6 silent   3  > 50 c  0  failing  50 %   note / ceiling at its breath: 0.88
+  525-900 Hz close n   3 silent   0  > 50 c  0  failing   0 %   note / ceiling at its breath: 0.89
+  525-900 Hz other n   4 silent   0  > 50 c  0  failing   0 %   note / ceiling at its breath: 0.89
+  fit: n 222 failing 16.2 % silent 27
+  test: n 203 failing 16.3 % silent 25
+s7_wref n 425 failing 20.9 % silent 70
+    0-300 Hz close n  41 silent   7  > 50 c  2  failing  22 %   note / ceiling at its breath: 0.74
+    0-300 Hz other n 105 silent   8  > 50 c  0  failing   8 %   note / ceiling at its breath: 0.75
+  300-350 Hz close n  35 silent   7  > 50 c 10  failing  49 %   note / ceiling at its breath: 0.88
+  300-350 Hz other n  93 silent   6  > 50 c  1  failing   8 %   note / ceiling at its breath: 0.88
+  350-400 Hz close n  16 silent   7  > 50 c  2  failing  56 %   note / ceiling at its breath: 0.88
+  350-400 Hz other n  60 silent   5  > 50 c  0  failing   8 %   note / ceiling at its breath: 0.88
+  400-450 Hz close n  17 silent  12  > 50 c  1  failing  76 %   note / ceiling at its breath: 0.87
+  400-450 Hz other n  42 silent   6  > 50 c  2  failing  19 %   note / ceiling at its breath: 0.87
+  450-525 Hz close n   3 silent   3  > 50 c  0  failing 100 %   note / ceiling at its breath: 0.88
+  450-525 Hz other n   6 silent   4  > 50 c  0  failing  67 %   note / ceiling at its breath: 0.88
+  525-900 Hz close n   3 silent   3  > 50 c  0  failing 100 %   note / ceiling at its breath: 0.89
+  525-900 Hz other n   4 silent   2  > 50 c  1  failing  75 %   note / ceiling at its breath: 0.89
+  fit: n 222 failing 18.9 % silent 32
+  test: n 203 failing 23.2 % silent 38
+s7b_wref n 425 failing 19.3 % silent 61
+    0-300 Hz close n  41 silent   7  > 50 c  2  failing  22 %   note / ceiling at its breath: 0.74
+    0-300 Hz other n 105 silent   8  > 50 c  0  failing   8 %   note / ceiling at its breath: 0.75
+  300-350 Hz close n  35 silent   7  > 50 c  9  failing  46 %   note / ceiling at its breath: 0.88
+  300-350 Hz other n  93 silent   4  > 50 c  1  failing   5 %   note / ceiling at its breath: 0.88
+  350-400 Hz close n  16 silent   7  > 50 c  2  failing  56 %   note / ceiling at its breath: 0.88
+  350-400 Hz other n  60 silent   3  > 50 c  0  failing   5 %   note / ceiling at its breath: 0.88
+  400-450 Hz close n  17 silent  12  > 50 c  1  failing  76 %   note / ceiling at its breath: 0.87
+  400-450 Hz other n  42 silent   4  > 50 c  3  failing  17 %   note / ceiling at its breath: 0.87
+  450-525 Hz close n   3 silent   3  > 50 c  0  failing 100 %   note / ceiling at its breath: 0.88
+  450-525 Hz other n   6 silent   3  > 50 c  1  failing  67 %   note / ceiling at its breath: 0.88
+  525-900 Hz close n   3 silent   3  > 50 c  0  failing 100 %   note / ceiling at its breath: 0.89
+  525-900 Hz other n   4 silent   0  > 50 c  2  failing  50 %   note / ceiling at its breath: 0.89
+  fit: n 222 failing 16.2 % silent 23
+  test: n 203 failing 22.7 % silent 38
+s7b_wrefk115 n 425 failing 11.1 % silent 27
+    0-300 Hz close n  41 silent   4  > 50 c  2  failing  15 %   note / ceiling at its breath: 0.74
+    0-300 Hz other n 105 silent   2  > 50 c  1  failing   3 %   note / ceiling at its breath: 0.75
+  300-350 Hz close n  35 silent   2  > 50 c  1  failing   9 %   note / ceiling at its breath: 0.88
+  300-350 Hz other n  93 silent   2  > 50 c  1  failing   3 %   note / ceiling at its breath: 0.88
+  350-400 Hz close n  16 silent   1  > 50 c  1  failing  12 %   note / ceiling at its breath: 0.88
+  350-400 Hz other n  60 silent   3  > 50 c  0  failing   5 %   note / ceiling at its breath: 0.88
+  400-450 Hz close n  17 silent   8  > 50 c  5  failing  76 %   note / ceiling at its breath: 0.87
+  400-450 Hz other n  42 silent   2  > 50 c  3  failing  12 %   note / ceiling at its breath: 0.87
+  450-525 Hz close n   3 silent   1  > 50 c  1  failing  67 %   note / ceiling at its breath: 0.88
+  450-525 Hz other n   6 silent   2  > 50 c  1  failing  50 %   note / ceiling at its breath: 0.88
+  525-900 Hz close n   3 silent   0  > 50 c  2  failing  67 %   note / ceiling at its breath: 0.89
+  525-900 Hz other n   4 silent   0  > 50 c  2  failing  50 %   note / ceiling at its breath: 0.89
+  fit: n 222 failing 10.4 % silent 9
+  test: n 203 failing 11.8 % silent 18
