@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-11 23:15, **S2 after `b2_ear2` decided (Fable): plan revision 6 — the breath accepted as coded, 3b's close rule amended, 3b-3 goes ahead; back to Opus** (branch `stage-b`)._
+_Last updated: 2026-11-12 04:20, **3b-3 (Opus) → STOP POINT S3: the women fail > 10 % at every k; most of their silence is a numerical blow-up of the woman's folds while abducted — switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -64,6 +64,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - Two of the nine ng tokens of the bench are silent at any lung pressure (JLEE 05 p04, VKOW 05 p03); our ng is 4-19 dB
   louder re its vowels than the men's (`runs/s6`). Step 5.
 - The scoreboard's per-sound number is a median: with fewer than ~15 tokens read the tokens (`table.json`), not the number.
+- **The woman's folds diverge numerically while abducted** (h, s, sh, t; `runs/b3`): 11-13 of her 64 bench renders blow
+  up, at 5.7 cmH2O too; the man's never (0 of 192). `v2.save` turns a NaN render into silence, so `w1` / `p3` / `b3`'s
+  women's numbers hold these as "silent". Each render now records `health` (first non-finite time, crest) in its JSON.
+- The pitch map is per body: `renders/pitch_map_<body>.json` (female built 2026-11-12, `V2_BODY=female pitch_map2.py build`).
 
 ## Next step
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 3b, 4, 5, 6;
@@ -215,3 +219,25 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     the 3b page (constant 5.7 against the breath). Records done and pushed by Fable (revision 6's row 1; `score.py`: a
     comment only; gate green, no re-record). **Next (Opus):** (2) the by-note table in `m1.py balance`; (3) **3b-3 on
     these settings** (needs the women's files: `tools/setup.sh`, full); (4) 3b closes, listening page; (5) step 4.
+17. **Revision 6 rows 2-3 (Opus, 2026-11-12 00:30-04:20) → STOP POINT S3: the women fail > 10 % at every k**
+    (`runs/b3/note.md`; rows `runs/b3_*`; gate green, nothing default changed, no re-record). Rows 4-5 not started.
+    - **Row 2 done:** `m1.py balance <tag> [--women]` writes `runs/<tag>/balance*.json` with the by-note table (five
+      note bands, slope ± s.e., spread, both references, the men's spread); `m1.py bynote <tag | s6:A>` reads stored
+      tokens; `m1.py rule <tag> [--const s6:A] [--prev <tag>]` checks revision 6's decision 2. Gives row D within
+      0.20 dB on `b3_m0e1` (row D's settings re-rendered).
+    - **3b-3 coded** (`SPEAKER_OPEN_K`, default 0): each vowel target opens toward the open vowel of its row (front →
+      ae, back / central → aa) until F1 = k × its note (the span's top, smoothed as the breath). Men: 1 of 488 targets
+      moves at k 1.15, scoreboard ±0.00, rule holds, failing 2.7 %. Women, fit songs, k 1.00-1.20: failing 28.8 /
+      28.4 / 26.1 / 28.4 / 23.9 % (off 26.6); by the declared objective (vowel distance) k = 1.15, inside the bounds.
+    - **Why it cannot reach 10 %:** (a) **the woman's folds diverge numerically while abducted** (h in 8 of 12, then
+      s / sh / t; area ×10^50 in five samples: an explicit step past its stability limit on the hardening contact
+      force) in 11 of 64 renders with the breath, 13 at constant 5.7; these hold 36-41 of the ~60 silent vowels on the
+      fit songs; (b) on the clean phrases close vowels stay locked with F1 already 1.15-1.25 × the note (the lock needs
+      k > 1.2 at her 5.7-7.5 cmH2O); (c) open vowels go silent at 300-450 Hz with F1 far above the note: **her folds'
+      pressure ceiling** (female map: every vowel stops near 350 Hz at 5.7, 470 at 7.5, 610 at 10) against a breath
+      that rises only above her reference note (312 Hz). At constant 5.7 she fails 36.5 % (breath: 24.7 %).
+    - Built on the way: `renders/pitch_map_female.json` (3b-2 had tabulated only the man); `bench.py run --songs`;
+      `human_bench.render` passes the singer's pitch to `score.build(pitch=)` and records `opening` and `health`.
+    - **Fable decides:** the fold solver's divergence (a body change: the plan reserves it), whether 5.7 cmH2O is the
+      woman's floor given her ceiling, and k (1.15 by the objective; the close vowels' lock wants > 1.2). Then 3b
+      closes (row 4: body.json, gate re-record, baseline, map 03 / 04, listening page) and step 4.

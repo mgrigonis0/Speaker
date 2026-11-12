@@ -244,6 +244,69 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None):
     return out, cmd
 
 
+# 3b-3 (plan revisions 2-3, 2026-11-11): the vowel opens with the note (skill, kind b; resonance tuning). Our folds lock just
+# under the vowel's first resonance and cannot cross it (S1 probe: top note / F1 0.87-0.98; opening the vowel lifts the
+# ceiling one for one), so a singer whose note nears F1 opens the vowel until F1 = OPEN_K x the note. Sopranos tune R1 to
+# just above F0 on high notes (Joliveau, Smith & Wolfe 2004; Henrich, Smith & Wolfe 2011). 0 = off.
+# - OPEN_K: fitted (bounds 1.0-1.2, plan revision 2) on the women's fit songs, judged on their test songs and the men.
+# - the open neighbour: the open vowel of the same row (front -> ae, back and central -> aa), along the straight line in
+#   the nine shape numbers (as the S1 probe moved ii / uu toward aa); hand-picked: the plan names "its open neighbour",
+#   the row keeps F2 (front stays front). Already open vowels (aa, ae) do not move.
+# - the vowel's note: the highest of the target pitch over the vowel's span, smoothed as the breath's (BREATH_TAU): the
+#   resonance must clear the top note, not the mean.
+# - F1 of the shape as sv_fit.formants4 reads it (closed glottis: the S1 probe's F1), on 47 cells (the probe's grid).
+OPEN_K = float(os.environ.get('SPEAKER_OPEN_K', '0'))
+OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah')}}
+
+
+def _f1(x):
+    import sv_fit
+    A, L = frame_areas(x, 47)
+    try:
+        return float(sv_fit.formants4(A, L)[0])
+    except (ZeroDivisionError, FloatingPointError, ValueError):
+        return float('nan')
+
+
+_OPEN_CACHE = {}
+
+
+def opened(v, f1_need):
+    """vowel v's target moved toward its open neighbour until F1 = f1_need (Hz); -> (shape, share moved, F1 reached)"""
+    T = targets(); x0 = T[v]; f0_ = _f1(x0)
+    if v not in OPEN_TO or not np.isfinite(f0_) or f0_ >= f1_need:
+        return x0, 0.0, f0_
+    key = (v, int(round(f1_need / 5.0)), os.environ.get('V2_BODY', 'male'))
+    if key in _OPEN_CACHE: return _OPEN_CACHE[key]
+    x1 = T[OPEN_TO[v]]; f1_ = _f1(x1)
+    if not np.isfinite(f1_) or f1_ <= f1_need:
+        r = (x1.copy(), 1.0, f1_)
+    else:
+        lo, hi = 0.0, 1.0
+        for _ in range(8):                   # F1 rises along the line (checked on ii / uu / eh / ow1, both bodies)
+            m = 0.5 * (lo + hi); fm = _f1(x0 + (x1 - x0) * m)
+            if np.isfinite(fm) and fm >= f1_need: hi = m
+            else: lo = m
+        r = (x0 + (x1 - x0) * hi, hi, _f1(x0 + (x1 - x0) * hi))
+    _OPEN_CACHE[key] = r
+    return r
+
+
+def vowel_notes(vt, pitch, tend, cps):
+    """the note each vowel target sings: the highest of the smoothed target pitch (Hz) over its span"""
+    tp, fp = (np.asarray(pitch[0], float), np.asarray(pitch[1], float))
+    tt = np.arange(int(tend * cps) + 1) / cps; ok = fp > 0
+    lf = np.interp(tt, tp[ok], np.log2(fp[ok]))
+    k = max(1, int(BREATH_TAU * cps)); pad = np.r_[np.full(k, lf[0]), lf, np.full(k, lf[-1])]
+    lf = np.convolve(pad, np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
+    out = []
+    for j, (t, v) in enumerate(vt):
+        t1 = vt[j + 1][0] if j + 1 < len(vt) else tend
+        m = (tt >= t) & (tt < max(t1, t + 1.0 / cps))
+        out.append(float(2 ** lf[m].max()) if m.any() else float(2 ** lf[min(int(t * cps), len(lf) - 1)]))
+    return out
+
+
 def t_voice(P0=5.7):
     r = min(P_ONSET_THR / P0, 1.0)
     return float(ONSET / np.pi * np.arccos(1.0 - 2.0 * r))
@@ -366,11 +429,20 @@ def frame_open(x, n):
     return np.where(np.diff(Ze) > 1e-9, 0.0, g)
 
 
-def build(sylls, cps, n_grid=None, P0=5.7):
+def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
+    """pitch: the target pitch on the build's clock, (times s, Hz), for 3b-3's opening; None = from the score's notes"""
     T = targets()
     notes, vt, ev, Tend = timeline(sylls, P0)
     nchunk = int(Tend * cps); tt = np.arange(nchunk) / cps
     P = np.array([T[v] for _, v in vt]); tv = np.array([t for t, _ in vt])
+    opening = []
+    if OPEN_K > 0:
+        if pitch is None:                                  # typed text: the score's notes (midi, dur) back to back
+            ed = np.r_[0.0, np.cumsum([d for _, d, _ in notes])]
+            pitch = (np.r_[ed[:-1], ed[1:] - 1e-6], np.r_[[440.0 * 2 ** ((m - 69) / 12.0) for m, _, _ in notes] * 2])
+            o = np.argsort(pitch[0]); pitch = (pitch[0][o], pitch[1][o])
+        for j, (fv, (t, v)) in enumerate(zip(vowel_notes(vt, pitch, Tend - TAIL, cps), vt)):
+            P[j], a, f1 = opened(v, OPEN_K * fv); opening.append((float(t), v, round(fv, 1), round(a, 3), round(f1, 1)))
     x = np.empty((nchunk, 9)); x[:] = P[0]
     sj = np.ones((nchunk, len(vt) + 1)); sj[:, len(vt)] = 0.0
     for j in range(1, len(vt)):
@@ -534,6 +606,6 @@ def build(sylls, cps, n_grid=None, P0=5.7):
                 notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes],
                 note_areas=[shapes[v][0] for m, d, v in notes], note_lens=[shapes[v][1] for m, d, v in notes],
                 L=float(np.mean(lens)), n_grid=n, areas=areas, aopen=aopen, rels=rels, lens=lens, vp=vp, addu=addu, free=free,
-                events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev], n_chunks=nchunk, vowel_targets=vt, vw=vw,
+                events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev], n_chunks=nchunk, vowel_targets=vt, vw=vw, opening=opening,
                 sonorants=[(p, k, e, int(np.argmax(e))) for p, k, e in son], vowel_shapes=shapes, x=x,
                 teeth=1.47 + x[:, 8])           # incisors at the start of the lip tube (g_tract lip_th + protrusion)

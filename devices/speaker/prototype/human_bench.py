@@ -102,16 +102,18 @@ def read_wav(path):
 def render(name, idx, tag='r41'):
     import score as SC, v2
     t0, t1, seg = phrases(name)[idx]
-    real = SC.timeline
-    SC.timeline = lambda sylls, P0=5.7: timeline_from(seg)
-    try:
-        art = SC.build([], v2.CPS)
-    finally:
-        SC.timeline = real
-    cps = v2.CPS; nf = len(art['lens'])
+    cps = v2.CPS
     sr, x = read_wav(os.path.join(NUS_WAV, name + '.wav'))
     f_man = pitch_track(x, sr, t0, t1, cps, hi=f0_hi(name))
-    f0 = np.full(nf, f_man[0]); i0 = int(LEAD * cps)
+    i0 = int(LEAD * cps)
+    real = SC.timeline
+    SC.timeline = lambda sylls, P0=5.7: timeline_from(seg)
+    try:   # 3b-3: the man's pitch on the build's clock (frame i0 + j = his frame j), for the vowel opening (SPEAKER_OPEN_K)
+        art = SC.build([], cps, pitch=((i0 + np.arange(len(f_man))) / cps, f_man))
+    finally:
+        SC.timeline = real
+    nf = len(art['lens'])
+    f0 = np.full(nf, f_man[0])
     n = min(len(f_man), nf - i0); f0[i0:i0 + n] = f_man[:n]; f0[i0 + n:] = f_man[n - 1]
     areas = np.asarray(art['aopen'], float)
     N = int(nf / cps * v2.FS)
@@ -133,11 +135,18 @@ def render(name, idx, tag='r41'):
         fr = np.arange(nf)
         (y, ug, ag), _ = SC.ear(go, f0c, f0, (fr >= i0) & (fr < i0 + n), cps, f0_hi(name), n=npass, out=(y, ug, ag))
     fn = 'hb_%s_p%02d_%s' % (name, idx, tag)
+    # b3 (2026-11-12): the woman's folds can diverge numerically (explicit step, runs/b3); v2.save turns a non-finite
+    # render into silence and a finite blow-up squashes the phrase under the pitch tracker's threshold, so each render
+    # records its own state: first non-finite time (s, None if finite) and the crest (peak / rms of the finite part)
+    ya = np.asarray(y, float); bad = np.nonzero(~np.isfinite(ya))[0]; yf = ya[np.isfinite(ya)]
+    health = dict(nonfinite_at=float(bad[0] / 44100.0) if len(bad) else None,
+                  crest=float(np.abs(yf).max() / (np.sqrt(np.mean(yf ** 2)) + 1e-30)) if len(yf) else None)
     v2.save(y, fn)
     # the man's own phrase, cut the same way (LEAD before the first phone), for listening side by side
     a = int(max(0.0, t0 - LEAD) * sr); b = int((t1 + 0.25) * sr)
     v2.save(np.concatenate([np.zeros(int(max(0.0, LEAD - t0) * sr)), x[a:b]]), 'hb_%s_p%02d_man' % (name, idx))
-    json.dump(dict(name=name, idx=idx, t0=t0, t1=t1, off=LEAD - t0, seg=seg, f0_man=[float(v) for v in f_man]),
+    json.dump(dict(name=name, idx=idx, t0=t0, t1=t1, off=LEAD - t0, seg=seg, f0_man=[float(v) for v in f_man],
+                   opening=art.get('opening', []), health=health),
               open(os.path.join(REN, fn + '.json'), 'w'))
     return fn
 

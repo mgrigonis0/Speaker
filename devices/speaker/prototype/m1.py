@@ -1,7 +1,13 @@
 """m1 (plan-2026-11-11 revision 3): what is the vowels' 0.5-2 kHz offset? Measuring only, no body change.
 
-    python3 m1.py balance <tag>      (a) per vowel token: bands re 100-500 Hz, re 250-500 Hz, re 0.5-2 kHz; ours - man and
-                                     man2 - man; by vowel height and by man; with the room tail on our side as well
+    python3 m1.py balance <tag> [--women]
+                                     (a) per vowel token: bands re 100-500 Hz, re 250-500 Hz, re 0.5-2 kHz; ours - man and
+                                     man2 - man; by vowel height and by man; with the room tail on our side as well; and
+                                     (revision 6) the by-note table: five note bands, slope +- s.e., spread, both references
+                                     -> research/runs/<tag>/balance[_women].json, balance_tokens[_women].json
+    python3 m1.py bynote <src> ...   the by-note table from stored tokens (<tag>, <tag>:women, s6:A / s6:D / s6:E), no render
+    python3 m1.py rule <tag> [--const s6:A] [--prev <tag>]
+                                     revision 6, decision 2 on the men's vowels (exit 1 if it breaks)
     python3 m1.py damage             (a) known damage on the men's own files: a 3 kHz low-pass, a +5 dB shelf under 500 Hz
     python3 m1.py harmonics <tag>    (b) H1-H2, H1-A1, A1-A3 per vowel >= 120 ms: ours - man, man2 - man
     python3 m1.py pulse              (c) held aa at 195 Hz, 5.7 / 7.76 cmH2O: OQ, AC and minimum flow, MFDR from v2's ug
@@ -56,14 +62,31 @@ def man2_sig(J):
     return Y.Sig(x2c, sr, s2), s2, dict(HB.align(s1, s2))
 
 
-def balance(tag):
-    import bench
+def tok_lev(S, a, b):
+    """the token's level, 100-5000 Hz over its middle half, re the file's vowel median (Sig.ref): s6_probe's level"""
+    m = (S.t >= a + 0.25 * (b - a)) & (S.t < b - 0.25 * (b - a))
+    if m.sum() < 3: return None
+    spec = S.P[:, m].mean(1); f = S.f
+    return float(10 * np.log10(spec[(f >= 100) & (f < 5000)].sum() / S.ref))
+
+
+def tok_note(T, a, b):
+    """the singer's note over the token (median of his voiced frames, Hz; 0 if fewer than 3): s6_probe's note"""
+    t, f = T; q = (t >= a) & (t < b) & (f > 0)
+    return float(np.median(f[q])) if q.sum() >= 3 else 0.0
+
+
+def balance(tag, women=False):
+    """per vowel token >= 60 ms: bands re each reference, level, the man's note; writes research/runs/<tag>/balance*.json
+    (m1's own run, tag m1_base, wrote research/runs/m1/: kept there, `damage` reads it)"""
+    import bench, pitch_eval as PE
     rows = []
-    for f, i in bench.FULL:
+    for f, i in (bench.FULL_W if women else bench.FULL):
         fn = bench.fn_of(f, i, tag); J, seg = Y.load(fn)
         So = sig_file(os.path.join(HB.REN, fn + '.wav'), seg)
         Sr = sig_file(os.path.join(HB.REN, fn + '.wav'), seg, room=True)
-        Sm = sig_file(os.path.join(HB.REN, 'hb_%s_p%02d_man.wav' % (J['name'], J['idx'])), seg)
+        sm, xm = HB.read_wav(os.path.join(HB.REN, 'hb_%s_p%02d_man.wav' % (J['name'], J['idx'])))
+        Sm = Y.Sig(xm, sm, seg); Tm = PE.tr(xm, sm, 2 * HB.f0_hi(f) if women else 500)   # b2_eval's / s6_probe's ceilings
         S2, s2, mp = man2_sig(J)
         for k, (a, b, p) in enumerate(seg):
             if p not in HB.VOWELS or b - a < 0.06: continue
@@ -71,14 +94,112 @@ def balance(tag):
             m2 = tok_bal(S2, *s2[mp[k]][:2]) if k in mp and s2[mp[k]][1] - s2[mp[k]][0] >= 0.06 else None
             if o is None or m is None: continue
             rows.append(dict(file=f, idx=i, man=J['name'].split('_')[0], song=f.split('_')[2], p=p, h=height(p), dur=b - a,
+                             a=a, note=tok_note(Tm, a, b), lev_o=tok_lev(So, a, b), lev_m=tok_lev(Sm, a, b),
                              ours=o, room=r, man1=m, man2=m2))
         print('  %s: %d vowels' % (fn, len(rows)), flush=True)
-    os.makedirs(OUT, exist_ok=True)
-    json.dump(rows, open(os.path.join(OUT, 'balance_tokens.json'), 'w'))
-    summary(rows)
+    d = os.path.join(HERE, '..', 'research', 'runs', tag); sfx = '_women' if women else ''
+    os.makedirs(d, exist_ok=True)
+    json.dump(rows, open(os.path.join(d, 'balance_tokens%s.json' % sfx), 'w'))
+    out = summary(rows, d)
+    out['by_note'] = bynote(rows, lab=tag + sfx)
+    json.dump(out, open(os.path.join(d, 'balance%s.json' % sfx), 'w'), indent=1)
 
 
-def summary(rows):
+# ------------------------------------------------------------------ the by-note table (plan revision 6, decision 2)
+# The gap ours - man read against the man's note: medians in five note bands, the slope against the note (dB per octave,
+# least squares over tokens, +- 1 s.e.) and the spread (p75 - p25), for both references. Replaces "the balance is not worse
+# in any band" (revision 3) as 3b's close rule. Note bands and the octave origin (195 Hz = score.F_REF) are s6_probe's.
+NOTE_BANDS = ((0, 175, '< 175 Hz'), (175, 195, '175-195'), (195, 230, '195-230'), (230, 270, '230-270'), (270, 1e9, '>= 270'))
+COLS = BN + ['level']
+
+
+def gaps(rows, ref):
+    """(notes, gap matrix tokens x 7: six bands re ref + level) over tokens with a note"""
+    R = [r for r in rows if r['note'] > 0 and r.get('lev_o') is not None and r.get('lev_m') is not None]
+    g = np.array([list(np.array(r['ours'][ref]) - np.array(r['man1'][ref])) + [r['lev_o'] - r['lev_m']] for r in R])
+    return np.array([r['note'] for r in R]), g.reshape(-1, 7)
+
+
+def slope(x, y):
+    """least-squares slope of y on x and its standard error (s6_probe's formula)"""
+    A = np.c_[x, np.ones(len(x))]; c, res, *_ = np.linalg.lstsq(A, y, rcond=None)
+    rss = res[0] if len(res) else float(np.sum((A @ c - y) ** 2))
+    return float(c[0]), float(np.sqrt(rss / (len(x) - 2) / np.sum((x - x.mean()) ** 2)))
+
+
+def bynote(rows, show=True, lab=''):
+    out = {}
+    for ref in ('100-500', '0.5-2k'):
+        nt, g = gaps(rows, ref)
+        if not len(g): continue
+        x = np.log2(nt / 195.0)
+        o = dict(n=len(g), all=np.round(np.median(g, 0), 1).tolist(), bands={})
+        for lo, hi, name in NOTE_BANDS:
+            q = (nt >= lo) & (nt < hi)
+            o['bands'][name] = dict(n=int(q.sum()), median=np.round(np.median(g[q], 0), 1).tolist() if q.any() else None)
+        sl = [slope(x, g[:, j]) for j in range(7)]
+        o['slope'] = [round(s, 2) for s, e in sl]; o['se'] = [round(e, 2) for s, e in sl]
+        o['spread'] = np.round(np.percentile(g, 75, 0) - np.percentile(g, 25, 0), 1).tolist()
+        m2 = [np.array(r['man2'][ref]) - np.array(r['man1'][ref]) for r in rows if r.get('man2') is not None]
+        o['men_p75_abs'] = np.round(np.percentile(np.abs(np.array(m2)), 75, 0), 1).tolist() if m2 else None
+        out[ref] = o
+        if show:
+            print('\n== %s by the man\'s note, reference %s: median ours - man, dB' % (lab, ref))
+            print('%-18s %4s ' % ('', 'n') + ' '.join('%6s' % c for c in COLS))
+            print('%-18s %4d ' % ('all', o['n']) + ' '.join('%+6.1f' % v for v in o['all']))
+            for name, b in o['bands'].items():
+                if b['median']: print('%-18s %4d ' % (name, b['n']) + ' '.join('%+6.1f' % v for v in b['median']))
+            print('%-18s      ' % 'slope dB/oct' + ' '.join('%+6.1f' % v for v in o['slope']))
+            print('%-18s      ' % ' +- 1 s.e.' + ' '.join('%6.1f' % v for v in o['se']))
+            print('%-18s      ' % 'spread p75-p25' + ' '.join('%6.1f' % v for v in o['spread']))
+            if o['men_p75_abs']: print('%-18s      ' % 'men p75 |m2-m|' + ' '.join('%6.1f' % v for v in o['men_p75_abs']))
+    return out
+
+
+def load_rows(src):
+    """rows from a stored source: '<tag>' (runs/<tag>/balance_tokens.json), '<tag>:women' (balance_tokens_women.json)
+    or 's6:<row>' (s6_probe's tokens.json; its
+    bands are re 100-500 Hz, the 0.5-2 kHz reference is derived from them: the two bands' power sum)"""
+    if src.startswith('s6:'):
+        R = json.load(open(os.path.join(HERE, '..', 'research', 'runs', 's6', 'tokens.json'))); row = src[3:]; rows = []
+        def refs(v):
+            b = np.array(v[:6]); r2 = 10 * np.log10(10 ** (b[0] / 10) + 10 ** (b[1] / 10))
+            return {'100-500': b.tolist(), '0.5-2k': (b - r2).tolist()}
+        for r in R:
+            for t in r['rows'][row]:
+                if t['p'] in ('m', 'n', 'ng'): continue
+                rows.append(dict(file=r['name'], idx=r['idx'], p=t['p'], a=t['a'], note=t['note'], lev_o=t['o'][6], lev_m=t['m'][6],
+                                 ours=refs(t['o']), man1=refs(t['m']), man2=None))
+        return rows
+    tag, _, w = src.partition(':')
+    return json.load(open(os.path.join(HERE, '..', 'research', 'runs', tag, 'balance_tokens%s.json' % ('_women' if w else ''))))
+
+
+def rule(tag, const='s6:A', prev=None, ref='100-500'):
+    """revision 6, decision 2, on the men's vowels (re 100-500 Hz, as decided): per band the slope no further from zero than
+    at constant pressure by more than one s.e. (the tag's), the spread not wider by > 1 dB, the median inside the men's own
+    spread (m1's p75 |man2 - man|); with prev (a step not meant to move the men): every median within +-1 dB of prev"""
+    men = json.load(open(os.path.join(OUT, 'balance.json')))[ref]['men_p75_abs'] + [None]
+    T, C = bynote(load_rows(tag), False)[ref], bynote(load_rows(const), False)[ref]
+    P = bynote(load_rows(prev), False)[ref] if prev else None
+    ok = True
+    print('rule (revision 6) on %s against %s%s, re %s' % (tag, const, ', prev ' + prev if prev else '', ref))
+    print('%-8s %14s %14s %12s %12s %8s %8s' % ('band', 'slope', 'const', 'spread', 'const', 'median', 'men'))
+    for j, c in enumerate(COLS):
+        s_ok = abs(T['slope'][j]) <= abs(C['slope'][j]) + T['se'][j]
+        w_ok = T['spread'][j] <= C['spread'][j] + 1.0
+        m_ok = men[j] is None or abs(T['all'][j]) <= men[j]
+        p_ok = P is None or abs(T['all'][j] - P['all'][j]) <= 1.0
+        ok &= s_ok and w_ok and m_ok and p_ok
+        print('%-8s %+6.1f+-%.1f %s %+11.1f %10.1f %s %10.1f %+8.1f %s %6s%s' % (
+            c, T['slope'][j], T['se'][j], ' ' if s_ok else '!', C['slope'][j], T['spread'][j], ' ' if w_ok else '!', C['spread'][j],
+            T['all'][j], ' ' if m_ok else '!', '' if men[j] is None else '%.1f' % men[j],
+            '' if P is None else '   prev %+5.1f%s' % (P['all'][j], '' if p_ok else ' !')))
+    print('rule', 'holds' if ok else 'BREAKS')
+    return ok
+
+
+def summary(rows, outdir=OUT):
     out = {}
     def med(sel, side, ref):
         v = [np.array(r[side][ref]) - np.array(r['man1'][ref]) for r in sel if r[side] is not None]
@@ -103,7 +224,8 @@ def summary(rows):
         d = np.array([np.array(r['ours']['100-500']) - np.array(r['man1']['100-500']) for r in sel])
         out.setdefault('share_above', {})[h] = np.round(np.mean(d > 0, 0), 2).tolist()
     print('\nshare ours > man (re 100-500):', out['share_above'])
-    json.dump(out, open(os.path.join(OUT, 'balance.json'), 'w'), indent=1)
+    if outdir == OUT: json.dump(out, open(os.path.join(OUT, "balance.json"), "w"), indent=1)
+    return out
 
 
 def damage():
@@ -277,8 +399,13 @@ def bw():
 
 if __name__ == '__main__':
     w = sys.argv[1]
-    if w == 'balance': balance(sys.argv[2])
+    if w == 'balance': balance(sys.argv[2], '--women' in sys.argv)
     elif w == 'summary': summary(json.load(open(os.path.join(OUT, 'balance_tokens.json'))))
+    elif w == 'bynote':                     # from stored tokens, no render: m1.py bynote <tag | s6:A | s6:D> ...
+        for src in sys.argv[2:]: bynote(load_rows(src), lab=src)
+    elif w == 'rule':                       # m1.py rule <tag> [--const s6:A] [--prev <tag>]
+        a = sys.argv[2:]; kw = {k[2:]: a[a.index(k) + 1] for k in ('--const', '--prev') if k in a}
+        sys.exit(0 if rule(a[0], **kw) else 1)
     elif w == 'damage': damage()
     elif w == 'harmonics': harmonics(sys.argv[2])
     elif w == 'pulse': pulse()

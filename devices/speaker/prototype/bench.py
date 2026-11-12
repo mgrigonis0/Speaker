@@ -1,6 +1,6 @@
 """The scoreboard (stage 0, 2026-11-10): one command from a body setting to a table of numbers against the men.
 
-    python3 bench.py run <tag> [--fast] [--set NAME=VALUE ...] [--jobs 2] [--atlas] [--force]
+    python3 bench.py run <tag> [--fast] [--women] [--songs 05,11] [--set NAME=VALUE ...] [--jobs 2] [--atlas] [--force]
     python3 bench.py board <tag>            scoreboard from an existing hb_<tag>_table.json (how the R43 baseline was made)
     python3 bench.py diff <tag A> <tag B>   B against A on the phrases both have
     python3 bench.py baseline [<tag>]       show / set the baseline every run is compared with
@@ -180,6 +180,8 @@ if __name__ == '__main__':
         sets = {k: dict(value=v, source='body.json' if str(cfg.BODY.get(k, {}).get('value')) == v else 'run')
                 for k, v in sorted(env.items()) if k.startswith(('SPEAKER_', 'V2_', 'HB_PITCHFIX'))}
         phrases = (FAST_W if fast else FULL_W) if women else (FAST if fast else FULL)
+        if '--songs' in args:          # e.g. --songs 05,11: a fit on the fit songs alone (3b-3's k)
+            keep = args[args.index('--songs') + 1].split(','); phrases = [(f, i) for f, i in phrases if f.split('_')[2] in keep]
         t0 = time.time(); n = render_all(tag, phrases, env, jobs, force)
         print('rendered %d phrases in %.0f s' % (n, time.time() - t0), flush=True)
         rows = table(tag, phrases)
