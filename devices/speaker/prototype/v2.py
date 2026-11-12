@@ -40,6 +40,12 @@ JETG = float(os.environ.get('V2_JET', '0.19'))     # jet noise gain (old engine'
 JAQ = float(os.environ.get('V2_JAQ', '0.10'))      # R38 free-jet (quadrupole) gain: old engine's men's /f/ calibration
 EXPV = float(os.environ.get('V2_EXP', '8.0'))       # R39 active pharyngeal expansion in voiced obstruent holds, ml (Rothenberg 1968; 0 = off)
 EXPT = 0.08                                          # its time constant, s (Rothenberg 1968: ~70-90 ms)
+# plan revision 9, st4-b (runs/st4b): V2_EXPSEAL=1 starts each hold's expansion at the plan's own seal (the narrowest oral
+# cell <= 0.01 cm^2; the label onset if it never seals) and rises through two one-pole stages of EXPT / 2: Rothenberg's
+# expansion begins with the closure, and a step in its rate radiated through the open mouth (runs/s9). 0 = as before.
+# V2_EXPSEAL=2 (st4-c, runs/st4c): the same rise started EXPT / 2 before the seal, so that its rate (two stages of tau
+# peak at t = tau) is highest as the cavity seals: Westbury 1983, tongue root advancement begins before full closure.
+EXPSEAL = int(os.environ.get('V2_EXPSEAL', '0'))
 ASPG = float(os.environ.get('V2_ASP', '1.0'))      # aspiration level re Story's LeTalker source (1 = published; stage 1: now a flow source)
 # plan revision 7, row 1 (2026-11-12; runs/s7): three faults outside the folds made the woman's renders diverge. Repairs,
 # no new number; the old behaviour stays behind the switches (0 = as before revision 7).
@@ -473,6 +479,19 @@ def mono_frames(Y):
     Y = np.asarray(Y, float); return Y, pchip_slopes(Y)
 
 
+def _seal(areas, cps, a, b):
+    """st4-b: the first moment in [a, b] (s) at which the narrowest oral cell (cells 1.., the glottis cell excluded) is at
+    or under the network's contact area (score.A_CONTACT 0.01 cm^2), linear between frames; a if the hold never seals"""
+    i0, i1 = max(0, int(a * cps)), min(areas.shape[0] - 1, int(np.ceil(b * cps)))
+    m = areas[i0:i1 + 1, 1:].min(1); t = np.arange(i0, i1 + 1) / cps
+    k = np.nonzero(m <= 0.01)[0]
+    if not len(k): return a
+    k = k[0]
+    if k == 0: return max(a, t[0])
+    f = (m[k - 1] - 0.01) / max(m[k - 1] - m[k], 1e-12)
+    return min(b, max(a, t[k - 1] + f / cps))
+
+
 def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None, holds=None):
     """frames at cps (default CPS, the rate every plan is built at): areas (nf, ncell) glottis->lips, lens (nf), vp (nf),
     addu (nf), f0 target (nf, Hz), Pl per sample. -> (sound at 44.1 kHz, glottal flow at FS, min glottal area at FS)"""
@@ -507,9 +526,14 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
             # expansion serves ongoing voicing: no expansion before the breath is up (a sealed cavity enlarged with no
             # inflow sucks: the line-initial g of "Give" made a +37 dB implosive release)
             if env[min(int(a_ * FS), N - 1)] >= 0.9 * emax:
-                tgt[int(a_ * FS):int(b_ * FS)] = EXPV
+                s_ = (_seal(areas, cps, a_, b_) - (0.5 * EXPT if EXPSEAL == 2 else 0.0)) if EXPSEAL else a_
+                tgt[int(s_ * FS):int(b_ * FS)] = EXPV
         from scipy.signal import lfilter
-        al = 1 - np.exp(-1 / (EXPT * FS)); ve = lfilter([al], [1, -(1 - al)], tgt)
+        if EXPSEAL:       # plan revision 9, st4-b: two one-pole stages of EXPT / 2 (no step in the expansion's rate)
+            al = 1 - np.exp(-1 / (0.5 * EXPT * FS))
+            ve = lfilter([al], [1, -(1 - al)], lfilter([al], [1, -(1 - al)], tgt))
+        else:
+            al = 1 - np.exp(-1 / (EXPT * FS)); ve = lfilter([al], [1, -(1 - al)], tgt)
         x_ = (np.arange(ncell) + 0.5) * float(np.mean(lens)) / ncell
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, ve, cexp,

@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-13 01:50, **S2 after st4-a decided (Opus 5.5 at the user's word; Fable's limit ran out): plan revision 9 — the sound's clock fixed (default), baseline `s9_base`; contact at peak speed is step 4's closing design (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired); next: batch st4-b, the voiced hold** (branch `stage-b`)_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-13 03:10, **plan revision 9 rows 1-2 (Opus): the clock fixed, baseline `s9_base`; st4-b and st4-c (the voiced hold) both missed → two-batch rule: STOP. The onset transient is the expansion's step (fixed by a smooth rise, switch `V2_EXPSEAL`, default 0), but the dead voice bar is what radiates, not whether the folds move: a design decision (walls, node 07)** (branch `stage-b`)_base`; contact at peak speed is step 4's closing design (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired); next: batch st4-b, the voiced hold** (branch `stage-b`)_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -368,3 +368,19 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     vowels ±0.1); S2 if the holds stay dead with the onset fixed. Then `SPEAKER_VTGT=1` on it, both bodies, and the
     listening page (three sets: the clock, the path, the hold). Rows: run with `HB_EAR=0` (setup now installs the
     recognizer, which is slow and not in any compared row).
+23. **Revision 9 rows 1-2 (Opus, 2026-11-13 01:50-03:10): st4-b and st4-c missed → two batches on the voiced hold without
+    a gain: STOP (Routine 2 / stop point S2)** (`runs/st4b/note.md`, `runs/st4c/note.md`; probe `prototype/st4b_probe.py`).
+    - `V2_EXPSEAL` (v2.synth, default 0): 1 = the expansion starts at the plan's seal and rises in two one-pole stages of
+      EXPT / 2 (no step); 2 = the same, started EXPT / 2 before the seal (Westbury 1983: tongue root advancement begins
+      before full closure). Both remove the onset transient (b d g −0.7 dB at the onset, the men +1.1; dh no longer +26).
+    - **But the holds stay dead.** As built the folds vibrate in the hold at 0.3-0.5 of their vowel swing while the hold
+      radiates 8-12 dB under the men; with the smooth rise at the seal (1) the folds stop within 15 ms (passive walls act
+      tense: Westbury's ~10 ms); started early (2) they move again (0.38) and the sound still does not come back (d's hold
+      −29 / −17 dB re the men, stop edges test 29.2 → 38.8). **The dead voice bar is what leaves the body.**
+    - **The stop-edge measure rewarded the transient:** as built, d's closing matched the men only because the step's
+      ringing filled the first 15 ms. Voiced closing-edge numbers since R39 hold that artefact.
+    - Nothing made default; `s9_base` stays the baseline; gate green.
+    **Next: a decision** (Fable when available, or Opus at the user's word): where the voice bar leaves the body — the
+    walls' radiation (R37) and compliance (Stage A) against Westbury's tense / lax walls and Ishizaka et al. 1975's wall
+    impedances; probe first (no body change), it touches node 07 and the vowels' bandwidths. `SPEAKER_VTGT=1` (the
+    closing path) waits on it; the listening page of revision 9 decision 4 waits too (its third set needs the hold).
