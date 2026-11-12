@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-12 09:00, **S3 after 3b-3 decided (Fable): plan revision 7 — the divergences are three faults outside the folds (repaired next), the breath's reference is read from the body's own folds, 3b-3's fit runs again; back to Opus** (branch `stage-b`)._
+_Last updated: 2026-11-12 15:00, **revision 7 rows 1-2 done, row 3 → STOP POINT S3 (k ends at its bound, 1.20): Fable decides** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -64,14 +64,15 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - Two of the nine ng tokens of the bench are silent at any lung pressure (JLEE 05 p04, VKOW 05 p03); our ng is 4-19 dB
   louder re its vowels than the men's (`runs/s6`). Step 5.
 - The scoreboard's per-sound number is a median: with fewer than ~15 tokens read the tokens (`table.json`), not the number.
-- **The woman's renders diverge** (`runs/b3`, cause in `runs/s7`): not the folds — the breath noise's flow source
-  feeding itself at `V2_ASP` 9 (h, s, sh, t; 11-13 of her 64), a tract cell at the piriform junction passing the
-  step's limit (rare), and a pitch command without a top (at 9-15 cmH2O). Repairs: revision 7, row 1. Until they are
-  in, `v2.save` turns a NaN render into silence: read `health` in the render's JSON. `w1` / `p3` / `b3`'s women's
-  numbers hold such renders as "silent".
+- **The woman's renders diverged** (`runs/b3`, cause in `runs/s7`); **repaired 2026-11-12 (revision 7 row 1, `runs/r7`):
+  0 non-finite in 448 women's renders. A non-finite render now raises (`v2.NonFinite`); the bench writes it as silence,
+  prints it and lists it in the scoreboard (`nonfinite`); the gate checks her held aa + h at 12.5 cmH2O.** `w1` / `p3` /
+  `b3`'s women's numbers still hold such renders as "silent".
 - **The woman's folds have the man's pitch and threshold** (`runs/s7` § 3): step 1b's scaling. Her breath's reference
   is therefore read from her own folds (203 Hz, revision 7); the fold question (step 8) owns the scaling.
-- With `V2_ASP` 9 her h is about 7 dB over the man's at the same pressure (`runs/s7/held.txt`). Step 4.
+- With `V2_ASP` 9 her h is about 7 dB over the man's at the same pressure (`runs/s7/held.txt`); her loudest renders are
+  phrase-initial h's (crest up to 19.6, `runs/r7`). Step 4.
+- The smoothed breath-noise source (revision 7) takes the voiced breath noise above 8 kHz down ~2 dB (gate re-recorded).
 - The pitch map is per body: `renders/pitch_map_<body>.json` (female built 2026-11-12, `V2_BODY=female pitch_map2.py build`).
 
 ## Next step
@@ -274,3 +275,20 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     women 0 non-finite); (2) the breath's reference rule; (3) 3b-3's fit again (prediction: k 1.10-1.15, women ≤ 10 %;
     closes at ≤ 12 % if the rest is close vowels at 400 Hz and above; S3 if k at 1.2 or > 12 %); (4) 3b closes,
     listening page; (5) step 4. Needs the women's files (`tools/setup.sh`, full).
+19. **Revision 7 rows 1-3 (Opus, 2026-11-12 12:40-15:00) → STOP POINT S3: k ends at its bound** (`runs/r7/note.md`;
+    rows `runs/r7_*`; commit on `stage-b`, **not pushed: this session had no push access**).
+    - **Row 1 done, holds** (one narrow miss): `V2_ASPLP`, `V2_BRANCH` (inertance, viscous and boundary-layer halves),
+      `SPEAKER_CMDTOP` (Q ≤ 5.0 × F0_Q1), all default 1 (0 = before); `v2.NonFinite` raised by `synth` / `save`
+      (`V2_NONFINITE_OK=1` for probes); bench counts / prints / marks; gate `finite` (fails on the old code at 0.434 s).
+      Men (`r7_m0` vs `b3_m0`): −0.02 dB, failing 3.0 %, p90 15.9, stop edges 40.2 / 31.5, 0 non-finite; **nasal −0.12,
+      liquid/glide −0.13** (rule ±0.1; toward the men; scratch had −0.12). Women: 0 non-finite in all four rows.
+      Gate re-recorded once (sound print moved above 4 kHz only, as predicted); gate green.
+    - **Row 2 done, holds:** `score.breath_frames` reference `F_REF × F0_Q1(body) / F0_Q1(man)` (195 / 203 Hz;
+      `SPEAKER_BREATH_REF=length` = 312). Women k off: **12.2 %** (s7b_wref 19.3). Ablation `r7_w0c0` (bound off): 19.8 %,
+      4 non-finite = the scratch's — **the whole gain is the command's bound**.
+    - **Row 3 → S3:** women, fit songs, k off / 1.00 / 1.05 / 1.10 / 1.15 / 1.20: vowel distance 9.69 / 9.49 / 9.37 / 9.37
+      / 9.32 / **9.19** dB, failing 11.3 / 8.6 / 10.8 / 9.5 / 8.1 / **5.0 %**: the objective's minimum is the bound
+      (flat: 0.13 dB from 1.15). At 1.15 on all 64: **8.2 %**, p90 40.5, her gap +1.41 dB (men's own +2.4), nasals +2.4.
+    - **Fable decides:** k (1.20 at the bound, or 1.15 with the bound read as the low-pressure lock, step 8), whether the
+      men's −0.12 / −0.13 counts; then row 4 (3b closes, listening page with the women's 312 / 203 pair set) and step 4.
+      Not run: the 64 at k 1.20 (women, men), `m1.py balance --women`.

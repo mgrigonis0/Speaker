@@ -1393,5 +1393,569 @@
     "failing": 0.172
    }
   }
+ },
+ "r7_wk115_women": {
+  "all": {
+   "n": 425,
+   "measured": 420,
+   "silent": 5,
+   "median": 1.6,
+   "abs_median": 4.0,
+   "p90": 40.5,
+   "over50": 0.071,
+   "failing": 0.082
+  },
+  "fit": {
+   "n": 222,
+   "measured": 222,
+   "silent": 0,
+   "median": 2.0,
+   "abs_median": 4.3,
+   "p90": 44.2,
+   "over50": 0.081,
+   "failing": 0.081
+  },
+  "test": {
+   "n": 203,
+   "measured": 198,
+   "silent": 5,
+   "median": 1.4,
+   "abs_median": 3.9,
+   "p90": 37.0,
+   "over50": 0.061,
+   "failing": 0.084
+  },
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 3.2,
+    "abs_median": 3.2,
+    "p90": 9.7,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 47,
+    "measured": 47,
+    "silent": 0,
+    "median": 0.5,
+    "abs_median": 3.7,
+    "p90": 14.1,
+    "over50": 0.021,
+    "failing": 0.021
+   },
+   "250-300": {
+    "n": 92,
+    "measured": 92,
+    "silent": 0,
+    "median": 1.2,
+    "abs_median": 2.0,
+    "p90": 11.5,
+    "over50": 0.043,
+    "failing": 0.043
+   },
+   "300-900": {
+    "n": 279,
+    "measured": 274,
+    "silent": 5,
+    "median": 2.2,
+    "abs_median": 5.5,
+    "p90": 46.8,
+    "over50": 0.091,
+    "failing": 0.108
+   }
+  }
+ },
+ "r7_wL0_women": {
+  "all": {
+   "n": 425,
+   "measured": 354,
+   "silent": 71,
+   "median": 1.4,
+   "abs_median": 4.1,
+   "p90": 27.0,
+   "over50": 0.037,
+   "failing": 0.198
+  },
+  "fit": {
+   "n": 222,
+   "measured": 186,
+   "silent": 36,
+   "median": 1.5,
+   "abs_median": 3.8,
+   "p90": 26.9,
+   "over50": 0.032,
+   "failing": 0.189
+  },
+  "test": {
+   "n": 203,
+   "measured": 168,
+   "silent": 35,
+   "median": 1.4,
+   "abs_median": 4.2,
+   "p90": 26.8,
+   "over50": 0.042,
+   "failing": 0.207
+  },
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 2.0,
+    "abs_median": 2.3,
+    "p90": 14.7,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 47,
+    "measured": 47,
+    "silent": 0,
+    "median": 1.4,
+    "abs_median": 3.6,
+    "p90": 35.1,
+    "over50": 0.064,
+    "failing": 0.064
+   },
+   "250-300": {
+    "n": 92,
+    "measured": 86,
+    "silent": 6,
+    "median": 0.4,
+    "abs_median": 1.9,
+    "p90": 10.0,
+    "over50": 0.012,
+    "failing": 0.076
+   },
+   "300-900": {
+    "n": 279,
+    "measured": 214,
+    "silent": 65,
+    "median": 2.0,
+    "abs_median": 5.0,
+    "p90": 28.2,
+    "over50": 0.042,
+    "failing": 0.265
+   }
+  }
+ },
+ "r7_wLk115_women": {
+  "all": {
+   "n": 425,
+   "measured": 375,
+   "silent": 50,
+   "median": 1.7,
+   "abs_median": 4.4,
+   "p90": 28.5,
+   "over50": 0.056,
+   "failing": 0.167
+  },
+  "fit": {
+   "n": 222,
+   "measured": 196,
+   "silent": 26,
+   "median": 1.7,
+   "abs_median": 4.4,
+   "p90": 32.8,
+   "over50": 0.061,
+   "failing": 0.171
+  },
+  "test": {
+   "n": 203,
+   "measured": 179,
+   "silent": 24,
+   "median": 1.7,
+   "abs_median": 4.7,
+   "p90": 26.6,
+   "over50": 0.05,
+   "failing": 0.163
+  },
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 2.0,
+    "abs_median": 2.3,
+    "p90": 14.7,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 47,
+    "measured": 47,
+    "silent": 0,
+    "median": 1.4,
+    "abs_median": 3.6,
+    "p90": 35.1,
+    "over50": 0.064,
+    "failing": 0.064
+   },
+   "250-300": {
+    "n": 92,
+    "measured": 86,
+    "silent": 6,
+    "median": 0.5,
+    "abs_median": 1.8,
+    "p90": 9.2,
+    "over50": 0.0,
+    "failing": 0.065
+   },
+   "300-900": {
+    "n": 279,
+    "measured": 235,
+    "silent": 44,
+    "median": 2.6,
+    "abs_median": 5.3,
+    "p90": 40.9,
+    "over50": 0.077,
+    "failing": 0.222
+   }
+  }
+ },
+ "r7_wk100_women": {
+  "all": {
+   "n": 222,
+   "measured": 219,
+   "silent": 3,
+   "median": 1.0,
+   "abs_median": 4.4,
+   "p90": 35.8,
+   "over50": 0.073,
+   "failing": 0.086
+  },
+  "fit": {
+   "n": 222,
+   "measured": 219,
+   "silent": 3,
+   "median": 1.0,
+   "abs_median": 4.4,
+   "p90": 35.8,
+   "over50": 0.073,
+   "failing": 0.086
+  },
+  "test": null,
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 3.2,
+    "abs_median": 3.2,
+    "p90": 9.7,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 31,
+    "measured": 31,
+    "silent": 0,
+    "median": 0.5,
+    "abs_median": 3.0,
+    "p90": 14.0,
+    "over50": 0.032,
+    "failing": 0.032
+   },
+   "250-300": {
+    "n": 51,
+    "measured": 51,
+    "silent": 0,
+    "median": 0.7,
+    "abs_median": 2.1,
+    "p90": 16.6,
+    "over50": 0.039,
+    "failing": 0.039
+   },
+   "300-900": {
+    "n": 133,
+    "measured": 130,
+    "silent": 3,
+    "median": 2.0,
+    "abs_median": 5.4,
+    "p90": 49.4,
+    "over50": 0.1,
+    "failing": 0.12
+   }
+  }
+ },
+ "r7_wk105_women": {
+  "all": {
+   "n": 222,
+   "measured": 220,
+   "silent": 2,
+   "median": 1.5,
+   "abs_median": 4.5,
+   "p90": 47.3,
+   "over50": 0.1,
+   "failing": 0.108
+  },
+  "fit": {
+   "n": 222,
+   "measured": 220,
+   "silent": 2,
+   "median": 1.5,
+   "abs_median": 4.5,
+   "p90": 47.3,
+   "over50": 0.1,
+   "failing": 0.108
+  },
+  "test": null,
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 3.2,
+    "abs_median": 3.2,
+    "p90": 9.7,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 31,
+    "measured": 31,
+    "silent": 0,
+    "median": 0.5,
+    "abs_median": 3.0,
+    "p90": 14.0,
+    "over50": 0.032,
+    "failing": 0.032
+   },
+   "250-300": {
+    "n": 51,
+    "measured": 51,
+    "silent": 0,
+    "median": 0.7,
+    "abs_median": 2.1,
+    "p90": 13.6,
+    "over50": 0.039,
+    "failing": 0.039
+   },
+   "300-900": {
+    "n": 133,
+    "measured": 131,
+    "silent": 2,
+    "median": 2.4,
+    "abs_median": 5.6,
+    "p90": 76.3,
+    "over50": 0.145,
+    "failing": 0.158
+   }
+  }
+ },
+ "r7_wk110_women": {
+  "all": {
+   "n": 222,
+   "measured": 222,
+   "silent": 0,
+   "median": 1.6,
+   "abs_median": 4.5,
+   "p90": 46.3,
+   "over50": 0.095,
+   "failing": 0.095
+  },
+  "fit": {
+   "n": 222,
+   "measured": 222,
+   "silent": 0,
+   "median": 1.6,
+   "abs_median": 4.5,
+   "p90": 46.3,
+   "over50": 0.095,
+   "failing": 0.095
+  },
+  "test": null,
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 3.2,
+    "abs_median": 3.2,
+    "p90": 9.7,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 31,
+    "measured": 31,
+    "silent": 0,
+    "median": 0.5,
+    "abs_median": 3.0,
+    "p90": 14.0,
+    "over50": 0.032,
+    "failing": 0.032
+   },
+   "250-300": {
+    "n": 51,
+    "measured": 51,
+    "silent": 0,
+    "median": 0.7,
+    "abs_median": 2.1,
+    "p90": 13.6,
+    "over50": 0.039,
+    "failing": 0.039
+   },
+   "300-900": {
+    "n": 133,
+    "measured": 133,
+    "silent": 0,
+    "median": 2.6,
+    "abs_median": 5.6,
+    "p90": 76.7,
+    "over50": 0.135,
+    "failing": 0.135
+   }
+  }
+ },
+ "r7_wk120_women": {
+  "all": {
+   "n": 222,
+   "measured": 222,
+   "silent": 0,
+   "median": 1.7,
+   "abs_median": 4.4,
+   "p90": 34.0,
+   "over50": 0.05,
+   "failing": 0.05
+  },
+  "fit": {
+   "n": 222,
+   "measured": 222,
+   "silent": 0,
+   "median": 1.7,
+   "abs_median": 4.4,
+   "p90": 34.0,
+   "over50": 0.05,
+   "failing": 0.05
+  },
+  "test": null,
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 3.2,
+    "abs_median": 3.2,
+    "p90": 9.8,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 31,
+    "measured": 31,
+    "silent": 0,
+    "median": 0.5,
+    "abs_median": 3.0,
+    "p90": 14.0,
+    "over50": 0.032,
+    "failing": 0.032
+   },
+   "250-300": {
+    "n": 51,
+    "measured": 51,
+    "silent": 0,
+    "median": 0.7,
+    "abs_median": 2.1,
+    "p90": 13.6,
+    "over50": 0.039,
+    "failing": 0.039
+   },
+   "300-900": {
+    "n": 133,
+    "measured": 133,
+    "silent": 0,
+    "median": 2.8,
+    "abs_median": 5.2,
+    "p90": 40.0,
+    "over50": 0.06,
+    "failing": 0.06
+   }
+  }
+ },
+ "r7_w0c0_women": {
+  "all": {
+   "n": 425,
+   "measured": 364,
+   "silent": 61,
+   "median": 1.2,
+   "abs_median": 3.6,
+   "p90": 35.8,
+   "over50": 0.063,
+   "failing": 0.198
+  },
+  "fit": {
+   "n": 222,
+   "measured": 199,
+   "silent": 23,
+   "median": 1.0,
+   "abs_median": 3.6,
+   "p90": 35.9,
+   "over50": 0.07,
+   "failing": 0.167
+  },
+  "test": {
+   "n": 203,
+   "measured": 165,
+   "silent": 38,
+   "median": 1.3,
+   "abs_median": 3.5,
+   "p90": 35.0,
+   "over50": 0.055,
+   "failing": 0.232
+  },
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 3.2,
+    "abs_median": 3.2,
+    "p90": 9.7,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 47,
+    "measured": 44,
+    "silent": 3,
+    "median": 0.6,
+    "abs_median": 3.3,
+    "p90": 10.9,
+    "over50": 0.023,
+    "failing": 0.085
+   },
+   "250-300": {
+    "n": 92,
+    "measured": 80,
+    "silent": 12,
+    "median": 0.8,
+    "abs_median": 1.7,
+    "p90": 10.7,
+    "over50": 0.025,
+    "failing": 0.152
+   },
+   "300-900": {
+    "n": 279,
+    "measured": 233,
+    "silent": 46,
+    "median": 1.6,
+    "abs_median": 4.6,
+    "p90": 44.2,
+    "over50": 0.086,
+    "failing": 0.237
+   }
+  }
  }
 }
