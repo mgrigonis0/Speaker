@@ -81,6 +81,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - A difference of two class medians on the scoreboard can move 0.1 dB with no token moving (`runs/s8` § 2): read
   "unchanged" on paired tokens (`s8_probe.py paired A B`).
 
+> **FOR FABLE'S REVIEW (user's request, 2026-11-13 14:50):** while Fable's limit was out, Opus made one change the
+> default on its own: **the clock fix** (`v2.synth` default `cps` = `CPS`, plan revision 9 decision 1, `runs/s9`), with
+> the gate re-recorded and the baseline moved to `s9_base`. A plain bug, every measure better in both bodies, reverted by
+> passing `cps=100`. Opus also wrote plan revision 9 (decisions 2-5) and ran st4-b / st4-c and the walls probe (items
+> 22-24) — all switches default 0. Please review revision 9 and these items before building on them.
+
 ## Next step
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 3b, 4, 5, 6;
    at its stop points S1-S5 the running model writes the run note, updates this file and tells the user

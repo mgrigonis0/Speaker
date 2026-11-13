@@ -28,6 +28,11 @@ RHO = 0.00114; C = 35000.0; MU = 1.86e-4          # cgs (map 06)
 FS = 176400; DT = 1.0 / FS
 CPS = FS / 1760.0                                   # plan frames per second (1760 samples, the old engine's chunk: singer.CPS)
 WALL_M, WALL_R = 3.0, 1375.0; WALL_K = WALL_M * (2 * np.pi * 30.0) ** 2      # Stage A (map 07)
+# Walls batch (runs/wl, 2026-11-13, experiment): V2_WALL_M (g/cm^2) and V2_WALL_C (compliance per unit area, cm^3/dyn
+# per cm^2) set the tract and nose walls; unset = Stage A above (m 3.0, C 0.94e-5). Ishizaka et al. 1975 (via Chen,
+# map 07): m 1-2, C 1-3e-5, r 800-2000 (ours 1375 kept). The subglottal walls keep their own values.
+if 'V2_WALL_M' in os.environ: WALL_M = float(os.environ['V2_WALL_M']); WALL_K = WALL_M * (2 * np.pi * 30.0) ** 2
+if 'V2_WALL_C' in os.environ: WALL_K = 1.0 / float(os.environ['V2_WALL_C'])
 SG_M = 0.43; SG_R = SG_M * WALL_R / WALL_M; SG_K = SG_M * (2 * np.pi * 30.0) ** 2
 CMH2O = 980.665
 DISP = os.environ.get('V2_DISP', '1') == '1'
