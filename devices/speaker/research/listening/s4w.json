@@ -1,0 +1,69 @@
+{
+ "id": "s4w",
+ "seed": 20261113,
+ "title": "Speaker listening session 4 \u2014 the walls and the clock",
+ "intro": "About 10 minutes, 10 pairs. Each pair: the singer, then two versions of ours in blind order. Pick the one closer to the singer (or 'no difference') and note what you hear. Six pairs test softer, more human throat walls (men and women; two phrases are full of m / n, where the softer walls may sound duller). Four pairs test a timing repair (ours had been running very slightly slow against the singer). Listen especially for: the hum inside b and d, m and n sounding dull or muffled, vowels, and anything late or early. Headphones help.",
+ "rate": [],
+ "pairs": [
+  {
+   "fn": "hb_VKOW_sing_20_p05",
+   "a": "s9_base",
+   "b": "wl_m",
+   "set": "walls"
+  },
+  {
+   "fn": "hb_JTAN_sing_20_p05",
+   "a": "s9_base",
+   "b": "wl_m",
+   "set": "walls"
+  },
+  {
+   "fn": "hb_JLEE_sing_11_p00",
+   "a": "s9_base",
+   "b": "wl_m",
+   "set": "walls"
+  },
+  {
+   "fn": "hb_NJAT_sing_20_p05",
+   "a": "s9_wc",
+   "b": "wl_w",
+   "set": "walls"
+  },
+  {
+   "fn": "hb_MPOL_sing_11_p07",
+   "a": "s9_wc",
+   "b": "wl_w",
+   "set": "walls"
+  },
+  {
+   "fn": "hb_MPOL_sing_11_p00",
+   "a": "s9_wc",
+   "b": "wl_w",
+   "set": "walls"
+  },
+  {
+   "fn": "hb_JLEE_sing_11_p07",
+   "a": "s9_m0",
+   "b": "s9_base",
+   "set": "clock"
+  },
+  {
+   "fn": "hb_VKOW_sing_20_p01",
+   "a": "s9_m0",
+   "b": "s9_base",
+   "set": "clock"
+  },
+  {
+   "fn": "hb_PMAR_sing_05_p03",
+   "a": "s9_w0",
+   "b": "s9_wc",
+   "set": "clock"
+  },
+  {
+   "fn": "hb_MPOL_sing_20_p05",
+   "a": "s9_w0",
+   "b": "s9_wc",
+   "set": "clock"
+  }
+ ]
+}

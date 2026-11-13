@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-13 06:10, **walls probe done (`runs/wp`, Opus): the voice bar is three stacked faults — the expansion's step, passive walls that cannot hold voicing, and a missing laryngeal radiation path; human wall values also widen B1 toward Hanna. Next: a decision on a walls batch (moves every vowel)** (branch `stage-b`)_base`; st4-b and st4-c (the voiced hold) both missed → two-batch rule: STOP. The onset transient is the expansion's step (fixed by a smooth rise, switch `V2_EXPSEAL`, default 0), but the dead voice bar is what radiates, not whether the folds move: a design decision (walls, node 07)** (branch `stage-b`)_base`; contact at peak speed is step 4's closing design (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired); next: batch st4-b, the voiced hold** (branch `stage-b`)_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-13 15:40, **walls batch done as an experiment (`runs/wl`, Opus; `V2_WALL_M=1.5 V2_WALL_C=2e-5`, default unchanged): both bodies closer to the singers (her gap +1.31 → +0.9), stops and pitch better, nasals worse; listening session 4 (`s4w`: walls + the clock) sent to the user. Default waits on Fable's review and the ear** (branch `stage-b`)_base`; st4-b and st4-c (the voiced hold) both missed → two-batch rule: STOP. The onset transient is the expansion's step (fixed by a smooth rise, switch `V2_EXPSEAL`, default 0), but the dead voice bar is what radiates, not whether the folds move: a design decision (walls, node 07)** (branch `stage-b`)_base`; contact at peak speed is step 4's closing design (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired); next: batch st4-b, the voiced hold** (branch `stage-b`)_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -403,3 +403,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       "too sharp"), F1 +33-42 Hz.
     **Next: a decision** — a walls batch (Ishizaka's values) judged on the vowels and the ear first; then the smooth
     expansion on it; then the laryngeal path (data first). `SPEAKER_VTGT=1` and revision 9's listening page wait on it.
+25. **Walls batch, experiment (Opus, 2026-11-13 14:50-15:40, user's go; `runs/wl/note.md`; rows `runs/wl_m`, `runs/wl_w`).**
+    `V2_WALL_M` / `V2_WALL_C` (v2, default unchanged = Stage A m 3.0, C 0.94e-5); the rows at Ishizaka's middles m 1.5,
+    C 2e-5. Men (vs `s9_base`): all −0.08 dB paired, stops −0.38 (b, d), vowels −0.08, **nasals +0.19**; failing 1.9 →
+    1.4 %, stop edges all 28.9 → 26.2; 0.5-1 kHz excess +4.2 → +4.7 (F1 up). Women (vs `s9_wc`): all **−0.29**, her gap
+    +1.31 → **+0.9**, vowels −0.27, stops −0.24, **nasals +0.55**; failing 6.8 → 7.8 %; stop edges test 32.9 → 29.1.
+    **Not default** (user: Fable's review and the ear decide). **Listening session 4** (`research/listening/s4w.json`,
+    key `s4w.key.json`): 10 blind pairs — walls off / on (3 men, 3 women; one each nasal-rich) and the clock before /
+    after (2 men, 2 women; old-clock women rendered as `s9_w0` with `cps=100` passed). Sent to the user as a zip; score
+    the answers with `tools/listening_read.py`.

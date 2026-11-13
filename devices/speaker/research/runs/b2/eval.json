@@ -2995,5 +2995,248 @@
     "failing": 0.0
    }
   }
+ },
+ "wl_m": {
+  "all": {
+   "n": 368,
+   "measured": 367,
+   "silent": 1,
+   "median": 0.1,
+   "abs_median": 2.0,
+   "p90": 10.4,
+   "over50": 0.011,
+   "failing": 0.014
+  },
+  "fit": {
+   "n": 182,
+   "measured": 182,
+   "silent": 0,
+   "median": 0.1,
+   "abs_median": 1.8,
+   "p90": 10.0,
+   "over50": 0.022,
+   "failing": 0.022
+  },
+  "test": {
+   "n": 186,
+   "measured": 185,
+   "silent": 1,
+   "median": 0.1,
+   "abs_median": 2.2,
+   "p90": 10.9,
+   "over50": 0.0,
+   "failing": 0.005
+  },
+  "by_note": {
+   "0-150": {
+    "n": 40,
+    "measured": 40,
+    "silent": 0,
+    "median": 0.6,
+    "abs_median": 2.1,
+    "p90": 6.0,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "150-200": {
+    "n": 152,
+    "measured": 151,
+    "silent": 1,
+    "median": 0.0,
+    "abs_median": 1.2,
+    "p90": 6.4,
+    "over50": 0.007,
+    "failing": 0.013
+   },
+   "200-250": {
+    "n": 136,
+    "measured": 136,
+    "silent": 0,
+    "median": 0.2,
+    "abs_median": 3.2,
+    "p90": 10.7,
+    "over50": 0.015,
+    "failing": 0.015
+   },
+   "250-300": {
+    "n": 36,
+    "measured": 36,
+    "silent": 0,
+    "median": -0.4,
+    "abs_median": 5.3,
+    "p90": 17.5,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "300-900": {
+    "n": 4,
+    "measured": 4,
+    "silent": 0,
+    "median": 20.6,
+    "abs_median": 20.6,
+    "p90": 75.0,
+    "over50": 0.25,
+    "failing": 0.25
+   }
+  }
+ },
+ "s9_base": {
+  "all": {
+   "n": 368,
+   "measured": 368,
+   "silent": 0,
+   "median": 0.1,
+   "abs_median": 2.2,
+   "p90": 13.7,
+   "over50": 0.019,
+   "failing": 0.019
+  },
+  "fit": {
+   "n": 182,
+   "measured": 182,
+   "silent": 0,
+   "median": 0.0,
+   "abs_median": 1.8,
+   "p90": 13.5,
+   "over50": 0.022,
+   "failing": 0.022
+  },
+  "test": {
+   "n": 186,
+   "measured": 186,
+   "silent": 0,
+   "median": 0.3,
+   "abs_median": 2.8,
+   "p90": 13.6,
+   "over50": 0.016,
+   "failing": 0.016
+  },
+  "by_note": {
+   "0-150": {
+    "n": 40,
+    "measured": 40,
+    "silent": 0,
+    "median": 0.8,
+    "abs_median": 1.7,
+    "p90": 5.1,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "150-200": {
+    "n": 152,
+    "measured": 152,
+    "silent": 0,
+    "median": -0.1,
+    "abs_median": 1.4,
+    "p90": 8.1,
+    "over50": 0.013,
+    "failing": 0.013
+   },
+   "200-250": {
+    "n": 136,
+    "measured": 136,
+    "silent": 0,
+    "median": 0.3,
+    "abs_median": 3.5,
+    "p90": 12.3,
+    "over50": 0.015,
+    "failing": 0.015
+   },
+   "250-300": {
+    "n": 36,
+    "measured": 36,
+    "silent": 0,
+    "median": -0.0,
+    "abs_median": 7.7,
+    "p90": 34.9,
+    "over50": 0.083,
+    "failing": 0.083
+   },
+   "300-900": {
+    "n": 4,
+    "measured": 4,
+    "silent": 0,
+    "median": 22.2,
+    "abs_median": 22.2,
+    "p90": 28.1,
+    "over50": 0.0,
+    "failing": 0.0
+   }
+  }
+ },
+ "wl_w_women": {
+  "all": {
+   "n": 425,
+   "measured": 419,
+   "silent": 6,
+   "median": 2.0,
+   "abs_median": 3.4,
+   "p90": 37.8,
+   "over50": 0.064,
+   "failing": 0.078
+  },
+  "fit": {
+   "n": 222,
+   "measured": 221,
+   "silent": 1,
+   "median": 2.0,
+   "abs_median": 3.3,
+   "p90": 39.6,
+   "over50": 0.072,
+   "failing": 0.077
+  },
+  "test": {
+   "n": 203,
+   "measured": 198,
+   "silent": 5,
+   "median": 2.2,
+   "abs_median": 3.6,
+   "p90": 37.6,
+   "over50": 0.056,
+   "failing": 0.079
+  },
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 0.7,
+    "abs_median": 2.6,
+    "p90": 11.8,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 47,
+    "measured": 46,
+    "silent": 1,
+    "median": 1.1,
+    "abs_median": 3.4,
+    "p90": 9.8,
+    "over50": 0.0,
+    "failing": 0.021
+   },
+   "250-300": {
+    "n": 92,
+    "measured": 92,
+    "silent": 0,
+    "median": 0.8,
+    "abs_median": 2.6,
+    "p90": 8.0,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "300-900": {
+    "n": 279,
+    "measured": 274,
+    "silent": 5,
+    "median": 2.6,
+    "abs_median": 4.3,
+    "p90": 48.0,
+    "over50": 0.099,
+    "failing": 0.115
+   }
+  }
  }
 }
