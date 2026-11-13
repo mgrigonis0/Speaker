@@ -41,11 +41,11 @@ def one(name, idx):
     out = []
     for a, b, p in seg:
         if p in ('b', 'd', 'g') and b - a >= 0.04:
-            a += off; b += off; r = dict(p=p, phrase='%s p%02d' % (name, idx), dur=round(1000 * (b - a)))
+            a += off; b += off; r = dict(p=p, phrase='%s p%02d' % (name, idx), dur=round(1000 * (b - a)), vref=float(10 * np.log10(lv + 1e-30)))
             for k, (u, w) in enumerate(WIN):
                 e = b if w is None else min(b, a + w)
                 if a + u >= e: continue
-                r['ac%d' % k] = float(ac(a + u, e) / acv); r['db%d' % k] = float(10 * np.log10(lev(a + u, e) / lv + 1e-12))
+                r['ac%d' % k] = float(ac(a + u, e) / acv); r['db%d' % k] = float(10 * np.log10(lev(a + u, e) / lv + 1e-12)); r['abs%d' % k] = float(10 * np.log10(lev(a + u, e) + 1e-30))
                 r['pl%d' % k] = float(np.mean(Pl[int((a + u) * v2.FS):int(e * v2.FS)]) / v2.CMH2O)
             out.append(r)
     return out
