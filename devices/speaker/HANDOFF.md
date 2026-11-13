@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-13 03:10, **plan revision 9 rows 1-2 (Opus): the clock fixed, baseline `s9_base`; st4-b and st4-c (the voiced hold) both missed → two-batch rule: STOP. The onset transient is the expansion's step (fixed by a smooth rise, switch `V2_EXPSEAL`, default 0), but the dead voice bar is what radiates, not whether the folds move: a design decision (walls, node 07)** (branch `stage-b`)_base`; contact at peak speed is step 4's closing design (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired); next: batch st4-b, the voiced hold** (branch `stage-b`)_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-13 06:10, **walls probe done (`runs/wp`, Opus): the voice bar is three stacked faults — the expansion's step, passive walls that cannot hold voicing, and a missing laryngeal radiation path; human wall values also widen B1 toward Hanna. Next: a decision on a walls batch (moves every vowel)** (branch `stage-b`)_base`; st4-b and st4-c (the voiced hold) both missed → two-batch rule: STOP. The onset transient is the expansion's step (fixed by a smooth rise, switch `V2_EXPSEAL`, default 0), but the dead voice bar is what radiates, not whether the folds move: a design decision (walls, node 07)** (branch `stage-b`)_base`; contact at peak speed is step 4's closing design (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired); next: batch st4-b, the voiced hold** (branch `stage-b`)_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -384,3 +384,16 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     walls' radiation (R37) and compliance (Stage A) against Westbury's tense / lax walls and Ishizaka et al. 1975's wall
     impedances; probe first (no body change), it touches node 07 and the vowels' bandwidths. `SPEAKER_VTGT=1` (the
     closing path) waits on it; the listening page of revision 9 decision 4 waits too (its third set needs the hold).
+24. **Walls probe (Opus, 2026-11-13 05:15-06:10, `runs/wp/note.md`, `prototype/wall_probe.py`; nothing in the body changed,
+    gate green).** On 12 b d g holds (the men there: −19.6 / −17.5 dB re their vowels at 15-30 / 30-50 ms):
+    - **The hold's sound leaves through the walls** (walls alone −21.9 against all −21.5; lips 50 dB under, nostrils
+      nothing), mostly the oral walls behind the closure (pharynx 7 dB under the walls' sum).
+    - **No wall value holds voicing without the active expansion** (ours or Ishizaka's middles m 1.5 g/cm², C 2e-5:
+      AC 0.08-0.09, 9-11 of 12 holds stop by 15-30 ms).
+    - **Ishizaka's walls + the smooth early expansion (`V2_EXPSEAL=2`) keep the folds going** (AC 0.55 / 0.43, no step),
+      but the late hold is 8.6 dB short (with the step 6 dB): **the laryngeal / neck path** (Dang et al. 2016: 69 % of
+      word-medial voice bars) is not modelled.
+    - **Ishizaka's walls move every vowel:** B1 +20-41 Hz (aa 30 → 50, Hanna 49; ii 50 → 91, F&L 77: toward people, m1's
+      "too sharp"), F1 +33-42 Hz.
+    **Next: a decision** — a walls batch (Ishizaka's values) judged on the vowels and the ear first; then the smooth
+    expansion on it; then the laryngeal path (data first). `SPEAKER_VTGT=1` and revision 9's listening page wait on it.
