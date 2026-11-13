@@ -87,6 +87,10 @@ Synced through: R33 (2026-11-08) — "Our model" checked against `score.py` / `s
   the judge songs 29.2 → 25.3 (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired). **Our voiced holds are
   dead:** the men voice 75 % of a b d g hold (Praat, 2 ms frames), ours 14 % (43 % with the fast closure); hold level
   10-16 dB under the men.
+- 2026-11-13 st4-d (`runs/st4d`): **the closing path on the repaired hold** (`SPEAKER_VTGT=1` with `V2_EXPSEAL=2`, 12 ml; off
+  until the ear): a closure made at speed seals sooner and the pressure has the hold to build in — the burst the smooth
+  expansion took comes back (b d g, fit songs, −14.9 → −10.2 dB re the men; as built −8.7). Men against the baseline: stops
+  −0.37 ± 0.20 dB paired, stop edges test 29.2 → 24.2, no onset click (+2.0, the men +1.1). Her body: within the noise.
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum

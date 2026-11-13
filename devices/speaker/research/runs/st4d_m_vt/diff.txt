@@ -1,0 +1,19 @@
+s9_base -> st4d_m_vt   675 phones in 64 phrases (common)
+                   n  ours A ours B change    gap A  gap B   heard right A -> B
+ALL              675    10.4   10.3  -0.06     +2.3   +2.3   
+fit songs        337    10.4   10.4  -0.05     +2.6   +2.6   
+test songs       338    10.2   10.1  -0.13     +2.1   +1.9   
+vowel            283     9.3    9.2  -0.08     +1.1   +1.0   
+stop              85    12.3   11.7  -0.61     +5.0   +4.4   
+fricative        112    13.0   13.0  +0.07     +6.2   +6.3   
+nasal            108    10.0   10.0  +0.03     +2.0   +2.0   
+liquid/glide      87    11.3   11.2  -0.11     +2.8   +2.7   
+-- sounds that moved by 0.3 dB or more (n >= 3): 5 better, 0 worse
+d                 22    10.9   10.1  -0.84     +2.4   +1.6   
+b                  8    11.3   10.7  -0.62     +4.7   +4.0   
+t                 24    14.5   14.0  -0.50     +7.5   +7.0   
+v                  8     9.9    9.4  -0.42     +3.8   +3.3   
+g                  3    12.8   12.5  -0.32     +3.5   +3.1   
+setting SPEAKER_VTGT: (default) -> 1
+setting V2_EXP: (default) -> 12
+setting V2_EXPSEAL: (default) -> 2

@@ -52,6 +52,9 @@ EXPT = 0.08                                          # its time constant, s (Rot
 # expansion begins with the closure, and a step in its rate radiated through the open mouth (runs/s9). 0 = as before.
 # V2_EXPSEAL=2 (st4-c, runs/st4c): the same rise started EXPT / 2 before the seal, so that its rate (two stages of tau
 # peak at t = tau) is highest as the cavity seals: Westbury 1983, tongue root advancement begins before full closure.
+# V2_EXPSEAL=3 (st4-d, runs/st4d): as 2, and the command also ends EXPT / 2 before the hold's end (the release), the
+# same anticipation at both ends: with 2 the second stage is still filling ~80 ml / s when the closure opens (the tissue
+# lags its command) and takes the burst's flow (b d g burst -8.7 -> -15 dB re the men at any amount). No new number.
 EXPSEAL = int(os.environ.get('V2_EXPSEAL', '0'))
 ASPG = float(os.environ.get('V2_ASP', '1.0'))      # aspiration level re Story's LeTalker source (1 = published; stage 1: now a flow source)
 # plan revision 7, row 1 (2026-11-12; runs/s7): three faults outside the folds made the woman's renders diverge. Repairs,
@@ -533,8 +536,9 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
             # expansion serves ongoing voicing: no expansion before the breath is up (a sealed cavity enlarged with no
             # inflow sucks: the line-initial g of "Give" made a +37 dB implosive release)
             if env[min(int(a_ * FS), N - 1)] >= 0.9 * emax:
-                s_ = (_seal(areas, cps, a_, b_) - (0.5 * EXPT if EXPSEAL == 2 else 0.0)) if EXPSEAL else a_
-                tgt[int(s_ * FS):int(b_ * FS)] = EXPV
+                s_ = (_seal(areas, cps, a_, b_) - (0.5 * EXPT if EXPSEAL >= 2 else 0.0)) if EXPSEAL else a_
+                e_ = b_ - (0.5 * EXPT if EXPSEAL == 3 else 0.0)
+                tgt[int(s_ * FS):max(int(s_ * FS), int(e_ * FS))] = EXPV
         from scipy.signal import lfilter
         if EXPSEAL:       # plan revision 9, st4-b: two one-pole stages of EXPT / 2 (no step in the expansion's rate)
             al = 1 - np.exp(-1 / (0.5 * EXPT * FS))

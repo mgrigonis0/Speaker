@@ -1,0 +1,19 @@
+{
+ "id": "s5h",
+ "seed": 20261114,
+ "title": "Speaker listening session 5 — the hum inside b d g, and how the mouth closes",
+ "intro": "About 10 minutes, 10 pairs. Each pair: the singer, then two versions of ours in blind order. Pick the one closer to the singer (or 'no difference') and note what you hear. Six pairs are about b, d and g: in one version the voice keeps humming through the consonant as the singers' does, and a click at the start of d / the / z is gone; listen also for whether the little 'pop' when the consonant opens got weaker, and for any vowel right after a b that got weaker. Four pairs are about p, t and k: in one version the tongue and lips shut faster, as people's do; listen for hiss or smear where the consonant begins, and for the t / p / k being clearer or duller. Headphones help.",
+ "rate": [],
+ "pairs": [
+  {"fn": "hb_JTAN_sing_20_p01", "a": "s10_base", "b": "s10_e12", "set": "hold"},
+  {"fn": "hb_VKOW_sing_20_p01", "a": "s10_base", "b": "s10_e12", "set": "hold"},
+  {"fn": "hb_JLEE_sing_05_p01", "a": "s10_base", "b": "s10_e12", "set": "hold"},
+  {"fn": "hb_JLEE_sing_15_p03", "a": "s10_base", "b": "s10_e12", "set": "hold"},
+  {"fn": "hb_NJAT_sing_20_p05", "a": "st4d_wbase", "b": "st4d_we12", "set": "hold"},
+  {"fn": "hb_MPOL_sing_11_p04", "a": "st4d_wbase", "b": "st4d_we12", "set": "hold"},
+  {"fn": "hb_JLEE_sing_05_p03", "a": "s10_e12", "b": "st4d_m_vt", "set": "path"},
+  {"fn": "hb_JTAN_sing_15_p04", "a": "s10_e12", "b": "st4d_m_vt", "set": "path"},
+  {"fn": "hb_PMAR_sing_11_p05", "a": "st4d_we12", "b": "st4d_w_vt", "set": "path"},
+  {"fn": "hb_MPOL_sing_05_p01", "a": "st4d_we12", "b": "st4d_w_vt", "set": "path"}
+ ]
+}

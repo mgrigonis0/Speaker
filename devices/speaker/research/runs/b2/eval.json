@@ -3322,5 +3322,239 @@
     "failing": 0.0
    }
   }
+ },
+ "st4d_we12_women": {
+  "all": {
+   "n": 425,
+   "measured": 421,
+   "silent": 4,
+   "median": 1.7,
+   "abs_median": 4.0,
+   "p90": 39.1,
+   "over50": 0.059,
+   "failing": 0.068
+  },
+  "fit": {
+   "n": 222,
+   "measured": 222,
+   "silent": 0,
+   "median": 1.9,
+   "abs_median": 4.0,
+   "p90": 46.0,
+   "over50": 0.081,
+   "failing": 0.081
+  },
+  "test": {
+   "n": 203,
+   "measured": 199,
+   "silent": 4,
+   "median": 1.5,
+   "abs_median": 3.9,
+   "p90": 36.5,
+   "over50": 0.035,
+   "failing": 0.054
+  },
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 3.4,
+    "abs_median": 3.6,
+    "p90": 31.1,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 47,
+    "measured": 47,
+    "silent": 0,
+    "median": 1.0,
+    "abs_median": 3.8,
+    "p90": 14.1,
+    "over50": 0.043,
+    "failing": 0.043
+   },
+   "250-300": {
+    "n": 92,
+    "measured": 92,
+    "silent": 0,
+    "median": 1.1,
+    "abs_median": 1.9,
+    "p90": 10.4,
+    "over50": 0.011,
+    "failing": 0.011
+   },
+   "300-900": {
+    "n": 279,
+    "measured": 275,
+    "silent": 4,
+    "median": 2.2,
+    "abs_median": 5.4,
+    "p90": 46.5,
+    "over50": 0.08,
+    "failing": 0.093
+   }
+  }
+ },
+ "st4d_m_vt": {
+  "all": {
+   "n": 368,
+   "measured": 368,
+   "silent": 0,
+   "median": 0.1,
+   "abs_median": 2.2,
+   "p90": 14.9,
+   "over50": 0.022,
+   "failing": 0.022
+  },
+  "fit": {
+   "n": 182,
+   "measured": 182,
+   "silent": 0,
+   "median": 0.0,
+   "abs_median": 1.7,
+   "p90": 13.3,
+   "over50": 0.027,
+   "failing": 0.027
+  },
+  "test": {
+   "n": 186,
+   "measured": 186,
+   "silent": 0,
+   "median": 0.2,
+   "abs_median": 2.7,
+   "p90": 15.0,
+   "over50": 0.016,
+   "failing": 0.016
+  },
+  "by_note": {
+   "0-150": {
+    "n": 40,
+    "measured": 40,
+    "silent": 0,
+    "median": 0.7,
+    "abs_median": 1.8,
+    "p90": 5.1,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "150-200": {
+    "n": 152,
+    "measured": 152,
+    "silent": 0,
+    "median": -0.1,
+    "abs_median": 1.3,
+    "p90": 8.3,
+    "over50": 0.013,
+    "failing": 0.013
+   },
+   "200-250": {
+    "n": 136,
+    "measured": 136,
+    "silent": 0,
+    "median": 0.3,
+    "abs_median": 3.5,
+    "p90": 13.5,
+    "over50": 0.022,
+    "failing": 0.022
+   },
+   "250-300": {
+    "n": 36,
+    "measured": 36,
+    "silent": 0,
+    "median": 0.1,
+    "abs_median": 7.8,
+    "p90": 32.2,
+    "over50": 0.083,
+    "failing": 0.083
+   },
+   "300-900": {
+    "n": 4,
+    "measured": 4,
+    "silent": 0,
+    "median": 21.6,
+    "abs_median": 21.6,
+    "p90": 28.1,
+    "over50": 0.0,
+    "failing": 0.0
+   }
+  }
+ },
+ "st4d_w_vt_women": {
+  "all": {
+   "n": 425,
+   "measured": 421,
+   "silent": 4,
+   "median": 1.6,
+   "abs_median": 4.1,
+   "p90": 38.9,
+   "over50": 0.062,
+   "failing": 0.071
+  },
+  "fit": {
+   "n": 222,
+   "measured": 222,
+   "silent": 0,
+   "median": 1.9,
+   "abs_median": 4.1,
+   "p90": 46.0,
+   "over50": 0.081,
+   "failing": 0.081
+  },
+  "test": {
+   "n": 203,
+   "measured": 199,
+   "silent": 4,
+   "median": 1.6,
+   "abs_median": 4.0,
+   "p90": 36.9,
+   "over50": 0.04,
+   "failing": 0.059
+  },
+  "by_note": {
+   "0-150": null,
+   "150-200": {
+    "n": 7,
+    "measured": 7,
+    "silent": 0,
+    "median": 3.3,
+    "abs_median": 3.6,
+    "p90": 33.7,
+    "over50": 0.0,
+    "failing": 0.0
+   },
+   "200-250": {
+    "n": 47,
+    "measured": 47,
+    "silent": 0,
+    "median": 1.1,
+    "abs_median": 3.8,
+    "p90": 14.0,
+    "over50": 0.043,
+    "failing": 0.043
+   },
+   "250-300": {
+    "n": 92,
+    "measured": 92,
+    "silent": 0,
+    "median": 1.4,
+    "abs_median": 2.0,
+    "p90": 10.4,
+    "over50": 0.011,
+    "failing": 0.011
+   },
+   "300-900": {
+    "n": 279,
+    "measured": 275,
+    "silent": 4,
+    "median": 2.2,
+    "abs_median": 5.7,
+    "p90": 46.8,
+    "over50": 0.084,
+    "failing": 0.097
+   }
+  }
  }
 }

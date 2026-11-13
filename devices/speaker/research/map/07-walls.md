@@ -86,6 +86,12 @@ Synced through: R39 (2026-11-09) — "Our model" checked against `singer.WALL_RA
   "the laryngeal path is missing" was read at 8 ml: that path is not needed at the men's level (still unmodelled, no data).
 - 2026-11-13 s10: **b's dead holds are by context**: after ng (the men's b is −3 … −9 dB and voiced throughout: their velum
   is still open, ours shuts) and between uw and iy (−42 against −16), at any expansion; fine phrase-initial and after m.
+- 2026-11-13 st4-d (`runs/st4d`): **the hold repaired by the cavity's give, in both bodies** (`V2_EXPSEAL=2`, 12 ml held, not
+  fitted; off until the ear): men mid-hold −48.7 → −19.2 dB (the men −18.3), her −44.2 → −24.4 (her singers −17.4). **The
+  form at the release matters, the amount does not:** with the smooth rise the second stage is still filling when the
+  closure opens and takes the burst's flow (b d g burst −8.7 → −15 dB re the men at 8-14 ml alike); ending the command
+  before the release kills the hold's last third. After a short b the cavity's return weakens a close vowel near its lock
+  (iy at 258-286 Hz, two tokens). The burst of b d g is 5-10 dB under the singers' with or without the expansion.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).

@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-13 20:30, **Fable's review done (`runs/s10`, plan revision 10): the clock fix and revision 9 stand; the walls batch is not default (Stage A's walls meet three measurements on people, the batch's values miss all three); the voice bar follows how much the cavity gives way (12 ml on the smooth early rise: the men's level and voiced share in d g holds). Next: batch st4-d (the expansion's amount, fitted), then the closing path and the listening page; session 4 (`s4w`) is with the user** (branch `stage-b`)._
+_Last updated: 2026-11-13 21:45, **batch st4-d done (Fable, `runs/st4d`): the voiced hold is repaired in its own measure in both bodies (`V2_EXPSEAL=2 V2_EXP=12`: the men's b d g holds −48.7 → −19.2 dB mid-hold, the men −18.3; voiced share 0.29 → 0.55), and with the closing path on top (`SPEAKER_VTGT=1`) the men's stops beat the baseline on every measure. Nothing default yet: listening session 5 (`s5h`, 10 pairs) is with the user, session 4 (`s4w`) too** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -83,7 +83,9 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
   that leaves these is not a candidate; the walls batch's values did (239-263 Hz, 139-148, 1.4-1.7e-3).
 - **Voicing dies in the middle of our b d g holds** (0.1-1 kHz, middle third: −48.7 dB re the vowels, the men −18.3;
   voiced share 0.29 against 0.67; `s10_probe.py voiced`), and the expansion switches on as a step (a click: dh +26 dB).
-  Both are in the body until st4-d and the ear close them (`V2_EXPSEAL=2 V2_EXP=12` gives −19.2 and 0.55).
+  Both are in the body until the ear closes them (session 5; `V2_EXPSEAL=2 V2_EXP=12` gives −19.2 and 0.55, with
+  `SPEAKER_VTGT=1` −18.1 and 0.64; `runs/st4d`).
+- The burst of b d g is 5-10 dB under the singers' in both bodies, with or without st4-d (`s10_probe.py voiced`).
 - **The stop-edge sum rewards any sound in a voiced stop's first 15 ms** (the step's ringing): for b d g read
   `s10_probe.py voiced` (share and level by thirds), not the sum.
 - b's holds are dead after ng and between uw and iy at any expansion (`runs/s10` § 3); our walls have no cheeks.
@@ -441,4 +443,27 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     (3) `SPEAKER_VTGT=1` on it, both bodies, and the listening page (the hold, the closing path). **Session 4's answers**
     (`s4w`): score with `tools/listening_read.py`; the clock set by revision 9's rule; the walls set no longer decides the
     default (≥ 5 of 6 for the walls → one extra pair set, `V2_BL` 2.25, on the next page). Rows with `HB_EAR=0`.
+27. **Batch st4-d and the closing path on it (Fable, 2026-11-13 18:40-21:45, the user's "continue here"; `runs/st4d/note.md`;
+    `prototype/st4d_probe.py`; rows `runs/st4d_*`).** Nothing default changed; gate green, no re-record.
+    - **Why the stops' distance fell at 12 ml:** not the amount, the form — at the release the rise's second stage is
+      still filling and takes the burst's flow (short stops after a nasal: 3-8 kHz at the release −12 dB). A form whose
+      command ends before the release (`V2_EXPSEAL=3`) kills the hold's last third instead: dropped.
+    - **The amount is held at 12 ml, not fitted:** the declared objective runs to the grid's top (14 ml; bound 15); the
+      median level and the voiced share cross the men's between 12 and 14.
+    - **Form 2 at 12 ml:** men's test songs d + g mid-hold −33.0 → −5.3 dB re the men, share 0.30 → 0.63 (0.70); women
+      mid-hold −44.2 → −24.4 (her singers −17.4), share 0.23 → 0.37 (0.60), her gap +1.3, 0 non-finite. Cost: vowels on
+      the men's test songs +0.104 ± 0.068 (two tokens: the iy of "n b iy t" after a 34-40 ms b), burst on the fit songs −6 dB.
+    - **With `SPEAKER_VTGT=1` on it (men, against `s9_base`):** stops −0.37 ± 0.20 dB paired, all −0.07 ± 0.03, stop
+      edges all 28.9 → **26.2**, test 29.2 → **24.2**, b d g share **0.64** (0.67), mid-hold **−18.1** (−18.3), burst back
+      to −10.2 / −4.9 (as built −8.7 / −5.3), failing 2.2 %. **Women:** holds 0.46 / −22.2, the rest within the noise (all
+      +0.06 ± 0.03, her gap +1.4, failing 7.1 %), 0 non-finite.
+    - **Listening session 5** (`research/listening/s5h.json`, key `s5h.key.json`): 10 blind pairs — the hold (as built
+      against form 2 at 12 ml: 4 men's, 2 women's; two are the phrases with its costs) and the closing path (without /
+      with `SPEAKER_VTGT=1`: 2 + 2). Sent to the user as a zip. **Rules:** the hold is kept unless "as built" is preferred
+      in ≥ 4 of 6; the path is kept unless "without" is preferred in ≥ 3 of 4; either the other way → S2.
+    **Next (the running model):** when session 5 is answered (`tools/listening_read.py s5h <answers>`): if both are kept,
+    `body.json` gets `V2_EXPSEAL=2`, `V2_EXP=12` (held, not fitted, with its debts: the burst 5-10 dB short, the return
+    after a short stop, b after ng) and `SPEAKER_VTGT=1`; the closing rows from `body.json` alone must give `st4d_m_vt` /
+    `st4d_w_vt` to the decimal; gate re-recorded once; baseline named; map 07 / 09 stamped. Then step 4's remaining
+    items (the plan's list; `V2_ASP`'s two jobs first, `runs/st4`). Session 4's answers by revision 10's decision 6.
 
