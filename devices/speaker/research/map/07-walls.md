@@ -70,11 +70,31 @@ Synced through: R39 (2026-11-09) — "Our model" checked against `singer.WALL_RA
   +14.5 at b d g with a fast closure; the men +1 to +6. Smoothed (probe only), the transient goes and the voiced holds
   fall 5-13 dB further: the step's ringing was part of their level. The expansion is keyed to the label, not to the seal,
   and has no onset dynamics (plan revision 9, batch st4-b).
+- 2026-11-13 s10 (`runs/s10`, plan revision 10): **the walls against three measurements on people's whole tracts.** Sealed
+  at the lips and the glottis (`s10_probe.py closed`) our tract rings at 174 / 189 / 190 Hz (aa / ii / uu), 76-78 Hz wide —
+  Fant 1972: 150-200 Hz, 75-100 Hz — and its walls' static give, velum shut, is 6.6-7.9e-4 cm⁵/dyn — Rothenberg 1968, table
+  7.2 (read): alveolar lax 5.3e-4, tense 3.8e-4, bilabial with tense cheeks and lips 6.8e-4, **bilabial with lax cheeks
+  4e-3**. Fant's F1² = F1(rigid)² + Fw² holds in our tract to the hertz. Ishizaka's ranges' middles (m 1.5, C 2e-5; the walls
+  batch `runs/wl`) give 239-263 Hz, 139-148 Hz, 1.4-1.7e-3: outside all three; their F1 +34-46 Hz is that resonance. Tissue
+  values measured on the cheek and the neck are not the average of a whole tract (palate, teeth). Stage A's walls stay.
+- 2026-11-13 s10: **the voice bar follows how much the cavity gives way; our passive walls are a person's lax walls.** As
+  built (8 ml, the step) voicing dies in the middle of b d g holds (0.1-1 kHz, middle third: −48.7 dB re the vowels; the men
+  −18.3; voiced share 0.29 against 0.67). With the smooth rise under way at the seal (`V2_EXPSEAL=2`) and 12 ml: −19.2 dB and
+  0.55, d and g at the men's level through the hold; 16 ml passes them. Rothenberg §7.3 (read): tongue root ~6 ml + larynx
+  ~2 + pharynx walls 1-2 ≈ 10 ml, 6-8 "in most contexts" in speech, good to a factor of two; trapped-air expansions measured
+  4-15 ml; passive walls alone voice 20-30 ms in almost any closure (ours: stopped by 15-30 ms, `runs/wp`). `runs/wp`'s
+  "the laryngeal path is missing" was read at 8 ml: that path is not needed at the men's level (still unmodelled, no data).
+- 2026-11-13 s10: **b's dead holds are by context**: after ng (the men's b is −3 … −9 dB and voiced throughout: their velum
+  is still open, ours shuts) and between uw and iy (−42 against −16), at any expansion; fine phrase-initial and after m.
 
 ## Couplings
 - Absorbs volume in closures (09), radiates the voice bar (sound), sets low-frequency damping (06).
 
 ## Open questions
+- **The cheeks** (s10): people's lax cheeks give a bilabial closure six times the passive give (Rothenberg: 4e-3 against
+  6.8e-4 cm⁵/dyn); our wall is uniform. A softer wall where the mouth's sides are would have to leave the closed-tract
+  resonance, its width and the static give of the other closures where they are. Taken up only if b's holds are still dead
+  after steps 4-5 (plan revision 10, decision 5).
 - Measured skin / neck vibration transfer (accelerometer studies) for wall radiation.
 - Active cavity expansion in voiced stops: data (intraoral pressure and voicing duration in voiced stops; larynx lowering).
 

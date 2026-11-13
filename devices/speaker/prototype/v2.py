@@ -33,7 +33,9 @@ WALL_M, WALL_R = 3.0, 1375.0; WALL_K = WALL_M * (2 * np.pi * 30.0) ** 2      # S
 # map 07): m 1-2, C 1-3e-5, r 800-2000 (ours 1375 kept). The subglottal walls keep their own values.
 if 'V2_WALL_M' in os.environ: WALL_M = float(os.environ['V2_WALL_M']); WALL_K = WALL_M * (2 * np.pi * 30.0) ** 2
 if 'V2_WALL_C' in os.environ: WALL_K = 1.0 / float(os.environ['V2_WALL_C'])
-SG_M = 0.43; SG_R = SG_M * WALL_R / WALL_M; SG_K = SG_M * (2 * np.pi * 30.0) ** 2
+# s10 (2026-11-13): SG_R was SG_M * WALL_R / WALL_M, so V2_WALL_M also moved the subglottal walls' resistance (197 -> 394 at
+# 1.5) against the line above; it reads Stage A's wall mass (3.0) now. Identical at the default.
+SG_M = 0.43; SG_R = SG_M * WALL_R / 3.0; SG_K = SG_M * (2 * np.pi * 30.0) ** 2
 CMH2O = 980.665
 DISP = os.environ.get('V2_DISP', '1') == '1'
 SLIT = os.environ.get('V2_SLIT', '1') == '1'

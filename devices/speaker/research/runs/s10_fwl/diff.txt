@@ -1,0 +1,21 @@
+s9_base -> s10_fwl   111 phones in 8 phrases (common)
+                   n  ours A ours B change    gap A  gap B   heard right A -> B
+ALL              111    11.0   11.1  +0.15     +2.7   +2.9   
+fit songs         55    11.0   11.2  +0.17     +2.5   +2.7   
+test songs        56    11.0   11.1  +0.11     +2.8   +2.9   
+vowel             43     9.1    9.1  +0.02     +0.7   +0.7   
+stop              17    12.0   11.8  -0.16     +3.6   +3.4   
+fricative         21    13.7   13.9  +0.26     +6.1   +6.4   
+nasal             13    10.4   10.6  +0.19     +2.2   +2.4   
+liquid/glide      17    12.1   12.2  +0.10     +3.4   +3.5   
+-- sounds that moved by 0.3 dB or more (n >= 3): 5 better, 3 worse
+b                  4    10.9    8.9  -1.94     +4.2   +2.3   
+iy                 3    12.9   11.4  -1.44     +4.5   +3.1   
+w                  6    24.0   22.8  -1.16    +14.8  +13.7   
+eh                 8     8.3    7.8  -0.48     -0.6   -1.0   
+r                  7     8.7    8.3  -0.36     +0.7   +0.3   
+ih                 7    10.8   11.3  +0.45     +2.1   +2.6   
+ey                 4     9.4   10.1  +0.62     +1.3   +1.9   
+l                  3    19.1   20.8  +1.75    +10.6  +12.3   
+setting V2_WALL_C: (default) -> 2e-5
+setting V2_WALL_M: (default) -> 1.5

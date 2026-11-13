@@ -1,5 +1,9 @@
 # wp — walls probe: where a voiced hold's sound leaves our body, and human wall values (Opus, 2026-11-13, after st4-b / st4-c)
 
+> **Reviewed (Fable, 2026-11-13, `runs/s10`, plan revision 10):** the rows stand. Corrected: (c) "the laryngeal path is
+> missing" was read at 8 ml of expansion — at 12 ml on the smooth early rise the holds reach the men's level; and the B1
+> "toward people" is over-damped walls (closed-tract resonance 239-263 Hz, 139-148 Hz wide; people 150-200, 75-100).
+
 **Question.** `runs/st4c`: the folds vibrate in our b d g holds (0.3-0.5 of the vowels' glottal swing) but the hold
 radiates 8-12 dB under the men. Which path carries the hold's sound out (lips, nostrils, walls; the pharynx's share), and
 do the walls at Ishizaka's measured values keep the folds going and radiate more?

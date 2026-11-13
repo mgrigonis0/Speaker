@@ -1,5 +1,8 @@
 # st4c — step 4, the voiced hold: the expansion under way at the seal (plan revision 9, decision 3, second batch; Opus, 2026-11-13)
 
+> **Reviewed (Fable, 2026-11-13, `runs/s10`, plan revision 10):** "the dead voice bar is mostly what leaves the body"
+> does not hold: the hold's level follows how much the cavity gives way (12 ml: the men's level and voiced share in d g).
+
 **Question.** `runs/st4b`: without the step, our passive walls hold voicing ~15 ms (tense walls). If the expansion's
 S-shaped rise starts before the seal (Westbury 1983: tongue root advancement begins before full closure), so that its
 rate peaks as the cavity seals, do the b d g holds keep voicing without the onset transient?

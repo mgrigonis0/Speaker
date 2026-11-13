@@ -1,5 +1,9 @@
 # wl — walls batch: Ishizaka's wall values in the body (experiment, switch off by default; Opus, 2026-11-13)
 
+> **Reviewed (Fable, 2026-11-13, `runs/s10`, plan revision 10):** not default. Stage A's walls meet the closed-tract
+> resonance, its width and the static give measured on people; these values miss all three. The rows stand as measurements;
+> "measured human walls" below reads "the cheek's and the neck's tissue values spread over the whole tract".
+
 **Question.** With the tract and nose walls at Ishizaka et al.'s measured middles (m 1.5 g/cm², C 2e-5 cm³/dyn per cm²,
 r 1375 kept) in place of Stage A's (m 3.0, C 0.94e-5), do the vowels come closer to the singers (B1 wider, toward
 Hanna's and Fujimura & Lindqvist's closed-glottis widths; batch m1's "resonances too sharp"), at what cost (F1 +35-40 Hz

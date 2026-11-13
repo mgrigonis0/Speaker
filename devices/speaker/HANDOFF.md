@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-13 15:40, **walls batch done as an experiment (`runs/wl`, Opus; `V2_WALL_M=1.5 V2_WALL_C=2e-5`, default unchanged): both bodies closer to the singers (her gap +1.31 → +0.9), stops and pitch better, nasals worse; listening session 4 (`s4w`: walls + the clock) sent to the user. Default waits on Fable's review and the ear** (branch `stage-b`)_base`; st4-b and st4-c (the voiced hold) both missed → two-batch rule: STOP. The onset transient is the expansion's step (fixed by a smooth rise, switch `V2_EXPSEAL`, default 0), but the dead voice bar is what radiates, not whether the folds move: a design decision (walls, node 07)** (branch `stage-b`)_base`; contact at peak speed is step 4's closing design (`SPEAKER_VTGT=1`, default 0 until the voiced hold is repaired); next: batch st4-b, the voiced hold** (branch `stage-b`)_mk115` / `s8_wk115` to the decimal from `body.json` alone; baseline `b3c_m`; listening session 3 answered: the breath and her 203 kept 4 of 4. Step 4 started → STOP POINT S2 after batch st4-a: switch to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-13 20:30, **Fable's review done (`runs/s10`, plan revision 10): the clock fix and revision 9 stand; the walls batch is not default (Stage A's walls meet three measurements on people, the batch's values miss all three); the voice bar follows how much the cavity gives way (12 ml on the smooth early rise: the men's level and voiced share in d g holds). Next: batch st4-d (the expansion's amount, fitted), then the closing path and the listening page; session 4 (`s4w`) is with the user** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -24,8 +24,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
   Settings that differ from code defaults: `prototype/body.json` (now `V2_DISP=0`, `V2_F0Q1=173`, `V2_ASP=9`, and since 3b
   closed `SPEAKER_PITCHMAP=1`, `SPEAKER_BREATH_P=5.7`, `SPEAKER_EAR_N=2`, `SPEAKER_OPEN_K=1.15`).
 - **Scoreboard:** `python3 bench.py run <tag> --fast [--set NAME=VALUE]` (8 phrases, ~2 min) or without `--fast`
-  (64 phrases + atlas; `--no-atlas`); `bench.py diff A B`; results in `research/runs/<tag>/`. **Baseline: `b3c_m`**
-  (since 2026-11-12, 3b closed: 10.38 dB from the man, man-to-man 8.03; failing vowels 2.7 %; stop edges, test songs, 31.5). Songs 05 / 11 are for fitting, 15 / 20 only judge.
+  (64 phrases + atlas; `--no-atlas`); `bench.py diff A B`; results in `research/runs/<tag>/`. **Baseline: `s9_base`**
+  (since 2026-11-13, the clock fixed: 10.36 dB from the man; failing vowels 1.9 %; stop edges, test songs, 29.2; before it `b3c_m`). Songs 05 / 11 are for fitting, 15 / 20 only judge.
   `r43` (w / velar shapes) got no ear preference: off.
 - **Gate:** `python3 gate.py` after every change to the body; `gate.py record` only when the plan or sound is meant to change.
 - **Stage 1 stops (2026-11-10 evening):** the bench released every stop at the end of the man's label, but the men's labels
@@ -78,14 +78,21 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - **k (the vowel opening) is held at 1.15, not fitted** (`runs/s8`, revision 8): the objective falls to its bound and
   past it. In lines the F0-F1 lock sits near 0.77-0.80 × F1 at her top notes (held vowels: 0.88-0.90; people about
   0.9-1.0): close vowels at 400-450 Hz stay locked (13 of 17 at k 1.15; 5 at 1.30). Step 8.
+- **The walls' test** (`s10_probe.py closed`, revision 10): sealed at the lips and the glottis the tract rings at
+  174-190 Hz, 76-78 Hz wide, and its walls give 6.6-7.9e-4 cm⁵/dyn (people: 150-200, 75-100, 5.3-6.8e-4). A wall change
+  that leaves these is not a candidate; the walls batch's values did (239-263 Hz, 139-148, 1.4-1.7e-3).
+- **Voicing dies in the middle of our b d g holds** (0.1-1 kHz, middle third: −48.7 dB re the vowels, the men −18.3;
+  voiced share 0.29 against 0.67; `s10_probe.py voiced`), and the expansion switches on as a step (a click: dh +26 dB).
+  Both are in the body until st4-d and the ear close them (`V2_EXPSEAL=2 V2_EXP=12` gives −19.2 and 0.55).
+- **The stop-edge sum rewards any sound in a voiced stop's first 15 ms** (the step's ringing): for b d g read
+  `s10_probe.py voiced` (share and level by thirds), not the sum.
+- b's holds are dead after ng and between uw and iy at any expansion (`runs/s10` § 3); our walls have no cheeks.
 - A difference of two class medians on the scoreboard can move 0.1 dB with no token moving (`runs/s8` § 2): read
   "unchanged" on paired tokens (`s8_probe.py paired A B`).
 
-> **FOR FABLE'S REVIEW (user's request, 2026-11-13 14:50):** while Fable's limit was out, Opus made one change the
-> default on its own: **the clock fix** (`v2.synth` default `cps` = `CPS`, plan revision 9 decision 1, `runs/s9`), with
-> the gate re-recorded and the baseline moved to `s9_base`. A plain bug, every measure better in both bodies, reverted by
-> passing `cps=100`. Opus also wrote plan revision 9 (decisions 2-5) and ran st4-b / st4-c and the walls probe (items
-> 22-24) — all switches default 0. Please review revision 9 and these items before building on them.
+> **Reviewed by Fable, 2026-11-13 (item 26, plan revision 10, `runs/s10`):** the clock fix and revision 9 stand; items
+> 23-24's reading of the voiced hold ("the dead voice bar is what leaves the body", "a laryngeal path is missing") and
+> item 25's walls are corrected there.
 
 ## Next step
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 3b, 4, 5, 6;
@@ -412,3 +419,26 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     key `s4w.key.json`): 10 blind pairs — walls off / on (3 men, 3 women; one each nasal-rich) and the clock before /
     after (2 men, 2 women; old-clock women rendered as `s9_w0` with `cps=100` passed). Sent to the user as a zip; score
     the answers with `tools/listening_read.py`.
+26. **Fable's review of items 22-25 (2026-11-13 17:30-20:30): plan revision 10** (`research/plan-2026-11-11.md`; run note
+    `runs/s10/note.md`; probe `prototype/s10_probe.py`; rows `runs/s10_base`, `s10_e12`, `s10_f0`, `s10_fwl`, `s10_fwlsg`).
+    Nothing default changed; gate green, no re-record; `s10_base` = `s9_base` to the decimal from a fresh checkout.
+    - **The clock fix stands**, and with it revision 9's decisions 1-3 and 5 (every caller builds at `v2.CPS`; the old
+      default also ran the areas late against the expansion's own timing).
+    - **The walls batch is not default.** Sealed, our tract rings at 174-190 Hz, 76-78 Hz wide, and its walls give
+      6.6-7.9e-4 cm⁵/dyn: inside Fant 1972 (150-200, 75-100) and Rothenberg 1968 (5.3-6.8e-4, lax). The batch's values:
+      239-263 Hz, 139-148, 1.4-1.7e-3 — its F1 +34-46 Hz is that resonance, its wider B1 over-damped walls. Ishizaka's
+      figures are the cheek's and the neck's, not a whole tract's average. Found on the way: `V2_WALL_M` also doubled
+      the subglottal walls' resistance (`v2.SG_R`); fixed (identical at the default), and it moved nothing.
+    - **The voice bar follows how much the cavity gives way.** Men's 64 with `V2_EXPSEAL=2 V2_EXP=12`: b d g holds'
+      middle third −48.7 → **−19.2 dB** re the vowels (the men −18.3), voiced share 0.29 → **0.55** (0.67), no onset
+      transient, d's hold −21 / −19 (the men −17 / −15; the walls batch −23 / −22), vowels +0.06 ± 0.04 paired, failing
+      2.2 %. 16 ml passes the men. No missing path is needed; Rothenberg measured 4-15 ml (6-8 in speech).
+      **Not explained:** the stops' distance +0.23 ± 0.13 dB worse at 12 ml; the stop-edge sum 28.9 → 35.4.
+    - b: dead after ng and between uw and iy at any expansion (the cheeks, step 5's ng): open item, node 07.
+    **Next (the running model), revision 10's table:** (2) **batch st4-d** — read the 18 stop tokens that moved > 1 dB in
+    `s10_e12`, then fit `V2_EXP` (8 / 10 / 12 / 14 ml, bounds 6-15) on the fit songs' d g holds with `V2_EXPSEAL=2`
+    (`s10_probe.py voiced`), judge on the test songs and the women's 64; prediction and S2 rule in revision 10;
+    (3) `SPEAKER_VTGT=1` on it, both bodies, and the listening page (the hold, the closing path). **Session 4's answers**
+    (`s4w`): score with `tools/listening_read.py`; the clock set by revision 9's rule; the walls set no longer decides the
+    default (≥ 5 of 6 for the walls → one extra pair set, `V2_BL` 2.25, on the next page). Rows with `HB_EAR=0`.
+
