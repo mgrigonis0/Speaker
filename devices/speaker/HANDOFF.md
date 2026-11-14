@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-13 21:45, **batch st4-d done (Fable, `runs/st4d`): the voiced hold is repaired in its own measure in both bodies (`V2_EXPSEAL=2 V2_EXP=12`: the men's b d g holds −48.7 → −19.2 dB mid-hold, the men −18.3; voiced share 0.29 → 0.55), and with the closing path on top (`SPEAKER_VTGT=1`) the men's stops beat the baseline on every measure. Nothing default yet: listening session 5 (`s5h`, 10 pairs) is with the user, session 4 (`s4w`) too** (branch `stage-b`)._
+_Last updated: 2026-11-14 03:30, **a1 done (Fable, `runs/a1`): the breath noise's constant stays (×9, not split) — its two jobs were mostly timing; found on the way: every bench phrase starts ~100 ms early (the breath is up before the first label). Nothing default changed. Next: batch a2 (the breath's rise placed by the ear's first pass), then step 4 closes with the ear: sessions 4 (`s4w`) and 5 (`s5h`) are with the user** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -89,6 +89,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - **The stop-edge sum rewards any sound in a voiced stop's first 15 ms** (the step's ringing): for b d g read
   `s10_probe.py voiced` (share and level by thirds), not the sum.
 - b's holds are dead after ng and between uw and iy at any expansion (`runs/s10` § 3); our walls have no cheeks.
+- **Every bench phrase starts ~100 ms early** (the breath is up before the first label; `runs/a1` § 1, § 4): in the body
+  until batch a2. It is on both sides of every listening pair so far.
+- Release-anchored measures (`asp_bynote.py`, P1's table) place their window on the singer's release: read p t k with
+  `a1_probe.py align` (each voice on its own release) until `HB_RELTOK` is default.
 - A difference of two class medians on the scoreboard can move 0.1 dB with no token moving (`runs/s8` § 2): read
   "unchanged" on paired tokens (`s8_probe.py paired A B`).
 
@@ -466,10 +470,35 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     after a short stop, b after ng) and `SPEAKER_VTGT=1`; the closing rows from `body.json` alone must give `st4d_m_vt` /
     `st4d_w_vt` to the decimal; gate re-recorded once; baseline named; map 07 / 09 stamped. Then step 4's remaining
     items (the plan's list; `V2_ASP`'s two jobs first, `runs/st4`). Session 4's answers by revision 10's decision 6.
-26. **Listening session 4 (`s4w`) answered (user, 2026-11-14 00:15 UTC; scored by Opus): `research/listening/s4w.result.md`**
+28. **Listening session 4 (`s4w`) answered (user, 2026-11-14 00:15 UTC; scored by Opus): `research/listening/s4w.result.md`**
     (answers `s4w.answers.json`, per pair `s4w.result.json`). **Clock: 0 of 4 prefer the old clock** (4 no difference):
     revision 9's rule passes, the fix stands. **Walls: 1 new / 1 old / 4 no difference** (the "old" on the men's
     nasal-rich phrase). Notes: the woman's consonants artifacty and cutting out; h ("head") and s ("doesn't") silent in
     her phrases; "brushes" heard as "braces"; "dreamt" toward "bring". For the running model (Fable): fold into revision
     10's decisions; session 5 (`s5h`) is still with the user.
+29. **a1 — the breath noise, one constant and two jobs (Fable, 2026-11-13 22:00 - 2026-11-14 03:30; `runs/a1/note.md`;
+    `prototype/a1_probe.py`).** Nothing default changed; gate green, no re-record.
+    - **`V2_ASP` stays 9, not split.** The 25 dB between h (too loud) and the breath after p t k (short) was mostly timing:
+      the read window sat on the singer's release while ours released 13 ms later (on own releases 3-8 kHz is at the
+      men's, 0.3-3 kHz −10 dB), and the h's excess is +22 dB at a phrase's start against +4 elsewhere.
+    - **What is left (10-14 dB at 0.3-3 kHz) is the flow after a release**: 275 cm³/s through 0.12 cm² of glottis against
+      707 through 0.42 in h; our folds only start when nearly shut, so a longer-open glottis gives the breath and takes
+      the voice onset. Step 8, with its test in the note.
+    - **Every phrase of the bench starts ~100 ms early** (our sound before the first label −5 … −12 dB re the vowels, the
+      singers −33 … −46). `SPEAKER_ONSET=1` (pressure at the folds' threshold at the first label) silences it but makes the
+      voice late (first phone +2.2 dB): missed, off.
+    - **New switches, off:** `HB_RELTOK=1` (each p t k released at the singer's own burst: ours − singer 0 ms, stops
+      −0.23 ± 0.16 dB; b d g keep `REL_FRAC`), `SPEAKER_ONSET`. Candidate: `SPEAKER_GL_READD` 60-65 ms (voice onset 52-53 ms
+      against the singers' 53; now 42).
+    **Next (the running model):** (1) **batch a2** — the breath's rise placed by the ear: in `score.ear`'s first pass
+    measure our own voice onset against the first label (the first sound that needs the voice; a phrase-initial h rides
+    the rise) and move the rise by the difference; prediction to write first, from `runs/a1` § 4 (before the label
+    ≤ −30 dB, first 40 ms of a vowel-initial phrase within 6 dB of the singers' −8, first phone not worse, phrase-initial
+    h within 8 dB). (2) Step 4's close on the ear's answers (item 27), with `HB_RELTOK=1` and the re-adduction grid
+    55 / 60 / 65 ms on rows with the switches as they now are. Rows `a1_rt`, `a1_rt_c`, `a1_g65`, `a1_g80f` hold b d g
+    released from the burst too: read their p t k only.
+    **Session 4 read by revision 10's decision 6 (item 28):** the clock stands (0 of 4 for the old); the walls question is
+    closed (1-1-4: no extra pair set). The user's notes there — her consonants cutting out, h silent in "head" (MPOL 11
+    p07), s mostly silent in "doesn't" (NJAT 20 p05) — are not explained by a1 (her h measures loud, not silent): read
+    those two tokens before step 5 / 6 plan her fricatives.
 

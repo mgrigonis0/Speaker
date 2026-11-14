@@ -190,7 +190,7 @@ if __name__ == '__main__':
         for i, a in enumerate(args):
             if a == '--set': k, v = args[i + 1].split('=', 1); env[k] = v
         sets = {k: dict(value=v, source='body.json' if str(cfg.BODY.get(k, {}).get('value')) == v else 'run')
-                for k, v in sorted(env.items()) if k.startswith(('SPEAKER_', 'V2_', 'HB_PITCHFIX'))}
+                for k, v in sorted(env.items()) if k.startswith(('SPEAKER_', 'V2_', 'HB_PITCHFIX', 'HB_RELTOK'))}
         phrases = (FAST_W if fast else FULL_W) if women else (FAST if fast else FULL)
         if '--songs' in args:          # e.g. --songs 05,11: a fit on the fit songs alone (3b-3's k)
             keep = args[args.index('--songs') + 1].split(','); phrases = [(f, i) for f, i in phrases if f.split('_')[2] in keep]

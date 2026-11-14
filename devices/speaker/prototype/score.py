@@ -191,14 +191,26 @@ def breath_frames(f0_frames, cps):
     return np.minimum(BREATH_CAP, BREATH_P * 2.0 ** (BREATH_S * np.maximum(0.0, lf - np.log2(ref))))
 
 
-def breath(f0_frames, cps, N):
+# a1 (runs/a1, 2026-11-13): SPEAKER_ONSET=1 places the breath's rise so that the pressure reaches our folds' onset threshold
+# (P_ONSET_THR, measured) at t_voice, the start of the first sound that needs the voice, instead of starting at 0 whatever
+# the phrase: as built the voice (or an open glottis' noise) sounds at -5 ... -12 dB re the vowels in the 100 ms BEFORE every
+# phrase's first label, where the singers are silent (-33 ... -46). The rise's shape and length (0.45 s) are unchanged; no new
+# number. Default 0 = as before.
+BREATH_ONSET = os.environ.get('SPEAKER_ONSET', '0') == '1'
+
+
+def breath(f0_frames, cps, N, t_voice=None):
     """lung pressure per sample (dyn / cm^2) for a target pitch per frame (Hz); off -> v2.lung(N, 5.7)"""
     import v2
     if BREATH_P <= 0:
         return v2.lung(N, 5.7)
     P = breath_frames(f0_frames, cps)
     Ps = np.interp(np.arange(N) / v2.FS, np.arange(len(P)) / cps, P)
-    return v2.lung(N, 1.0) * Ps
+    start = 0.0
+    if BREATH_ONSET and t_voice is not None:
+        pt = float(P[min(len(P) - 1, int(t_voice * cps))])
+        start = max(0.0, t_voice - 0.45 * (2 / np.pi) * np.arcsin(np.sqrt(min(1.0, P_ONSET_THR / pt))))
+    return v2.lung(N, 1.0, start=start) * Ps
 
 
 # 3b-2 (runs/b2, 2026-11-11): the pitch command through the body's own map F0(Q, pressure, F1) (pitch_map2.py, measured on

@@ -52,6 +52,12 @@ Synced through: R27 (2026-11-08) — checked R1-R27: the model is unchanged; the
   5.7-9.6): declared debt until step 8 scales her folds. Failing 19.3 → 12.2 % with the command's bound (node 04).
 - 2026-11-12 **3b closed** (plan revision 8): `body.json` declares the breath (`SPEAKER_BREATH_P` 5.7, with the map,
   two ear passes and k 1.15); the 3b listening page holds a pair set constant 5.7 vs the breath and her 312 vs 203.
+- 2026-11-14 a1 (`runs/a1`): **every phrase of the bench starts ~100 ms early.** In the 100-20 ms before the first label our
+  sound is at −5 … −12 dB re the vowels (the singers −33 … −46): 0.40 s of breath before the first phone, the voice from
+  ~0.3 s. A phrase-initial h is +22 dB over the singers' (theirs rises through its label, −36 → −16 dB). Placing the rise
+  so that the pressure meets the folds' onset threshold at the first label (`SPEAKER_ONSET=1`, the rule typed text uses)
+  silences the lead but starts the voice late (first phone +2.2 dB): the body's delay from pressure to voice is missing
+  from the rule. Off; next: the ear's first pass places the rise.
 
 ## Couplings
 - Drives 04 (Psub), 09 (pressure behind closures), 11 (jet speed cap = lung Bernoulli speed).

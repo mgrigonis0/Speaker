@@ -82,6 +82,12 @@ Synced through: R42 (2026-11-09) — "Our model" corrected against `singer.JET_F
   from the flow low-passed at 500 Hz, the jet speed's own smoothing (`V2_ASPLP`, default 1): 0 non-finite; voiced breath
   noise above 8 kHz ~2 dB lower. With `V2_ASP` 9 her h is ~7 dB over the man's at the same pressure, and her 5-8 kHz
   rises +6.1 dB / octave with her note (`runs/s8`): `V2_ASP`'s re-read in step 4.
+- 2026-11-14 a1 (`runs/a1`): **the breath noise's two jobs (`V2_ASP`) were mostly timing.** On own releases the breath after
+  p t k is −9.9 / −0.8 dB re the singers (0.3-3 / 3-8 kHz), not −16 / −14; away from phrase starts our h is +4 dB (men).
+  Left: 10-14 dB at 0.3-3 kHz, the flow after a release (275 cm³/s through 0.12 cm² of glottis against 707 through 0.42 in
+  h; people ~1000 through ~0.3 in both): our folds only start when nearly shut, so the glottis cannot stay open through the
+  aspiration without a late voice (re-adduction 50 / 80 / 110 ms: voice onset 37 / 62 / 83 ms, the singers 53). `V2_ASP`
+  stays 9. The singers' h between vowels is voiced (0.79 of the label); ours never.
 
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).

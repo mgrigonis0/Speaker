@@ -50,14 +50,45 @@ def phrases(name):
 # aspiration; the closure is mapped to the first fraction only. HB_RELFRAC=0 restores the old mapping (closure = label).
 REL_FRAC = dict(B=0.85, D=0.77, G=0.68, P=0.78, T=0.54, K=0.60)
 RELFRAC = os.environ.get('HB_RELFRAC', '1') == '1'
+# a1 (2026-11-13, runs/a1): HB_RELTOK=1 takes each stop's release from the singer's own burst, as the phones' times and the
+# pitch are taken from him: the largest 6 ms rise of his 2-8 kHz level inside the label (detector C of a1_probe.py; on our
+# own renders, where the release is known, it reads 3 ms early: median -3.8 ms p t k, -1.7 b d g, 50 of 60 within 6 ms), plus
+# that 3 ms (REL_BIAS, measured). REL_FRAC came from three other men and releases the bench men's p 35 ms, t 16 ms, d ~15 ms
+# late in the median (|error| 20 ms per token). Default 0 = REL_FRAC, as before; typed text has no singer and keeps a rule.
+RELTOK = os.environ.get('HB_RELTOK', '0') == '1'
+REL_BIAS = 0.003
+_REL = {}
 
 
-def timeline_from(seg):
-    """the man's phones and times -> score.timeline's (notes, vowel targets, consonant events, end)"""
+def releases(name, idx):
+    """{index in the phrase's seg: the singer's release time (label clock)} for p t k of >= 30 ms"""
+    if (name, idx) in _REL: return _REL[(name, idx)]
+    from scipy.signal import stft
+    t0, t1, seg = phrases(name)[idx]
+    sr, x = read_wav(os.path.join(NUS_WAV, name + '.wav'))
+    i0 = max(0, int((t0 - 0.2) * sr)); xs = x[i0:int((t1 + 0.3) * sr)]
+    nper = int(0.008 * sr); hop = int(0.002 * sr)
+    f, t, Z = stft(xs, sr, nperseg=nper, noverlap=nper - hop, boundary=None, padded=False)
+    br = (np.abs(Z[(f >= 2000) & (f < 8000)]) ** 2).sum(0) + 1e-20; t = t + i0 / sr
+    out = {}
+    for k, (a, b, p) in enumerate(seg):
+        if p.upper() not in ('P', 'T', 'K') or b - a < 0.03: continue      # b d g keep REL_FRAC: their burst is weak and this
+        m = (t >= a) & (t < b + 0.005)                                      # detector fires before the hold's quietest point (9 of 21 d)
+        if m.sum() < 8: continue
+        tt = t[m]; L = 10 * np.log10(np.convolve(br[m], np.ones(3) / 3, 'same'))
+        d = L[3:] - L[:-3]
+        out[k] = float(min(max(tt[int(np.argmax(d)) + 3] + REL_BIAS, a + 0.015), b - 0.003))
+    _REL[(name, idx)] = out
+    return out
+
+
+def timeline_from(seg, rel=None):
+    """the man's phones and times -> score.timeline's (notes, vowel targets, consonant events, end). rel: {index: the
+    singer's own release time of that stop (label clock)} (HB_RELTOK, releases()); a stop without one keeps REL_FRAC"""
     import score as SC, articulate as AR
     off = LEAD - seg[0][0]
     vt, ev = [], []
-    for a, b, p in seg:
+    for k_, (a, b, p) in enumerate(seg):
         a += off; b += off; P = p.upper()
         if P in SC.VOWEL:
             vt.append((a, SC.VOWEL[P]))
@@ -69,7 +100,7 @@ def timeline_from(seg):
             s, f = AR.AFFRIC[P]; m = 0.5 * (a + b)
             ev.append(('stop', s, a, m)); ev.append((SC.kind(f)[0], f, m, b))
         elif RELFRAC and P in REL_FRAC:
-            ev.append(('stop', P, a, a + REL_FRAC[P] * (b - a)))
+            ev.append(('stop', P, a, (rel[k_] + off) if rel and k_ in rel else a + REL_FRAC[P] * (b - a)))
         else:
             ev.append((SC.kind(P)[0], P, a, b))
     if not vt:
@@ -107,7 +138,8 @@ def render(name, idx, tag='r41'):
     f_man = pitch_track(x, sr, t0, t1, cps, hi=f0_hi(name))
     i0 = int(LEAD * cps)
     real = SC.timeline
-    SC.timeline = lambda sylls, P0=5.7: timeline_from(seg)
+    rel = releases(name, idx) if RELTOK else None
+    SC.timeline = lambda sylls, P0=5.7: timeline_from(seg, rel)
     try:   # 3b-3: the man's pitch on the build's clock (frame i0 + j = his frame j), for the vowel opening (SPEAKER_OPEN_K)
         art = SC.build([], cps, pitch=((i0 + np.arange(len(f_man))) / cps, f_man))
     finally:
@@ -119,7 +151,9 @@ def render(name, idx, tag='r41'):
     N = int(nf / cps * v2.FS)
     hv = [(a, b) for k, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
     # 3b-1: the breath follows the man's notes (score.breath) when SPEAKER_BREATH_P is set; else the constant HB_P0
-    Pl = SC.breath(f0, cps, N) if SC.BREATH_P > 0 else v2.lung(N, P0)
+    # a1: the breath's rise placed on the first sound that needs the voice (SPEAKER_ONSET=1; a phrase-initial h is the rise itself)
+    tv = LEAD + ((seg[1][0] - seg[0][0]) if seg[0][2] == 'hh' and len(seg) > 1 else 0.0)
+    Pl = SC.breath(f0, cps, N, t_voice=tv) if SC.BREATH_P > 0 else v2.lung(N, P0)
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f,
                             Pl, teeth=art['teeth'], holds=hv)
     f0c = SC.pitch_command(f0, areas, art['lens'], cps)       # 3b-2: through the body's map when SPEAKER_PITCHMAP=1
@@ -138,7 +172,7 @@ def render(name, idx, tag='r41'):
     # the man's own phrase, cut the same way (LEAD before the first phone), for listening side by side
     a = int(max(0.0, t0 - LEAD) * sr); b = int((t1 + 0.25) * sr)
     v2.save(np.concatenate([np.zeros(int(max(0.0, LEAD - t0) * sr)), x[a:b]]), 'hb_%s_p%02d_man' % (name, idx))
-    json.dump(dict(name=name, idx=idx, t0=t0, t1=t1, off=LEAD - t0, seg=seg, f0_man=[float(v) for v in f_man],
+    json.dump(dict(name=name, idx=idx, t0=t0, t1=t1, off=LEAD - t0, seg=seg, rel=({str(k): v for k, v in rel.items()} if rel else None), f0_man=[float(v) for v in f_man],
                    opening=art.get('opening', []), health=health),
               open(os.path.join(REN, fn + '.json'), 'w'))
     return fn

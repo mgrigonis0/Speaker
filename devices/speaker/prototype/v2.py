@@ -567,9 +567,9 @@ F0_Q1_MAN = F0_Q1                  # the man's (plan revision 7: the breath's re
 if BODY == 'female': F0_Q1 *= 167.7 / 160.9
 
 
-def lung(N, P0, onset=0.45, release=0.25):
+def lung(N, P0, onset=0.45, release=0.25, start=0.0):
     t = np.arange(N) / FS; T = N / FS
-    r = np.clip(t / onset, 0, 1); f = np.clip((T - t) / release, 0, 1)
+    r = np.clip((t - start) / onset, 0, 1); f = np.clip((T - t) / release, 0, 1)
     return P0 * CMH2O * np.sin(0.5 * np.pi * r) ** 2 * np.sin(0.5 * np.pi * f) ** 2
 
 

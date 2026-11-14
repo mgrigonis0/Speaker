@@ -133,6 +133,10 @@ Synced through: R42 (2026-11-09) — tools, yardstick and "discoveries about mea
   labels by 3.6 ms in the median, 15.7 at most, inside 15 ms edge windows. Fixed (default `CPS`): men stop edges all
   34.2 → 28.9, failing vowels 2.7 → 1.9 %; women gap +1.41 → +1.31, failing 8.2 → 6.8 %. Numbers before revision 9 were
   measured on the slow clock; compare only rows rendered after it.
+- 2026-11-14 a1 (`runs/a1`): **read a release-anchored measure on each voice's own release.** P1 and `asp_bynote.py` placed
+  the window on the singer's release while ours released a median 13 ms later (p 35): half of "the breath is short" was the
+  window. The release detector validated on our own renders: the largest 6 ms rise of the 2-8 kHz level, 3.8 ms early on
+  p t k, 50 of 60 within 6 ms; **not usable on b d g** (before the hold's quietest point on 9 of 21 d).
 
 ## Open questions
 - **The human bench against the ear**: does the bench's ranking of two versions follow the user's? (Pairs to be heard.)

@@ -91,6 +91,10 @@ Synced through: R33 (2026-11-08) — "Our model" checked against `score.py` / `s
   until the ear): a closure made at speed seals sooner and the pressure has the hold to build in — the burst the smooth
   expansion took comes back (b d g, fit songs, −14.9 → −10.2 dB re the men; as built −8.7). Men against the baseline: stops
   −0.37 ± 0.20 dB paired, stop edges test 29.2 → 24.2, no onset click (+2.0, the men +1.1). Her body: within the noise.
+- 2026-11-14 a1 (`runs/a1`): **the bench men release p t k earlier than `REL_FRAC`** (three other men): p 0.56-0.60 of the
+  label (0.78), t 0.35-0.51 (0.54), k 0.53-0.56 (0.60); per token the scatter is ~20 ms under any rule. `HB_RELTOK=1` takes
+  each p t k release from the singer's own burst (ours − singer 0 ms, |3|): stops −0.23 ± 0.16 dB paired. b d g keep
+  `REL_FRAC` (their low band agrees with it). Off until step 4 closes.
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum
