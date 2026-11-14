@@ -100,6 +100,14 @@ Synced through: R33 (2026-11-08) — "Our model" checked against `score.py` / `s
   bursts fewer with it. `SPEAKER_VTGT=1` is not default. Both versions cut where singers do not: open (the room's tail, the
   glottis opening before a voiceless closure, the voice running into the closure).
 
+- 2026-11-14 **step 4 closed** (plan revision 11, `runs/s4c`): `body.json` gets the voiced hold (`V2_EXPSEAL=2`, 12 ml,
+  held), the singer's own p t k releases on the bench (`HB_RELTOK=1`) and the glottis' re-adduction after a voiceless
+  release 55 ms (`SPEAKER_GL_READD`, fitted on the fit songs: VOT 45 against the singers' 47; on the test songs 47 against
+  55). Not the faster closure (session 5). Men −0.03 dB re `s9_base`, stops +0.22 (the hold, declared), failing 2.2 %;
+  women stops −0.34 re `st4d_we12`, failing 7.1 %; 0 non-finite. Debts: the b d g burst 5-15 dB short, the return after a
+  short stop, b after ng, the cuts at vowels' ends (c1).
+- 2026-11-14 c1 (`runs/c1`): **the cuts at vowels' ends are not the closure** (the tract still 0.16 cm² at the cut) and
+  not the room (3 % of hers): the folds stop as the glottis opens. The men's few cuts inside s / k / t are into a closure.
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum
   sealed and supported), 11 (noise at release), 06 (front-cavity ring).

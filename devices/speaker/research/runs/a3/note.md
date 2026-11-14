@@ -74,7 +74,7 @@ release. The men's b d g had one at +39 too. **b d g taken out of the rule** (`R
 fricatives) — the running model's call after the women's row, beyond the rule written before the rows; b d g join the
 glides: their onset is a cliff in the rise's place, not a slope.
 
-**The re-adduction grid (revision 11 decision 2, row 2; `runs/a3_g050` … `a3_g065`, fit songs, on a3's rule with b d g
+**The re-adduction grid (revision 11 decision 2, row 2; `runs/a3_g050`, `runs/a3_g055`, `runs/a3_g060`, `runs/a3_g065`, fit songs, on a3's rule with b d g
 included; the 25 p t k of ≥ 30 ms).** Voice onset time from each own release (detector C), singers 47 ms: ours 42 / 45 /
 49 / 52 at 50 / 55 / 60 / 65 ms → |error| 5 / 2 / 2 / 5. 55 and 60 tie within 2 ms → **55 ms** (the shorter, by the rule
 written first; 3-8 kHz on own releases −3.4 / +0.8 / +3.6 / +5.1 dB re the singers). Inside the bounds (40-110).

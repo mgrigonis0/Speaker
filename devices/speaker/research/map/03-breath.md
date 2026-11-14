@@ -66,6 +66,13 @@ Synced through: R27 (2026-11-08) — checked R1-R27: the model is unchanged; the
   phrase-initial p / k lose pressure at the burst (+1.2 … +2.2 dB). To Fable.
 
 ## Couplings
+- 2026-11-14 a3 (`runs/a3`; step 4 closed, `body.json` `SPEAKER_ONSET=3`): **the ear moves the rise in both passes, where the
+  voice follows it.** Vowel-, nasal- and voiced-fricative-initial phrases: onset +4 / −6 / −6 ms re the label (men; her
+  +4 / −11 / −16), before the label −60 / −52 dB (singers −40 / −33). **Glides / liquids, the sound after an h and b d g do
+  not follow the rise**: their onset stays put while the rise moves 25-35 ms, or jumps past the closure (her b d g +44 /
+  +174 ms after a 16 ms move; two glides +124 / +283): set by the gesture and the folds (they start under a narrowed tract
+  only with the pressure already up), not by the breath's place — step 8. p t k shut from the file's start: every first
+  phone worse; dropped. Those phrases keep the rise from the file's start (their lead −7 … −14 dB stays).
 - Drives 04 (Psub), 09 (pressure behind closures), 11 (jet speed cap = lung Bernoulli speed).
 - Driven by 02 (loudness loop) and 01 (phrase plan).
 

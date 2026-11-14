@@ -99,6 +99,9 @@ Synced through: R40 (2026-11-09) — checked R1-R27: the folds, posture and abdu
 - 2026-11-12 **3b closed** (plan revision 8): `body.json` declares the map (`SPEAKER_PITCHMAP` 1), two ear passes
   (`SPEAKER_EAR_N` 2) and the vowel opening `SPEAKER_OPEN_K` 1.15, **held, not fitted** (the objective is flat 1.15-1.30
   and falls to the bound 1.2). Men failing 2.7 %, p90 16; women 8.2 %, p90 40.5.
+- 2026-11-14 c1 (`runs/c1`): **the folds stop within ~10 ms when the glottis starts to open for a voiceless consonant**,
+  with the mouth still open: her vowel-end cuts (31 of 37 cuts) show vibration 0.088 → 0.022 cm² while the flow rises
+  74 → 116 cm³/s. People's voice fades through the opening. The same fault as a1 / a3: ours vibrate only when nearly shut.
 
 ## Couplings
 - Reads 03 (Psub), 05 / 06 (supraglottal pressure: tract load), 01 (posture, CT plan, abduction), 02 (reflex).

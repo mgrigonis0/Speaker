@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-14 17:30, **a2 decided (Opus 5.5 at the user's request): plan revision 11 — the rise placed by the ear in both passes per first sound, phrase-initial p t k closed from the start (batch a3); then step 4's close (re-adduction grid, body.json, closing rows, listening page) and the cuts probe c1; then stop for the decider** (branch `stage-b`)._
+_Last updated: 2026-11-14 20:40, **step 4 closed (Opus 5.5): a3 done, `body.json` has the hold, the singer's releases, re-adduction 55 ms and the ear's rise; baseline `s4c_m`; listening session 6 (`s6c`) with the user; cuts probe c1 read → STOP POINT S2: switch to Fable for the cuts before step 5** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -20,6 +20,7 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 
 ## Current state
 - **Method (user, 2026-11-10): derive the body, fit the skill; one question per batch; the ear per stage** (`PLAN.md` §3).
+- **Step 4 closed 2026-11-14 (item 33): baseline `s4c_m`** (men 10.33 dB, gap +2.30, failing 2.2 %; women `s4c_w` +1.33, 7.1 %).
 - **Live path:** `lyrics → score (plan) → g_* (geometry) → v2 (physics)`; everything else is in `prototype/archive/`.
   Settings that differ from code defaults: `prototype/body.json` (now `V2_DISP=0`, `V2_F0Q1=173`, `V2_ASP=9`, and since 3b
   closed `SPEAKER_PITCHMAP=1`, `SPEAKER_BREATH_P=5.7`, `SPEAKER_EAR_N=2`, `SPEAKER_OPEN_K=1.15`).
@@ -556,3 +557,25 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       glottis still shut, the room < 25 %. Then stop: the decider chooses the design before step 5.
     **Next (Opus):** revision 11's table, rows 1-5, then c1, then stop. Rows with `HB_EAR=0`; `a1_rt`, `a1_rt_c`,
     `a1_g65`, `a1_g80f`: read only their p t k.
+33. **Revision 11's table run (Opus 5.5, 2026-11-14 17:35-20:40): a3, step 4 closed, c1 → STOP POINT S2: switch to Fable
+    for the cuts before step 5.** Notes `runs/a3/note.md`, `runs/s4c/note.md`, `runs/c1/note.md`. Gate re-recorded once,
+    green; baseline `runs/s4c_m`.
+    - **a3** (`SPEAKER_ONSET=3`: the ear moves the rise in both passes): vowel-, nasal- and voiced-fricative-initial
+      phrases land (onset +4 / −6 / −6 ms, before the label −60 / −52 dB; her +4 / −11 / −16). **Glides / liquids, after h
+      and b d g do not follow the rise** (their onset stays put or jumps past the closure: her b d g +44 / +174 ms) and
+      **p t k shut from the start made all 7 first phones worse**: those keep the rise as built (rule written first;
+      b d g taken out after the women's row, my call). Vowels −0.017 dB paired, failing 2.4 %, 0 non-finite.
+    - **Re-adduction grid** (fit songs): VOT 42 / 45 / 49 / 52 ms at 50 / 55 / 60 / 65 (singers 47) → **55 ms** (tie with
+      60, the shorter); on the test songs 47 against 55 (declared).
+    - **`body.json`**: `V2_EXPSEAL=2`, `V2_EXP=12`, `HB_RELTOK=1`, `SPEAKER_GL_READD=0.055`, `SPEAKER_ONSET=3`. Closing rows:
+      men −0.03 dB re `s9_base`, stops +0.22 (the hold, declared), failing 2.2 %; women stops −0.34 re `st4d_we12`, 7.1 %;
+      0 non-finite.
+    - **Listening session 6** (`research/listening/s6c.json`, key `s6c.key.json`; sent as a zip): 12 pairs, the phrase's
+      start (6) and the p t k release / voice onset (6), as built against the close. Each set kept unless "as built"
+      wins ≥ 4 of 6 (then its switch comes out of `body.json`, baseline re-rendered). Score with `tools/listening_read.py`.
+    - **c1, the cuts:** her 37 (singers 3): 31 at a vowel's end into a voiceless consonant, ~10 ms before the label ends;
+      there the glottis is still adducted and starts to open (flow 74 → 116 cm³/s), its vibration collapses 4× within
+      10 ms, the mouth still open (0.16 cm²); the room tail removes 1. Men 14 (0): 7 the same, 7 inside s / k / t into a
+      closure. **Our folds stop as the glottis opens** (people's fade): the same fold fault as a1 / a3.
+    **For Fable (S2):** the cuts — wait for step 8's folds, or a skill-side interim (the glottis opening later / slower
+    before a voiceless consonant) — and whether step 5 starts before either; session 6's answers when they come.

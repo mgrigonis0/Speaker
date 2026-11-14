@@ -30,6 +30,8 @@ Synced through: R27 (2026-11-08) — no run changed the reflexes; checked R1-R27
   dB); the rest do not, because the voice does not move one for one with the rise (glides −26 ms, after an h +46 ms).
 
 ## Couplings
+- 2026-11-14 a3 (`runs/a3`): the ear's onset move runs in both passes (`SPEAKER_ONSET=3`, in `body.json` since step 4's
+  close): the first pass hears right, the second takes the remainder (±11-22 ms), at no extra render.
 - Reads the whole sound (all nodes). Drives 03 (breath) and 04 (CT).
 
 ## Open questions

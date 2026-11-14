@@ -1,0 +1,81 @@
+{
+ "id": "s6c",
+ "seed": 20261115,
+ "title": "Speaker listening session 6 \u2014 how a phrase starts, and p t k",
+ "intro": "About 12 minutes, 12 pairs. Each pair: the singer, then two versions of ours in blind order. Pick the one closer to the singer (or 'no difference') and note what you hear. Six pairs are about how a phrase begins: in one version the breath and voice start well before the first word, in the other the voice starts on the word, as the singer's does; listen for a breathy or humming lead-in, and for the first word sounding cut off or late. Six pairs are about p, t and k: in one version the p / t / k open where the singer's open and the voice comes back a little later after them; listen for the p / t / k being clearer or duller, more or less breathy, and the vowel after them. Headphones help.",
+ "rate": [],
+ "pairs": [
+  {
+   "fn": "hb_JLEE_sing_15_p04",
+   "a": "s4c_m_on0",
+   "b": "s4c_m",
+   "set": "start"
+  },
+  {
+   "fn": "hb_JTAN_sing_20_p00",
+   "a": "s4c_m_on0",
+   "b": "s4c_m",
+   "set": "start"
+  },
+  {
+   "fn": "hb_VKOW_sing_20_p05",
+   "a": "s4c_m_on0",
+   "b": "s4c_m",
+   "set": "start"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p06",
+   "a": "s4c_m_on0",
+   "b": "s4c_m",
+   "set": "start"
+  },
+  {
+   "fn": "hb_NJAT_sing_20_p00",
+   "a": "s4c_w_on0",
+   "b": "s4c_w",
+   "set": "start"
+  },
+  {
+   "fn": "hb_PMAR_sing_15_p00",
+   "a": "s4c_w_on0",
+   "b": "s4c_w",
+   "set": "start"
+  },
+  {
+   "fn": "hb_JTAN_sing_20_p05",
+   "a": "s4c_m_rt0",
+   "b": "s4c_m",
+   "set": "release"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p04",
+   "a": "s4c_m_rt0",
+   "b": "s4c_m",
+   "set": "release"
+  },
+  {
+   "fn": "hb_JTAN_sing_15_p07",
+   "a": "s4c_m_rt0",
+   "b": "s4c_m",
+   "set": "release"
+  },
+  {
+   "fn": "hb_JLEE_sing_15_p03",
+   "a": "s4c_m_rt0",
+   "b": "s4c_m",
+   "set": "release"
+  },
+  {
+   "fn": "hb_NJAT_sing_20_p05",
+   "a": "s4c_w_rt0",
+   "b": "s4c_w",
+   "set": "release"
+  },
+  {
+   "fn": "hb_NJAT_sing_15_p04",
+   "a": "s4c_w_rt0",
+   "b": "s4c_w",
+   "set": "release"
+  }
+ ]
+}
