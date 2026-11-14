@@ -203,9 +203,22 @@ def breath_frames(f0_frames, cps):
 # at 0), and only once (the second pass is the pitch's). Nothing fitted: t_voice is the first label (after a phrase-initial h,
 # which rides the rise: human_bench); RISE_RUN 3 frames (30 ms) hand-picked: a single voiced frame of the tracker in the
 # rise's breath noise is not a voice. Default 0 = as before.
+# a3 (plan revision 11, 2026-11-14): SPEAKER_ONSET=3 = the ear moves the rise in each of its passes (not only the first) by
+# what is left, t_voice - the onset heard, the total shift >= 0 (a2: the first pass heard right, but the onset moves by the
+# rise's move +-11-22 ms, the delay from pressure to voice depending on the pressure); no extra render (the ear renders after
+# each pass anyway). Batch a3 (runs/a3) kept it, by the rule decided before the rows (revision 11), only where the first
+# sound is a vowel, a nasal or a voiced fricative (the voice lands within +-6 ms, median; her body within +-16): the caller
+# passes no rise for the rest (RISE_FIRST). b d g landed in the men (-6) but sit on a cliff: in her body a 16 ms later rise
+# put the voice 44 / 174 ms late (past the closure), one of the men's +39; kept out (the running model's call after the
+# women's row, beyond the rule written before the rows). Glides / liquids and the sound after a phrase-initial h did not follow the rise (their onset
+# stayed at -26 / +35 ms while the rise moved 25-35 ms: not the pressure); a phrase-initial p t k shut from the file's start
+# made every one of its 7 first phones worse (+0.10 ... +1.86 dB): both as built. No number.
 ONSET_MODE = os.environ.get('SPEAKER_ONSET', '0')
 BREATH_ONSET = ONSET_MODE == '1'
-RISE_EAR = ONSET_MODE == '2'
+RISE_EAR = ONSET_MODE in ('2', '3')
+RISE_EVERY = ONSET_MODE == '3'
+RISE_FIRST = ('aa', 'ae', 'ah', 'ao', 'aw', 'ay', 'eh', 'er', 'ey', 'ih', 'iy', 'ow', 'oy', 'uh', 'uw',
+              'm', 'n', 'ng', 'v', 'dh', 'z', 'zh', 'jh')   # a3: the first sounds whose voice follows the rise
 RISE_RUN = 3
 
 
@@ -287,17 +300,23 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
     out = go(cmd) if out is None else out
     k = max(1, int(round(EAR_SMOOTH * cps)))
     ear.last_rise = None
+    total = 0.0
     for j in range(n):
         p = parselmouth.Sound(np.asarray(out[0], float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=f0_hi)
         fo = np.interp(fr / cps, p.xs(), p.selected_array['frequency'])
-        if j == 0 and RISE_EAR and rise is not None:
+        if (j == 0 or RISE_EVERY) and RISE_EAR and rise is not None:
             # read on the tracker's own frames (centre times), not the control-rate interpolation
             t_on = voice_onset(p.selected_array['frequency'], 1.0 / (p.xs()[1] - p.xs()[0]))
             if t_on is not None:
                 t_on += p.xs()[0]
-                shift = max(0.0, rise[0] - t_on)
-                ear.last_rise = dict(t_voice=float(rise[0]), heard=float(t_on), shift=float(shift))
-                rise[1](shift)
+                shift = max(0.0, total + rise[0] - t_on)
+                if ear.last_rise is None:
+                    ear.last_rise = dict(t_voice=float(rise[0]), heard=float(t_on), shift=float(shift), moves=[])
+                ear.last_rise['moves'].append(dict(heard=float(t_on), shift=float(shift)))
+                ear.last_rise['shift'] = float(shift)
+                if shift != total:
+                    rise[1](shift)
+                total = shift
         r = np.where((fo > 0) & np.asarray(mask, bool), target / np.maximum(fo, 1), np.nan)
         ok = ~np.isnan(r)
         if ok.sum() <= 5: break

@@ -41,5 +41,35 @@
   "kind": "plan",
   "since": "r7 / s8 (plan revision 8)",
   "why": "vowel opening with the note (resonance tuning, kind b): a vowel opens toward its row's open vowel until F1 = k x its note. HELD, NOT FITTED: on the women's fit songs (05 / 11) the declared objective (vowel distance) is flat from 1.15 to 1.30 and falls to the bound 1.2 (runs/r7, runs/s8); 1.15 is the last grid value whose gain over no opening is outside the noise; judged on songs 15 / 20 (women 8.4 % failing) and the men (1 of 488 targets opens). Bounds 1.0-1.2 kept. DEBT (step 8, the lock's depth in lines): close vowels at 400-450 Hz stay locked (13 of 17 of the women's 64 fail); k 1.30 would give 4.2 %, the size of the debt, not an option"
+ },
+ "V2_EXPSEAL": {
+  "value": "2",
+  "kind": "design",
+  "since": "st4d (plan revision 10; step 4 closed, revision 11)",
+  "why": "the voiced hold: the cavity's give-way command follows the closure and seals with it (form 2; v2). Men's test songs b d g mid-hold -33.0 -> -5.3 dB re the men, voiced share 0.30 -> 0.63 (0.70); kept by ear in session 5 ('mostly the same'). DEBTS: the b d g burst 5-15 dB short, the return after a short stop, b after ng"
+ },
+ "V2_EXP": {
+  "value": "12",
+  "kind": "calibration",
+  "since": "st4d (plan revision 10; step 4 closed, revision 11)",
+  "why": "ml the cavity gives way in a voiced hold: HELD, NOT FITTED (the objective ran to the grid's top, 14 ml; level and share cross the men's between 12 and 14). Rothenberg 1968: 4-15 ml, 6-8 in speech"
+ },
+ "HB_RELTOK": {
+  "value": "1",
+  "kind": "plan",
+  "since": "a1 (step 4 closed, revision 11)",
+  "why": "the bench releases each p t k at the singer's own burst (detector C + 3 ms, validated on ours: 50 of 60 within 6 ms) instead of REL_FRAC: release ours - singer +13 -> 0 ms; b d g keep REL_FRAC (the burst detector fires before the hold's quietest point). Bench only"
+ },
+ "SPEAKER_GL_READD": {
+  "value": "0.055",
+  "kind": "calibration",
+  "since": "a3 grid (step 4 closed, revision 11)",
+  "why": "s, the glottis' re-adduction after a voiceless stop's release (skill, kind b). Fitted on the fit songs (05, 11): |median VOT ours - singers'| p t k from their own releases: 50 / 55 / 60 / 65 ms -> 5 / 2 / 2 / 5 ms (singers 47; runs/a3_g0*); tie resolved to the shorter by the rule written first (less 3-8 kHz brightening). Bounds 40-110 (Lofqvist). Judged on the test songs in the closing rows"
+ },
+ "SPEAKER_ONSET": {
+  "value": "3",
+  "kind": "plan",
+  "since": "a3 (step 4 closed, revision 11)",
+  "why": "the breath's rise at a phrase's start placed by the singer's ear: in each of its two passes the rise moves by t_voice - the voice onset heard (total >= 0), for phrases that start with a vowel, nasal or voiced fricative (score.RISE_FIRST). Before the label -5 -> -60 dB (singers -40), onset -66 -> +4 ms (runs/a3). Others as built (the rise from 0): glides / liquids and the sound after an h do not follow the rise; p t k shut early got worse; b d g sit on a cliff. Bench only (typed text passes no rise)"
  }
 }

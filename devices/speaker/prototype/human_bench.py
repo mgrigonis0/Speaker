@@ -162,7 +162,8 @@ def render(name, idx, tag='r41'):
     f0c = SC.pitch_command(f0, areas, art['lens'], cps)       # 3b-2: through the body's map when SPEAKER_PITCHMAP=1
     fn = 'hb_%s_p%02d_%s' % (name, idx, tag)
     try:
-        y, ug, ag = _render(go, f0c, f0, nf, i0, n, cps, name, rise=(tv, set_start))
+        keep = SC.RISE_EVERY and seg[0][2].lower() not in SC.RISE_FIRST      # a3: those keep the rise as built
+        y, ug, ag = _render(go, f0c, f0, nf, i0, n, cps, name, rise=None if keep else (tv, set_start))
         nonfinite = None
     except v2.NonFinite as e:
         # plan revision 7 (d): a non-finite render is a loud failure. The phrase is written as silence so the bench's
