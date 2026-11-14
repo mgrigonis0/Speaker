@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-14 03:30, **a1 done (Fable, `runs/a1`): the breath noise's constant stays (×9, not split) — its two jobs were mostly timing; found on the way: every bench phrase starts ~100 ms early (the breath is up before the first label). Nothing default changed. Next: batch a2 (the breath's rise placed by the ear's first pass), then step 4 closes with the ear: sessions 4 (`s4w`) and 5 (`s5h`) are with the user** (branch `stage-b`)._
+_Last updated: 2026-11-14 16:00, **listening session 5 read (Fable, `research/listening/s5h.result.md`, `runs/s5`): the voiced hold (`V2_EXPSEAL=2`, `V2_EXP=12`) is kept for step 4's close; the faster closure (`SPEAKER_VTGT=1`) is NOT — the user hears cuts and clicks, and in her body sudden cuts go 38 → 50 (her singers 3). Next (Opus): batch a2 (each phrase starts ~100 ms early), then step 4's close without the closing path** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -501,4 +501,21 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     closed (1-1-4: no extra pair set). The user's notes there — her consonants cutting out, h silent in "head" (MPOL 11
     p07), s mostly silent in "doesn't" (NJAT 20 p05) — are not explained by a1 (her h measures loud, not silent): read
     those two tokens before step 5 / 6 plan her fricatives.
+30. **Listening session 5 (`s5h`) read (Fable, 2026-11-14 16:00): `research/listening/s5h.result.md`, `runs/s5/note.md`,
+    `prototype/s5_probe.py`.** No per-pair answers (the user's summary, then the four closing-path pairs heard again, not
+    blind). Nothing default changed; gate green.
+    - **The hold is kept** (`V2_EXPSEAL=2`, `V2_EXP=12`): "mostly the same"; "as built" had "a bit more articulation, but
+      with more artifacts" (the click and the stronger burst, as measured).
+    - **The faster closure is not kept** (`SPEAKER_VTGT=1` stays off): "cuts in sound and a bit glitchy or rather
+      clicky". Measured: sudden cuts (> 20 dB within 6 ms) men 13 → 13 (the singers 0), **women 38 → 50** (her singers 3),
+      mostly at a vowel's end; her bursts fewer with it. This overrides item 27's "with the closing path" rows as a
+      candidate: the men's numbers there stand as measurements.
+    - **Both versions cut where the singers never do**: open, stop point S2 for the closing path — a probe first (the
+      room's tail in the recordings; the glottis opening before a voiceless closure; the voice running into the closure).
+    **Next (the running model, Opus):** (1) batch a2 (item 29). (2) Step 4's close **without** `SPEAKER_VTGT`: `body.json`
+    gets `V2_EXPSEAL=2`, `V2_EXP=12` (held, not fitted; debts: the b d g burst 5-15 dB short, the return after a short
+    stop, b after ng), `HB_RELTOK=1`, the re-adduction time from the grid 55 / 60 / 65 ms (the singers' voice onset), and
+    a2's rule if it holds; closing rows for both bodies from `body.json` alone, gate re-recorded once, baseline named.
+    Expect the stops' class distance to be ~+0.2 dB worse than `s9_base` from the hold alone (`runs/s10` § 3): declared,
+    accepted with the ear. (3) Then **stop: switch to Fable** for the cuts (S2) before step 5.
 

@@ -95,6 +95,10 @@ Synced through: R33 (2026-11-08) — "Our model" checked against `score.py` / `s
   label (0.78), t 0.35-0.51 (0.54), k 0.53-0.56 (0.60); per token the scatter is ~20 ms under any rule. `HB_RELTOK=1` takes
   each p t k release from the singer's own burst (ours − singer 0 ms, |3|): stops −0.23 ± 0.16 dB paired. b d g keep
   `REL_FRAC` (their low band agrees with it). Off until step 4 closes.
+- 2026-11-14 s5 (`runs/s5`, listening session 5): **the faster closure is heard as cuts and clicks** (the user). Sudden cuts
+  (> 20 dB within 6 ms): men 13 without / 13 with, the singers 0; women 38 / 50, her singers 3, mostly at a vowel's end; her
+  bursts fewer with it. `SPEAKER_VTGT=1` is not default. Both versions cut where singers do not: open (the room's tail, the
+  glottis opening before a voiceless closure, the voice running into the closure).
 
 ## Couplings
 - Needs 03 (pressure), 04 (abduction, voicing stop), 07 (expansion, voice bar), 08 (geometry, jaw, tissue), 10 (velum
