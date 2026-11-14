@@ -82,3 +82,10 @@ the reading disproves.
 `runs/a1/hvoice_a2_*.json`; `runs/b2/eval.json` (both rows). Gate green; nothing default changed; no re-record.
 
 - Map: 03 (the rise placed by the ear: vowel-initial phrases land, the voice does not move one for one with the rise), 02 (the ear hears the onset), a discovery line each.
+
+**Decided (Opus 5.5 at the user's request, 2026-11-14 17:30; plan revision 11).** The rise stays the ear's, per first
+sound: batch a3 (`SPEAKER_ONSET=3`) — the ear moves the rise in both of its passes for every first sound that needs the
+voice (the sound after a phrase-initial h included); a phrase-initial p t k holds its closure from the file's start to the
+singer's release with the rise as built; the h's level goes to step 8 (declared debt). a2 counts as a gain under the
+two-batch limit; a3 is the last design on the phrase's start, with its per-class fallback decided in advance. Then step
+4's close (revision 11 decision 2) and the cuts probe c1 (decision 3).

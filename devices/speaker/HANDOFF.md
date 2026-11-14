@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-14 16:30, **batch a2 (the breath's rise placed by the ear, `runs/a2`) missed 2 of 7 parts: glides still start 26 ms early, the phrase-initial h stays 18 dB loud. By the user's rule no second design and step 4's close not started: back to Fable** (branch `stage-b`)._
+_Last updated: 2026-11-14 17:30, **a2 decided (Opus 5.5 at the user's request): plan revision 11 — the rise placed by the ear in both passes per first sound, phrase-initial p t k closed from the start (batch a3); then step 4's close (re-adduction grid, body.json, closing rows, listening page) and the cuts probe c1; then stop for the decider** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -536,4 +536,23 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     **For Fable:** whether the rise is placed by the ear at all (a repeated move; per first sound: the voice, the burst's
     pressure, the h from step 8), or the part that holds alone. **Then (the running model):** step 4's close as item 30
     (2) without `SPEAKER_VTGT`; the re-adduction grid 55 / 60 / 65 ms was not run.
-
+32. **a2 decided (Opus 5.5 at the user's request, 2026-11-14 17:30): plan revision 11** (`research/plan-2026-11-11.md`;
+    `runs/a2/note.md`'s last paragraph). Records only; nothing in the code changed.
+    - **The rise is placed by the ear, per first sound (batch a3, `SPEAKER_ONSET=3`, to code):** for every first sound
+      that needs the voice (vowel, nasal, glide / liquid, voiced fricative, b d g; the sound after a phrase-initial h) the
+      ear moves the rise in **both** passes by what is left (no extra render); a phrase-initial **p t k holds its closure
+      from the file's start to the singer's release**, rise as built (the closure's start is not heard in silence; the
+      release is); voiceless fricatives as built. The h's level is step 8's (declared debt, ~18-22 dB at 0.3-3 kHz).
+      a2 counts as a gain under the two-batch limit; a3 is the last design here; on a miss each class that misses stays
+      as built (decided in advance). Prediction in revision 11.
+    - **Step 4's close: the running model (Opus) runs it after a3:** the grid `SPEAKER_GL_READD` 55 / 60 / 65 (fit
+      songs, objective of `runs/a1` prediction 4, ties → the shorter); `body.json` (the hold, `HB_RELTOK=1`, the
+      re-adduction time, a3's rule; not `SPEAKER_VTGT`); closing rows for both bodies; gate re-recorded once; baseline;
+      a listening page with two sets (the phrase's start; the p t k release and voice onset), each kept unless "as built"
+      wins ≥ 4 of 6.
+    - **The cuts: probe c1 first** (measuring only): every cut (> 20 dB in 6 ms) with its context, read against three
+      causes — the room, the glottis not opening before a voiceless closure, the folds stopping at once as the closure
+      takes their pressure; prediction ≥ 60 % of her cuts at vowels' ends into voiceless sounds / phrase ends with the
+      glottis still shut, the room < 25 %. Then stop: the decider chooses the design before step 5.
+    **Next (Opus):** revision 11's table, rows 1-5, then c1, then stop. Rows with `HB_EAR=0`; `a1_rt`, `a1_rt_c`,
+    `a1_g65`, `a1_g80f`: read only their p t k.
