@@ -1,0 +1,131 @@
+{
+ "session": "s4w",
+ "answered": "2026-11-14T00:15Z",
+ "sets": {
+  "walls": {
+   "n": 6,
+   "new": 1,
+   "old": 1,
+   "no difference": 4
+  },
+  "clock": {
+   "n": 4,
+   "new": 0,
+   "old": 0,
+   "no difference": 4
+  }
+ },
+ "pairs": [
+  {
+   "id": "p01",
+   "set": "walls",
+   "fn": "hb_JTAN_sing_20_p05",
+   "A": "wl_m",
+   "B": "s9_base",
+   "pick": "A",
+   "preferred": "wl_m",
+   "verdict": "new",
+   "note": "A less muffled at the start than B"
+  },
+  {
+   "id": "p02",
+   "set": "clock",
+   "fn": "hb_JLEE_sing_11_p07",
+   "A": "s9_base",
+   "B": "s9_m0",
+   "pick": "same",
+   "preferred": "same",
+   "verdict": "no difference",
+   "note": "dreamt sounds more like a word somewhere between dreamt and  bring"
+  },
+  {
+   "id": "p03",
+   "set": "walls",
+   "fn": "hb_MPOL_sing_11_p07",
+   "A": "s9_wc",
+   "B": "wl_w",
+   "pick": "same",
+   "preferred": "same",
+   "verdict": "no difference",
+   "note": "h in head comes out as silence"
+  },
+  {
+   "id": "p04",
+   "set": "walls",
+   "fn": "hb_NJAT_sing_20_p05",
+   "A": "s9_wc",
+   "B": "wl_w",
+   "pick": "same",
+   "preferred": "same",
+   "verdict": "no difference",
+   "note": "s in doesnt comes out as mostly silent"
+  },
+  {
+   "id": "p05",
+   "set": "clock",
+   "fn": "hb_PMAR_sing_05_p03",
+   "A": "s9_wc",
+   "B": "s9_w0",
+   "pick": "same",
+   "preferred": "same",
+   "verdict": "no difference",
+   "note": "and .... hair, \"....\" very uninteligible. brushes sounds more like braces."
+  },
+  {
+   "id": "p06",
+   "set": "walls",
+   "fn": "hb_MPOL_sing_11_p00",
+   "A": "s9_wc",
+   "B": "wl_w",
+   "pick": "same",
+   "preferred": "same",
+   "verdict": "no difference",
+   "note": "won't give more optional comments on the woman's voice, as this is clearly way worse in producing consonants - artifacty/cutting out."
+  },
+  {
+   "id": "p07",
+   "set": "clock",
+   "fn": "hb_VKOW_sing_20_p01",
+   "A": "s9_base",
+   "B": "s9_m0",
+   "pick": "same",
+   "preferred": "same",
+   "verdict": "no difference",
+   "note": ""
+  },
+  {
+   "id": "p08",
+   "set": "clock",
+   "fn": "hb_MPOL_sing_20_p05",
+   "A": "s9_w0",
+   "B": "s9_wc",
+   "pick": "same",
+   "preferred": "same",
+   "verdict": "no difference",
+   "note": ""
+  },
+  {
+   "id": "p09",
+   "set": "walls",
+   "fn": "hb_VKOW_sing_20_p05",
+   "A": "s9_base",
+   "B": "wl_m",
+   "pick": "same",
+   "preferred": "same",
+   "verdict": "no difference",
+   "note": ""
+  },
+  {
+   "id": "p10",
+   "set": "walls",
+   "fn": "hb_JLEE_sing_11_p00",
+   "A": "wl_m",
+   "B": "s9_base",
+   "pick": "B",
+   "preferred": "s9_base",
+   "verdict": "old",
+   "note": ""
+  }
+ ],
+ "scored_by": "Opus 5.5, 2026-11-14 (tools/listening_read.py stops on the s9_w0 renders, which have no bench table)"
+}

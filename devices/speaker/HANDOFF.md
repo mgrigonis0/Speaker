@@ -466,4 +466,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     after a short stop, b after ng) and `SPEAKER_VTGT=1`; the closing rows from `body.json` alone must give `st4d_m_vt` /
     `st4d_w_vt` to the decimal; gate re-recorded once; baseline named; map 07 / 09 stamped. Then step 4's remaining
     items (the plan's list; `V2_ASP`'s two jobs first, `runs/st4`). Session 4's answers by revision 10's decision 6.
+26. **Listening session 4 (`s4w`) answered (user, 2026-11-14 00:15 UTC; scored by Opus): `research/listening/s4w.result.md`**
+    (answers `s4w.answers.json`, per pair `s4w.result.json`). **Clock: 0 of 4 prefer the old clock** (4 no difference):
+    revision 9's rule passes, the fix stands. **Walls: 1 new / 1 old / 4 no difference** (the "old" on the men's
+    nasal-rich phrase). Notes: the woman's consonants artifacty and cutting out; h ("head") and s ("doesn't") silent in
+    her phrases; "brushes" heard as "braces"; "dreamt" toward "bring". For the running model (Fable): fold into revision
+    10's decisions; session 5 (`s5h`) is still with the user.
 
