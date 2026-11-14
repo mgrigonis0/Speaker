@@ -196,17 +196,28 @@ def breath_frames(f0_frames, cps):
 # the phrase: as built the voice (or an open glottis' noise) sounds at -5 ... -12 dB re the vowels in the 100 ms BEFORE every
 # phrase's first label, where the singers are silent (-33 ... -46). The rise's shape and length (0.45 s) are unchanged; no new
 # number. Default 0 = as before.
-BREATH_ONSET = os.environ.get('SPEAKER_ONSET', '0') == '1'
+# a2 (runs/a2, 2026-11-14): SPEAKER_ONSET=2 places the rise by the ear instead (missed rule 1: our folds start well after
+# the pressure passes their threshold, by a delay that changes with the note and the pressure). In the ear's first pass the
+# body hears its own voice onset (the first voiced frame of the same pitch track the ear reads, in a run of >= RISE_RUN
+# frames) and moves the rise later by (t_voice - that onset); never earlier than the file's start (as built the rise starts
+# at 0), and only once (the second pass is the pitch's). Nothing fitted: t_voice is the first label (after a phrase-initial h,
+# which rides the rise: human_bench); RISE_RUN 3 frames (30 ms) hand-picked: a single voiced frame of the tracker in the
+# rise's breath noise is not a voice. Default 0 = as before.
+ONSET_MODE = os.environ.get('SPEAKER_ONSET', '0')
+BREATH_ONSET = ONSET_MODE == '1'
+RISE_EAR = ONSET_MODE == '2'
+RISE_RUN = 3
 
 
-def breath(f0_frames, cps, N, t_voice=None):
-    """lung pressure per sample (dyn / cm^2) for a target pitch per frame (Hz); off -> v2.lung(N, 5.7)"""
+def breath(f0_frames, cps, N, t_voice=None, start=None):
+    """lung pressure per sample (dyn / cm^2) for a target pitch per frame (Hz); off -> v2.lung(N, 5.7). start: the rise's
+    start (s), as the ear placed it (SPEAKER_ONSET=2); None = the rule in force"""
     import v2
     if BREATH_P <= 0:
-        return v2.lung(N, 5.7)
+        return v2.lung(N, 5.7, start=start or 0.0)
     P = breath_frames(f0_frames, cps)
     Ps = np.interp(np.arange(N) / v2.FS, np.arange(len(P)) / cps, P)
-    start = 0.0
+    start = 0.0 if start is None else float(start)
     if BREATH_ONSET and t_voice is not None:
         pt = float(P[min(len(P) - 1, int(t_voice * cps))])
         start = max(0.0, t_voice - 0.45 * (2 / np.pi) * np.arcsin(np.sqrt(min(1.0, P_ONSET_THR / pt))))
@@ -257,17 +268,36 @@ EAR_CLIP = (0.8, 1.25)
 EAR_SMOOTH = 0.05          # s
 
 
-def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None):
+def voice_onset(fo, cps):
+    """the first voiced frame (s) of a pitch track per frame that starts a run of >= RISE_RUN voiced frames; None if none"""
+    v = np.asarray(fo) > 0
+    for i in range(len(v) - RISE_RUN + 1):
+        if v[i:i + RISE_RUN].all(): return i / cps
+    return None
+
+
+def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
     """the ear's correction: go(cmd) -> (sound at 44.1 kHz, ...); target pitch per frame (Hz); mask: frames the ear
-    listens to (where the target means a note). out: go(cmd) if already rendered. -> (go's output, command) after n passes."""
+    listens to (where the target means a note). out: go(cmd) if already rendered. rise: (t_voice, set_start) -- with
+    SPEAKER_ONSET=2 the first pass hears the voice onset and calls set_start(shift) so that go's breath rises later by
+    t_voice - onset (>= 0; a2). -> (go's output, command) after n passes; the shift is in ear.last_rise."""
     import parselmouth
     n = EAR_N if n is None else int(n)
     cmd = np.asarray(cmd, float).copy(); target = np.asarray(target, float); nf = len(cmd); fr = np.arange(nf)
     out = go(cmd) if out is None else out
     k = max(1, int(round(EAR_SMOOTH * cps)))
-    for _ in range(n):
+    ear.last_rise = None
+    for j in range(n):
         p = parselmouth.Sound(np.asarray(out[0], float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=f0_hi)
         fo = np.interp(fr / cps, p.xs(), p.selected_array['frequency'])
+        if j == 0 and RISE_EAR and rise is not None:
+            # read on the tracker's own frames (centre times), not the control-rate interpolation
+            t_on = voice_onset(p.selected_array['frequency'], 1.0 / (p.xs()[1] - p.xs()[0]))
+            if t_on is not None:
+                t_on += p.xs()[0]
+                shift = max(0.0, rise[0] - t_on)
+                ear.last_rise = dict(t_voice=float(rise[0]), heard=float(t_on), shift=float(shift))
+                rise[1](shift)
         r = np.where((fo > 0) & np.asarray(mask, bool), target / np.maximum(fo, 1), np.nan)
         ok = ~np.isnan(r)
         if ok.sum() <= 5: break

@@ -1,0 +1,23 @@
+s9_base -> a2_on   675 phones in 64 phrases (common)
+                   n  ours A ours B change    gap A  gap B   heard right A -> B
+ALL              675    10.4   10.3  -0.03     +2.3   +2.3   
+fit songs        337    10.4   10.5  +0.12     +2.6   +2.8   
+test songs       338    10.2   10.2  -0.03     +2.1   +2.0   
+vowel            283     9.3    9.3  -0.01     +1.1   +1.1   
+stop              85    12.3   12.5  +0.22     +5.0   +5.2   
+fricative        112    13.0   13.1  +0.14     +6.2   +6.4   
+nasal            108    10.0   10.0  -0.05     +2.0   +1.9   
+liquid/glide      87    11.3   11.0  -0.27     +2.8   +2.5   
+-- sounds that moved by 0.3 dB or more (n >= 3): 4 better, 4 worse
+v                  8     9.9    9.4  -0.42     +3.8   +3.3   
+g                  3    12.8   12.5  -0.36     +3.5   +3.1   
+eh                40     8.3    8.0  -0.35     -0.0   -0.4   
+t                 24    14.5   14.2  -0.32     +7.5   +7.2   
+iy                37    12.9   13.2  +0.33     +4.5   +4.8   
+ih                27    10.0   10.4  +0.42     +1.6   +2.0   
+aw                 3     8.7    9.6  +0.86     +1.1   +2.0   
+b                  8    11.3   13.1  +1.74     +4.7   +6.4   
+setting HB_RELTOK: (default) -> 1
+setting SPEAKER_ONSET: (default) -> 2
+setting V2_EXP: (default) -> 12
+setting V2_EXPSEAL: (default) -> 2

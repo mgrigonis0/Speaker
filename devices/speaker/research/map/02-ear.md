@@ -25,6 +25,9 @@ Synced through: R27 (2026-11-08) — no run changed the reflexes; checked R1-R27
   on short notes** (row 13.6 c in the gate's lyric check); after R7 the 3rd note of "She sells sweet…" ("sweet") is **127 cents
   off** (i0: 59) — the /s/ + /w/ cluster before it (−43 c in Stage B) on a 0.35 s note leaves the reflexes (130 ms delay,
   consonant-free windows only) little room. Not touched by any run since; listed as a scorecard / iteration item.
+- 2026-11-14 a2 (`runs/a2`): the ear's first pass also hears the voice onset (`SPEAKER_ONSET=2`, off) and moves the breath's
+  rise once by the difference. Vowel-initial phrases land (onset −66 → −6 ms re the label, the 100 ms before it −5 → −60
+  dB); the rest do not, because the voice does not move one for one with the rise (glides −26 ms, after an h +46 ms).
 
 ## Couplings
 - Reads the whole sound (all nodes). Drives 03 (breath) and 04 (CT).

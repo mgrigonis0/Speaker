@@ -58,6 +58,12 @@ Synced through: R27 (2026-11-08) — checked R1-R27: the model is unchanged; the
   so that the pressure meets the folds' onset threshold at the first label (`SPEAKER_ONSET=1`, the rule typed text uses)
   silences the lead but starts the voice late (first phone +2.2 dB): the body's delay from pressure to voice is missing
   from the rule. Off; next: the ear's first pass places the rise.
+- 2026-11-14 a2 (`runs/a2`): **the rise placed by the ear's first pass** (`SPEAKER_ONSET=2`, off; missed 2 of 7 parts).
+  Vowel- and nasal-initial phrases start where the singers' do (before the label −60 / −41 dB, first 40 ms −3 against −8,
+  first phone −0.11 dB paired), but the delay from pressure to voice changes with the pressure the rise is moved to: the
+  voice moves +14 ms (vowels) … −16 ms (nasals) off the rise's move, glides still start 26 ms early (−23 dB before the
+  label), the voice after a phrase-initial h 46 ms late while the h stays 18 dB loud (its own flow, not the rise's place);
+  phrase-initial p / k lose pressure at the burst (+1.2 … +2.2 dB). To Fable.
 
 ## Couplings
 - Drives 04 (Psub), 09 (pressure behind closures), 11 (jet speed cap = lung Bernoulli speed).

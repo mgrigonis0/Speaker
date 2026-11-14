@@ -153,13 +153,16 @@ def render(name, idx, tag='r41'):
     # 3b-1: the breath follows the man's notes (score.breath) when SPEAKER_BREATH_P is set; else the constant HB_P0
     # a1: the breath's rise placed on the first sound that needs the voice (SPEAKER_ONSET=1; a phrase-initial h is the rise itself)
     tv = LEAD + ((seg[1][0] - seg[0][0]) if seg[0][2] == 'hh' and len(seg) > 1 else 0.0)
-    Pl = SC.breath(f0, cps, N, t_voice=tv) if SC.BREATH_P > 0 else v2.lung(N, P0)
+    # a2: SPEAKER_ONSET=2 lets the ear's first pass move the rise (score.ear's rise=); the breath is rebuilt with that start
+    Pl = dict(p=SC.breath(f0, cps, N, t_voice=tv) if SC.BREATH_P > 0 else v2.lung(N, P0))
+    def set_start(sh):
+        Pl['p'] = SC.breath(f0, cps, N, start=sh) if SC.BREATH_P > 0 else v2.lung(N, P0, start=sh)
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f,
-                            Pl, teeth=art['teeth'], holds=hv)
+                            Pl['p'], teeth=art['teeth'], holds=hv)
     f0c = SC.pitch_command(f0, areas, art['lens'], cps)       # 3b-2: through the body's map when SPEAKER_PITCHMAP=1
     fn = 'hb_%s_p%02d_%s' % (name, idx, tag)
     try:
-        y, ug, ag = _render(go, f0c, f0, nf, i0, n, cps, name)
+        y, ug, ag = _render(go, f0c, f0, nf, i0, n, cps, name, rise=(tv, set_start))
         nonfinite = None
     except v2.NonFinite as e:
         # plan revision 7 (d): a non-finite render is a loud failure. The phrase is written as silence so the bench's
@@ -173,12 +176,12 @@ def render(name, idx, tag='r41'):
     a = int(max(0.0, t0 - LEAD) * sr); b = int((t1 + 0.25) * sr)
     v2.save(np.concatenate([np.zeros(int(max(0.0, LEAD - t0) * sr)), x[a:b]]), 'hb_%s_p%02d_man' % (name, idx))
     json.dump(dict(name=name, idx=idx, t0=t0, t1=t1, off=LEAD - t0, seg=seg, rel=({str(k): v for k, v in rel.items()} if rel else None), f0_man=[float(v) for v in f_man],
-                   opening=art.get('opening', []), health=health),
+                   opening=art.get('opening', []), health=health, rise=getattr(SC.ear, 'last_rise', None)),
               open(os.path.join(REN, fn + '.json'), 'w'))
     return fn
 
 
-def _render(go, f0c, f0, nf, i0, n, cps, name):
+def _render(go, f0c, f0, nf, i0, n, cps, name, rise=None):
     import score as SC
     y, ug, ag = go(f0c)
     # v2 has no pitch reflex yet: its command -> pitch map is calibrated at one note (V2_F0Q1). A singer corrects by ear; here
@@ -190,7 +193,7 @@ def _render(go, f0c, f0, nf, i0, n, cps, name):
         # (default 1 = as before). The ear listens where the man sings (his track's frames).
         npass = SC.EAR_N if SC.EAR_N > 0 else int(os.environ.get('HB_PITCHFIX_N', '1'))
         fr = np.arange(nf)
-        (y, ug, ag), _ = SC.ear(go, f0c, f0, (fr >= i0) & (fr < i0 + n), cps, f0_hi(name), n=npass, out=(y, ug, ag))
+        (y, ug, ag), _ = SC.ear(go, f0c, f0, (fr >= i0) & (fr < i0 + n), cps, f0_hi(name), n=npass, out=(y, ug, ag), rise=rise)
     # b3 (2026-11-12) / revision 7: each render records its state: first non-finite time (s, None if finite; v2 now
     # raises) and the crest (peak / rms: a finite blow-up squashes the phrase under the pitch tracker's threshold)
     return y, ug, ag

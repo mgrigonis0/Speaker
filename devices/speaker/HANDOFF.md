@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-14 16:00, **listening session 5 read (Fable, `research/listening/s5h.result.md`, `runs/s5`): the voiced hold (`V2_EXPSEAL=2`, `V2_EXP=12`) is kept for step 4's close; the faster closure (`SPEAKER_VTGT=1`) is NOT — the user hears cuts and clicks, and in her body sudden cuts go 38 → 50 (her singers 3). Next (Opus): batch a2 (each phrase starts ~100 ms early), then step 4's close without the closing path** (branch `stage-b`)._
+_Last updated: 2026-11-14 16:30, **batch a2 (the breath's rise placed by the ear, `runs/a2`) missed 2 of 7 parts: glides still start 26 ms early, the phrase-initial h stays 18 dB loud. By the user's rule no second design and step 4's close not started: back to Fable** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -89,8 +89,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 - **The stop-edge sum rewards any sound in a voiced stop's first 15 ms** (the step's ringing): for b d g read
   `s10_probe.py voiced` (share and level by thirds), not the sum.
 - b's holds are dead after ng and between uw and iy at any expansion (`runs/s10` § 3); our walls have no cheeks.
-- **Every bench phrase starts ~100 ms early** (the breath is up before the first label; `runs/a1` § 1, § 4): in the body
-  until batch a2. It is on both sides of every listening pair so far.
+- **Every bench phrase starts ~100 ms early** (the breath is up before the first label; `runs/a1` § 1, § 4): in the body.
+  Batch a2 (the ear places the rise) missed 2 of 7 parts (`runs/a2`): with Fable. It is on both sides of every listening pair so far.
 - Release-anchored measures (`asp_bynote.py`, P1's table) place their window on the singer's release: read p t k with
   `a1_probe.py align` (each voice on its own release) until `HB_RELTOK` is default.
 - A difference of two class medians on the scoreboard can move 0.1 dB with no token moving (`runs/s8` § 2): read
@@ -518,4 +518,22 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     a2's rule if it holds; closing rows for both bodies from `body.json` alone, gate re-recorded once, baseline named.
     Expect the stops' class distance to be ~+0.2 dB worse than `s9_base` from the hold alone (`runs/s10` § 3): declared,
     accepted with the ear. (3) Then **stop: switch to Fable** for the cuts (S2) before step 5.
+31. **Batch a2 — the breath's rise placed by the ear (Opus, 2026-11-14 15:55-16:30; `runs/a2/note.md`): MISSED (2 of 7
+    parts) → stop, to Fable** (the user's rule for this session: a2 missing its prediction stops the work, no second
+    design; step 4's close was **not** started). Rows `runs/a2_0` / `runs/a2_on` (men's 64, the hold + `HB_RELTOK=1`,
+    `HB_EAR=0`). Nothing default changed; gate green; no re-record.
+    - **Code (off):** `SPEAKER_ONSET=2` — in `score.ear`'s first pass the body hears its voice onset (first voiced frame of
+      a ≥ 30 ms run, the ear's own Praat track) and moves the rise once by `t_voice − onset` (≥ 0); `score.breath(start=)`,
+      `ear(rise=)`, `voice_onset`; each render's JSON has `rise`. Shifts 46-185 ms.
+    - **Holds:** vowel-initial phrases (before the label −5 → −60 dB, singers −40; first 40 ms 0 → −3, singers −8; onset
+      −66 → −6 ms), nasals (−41), h-initial before the label (−54); first phone −0.106 ± 0.089 dB paired; vowels
+      −0.022 ± 0.015; failing 2.4 → 2.2 %; 0 non-finite.
+    - **Missed:** glides / liquids before the label −23 dB (≤ −30; their voice still 26 ms early); the phrase-initial h
+      −4.3 → −7.4 dB (singers −26; the voice after it now 46 ms late).
+    - **Why:** the voice does not move one for one with the rise (the delay from pressure to voice depends on the pressure
+      at the new place: +14 ms vowels, −11 glides, −16 nasals, +22 after h); the h's level is its own flow, not the
+      rise's place; phrase-initial p / k lose burst pressure (+1.2 … +2.2 dB), since what matters there is the release.
+    **For Fable:** whether the rise is placed by the ear at all (a repeated move; per first sound: the voice, the burst's
+    pressure, the h from step 8), or the part that holds alone. **Then (the running model):** step 4's close as item 30
+    (2) without `SPEAKER_VTGT`; the re-adduction grid 55 / 60 / 65 ms was not run.
 
