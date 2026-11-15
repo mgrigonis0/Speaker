@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-14 20:40, **step 4 closed (Opus 5.5): a3 done, `body.json` has the hold, the singer's releases, re-adduction 55 ms and the ear's rise; baseline `s4c_m`; listening session 6 (`s6c`) with the user; cuts probe c1 read → STOP POINT S2: switch to Fable for the cuts before step 5** (branch `stage-b`)._
+_Last updated: 2026-11-15 15:15, **fast mode (user, 2026-11-14): one step at a time, the user's ear decides, no stop points except a Fable consult before a physics design. Steps 2 (w, l, velars) and 3 (fricative levels) in `body.json`; next: Fable designs the fricative source (front-cavity shaping), then Opus builds it** (branch `stage-b`)._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -579,3 +579,26 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       closure. **Our folds stop as the glottis opens** (people's fade): the same fold fault as a1 / a3.
     **For Fable (S2):** the cuts — wait for step 8's folds, or a skill-side interim (the glottis opening later / slower
     before a voiceless consonant) — and whether step 5 starts before either; session 6's answers when they come.
+34. **Fast mode (the user, 2026-11-14 22:00-22:10; Opus 5.5).** The user heard no progress from steps 3b-4 ("pretty
+    unintelligible") and changed the method: **one step at a time; the running model makes the change, runs the bench
+    once only to catch breakage (non-finite, the gate, an untouched sound worse by ~1 dB), sends the poem + one test line
+    before / after; the user says better / same / worse; better or same → `body.json` + commit, then wait for the user's
+    go.** No stop points, no listening pages, no prediction ceremony; a short note per step (`runs/st<N>/note.md`). A
+    short Fable consult before a physics design (the fricative source, the joins, the folds). Sequence agreed: 1 timing,
+    2 glides / liquids, 3 fricatives, 4 nasals, 5 joins (Fable first), 6 folds (Fable first). Render script for the
+    user's songs: typed text through `lyrics.parse` → `score.build` → `score.pitch_command` → `score.ear` (2 passes),
+    one gain for the whole song (an original 4-line poem + a test line; no singer material).
+    - **Step 1, timing: nothing to change.** Measured properly (span from half-closed to half-open against the 48
+      recordings' label medians) our consonants are near the singers' (l 104 vs 100 / 135, w 137 vs 118, n 109 vs
+      77 / 101); `typed`'s "glides get a third" compared holds with labels. Only s is squeezed on short notes (96 vs 160).
+    - **Step 2 (`runs/st2`), in `body.json`:** `SPEAKER_WLIP=0.25`, `SPEAKER_VELAR2=1` (R43's calibrations),
+      `SPEAKER_LAREA=0.25` (new, g_cons: l's open area). Bench w 22.6 → 11.9 dB, l −2.3, ng −3.2. User: "better, not by a
+      lot, but definitely improves intelligibility".
+    - **Step 3 (`runs/st3`), in `body.json`:** `V2_JET=0.6`, `V2_JAQ=0.8`, `V2_JLAB=40` (new: a free jet leaving at the
+      lip edge, blended by the lip opening's narrowness; f had no working source); `V2_NOISE_HI` switch (default 10 kHz).
+      Bench fricatives −2.4 dB (f −8.3, s −2.9). User: "a bit better", "a bit clicky", "the S's quiet down the vowel
+      hum". **Found: our fricative spectra rise with frequency** (s +23 dB over the men above 12 kHz and 9 dB short at
+      4-8; sh +26-38 over above 8 kHz; f 10-17 over above 4 kHz): the noise is injected at the teeth edge and radiated;
+      the front cavity does not shape it. Gate re-recorded; green.
+    **Next:** Fable designs the fricative source (where it sits relative to the constriction exit, the obstacle and the
+    front cavity; its spectrum; how levels are then set; the test), then Opus builds it; then step 4 (nasals).
