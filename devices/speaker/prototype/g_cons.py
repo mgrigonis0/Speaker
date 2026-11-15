@@ -24,6 +24,10 @@ ORAL, LIPS = GTR.ORAL, GTR.LIPS
 gap_oral = lambda a: (a / ORAL[0]) ** (1 / ORAL[1])
 h_lips = lambda a: (a / LIPS[0]) ** (1 / LIPS[1])
 S_DENT, S_ALV, S_POST, S_VEL = 0.1, 0.6, 1.6, (4.0, 6.5)
+# step 2 (fast mode, 2026-11-14): l's open area. A person's l shuts the tip at the ridge and lets the air past the tongue's
+# sides; our 1-D tube carries it as one equivalent area. 0.1 cm^2 (Story 2005's lateral) left it closed-sounding (map 01:
+# VTL's l is 0.25 open); SPEAKER_LAREA scans it on the atlas. Default 0.1 = as before.
+L_AREA = float(os.environ.get('SPEAKER_LAREA', '0.1'))
 CONTACT = -0.1
 PLACE = {   # consonant -> (place, gap cm or 'lips' h)
     'b': ('lips', 0.0), 'p': ('lips', 0.0), 'm': ('lips', 0.0),
@@ -31,7 +35,7 @@ PLACE = {   # consonant -> (place, gap cm or 'lips' h)
     'th': ('dental', gap_oral(0.05)), 'dh': ('dental', gap_oral(0.05)),
     't': ('alveolar', CONTACT), 'd': ('alveolar', CONTACT), 'n': ('alveolar', CONTACT),
     's': ('alveolar', gap_oral(0.05)), 'z': ('alveolar', gap_oral(0.05)),
-    'l': ('alveolar', gap_oral(0.1)),
+    'l': ('alveolar', gap_oral(L_AREA)),
     'sh': ('postalveolar', gap_oral(0.05)), 'zh': ('postalveolar', gap_oral(0.05)),
     'k': ('velar', CONTACT), 'g': ('velar', CONTACT), 'ng': ('velar', CONTACT),
 }

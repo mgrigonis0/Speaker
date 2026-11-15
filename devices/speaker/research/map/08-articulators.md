@@ -71,6 +71,8 @@ Synced through: R43 (2026-11-10) — "Our model" and "Open questions" checked ag
   root never moves back, airway behind the branch ≥ 0.15 cm² (first pass pinched it to 0.02-0.06). /w/ lips 0.07 → 0.25 cm²
   (`SPEAKER_WLIP`, calibrated on the atlas). Atlas: w 19.5 → 7.5 dB (passes), a-ng-a 15.5 → 8.8; lines (held out): w gap +13.2 → +2.9,
   ng +5.1 → +2.9. Off until heard.
+- 2026-11-15 st2 (`runs/st2`, fast-mode step 2): **w lips 0.25 cm², the velar fix (R43) and l open 0.25 cm² go into
+  `body.json`**: bench w 22.6 → 11.9 dB, l −2.3, ng −3.2, liquids / glides −1.6; the user hears better intelligibility.
 
 ## Couplings
 - Driven by 01; makes the areas for 06 / 09 / 11; length changes with 05 (larynx) and lip protrusion.

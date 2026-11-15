@@ -71,5 +71,23 @@
   "kind": "plan",
   "since": "a3 (step 4 closed, revision 11)",
   "why": "the breath's rise at a phrase's start placed by the singer's ear: in each of its two passes the rise moves by t_voice - the voice onset heard (total >= 0), for phrases that start with a vowel, nasal or voiced fricative (score.RISE_FIRST). Before the label -5 -> -60 dB (singers -40), onset -66 -> +4 ms (runs/a3). Others as built (the rise from 0): glides / liquids and the sound after an h do not follow the rise; p t k shut early got worse; b d g sit on a cliff. Bench only (typed text passes no rise)"
+ },
+ "SPEAKER_WLIP": {
+  "value": "0.25",
+  "kind": "calibration",
+  "since": "step 2, fast mode (2026-11-15; R43 calibration)",
+  "why": "cm^2, w's lip opening: R43's atlas calibration (smallest area within 0.5 dB of the plateau; 0.07 gave a silent w, -42 dB re vowel, men -21). Bench (runs/st2_m): w 22.6 -> 11.9 dB. The user: better, improves intelligibility"
+ },
+ "SPEAKER_VELAR2": {
+  "value": "1",
+  "kind": "plan",
+  "since": "step 2, fast mode (2026-11-15; R43)",
+  "why": "velar contact moved between 3.5 cm behind the incisor and the velum's junction (ICPhS 1995 p13.3): ng voiced again (a-ng-a -45 -> -24 dB, men -22); bench ng -3.2 dB"
+ },
+ "SPEAKER_LAREA": {
+  "value": "0.25",
+  "kind": "calibration",
+  "since": "step 2, fast mode (2026-11-15)",
+  "why": "cm^2, l's equivalent open area (the air past the tongue's sides): atlas 0.10 / 0.18 / 0.25 / 0.35 -> 9.4 / 7.8 / 7.6 / 7.5 dB (men p90 10.1), level a-l-a -29 / -24 / -22 / -21 (men -21); 0.25 = VTL's l opening, on the plateau. Bench l -2.3 dB"
  }
 }
