@@ -89,5 +89,23 @@
   "kind": "calibration",
   "since": "step 2, fast mode (2026-11-15)",
   "why": "cm^2, l's equivalent open area (the air past the tongue's sides): atlas 0.10 / 0.18 / 0.25 / 0.35 -> 9.4 / 7.8 / 7.6 / 7.5 dB (men p90 10.1), level a-l-a -29 / -24 / -22 / -21 (men -21); 0.25 = VTL's l opening, on the plateau. Bench l -2.3 dB"
+ },
+ "V2_JET": {
+  "value": "0.6",
+  "kind": "calibration",
+  "since": "step 3, fast mode (2026-11-15)",
+  "why": "the jet-at-the-teeth noise gain (s sh), re-fitted on the atlas (old engine's 0.19 left s 16 dB short): s 11.6 -> 7.9 dB (men p90 8.8), level -39/-30/-36 vs -34; sh 11.3 -> 8.9 but ~6 dB loud. DEBT: the level is fitted in 0.1-8 kHz while the spectrum is wrong: s 9 dB short at 4-8 kHz and +6 / +23 dB over at 8-12 / 12-20; sh +26-38 over above 8 kHz (the front cavity does not shape the noise)"
+ },
+ "V2_JAQ": {
+  "value": "0.8",
+  "kind": "calibration",
+  "since": "step 3, fast mode (2026-11-15)",
+  "why": "the free-jet noise gain (th; x V2_JLAB at the lip edge), re-fitted on the atlas: th level -39/-30/-41 vs men -41"
+ },
+ "V2_JLAB": {
+  "value": "40",
+  "kind": "calibration",
+  "since": "step 3, fast mode (2026-11-15)",
+  "why": "extra gain for a jet leaving at the lip edge (f v), blended by how narrow the lip opening is: f from silent to -41/-40/-40 dB (men -41), atlas 15.2 -> 7.2 (p90 9.1). DEBT: f 10-17 dB too bright above 4 kHz"
  }
 }

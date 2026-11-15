@@ -88,6 +88,9 @@ Synced through: R42 (2026-11-09) — "Our model" corrected against `singer.JET_F
   h; people ~1000 through ~0.3 in both): our folds only start when nearly shut, so the glottis cannot stay open through the
   aspiration without a late voice (re-adduction 50 / 80 / 110 ms: voice onset 37 / 62 / 83 ms, the singers 53). `V2_ASP`
   stays 9. The singers' h between vowels is voiced (0.79 of the label); ours never.
+- 2026-11-15 st3 (`runs/st3`, fast-mode step 3): **the jet gains re-fitted (`V2_JET` 0.6, `V2_JAQ` 0.8) and f given a
+  source at the lip edge (`V2_JLAB` 40)**: s, f inside the men's atlas spread; but **our fricative spectra rise with frequency** (s +23 dB
+  over the men above 12 kHz, sh +26-38 above 8 kHz, no front-cavity peak): the front cavity does not shape the noise.
 
 ## Couplings
 - Reads 06 / 09 (flow, opening area, pressure drop), 08 (teeth position, place), 04 (glottal jet for aspiration).

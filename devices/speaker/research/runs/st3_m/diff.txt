@@ -1,0 +1,34 @@
+s4c_m -> st3_m   675 phones in 64 phrases (common)
+                   n  ours A ours B change    gap A  gap B   heard right A -> B
+ALL              675    10.3    9.7  -0.59     +2.3   +1.7   
+fit songs        337    10.4   10.1  -0.34     +2.6   +2.3   
+test songs       338    10.2    9.3  -0.84     +2.0   +1.2   
+vowel            283     9.2    9.1  -0.14     +1.0   +0.9   
+stop              85    12.5   12.3  -0.20     +5.2   +5.0   
+fricative        112    13.1   10.7  -2.43     +6.4   +4.0   
+nasal            108     9.8    9.7  -0.13     +1.8   +1.7   
+liquid/glide      87    11.2    9.6  -1.60     +2.7   +1.1   
+-- sounds that moved by 0.3 dB or more (n >= 3): 13 better, 4 worse
+w                 23    22.6   12.0 -10.65    +13.7   +3.1   
+f                 13    16.9    8.7  -8.25    +11.9   +3.7   
+ng                 9    18.4   15.2  -3.19     +9.9   +6.8   
+s                 47    13.0   10.1  -2.92     +5.2   +2.3   
+l                 29    11.0    8.6  -2.48     +2.5   +0.1   
+t                 24    14.1   12.9  -1.26     +7.1   +5.8   
+d                 22    11.2   10.2  -0.98     +2.6   +1.6   
+iy                37    13.2   12.4  -0.82     +4.8   +4.0   
+b                  8    13.1   12.4  -0.66     +6.4   +5.8   
+hh                13    14.1   13.6  -0.55     +7.9   +7.3   
+ih                27    10.7   10.2  -0.43     +2.2   +1.8   
+ah                55     9.9    9.5  -0.40     +1.6   +1.2   
+z                  4    14.8   14.5  -0.36    +10.1   +9.7   
+v                  8     9.4    9.8  +0.38     +3.3   +3.7   
+uh                 5     9.7   10.1  +0.41     +1.6   +2.0   
+k                 14    11.3   12.1  +0.78     +3.0   +3.8   
+aw                 3     8.7   10.2  +1.46     +1.1   +2.6   
+setting SPEAKER_LAREA: (default) -> 0.25
+setting SPEAKER_VELAR2: (default) -> 1
+setting SPEAKER_WLIP: (default) -> 0.25
+setting V2_JAQ: (default) -> 0.8
+setting V2_JET: (default) -> 0.6
+setting V2_JLAB: (default) -> 40

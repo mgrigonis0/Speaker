@@ -44,7 +44,11 @@ FLOOR = float(os.environ.get('V2_FLOOR', '1e-4'))
 BLL = float(os.environ.get('V2_BL', '1.25'))       # R37: boundary-layer loss factor (Stage A BL_LOSS, Hanna 2016); 0 = off
 WRAD = os.environ.get('V2_WRAD', '1') == '1'       # R37: tract + nose walls radiate (Birkholz & Zhang 2025)
 JETG = float(os.environ.get('V2_JET', '0.19'))     # jet noise gain (old engine's men's s / f calibration; not re-fitted in v2)
-JAQ = float(os.environ.get('V2_JAQ', '0.10'))      # R38 free-jet (quadrupole) gain: old engine's men's /f/ calibration
+JAQ = float(os.environ.get('V2_JAQ', '0.10'))
+NOISE_HI = float(os.environ.get('V2_NOISE_HI', '10000'))
+# step 3 (fast mode, 2026-11-15): the free-jet gain for a jet leaving at the lip edge (f v; exit < 0.5 cm behind the lip
+# opening), x JAQ. In our tube f's jet sat 18 dB under the men's f at the JAQ that sets th right. Default 1 = as before.
+JLAB = float(os.environ.get('V2_JLAB', '1.0'))      # R38 free-jet (quadrupole) gain: old engine's men's /f/ calibration
 EXPV = float(os.environ.get('V2_EXP', '8.0'))       # R39 active pharyngeal expansion in voiced obstruent holds, ml (Rothenberg 1968; 0 = off)
 EXPT = 0.08                                          # its time constant, s (Rothenberg 1968: ~70-90 ms)
 # plan revision 9, st4-b (runs/st4b): V2_EXPSEAL=1 starts each hold's expansion at the plan's own seal (the narrowest oral
@@ -262,7 +266,7 @@ def blcorr(hs, j, u, k, Rv, L, fb):
 
 
 @nb.njit(cache=True, fastmath=False)
-def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, vexp, cexp,
+def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
         LG, fsz, rrk, asplp, branch):
     nc = len(cA); ne = len(E)
@@ -317,7 +321,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         # The free-jet term acts on the first edge downstream of the constriction; when the constriction is the last
         # cells (lips, lip-teeth: f v, closing b p m) that edge is the lip radiation edge. Before stage 1 such a jet
         # had no edge to act on, so f and v had no noise source at all, and its speed was read from a trachea edge.
-        sq = 0.0; sd = 0.0; eq = -1
+        sq = 0.0; sd = 0.0; eq = -1; sql = 0.0
         ucon = u[kmin] if kmin <= ncell - 2 else u[klip]          # flow leaving the constriction cell
         if amin < 0.5 and ucon > 0:
             v_ = min(vj, np.sqrt(2 * max(pls[n], 0.0) / RHO))     # no jet faster than the lungs' Bernoulli speed (map 03)
@@ -331,6 +335,15 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             sq = (1.0 - w) * jaq * (v_ / C) ** 2 * base
             sd = w * jad * (v_ / C) * base
             eq = kmin + 1 if kmin + 1 <= ncell - 2 else -2        # -2: the lip radiation edge
+            # step 3 (fast mode): a jet leaving at the lip edge (f v) has its own gain, x JAQ. Its share rl rises smoothly
+            # from 0 (the lip opening 1.5 x the narrowest cell or wider) to 1 (the lip opening is the narrowest), and the
+            # free-jet source is split between the edge after the constriction and the lip edge by that share (a switch
+            # between the two clicked). The lip-edge part is sql.
+            if jlab != 1.0:
+                rl = (1.5 * amin - A[ncell - 1]) / (0.45 * amin)
+                rl = 0.0 if rl < 0.0 else (1.0 if rl > 1.0 else rl)
+                sql = rl * (1.0 - w) * jaq * jlab * (v_ / C) ** 2 * base
+                sq *= (1.0 - rl)
         uasp = 0.0
         # ---- edges ----
         for j in range(ne):
@@ -399,7 +412,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 rk = 0.5 * RHO * abs(uo) / (Ar * Ar) if kin else 0.0
                 g = DT * RR / LR                  # inductor branch solved implicitly with the flow (stiff when the lips shut)
                 Re_ = RR / (1 + g)
-                ps = sq if (eq == -2 and j == klip) else 0.0
+                ps = (sq if (eq == -2 and j == klip) else 0.0) + (sql if j == klip else 0.0)
                 u[j] = (uo + DT / Lj * (p[a] + ps + Re_ * urad[j])) / (1 + DT * (Re_ + rk) / Lj)
                 urad[j] = (urad[j] + g * u[j]) / (1 + g)
             elif k == 4:   # glottis
@@ -518,7 +531,10 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     ad = np.interp(t, tf, addu); a0s = (A_ADD + (1 - ad) / (1 - H_ADD) * (A_ABD - A_ADD)) * FOLD_L
     qs = np.interp(t, tf, f0_frames) / F0_Q1
     rng = np.random.default_rng(23)
-    sos = butter(2, [200, 10000], 'band', fs=FS, output='sos')
+    # step 3 (fast mode, 2026-11-15): the jet noise's upper band edge. At 10 kHz (as built) our s and f put ~80 % of their
+    # energy above 12 kHz (radiation adds +6 dB / oct over the skirt); measured obstacle / jet sources fall above a few kHz
+    # (Shadle 1985; Stevens 1998 ch. 3). V2_NOISE_HI scans it; default 10000 = as before.
+    sos = butter(2, [200, NOISE_HI], 'band', fs=FS, output='sos')
     noise = sosfilt(sos, rng.standard_normal(N)); noise /= noise.std()
     # LeTalker's level: uniform noise of +-2e-6 at 44.1 kHz (same spectral density at FS), then the 300-3000 Hz band-pass
     anoise = sosfilt(butter(2, [300, 3000], 'band', fs=FS, output='sos'), rng.uniform(-2e-6, 2e-6, N) * np.sqrt(FS / 44100.0)) * ASPG
@@ -547,7 +563,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
             al = 1 - np.exp(-1 / (EXPT * FS)); ve = lfilter([al], [1, -(1 - al)], tgt)
         x_ = (np.arange(ncell) + 0.5) * float(np.mean(lens)) / ncell
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
-    o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, ve, cexp,
+    o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
                     key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH)
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
