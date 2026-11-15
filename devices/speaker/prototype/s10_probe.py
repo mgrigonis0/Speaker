@@ -46,7 +46,7 @@ def response(areas, L, sealed=False, walls=True, dur=0.5):
     z = np.zeros(N); vex = np.zeros(N); vex[8:12] = -1e-3 * np.arange(1, 5) / 4.0; vex[12:] = -1e-3
     cex = np.zeros(n); cex[0] = 1.0
     o, ug, ag = v2.run(N, v2.FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, np.full(N, -1.0), np.ones(N), z, z, z, np.full(2, 1.9),
-                       0.0, 0.0, vex, cex, cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'],
+                       0.0, 0.0, 1.0, vex, cex, cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'],
                        key['nos'], False, v2.KIN, v2.FLOOR, v2.SLIT, kbl, wm, v2.BLL, bool(sealed), v2.LG * v2.FOLD_L,
                        v2.FOLD_L, 1.0, v2.ASPLP, v2.BRANCH)
     return o
