@@ -88,3 +88,14 @@ Waits for the user.
     must reproduce his replica's noise spectrum: the check of the probe and the source together.
   - Then the plan's s / sh / f front (incisor gap, space behind the incisors, lip opening, sh's rounding and
     sublingual space) from his geometry, scaled to our anatomy.
+- **From the Dresden paper** (PMC7406497, read 2026-11-17 with the user's permission):
+  - s1 = the man (39, 1.85 m, a phonetician); s2 = the woman (32, a trained singer).
+  - Teeth: plaster casts from dental impressions, laser-scanned and placed into the MRI by affine transforms.
+  - The noise: a fan and tank feeding a 3D-printed subglottal horn, 500-3000 mW, recorded 30 cm in front and 30 cm to
+    the side, at 48 kHz.
+  - Hard PLA walls.
+  - The authors' caveat: the replicas' f is the weakest case, "overly smoothed vocal tract geometries" at the
+    constriction distorted its noise; the area of the critical constriction is "very important" for a realistic
+    noise spectrum. Fricatives pooled: identified 64.4 % (man's replica) vs 82.6 % (his own); woman 35.6 vs 65.8 %.
+  - **So: use the man's s and sh** (replica = target). For f use his own recording (`-reference-sound.wav`), not the
+    replica.
