@@ -66,6 +66,32 @@ vowel pitch), the plan and the sound unchanged unless meant, the records in step
   Step 1 (yardsticks, no body change) started 2026-11-11: `runs/y1/note.md`; 1a missed its prediction → S2 → plan revision 1 (yardsticks as a gap table, validated by known damage).
   Steps 1-2 done 2026-11-11 04:20 (`runs/y1`, `w1`, `typed`, `p1`-`p3`): stop point S1, the fold decision (Fable).
 - State: `../HANDOFF.md`. Body: `BODY-MAP.md`, `map/`. Data: `DATA.md`. Runs R1-R43: `RUNS.md` (history).
+- **Fast mode (user, 2026-11-14; HANDOFF item 34)** replaced the stop points of `plan-2026-11-11.md`: one step at a
+  time; the user's ear on a before / after decides; the bench only catches breakage.
+
+### Revision 12 (2026-11-17, user "go"): clean engine first
+**Why.**
+- **CHIMERA beside v2 (`runs/cx1`):** our consonants are articulated better but come out dirty. We click at 3× the
+  men's rate, mostly at vowel ends. Our fricative noise sits above 8 kHz. CHIMERA's are clean but too soft.
+- **The user's ear:** "if we could get the same clarity as chimera, then I would like ours better".
+- So the dirt is in the engine (the physics' cleanliness), not in the skill.
+- The old order (nasals, then joins, then folds last) left the likely biggest source of dirt, the folds' cut at a
+  vowel's end (c1), for last.
+- Fable is no longer available: no outside review. So each step gets **one pass mark written before it is built**
+  (the guard against duct tape), kept short.
+
+**Order (replaces fast mode's 4-6):**
+
+| step | what | pass mark (written first) |
+|---|---|---|
+| **C1. Causes of the clicks** | measurement only, no change to the body: every click of the fast bench assigned to its mechanism by switching candidates off and by the physics at the click (folds stopping, a closure or release, the noise switching, the velum, the flow solve) | ≥ 80 % of our clicks have a named cause; the count per cause decides C2's order |
+| **C2. Fix the clicks at their causes** | C1 (`runs/clk`): 79 of 81 clicks come from the noise sources (jet 60, aspiration 19), 49 while a stop closes / opens. So: the noise sources' gating (st3b part 4: taper below 0.15 cm², 3 ms rise limit, outgoing flow, smooth gates), aspiration included. The flow-solve methods and the folds are not implicated | clicks ≤ 1.0 / s on the bench (men 0.73, CHIMERA 0.88, ours 2.30); no stop, nasal or fricative more than 1 dB worse; the ear: cleaner, **not softer** |
+| **C3. The fricative source** | `runs/st3b` as designed | st3b's own test table |
+| 4. Nasals | CHIMERA's lead first (velum / nasal losses) | written at the step |
+| 5. Joins | gesture dynamics; keep our articulation's sharpness | written at the step |
+| 6. Folds (the rest) | whatever C2 did not need | written at the step |
+
+**Kept:** derive the body, fit the skill. No output filtering. Every new number declared. Gate after every body change.
 
 ## 6. Which organ makes what
 | Organ (map node) | Makes in the sound | Weight for words |

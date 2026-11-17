@@ -623,3 +623,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - Step 5: its gesture dynamics as the joins' model.
     No answer to aspiration's × 9; its Ishizaka walls were already rejected (`runs/wl`).
     Listening file `renders/cx/cx_listen_pairs.mp3` (ours then CHIMERA, four lines). Waits for the user's ear and go.
+36. **Plan revision 12 (user "go", 2026-11-17): clean engine first** (`research/PLAN.md` §5):
+    - The steps: C1 click causes → C2 fix at the causes → C3 the fricative source (st3b) → 4 nasals → 5 joins → 6 folds.
+    - One pass mark per step, written first. No Fable.
+    - **C1 done (`runs/clk`, measurement only):** 79 of 81 bench clicks come from the noise sources.
+      - The jet noise makes 60, 49 of them while a stop closes or opens: v2 has no implosion taper or rise limit (VTL has both).
+      - The aspiration makes 19, at the edges of s, k, t, p.
+      - The flow solve, closures, folds and velum make 2: CHIMERA's flow methods are not needed for the clicks.
+    - **Next, C2 (waits for the user's go):** the noise sources' gating (st3b part 4, aspiration too), judged by clicks
+      ≤ 1.0 / s, nothing else > 1 dB worse, and the ear: cleaner, not softer.

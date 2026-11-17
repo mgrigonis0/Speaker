@@ -1,0 +1,27 @@
+[
+ {
+  "fn": "hb_VKOW_sing_05_p03_clk_nonoise",
+  "t": 2.572,
+  "lv": 36.8,
+  "ev": [
+   "folds",
+   "closure"
+  ],
+  "at": "l:start",
+  "vib_before": 30.5,
+  "vib_after": 13.5,
+  "amin": 0.0001
+ },
+ {
+  "fn": "hb_JLEE_sing_15_p03_clk_nonoise",
+  "t": 0.37,
+  "lv": 24.7,
+  "ev": [
+   "none"
+  ],
+  "at": "",
+  "vib_before": 35.9,
+  "vib_after": 40.8,
+  "amin": 0.3
+ }
+]
