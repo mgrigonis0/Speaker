@@ -156,6 +156,17 @@ in the four bands.
 2. The three gains on the atlas.
 3. The test table above, then the bench, then the render for the user.
 
+**Cross-check, CHIMERA** (jamesondh/chimera-vocal-synth, MIT, Rust FDTD; read 2026-11-17). It uses the same
+structure: a constriction source about 0.9 cm downstream of the narrowest point, and a teeth obstacle source weighted
+smoothly by the distance behind the incisors (0.15-0.5 cm in, fading out at 2.6-4 cm). Its spectra are band-limited
+with a 2nd-order low-pass: constriction 350-2600 Hz, teeth 1.2-5 kHz. All its weights are smooth, because "toggling =
+audible noise bursts". It has a chain-matrix H(f) of the same network as a test oracle, our step 0. Its log,
+experiment 11: sh's front cavity got the mid-oral area law (about 5 cm²) and peaked about 1 kHz low. A narrower law for
+the space ahead of the tongue tip (the dental arch, sublingual) raised it and fixed "sheet" heard as "feet" in the male
+voice. That is part 2's sh check.
+Its sibilants err the other way from ours (s centroid 4.7 kHz against 7.4 for the women it is compared to). Its
+corners are therefore no target, but they bound the second-order alternative from below.
+
 Sources: Birkholz 2014 (ISSP; placement, f_c = 0.15 v/d, gains); VocalTractLab backend `TdsModel.cpp` (GPL, read only:
 split source, 2nd-order filter, onset filter, tapers); Stevens 1998 ch. 3 and 8; Shadle 1985; Narayanan & Alwan 2000
 (IEEE TSAP 8, distributed dipole); Espy-Wilson et al. 2000 (JASA, sublingual space as front-cavity area).
