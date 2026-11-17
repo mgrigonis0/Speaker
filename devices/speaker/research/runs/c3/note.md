@@ -48,3 +48,43 @@ Possible sources:
 Waits for the user.
 
 - Map: 11 / 05 (the incisors are not in the area function; no front-cavity resonance), a discovery line.
+
+## Sources for the geometry (2026-11-17, after the user opened every website)
+- **Dresden Vocal Tract Dataset** (Birkholz et al. 2020, Sci. Data 7:255, CC0), now in `/home/claude/data/dvtd`:
+  - one man and one woman, f s sh ç x l + 16 vowels
+  - 3D tracts **with the teeth** (`s?-maxialla.stl`, `s?-mandible.stl`; inner surfaces)
+  - the speaker's own recording
+  - the flow-driven noise of the 3D-printed replica at 6 powers (`-noise-*.wav`, `-noise-psd.txt`)
+  - measured / calculated transfer functions
+
+  **Band shapes** (1-4 / 4-8 / 8-12 / 12-20 kHz, re the loudest band; centroid 1-10 kHz):
+
+  | | shape | centroid |
+  |---|---|---|
+  | s, replica, subject 1 | −12.9 / 0 / −2.6 / −7.0 | 6.7 kHz |
+  | s, replica, subject 2 | −9.9 / 0 / −2.7 / −3.4 | 6.6 kHz |
+  | s, NUS men | −14.7 / 0 / −3.7 / −13.8 | 6.5 kHz |
+  | sh, replica, subject 1 | 0 / −6.9 / −20.9 / −21.7 | 3.0 kHz |
+  | sh, NUS men | — | 4.1 kHz |
+
+  So a real tract with its teeth, blown with air, makes the men's s peak, and sh lower: geometry is the cause.
+  The replicas' f is darker than the men's (2.0-2.9 kHz against 4.9). Their own recordings are brighter (7.7-8.7):
+  the replica's lip region may not carry f. To check.
+- **Yoshinaga 2018** (PhD thesis, Osaka, open). Table 3.1: CT of a Japanese man's sustained /s/ (teeth visible in CT), in
+  cm and cm²:
+  - back cavity 2.1 × 14
+  - constriction 0.10 × 1.0
+  - space behind the incisors 0.69 × 0.5
+  - between the incisors 1.52 × 0.1, below the upper incisor 0.89 × 0.1
+  - lip cavity 2.0 × 1.4
+
+  Table 3.2: the s → sh series with the tongue-to-teeth distance 0-9 mm. In our 1D probe, Table 3.1's front still
+  peaks at 11.7 kHz (centroid 6.4). This is to be read against the Dresden replicas: a Japanese [s], or the 1D
+  limit above the lip cavity's cross-mode (7.3 kHz in his Table 3.3).
+- **USC 75-speaker 3D** (CC BY; held asa, asha, afa, atha; 35 men, 40 women): many speakers, but the teeth are
+  invisible in MRI.
+- **Next:**
+  - Area functions of the Dresden man's s, sh, f (from the STL, teeth included). The 1D probe with the st3b source
+    must reproduce his replica's noise spectrum: the check of the probe and the source together.
+  - Then the plan's s / sh / f front (incisor gap, space behind the incisors, lip opening, sh's rounding and
+    sublingual space) from his geometry, scaled to our anatomy.
