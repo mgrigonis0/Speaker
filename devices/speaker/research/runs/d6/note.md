@@ -57,3 +57,48 @@ forth at the consonant boundaries.
   The variant where the wobble goes away names its part.
 
 - Map: a discovery line when the part is found.
+
+## The user's ear on the variants (2026-11-18), and the time-by-spectrum comparison with CHIMERA
+**The ear.**
+- "from second 22 that one loses a lot of it, but it gets dissected from the consonants". Second 22 is **variant 5,
+  no nose**: the wobble is mostly the nasal coupling.
+- "the" still sounds like "wa".
+- "chimera still best, no others come close".
+- Asked: "spectrum analysis comparison per time compared to chimera".
+
+**Spectrograms, phone-aligned** (`moon_spectrograms.png`: each phone stretched to one unit; ours now / ours with no nose
+/ CHIMERA with our phones and durations):
+- Ours carries slowly moving resonance bands that cross each other through the vowels and nasals (2-5 kHz): the
+  "formants swapping". CHIMERA's bands are flat in each vowel, with short transitions.
+- **The engine is not making them on its own.** A frozen iy (one area function, constant pitch and breath, 1.2 s;
+  `static_probe.py`, `static_now.png`) is perfectly steady. The glottal source alone (dU/dt, `source_vs_sound.png`) has
+  flat harmonics.
+- So the moving bands are the tract moving: the plan's transitions are long and overlapping, and the nose's coupling
+  moves with the velum.
+
+**Band levels per phone, ours − CHIMERA (dB)**, the same phones and durations, re each file's loudest vowel band:
+
+| band | 0-0.5 | 0.5-1 | 1-2 | 2-3 | 3-4 | 4-5.5 kHz |
+|---|---|---|---|---|---|---|
+| mean \|difference\| | 8.4 | 11.9 | 13.5 | 16.1 | 15.9 | 14.6 |
+
+1. **The voiced obstruents are nearly silent in ours.** CHIMERA keeps a voice bar through them; ours stops voicing, so
+   the line is chopped into pieces ("dissected"):
+   - "and the" (n d → dh): d −5 to −32 dB; dh −6 to −26
+   - "give"'s g at the line start: −30 to −42
+   - v −3 to −32
+   - "cold"'s d: −9 to −48
+
+   This is d2's starved airflow and abrupt devoicing in voiced obstruents, now heard as the loss of connection.
+2. **The nasals are too bright at 1-2 kHz:** m +8.5 to +11.6 dB, n +2 to +11. A nasal murmur is dark: strong low,
+   falling above about 1 kHz, an antiresonance in the middle. Ours rings like a vowel. That is the nose's coupling and
+   its losses, the "wobble" part of variant 5.
+3. **iy:** +14 dB at 1-2 kHz. Its F2 is too low (1852 Hz; CHIMERA and a man's /i/ higher), so "me" is dull.
+4. **"the"'s vowel ('ah'):** +10 dB at 2-3 kHz and too back (F1 576 / F2 1023). With a silent dh, "the" → "wa".
+
+**Next, in order of what the ear named:**
+- (1) voicing through voiced obstruents: the glottis and mean flow, the cavity's give; pass mark from the men's voice
+  bar
+- (2) the nasal murmur's spectrum: the nose's losses and antiresonances from measured nasal bandwidths, and the
+  velum's speed
+- (3) the vowel targets of iy and of unstressed "the" (schwa)
