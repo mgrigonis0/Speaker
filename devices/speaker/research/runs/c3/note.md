@@ -139,3 +139,46 @@ for s), 1-4 / 4-8 / 8-12 / 12-20 kHz re the loudest band:
   - The source sits **just downstream of the incisors (the lip cavity)**, not at the exit.
   - The st3b spectrum (order 1, Strouhal corner) is right for s.
   - Our 1D front-cavity method works for s; for sh it fails above 8 kHz.
+
+## Steps 2-3: built (all behind switches, default off until the user's ear)
+**What was built:**
+- **The measured front** (`score.py`, `SPEAKER_FRONT=1`): during an s / z (sh / zh) gesture, the last 2.0 (4.5) cm of
+  the area function move, with the gesture's own envelope, toward the Dresden man's measured s (sh). Ours is kept where
+  ours is narrower. The obstacle source moves to 0.4 cm behind the lip opening (`FRONT_SRC`, from step 1).
+- **The source** (`v2.py`, `V2_SRC=1`):
+  - white noise at the old band's density, through a first-order low-pass per sample: f_c = 0.15 v / d for lingual
+    jets (capped at 10 kHz, the old band's top), 6 kHz at the lip edge
+  - the obstacle source split continuously between the two cell boundaries around it, the lip radiation edge
+    included
+  - the obstacle window measured to the source point (4.5 cm) only where a measured front put it in the lip cavity
+- **Gains (st3b part 5):**
+  - obstacle `V2_JET` 0.6 → 0.92, fitted on the s + sh atlas levels jointly (needed +2.4 and +5.1 dB, given +3.7)
+  - free / lip `V2_JAQ` 0.8 → 1.9 (th + f jointly)
+
+**Atlas a-C-a:** `runs/c3/try_c3b.json`; `c3_try.py`.
+
+| phone | bands, dB re the vowel (1-4 / 4-8 / 8-12 / 12-20 kHz) | centroid | level | distance (men's p90) |
+|---|---|---|---|---|
+| s | −30.4 / −14.8 / −23.4 / −20.2 (men −30.5 / −15.8 / −19.5 / −29.6) | 5.7 kHz (6.5) | −32.3 (−33.5) | **8.0 (8.8): passes; was 10.5** |
+| sh | −14.1 / −19.2 / −23.6 / −18.8 (men −11.3 / −14.7 / −26.0 / −36.0) | 3.8 kHz (4.1) | −29.8 (−28.4) | 8.3 (7.3); was 10.2 |
+| th | | | −45.0 (−40.6) | **9.1 (9.8): passes; was 9.9** |
+| f | shape still rising (its geometry is not done) | 8.2 kHz (4.9) | −40.1 (−40.9) | 8.2 (9.1) |
+| z, v | the noise is still missing in voiced fricatives (z 4-8 kHz −54 dB, men −20) | | | |
+
+- sh's 12-20 kHz is still +17 dB: the step 1 limit.
+- z / v: missing since C2's onset limit falls at once with each glottal pulse. A slow fall (`V2_GATE_FALL`, 10 ms) gave
+  z only +6 dB and, with V2_SRC, made the bench's "sun" /n/ run away (`runs/c3a`: 2 of 8 phrases non-finite). Not
+  used.
+- **Found on the way: numba freezes module globals in its cache.** A switch read inside `run` as a global keeps the
+  value of the first compile. GATE_FALL is now an argument. Every other switch read inside `run` is passed as an
+  argument (checked).
+
+**Pass marks (written before):**
+
+| mark | result |
+|---|---|
+| clicks ≤ 1.0 / s | **bench 0.87 / s (31 in 35.7 s; as built 2.30, C2 1.46); typed lines 0.98 (C2 1.84)**: met |
+| nothing > 1 dB worse | met. Bench (`runs/c3b` against `runs/c2_lo15`): all −0.18 dB (better), fricatives −1.11, s −2.2, f −1.6, sh +0.7, z +0.8; 0 non-finite |
+| the st3b band table | s's bands within ±6 dB except 12-20 kHz (+9.4), s centroid within 1 kHz; sh 12-20 kHz fails (+17), sh centroid within 1 kHz; f not yet; z / v held-out fail |
+
+Listening: `renders/cx/c3_listen.mp3` (each line: current default, then C3).

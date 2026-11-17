@@ -36,6 +36,22 @@ CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))
 GLOT_TIMING = os.environ.get('SPEAKER_GLOT', '1') == '1'
 GL_PEAK = 0.010
 GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t/ VOT 46.9 ms = men's median
+FRONT = os.environ.get('SPEAKER_FRONT', '0') == '1'
+# phone -> (his sound, cm of his front used: from just behind his constriction's end to the lip opening)
+FRONT_PH = {'s': ('11-bass-s', 2.0), 'z': ('11-bass-s', 2.0), 'sh': ('12-schoen-sh', 4.5), 'zh': ('12-schoen-sh', 4.5)}
+FRONT_SRC = 0.4      # cm behind the lip opening: the obstacle source (runs/c3 step 1: 0.3-0.5 matches his replica)
+_FRONT = {}
+
+
+def _front_profile(snd):
+    """the Dresden man's sound: (cm behind the lip opening ascending, area cm^2)"""
+    if snd not in _FRONT:
+        r = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'research', 'runs', 'c3',
+                                        'dvtd_s1_%s.json' % snd)))
+        xs = np.array(r['x_cm']); A = np.array(r['A_cm2']); back = r['length_cm'] - xs
+        o = np.argsort(back); _FRONT[snd] = (back[o], A[o])
+    return _FRONT[snd]
+
 REL_FAST = os.environ.get('SPEAKER_REL', '1') == '1'
 REL_SMOOTH = os.environ.get('SPEAKER_RELSMOOTH', '1') == '1'   # R27: release decelerates (no corner)
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
@@ -670,6 +686,30 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
         if n_grid or n2 == n:
             break
         n = n2
+    # C3 (plan revision 12, 2026-11-17; runs/c3): the measured front of a sibilant. Our geometric tract has no incisors
+    # in the airway (the lip tube starts at the incisor edge), so s had no front cavity and no peak (runs/c3 step 0).
+    # SPEAKER_FRONT=1: during an s / z gesture the last FRONT_LEN cm of the area function (and the true opening) move,
+    # with the gesture's own envelope, toward the Dresden man's measured s (Birkholz et al. 2020, subject 1, teeth from
+    # dental casts; g_dvtd.py): constriction end 1.5 cm behind the lip opening, the space behind and between the
+    # incisors (0.2-0.5 cm^2), the lip cavity (~1.6 cm^2). Where our own tract is narrower (our constriction 0.05 cm^2)
+    # ours is kept. The jet's obstacle moves with it to FRONT_SRC cm behind the lip opening (the lip cavity just past the
+    # incisors, where his replica's noise is matched: runs/c3 step 1). Same-size men, no scaling (declared).
+    teeth = 1.47 + x[:, 8]
+    if FRONT:
+        for j, (env, c) in enumerate(overlays):
+            if c not in FRONT_PH:
+                continue
+            prof = _front_profile(FRONT_PH[c][0]); flen = FRONT_PH[c][1]
+            for i in np.nonzero(env > 1e-4)[0]:
+                e = min(float(env[i]), 1.0)
+                L_ = lens[i]; xb = (np.arange(n) + 0.5) * L_ / n          # cell centres from the glottis
+                back = L_ - xb                                            # cm behind the lip opening
+                sel = back < flen
+                tgt = np.interp(back[sel], prof[0], prof[1])
+                for arr in (areas, aopen):
+                    cur = arr[i, sel]
+                    arr[i, sel] = cur + (np.minimum(cur, tgt) - cur) * e     # his front; ours where ours is narrower
+                teeth[i] = teeth[i] + (FRONT_SRC - teeth[i]) * e
     rels = []                       # (t_off, rate, closed cells, post-release opening per cell) for the network (part 2b)
     if REL_FAST:
         for ph, t_on, t_off, env, rise in stops:
@@ -702,4 +742,4 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 L=float(np.mean(lens)), n_grid=n, areas=areas, aopen=aopen, rels=rels, lens=lens, vp=vp, addu=addu, free=free,
                 events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev], n_chunks=nchunk, vowel_targets=vt, vw=vw, opening=opening,
                 sonorants=[(p, k, e, int(np.argmax(e))) for p, k, e in son], vowel_shapes=shapes, x=x,
-                teeth=1.47 + x[:, 8])           # incisors at the start of the lip tube (g_tract lip_th + protrusion)
+                teeth=teeth)                    # incisors at the start of the lip tube (g_tract lip_th + protrusion); C3: s / z move it

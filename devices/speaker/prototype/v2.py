@@ -87,6 +87,13 @@ NONFINITE_OK = os.environ.get('V2_NONFINITE_OK', '0') == '1'
 GATE = int(os.environ.get('V2_GATE', '0'))
 GATE_LO = float(os.environ.get('V2_GATE_LO', '0'))
 GATE_TAU = 0.003      # s, VTL's onset limit
+GATE_FALL = float(os.environ.get('V2_GATE_FALL', '0'))   # s: the jet envelope's fall time (0 = at once, as VTL); C3
+# C3 (plan revision 12; runs/c3, design runs/st3b part 3): the jet source's spectrum. V2_SRC=1: white noise (high-pass
+# 200 Hz) at the same spectral density as before below the corner, through a first-order low-pass per sample:
+# lingual jets (teeth dipole, free jet) f_c = 0.15 v / d, d = sqrt(4 A_min / pi) (Birkholz 2014, after Stevens); the
+# lip-edge jet (f v) 6 kHz (Birkholz 2014: labiodental). 0 = the old flat band 200 Hz - V2_NOISE_HI.
+SRC = int(os.environ.get('V2_SRC', '0'))
+SRC_LAB = 6000.0
 
 
 class NonFinite(RuntimeError):
@@ -282,9 +289,12 @@ def blcorr(hs, j, u, k, Rv, L, fb):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0):
+        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0):
     nc = len(cA); ne = len(E)
-    ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0; am_last = 1.0      # C2: the onset limiters' sqrt-amplitude states
+    ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
+    nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
+    am_last = 1.0      # C2: the onset limiters' sqrt-amplitude states
+    af_ = 1.0 - np.exp(-DT / gfall) if gfall > 0.0 else 1.0     # (an argument: numba freezes globals in its cache)
     A = cA.copy(); l = cl.copy(); V = A * l
     mu = np.zeros(nc); p = np.zeros(nc); wy = np.zeros(nc); wv = np.zeros(nc); uw = np.zeros(nc)
     u = np.zeros(ne); urad = np.zeros(ne)
@@ -319,6 +329,13 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             V[c] = Vn
         tth = teeth[min(i0, teeth.shape[0] - 1)]
         kteeth = ncell - 1 - int(tth / (Ltot / ncell))
+        # C3 (V2_SRC=1): the obstacle source's position is continuous: split between the two cell boundaries around it
+        # (Birkholz / VTL), linear in distance; the boundary after the last cell is the lip radiation edge
+        ef_ = ncell - 1 - tth / (Ltot / ncell)
+        kt0 = int(np.floor(ef_)); fr_ = ef_ - kt0
+        if kt0 > ncell - 1: kt0 = ncell - 1; fr_ = 0.0
+        if kt0 < 4: kt0 = 4; fr_ = 0.0
+        kt1 = kt0 + 1; wt0 = 1.0 - fr_; wt1 = fr_
         vp = h00 * vpf[i0] + h10 * vpm[i0] + h01 * vpf[i0 + 1] + h11 * vpm[i0 + 1]
         if vp < floor:
             vp = floor
@@ -355,6 +372,10 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 tgt = np.sqrt(g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * (v_ / C))
                 if tgt > ej and (gate == 1 or amin <= amp_):      # gate 2: the limit only while the gap is closing
                     ej += ae * (tgt - ej)
+                elif gfall > 0.0 and src != 0:
+                    # C3: the fall follows the gesture, not each glottal pulse: falling at once (VTL) let voicing chop
+                    # the voiced fricatives' noise to nothing (z 4-8 kHz -61 dB re the vowel, men -20; runs/c3)
+                    ej += af_ * (tgt - ej)
                 else:
                     ej = tgt
                 full = g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * (v_ / C)
@@ -362,11 +383,22 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             dexit = (ncell - (kmin + 1)) * l[0]                   # jet exit, cm behind the lip opening
             rel = dexit - tth
             w = 0.0
-            if 0.0 < rel < 2.0:
+            if 0.0 < rel < (4.5 if (src != 0 and tth < 1.0) else 2.0):
+                # C3: with a measured front (s z sh zh: the plan moves the obstacle into the lip cavity, tth < 1 cm) the
+                # window is measured to that source point: sh's constriction ends 3.9 cm behind the lip opening (Dresden
+                # man), so 4.5 cm (Birkholz's 2 cm was to the incisor edge). Elsewhere 2 cm as before (with 4.5 for every
+                # sound the /n/ closure of "sun" ran away: a dipole in a sealed front cavity). Declared.
                 w = min(1.0, rel / 0.4)
-            base = g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * noise[n]
-            sq = (1.0 - w) * jaq * (v_ / C) ** 2 * base
-            sd = w * jad * (v_ / C) * base
+            if src == 0:
+                nz1 = noise[n]; nz2 = noise[n]
+            else:
+                fc_ = 0.15 * v_ / np.sqrt(4.0 * amin / np.pi)
+                a1_ = np.exp(-2 * np.pi * min(max(fc_, 50.0), 10000.0) * DT)
+                nl1 = a1_ * nl1 + (1.0 - a1_) * noise[n]; nl2 = al2 * nl2 + (1.0 - al2) * noise[n]
+                nz1 = nl1; nz2 = nl2
+            base = g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07)
+            sq = (1.0 - w) * jaq * (v_ / C) ** 2 * base * nz1
+            sd = w * jad * (v_ / C) * base * nz1
             eq = kmin + 1 if kmin + 1 <= ncell - 2 else -2        # -2: the lip radiation edge
             # step 3 (fast mode): a jet leaving at the lip edge (f v) has its own gain, x JAQ. Its share rl rises smoothly
             # from 0 (the lip opening 1.5 x the narrowest cell or wider) to 1 (the lip opening is the narrowest), and the
@@ -375,7 +407,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             if jlab != 1.0:
                 rl = (1.5 * amin - A[ncell - 1]) / (0.45 * amin)
                 rl = 0.0 if rl < 0.0 else (1.0 if rl > 1.0 else rl)
-                sql = rl * (1.0 - w) * jaq * jlab * (v_ / C) ** 2 * base
+                sql = rl * (1.0 - w) * jaq * jlab * (v_ / C) ** 2 * base * nz2
                 sq *= (1.0 - rl)
         uasp = 0.0
         # ---- edges ----
@@ -401,8 +433,14 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 dp = p[a] - p[b]
                 if a == eq:
                     dp += sq
-                if a == kteeth:
-                    dp += sd
+                if src == 0:
+                    if a == kteeth:
+                        dp += sd
+                else:
+                    if a == kt0:
+                        dp += sd * wt0
+                    elif a == kt1:
+                        dp += sd * wt1
                 if bll > 0:
                     sl = 0.0
                     for cc in (a, b):
@@ -446,6 +484,11 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 g = DT * RR / LR                  # inductor branch solved implicitly with the flow (stiff when the lips shut)
                 Re_ = RR / (1 + g)
                 ps = (sq if (eq == -2 and j == klip) else 0.0) + (sql if j == klip else 0.0)
+                if src != 0 and j == klip:
+                    if kt0 == ncell - 1:
+                        ps += sd * wt0
+                    elif kt1 == ncell - 1:
+                        ps += sd * wt1
                 u[j] = (uo + DT / Lj * (p[a] + ps + Re_ * urad[j])) / (1 + DT * (Re_ + rk) / Lj)
                 urad[j] = (urad[j] + g * u[j]) / (1 + g)
             elif k == 4:   # glottis
@@ -577,6 +620,9 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     # (Shadle 1985; Stevens 1998 ch. 3). V2_NOISE_HI scans it; default 10000 = as before.
     sos = butter(2, [200, NOISE_HI], 'band', fs=FS, output='sos')
     noise = sosfilt(sos, rng.standard_normal(N)); noise /= noise.std()
+    if SRC:   # C3: white above 200 Hz at the old band's spectral density (the corner filter then works per sample)
+        noise = sosfilt(butter(2, 200, 'highpass', fs=FS, output='sos'), np.random.default_rng(23).standard_normal(N))
+        noise *= np.sqrt((FS / 2) / (NOISE_HI - 200.0)) / noise.std()
     # LeTalker's level: uniform noise of +-2e-6 at 44.1 kHz (same spectral density at FS), then the 300-3000 Hz band-pass
     anoise = sosfilt(butter(2, [300, 3000], 'band', fs=FS, output='sos'), rng.uniform(-2e-6, 2e-6, N) * np.sqrt(FS / 44100.0)) * ASPG
     tt_ = np.full(nf, 1.9) if teeth is None else np.asarray(teeth, float)
@@ -606,7 +652,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL)
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
         bad = np.nonzero(~(np.isfinite(o) & np.isfinite(ug)))[0]
         if len(bad):

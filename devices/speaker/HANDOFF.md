@@ -661,3 +661,11 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - Needs measured geometry (st3b part 2). Sources: the Dresden dataset (s3 host), Narayanan et al. 1995 (paywalled:
       the user could upload the PDF), the Ruthven masks if they hold fricatives.
     - Waits for the user.
+40. **C3 built (`runs/c3`), behind switches, default off. Waits for the user's ear** (`renders/cx/c3_listen.mp3`).
+    - Settings: `SPEAKER_FRONT=1` (the Dresden man's measured s / sh fronts), `V2_SRC=1` (Strouhal-corner source,
+      continuous obstacle position), `V2_JET=0.92`, `V2_JAQ=1.9`.
+    - Results: s and th pass the atlas (s 10.5 → 8.0, th 9.9 → 9.1); sh 10.2 → 8.3 (its top 12-20 kHz +17 dB: the 1D
+      limit).
+    - Clicks 0.87 / s (met); bench all −0.18 dB, fricatives −1.1 dB.
+    - Open: f's geometry; the voiced fricatives' noise (z / v, lost with C2's instant fall); sh's top.
+    - **numba caches module globals: pass switches read inside `run` as arguments.**
