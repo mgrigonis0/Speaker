@@ -99,6 +99,7 @@ VP_CENTRE = os.environ.get('SPEAKER_VPC', '0') == '1'
 VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
 SEAL = os.environ.get('SPEAKER_SEAL', '0') == '1'       # D3 (runs/d3): the velopharyngeal seal during obstruents
 SEAL_STOPS = ('p', 'b', 't', 'd', 'k', 'g')
+PORT_K = float(os.environ.get('SPEAKER_PORT_K', '1'))     # D6 probe: the nasal port's scale (1 = SV.CONS)
 VP_M_T = 0.07 / 0.507
 # holds (s): NUS-48E men medians (stops / fricatives / nasals / h), VocalSet row acoustics (r), NUS labels (w, y, l)
 HOLD = {'stop_vl': 0.117, 'stop_vd': 0.078, 'fric_vl': 0.131, 'S': 0.177, 'fric_vd': 0.062, 'nasal': 0.090,
@@ -629,7 +630,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
         overlays.append((env, PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower())); ov_tin.append(tin); ov_ext.append(ext)
         busy = np.maximum(busy, env)
         if k == 'nasal':
-            anp = SV.CONS[PH[ph]][7]
+            anp = SV.CONS[PH[ph]][7] * PORT_K     # D6: PORT_K scales the nasal port (a probe switch until measured)
             _sh = 0.5 * (VP_TRANS - CV_TRANS) if VP_CENTRE else 0.0    # R30: shift the slow swing so its midpoint stays where the old one's was
             if VP_MEAS:      # R35: 90 % point of the opening at t_on, 10 % point of the closing at t_off (min-jerk 10 % at tau 0.247)
                 pr = _mj(tt, t_on - 0.753 * VP_M_T, t_on + 0.247 * VP_M_T)
