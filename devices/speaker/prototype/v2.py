@@ -87,6 +87,7 @@ NONFINITE_OK = os.environ.get('V2_NONFINITE_OK', '0') == '1'
 GATE = int(os.environ.get('V2_GATE', '0'))
 GATE_LO = float(os.environ.get('V2_GATE_LO', '0'))
 GATE_TAU = 0.003      # s, VTL's onset limit
+GATE_LIM = int(os.environ.get('V2_GATE_LIM', '1'))   # D2: 0 = C2's onset limit off (the rest of C2's gating kept)
 GATE_FALL = float(os.environ.get('V2_GATE_FALL', '0'))   # s: the jet envelope's fall time (0 = at once, as VTL); C3
 # C3 (plan revision 12; runs/c3, design runs/st3b part 3): the jet source's spectrum. V2_SRC=1: white noise (high-pass
 # 200 Hz) at the same spectral density as before below the corner, through a first-order low-pass per sample:
@@ -94,6 +95,8 @@ GATE_FALL = float(os.environ.get('V2_GATE_FALL', '0'))   # s: the jet envelope's
 # lip-edge jet (f v) 6 kHz (Birkholz 2014: labiodental). 0 = the old flat band 200 Hz - V2_NOISE_HI.
 SRC = int(os.environ.get('V2_SRC', '0'))
 SRC_LAB = 6000.0
+TRACE = 0          # D2 probe (2026-11-17): set to 1 to keep the jet-speed trace of the last synth in LAST_TRACE
+LAST_TRACE = None
 
 
 class NonFinite(RuntimeError):
@@ -289,7 +292,7 @@ def blcorr(hs, j, u, k, Rv, L, fb):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0):
+        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1):
     nc = len(cA); ne = len(E)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
     nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
@@ -300,6 +303,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     u = np.zeros(ne); urad = np.zeros(ne)
     x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0
     out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)
+    tr = np.zeros((N if trace else 1, 6))      # D2 probe: amin, v used, U/A, Bernoulli speed of the drop across the constriction, the drop, ucon
     vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT); ugl = 0.0        # ugl: |glottal flow| low-passed at 500 Hz (rev. 7)
     # R37 band split of every edge flow: states = low-passes at 5 Hz, 0.8, 2, 4, 8 kHz
     hs = np.zeros((ne, 5)); fcs = np.array([5.0, 800.0, 2000.0, 4000.0, 8000.0]); ah = 1.0 - np.exp(-2 * np.pi * fcs * DT)
@@ -356,6 +360,20 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         sq = 0.0; sd = 0.0; eq = -1; sql = 0.0
         ucon = u[kmin] if kmin <= ncell - 2 else u[klip]          # flow leaving the constriction cell
         amp_ = am_last; am_last = amin
+        if trace:
+            # the constriction: contiguous cells with A < amin + 0.2 (Birkholz); the drop from the cell before it to the
+            # cell after it (dyn/cm^2)
+            ku = kmin
+            while ku > 4 and A[ku - 1] < amin + 0.2:
+                ku -= 1
+            kd = kmin
+            while kd < ncell - 1 and A[kd + 1] < amin + 0.2:
+                kd += 1
+            pu = p[ku - 1] if ku > 0 else 0.0
+            pd = p[kd + 1] if kd < ncell - 1 else 0.0
+            tr[n, 0] = amin; tr[n, 2] = abs(ucon) / amin; tr[n, 3] = np.sqrt(2 * abs(pu - pd) / RHO); tr[n, 4] = pu - pd
+            tr[n, 5] = ucon
+            tr[n, 1] = min(vj, np.sqrt(2 * max(pls[n], 0.0) / RHO))
         if gate == 0:
             on_ = amin < 0.5 and ucon > 0
         else:
@@ -370,7 +388,9 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     g_ *= amin / glo
                 # onset limit on the amplitude envelope (all of base except the noise sample)
                 tgt = np.sqrt(g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * (v_ / C))
-                if tgt > ej and (gate == 1 or amin <= amp_):      # gate 2: the limit only while the gap is closing
+                if glim == 0:
+                    ej = tgt
+                elif tgt > ej and (gate == 1 or amin <= amp_):      # gate 2: the limit only while the gap is closing
                     ej += ae * (tgt - ej)
                 elif gfall > 0.0 and src != 0:
                     # C3: the fall follows the gesture, not each glottal pulse: falling at once (VTL) let voicing chop
@@ -504,7 +524,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     # (dyn/cm^2) in the edge: wrong unit, ~no effect (stage 1 diagnosis: hh unchanged with it off).
                     Re = RHO * (ugl if asplp else abs(uo)) / (MU * LG)      # revision 7 (a): smoothed flow
                     uasp = max(Re * Re - 1200.0 * 1200.0, 0.0)
-                    if gate != 0:     # C2: the breath noise's onset limit (VTL applies it to every source)
+                    if gate != 0 and glim != 0:     # C2: the breath noise's onset limit (VTL applies it to every source)
                         sa = np.sqrt(uasp)
                         if sa > ea:
                             ea += ae * (sa - ea)
@@ -579,7 +599,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 if cwall[c] == 1 and wm[c] == 0:
                     o_ += uw[c]
         out[n] = o_; ug_o[n] = ug; a1_o[n] = Amin
-    return out, ug_o, a1_o
+    return out, ug_o, a1_o, tr
 
 
 def mono_frames(Y):
@@ -650,9 +670,11 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
             al = 1 - np.exp(-1 / (EXPT * FS)); ve = lfilter([al], [1, -(1 - al)], tgt)
         x_ = (np.arange(ncell) + 0.5) * float(np.mean(lens)) / ncell
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
-    o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
+    o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM)
+    global LAST_TRACE
+    LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
         bad = np.nonzero(~(np.isfinite(o) & np.isfinite(ug)))[0]
         if len(bad):
@@ -715,7 +737,7 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4, rad=True):
     z = np.zeros(N); qs = np.ones(N)
     vex = np.zeros(N); vex[8:12] = -1e-3 * np.arange(1, 5) / 4.0; vex[12:] = -1e-3
     cex = np.zeros(n); cex[0] = 1.0
-    o, ug, ag = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, 1.0, vex, cex,
+    o, ug, ag, _tr = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, 1.0, vex, cex,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
                     False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, LG * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH)
     return o
