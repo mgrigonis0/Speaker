@@ -600,5 +600,7 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       hum". **Found: our fricative spectra rise with frequency** (s +23 dB over the men above 12 kHz and 9 dB short at
       4-8; sh +26-38 over above 8 kHz; f 10-17 over above 4 kHz): the noise is injected at the teeth edge and radiated;
       the front cavity does not shape it. Gate re-recorded; green.
-    **Next:** Fable designs the fricative source (where it sits relative to the constriction exit, the obstacle and the
-    front cavity; its spectrum; how levels are then set; the test), then Opus builds it; then step 4 (nasals).
+    **Next:** the fricative source. **Fable is no longer available (user, 2026-11-17):** Opus designs and builds, no
+    consults. Design written: `runs/st3b/design.md` (placement by exit-to-incisor distance, Strouhal-scaled source falling
+    above f_c = 0.15 v/d, one law with three gains fitted on 1-12 kHz levels, a frozen-shape filter probe first, the
+    band / centroid / atlas / click tests and what to listen for); waits for the user's go; then step 4 (nasals).
