@@ -1,0 +1,36 @@
+s4c_m -> d5hum2   111 phones in 8 phrases (common)
+                   n  ours A ours B change    gap A  gap B   heard right A -> B
+ALL              111    10.9    9.9  -0.92     +2.6   +1.7   
+fit songs         55    10.8   10.4  -0.47     +2.4   +1.9   
+test songs        56    11.2    9.7  -1.47     +3.0   +1.6   
+vowel             43     9.8    9.1  -0.75     +1.4   +0.7   
+stop              17    13.1   12.8  -0.25     +4.7   +4.4   
+fricative         21    13.3   10.3  -3.00     +5.8   +2.8   
+nasal             13    10.1    9.7  -0.43     +1.9   +1.5   
+liquid/glide      17    12.1   10.4  -1.70     +3.4   +1.7   
+-- sounds that moved by 0.3 dB or more (n >= 3): 9 better, 3 worse
+w                  6    24.0   12.9 -11.09    +14.8   +3.7   
+l                  3    22.8   15.2  -7.62    +14.3   +6.7   
+f                  3    14.7    7.2  -7.47    +10.3   +2.8   
+s                 10    13.3   10.4  -2.87     +4.4   +1.6   
+ih                 7    10.9    8.9  -1.96     +2.1   +0.2   
+b                  4    11.7    9.9  -1.82     +5.0   +3.2   
+ah                12    10.3    9.7  -0.57     +2.0   +1.5   
+hh                 3    14.1   13.7  -0.42     +8.2   +7.8   
+ey                 4     9.4    9.1  -0.38     +1.3   +0.9   
+ay                 4     7.7    8.1  +0.32     -1.4   -1.1   
+k                  3    13.8   15.4  +1.67     +4.7   +6.4   
+iy                 3    16.9   19.9  +3.08     +8.5  +11.6   
+setting SPEAKER_EAR_HUMAN: (default) -> 1
+setting SPEAKER_EAR_SMOOTH_H: (default) -> 0.05
+setting SPEAKER_FRONT: (default) -> 1
+setting SPEAKER_LAREA: (default) -> 0.25
+setting SPEAKER_SEAL: (default) -> 1
+setting SPEAKER_VELAR2: (default) -> 1
+setting SPEAKER_WLIP: (default) -> 0.25
+setting V2_GATE: (default) -> 1
+setting V2_GATE_LO: (default) -> 0.15
+setting V2_JAQ: (default) -> 1.9
+setting V2_JET: (default) -> 0.92
+setting V2_JLAB: (default) -> 40
+setting V2_SRC: (default) -> 1

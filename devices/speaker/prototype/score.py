@@ -297,6 +297,15 @@ EAR_N = int(os.environ.get('SPEAKER_EAR_N', '0'))
 CMDTOP = os.environ.get('SPEAKER_CMDTOP', '1') == '1'
 EAR_CLIP = (0.8, 1.25)
 EAR_SMOOTH = 0.05          # s
+# D5 (2026-11-18, runs/d5): the ear at a human's speed. SPEAKER_EAR_HUMAN=1: a singer's pitch correction from hearing
+# acts no faster than auditory feedback allows (pitch-shift reflex latency 100-150 ms, the response building over
+# 150-300 ms: Burnett et al. 1998; Hain et al. 2000), so it cannot follow the fast F0 movement at a voicing edge. The ear
+# ignores what it hears within EAR_EDGE of an unvoiced frame (it was raising the command where the folds' pitch moved
+# at an offset, and the next pass overshot: +213 cents median at vowel -> voiceless offsets, men +21) and corrects with
+# a window of EAR_SMOOTH_H.
+EAR_HUMAN = os.environ.get('SPEAKER_EAR_HUMAN', '0') == '1'
+EAR_EDGE = 0.10            # s: the reflex's latency (lower end of 100-150 ms)
+EAR_SMOOTH_H = float(os.environ.get('SPEAKER_EAR_SMOOTH_H', '0.15'))   # s: the reflex's build-up
 
 
 def voice_onset(fo, cps):
@@ -335,7 +344,13 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
                 if shift != total:
                     rise[1](shift)
                 total = shift
-        r = np.where((fo > 0) & np.asarray(mask, bool), target / np.maximum(fo, 1), np.nan)
+        heard = (fo > 0) & np.asarray(mask, bool)
+        if EAR_HUMAN:
+            ke = max(1, int(round(EAR_EDGE * cps)))
+            unv = np.convolve((fo <= 0).astype(float), np.ones(2 * ke + 1), 'same') > 0
+            heard &= ~unv
+            k = max(1, int(round(EAR_SMOOTH_H * cps)))
+        r = np.where(heard, target / np.maximum(fo, 1), np.nan)
         ok = ~np.isnan(r)
         if ok.sum() <= 5: break
         r = np.interp(fr, np.nonzero(ok)[0], r[ok]); r = np.convolve(r, np.ones(k) / k, 'same')
