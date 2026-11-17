@@ -73,6 +73,20 @@ ASPG = float(os.environ.get('V2_ASP', '1.0'))      # aspiration level re Story's
 ASPLP = os.environ.get('V2_ASPLP', '1') == '1'
 BRANCH = os.environ.get('V2_BRANCH', '1') == '1'
 NONFINITE_OK = os.environ.get('V2_NONFINITE_OK', '0') == '1'
+# C2 (plan revision 12, 2026-11-17; runs/c2): the noise sources' gating. C1 (runs/clk) found 79 of 81 bench clicks made by
+# the noise sources, 49 while a stop closes or opens. V2_GATE=1 (0 = as before):
+#   - the jet speed from the OUTGOING flow (max(u, 0), low-passed at 500 Hz as before), not |u|; the same sample's
+#     sign gate (u > 0) is removed (it switched the source on and off inside each voicing cycle)
+#   - the upper area gate (full below 0.3 cm^2, none above 0.5) is a raised cosine instead of a line (same ends)
+#   - VTL's onset limit (TdsModel.cpp, calcNoiseSample): each source's sqrt-amplitude may rise only with a 3 ms time
+#     constant and falls at once (VTL: "prevents strong frication noise during the implosion"); the jet and the breath
+#     noise each have one
+#   V2_GATE=2: the onset limit acts only while the narrowest gap is closing (VTL's stated purpose, the implosion); a
+#     release (the gap opening: a burst) keeps its sudden rise
+#   - V2_GATE_LO (cm^2, 0 = off): VTL's lower taper, the jet's gain linear 0 -> 1 over 0 -> GATE_LO (VTL 0.15)
+GATE = int(os.environ.get('V2_GATE', '0'))
+GATE_LO = float(os.environ.get('V2_GATE_LO', '0'))
+GATE_TAU = 0.003      # s, VTL's onset limit
 
 
 class NonFinite(RuntimeError):
@@ -268,8 +282,9 @@ def blcorr(hs, j, u, k, Rv, L, fb):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz, rrk, asplp, branch):
+        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0):
     nc = len(cA); ne = len(E)
+    ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0; am_last = 1.0      # C2: the onset limiters' sqrt-amplitude states
     A = cA.copy(); l = cl.copy(); V = A * l
     mu = np.zeros(nc); p = np.zeros(nc); wy = np.zeros(nc); wv = np.zeros(nc); uw = np.zeros(nc)
     u = np.zeros(ne); urad = np.zeros(ne)
@@ -323,9 +338,27 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         # had no edge to act on, so f and v had no noise source at all, and its speed was read from a trachea edge.
         sq = 0.0; sd = 0.0; eq = -1; sql = 0.0
         ucon = u[kmin] if kmin <= ncell - 2 else u[klip]          # flow leaving the constriction cell
-        if amin < 0.5 and ucon > 0:
+        amp_ = am_last; am_last = amin
+        if gate == 0:
+            on_ = amin < 0.5 and ucon > 0
+        else:
+            on_ = amin < 0.5 or ej > 0.0
+        if on_:
             v_ = min(vj, np.sqrt(2 * max(pls[n], 0.0) / RHO))     # no jet faster than the lungs' Bernoulli speed (map 03)
-            g_ = 1.0 if amin < 0.3 else (0.5 - amin) / 0.2
+            if gate == 0:
+                g_ = 1.0 if amin < 0.3 else (0.5 - amin) / 0.2
+            else:
+                g_ = 1.0 if amin < 0.3 else (0.0 if amin > 0.5 else 0.5 + 0.5 * np.cos(np.pi * (amin - 0.3) / 0.2))
+                if glo > 0.0 and amin < glo:
+                    g_ *= amin / glo
+                # onset limit on the amplitude envelope (all of base except the noise sample)
+                tgt = np.sqrt(g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * (v_ / C))
+                if tgt > ej and (gate == 1 or amin <= amp_):      # gate 2: the limit only while the gap is closing
+                    ej += ae * (tgt - ej)
+                else:
+                    ej = tgt
+                full = g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * (v_ / C)
+                g_ = g_ * (ej * ej / full) if full > 0.0 else 0.0
             dexit = (ncell - (kmin + 1)) * l[0]                   # jet exit, cm behind the lip opening
             rel = dexit - tth
             w = 0.0
@@ -427,7 +460,15 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     # source, as the old engine applied it; map 11). R36-R43 added the same number as a pressure
                     # (dyn/cm^2) in the edge: wrong unit, ~no effect (stage 1 diagnosis: hh unchanged with it off).
                     Re = RHO * (ugl if asplp else abs(uo)) / (MU * LG)      # revision 7 (a): smoothed flow
-                    uasp = max(Re * Re - 1200.0 * 1200.0, 0.0) * anoise[n]
+                    uasp = max(Re * Re - 1200.0 * 1200.0, 0.0)
+                    if gate != 0:     # C2: the breath noise's onset limit (VTL applies it to every source)
+                        sa = np.sqrt(uasp)
+                        if sa > ea:
+                            ea += ae * (sa - ea)
+                        else:
+                            ea = sa
+                        uasp = ea * ea
+                    uasp *= anoise[n]
                     u[j] = (uo + DT / Lj * (p[a] - p[b])) / (1 + DT * (Rj + rk) / Lj)
             else:          # lungs
                 u[j] = (uo + DT / eL[j] * (pls[n] - p[b])) / (1 + DT * eR[j] / eL[j])
@@ -436,7 +477,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 hs[j, q] += ah[q] * (u[j] - hs[j, q])
         # jet speed at the narrowest cell, low-passed at 500 Hz (Birkholz 2014)
         ucon = u[kmin] if kmin <= ncell - 2 else u[klip]
-        vj = aj * vj + (1 - aj) * abs(ucon) / amin
+        vj = aj * vj + (1 - aj) * (abs(ucon) if gate == 0 else max(ucon, 0.0)) / amin
         ugl = aj * ugl + (1 - aj) * abs(u[kglot])
         # ---- continuity ----
         net = np.zeros(nc)
@@ -565,7 +606,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     o, ug, ag = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO)
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
         bad = np.nonzero(~(np.isfinite(o) & np.isfinite(ug)))[0]
         if len(bad):

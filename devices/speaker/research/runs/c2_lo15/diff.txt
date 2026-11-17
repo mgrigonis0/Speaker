@@ -1,0 +1,31 @@
+s4c_m -> c2_lo15   111 phones in 8 phrases (common)
+                   n  ours A ours B change    gap A  gap B   heard right A -> B
+ALL              111    10.9   10.1  -0.75     +2.6   +1.8   
+fit songs         55    10.8   10.4  -0.45     +2.4   +1.9   
+test songs        56    11.2    9.8  -1.39     +3.0   +1.6   
+vowel             43     9.8    9.1  -0.72     +1.4   +0.7   
+stop              17    13.1   13.2  +0.18     +4.7   +4.8   
+fricative         21    13.3   11.7  -1.59     +5.8   +4.2   
+nasal             13    10.1    9.7  -0.44     +1.9   +1.5   
+liquid/glide      17    12.1   10.4  -1.70     +3.4   +1.7   
+-- sounds that moved by 0.3 dB or more (n >= 3): 9 better, 3 worse
+w                  6    24.0   14.1  -9.91    +14.8   +4.9   
+l                  3    22.8   16.9  -5.90    +14.3   +8.4   
+f                  3    14.7    9.3  -5.36    +10.3   +4.9   
+ih                 7    10.9    8.3  -2.60     +2.1   -0.5   
+b                  4    11.7   10.6  -1.14     +5.0   +3.9   
+s                 10    13.3   12.6  -0.69     +4.4   +3.7   
+hh                 3    14.1   13.5  -0.59     +8.2   +7.6   
+ah                12    10.3    9.8  -0.48     +2.0   +1.6   
+ey                 4     9.4    9.1  -0.37     +1.3   +0.9   
+eh                 8     7.9    8.7  +0.86     -0.9   -0.1   
+ay                 4     7.7    8.8  +1.12     -1.4   -0.2   
+k                  3    13.8   16.6  +2.85     +4.7   +7.6   
+setting SPEAKER_LAREA: (default) -> 0.25
+setting SPEAKER_VELAR2: (default) -> 1
+setting SPEAKER_WLIP: (default) -> 0.25
+setting V2_GATE: (default) -> 1
+setting V2_GATE_LO: (default) -> 0.15
+setting V2_JAQ: (default) -> 0.8
+setting V2_JET: (default) -> 0.6
+setting V2_JLAB: (default) -> 40

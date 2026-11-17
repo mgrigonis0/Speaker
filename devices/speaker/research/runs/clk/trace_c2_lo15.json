@@ -1,0 +1,650 @@
+[
+ {
+  "fn": "hb_JLEE_sing_05_p01_c2_lo15",
+  "t": 1.23,
+  "lv": 26.3,
+  "ev": [
+   "none"
+  ],
+  "at": "d:end",
+  "vib_before": 18.9,
+  "vib_after": 10.3,
+  "amin": 0.1212
+ },
+ {
+  "fn": "hb_VKOW_sing_05_p03_c2_lo15",
+  "t": 1.056,
+  "lv": 12.2,
+  "ev": [
+   "none"
+  ],
+  "at": "ah:mid",
+  "vib_before": 40.1,
+  "vib_after": 39.3,
+  "amin": 0.1802
+ },
+ {
+  "fn": "hb_VKOW_sing_05_p03_c2_lo15",
+  "t": 1.06,
+  "lv": 12.8,
+  "ev": [
+   "noise"
+  ],
+  "at": "ah:mid",
+  "vib_before": 40.1,
+  "vib_after": 38.6,
+  "amin": 0.1662
+ },
+ {
+  "fn": "hb_VKOW_sing_05_p03_c2_lo15",
+  "t": 2.254,
+  "lv": 12.6,
+  "ev": [
+   "noise"
+  ],
+  "at": "ao:mid",
+  "vib_before": 40.7,
+  "vib_after": 40.9,
+  "amin": 0.2178
+ },
+ {
+  "fn": "hb_VKOW_sing_05_p03_c2_lo15",
+  "t": 2.588,
+  "lv": 35.4,
+  "ev": [
+   "closure"
+  ],
+  "at": "l:start",
+  "vib_before": 10.2,
+  "vib_after": 12.9,
+  "amin": 0.1011
+ },
+ {
+  "fn": "hb_VKOW_sing_05_p03_c2_lo15",
+  "t": 3.16,
+  "lv": 20.9,
+  "ev": [
+   "closure"
+  ],
+  "at": "ao:end",
+  "vib_before": 39.2,
+  "vib_after": 39.0,
+  "amin": 0.0337
+ },
+ {
+  "fn": "hb_JLEE_sing_11_p07_c2_lo15",
+  "t": 0.65,
+  "lv": 19.6,
+  "ev": [
+   "noise"
+  ],
+  "at": "ay:mid",
+  "vib_before": 41.3,
+  "vib_after": 40.6,
+  "amin": 0.143
+ },
+ {
+  "fn": "hb_JLEE_sing_11_p07_c2_lo15",
+  "t": 0.658,
+  "lv": 18.9,
+  "ev": [
+   "closure"
+  ],
+  "at": "ay:end",
+  "vib_before": 41.4,
+  "vib_after": 39.7,
+  "amin": 0.0672
+ },
+ {
+  "fn": "hb_JLEE_sing_11_p07_c2_lo15",
+  "t": 0.664,
+  "lv": 21.5,
+  "ev": [
+   "closure"
+  ],
+  "at": "ay:end",
+  "vib_before": 40.6,
+  "vib_after": 38.9,
+  "amin": 0.0375
+ },
+ {
+  "fn": "hb_JLEE_sing_11_p07_c2_lo15",
+  "t": 0.74,
+  "lv": 12.6,
+  "ev": [
+   "noise"
+  ],
+  "at": "jh:end",
+  "vib_before": 37.7,
+  "vib_after": 41.1,
+  "amin": 0.1958
+ },
+ {
+  "fn": "hb_JLEE_sing_11_p07_c2_lo15",
+  "t": 2.214,
+  "lv": 12.1,
+  "ev": [
+   "closure",
+   "noise"
+  ],
+  "at": "d:end",
+  "vib_before": 38.3,
+  "vib_after": 39.0,
+  "amin": 0.1498
+ },
+ {
+  "fn": "hb_JLEE_sing_11_p07_c2_lo15",
+  "t": 2.22,
+  "lv": 21.5,
+  "ev": [
+   "noise"
+  ],
+  "at": "d:end",
+  "vib_before": 38.5,
+  "vib_after": 39.0,
+  "amin": 0.2134
+ },
+ {
+  "fn": "hb_VKOW_sing_11_p03_c2_lo15",
+  "t": 0.828,
+  "lv": 18.6,
+  "ev": [
+   "closure",
+   "noise"
+  ],
+  "at": "k:end",
+  "vib_before": 26.5,
+  "vib_after": 26.2,
+  "amin": 0.1457
+ },
+ {
+  "fn": "hb_VKOW_sing_11_p03_c2_lo15",
+  "t": 0.844,
+  "lv": 12.5,
+  "ev": [
+   "none"
+  ],
+  "at": "k:end",
+  "vib_before": 28.3,
+  "vib_after": 23.9,
+  "amin": 0.3
+ },
+ {
+  "fn": "hb_VKOW_sing_11_p03_c2_lo15",
+  "t": 1.4,
+  "lv": 53.4,
+  "ev": [
+   "folds",
+   "closure",
+   "noise"
+  ],
+  "at": "g:mid",
+  "vib_before": 12.9,
+  "vib_after": 24.8,
+  "amin": 0.0638
+ },
+ {
+  "fn": "hb_JTAN_sing_15_p06_c2_lo15",
+  "t": 0.622,
+  "lv": 13.9,
+  "ev": [
+   "noise"
+  ],
+  "at": "ih:mid",
+  "vib_before": 41.5,
+  "vib_after": 41.2,
+  "amin": 0.2097
+ },
+ {
+  "fn": "hb_JTAN_sing_15_p06_c2_lo15",
+  "t": 0.628,
+  "lv": 14.2,
+  "ev": [
+   "none"
+  ],
+  "at": "ih:mid",
+  "vib_before": 41.4,
+  "vib_after": 39.7,
+  "amin": 0.1591
+ },
+ {
+  "fn": "hb_JTAN_sing_15_p06_c2_lo15",
+  "t": 0.634,
+  "lv": 12.1,
+  "ev": [
+   "none"
+  ],
+  "at": "ih:end",
+  "vib_before": 41.1,
+  "vib_after": 37.0,
+  "amin": 0.1225
+ },
+ {
+  "fn": "hb_JTAN_sing_15_p06_c2_lo15",
+  "t": 1.86,
+  "lv": 13.8,
+  "ev": [
+   "noise"
+  ],
+  "at": "ih:mid",
+  "vib_before": 41.4,
+  "vib_after": 41.9,
+  "amin": 0.278
+ },
+ {
+  "fn": "hb_JTAN_sing_15_p06_c2_lo15",
+  "t": 1.966,
+  "lv": 13.3,
+  "ev": [
+   "noise"
+  ],
+  "at": "ih:mid",
+  "vib_before": 42.3,
+  "vib_after": 40.5,
+  "amin": 0.2247
+ },
+ {
+  "fn": "hb_JTAN_sing_15_p06_c2_lo15",
+  "t": 1.972,
+  "lv": 12.5,
+  "ev": [
+   "none"
+  ],
+  "at": "ih:mid",
+  "vib_before": 41.8,
+  "vib_after": 39.0,
+  "amin": 0.1704
+ },
+ {
+  "fn": "hb_JTAN_sing_15_p06_c2_lo15",
+  "t": 2.098,
+  "lv": 14.7,
+  "ev": [
+   "folds",
+   "noise"
+  ],
+  "at": "s:mid",
+  "vib_before": 18.9,
+  "vib_after": 29.6,
+  "amin": 0.1845
+ },
+ {
+  "fn": "hb_JTAN_sing_15_p06_c2_lo15",
+  "t": 4.318,
+  "lv": 24.6,
+  "ev": [
+   "noise"
+  ],
+  "at": "t:mid",
+  "vib_before": 21.6,
+  "vib_after": 25.9,
+  "amin": 0.1713
+ },
+ {
+  "fn": "hb_JTAN_sing_15_p06_c2_lo15",
+  "t": 4.58,
+  "lv": 30.5,
+  "ev": [
+   "folds",
+   "noise"
+  ],
+  "at": "b:end",
+  "vib_before": 13.2,
+  "vib_after": 27.6,
+  "amin": 0.3
+ },
+ {
+  "fn": "hb_JLEE_sing_15_p03_c2_lo15",
+  "t": 0.458,
+  "lv": 19.1,
+  "ev": [
+   "noise"
+  ],
+  "at": "k:end",
+  "vib_before": 26.1,
+  "vib_after": 26.5,
+  "amin": 0.2643
+ },
+ {
+  "fn": "hb_JLEE_sing_15_p03_c2_lo15",
+  "t": 0.902,
+  "lv": 20.8,
+  "ev": [
+   "closure",
+   "noise"
+  ],
+  "at": "b:end",
+  "vib_before": 17.5,
+  "vib_after": 19.5,
+  "amin": 0.1914
+ },
+ {
+  "fn": "hb_JLEE_sing_15_p03_c2_lo15",
+  "t": 0.984,
+  "lv": 37.0,
+  "ev": [
+   "noise"
+  ],
+  "at": "iy:end",
+  "vib_before": 4.4,
+  "vib_after": 1.0,
+  "amin": 0.0807
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 0.522,
+  "lv": 34.2,
+  "ev": [
+   "folds",
+   "closure",
+   "noise"
+  ],
+  "at": "b:end",
+  "vib_before": 12.4,
+  "vib_after": 35.4,
+  "amin": 0.1233
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 0.8,
+  "lv": 14.2,
+  "ev": [
+   "closure",
+   "noise"
+  ],
+  "at": "ah:end",
+  "vib_before": 39.6,
+  "vib_after": 31.8,
+  "amin": 0.0873
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 0.804,
+  "lv": 14.6,
+  "ev": [
+   "folds",
+   "closure",
+   "noise"
+  ],
+  "at": "ah:end",
+  "vib_before": 39.0,
+  "vib_after": 23.0,
+  "amin": 0.0446
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 0.846,
+  "lv": 25.3,
+  "ev": [
+   "closure",
+   "noise"
+  ],
+  "at": "t:mid",
+  "vib_before": 31.0,
+  "vib_after": 21.5,
+  "amin": 0.1184
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 1.144,
+  "lv": 40.7,
+  "ev": [
+   "folds",
+   "closure",
+   "noise"
+  ],
+  "at": "d:mid",
+  "vib_before": 22.3,
+  "vib_after": 10.8,
+  "amin": 0.0519
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 1.888,
+  "lv": 23.8,
+  "ev": [
+   "none"
+  ],
+  "at": "ah:start",
+  "vib_before": 30.7,
+  "vib_after": 35.1,
+  "amin": 0.1348
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 2.236,
+  "lv": 25.2,
+  "ev": [
+   "folds",
+   "closure"
+  ],
+  "at": "t:end",
+  "vib_before": 28.4,
+  "vib_after": 18.0,
+  "amin": 0.1212
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 2.864,
+  "lv": 14.2,
+  "ev": [
+   "folds",
+   "closure",
+   "noise"
+  ],
+  "at": "ao:end",
+  "vib_before": 37.0,
+  "vib_after": 23.3,
+  "amin": 0.0423
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 3.026,
+  "lv": 21.4,
+  "ev": [
+   "none"
+  ],
+  "at": "p:end",
+  "vib_before": 17.8,
+  "vib_after": 19.6,
+  "amin": 0.1401
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 3.218,
+  "lv": 15.4,
+  "ev": [
+   "noise"
+  ],
+  "at": "ah:start",
+  "vib_before": 38.1,
+  "vib_after": 39.0,
+  "amin": 0.1142
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 3.226,
+  "lv": 16.6,
+  "ev": [
+   "noise"
+  ],
+  "at": "ah:start",
+  "vib_before": 37.9,
+  "vib_after": 40.2,
+  "amin": 0.1851
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 3.232,
+  "lv": 14.9,
+  "ev": [
+   "noise"
+  ],
+  "at": "ah:mid",
+  "vib_before": 39.0,
+  "vib_after": 41.0,
+  "amin": 0.2623
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 3.324,
+  "lv": 14.8,
+  "ev": [
+   "folds",
+   "closure",
+   "noise"
+  ],
+  "at": "ah:end",
+  "vib_before": 38.7,
+  "vib_after": 25.4,
+  "amin": 0.0338
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 3.496,
+  "lv": 13.2,
+  "ev": [
+   "noise"
+  ],
+  "at": "p:mid",
+  "vib_before": 32.0,
+  "vib_after": 28.9,
+  "amin": 0.3
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 3.506,
+  "lv": 19.3,
+  "ev": [
+   "none"
+  ],
+  "at": "p:mid",
+  "vib_before": 29.7,
+  "vib_after": 23.6,
+  "amin": 0.3
+ },
+ {
+  "fn": "hb_JTAN_sing_20_p05_c2_lo15",
+  "t": 4.082,
+  "lv": 16.2,
+  "ev": [
+   "noise"
+  ],
+  "at": "ey:mid",
+  "vib_before": 43.6,
+  "vib_after": 42.9,
+  "amin": 0.1245
+ },
+ {
+  "fn": "hb_VKOW_sing_20_p07_c2_lo15",
+  "t": 0.728,
+  "lv": 14.1,
+  "ev": [
+   "noise"
+  ],
+  "at": "aw:mid",
+  "vib_before": 39.8,
+  "vib_after": 38.1,
+  "amin": 0.1629
+ },
+ {
+  "fn": "hb_VKOW_sing_20_p07_c2_lo15",
+  "t": 0.756,
+  "lv": 13.1,
+  "ev": [
+   "folds",
+   "closure",
+   "noise"
+  ],
+  "at": "aw:end",
+  "vib_before": 27.8,
+  "vib_after": 10.3,
+  "amin": 0.028
+ },
+ {
+  "fn": "hb_VKOW_sing_20_p07_c2_lo15",
+  "t": 0.76,
+  "lv": 15.6,
+  "ev": [
+   "folds",
+   "closure",
+   "noise"
+  ],
+  "at": "aw:end",
+  "vib_before": 22.3,
+  "vib_after": 8.1,
+  "amin": 0.0196
+ },
+ {
+  "fn": "hb_VKOW_sing_20_p07_c2_lo15",
+  "t": 0.854,
+  "lv": 16.4,
+  "ev": [
+   "none"
+  ],
+  "at": "k:mid",
+  "vib_before": 27.3,
+  "vib_after": 24.2,
+  "amin": 0.1611
+ },
+ {
+  "fn": "hb_VKOW_sing_20_p07_c2_lo15",
+  "t": 1.52,
+  "lv": 12.1,
+  "ev": [
+   "none"
+  ],
+  "at": "s:end",
+  "vib_before": -0.1,
+  "vib_after": 5.5,
+  "amin": 0.0821
+ },
+ {
+  "fn": "hb_VKOW_sing_20_p07_c2_lo15",
+  "t": 1.524,
+  "lv": 13.5,
+  "ev": [
+   "none"
+  ],
+  "at": "s:end",
+  "vib_before": 5.8,
+  "vib_after": 0.5,
+  "amin": 0.0798
+ },
+ {
+  "fn": "hb_VKOW_sing_20_p07_c2_lo15",
+  "t": 3.66,
+  "lv": 15.2,
+  "ev": [
+   "noise"
+  ],
+  "at": "er:mid",
+  "vib_before": 33.6,
+  "vib_after": 37.6,
+  "amin": 0.224
+ },
+ {
+  "fn": "hb_VKOW_sing_20_p07_c2_lo15",
+  "t": 3.666,
+  "lv": 19.7,
+  "ev": [
+   "noise"
+  ],
+  "at": "er:mid",
+  "vib_before": 34.9,
+  "vib_after": 39.2,
+  "amin": 0.2681
+ },
+ {
+  "fn": "hb_VKOW_sing_20_p07_c2_lo15",
+  "t": 3.672,
+  "lv": 13.0,
+  "ev": [
+   "noise"
+  ],
+  "at": "er:mid",
+  "vib_before": 37.4,
+  "vib_after": 39.6,
+  "amin": 0.3
+ }
+]

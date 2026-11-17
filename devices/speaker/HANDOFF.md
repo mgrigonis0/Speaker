@@ -632,3 +632,13 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       - The flow solve, closures, folds and velum make 2: CHIMERA's flow methods are not needed for the clicks.
     - **Next, C2 (waits for the user's go):** the noise sources' gating (st3b part 4, aspiration too), judged by clicks
       ≤ 1.0 / s, nothing else > 1 dB worse, and the ear: cleaner, not softer.
+37. **C2, the noise gating (`runs/c2`): pass mark NOT met.**
+    - The code is in `v2.py` behind `V2_GATE` (default off, sound print unchanged).
+    - Clicks: 2.30 → 1.68 / s (GATE=1) or 1.46 (+ VTL's lower taper, `V2_GATE_LO=0.15`); the mark was ≤ 1.0.
+    - k gets about 3 dB worse in every variant (cause not found). The lower taper costs s / f 1.3-1.7 dB.
+    - The vowel-end implosion clicks mostly went.
+    - **The rest: jet noise chopped by each glottal pulse during voiced closings** (37 of 52 with the voice on, 24 in
+      pitch-period trains). Candidates: the source law (critical Reynolds number, part of C3) and / or our closings'
+      speed (step 5).
+    - The listening file is `renders/cx/c2_listen.mp3` (as built / GATE=1 / + LO, four lines).
+    - The user decides.
