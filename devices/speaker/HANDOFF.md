@@ -642,3 +642,13 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       speed (step 5).
     - The listening file is `renders/cx/c2_listen.mp3` (as built / GATE=1 / + LO, four lines).
     - The user decides.
+38. **The user's ear on C2 (2026-11-17):**
+    - "the third option was always best": fewer clicks and artifacts, more organic and intelligible; s / sh a bit
+      muffled.
+    - Now the default in `body.json` (`V2_GATE=1`, `V2_GATE_LO=0.15`); gate re-recorded, green.
+    - **New request, the pops:** `runs/pop` measured them (`pop_probe.py`). CHIMERA's p t k releases carry a
+      low-band thump 8-20 dB stronger than ours; our b d g are louder than its.
+    - Plan: C4 (releases) after C3, measuring the oral pressure in the closure and the opening rate first.
+    - The men's label-based release measure is unusable (NUS labels end inside the voicing).
+    - **Next: C3, the fricative source (`runs/st3b`)**, plus the critical-Reynolds noise law and clicks ≤ 1.0 / s as a
+      pass mark.
