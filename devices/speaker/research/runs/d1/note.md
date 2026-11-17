@@ -72,3 +72,40 @@ each.
 
 - Map: 01 / 10 (the velum's anticipation crosses obstruents), 11 (the onset limit at pulse rate; the area taper as a
   wrong proxy), a discovery line each.
+
+## How CHIMERA does the same things (read 2026-11-17, before any change; user: "see what and how chimera does it")
+**The velum** (`phonetics/planner.rs`, `control/articulators.rs`):
+- A nasal's velum gesture runs from t0 − 20 ms to t1 − 20 ms, with a 50 ms ramp in and 30 ms out, toward a port of
+  **0.45 cm²** ("ample for the murmur").
+- Obstruents carry **no velum target and no seal rule**: CHIMERA has none either.
+- Its v keeps its frication anyway, for three reasons:
+  - (a) the port is under half of ours (our plan: 1.04-1.09 cm², `SV.CONS[..][7]`)
+  - (b) it starts opening later (lowering begins 70 ms before the nasal, reaching the port near its onset), where
+    ours is full open 40 ms before the onset
+  - (c) its velum is a "bounded" key: it follows the gesture's own ramps, because with the weighted mean "a
+    strength-4 gesture at 5 % activation already took 80 %", which "spread nasality far into neighbouring vowels".
+    They hit the same problem and fixed it in the blending.
+- So the seal rule (problem 1) is physiology CHIMERA does not have. Its port size is a number to check against data
+  (ours may be twice too big).
+
+**The noise** (`airway/network.rs::compute_noise`, `voice/human_airway.rs`):
+- **One law for every jet, glottis included:** amplitude = gain × (Re² − Re_c²) for Re > Re_c = 1800, with Re from the
+  instantaneous |U| and the hydraulic diameter (Re = 2|U| / (ν √(πA))). Bounded at very high Re (÷ (1 + x / sat),
+  Re 12000).
+- **No onset limit, no envelope, no lower area taper.** The noise pulses with the voice in z / v / dh by itself, and
+  is injected downstream in the flow's direction (upstream when the flow reverses).
+- **Smooth geometric weights only:**
+  - constriction source: full below 0.35 cm², none above 0.9
+  - teeth source: by the distance behind the incisors (0.15 → 0.5 cm in, fading 2.6 → 4 cm) × the jet's area
+    (0.2 → 0.5 cm²)
+- **Why it has neither implosion bursts nor silenced voiced fricatives:** the law. Re² ∝ U² / A, and as a gap closes
+  U falls with it, so the source fades. Our law (Stevens: p ∝ U³ A^−2.5 = ρ v² (v/c) √A) grows without bound as A
+  shrinks at nearly constant U (the flow's inertia). That is the implosion burst C1 counted: 49 of 81 clicks while
+  closing. C2's onset limit and lower area taper suppressed the symptom, and as side effects silenced v / z / dh
+  (problems 2 and 3).
+- **So problems 2 and 3 share one design cause: the source law's dependence on area.** The limit and taper are
+  patches on it.
+- **The candidate:** the Re² − Re_c² law (Flanagan & Cherry 1968; Sondhi & Schroeter 1987; CHIMERA; our own
+  aspiration already uses it, with Re_c 1200 on the glottal width). It replaces the limit and the taper.
+  - Kept: C3's measured fronts, the Strouhal corner, the continuous position.
+  - One law for every jet (the map's open item "one published law for every jet including the glottis").
