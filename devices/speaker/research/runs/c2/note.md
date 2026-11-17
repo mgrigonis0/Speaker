@@ -17,7 +17,7 @@
   - `V2_GATE=2`: the limit only while the gap closes
 - **Tags:**
   - clicks (`clk_probe.py trace`): `trace_c2_gate`, `trace_c2_lo15`, `trace_c2_g2` (in `runs/clk`)
-  - bench (`HB_EAR=0`, against `cx_ours`): `c2_gate`, `c2_lo15`, `c2_g2`
+  - bench (`HB_EAR=0`, against `cx_ours`): `runs/c2_gate`, `runs/c2_lo15`, `runs/c2_g2`
 - **Listening:** `renders/cx/c2_listen.mp3`. Four lines (row, sells, moon, "Fresh fish she sells by the sea"), each
   as built, then GATE=1, then GATE=1 + LO 0.15, loudness-matched.
 
