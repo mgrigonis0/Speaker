@@ -601,6 +601,25 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       4-8; sh +26-38 over above 8 kHz; f 10-17 over above 4 kHz): the noise is injected at the teeth edge and radiated;
       the front cavity does not shape it. Gate re-recorded; green.
     **Next:** the fricative source. **Fable is no longer available (user, 2026-11-17):** Opus designs and builds, no
-    consults. Design written: `runs/st3b/design.md` (placement by exit-to-incisor distance, Strouhal-scaled source falling
+    consults. Design written: `runs/st3b/note.md` (placement by exit-to-incisor distance, Strouhal-scaled source falling
     above f_c = 0.15 v/d, one law with three gains fitted on 1-12 kHz levels, a frozen-shape filter probe first, the
     band / centroid / atlas / click tests and what to listen for); waits for the user's go; then step 4 (nasals).
+35. **CHIMERA beside v2 (`runs/cx1`, Opus 5.5, 2026-11-17; user: "compare ... see what ours does better").** CHIMERA
+    (jamesondh/chimera-vocal-synth, MIT, Rust, prescribed glottal pulse) driven by `tools/cxrun` (clone it to
+    /home/claude/ref/chimera, `cargo build --release` there, then build cxrun with `CARGO_TARGET_DIR` pointing at its
+    target) and scored by `prototype/cx_probe.py` on our bench / atlas / band / click yardsticks (probe checked: its phone
+    times and pitch, the bench's own numbers, the men's M4 centroids).
+    Result:
+    - Lines: CHIMERA gap +2.1 dB, ours +2.8.
+    - Alone: both pass 28 / 38.
+    - Ours better: stops, vowels alone.
+    - CHIMERA better: nasals (+0.4 vs +2.8 in lines), liquids / glides in lines (l 8.4 vs 15.2), fricative shapes (it
+      falls, its peaks low), clicks (0.88 / s vs ours 2.30, men 0.73).
+    Takes:
+    - st3b confirmed.
+    - **New, before step 4:** test the momentum form (state L·U) and the exact kinetic-loss solve against our clicks
+      (ours sit at vowel ends).
+    - Step 4: its velum / nasal losses first.
+    - Step 5: its gesture dynamics as the joins' model.
+    No answer to aspiration's × 9; its Ishizaka walls were already rejected (`runs/wl`).
+    Listening file `renders/cx/cx_listen_pairs.mp3` (ours then CHIMERA, four lines). Waits for the user's ear and go.

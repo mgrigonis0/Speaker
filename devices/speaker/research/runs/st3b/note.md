@@ -1,5 +1,9 @@
 # st3b — the fricative source: design (Opus 5.5, 2026-11-17; Fable no longer available, so no consult)
 
+**Question.** One source design for every fricative: where it sits, its spectrum, how levels are set, the test.
+**Prediction.** (Design only, nothing built.) The pass table under "The test" below, written before building.
+**Reading.** Waits for the build (the user's go; the CHIMERA comparison, `runs/cx1`, comes first).
+
 **Fault (st3).** Our s / sh / f spectra rise with frequency and have no front-cavity peak. In dB re the vowel at
 1-4 / 4-8 / 8-12 / 12-20 kHz:
 

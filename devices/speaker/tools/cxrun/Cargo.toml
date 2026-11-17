@@ -1,0 +1,11 @@
+[package]
+name = "cxrun"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chimera = { path = "/home/claude/ref/chimera/crates/chimera" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
