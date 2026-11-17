@@ -97,6 +97,8 @@ VP_CENTRE = os.environ.get('SPEAKER_VPC', '0') == '1'
 # SPEAKER_VPM=1 (R35): velum swing from MOCHA msak0 EMA (M27 / R34, kind meas, one man, read speech): 10-90 % 0.07 s
 # (min-jerk 0.07 / 0.507 s); opening's 90 % at the nasal closure, closing's 10 % at its release
 VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
+SEAL = os.environ.get('SPEAKER_SEAL', '0') == '1'       # D3 (runs/d3): the velopharyngeal seal during obstruents
+SEAL_STOPS = ('p', 'b', 't', 'd', 'k', 'g')
 VP_M_T = 0.07 / 0.507
 # holds (s): NUS-48E men medians (stops / fricatives / nasals / h), VocalSet row acoustics (r), NUS labels (w, y, l)
 HOLD = {'stop_vl': 0.117, 'stop_vd': 0.078, 'fric_vl': 0.131, 'S': 0.177, 'fric_vd': 0.062, 'nasal': 0.090,
@@ -561,6 +563,8 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                                           # nearest its full target wins an overlap (the r entry of "stream" had
                                           # overwritten s and t when applied last)
     prev_off = -1.0
+    # D3 (2026-11-17, runs/d3): the obstruents' holds, for the velopharyngeal seal (SPEAKER_SEAL)
+    obs = sorted([(a_, b_, p_.lower()) for k_, p_, a_, b_ in ev if k_ in ('stop', 'fric')])
     for k, ph, t_on, t_off in sorted(ev, key=lambda e: e[2]):
         tin, tout = trans(ph)
         if KIN_MRI and k != 'h' and t_on - prev_off < tin:
@@ -618,6 +622,29 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             else:
                 pr = _mj(tt, t_on - VP_LEAD - VP_TRANS + _sh, t_on - VP_LEAD + _sh)
                 pf = 1 - _mj(tt, t_off + VP_LEAD - _sh, t_off + VP_LEAD + VP_TRANS - _sh) if t_off < final else np.ones_like(tt)
+            if SEAL:
+                # D3: an obstruent needs a sealed velopharyngeal port: its pressure has nowhere else to build, and a port
+                # over ~0.2 cm^2 during one is heard as nasal emission (Warren's aerodynamic measurements). The
+                # anticipation of a nasal runs through vowels, not through an obstruent (Bell-Berti 1976; Moll & Daniloff
+                # 1971): the port starts to open at the preceding obstruent's release and is shut again at the next
+                # obstruent's onset. A stop on the same articulator right before the nasal (d n, t n, b m, p m: "hidden")
+                # is released through the nose: the port may open from the middle of its closure.
+                art_n = _ART.get(ph.lower(), ph.lower())
+                s0 = t_on - VP_LEAD - VP_TRANS + _sh
+                prev = [(a_, b_, q_) for a_, b_, q_ in obs if s0 < b_ <= t_on + 0.005]
+                if prev:
+                    a_, b_, q_ = max(prev, key=lambda r: r[1])
+                    homo = abs(b_ - t_on) < 0.005 and q_ in SEAL_STOPS and _ART.get(q_, q_) == art_n
+                    ts = max(s0, 0.5 * (a_ + b_)) if homo else b_
+                    pr = _mj(tt, ts, ts + VP_TRANS)
+                e0 = t_off + VP_LEAD + VP_TRANS - _sh
+                nxt = [(a_, b_, q_) for a_, b_, q_ in obs if t_off - 0.005 <= a_ < e0]
+                if nxt and t_off < final:
+                    a_ = min(r[0] for r in nxt)
+                    # the velum's raising is centred on the obstruent's onset, i.e. on the oral release out of the
+                    # nasal's closure: shut before it, the closed tract builds pressure and the release becomes an
+                    # inserted stop (n s -> n t s; first try, runs/d3: the bench's n s / n d / n b got 2-5 dB worse)
+                    pf = 1 - _mj(tt, a_ - 0.5 * VP_TRANS, a_ + 0.5 * VP_TRANS)
             vp = np.maximum(vp, anp * np.minimum(pr, pf)); nas.append((t_on, t_off, anp * np.minimum(pr, pf)))
         if k == 'stop':
             stops.append((ph, t_on, t_off, env.copy(), rise))
