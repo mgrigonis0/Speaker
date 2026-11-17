@@ -7,7 +7,7 @@
 60 ms of voicing re the vowel's middle) lies inside the men's distribution: median ≤ 50 cents, > 100 cents in ≤ 20 % of
 offsets. My guess at the cause: the folds' mechanics as the glottis opens (c1).
 
-**Method.** `prototype/offset_probe.py`, Praat F0. Men: every vowel → voiceless offset in the six atlas men's NUS sung
+**Method.** `prototype/offset_probe.py`, Praat F0. Scoreboards: `runs/d5base`, `runs/d5ear0`, `runs/d5hum`, `runs/d5hum2`. Men: every vowel → voiceless offset in the six atlas men's NUS sung
 files (n = 1200). Ours: the fast bench at the current default (`runs/d5base`), then with switches.
 
 **Reading.**
