@@ -131,5 +131,11 @@
   "kind": "design",
   "since": "c3",
   "why": "C3 (runs/c3; the user's ear 2026-11-17: 'the second version is clearly better'): s/z and sh/zh fronts from the Dresden man's measured tract (teeth from dental casts), obstacle source 0.4 cm behind the lip opening"
+ },
+ "SPEAKER_SEAL": {
+  "value": "1",
+  "kind": "design",
+  "since": "d3",
+  "why": "the velopharyngeal seal during obstruents (runs/d3; Warren, Bell-Berti 1976): the nasal's port opens at the preceding obstruent's release (homorganic stop: from mid-closure), its closing centred on the next obstruent's onset. The user's ear 2026-11-18: 'the intelligibility is improving'"
  }
 }
