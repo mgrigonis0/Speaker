@@ -99,3 +99,43 @@ Waits for the user.
     noise spectrum. Fricatives pooled: identified 64.4 % (man's replica) vs 82.6 % (his own); woman 35.6 vs 65.8 %.
   - **So: use the man's s and sh** (replica = target). For f use his own recording (`-reference-sound.wav`), not the
     replica.
+
+## Step 1: our 1D method on the Dresden man (`g_dvtd.py`, `dvtd_check.py`)
+**Area functions** (teeth included; 1 mm steps; `dvtd_s1_*.json`):
+- **s:** L 18.2 cm, narrowest 0.146 cm² ending 1.5 cm behind the lip opening. Then 0.27-0.49 cm² (the space
+  behind and between the incisors), then 0.7-1.2, then the lip cavity of about 1.6-1.7 cm² over its last 0.6 cm.
+- **sh:** L 20.2 cm, narrowest 0.101 cm² ending 3.9 cm behind the lips. Ahead of it a large front cavity, 2.1-5.9 cm²
+  (rounded, protruded).
+- **f:** the labiodental gap is smoothed to 0.61 cm² (the paper's own caveat). Not used.
+
+**Resonances, U_lips / U_glottis, against Dresden's own FEM and measurement:**
+
+| sound | ours 1D (Hz) | FEM / measured (Hz) |
+|---|---|---|
+| s | 1405, 2705, 3700 | 1322 / 1325, 2371 / 2375, 3326 / 3331 |
+| sh | 2035, 2905, 3790 | 1799 / 1823, 2674 / 2726, 3462 / 3521 |
+
+Ours are 6-14 % high: the 1D cut of a curved 3D tract comes out too short. This is the known G-a.2 L3 limit, and
+it is the same for all phones.
+
+**Flow noise of the replica (1.5 W, 779 cm³/s) against our probe** (st3b source: order 1, f_c = 0.15 v/d = 1.86 kHz
+for s), 1-4 / 4-8 / 8-12 / 12-20 kHz re the loudest band:
+
+| | shape | centroid |
+|---|---|---|
+| s, replica | −12.9 / 0 / −2.6 / −7.0 | 6.7 kHz |
+| s, ours, source 0.3-0.5 cm behind the lip opening | −11 to −12 / 0 / −5 to −7 / −4 to −7 | 6.2 kHz |
+| sh, replica | 0 / −7.0 / −20.8 / −21.7 | 3.0 kHz |
+| sh, ours, same place (f_c 3.0 kHz) | 0 / −5.6 to −8.1 / −7.7 to −8.6 / −5.7 to −7.5 | 3.0-3.3 kHz |
+
+- **s matches within 2-4 dB per band** with the source in the lip cavity just past the incisors. That agrees with the
+  aeroacoustic simulations (Yoshinaga et al.; Pont / Guasch et al.): most of the source sits between the lower
+  incisors and the lower lip. At the constriction's exit, s is wrong (centroid 3.1 kHz).
+- **sh:** the centroid matches, but above 8 kHz ours is 13-15 dB too strong.
+- **Order 2 (VTL)** fixes sh's top but drops s's centroid to 4.4-4.9 kHz (wrong). So the source order is not the
+  answer for sh's top. Candidates: the 1D model above the lip cavity's cross-modes (sh's lips are 2.8-4 cm²: modes
+  from about 5-6 kHz), and sh's source distributed over its long front cavity (Narayanan & Alwan 2000).
+- **What step 1 settles:**
+  - The source sits **just downstream of the incisors (the lip cavity)**, not at the exit.
+  - The st3b spectrum (order 1, Strouhal corner) is right for s.
+  - Our 1D front-cavity method works for s; for sh it fails above 8 kHz.
