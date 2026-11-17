@@ -669,3 +669,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - Clicks 0.87 / s (met); bench all −0.18 dB, fricatives −1.1 dB.
     - Open: f's geometry; the voiced fricatives' noise (z / v, lost with C2's instant fall); sh's top.
     - **numba caches module globals: pass switches read inside `run` as arguments.**
+41. **C3 kept (the user's ear 2026-11-17: "the second version is clearly better").**
+    - Now the default in `body.json`: `V2_SRC=1`, `SPEAKER_FRONT=1`, `V2_JET=0.92`, `V2_JAQ=1.9`. Gate re-recorded,
+      green.
+    - **The user's worst line:** "Give me the moon and the cold night" (the `moon` line), "the most unintelligible
+      sentence ... sounds like maybe the formants swapping quite chaotically". It is dense: v, dh × 2, m, n × 3, l, k,
+      d, t at 0.35 s per syllable, so it holds our open weak spots (voiced fricatives without noise, nasals, l).
+    - Next: a phone-by-phone diagnosis of that line (measurement), then the fix in its order.
