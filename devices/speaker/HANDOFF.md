@@ -652,3 +652,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - The men's label-based release measure is unusable (NUS labels end inside the voicing).
     - **Next: C3, the fricative source (`runs/st3b`)**, plus the critical-Reynolds noise law and clicks ≤ 1.0 / s as a
       pass mark.
+39. **C3 step 0 (`runs/c3`, `fric_probe.py`, a frequency-domain filter probe on the plan's frozen shapes): the
+    geometry fails.**
+    - The incisors are not in the area function, only the source's position. s's exit is 0.12 cm behind them; s and sh
+      have lips at 5 cm² unrounded; f has a 1.6 cm lip tube. So there is no front-cavity peak for any source position.
+    - In the probe, an incisor gap of 0.15-0.3 cm², a space of 0.4-0.8 cm behind the teeth and lips of 1-2 cm² make s
+      men-like (centroid 5.9-7.0 kHz, men 6.5).
+    - Needs measured geometry (st3b part 2). Sources: the Dresden dataset (s3 host), Narayanan et al. 1995 (paywalled:
+      the user could upload the PDF), the Ruthven masks if they hold fricatives.
+    - Waits for the user.
