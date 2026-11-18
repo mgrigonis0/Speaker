@@ -116,6 +116,7 @@ VOWEL = {'AA': 'aa', 'AH': 'ah', 'AX': 'ax', 'UW': 'uu', 'IH': 'ih', 'IY': 'ii',
 DIPH = {'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ih'), 'AY': ('aa', 'ih'), 'OY': ('aw', 'ih'), 'AW': ('aa', 'uh')}
 # D19 (runs/d19): ow and aw from the NUS men's sung paths (25 % -> 90 %): ow 521 / 1109 -> 430 / 1038 (the VocalSet "row"
 # glide sat after r: F2 911, 200 Hz back of the men's); aw 701 / 1350 -> 536 / 1152 (was aa -> uh: F2 1083 -> 1040)
+NVN = os.environ.get('SPEAKER_NVN', '0') == '1'     # D22: the velum stays lowered between nasals with no obstruent between
 XOVER = os.environ.get('SPEAKER_XOVER', '0') == '1'     # D19: consonant clusters cross over (no vowel between)
 if os.environ.get('SPEAKER_DIPH', '0') == '1':
     DIPH.update({'OW': ('ow0m', 'ow1m'), 'AW': ('aw0', 'aw1')})
@@ -753,6 +754,17 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             for ph, t_on, t_off, env, rise in stops:
                 c = c * (1.0 - (rise if t_on >= n_off - 1e-6 else env))
             vp = np.maximum(vp, c)
+    if NVN and len(nas) > 1:
+        # D22 (runs/d22): between two nasals with only vowels / sonorants between (N V N: "moon", "moon and") the velum
+        # stays lowered (Bell-Berti 1976: the velum's lowering runs through vowels; it rises for obstruents). Before, each
+        # nasal's port shut 40-75 ms after it and the next one's reopened ~75 ms before: in "moon and" the port went
+        # open-shut-open-shut-open within 0.6 s, each swing in 35 ms, and the folds' cycles jumped at every swing.
+        ns_ = sorted(nas, key=lambda r: r[0])
+        for (a1, b1, c1), (a2, b2, c2) in zip(ns_[:-1], ns_[1:]):
+            if any(not (bo <= b1 - 0.005 or ao >= a2 + 0.005) for ao, bo, qo in obs):
+                continue
+            g_ = (tt >= b1) & (tt <= a2)
+            vp[g_] = np.maximum(vp[g_], min(float(c1.max()), float(c2.max())))
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
