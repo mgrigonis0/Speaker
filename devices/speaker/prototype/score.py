@@ -127,14 +127,37 @@ if os.environ.get('SPEAKER_DIPH', '0') == '2':
 # D21: SPEAKER_DIPH=3: only aw from the path fit (the user: "down" better; the old ow kept, "row" sounded better with it)
 if os.environ.get('SPEAKER_DIPH', '0') == '3':
     DIPH.update({'AW': ('aw0p', 'aw1p')})
-DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2', '3')
-DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p')
+# D23 (runs/d23): SPEAKER_VSET=eng: every vowel target refitted to real sung English (men: NUS-48E sung + GTSinger's tenor;
+# renders/g_vowels_eng.json); the diphthongs get their own start / end targets from the same singers' 25 / 90 % paths
+VSET = os.environ.get('SPEAKER_VSET', '')
+if VSET == 'eng':
+    DIPH.update({'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ey1'), 'AY': ('ay0', 'ay1'), 'OY': ('oy0', 'oy1'), 'AW': ('aw0', 'aw1')})
+DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2', '3') or VSET == 'eng'
+DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p') + (('ow1', 'ey1', 'ay1', 'oy1') if VSET == 'eng' else ())
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
 # /w/ lip opening (cm²). 0.07 (Espy-Wilson 1992 glide relation, as used since slice 1) gave a silent w (R42: −42 dB re vowel,
 # men −21; heard "agua"). R43: declared calibration on the sound atlas (isolated a-w-a / i-w-i / u-w-u), checked held-out on the
 # R41 lines.
 W_LIP = float(os.environ.get('SPEAKER_WLIP', '0.07'))
+
+
+VIB = os.environ.get('SPEAKER_VIB', '0') == '1'
+VIB_RATE, VIB_SD = 5.2, 0.20     # D23: the NUS men's vibrato on 780 long sung vowels (runs/d21 vibrato_men.json): 5.2 Hz, sd 0.20 st
+
+
+def vibrato(f0, notes, cps, delay=0.15, ramp=0.25, min_note=0.4):
+    """D23: the men's vibrato on the written pitch: a 5.2 Hz sine of sd 0.20 st (amplitude 0.28 st) on notes of at least
+    0.4 s, fading in over 0.25 s after 0.15 s (onset not measured: flagged), continuous phase within a note"""
+    if not VIB: return f0
+    tt = np.arange(len(f0)) / cps; st = np.zeros(len(f0)); t = 0.0
+    for m, d in notes:
+        if d >= min_note:
+            s_ = (tt >= t) & (tt < t + d); u = tt[s_] - t
+            g = np.clip((u - delay) / ramp, 0, 1); g = 0.5 - 0.5 * np.cos(np.pi * g)
+            st[s_] = np.sqrt(2) * VIB_SD * g * np.sin(2 * np.pi * VIB_RATE * u)
+        t += d
+    return f0 * 2 ** (st / 12)
 
 
 def targets():
@@ -144,6 +167,9 @@ def targets():
         C = json.load(open(os.path.join(REN, 'g_cons.json')))
         for v, c in CARD.items(): _T[v] = np.array(G[c]['x'])
         for v, r in M.items(): _T[v] = np.array(r['x'])
+        if VSET == 'eng':
+            E = json.load(open(os.path.join(REN, 'g_vowels_eng.json')))
+            for v, r in E.items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
@@ -404,7 +430,7 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
 #   resonance must clear the top note, not the mean.
 # - F1 of the shape as sv_fit.formants4 reads it (closed glottis: the S1 probe's F1), on 47 cells (the probe's grid).
 OPEN_K = float(os.environ.get('SPEAKER_OPEN_K', '0'))
-OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah', 'ax', 'ow0m', 'ow1m', 'aw1', 'ow0p', 'ow1p', 'aw1p')}, 'aw0': 'aa', 'aw0p': 'aa'}
+OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah', 'ax', 'ow0m', 'ow1m', 'aw1', 'ow0p', 'ow1p', 'aw1p', 'oy0')}, 'aw0': 'aa', 'aw0p': 'aa', 'ay0': 'aa', 'ay1': 'ae', 'ey1': 'ae', 'oy1': 'ae'}
 
 
 def _f1(x):

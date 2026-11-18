@@ -29,6 +29,7 @@ def render(text, notes, ear=True):
         f0[tt >= t] = 440.0 * 2 ** ((m - 69) / 12); t += d
     if os.environ.get('D14_GLIDE') == '1':
         f0 = glide(f0, art['notes'], cps)
+    f0 = SC.vibrato(f0, art['notes'], cps)
     N = int(nf / cps * v2.FS)
     hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
     areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N)
