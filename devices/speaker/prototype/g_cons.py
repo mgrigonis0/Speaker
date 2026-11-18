@@ -88,6 +88,19 @@ def _at(s0):
     return W['O'][i], W['n'][i]
 
 
+LOCUS = os.environ.get('SPEAKER_LOCUS', '0') == '1'
+LOCUS_GROUP = dict(th='dental', dh='dental', t='alveolar_stop', d='alveolar_stop', n='alveolar_nasal', s='alveolar_fric',
+                   z='alveolar_fric', l='lateral')
+_DB = {}
+
+
+def _locus_body():
+    if 'v' not in _DB:
+        try: _DB['v'] = json.load(open(OUT)).get('locus_body') or {}
+        except Exception: _DB['v'] = {}
+    return _DB['v']
+
+
 def target(cons, x):
     """articulator vector (tongue 7, lip h, lip protrusion) for consonant `cons` laid on the context vector x"""
     x = np.array(x, float).copy()
@@ -99,6 +112,10 @@ def target(cons, x):
     place, g = PLACE[cons]
     if place == 'lips':
         x[7] = g; return x
+    if LOCUS and cons in LOCUS_GROUP:
+        # D18 (runs/d18): a coronal's tongue body moves toward its group's locus body by 1 - the men's locus slope
+        D = _locus_body().get(LOCUS_GROUP[cons])
+        if D is not None: x[0:3] = x[0:3] + D['weight'] * (np.array(D['body']) - x[0:3])
     if place in ('dental', 'alveolar', 'postalveolar'):
         # dental: the front-most wall point (the incisor edge itself is where the lip tube starts: a constriction
         # there would fall between the two tubes)

@@ -10,9 +10,9 @@ parse(text, notes) -> [(midi, seconds, onset, nucleus, coda), ...], one syllable
 - Hyphens in the text are only for reading ("ga-zing"); the dictionary's vowel count decides the syllables, and the
   total must equal the number of notes.
 Usage: python3 lyrics.py   (prints the test phrase)"""
-import re
+import os, re
 
-VOWELS = {'AA', 'AE', 'AH', 'AO', 'AW', 'AY', 'EH', 'ER', 'EY', 'IH', 'IY', 'OW', 'OY', 'UH', 'UW'}
+VOWELS = {'AA', 'AE', 'AH', 'AX', 'AO', 'AW', 'AY', 'EH', 'ER', 'EY', 'IH', 'IY', 'OW', 'OY', 'UH', 'UW'}
 _ST = {'P', 'T', 'K'}
 # legal English onsets (two and three consonants); any single consonant except NG is legal
 ONSETS2 = ({('S', c) for c in ('P', 'T', 'K', 'M', 'N', 'L', 'W', 'F')} |
@@ -46,16 +46,22 @@ def _legal(c):
     return False
 
 
+def _strip(p):
+    if p == 'AH0' and os.environ.get('SPEAKER_SCHWA', '0') == '1': return 'AX'
+    return re.sub(r'\d', '', p)
+
+
 def pron(word):
-    """ARPAbet phones (stress digits removed) of one word token, with optional [override]"""
+    """ARPAbet phones (stress digits removed) of one word token, with optional [override]. D18: with SPEAKER_SCHWA=1 an
+    unstressed AH (AH0) stays apart as AX, the schwa (runs/d18)."""
     m = re.match(r"^(.*?)\[(.+)\]$", word)
     if m:
-        return [re.sub(r'\d', '', p) for p in m.group(2).split()]
+        return [_strip(p) for p in m.group(2).split()]
     w = re.sub(r"[^a-z']", '', word.lower().replace('-', ''))
     d = _cmu()
     for key in (w, w.strip("'"), w.replace("'", '')):
         if key in d:
-            return [re.sub(r'\d', '', p) for p in d[key][0]]
+            return [_strip(p) for p in d[key][0]]
     raise KeyError(f'"{word}" is not in the CMU dictionary: give its pronunciation, e.g. {w}[HH AH0 L OW1]')
 
 

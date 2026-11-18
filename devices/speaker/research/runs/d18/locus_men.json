@@ -1,0 +1,51 @@
+{
+ "dental": {
+  "n": 199,
+  "slope": 0.517,
+  "intercept": 752.1,
+  "locus": 1558,
+  "r": 0.85
+ },
+ "alveolar_stop": {
+  "n": 528,
+  "slope": 0.476,
+  "intercept": 956.9,
+  "locus": 1826,
+  "r": 0.73
+ },
+ "alveolar_nasal": {
+  "n": 164,
+  "slope": 0.405,
+  "intercept": 1059.3,
+  "locus": 1780,
+  "r": 0.68
+ },
+ "alveolar_fric": {
+  "n": 217,
+  "slope": 0.497,
+  "intercept": 839.2,
+  "locus": 1670,
+  "r": 0.89
+ },
+ "lateral": {
+  "n": 343,
+  "slope": 0.517,
+  "intercept": 657.1,
+  "locus": 1360,
+  "r": 0.78
+ },
+ "labial": {
+  "n": 493,
+  "slope": 0.731,
+  "intercept": 252.4,
+  "locus": 938,
+  "r": 0.9
+ },
+ "velar": {
+  "n": 285,
+  "slope": 0.891,
+  "intercept": 380.2,
+  "locus": 3473,
+  "r": 0.92
+ }
+}

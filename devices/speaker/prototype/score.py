@@ -112,7 +112,7 @@ MAX_CONS = 0.5                            # share of a note its consonants may t
 PH = {'B': 'b', 'P': 'p', 'M': 'm', 'F': 'f', 'V': 'v', 'TH': 'th', 'DH': 'dh', 'T': 't', 'D': 'd', 'N': 'n',
       'S': 's', 'Z': 'z', 'L': 'l', 'SH': 'sh', 'ZH': 'zh', 'K': 'k', 'G': 'g', 'NG': 'ng', 'R': 'r', 'Y': 'j',
       'W': 'w', 'HH': 'hh'}
-VOWEL = {'AA': 'aa', 'AH': 'ah', 'UW': 'uu', 'IH': 'ih', 'IY': 'ii', 'EH': 'eh', 'AE': 'ae', 'AO': 'aw', 'UH': 'uh'}
+VOWEL = {'AA': 'aa', 'AH': 'ah', 'AX': 'ax', 'UW': 'uu', 'IH': 'ih', 'IY': 'ii', 'EH': 'eh', 'AE': 'ae', 'AO': 'aw', 'UH': 'uh'}
 DIPH = {'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ih'), 'AY': ('aa', 'ih'), 'OY': ('aw', 'ih'), 'AW': ('aa', 'uh')}
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
@@ -236,7 +236,7 @@ ONSET_MODE = os.environ.get('SPEAKER_ONSET', '0')
 BREATH_ONSET = ONSET_MODE == '1'
 RISE_EAR = ONSET_MODE in ('2', '3')
 RISE_EVERY = ONSET_MODE == '3'
-RISE_FIRST = ('aa', 'ae', 'ah', 'ao', 'aw', 'ay', 'eh', 'er', 'ey', 'ih', 'iy', 'ow', 'oy', 'uh', 'uw',
+RISE_FIRST = ('aa', 'ae', 'ah', 'ax', 'ao', 'aw', 'ay', 'eh', 'er', 'ey', 'ih', 'iy', 'ow', 'oy', 'uh', 'uw',
               'm', 'n', 'ng', 'v', 'dh', 'z', 'zh', 'jh')   # a3: the first sounds whose voice follows the rise
 RISE_RUN = 3
 
@@ -389,7 +389,7 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
 #   resonance must clear the top note, not the mean.
 # - F1 of the shape as sv_fit.formants4 reads it (closed glottis: the S1 probe's F1), on 47 cells (the probe's grid).
 OPEN_K = float(os.environ.get('SPEAKER_OPEN_K', '0'))
-OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah')}}
+OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah', 'ax')}}
 
 
 def _f1(x):

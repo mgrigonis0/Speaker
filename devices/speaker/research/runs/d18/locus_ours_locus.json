@@ -1,0 +1,37 @@
+{
+ "dh": {
+  "slope": 0.5,
+  "intercept": 771,
+  "onset_err_hz": 27
+ },
+ "d": {
+  "slope": 0.68,
+  "intercept": 588,
+  "onset_err_hz": 78
+ },
+ "n": {
+  "slope": -0.04,
+  "intercept": 571,
+  "onset_err_hz": 1154
+ },
+ "s": {
+  "slope": 0.38,
+  "intercept": 918,
+  "onset_err_hz": 136
+ },
+ "l": {
+  "slope": 0.42,
+  "intercept": 762,
+  "onset_err_hz": 62
+ },
+ "b": {
+  "slope": 0.85,
+  "intercept": 102,
+  "onset_err_hz": 46
+ },
+ "g": {
+  "slope": 1.03,
+  "intercept": -14,
+  "onset_err_hz": 181
+ }
+}
