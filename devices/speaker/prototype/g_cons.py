@@ -90,7 +90,8 @@ def _at(s0):
 
 LOCUS = os.environ.get('SPEAKER_LOCUS', '0') == '1'
 LOCUS_GROUP = dict(th='dental', dh='dental', t='alveolar_stop', d='alveolar_stop', n='alveolar_nasal', s='alveolar_fric',
-                   z='alveolar_fric', l='lateral')
+                   z='alveolar_fric')
+# D21: l is left out (its onset was already within 86 Hz of the men's; with the locus body the user heard it swallowed)
 _DB = {}
 
 

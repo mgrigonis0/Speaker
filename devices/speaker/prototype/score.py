@@ -123,7 +123,10 @@ if os.environ.get('SPEAKER_DIPH', '0') == '1':
 # path; d19's separately fitted ends passed other vowels mid-glide: "roaeuw", "beAut")
 if os.environ.get('SPEAKER_DIPH', '0') == '2':
     DIPH.update({'OW': ('ow0p', 'ow1p'), 'AW': ('aw0p', 'aw1p')})
-DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2')
+# D21: SPEAKER_DIPH=3: only aw from the path fit (the user: "down" better; the old ow kept, "row" sounded better with it)
+if os.environ.get('SPEAKER_DIPH', '0') == '3':
+    DIPH.update({'AW': ('aw0p', 'aw1p')})
+DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2', '3')
 DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p')
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
