@@ -3,6 +3,9 @@
 **Question.** The user on d22: the moon line still sounds alien. Their proposal: gather as many real spoken and sung
 words as possible and get a feel for how words should sound.
 
+**Prediction.** If ours is alien by design rather than by detail, the same deviations recur across words (a whole
+vowel set, a whole consonant class), not one word at a time.
+
 **The library** (`refs.py`; `data/refs_index.json`: 25,152 keys, 410,521 word tokens):
 
 | source | what | tokens |
