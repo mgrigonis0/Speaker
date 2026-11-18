@@ -693,3 +693,11 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - Per glottal cycle, no ear (`d9_cycles.py`): the pitch sags 3-13 st whenever the folds stop colliding (abduction)
       or the tract narrows (oral pressure / load). Each cause is about half.
     - Next: plan step 6, the folds. First measure the pitch sensitivities against human values, then fix the folds.
+
+44. **d10 (`runs/d10`, `d10_sens.py`): the folds' pitch sensitivities.**
+    - Pressure: human-like (3.9 Hz per cmH2O; human 2-4).
+    - Narrowed tract: about 20× too sensitive. A 0.1 cm² lip gives −3.7 st where pressure alone gives −0.2. At
+      0.05 cm² the folds jump +8.7 st: acoustic entrainment of light folds.
+    - Gap: they stop by adduction 0.8, so the onset / offset cycles are transients.
+    - Pass marks for step 2 are in the note. Candidates: body-cover (Story & Titze 1995 + Titze & Story 2002 rules)
+      or IF72 with tissue values.
