@@ -114,6 +114,13 @@ PH = {'B': 'b', 'P': 'p', 'M': 'm', 'F': 'f', 'V': 'v', 'TH': 'th', 'DH': 'dh', 
       'W': 'w', 'HH': 'hh'}
 VOWEL = {'AA': 'aa', 'AH': 'ah', 'AX': 'ax', 'UW': 'uu', 'IH': 'ih', 'IY': 'ii', 'EH': 'eh', 'AE': 'ae', 'AO': 'aw', 'UH': 'uh'}
 DIPH = {'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ih'), 'AY': ('aa', 'ih'), 'OY': ('aw', 'ih'), 'AW': ('aa', 'uh')}
+# D19 (runs/d19): ow and aw from the NUS men's sung paths (25 % -> 90 %): ow 521 / 1109 -> 430 / 1038 (the VocalSet "row"
+# glide sat after r: F2 911, 200 Hz back of the men's); aw 701 / 1350 -> 536 / 1152 (was aa -> uh: F2 1083 -> 1040)
+XOVER = os.environ.get('SPEAKER_XOVER', '0') == '1'     # D19: consonant clusters cross over (no vowel between)
+if os.environ.get('SPEAKER_DIPH', '0') == '1':
+    DIPH.update({'OW': ('ow0m', 'ow1m'), 'AW': ('aw0', 'aw1')})
+DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') == '1'
+DIPH_END = ('ow1m', 'aw1')
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
 # /w/ lip opening (cm²). 0.07 (Espy-Wilson 1992 glide relation, as used since slice 1) gave a silent w (R42: −42 dB re vowel,
@@ -389,7 +396,7 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
 #   resonance must clear the top note, not the mean.
 # - F1 of the shape as sv_fit.formants4 reads it (closed glottis: the S1 probe's F1), on 47 cells (the probe's grid).
 OPEN_K = float(os.environ.get('SPEAKER_OPEN_K', '0'))
-OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah', 'ax')}}
+OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah', 'ax', 'ow0m', 'ow1m', 'aw1')}, 'aw0': 'aa'}
 
 
 def _f1(x):
@@ -484,7 +491,7 @@ def timeline(sylls, P0=5.7):
         span = (t_end - coda_d) - tc
         # diphthong: the second target late in the vowel (the glide ends the syllable): at 70 % of the span
         for j, v in enumerate(vs):
-            vt.append((tc + span * (0.7 if j else 0.0), v))
+            vt.append((tc + span * ((0.5 if (DIPH_GLIDE and v in DIPH_END) else 0.7) if j else 0.0), v))
         tcc = t_end - coda_d
         for p in coda:
             kk, dd = kind(p, True); dd *= sc[k_]; ev.append((kk, p, tcc, tcc + dd)); tcc += dd
@@ -579,7 +586,13 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     x = np.empty((nchunk, 9)); x[:] = P[0]
     sj = np.ones((nchunk, len(vt) + 1)); sj[:, len(vt)] = 0.0
     for j in range(1, len(vt)):
-        s = _mj(tt, tv[j] - 0.5 * VV_TRANS, tv[j] + 0.5 * VV_TRANS); sj[:, j] = s
+        s = _mj(tt, tv[j] - 0.5 * VV_TRANS, tv[j] + 0.5 * VV_TRANS)
+        if DIPH_GLIDE and vt[j][1] in DIPH_END:
+            # D19: a diphthong glides through most of its vowel (the men's ow / aw paths move from 10 % to 75 %), not a
+            # held start and a 35 ms flip: the hand-over from the start target spans its own share of the vowel
+            w_ = 1.2 * (tv[j] - tv[j - 1])
+            s = _mj(tt, tv[j] - 0.5 * w_, tv[j] + 0.5 * w_)
+        sj[:, j] = s
         x = x + (P[j] - P[j - 1])[None, :] * s[:, None]
     vw = np.clip(sj[:, :-1] - sj[:, 1:], 0.0, 1.0)
     vp = np.zeros(nchunk); addu = np.ones(nchunk); busy = np.zeros(nchunk); son = []
@@ -630,7 +643,15 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
         env = np.minimum(rise, fall)
         if GLOT_TIMING and k == 'stop' and ph in AR.VOICELESS:
             tp = max(t_on + 0.005, t_off - GL_PEAK)
-            g = np.minimum(_mj(tt, t_on, tp), 1 - _mj(tt, tp, tp + GL_READD))
+            t_rd = tp
+            if XOVER:
+                # D19 (runs/d19): a voiceless stop released into another consonant (a cluster: "boat gently") stays
+                # voiceless until that consonant closes; the glottis re-adducts into the next consonant's onset instead
+                # of during the open gap, where it voiced a short vowel ("boat-uh-gently")
+                nx = [a_ for k_, p_, a_, b_ in ev if a_ >= t_off - 1e-9 and k_ != 'h' and (k_, p_, a_, b_) != (k, ph, t_on, t_off)]
+                if nx and min(nx) - t_off <= 2 * CV_TRANS + 1e-6:
+                    t_rd = max(tp, min(nx) - GL_READD)
+            g = np.minimum(_mj(tt, t_on, tp), np.where(tt < t_rd, 1.0, 1 - _mj(tt, t_rd, t_rd + GL_READD)))
             addu = np.minimum(addu, 1 - (1 - H_ADD) * g)
         elif ph in AR.VOICELESS or k == 'h':
             mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
