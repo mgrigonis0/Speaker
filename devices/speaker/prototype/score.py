@@ -34,7 +34,7 @@ CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))
 #                 Fujimura: ~100 cm^2/s labial / alveolar, ~25 velar; published) until the post-release shape is reached.
 # SPEAKER_VELSHUT=1  the velum is shut during an oral stop closure (an oral stop needs the pressure; no number).
 GLOT_TIMING = os.environ.get('SPEAKER_GLOT', '1') == '1'
-GL_PEAK = 0.010
+GL_PEAK = float(os.environ.get('SPEAKER_GL_PEAK', '0.010'))
 GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t/ VOT 46.9 ms = men's median
 FRONT = os.environ.get('SPEAKER_FRONT', '0') == '1'
 # phone -> (his sound, cm of his front used: from just behind his constriction's end to the lip opening)
@@ -860,6 +860,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes],
                 note_areas=[shapes[v][0] for m, d, v in notes], note_lens=[shapes[v][1] for m, d, v in notes],
                 L=float(np.mean(lens)), n_grid=n, areas=areas, aopen=aopen, rels=rels, lens=lens, vp=vp, addu=addu, free=free,
-                events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev], n_chunks=nchunk, vowel_targets=vt, vw=vw, opening=opening,
+                events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev],
+                releases=[(b, PH.get(p, p)) for k, p, a, b in ev if k == 'stop'], n_chunks=nchunk, vowel_targets=vt, vw=vw, opening=opening,
                 sonorants=[(p, k, e, int(np.argmax(e))) for p, k, e in son], vowel_shapes=shapes, x=x,
                 teeth=teeth)                    # incisors at the start of the lip tube (g_tract lip_th + protrusion); C3: s / z move it

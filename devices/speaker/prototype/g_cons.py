@@ -88,6 +88,8 @@ def _at(s0):
     return W['O'][i], W['n'][i]
 
 
+VELTIP = os.environ.get('SPEAKER_VELTIP', '0') == '1'
+VELTIP_K = float(os.environ.get('SPEAKER_VELTIP_K', '0.0'))
 LOCUS = os.environ.get('SPEAKER_LOCUS', '0') == '1'
 LOCUS_GROUP = dict(th='dental', dh='dental', t='alveolar_stop', d='alveolar_stop', n='alveolar_nasal', s='alveolar_fric',
                    z='alveolar_fric')
@@ -142,7 +144,15 @@ def target(cons, x):
             u = (P - C) / np.linalg.norm(P - C)
             Cn = P - u * (R + g)                            # g < 0: the circle reaches 0.1 cm past the wall
             d = Cn - C
-            y[0:2] += d; y[3:5] += d; y[5:7] += d
+            y[0:2] += d
+            if VELTIP:
+                # D24 (runs/d24): a velar raises the dorsum; the blade and tip stay where the vowel holds them (people's
+                # tip rests behind the lower incisors in k / g). Carrying them up with the body (the rigid translation
+                # before) brought the blade within 0.03-0.14 cm² of the palate in front of the closure: at the release
+                # the air ran through that channel and hissed at 4-11 kHz ("cold" heard "tsold")
+                y[3:5] += VELTIP_K * d; y[5:7] += VELTIP_K * d
+            else:
+                y[3:5] += d; y[5:7] += d
             y[2] += (0.5 * d[0]) if not VELAR2 else max(0.0, 0.5 * d[0] + 0.5 * fwd)   # R43: the root never moves back
             return y
         if not VELAR2:

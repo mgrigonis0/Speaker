@@ -34,7 +34,7 @@ def render(text, notes, ear=True):
     hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
     areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N)
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f, Pl,
-                            teeth=art['teeth'], holds=hv)
+                            teeth=art['teeth'], holds=hv, releases=art.get('releases'))
     cmd = SC.pitch_command(f0, areas, art['lens'], cps)
     if ear:
         (y, ug, ag), _ = SC.ear(go, cmd, f0, tt < t, cps, 400.0)

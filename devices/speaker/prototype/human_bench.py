@@ -158,7 +158,7 @@ def render(name, idx, tag='r41'):
     def set_start(sh):
         Pl['p'] = SC.breath(f0, cps, N, start=sh) if SC.BREATH_P > 0 else v2.lung(N, P0, start=sh)
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f,
-                            Pl['p'], teeth=art['teeth'], holds=hv)
+                            Pl['p'], teeth=art['teeth'], holds=hv, releases=art.get('releases'))
     f0c = SC.pitch_command(f0, areas, art['lens'], cps)       # 3b-2: through the body's map when SPEAKER_PITCHMAP=1
     fn = 'hb_%s_p%02d_%s' % (name, idx, tag)
     try:

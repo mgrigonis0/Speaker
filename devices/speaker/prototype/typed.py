@@ -68,7 +68,7 @@ def render(tag='typed'):
         hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
         areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N)
         go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f, Pl,
-                                teeth=art['teeth'], holds=hv)
+                                teeth=art['teeth'], holds=hv, releases=art.get('releases'))
         # plan revision 5: the score's notes through the body's pitch map (SPEAKER_PITCHMAP) and the singer's ear
         # (SPEAKER_EAR_N passes, listening over the notes' span); both off by default = the target itself, no pass
         cmd = SC.pitch_command(f0, areas, art['lens'], cps)

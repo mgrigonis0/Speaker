@@ -371,7 +371,7 @@ def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1):
+        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0):
     nc = len(cA); ne = len(E)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
@@ -403,6 +403,14 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             a = h00 * Af[i0, c] + h10 * Am[i0, c] + h01 * Af[i0 + 1, c] + h11 * Am[i0 + 1, c]
             if a < floor:
                 a = floor
+            ri = rel_idx[n]
+            if ri >= 0 and rel_lo[ri] <= c <= rel_hi[ri]:
+                # D24 (runs/d24): a stop's release opens at the measured rate (Poort 1995; Stevens & Bickley), not the plan's
+                ra = rel_rate[ri] * (n - rel_n0[ri])
+                if ra > rel_cap[ri, c]:
+                    ra = rel_cap[ri, c]
+                if ra > a:
+                    a = ra
             A[c] = a; l[c] = Ltot / ncell
             Vn = a * l[c] + cexp[c] * vexp[n]            # R39: active expansion adds volume to the pharynx cells
             dV_exp = cexp[c] * (vexp[n] - (vexp[n - 1] if n > 0 else 0.0))
@@ -437,7 +445,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         # The free-jet term acts on the first edge downstream of the constriction; when the constriction is the last
         # cells (lips, lip-teeth: f v, closing b p m) that edge is the lip radiation edge. Before stage 1 such a jet
         # had no edge to act on, so f and v had no noise source at all, and its speed was read from a trachea edge.
-        sq = 0.0; sd = 0.0; eq = -1; sql = 0.0
+        sq = 0.0; sd = 0.0; eq = -1; sql = 0.0; sw = 0.0; ew = -1
         ucon = u[kmin] if kmin <= ncell - 2 else u[klip]          # flow leaving the constriction cell
         amp_ = am_last; am_last = amin
         if trace:
@@ -500,6 +508,14 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             sq = (1.0 - w) * jaq * (v_ / C) ** 2 * base * nz1
             sd = w * jad * (v_ / C) * base * nz1
             eq = kmin + 1 if kmin + 1 <= ncell - 2 else -2        # -2: the lip radiation edge
+            # D24 (V2_WALL): the share of the jet that does not reach the teeth meets the palate's wall downstream of the
+            # constriction (Stevens 1998 ch. 8: a velar burst's source is the jet on the hard palate, exciting the front
+            # cavity; Shadle 1985: a wall source). A dipole like the teeth's, walld cm past the exit, x wallg.
+            if wallg > 0.0 and rel > 0.0:
+                sw = (1.0 - w) * wallg * jad * (v_ / C) * base * nz1
+                ew = kmin + 1 + int(walld / l[0])
+                if ew > ncell - 2:
+                    ew = -1; sw = 0.0
             # step 3 (fast mode): a jet leaving at the lip edge (f v) has its own gain, x JAQ. Its share rl rises smoothly
             # from 0 (the lip opening 1.5 x the narrowest cell or wider) to 1 (the lip opening is the narrowest), and the
             # free-jet source is split between the edge after the constriction and the lip edge by that share (a switch
@@ -533,6 +549,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 dp = p[a] - p[b]
                 if a == eq:
                     dp += sq
+                if a == ew:
+                    dp += sw
                 if src == 0:
                     if a == kteeth:
                         dp += sd
@@ -690,6 +708,43 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     return out, ug_o, a1_o, tr
 
 
+WALLG = float(os.environ.get('V2_WALL', '0'))      # D24: palate-wall source gain re the teeth dipole (0 = off, as before)
+WALLD = float(os.environ.get('V2_WALLD', '1.0'))   # D24: its distance past the constriction's exit, cm
+REL = os.environ.get('V2_REL', '0') == '1'
+REL_D = 0.040          # s: after this the plan's own opening rules (continuity: the cap is the plan's area at t_rel + REL_D)
+# D24: initial rates of the constriction's area after a stop's release (cm²/s). Labial 35-50 and alveolar 20-30 measured
+# (Poort 1995, MIT thesis, articulator data, first 10 ms); velar not measured there: Stevens & Bickley's synthesis range
+# for g (10-50) and the slower tongue body (Hanson & Stevens 2000): 15, flagged
+REL_RATE = dict(p=42.0, b=42.0, t=25.0, d=25.0, k=float(os.environ.get('V2_REL_K', '15')), g=float(os.environ.get('V2_REL_K', '15')))
+
+
+def release_arrays(releases, Af, Am, spf, N, ncell):
+    """releases: [(t_hold_end, phone)] -> per-sample release index and per-release cell range / rate / start / cap"""
+    idx = -np.ones(N, np.int64)
+    if not releases or Af is None:
+        return idx, np.zeros(1, np.int64), np.zeros(1, np.int64), np.zeros(1), np.zeros(1, np.int64), np.zeros((1, ncell))
+    def at(n):
+        fr = n / spf; i0 = min(int(fr), Af.shape[0] - 2); s_ = min(fr - i0, 1.0)
+        h00 = 2 * s_ ** 3 - 3 * s_ ** 2 + 1; h10 = s_ ** 3 - 2 * s_ ** 2 + s_; h01 = -2 * s_ ** 3 + 3 * s_ ** 2; h11 = s_ ** 3 - s_ ** 2
+        return np.maximum(h00 * Af[i0] + h10 * Am[i0] + h01 * Af[i0 + 1] + h11 * Am[i0 + 1], FLOOR)
+    io = int(0.55 * (ncell - 1)) + 1; lo_, hi_, rr, n0s, caps = [], [], [], [], []
+    D = int(REL_D * FS); step = int(FS / 4000)
+    for t_off, ph in releases:
+        if ph not in REL_RATE: continue
+        n0 = None
+        for n in range(max(0, int((t_off - 0.03) * FS)), min(N - D - 1, int((t_off + 0.06) * FS)), step):
+            if at(n)[io:].min() > 2 * FLOOR: n0 = n; break
+        if n0 is None: continue
+        prev = at(max(0, n0 - step))[io:]; shut = np.where(prev <= 2 * FLOOR)[0]
+        if not len(shut): continue
+        k = len(rr); lo_.append(io + shut.min()); hi_.append(io + shut.max()); rr.append(REL_RATE[ph] / FS)
+        n0s.append(max(0, n0 - step)); caps.append(at(n0s[-1] + D))
+        idx[n0s[-1]:n0s[-1] + D] = k
+    if not rr:
+        return idx, np.zeros(1, np.int64), np.zeros(1, np.int64), np.zeros(1), np.zeros(1, np.int64), np.zeros((1, ncell))
+    return idx, np.array(lo_, np.int64), np.array(hi_, np.int64), np.array(rr), np.array(n0s, np.int64), np.array(caps)
+
+
 def fold_arr():
     f = (FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy()
     f[15] = 1.0 if GPRESS == 'titze' else 0.0
@@ -717,7 +772,7 @@ def _seal(areas, cps, a, b):
     return min(b, max(a, t[k - 1] + f / cps))
 
 
-def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None, holds=None):
+def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None, holds=None, releases=None):
     """frames at cps (default CPS, the rate every plan is built at): areas (nf, ncell) glottis->lips, lens (nf), vp (nf),
     addu (nf), f0 target (nf, Hz), Pl per sample. -> (sound at 44.1 kHz, glottal flow at FS, min glottal area at FS)"""
     # plan revision 9 (2026-11-13, runs/s9): the default was 100 while every caller builds its plan at CPS = 100.227
@@ -768,9 +823,10 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
             al = 1 - np.exp(-1 / (EXPT * FS)); ve = lfilter([al], [1, -(1 - al)], tgt)
         x_ = (np.arange(ncell) + 0.5) * float(np.mean(lens)) / ncell
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
+    rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af, Am, spf, N, ncell)
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD)
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
@@ -837,7 +893,7 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4, rad=True):
     cex = np.zeros(n); cex[0] = 1.0
     o, ug, ag, _tr = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, 1.0, vex, cex,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
-                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, fold_lg() * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH, 0, 0.0, 0, 0.0, 0, 1, fold_arr())
+                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, fold_lg() * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH, 0, 0.0, 0, 0.0, 0, 1, fold_arr(), 1, *release_arrays(None, None, None, 1.0, N, n))
     return o
 
 

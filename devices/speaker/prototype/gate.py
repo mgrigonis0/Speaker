@@ -42,7 +42,7 @@ def moon():
     art, areas, lens, vp, addu, f0, cps = v2.plan('moon')
     N = int(len(lens) / cps * v2.FS)
     hv = [(a, b) for k, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
-    y, ug, ag = v2.synth(areas, lens, vp, addu, f0, v2.lung(N, 5.7), teeth=art['teeth'], holds=hv)
+    y, ug, ag = v2.synth(areas, lens, vp, addu, f0, v2.lung(N, 5.7), teeth=art['teeth'], holds=hv, releases=art.get('releases'))
     return np.asarray(y, float)
 
 
