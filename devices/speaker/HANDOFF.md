@@ -676,3 +676,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       sentence ... sounds like maybe the formants swapping quite chaotically". It is dense: v, dh × 2, m, n × 3, l, k,
       d, t at 0.35 s per syllable, so it holds our open weak spots (voiced fricatives without noise, nasals, l).
     - Next: a phone-by-phone diagnosis of that line (measurement), then the fix in its order.
+
+42. **d8 (`runs/d8`): the nasal murmur's cause is our hand-picked nose. A measured nose is behind `V2_NOSE=dang`,
+    default off. Waits for the user's ear** (`renders/d8/*_{1_now,2_measured_nose}.wav`).
+    - `nose_tf.py`: our network in the frequency domain (agrees with v2 frozen within 1-4 dB).
+    - Not the cause: the port size, the mouth side branch, the loss.
+    - d7's "as bright as a vowel" was inflated by our weak iy vowel. Measure the murmur re a following aa.
+    - The fix: Dang & Honda s1 areas and sinuses (via VTL) with Dang's circumferences. Murmur re aa error 5.6 → 1.5 dB.
+      m atlas distance in i-m-i 19.3 → 12.6. Bench −0.27 dB, nasals −0.83. Moon-line nasal F1 jumps 165 → 82 Hz.
+    - Left: our nasal resonances are 30-60 Hz wide (the men's 126-424 Hz). 2-5 kHz still bright on the bench.

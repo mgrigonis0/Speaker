@@ -96,6 +96,9 @@ GATE_FALL = float(os.environ.get('V2_GATE_FALL', '0'))   # s: the jet envelope's
 SRC = int(os.environ.get('V2_SRC', '0'))
 SRC_LAB = 6000.0
 NOSE_PER = float(os.environ.get('V2_NOSE_PER', '1'))   # D7 probe: the nose's wetted perimeter scale (its loss)
+NOSE = os.environ.get('V2_NOSE', 'map10')   # D8: 'dang' = the measured nose (Dang & Honda 1994 s1 via VTL; runs/d8)
+DANG_A = np.array([1.63, 2.07, 2.72, 3.59, 4.24, 3.26, 3.04, 3.04, 2.72, 2.5, 2.39, 2.39, 1.85, 0.76, 1.41, 1.74, 1.30, 1.74, 0.76])
+DANG_SIN = ((8, 0.185, 0.3, 11.3), (9, 0.185, 0.3, 6.8), (11, 0.145, 0.45, 33.0), (12, 0.11, 1.0, 6.2))
 TRACE = 0          # D2 probe (2026-11-17): set to 1 to keep the jet-speed trace of the last synth in LAST_TRACE
 LAST_TRACE = None
 
@@ -175,20 +178,36 @@ def build(ncell, A0, L0, vp_frac=0.55, piri=True):
         p = net.cells(np.full(4, a_ * AIR_K ** 2), l_ * AIR_K / 4)
         net.chain(p, E_STATIC, 0)
         net.edge(E_STATIC, t[min(ncell - 1, int(round(2.0 / (L0 / ncell))))], p[0], 0.0, 0.0, 0)
-    prof = np.array([2.5, 2.8, 2.4, 1.8, 1.6, 1.8, 2.2, 2.4, 2.0, 1.6, 1.4])
-    na, ndx = resample(prof, 11.0 * AIR_K); na = na * AIR_K ** 2
-    xp = np.linspace(0, 1, len(na)); per = (6.0 + 9.0 * np.sin(np.pi * np.clip((xp - 0.1) / 0.75, 0, 1))) * AIR_K * NOSE_PER
-    nz = net.cells(na, ndx, per=per)                            # nose (map 10)
-    net.chain(nz, E_STATIC, 1)
-    vel = t[int(vp_frac * (ncell - 1))]
-    port = net.edge(E_PORT, vel, nz[0], 0.5, 0.0, 0)
-    for name, pos, a_n, l_n, f, ns in (('max', 0.55, 0.05, 0.5, 450.0, 2), ('fro', 0.75, 0.04, 1.0, 1000.0, 2),
-                                         ('sph', 0.25, 0.06, 0.4, 1500.0, 1)):
-        a_n, l_n, f = a_n * AIR_K ** 2, l_n * AIR_K, f / AIR_K       # isometric: a Helmholtz resonance goes as 1 / size
-        V = a_n / l_n * (C / (2 * np.pi * f)) ** 2
-        for k in range(ns):
-            cv = net.cells([V], 1.0, wall=False)
-            net.edge(E_STATIC, nz[int(pos * (len(nz) - 1))], cv[0], l_n, a_n, 0)     # neck: own length / area
+    if NOSE == 'dang':
+        # D8 (runs/d8): the measured nose. Areas: Dang & Honda (1994) subject 1, 19 sections x 0.6 cm (11.4 cm), port end
+        # first, as VTL's Tube.cpp carries them; wetted perimeter: Dang, Honda & Suzuki's mean circumferences (TR-H-0030:
+        # posterior 3.9 cm 5.8, middle 4.4 cm 20.2, anterior 8.6 cm); sinuses: VTL's (section, neck area, neck length,
+        # volume). Isometric for the female body (AIR_K) as before.
+        na = DANG_A * AIR_K ** 2; ndx = 0.6 * AIR_K
+        xn = (np.arange(len(na)) + 0.5) * 0.6
+        per = np.where(xn < 3.9, 5.8, np.where(xn < 8.3, 20.2, 8.6)) * AIR_K * NOSE_PER
+        nz = net.cells(na, ndx, per=per)
+        net.chain(nz, E_STATIC, 1)
+        vel = t[int(vp_frac * (ncell - 1))]
+        port = net.edge(E_PORT, vel, nz[0], 0.5, 0.0, 0)
+        for k, a_n, l_n, V in DANG_SIN:
+            cv = net.cells([V * AIR_K ** 3], 1.0, wall=False)
+            net.edge(E_STATIC, nz[k], cv[0], l_n * AIR_K, a_n * AIR_K ** 2, 0)
+    else:
+        prof = np.array([2.5, 2.8, 2.4, 1.8, 1.6, 1.8, 2.2, 2.4, 2.0, 1.6, 1.4])
+        na, ndx = resample(prof, 11.0 * AIR_K); na = na * AIR_K ** 2
+        xp = np.linspace(0, 1, len(na)); per = (6.0 + 9.0 * np.sin(np.pi * np.clip((xp - 0.1) / 0.75, 0, 1))) * AIR_K * NOSE_PER
+        nz = net.cells(na, ndx, per=per)                            # nose (map 10)
+        net.chain(nz, E_STATIC, 1)
+        vel = t[int(vp_frac * (ncell - 1))]
+        port = net.edge(E_PORT, vel, nz[0], 0.5, 0.0, 0)
+        for name, pos, a_n, l_n, f, ns in (('max', 0.55, 0.05, 0.5, 450.0, 2), ('fro', 0.75, 0.04, 1.0, 1000.0, 2),
+                                             ('sph', 0.25, 0.06, 0.4, 1500.0, 1)):
+            a_n, l_n, f = a_n * AIR_K ** 2, l_n * AIR_K, f / AIR_K       # isometric: a Helmholtz resonance goes as 1 / size
+            V = a_n / l_n * (C / (2 * np.pi * f)) ** 2
+            for k in range(ns):
+                cv = net.cells([V], 1.0, wall=False)
+                net.edge(E_STATIC, nz[int(pos * (len(nz) - 1))], cv[0], l_n, a_n, 0)     # neck: own length / area
     lip = net.edge(E_RAD, t[-1], -1)
     nos = net.edge(E_RAD, nz[-1], -1)
     return net, dict(t=t, tr=tr, nz=nz, glot=g, port=port, lip=lip, nos=nos, vel=vel)
