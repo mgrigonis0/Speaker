@@ -119,8 +119,12 @@ DIPH = {'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ih'), 'AY': ('aa', 'ih'), 'OY': ('aw
 XOVER = os.environ.get('SPEAKER_XOVER', '0') == '1'     # D19: consonant clusters cross over (no vowel between)
 if os.environ.get('SPEAKER_DIPH', '0') == '1':
     DIPH.update({'OW': ('ow0m', 'ow1m'), 'AW': ('aw0', 'aw1')})
-DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') == '1'
-DIPH_END = ('ow1m', 'aw1')
+# D20 (runs/d20): SPEAKER_DIPH=2: the ends fitted as one path (the posture line between them follows the men's 25-90 %
+# path; d19's separately fitted ends passed other vowels mid-glide: "roaeuw", "beAut")
+if os.environ.get('SPEAKER_DIPH', '0') == '2':
+    DIPH.update({'OW': ('ow0p', 'ow1p'), 'AW': ('aw0p', 'aw1p')})
+DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2')
+DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p')
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
 # /w/ lip opening (cm²). 0.07 (Espy-Wilson 1992 glide relation, as used since slice 1) gave a silent w (R42: −42 dB re vowel,
@@ -396,7 +400,7 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
 #   resonance must clear the top note, not the mean.
 # - F1 of the shape as sv_fit.formants4 reads it (closed glottis: the S1 probe's F1), on 47 cells (the probe's grid).
 OPEN_K = float(os.environ.get('SPEAKER_OPEN_K', '0'))
-OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah', 'ax', 'ow0m', 'ow1m', 'aw1')}, 'aw0': 'aa'}
+OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah', 'ax', 'ow0m', 'ow1m', 'aw1', 'ow0p', 'ow1p', 'aw1p')}, 'aw0': 'aa', 'aw0p': 'aa'}
 
 
 def _f1(x):
