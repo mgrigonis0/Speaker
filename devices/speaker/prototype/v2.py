@@ -96,6 +96,7 @@ GATE_FALL = float(os.environ.get('V2_GATE_FALL', '0'))   # s: the jet envelope's
 SRC = int(os.environ.get('V2_SRC', '0'))
 SRC_LAB = 6000.0
 NOSE_PER = float(os.environ.get('V2_NOSE_PER', '1'))   # D7 probe: the nose's wetted perimeter scale (its loss)
+SINUS = os.environ.get('V2_SINUS', '1') == '1'   # D17 probe: 0 = the measured nose without its sinuses
 NOSE = os.environ.get('V2_NOSE', 'map10')   # D8: 'dang' = the measured nose (Dang & Honda 1994 s1 via VTL; runs/d8)
 DANG_A = np.array([1.63, 2.07, 2.72, 3.59, 4.24, 3.26, 3.04, 3.04, 2.72, 2.5, 2.39, 2.39, 1.85, 0.76, 1.41, 1.74, 1.30, 1.74, 0.76])
 DANG_SIN = ((8, 0.185, 0.3, 11.3), (9, 0.185, 0.3, 6.8), (11, 0.145, 0.45, 33.0), (12, 0.11, 1.0, 6.2))
@@ -204,7 +205,7 @@ def build(ncell, A0, L0, vp_frac=0.55, piri=True):
         net.chain(nz, E_STATIC, 1)
         vel = t[int(vp_frac * (ncell - 1))]
         port = net.edge(E_PORT, vel, nz[0], 0.5, 0.0, 0)
-        for k, a_n, l_n, V in DANG_SIN:
+        for k, a_n, l_n, V in (DANG_SIN if SINUS else ()):
             cv = net.cells([V * AIR_K ** 3], 1.0, wall=False)
             net.edge(E_STATIC, nz[k], cv[0], l_n * AIR_K, a_n * AIR_K ** 2, 0)
     else:
