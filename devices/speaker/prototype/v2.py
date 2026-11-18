@@ -95,6 +95,7 @@ GATE_FALL = float(os.environ.get('V2_GATE_FALL', '0'))   # s: the jet envelope's
 # lip-edge jet (f v) 6 kHz (Birkholz 2014: labiodental). 0 = the old flat band 200 Hz - V2_NOISE_HI.
 SRC = int(os.environ.get('V2_SRC', '0'))
 SRC_LAB = 6000.0
+NOSE_PER = float(os.environ.get('V2_NOSE_PER', '1'))   # D7 probe: the nose's wetted perimeter scale (its loss)
 TRACE = 0          # D2 probe (2026-11-17): set to 1 to keep the jet-speed trace of the last synth in LAST_TRACE
 LAST_TRACE = None
 
@@ -176,7 +177,7 @@ def build(ncell, A0, L0, vp_frac=0.55, piri=True):
         net.edge(E_STATIC, t[min(ncell - 1, int(round(2.0 / (L0 / ncell))))], p[0], 0.0, 0.0, 0)
     prof = np.array([2.5, 2.8, 2.4, 1.8, 1.6, 1.8, 2.2, 2.4, 2.0, 1.6, 1.4])
     na, ndx = resample(prof, 11.0 * AIR_K); na = na * AIR_K ** 2
-    xp = np.linspace(0, 1, len(na)); per = (6.0 + 9.0 * np.sin(np.pi * np.clip((xp - 0.1) / 0.75, 0, 1))) * AIR_K
+    xp = np.linspace(0, 1, len(na)); per = (6.0 + 9.0 * np.sin(np.pi * np.clip((xp - 0.1) / 0.75, 0, 1))) * AIR_K * NOSE_PER
     nz = net.cells(na, ndx, per=per)                            # nose (map 10)
     net.chain(nz, E_STATIC, 1)
     vel = t[int(vp_frac * (ncell - 1))]
