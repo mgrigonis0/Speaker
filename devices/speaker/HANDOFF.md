@@ -685,3 +685,11 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - The fix: Dang & Honda s1 areas and sinuses (via VTL) with Dang's circumferences. Murmur re aa error 5.6 → 1.5 dB.
       m atlas distance in i-m-i 19.3 → 12.6. Bench −0.27 dB, nasals −0.83. Moon-line nasal F1 jumps 165 → 82 Hz.
     - Left: our nasal resonances are 30-60 Hz wide (the men's 126-424 Hz). 2-5 kHz still bright on the bench.
+
+43. **d9 (`runs/d9`): the wobble after consonants is the folds' pitch. The measured nose is now the default; gate
+    re-recorded.**
+    - After fricatives our F0 runs −1.7 → +3.5 st within 30 ms (men 0.7 st), with F1 500 Hz off for 30-50 ms
+      (`after_probe.py`).
+    - Per glottal cycle, no ear (`d9_cycles.py`): the pitch sags 3-13 st whenever the folds stop colliding (abduction)
+      or the tract narrows (oral pressure / load). Each cause is about half.
+    - Next: plan step 6, the folds. First measure the pitch sensitivities against human values, then fix the folds.

@@ -137,5 +137,11 @@
   "kind": "design",
   "since": "d3",
   "why": "the velopharyngeal seal during obstruents (runs/d3; Warren, Bell-Berti 1976): the nasal's port opens at the preceding obstruent's release (homorganic stop: from mid-closure), its closing centred on the next obstruent's onset. The user's ear 2026-11-18: 'the intelligibility is improving'"
+ },
+ "V2_NOSE": {
+  "value": "dang",
+  "kind": "design",
+  "since": "d8",
+  "why": "the measured nose (Dang & Honda 1994 s1 areas and sinuses via VTL, Dang's circumferences) replaces the hand-picked map-10 nose: m murmur re aa error 5.6 -> 1.5 dB, i-m-i atlas 19.3 -> 12.6, bench -0.27 dB (runs/d8). The user's ear 2026-11-18: 'maybe a tiny bit better'"
  }
 }
