@@ -307,6 +307,13 @@ EAR_SMOOTH = 0.05          # s
 EAR_HUMAN = os.environ.get('SPEAKER_EAR_HUMAN', '0') == '1'
 EAR_EDGE = 0.10            # s: the reflex's latency (lower end of 100-150 ms)
 EAR_SMOOTH_H = float(os.environ.get('SPEAKER_EAR_SMOOTH_H', '0.15'))   # s: the reflex's build-up
+# D16 (runs/d16): what the ear hears is the tracker's pitch, which misreads in consonants (murmurs, irregular cycles at
+# voicing edges: octave errors). Each misreading became a command spike (clip 1.25 per pass, two passes: up to +7.7 st
+# over 50 ms): the "fast octave up and down on consonants". A singer's correction is slow (Burnett 1998; Hain 2000:
+# 100-150 ms latency, building over 150-300 ms), so no event shorter than that can steer it. SPEAKER_EAR_MED (s): the
+# ear's correction ratio is median-filtered (in log) over this window before smoothing, so an event shorter than half
+# the window cannot move the command. 0 = off (as before).
+EAR_MED = float(os.environ.get('SPEAKER_EAR_MED', '0'))
 
 
 def voice_onset(fo, cps):
@@ -354,7 +361,11 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
         r = np.where(heard, target / np.maximum(fo, 1), np.nan)
         ok = ~np.isnan(r)
         if ok.sum() <= 5: break
-        r = np.interp(fr, np.nonzero(ok)[0], r[ok]); r = np.convolve(r, np.ones(k) / k, 'same')
+        r = np.interp(fr, np.nonzero(ok)[0], r[ok])
+        if EAR_MED > 0:
+            from scipy.ndimage import median_filter
+            r = np.exp(median_filter(np.log(r), size=max(3, int(round(EAR_MED * cps)) | 1), mode='nearest'))
+        r = np.convolve(r, np.ones(k) / k, 'same')
         cmd = cmd * np.clip(r, *EAR_CLIP)
         if CMDTOP:            # revision 7 (c): the ear never commands past the tension the body's map measured
             import pitch_map2 as PM

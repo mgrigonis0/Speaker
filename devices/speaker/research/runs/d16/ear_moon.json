@@ -1,0 +1,32 @@
+{
+ "ear off": {
+  "leaps": 2,
+  "highest": 3.0,
+  "acc": 58.3,
+  "acc90": 90.6
+ },
+ "ear (declared)": {
+  "leaps": 24,
+  "highest": 14.5,
+  "acc": 3.4,
+  "acc90": 48.6
+ },
+ "ear human": {
+  "leaps": 2,
+  "highest": 2.9,
+  "acc": 10.7,
+  "acc90": 49.0
+ },
+ "ear human + median 0.15 s": {
+  "leaps": 2,
+  "highest": 2.8,
+  "acc": 10.7,
+  "acc90": 47.1
+ },
+ "ear + median 0.15 s": {
+  "leaps": 23,
+  "highest": 14.5,
+  "acc": 3.4,
+  "acc90": 52.5
+ }
+}

@@ -724,3 +724,14 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       the people (Ptrans 1044 vs 910 Pa, flow 125 vs ~120, collision kept).
     - Results: the pitch no longer jumps under a narrowed mouth. Bench −0.63 dB (stops −2.5, vowels −0.9).
       Fricatives +1.4 and f +7.5, because their noise levels were fitted with the bug; re-fit after the ear.
+
+48. **d14-d16: the "alien" consonant leaps are the fast ear.**
+    - d14: note glides were not it (user).
+    - d15: measured against real words. Leaps inside voiceless consonants: 40 % above +3 st (men 6 %). "down"'s aw has
+      no F2 glide (men 1500-1700 → 750-1150; ours flat ~1050). The plan reopens the mouth between t → d and t → l
+      (~70 ms).
+    - d16: with the ear off the folds hold through "gent-ly". The declared ear (50 ms, ×1.25 per pass) turns tracker
+      misreadings into +6 to +14 st spikes. `SPEAKER_EAR_HUMAN=1` (d5) brings the bench to 5 % (men 6 %), moon leaps
+      24 → 2, accuracy kept.
+    - Waits for the user's ear: `renders/d16/*_{1_fixes,2_fixes_slow_ear}.wav`.
+    - GTSinger English fetched and indexed (`gts.py`; DATA D3).
