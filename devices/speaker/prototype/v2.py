@@ -121,6 +121,15 @@ M1, M2 = 0.125, 0.025; K1, K2, KC = 80000.0, 8000.0, 25000.0; D1, D2 = 0.25, 0.0
 BODY = os.environ.get('V2_BODY', 'male')
 FOLD_L, AIR_K = (1.0 / 1.6, 0.87) if BODY == 'female' else (1.0, 1.0)
 ETA_K, ETA_H = 100.0, 500.0; Z1O, Z2O, Z1C, Z2C = 0.1, 0.6, 1.1, 1.9
+# D11 (runs/d11): the fold as a parameter array for run: m1 m2 M k1 k2 K kc z1o z1c z2o z2c zB d1 d2 body
+FOLD_IF72 = np.array([M1, M2, 1.0, K1, K2, 1.0, KC, Z1O, Z1C, Z2O, Z2C, 0.1, D1, D2, 0.0])
+FOLD = os.environ.get('V2_FOLD', 'if72')     # 'bc' = Story & Titze 1995 body-cover with Titze & Story 2002 values
+# The body-cover values: Titze & Story 2002's rules (archive/phys_glottis.ts_rules, the old engine's port) at a modal male
+# posture a_CT 0.2, a_TA 0.2, a_LC 0.5: lower / upper cover and body masses, their springs, the cover coupling; damping
+# ratios 0.1 / 0.6 / 0.1 (Story & Titze 1995), +1 while a mass is in contact (IF72's convention, as Z1C / Z2C);
+# thicknesses = the nodal point's split zn = T (1 + a_TA) / 3 of T 0.30; length L 1.57 cm.
+FOLD_BC = np.array([0.0599, 0.0899, 0.0899, 91187.0, 136780.0, 165564.0, 6149.0, 0.1, 1.1, 0.6, 1.6, 0.1, 0.12, 0.18, 1.0])
+LG_BC = 1.57
 A_ABD = 0.40                     # rest glottal area fully abducted (cm^2; declared)
 # m2 (2026-11-11): the rest area at full adduction is the singer's adduction (control, kind b): V2_AADD, default the
 # IF72 "normal" 0.05 carried over in R40 (never checked against a flow measure); fitted in runs/m2
@@ -312,8 +321,9 @@ def blcorr(hs, j, u, k, Rv, L, fb):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1):
+        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None):
     nc = len(cA); ne = len(E)
+    d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
     nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
     am_last = 1.0      # C2: the onset limiters' sqrt-amplitude states
@@ -321,7 +331,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     A = cA.copy(); l = cl.copy(); V = A * l
     mu = np.zeros(nc); p = np.zeros(nc); wy = np.zeros(nc); wv = np.zeros(nc); uw = np.zeros(nc)
     u = np.zeros(ne); urad = np.zeros(ne)
-    x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0
+    x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0; xb = 0.0; vb = 0.0
     out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)
     tr = np.zeros((N if trace else 1, 6))      # D2 probe: amin, v used, U/A, Bernoulli speed of the drop across the constriction, the drop, ucon
     vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT); ugl = 0.0        # ugl: |glottal flow| low-passed at 500 Hz (rev. 7)
@@ -536,8 +546,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     u[j] = 0.0
                 else:
                     A1c = max(A1, 1e-4); A2c = max(A2, 1e-4)
-                    Lj = RHO * (D1 / A1c + D2 / A2c + l[a] / (2 * A[a]) + l[b] / (2 * A[b]))
-                    Rj = 12 * MU * LG * LG * (D1 / A1c ** 3 + D2 / A2c ** 3)
+                    Lj = RHO * (d1_ / A1c + d2_ / A2c + l[a] / (2 * A[a]) + l[b] / (2 * A[b]))
+                    Rj = 12 * MU * LG * LG * (d1_ / A1c ** 3 + d2_ / A2c ** 3)
                     rk = 0.5 * RHO * abs(uo) * 1.37 / (Amin * Amin)
                     # aspiration: a noise FLOW beside the glottal flow, (Re^2 - Re_c^2) x band-limited noise (Story's LeTalker
                     # source, as the old engine applied it; map 11). R36-R43 added the same number as a pressure
@@ -591,9 +601,9 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         if A1 > 0 and A2 > 0:
             # IF72 pressure drops along the glottis, scaled so that together they equal the actual transglottal drop
             # (quasi-steady split; keeps the mass pressures between Ps and Pt when the area is tiny)
-            dA = 1.37 * 0.5 * RHO * (ug / A1) ** 2 + 0.5 * 12 * MU * LG * LG * D1 * abs(ug) / A1 ** 3
-            dB = 0.5 * 12 * MU * LG * LG * abs(ug) * (D1 / A1 ** 3 + D2 / A2 ** 3) + 0.5 * RHO * ug * ug * (1 / A2 ** 2 - 1 / A1 ** 2)
-            dC = 0.5 * 12 * MU * LG * LG * D2 * abs(ug) / A2 ** 3
+            dA = 1.37 * 0.5 * RHO * (ug / A1) ** 2 + 0.5 * 12 * MU * LG * LG * d1_ * abs(ug) / A1 ** 3
+            dB = 0.5 * 12 * MU * LG * LG * abs(ug) * (d1_ / A1 ** 3 + d2_ / A2 ** 3) + 0.5 * RHO * ug * ug * (1 / A2 ** 2 - 1 / A1 ** 2)
+            dC = 0.5 * 12 * MU * LG * LG * d2_ * abs(ug) / A2 ** 3
             tot = dA + dB + dC
             if tot > 1e-9:
                 sc = (Ps - Pt) / tot
@@ -604,13 +614,19 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             P1 = Ps; P2 = Pt
         else:
             P1 = Ps; P2 = Ps
-        F1 = P1 * LG * D1; F2 = P2 * LG * D2
-        m1 = fsz * M1 / Q; m2 = fsz * M2 / Q; k1 = fsz * K1 * Q; k2 = fsz * K2 * Q; kc = fsz * KC * Q
-        z1 = Z1C if A1 <= 0 else Z1O; z2 = Z2C if A2 <= 0 else Z2O
+        F1 = P1 * LG * d1_; F2 = P2 * LG * d2_
+        m1 = fsz * fp[0] / Q; m2 = fsz * fp[1] / Q; k1 = fsz * fp[3] * Q; k2 = fsz * fp[4] * Q; kc = fsz * fp[6] * Q
+        z1 = fp[8] if A1 <= 0 else fp[7]; z2 = fp[10] if A2 <= 0 else fp[9]
         r1 = 2 * z1 * np.sqrt(m1 * k1); r2 = 2 * z2 * np.sqrt(m2 * k2)
-        f1 = F1 - r1 * v1 - k1 * x1 * (1 + ETA_K * x1 * x1) - kc * (x1 - x2)
-        f2 = F2 - r2 * v2 - k2 * x2 * (1 + ETA_K * x2 * x2) - kc * (x2 - x1)
+        e1 = x1 - xb; e2 = x2 - xb
+        s1 = k1 * e1 * (1 + ETA_K * e1 * e1); s2 = k2 * e2 * (1 + ETA_K * e2 * e2)
+        f1 = F1 - r1 * (v1 - vb) - s1 - kc * (x1 - x2)
+        f2 = F2 - r2 * (v2 - vb) - s2 - kc * (x2 - x1)
         f1 += contact(x1, a0, k1, LG); f2 += contact(x2, a0, k2, LG)
+        if body:     # D11: Story & Titze 1995 body mass under the cover (Titze & Story 2002 values)
+            mb = fsz * fp[2] / Q; kb_ = fsz * fp[5] * Q; rb = 2 * fp[11] * np.sqrt(mb * kb_)
+            fbody = s1 + s2 + r1 * (v1 - vb) + r2 * (v2 - vb) - kb_ * xb - rb * vb
+            vb += DT * fbody / mb; xb += DT * vb
         v1 += DT * f1 / m1; v2 += DT * f2 / m2
         x1 += DT * v1; x2 += DT * v2
         o_ = u[klip] + u[knos]
@@ -620,6 +636,14 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     o_ += uw[c]
         out[n] = o_; ug_o[n] = ug; a1_o[n] = Amin
     return out, ug_o, a1_o, tr
+
+
+def fold_arr():
+    return FOLD_BC if FOLD == 'bc' else FOLD_IF72
+
+
+def fold_lg():
+    return LG_BC if FOLD == 'bc' else LG
 
 
 def mono_frames(Y):
@@ -692,7 +716,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, LG * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr())
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
@@ -759,7 +783,7 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4, rad=True):
     cex = np.zeros(n); cex[0] = 1.0
     o, ug, ag, _tr = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, 1.0, vex, cex,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
-                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, LG * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH)
+                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, fold_lg() * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH, 0, 0.0, 0, 0.0, 0, 1, fold_arr())
     return o
 
 

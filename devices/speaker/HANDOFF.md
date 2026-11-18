@@ -701,3 +701,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - Gap: they stop by adduction 0.8, so the onset / offset cycles are transients.
     - Pass marks for step 2 are in the note. Candidates: body-cover (Story & Titze 1995 + Titze & Story 2002 rules)
       or IF72 with tissue values.
+
+45. **d11 (`runs/d11`): the body-cover fold (`V2_FOLD=bc`, probe switch) fails d10's pass marks.** It is worse when
+    the mouth narrows (+4.8 st at 0.1 cm², +13.7 at 0.05) and below the human pressure sensitivity (1.2 Hz per cmH2O).
+    - Both folds lose the pitch when they stop colliding under a narrowed tract. VTL's wall damping halves it.
+    - The fold is now a parameter array passed to `run` (IF72 default, sound print unchanged).
+    - Open:
+      - the glottal air forces in the non-colliding regime
+      - the walls' damping (measured values)
+      - the men's voice-onset timing against the mouth's opening
