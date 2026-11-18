@@ -1,0 +1,36 @@
+s4c_m -> d13rk   111 phones in 8 phrases (common)
+                   n  ours A ours B change    gap A  gap B   heard right A -> B
+ALL              111    10.9   10.1  -0.80     +2.6   +1.8   
+fit songs         55    10.8   10.4  -0.46     +2.4   +1.9   
+test songs        56    11.2   10.0  -1.21     +3.0   +1.8   
+vowel             43     9.8    9.2  -0.63     +1.4   +0.8   
+stop              17    13.1   12.7  -0.34     +4.7   +4.3   
+fricative         21    13.3   11.1  -2.25     +5.8   +3.6   
+nasal             13    10.1    9.0  -1.17     +1.9   +0.8   
+liquid/glide      17    12.1    9.8  -2.30     +3.4   +1.1   
+-- sounds that moved by 0.3 dB or more (n >= 3): 8 better, 4 worse
+w                  6    24.0   11.7 -12.22    +14.8   +2.6   
+l                  3    22.8   17.6  -5.24    +14.3   +9.1   
+s                 10    13.3   10.6  -2.75     +4.4   +1.7   
+f                  3    14.7   12.0  -2.67    +10.3   +7.6   
+ih                 7    10.9    8.7  -2.21     +2.1   -0.1   
+ah                12    10.3    9.8  -0.51     +2.0   +1.5   
+hh                 3    14.1   13.6  -0.51     +8.2   +7.7   
+b                  4    11.7   11.2  -0.50     +5.0   +4.5   
+ay                 4     7.7    8.3  +0.54     -1.4   -0.8   
+d                  4    13.6   14.3  +0.71     +5.7   +6.4   
+k                  3    13.8   15.7  +1.92     +4.7   +6.6   
+iy                 3    16.9   20.8  +3.93     +8.5  +12.4   
+setting SPEAKER_FRONT: (default) -> 1
+setting SPEAKER_LAREA: (default) -> 0.25
+setting SPEAKER_SEAL: (default) -> 1
+setting SPEAKER_VELAR2: (default) -> 1
+setting SPEAKER_WLIP: (default) -> 0.25
+setting V2_GATE: (default) -> 1
+setting V2_GATE_LO: (default) -> 0.15
+setting V2_JAQ: (default) -> 1.9
+setting V2_JET: (default) -> 0.92
+setting V2_JLAB: (default) -> 40
+setting V2_NOSE: (default) -> dang
+setting V2_RADKIN: (default) -> 0
+setting V2_SRC: (default) -> 1

@@ -715,3 +715,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     collision: while the folds close every cycle the pitch holds within 1-3 st; once they stop, the narrowed tract's
     resonance captures them (+6 to +13 st). People phonate through a 2.5 mm straw (0.05 cm²) without this.
     - Next: rebuild the in-vivo straw case (Radolf et al. 2013; Horáček; Titze 2009) number by number.
+
+47. **d13 (`runs/d13`, `straw_probe.py`): two body faults found by rebuilding the in-vivo straw case. Both are
+    switches, default off; they wait for the user's ear** (`renders/d13/*_{1_now,2_fixed}.wav`).
+    - **Bug:** the exit kinetic loss is charged twice at the lips and nostrils (contractions already telescope to it):
+      `V2_RADKIN=0` charges it once.
+    - **Rest gap:** the folds rest 0.05 cm² open (IF72 default); `V2_AADD=0` rests them closed. Then the straw matches
+      the people (Ptrans 1044 vs 910 Pa, flow 125 vs ~120, collision kept).
+    - Results: the pitch no longer jumps under a narrowed mouth. Bench −0.63 dB (stops −2.5, vowels −0.9).
+      Fricatives +1.4 and f +7.5, because their noise levels were fitted with the bug; re-fit after the ear.

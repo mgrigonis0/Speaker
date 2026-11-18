@@ -1,0 +1,34 @@
+{
+ "u: at 710 Pa (measured: F0 162, Poral 220?, CQ .38)": {
+  "f0": 157.4,
+  "Poral": 0,
+  "Ptrans": 710,
+  "CQ": 0.27,
+  "U": 87,
+  "collide": true
+ },
+ "straw at 1580 Pa (measured: F0 153, Poral 670, CQ .46)": {
+  "f0": 322.1,
+  "Poral": 318,
+  "Ptrans": 1262,
+  "CQ": 0.0,
+  "U": 75,
+  "collide": false
+ },
+ "straw at 710 Pa": {
+  "f0": 166.1,
+  "Poral": 127,
+  "Ptrans": 583,
+  "CQ": 0.0,
+  "U": 38,
+  "collide": false
+ },
+ "u: at 1580 Pa": {
+  "f0": 186.3,
+  "Poral": 1,
+  "Ptrans": 1579,
+  "CQ": 0.38,
+  "U": 156,
+  "collide": true
+ }
+}

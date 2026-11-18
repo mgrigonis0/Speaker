@@ -12,6 +12,7 @@ import os, sys, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import atlas as AT, score as SC, human_bench as HB, v2, d9_cycles as D
+v2.TRACE = 1      # the oral pressure: v2's trace column 4 = the drop across the narrowest constriction
 
 F0T = 147.0
 
@@ -34,7 +35,7 @@ def held(A, L, P=6.0, addu=1.0, lip=None, dur=1.0):
     ug = np.asarray(ug, float); ag = np.asarray(ag, float)
     t, f = D.cycles(ug); s = (t > 0.5) & (t < 0.9)
     w = slice(int(0.5 * v2.FS), int(0.9 * v2.FS))
-    U = ug[w].mean(); Po = (0.5 * v2.RHO * (U / lip) ** 2 / v2.CMH2O) if lip is not None else 0.0
+    U = ug[w].mean(); Po = float(np.asarray(v2.LAST_TRACE)[w, 4].mean()) / v2.CMH2O if lip is not None else 0.0
     irregular = float(np.std(np.diff(f[s])) / np.median(f[s])) if s.sum() > 3 else np.nan
     return dict(f0=float(np.median(f[s])) if s.sum() else np.nan, collide=bool(ag[w].min() <= 0), U=float(U), Po=float(Po),
                 jit=round(irregular * 100, 2))

@@ -123,6 +123,10 @@ FOLD_L, AIR_K = (1.0 / 1.6, 0.87) if BODY == 'female' else (1.0, 1.0)
 ETA_K, ETA_H = 100.0, 500.0; Z1O, Z2O, Z1C, Z2C = 0.1, 0.6, 1.1, 1.9
 # D11 (runs/d11): the fold as a parameter array for run: m1 m2 M k1 k2 K kc z1o z1c z2o z2c zB d1 d2 body
 FOLD_IF72 = np.array([M1, M2, 1.0, K1, K2, 1.0, KC, Z1O, Z1C, Z2O, Z2C, 0.1, D1, D2, 0.0, 0.0])
+# D13 (runs/d13): the kinetic loss on leaving at the lips / nostrils. Every contraction along the tract already charges
+# 0.5 rho u^2 (1/A_b^2 - 1/A_a^2) (they telescope to 0.5 rho (U / A_exit)^2), so the radiation edge's own 0.5 rho (U / A)^2
+# charged the exit jet a second time: oral pressure behind a lip constriction ~2x. 1 = as before (double), 0 = once.
+RADKIN = int(os.environ.get('V2_RADKIN', '1'))
 GPRESS = os.environ.get('V2_GPRESS', 'if72')   # D12: 'titze' = Titze 2002's intraglottal pressures
 FOLD = os.environ.get('V2_FOLD', 'if72')     # 'bc' = Story & Titze 1995 body-cover with Titze & Story 2002 values
 # The body-cover values: Titze & Story 2002's rules (archive/phys_glottis.ts_rules, the old engine's port) at a modal male
@@ -366,7 +370,7 @@ def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None):
+        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1):
     nc = len(cA); ne = len(E)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
@@ -575,7 +579,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 Ar = A[a]
                 RR = rrk * 128 * RHO * C / (9 * np.pi ** 2 * Ar); LR = 8 * RHO / (3 * np.pi * np.sqrt(np.pi * Ar))
                 Lj = RHO * l[a] / (2 * Ar)
-                rk = 0.5 * RHO * abs(uo) / (Ar * Ar) if kin else 0.0
+                rk = 0.5 * RHO * abs(uo) / (Ar * Ar) if (kin and radkin) else 0.0     # D13: radkin 0 = no second charge
                 g = DT * RR / LR                  # inductor branch solved implicitly with the flow (stiff when the lips shut)
                 Re_ = RR / (1 + g)
                 ps = (sq if (eq == -2 and j == klip) else 0.0) + (sql if j == klip else 0.0)
@@ -765,7 +769,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr())
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN)
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
