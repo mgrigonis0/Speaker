@@ -122,13 +122,14 @@ BODY = os.environ.get('V2_BODY', 'male')
 FOLD_L, AIR_K = (1.0 / 1.6, 0.87) if BODY == 'female' else (1.0, 1.0)
 ETA_K, ETA_H = 100.0, 500.0; Z1O, Z2O, Z1C, Z2C = 0.1, 0.6, 1.1, 1.9
 # D11 (runs/d11): the fold as a parameter array for run: m1 m2 M k1 k2 K kc z1o z1c z2o z2c zB d1 d2 body
-FOLD_IF72 = np.array([M1, M2, 1.0, K1, K2, 1.0, KC, Z1O, Z1C, Z2O, Z2C, 0.1, D1, D2, 0.0])
+FOLD_IF72 = np.array([M1, M2, 1.0, K1, K2, 1.0, KC, Z1O, Z1C, Z2O, Z2C, 0.1, D1, D2, 0.0, 0.0])
+GPRESS = os.environ.get('V2_GPRESS', 'if72')   # D12: 'titze' = Titze 2002's intraglottal pressures
 FOLD = os.environ.get('V2_FOLD', 'if72')     # 'bc' = Story & Titze 1995 body-cover with Titze & Story 2002 values
 # The body-cover values: Titze & Story 2002's rules (archive/phys_glottis.ts_rules, the old engine's port) at a modal male
 # posture a_CT 0.2, a_TA 0.2, a_LC 0.5: lower / upper cover and body masses, their springs, the cover coupling; damping
 # ratios 0.1 / 0.6 / 0.1 (Story & Titze 1995), +1 while a mass is in contact (IF72's convention, as Z1C / Z2C);
 # thicknesses = the nodal point's split zn = T (1 + a_TA) / 3 of T 0.30; length L 1.57 cm.
-FOLD_BC = np.array([0.0599, 0.0899, 0.0899, 91187.0, 136780.0, 165564.0, 6149.0, 0.1, 1.1, 0.6, 1.6, 0.1, 0.12, 0.18, 1.0])
+FOLD_BC = np.array([0.0599, 0.0899, 0.0899, 91187.0, 136780.0, 165564.0, 6149.0, 0.1, 1.1, 0.6, 1.6, 0.1, 0.12, 0.18, 1.0, 0.0])
 LG_BC = 1.57
 A_ABD = 0.40                     # rest glottal area fully abducted (cm^2; declared)
 # m2 (2026-11-11): the rest area at full adduction is the singer's adduction (control, kind b): V2_AADD, default the
@@ -316,6 +317,50 @@ def blcorr(hs, j, u, k, Rv, L, fb):
         if r > 0:
             d += min(r, cap) * c[q]
     return d
+
+
+@nb.njit(cache=True)
+def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
+    """D12: Titze (2002) intraglottal pressures on the lower / upper cover masses (his appendix A14-A38, as the old
+    engine's archive/phys_glottis._titze_forces), from the two areas and the epilarynx area only: the convergent /
+    divergent split with the separation point at 1.2 x the entrance area, and the exit pressure recovery
+    ke = 2 ad / Ae (1 - ad / Ae). Lengths: thicknesses zn (lower) and T - zn (upper), fold length L. -> forces f1, f2"""
+    delta = 1e-9
+    xi1 = a1 / (2 * L); xi2 = a2 / (2 * L)
+    znot = zn / T
+    xin = (1 - znot) * xi1 + znot * xi2
+    tangent = (xi1 - xi2) / T
+    if abs(tangent) < 1e-12:
+        tangent = 1e-12
+    zd = min(T, max(0.0, -0.2 * xi1 / tangent))
+    zc = min(T, max(0.0, zn + xin / tangent))
+    a1 = max(delta, a1); a2 = max(delta, a2); an = max(delta, 2 * L * xin)
+    ad = min(a2, 1.2 * a1)
+    ke = 2 * ad / Ae * (1 - ad / Ae)
+    pkd = (psg - pe) / (1 - ke)
+    ph = 0.5 * (psg + pe)
+    if a1 > delta and a2 <= delta:
+        if zc >= zn:
+            f1 = L * zn * psg; f2 = L * ((zc - zn) * psg + (T - zc) * ph)
+        else:
+            f1 = L * (zc * psg + (zn - zc) * ph); f2 = L * (T - zn) * ph
+    elif a1 <= delta and a2 > delta:
+        if zc < zn:
+            f1 = L * (zc * ph + (zn - zc) * pe); f2 = L * (T - zn) * pe
+        else:
+            f1 = L * zn * ph; f2 = L * ((zc - zn) * ph + (T - zc) * pe)
+    elif a1 <= delta and a2 <= delta:
+        f1 = L * zn * ph; f2 = L * (T - zn) * ph
+    else:
+        if a1 < a2:
+            if zd <= zn:
+                f1 = L * (zn * psg - (zn - zd + (ad / a1) * zd) * pkd); f2 = L * (T - zn) * (psg - pkd)
+            else:
+                f1 = L * zn * (psg - (ad * ad / (an * a1)) * pkd)
+                f2 = L * ((T - zn) * psg - ((T - zd) + (ad / an) * (zd - zn)) * pkd)
+        else:
+            f1 = L * zn * (psg - (a2 * a2 / (an * a1)) * pkd); f2 = L * (T - zn) * (psg - (a2 / an) * pkd)
+    return f1, f2
 
 
 @nb.njit(cache=True, fastmath=False)
@@ -615,6 +660,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         else:
             P1 = Ps; P2 = Ps
         F1 = P1 * LG * d1_; F2 = P2 * LG * d2_
+        if fp[15] > 0.5:     # D12: Titze 2002's pressures from the geometry (the epilarynx = the tract's first cell)
+            F1, F2 = titze_forces(Ps, Pt, A1, A2, A[E[kglot, 2]], d1_, LG, d1_ + d2_)
         m1 = fsz * fp[0] / Q; m2 = fsz * fp[1] / Q; k1 = fsz * fp[3] * Q; k2 = fsz * fp[4] * Q; kc = fsz * fp[6] * Q
         z1 = fp[8] if A1 <= 0 else fp[7]; z2 = fp[10] if A2 <= 0 else fp[9]
         r1 = 2 * z1 * np.sqrt(m1 * k1); r2 = 2 * z2 * np.sqrt(m2 * k2)
@@ -639,7 +686,9 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
 
 
 def fold_arr():
-    return FOLD_BC if FOLD == 'bc' else FOLD_IF72
+    f = (FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy()
+    f[15] = 1.0 if GPRESS == 'titze' else 0.0
+    return f
 
 
 def fold_lg():

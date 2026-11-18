@@ -710,3 +710,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       - the glottal air forces in the non-colliding regime
       - the walls' damping (measured values)
       - the men's voice-onset timing against the mouth's opening
+
+46. **d12 (`runs/d12`): Titze 2002 pressures (`V2_GPRESS=titze`, probe) do not cure it.** The runaway follows
+    collision: while the folds close every cycle the pitch holds within 1-3 st; once they stop, the narrowed tract's
+    resonance captures them (+6 to +13 st). People phonate through a 2.5 mm straw (0.05 cm²) without this.
+    - Next: rebuild the in-vivo straw case (Radolf et al. 2013; Horáček; Titze 2009) number by number.
