@@ -199,10 +199,10 @@
   "why": "the glottal jet as turbulence by the same law, source spectrum and gain as every supraglottal jet (Stevens 1998), no Re threshold; replaces LeTalker's flow source and its x9. Nothing fitted. Vowel HNR 24.7 dB (men 24.3), the click at voice onset gone (runs/d25). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
  },
  "SPEAKER_GLIDE_LIB": {
-  "value": "3",
+  "value": "11",
   "kind": "design",
-  "since": "d27",
-  "why": "w labial-velar: front of the mouth kept open >= 0.5 cm2, lips 0.62 cm2, fitted to the library men's w F1-F3 (d27_wfit, runs/d27). DEBT: \"sweet\" still heard as \"sleet\". set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+  "since": "d29",
+  "why": "w refitted to the men's w F1-F3 with protrusion fixed at 1.1 cm (d29_wprot): rounding by protrusion lowers the s before it, narrowing raises it (tube model; Toda et al. 2002). set P11, the user's ear 2026-11-19 15:45 (the only \"sweet\" that \"starts to stop sounding like sleet\"; runs/d29) (was 3 since d27)"
  },
  "SPEAKER_R_AFTER_C": {
   "value": "0.043",
@@ -215,5 +215,29 @@
   "kind": "design",
   "since": "d27",
   "why": "coda l velarized, fitted to the men's final l (d27_darkl, runs/d27). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_FRONT_SHARE": {
+  "value": "1",
+  "kind": "design",
+  "since": "d28",
+  "why": "the sibilant front (C3) yields to later gestures by the tongue plan's rule; it had kept an l-like channel behind the w's rounded lips in \"sweet\". set P11, the user's ear 2026-11-19 15:45 (the only \"sweet\" that \"starts to stop sounding like sleet\"; runs/d29)"
+ },
+ "SPEAKER_LIPAHEAD": {
+  "value": "2",
+  "kind": "design",
+  "since": "d28-d29",
+  "why": "look-ahead rounding for w (Henke 1966): lip opening and protrusion start at the first lip-free consonant of its cluster. Men's s before w ends 3700 Hz (before l 4721). set P11, the user's ear 2026-11-19 15:45 (the only \"sweet\" that \"starts to stop sounding like sleet\"; runs/d29)"
+ },
+ "V2_JTOL": {
+  "value": "0.25",
+  "kind": "design",
+  "since": "d29",
+  "why": "the jet comes from the front-most of near-equal constrictions (within 1.25 x the narrowest); a protruded s had moved its jet to a palatal cell. set P11, the user's ear 2026-11-19 15:45 (the only \"sweet\" that \"starts to stop sounding like sleet\"; runs/d29)"
+ },
+ "SPEAKER_WCOART": {
+  "value": "0.2",
+  "kind": "calibration",
+  "since": "d29",
+  "why": "the w tongue moves 0.2 x (next vowel - mean vowel) tongue; engine slope vs the men's w locus (F2w = 0.25 F2v + 496) 1.03; guarded against narrowing. set P11, the user's ear 2026-11-19 15:45 (the only \"sweet\" that \"starts to stop sounding like sleet\"; runs/d29)"
  }
 }

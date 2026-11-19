@@ -768,3 +768,9 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     (w with protrusion 0.5/0.8/1.1 cm, d29_wprot), `SPEAKER_WCOART=0.2` (w anticipates a front vowel; men's locus 0.25).
     Sets `P8` (sung-matched s, bench 2.75) and `P11` (spoken-matched, 2.76); I 2.77. Waiting for the ear:
     `renders/d29/listen/{sweet,sw,sells}_I_P8_P11.mp3`.
+
+54. **2026-11-19 18:00: set P11 is the default** (`body.json`; the user's ear 15:45: P11 is the only "sweet" that
+    "starts to stop sounding like sleet", in the word and in "she sells sweet wine"; P8 no better than I). New entries
+    `SPEAKER_FRONT_SHARE=1`, `SPEAKER_LIPAHEAD=2`, `V2_JTOL=0.25`, `SPEAKER_WCOART=0.2`; `SPEAKER_GLIDE_LIB` 3 -> 11.
+    Plans hash-identical to `sets/P11.env`; gate re-recorded. "sweet swans swim in sweet wine" still "sleet" (d30).
+    Decision (user, 17:52): the woman's body (`V2_BODY=female`) waits until the man's voice is finished.
