@@ -1,0 +1,13 @@
+# d27 — the word bench, vowels at a measurable pitch, measured lips (Opus 5.5, 2026-11-19, overnight run)
+
+**Question.** Which sounds sit furthest from real men, measured word by word, and why?
+
+**Prediction.** The consonants the user flagged (w, r, final m) lead; vowels are close after d23.
+
+**Reading.**
+- `d27_bench.py`: 41 words sung alone (one note per syllable, D3) against the same words from the library's men (LibriSpeech spoken, up to 15 tokens; GTSinger / NUS sung where the word exists). Per phone: vowel F1 F2 at 25 / 50 / 75 %; sonorant F1-F3 + level; fricative centroid (1-7.5 kHz: LibriSpeech is 16 kHz) + level. Gap = mean |semitones| (+ |dB| / 3). Before (d26 E set): overall 3.24.
+- Vowels were not close. Ours F1 high and F2 central across the board (ow 610 / 1310 vs the men's ~460 / 1050; iy 422 / 1902 vs ~300 / 2230; ah 706 vs ~420). The d23 set was measured from sung tokens at every pitch: above ~180 Hz a Burg tracker reads harmonics, F1 high. `d27_vowels.py`: the men's vowels at voice F0 <= 180 Hz (sung NUS / GTSinger n 13-81 per vowel; spoken LibriSpeech n 56-66) -> runs/d27/vowels_lowf0.json.
+- The fits had also left the lips free, and the optimizer opened them to the limit (5.03 cm^2) for every vowel but u — English o / ow unrounded (likely the "beAut" in boat). English keeps lip rounding for u and o and fronts them with the tongue (Havenhill, ICPhS 2019). Lip openings measured from the Dresden Vocal Tract Dataset (two men, MRI; narrowest area in the last 1.5 cm, `g_dvtd.py`): tense u 0.35 / 0.50, tense o 0.54 / 0.83, lax u 0.95, lax o 1.74, schwa 1.69, unrounded 0.8-4.8 (a ~3.2, e / i ~2.2). `d27_fit.py` fits F1-F3 and the lip area: renders/g_vowels_low.json, `SPEAKER_VSET=low` (ow0 lip 1.24, ow1 0.74, uu 0.48, uh 1.15, ao 2.09).
+- w: d26's fit (formants only) reached the men's F1-F3 with an l's shape (a blade constriction 0.13 cm^2 behind open lips 0.84) — "sweet" heard as "sleet". `d27_wfit.py` fits a labial-velar w (front of the mouth kept open >= 0.5 cm^2, lips a target): w_lib3 (F1 370, lips 0.62) `SPEAKER_GLIDE_LIB=3`.
+- Fricatives at full band (`d27_fric.py men`, NUS 44.1 kHz): f level -17.3 dB re the vowel, centroid 4602; ours +4.5 dB. JLAB (lip-edge jet gain, calibrated on an older body to a different measure) 40 -> 3.2: f -17.2. Its spectrum is still too dark in band and too strong above 8 kHz (open). h ours -15 to -21 mid-phrase, -27 at a phrase start (men -9): open. v / dh too dark (noise weak under the voice): open.
+- Bench: E 3.24 -> F (VSET low + GLIDE_LIB 2) 2.93 -> G (+ GLIDE_LIB 3, JLAB 3.2) 2.82. ow 3.89 -> 2.80, iy 3.43 -> 1.63, ah 3.43 -> 2.21, uw 3.72 -> 2.23, f 8.61 -> 5.60.

@@ -130,16 +130,16 @@ if os.environ.get('SPEAKER_DIPH', '0') == '3':
 # D23 (runs/d23): SPEAKER_VSET=eng: every vowel target refitted to real sung English (men: NUS-48E sung + GTSinger's tenor;
 # renders/g_vowels_eng.json); the diphthongs get their own start / end targets from the same singers' 25 / 90 % paths
 VSET = os.environ.get('SPEAKER_VSET', '')
-if VSET == 'eng':
+if VSET in ('eng', 'low'):
     DIPH.update({'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ey1'), 'AY': ('ay0', 'ay1'), 'OY': ('oy0', 'oy1'), 'AW': ('aw0', 'aw1')})
-DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2', '3') or VSET == 'eng'
-DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p') + (('ow1', 'ey1', 'ay1', 'oy1') if VSET == 'eng' else ())
+DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2', '3') or VSET in ('eng', 'low')
+DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p') + (('ow1', 'ey1', 'ay1', 'oy1') if VSET in ('eng', 'low') else ())
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
 # /w/ lip opening (cm²). 0.07 (Espy-Wilson 1992 glide relation, as used since slice 1) gave a silent w (R42: −42 dB re vowel,
 # men −21; heard "agua"). R43: declared calibration on the sound atlas (isolated a-w-a / i-w-i / u-w-u), checked held-out on the
 # R41 lines.
-GLIDE_LIB = os.environ.get('SPEAKER_GLIDE_LIB', '0') == '1'   # D26: w, r targets from the library (runs/d26)
+GLIDE_LIB = int(os.environ.get('SPEAKER_GLIDE_LIB', '0'))   # 2: w with a labial-velar shape (d27_wfit)   # D26: w, r targets from the library (runs/d26)
 W_LIP = float(os.environ.get('SPEAKER_WLIP', '0.07'))
 
 
@@ -168,13 +168,13 @@ def targets():
         C = json.load(open(os.path.join(REN, 'g_cons.json')))
         for v, c in CARD.items(): _T[v] = np.array(G[c]['x'])
         for v, r in M.items(): _T[v] = np.array(r['x'])
-        if VSET == 'eng':
-            E = json.load(open(os.path.join(REN, 'g_vowels_eng.json')))
+        if VSET in ('eng', 'low'):     # D27: 'low' = refitted to the men at F0 <= 180 Hz (g_vowels_low.json)
+            E = json.load(open(os.path.join(REN, 'g_vowels_%s.json' % VSET)))
             for v, r in E.items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
         if GLIDE_LIB:     # D26: w and r fitted to the library's men's formants (d26_fit)
-            _T['w'] = np.array(C['w_lib']['x']); _T['r'] = np.array(C['r_lib']['x'])
+            _T['w'] = np.array(C[{1: 'w_lib', 2: 'w_lib2', 3: 'w_lib3'}[GLIDE_LIB]]['x']); _T['r'] = np.array(C['r_lib']['x'])
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
     return _T
