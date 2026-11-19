@@ -18,3 +18,14 @@
   at 25 % the men's are still in the onset consonant's transition (ow F2 1190 at 25 % vs 1050 at 50 %), which the engine
   adds itself. In words, ow 2.80 -> 2.13 (F2 1150 flat -> 940 rising to 1120; men 850-1170).
 - Bench H (low2 + w_lib3 + JLAB 3.2): 2.83 overall (G 2.82; ow better, hh worse: h is the largest gap, see below).
+- Diphthong ends were measured at 90 % of every token, most with a coda (mostly alveolar, which raises F2). `d27_diphend.py`:
+  word-final (open-syllable) diphthongs, men, F0 <= 180 Hz, at 75 %: ow 470 / 1010 sung (414 / 972 spoken) vs the old end
+  454 / 1106; aw 636 / 1164. ow1 and aw1 refitted from these and through the engine. Bench H 2.81; ow 2.07, aw 2.57 -> 1.69.
+- VC transitions (`d27_vc.py`, F2 over the last 120 ms into a final nasal, men spoken vs ours): "home" men 840-910 throughout,
+  ours 1118 -> 782, falling only in the last 30 ms; "mine", "rain" men rise toward the n (alveolar pull, to ~2050), ours
+  flat or falling; "down" men fall 1650 -> 1090, ours rise. Our coda nasals barely pull the vowel's end: open (likely part
+  of "home" -> "hone").
+- h: flow through h ~800 cm^3/s at a 0.42 cm^2 glottis (plausible), but the glottal source by the jet law gives h -34 dB re
+  the vowel (men -9; its spectrum is right: centroid 2500, men 2476). What we heard as h (-15 to -21 mid-phrase) is mostly
+  the supraglottal jet at the vowel's narrowest point, too bright (>8 kHz share -4 dB, men -27). Excluding the epilarynx
+  from that search (`V2_JFROM=12`) did not remove it. Open, the largest bench gap.

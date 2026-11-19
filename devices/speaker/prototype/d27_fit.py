@@ -31,6 +31,9 @@ T = {'aa': (m('aa', 'F50'), 'a'), 'ae': (m('ae', 'F50'), 'a'), 'ah': (m('ah', 'F
 LIP = {'uu': 0.43, 'uh': 0.95, 'ow0': 1.2, 'ow1': 0.69, 'aw': 1.74, 'oy0': 1.74, 'aw1': 0.95,
        'aa': 3.2, 'ah': 3.2, 'ae': 2.75, 'ay0': 3.2, 'aw0': 3.2, 'ax': 1.69,
        'eh': 2.2, 'ih': 2.2, 'ii': 2.2, 'ey': 2.2, 'ey1': 2.2, 'ay1': 2.2, 'oy1': 2.2}
+# ends of ow and aw from open syllables (d27_diphend: no coda transition; sung men, 75 %)
+DO = json.load(open(os.path.join(HERE, '..', 'research', 'runs', 'd27', 'diph_open.json')))
+T['ow1'] = (DO['ow|sung']['F75'], 'o'); T['aw1'] = (DO['aw|sung']['F75'], 'u')
 A = GTR.anatomy(GV.REF); R, mu, Ci, Pp = GV.prior(GV.REF); res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 lo = np.r_[mu - 5 * np.sqrt(np.diag(np.linalg.inv(Ci))), GV.LIP_H[0], 0.0]; hi = np.r_[mu + 5 * np.sqrt(np.diag(np.linalg.inv(Ci))), GV.LIP_H[1], 1.5]
 def fitlip(t, w, la, starts):
