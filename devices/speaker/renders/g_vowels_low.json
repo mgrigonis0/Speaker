@@ -373,40 +373,6 @@
   "lip_target": 0.95,
   "source": "men at F0 <= 180 Hz (sung NUS + GTSinger; spoken LibriSpeech if sung n < 20), d27"
  },
- "ax": {
-  "x": [
-   4.559,
-   2.726,
-   1.175,
-   7.217,
-   6.447,
-   7.793,
-   3.534,
-   0.994,
-   0.054
-  ],
-  "F": [
-   522,
-   1314,
-   2353,
-   3332
-  ],
-  "target": [
-   526.0,
-   1335.0,
-   2476.0,
-   3311.0
-  ],
-  "err_pct": [
-   -0.8,
-   -1.6,
-   -5.0,
-   0.6
-  ],
-  "lipA": 1.98,
-  "lip_target": 1.69,
-  "source": "men at F0 <= 180 Hz (sung NUS + GTSinger; spoken LibriSpeech if sung n < 20), d27"
- },
  "ay0": {
   "x": [
    4.434,
@@ -677,6 +643,40 @@
   ],
   "lipA": 2.07,
   "lip_target": 0.95,
+  "source": "men at F0 <= 180 Hz (sung NUS + GTSinger; spoken LibriSpeech if sung n < 20), d27"
+ },
+ "ax": {
+  "x": [
+   5.689,
+   3.537,
+   1.061,
+   7.654,
+   6.245,
+   8.304,
+   3.739,
+   0.903,
+   0.202
+  ],
+  "F": [
+   409,
+   1464,
+   2390,
+   3278
+  ],
+  "target": [
+   416.0,
+   1470.0,
+   2490.0,
+   3311.0
+  ],
+  "err_pct": [
+   -1.7,
+   -0.4,
+   -4.0,
+   -1.0
+  ],
+  "lipA": 1.64,
+  "lip_target": 1.69,
   "source": "men at F0 <= 180 Hz (sung NUS + GTSinger; spoken LibriSpeech if sung n < 20), d27"
  }
 }

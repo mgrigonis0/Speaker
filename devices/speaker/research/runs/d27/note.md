@@ -45,3 +45,7 @@
 - w level: ours -9 to -15 dB re the vowel in words (men -1 to -8). A w fitted with lips ~1.0 cm^2 (`SPEAKER_GLIDE_LIB=4`,
   w_lib4: F 382 / 797 / 2304, front of the mouth still >= 0.5) gives -3.5 to -5.5 (wine -12.7). Kept as an option; the
   recommended set stays at 3 (lips 0.62) until the user has heard "sweet" again.
+- "the": the men's vowel in "the" (bench refs, n 15 + 15) is 417 / 1407 spoken, 415 / 1476 sung at 50 %. ax (used only
+  with `SPEAKER_SCHWA=1`, AH0 -> AX) fitted to 416 / 1470 with the schwa's measured lips (1.69) and through the engine:
+  rendered held 429 / 1480; in the lines "the" 396-429 / 1419-1502. The d18 "thE" came from an F2-only locus and a schwa
+  target that was not the men's. Set K = I + SCHWA for listening.

@@ -9,7 +9,7 @@ import os, sys, json
 import numpy as np, parselmouth
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 OUTD = os.path.join(HERE, '..', 'research', 'runs', 'd27')
-MONO = {'aa': 'AA', 'ae': 'AE', 'ah': 'AH', 'aw': 'AO', 'eh': 'EH', 'ih': 'IH', 'ii': 'IY', 'uh': 'UH', 'uu': 'UW'}
+MONO = {'aa': 'AA', 'ae': 'AE', 'ah': 'AH', 'aw': 'AO', 'eh': 'EH', 'ih': 'IH', 'ii': 'IY', 'uh': 'UH', 'uu': 'UW', 'ax': 'AX'}
 DIPH = {'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ey1'), 'AY': ('ay0', 'ay1'), 'OY': ('oy0', 'oy1'), 'AW': ('aw0', 'aw1')}
 
 
