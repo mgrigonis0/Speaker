@@ -23,13 +23,14 @@ why is U's narrow-lipped w too quiet, what is still l-like in w, and what else m
    w as /u/'s glide with the shape prior: `w_sp1.1` (lips 0.49, protrusion 1.10, front cavity 3.1-3.6, velar 0.37,
    no front pinch; F 328 / 915 / 1954; engine 362 / 893 / 2080). `w_s30` and `w_sp0.8` sit on knife edges (rounding the
    stored x moves F2 861 -> 1087): not used.
-4. **In context the /u/-shaped w transitions abruptly** (set W11 = `SPEAKER_USHAPE=2 SPEAKER_USHAPE_W=w_sp1.1`): in
-   "we" F2 holds ~950 then jumps to ~2000 in ~30 ms (0.355-0.385 s); the default rises smoothly over ~70 ms. The plan's
-   shapes are right (lips 0.49, front cavity 3.6, velar 0.36-0.42 during the w); the jump comes from the path: the
-   constriction must travel velar -> palatal, and interpolating the tongue's parameters switches the acoustics over
-   abruptly. An abrupt formant jump out of a sonorant is an l / stop cue. "sweet" lost its s darkening with this w
-   (5146 Hz at the end). `SPEAKER_WCOART` had no effect on it (the guard scales the offset to 0). Not a candidate yet:
-   the transition path (constriction motion, or interpolation in area) is the next modelling job for w.
+4. **The /u/-shaped w in context** (set W11 = `SPEAKER_USHAPE=2 SPEAKER_USHAPE_W=w_sp1.1`). CORRECTED (same night):
+   a first reading said F2 jumped ~1000 -> 2000 in ~30 ms out of the w; that was the Burg tracker flipping between a
+   weak F2 and a strong F3. The spectrogram shows F2 rising smoothly ~900 -> 2000 over ~55 ms (0.33-0.39 s in "we").
+   Its real deviations: **F3 ~2000-2080 Hz through the w** (men 2360-2474; low F3 colours toward r), a band that runs on
+   into iy's F2 (1910); and "sweet" loses its s darkening (5146 Hz at the end; its lips 0.49 cm^2 are narrower than
+   P11's 0.68, and narrowing raises an s). `SPEAKER_WCOART` had no effect on it (the guard scales the offset to 0).
+   `SPEAKER_W_AREA` (d33, new, off): the w's onset / release interpolate area functions (Story 2005) instead of tongue
+   parameters; small effect on either w (the default's transition was already smooth). Listening set W11A vs default.
 5. **The default "we" w matches the men**: F 324 / 1077 / 2431 vs spoken men's initial w before iy 315 / 1050 / 2474
    (n 40; sung w before iy / ih 380 / 971 / 2360, n 120). Its release: F2 1057-1089 through the w, then to 1909 by
    0.41 s, core 20 -> 80 % ~40 ms (men sung 35, spoken 28). (`d28_wexit`'s "98 ms" for it was an artefact: a bogus F2
@@ -55,6 +56,7 @@ why is U's narrow-lipped w too quiet, what is still l-like in w, and what else m
 `SPEAKER_USHAPE_W` picks the w), `SPEAKER_H_ADD`, `SPEAKER_W_REL`. Data: `renders/g_shape_d32.json`
 (uu_s0.3, uu_s1.0, w_s30, w_s50, w_sp0.8, w_sp1.1), `renders/g_ey_d32.json` (not used). OWN default (HANDOFF 57).
 
-**Next (for the w).** The transition path between a velar w and a palatal vowel (move the constriction, or interpolate
-area functions) before the MRI-shaped w can replace the default; then the uu with an engine-corrected shape fit; then
-"sweet"'s s darkening needs the protrusion with that w. For h: the epilarynx and the glottal noise gain.
+**Next (for the w).** The MRI-shaped w needs its F3 up (~2000 -> ~2400: the front cavity / lip tube balance; F3 is
+~13 % low in every /u/-shaped fit, a property of these fits worth its own look) and lips that keep the s dark; then the
+uu with an engine-corrected shape fit. For "we" -> "lee": the onset from silence and the sung w's duration. For h: the
+epilarynx's opening with abduction and the glottal noise gain against vowel HNR.

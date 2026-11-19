@@ -795,8 +795,9 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 58. **d32 (`runs/d32`, broad run, night of 2026-11-19).** (1) Narrow lips are linear acoustics, not an engine loss.
     (2) **Our uu / oo / every fitted w are front-pinched** (0.19 cm^2 3 cm behind the lips, the place of an l) where
     Story's MRI /u/ has a big front cavity and a velar constriction; `d32_shape.py` fits formants + MRI shape (uu_s0.3,
-    w_sp1.1). (3) With the MRI-shaped w the w -> vowel transition jumps (~30 ms, l-like): the tongue's path between a
-    velar and a palatal constriction needs modelling first. (4) The default "we" w matches the men (formants, release
+    w_sp1.1). (3) The MRI-shaped w (W11) transitions smoothly (an earlier "jump" was a tracker artefact, corrected);
+    its F3 is low (~2000-2080 vs the men's ~2400) and it loses "sweet"'s s darkening. `SPEAKER_W_AREA` (area-function
+    transitions for w, off) changes little. Ear check: `renders/d32/listen/*_D_then_W11A.mp3`. (4) The default "we" w matches the men (formants, release
     speed ~40 ms vs 35). (5) h 20 dB quiet: slow glottal jet, the 0.30 cm^2 epilarynx; aperture alone gains ~4 dB.
     (6) aw matches the sung men; ey glides too little but the tongue cannot reach the men's F2 2048.
-    New switches, all off: `SPEAKER_USHAPE`(_W), `SPEAKER_H_ADD`, `SPEAKER_W_REL`. Defaults unchanged since 57.
+    New switches, all off: `SPEAKER_USHAPE`(_W), `SPEAKER_H_ADD`, `SPEAKER_W_REL`, `SPEAKER_W_AREA`. Defaults unchanged since 57.

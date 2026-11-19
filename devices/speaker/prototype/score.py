@@ -134,6 +134,7 @@ H_ADD_H = float(os.environ.get('SPEAKER_H_ADD', str(AR.H_ADD)))
 # d32: the w's release (s, whole min-jerk), its own instead of the lips' stop release (EMA). The men's F2 out of a w into
 # iy / ih: 20 -> 80 % in 35 ms sung (n 120), 28 spoken; ours ("we") 98. Calibrated through the engine (d32 note). 0 = EMA.
 W_REL = float(os.environ.get('SPEAKER_W_REL', '0'))
+W_AREA = os.environ.get('SPEAKER_W_AREA', '0') == '1'     # d33: the w's transitions in area, not in parameters
 VP_LEAD = AR.VP_LEAD
 # SPEAKER_VPT: the velum port's swing time (R29b; default = CV_TRANS, so nothing changes; the velum's own time is not measured)
 VP_TRANS = float(os.environ.get('SPEAKER_VPT', CV_TRANS))
@@ -840,6 +841,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             if c != 'w': continue
             nxt = [jj for jj in range(len(vt)) if tv[jj] >= ov_hold[j][1] - 0.03]
             if nxt: ov_tgt[j] = _w_coart(P[nxt[0]])
+    wpre, wsh, wtg, wout = {}, {}, {}, {}
     for i in range(nchunk):
         act = sorted(((e[i], c) for e, c in overlays if e[i] > 1e-4), key=lambda z: z[0])
         if KIN_MRI:
@@ -859,7 +861,11 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                         e *= 1.0 - ov_rise[q][i]
                 if e > 1e-4:
                     tgt = ov_tgt[j] if j in ov_tgt else (T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i]))
+                    if W_AREA and c == 'w':
+                        wpre[i] = x[i].copy(); wsh[i] = min(e * ov_ext[j], 1.0); wtg[i] = tgt
                     x[i] = x[i] + (tgt - x[i]) * min(e * ov_ext[j], 1.0)      # revision 9: the body stops at its target
+                    if W_AREA and c == 'w':
+                        wout[i] = x[i].copy()
             continue
         for e, c in act:
             tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
@@ -915,6 +921,18 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
         if n_grid or n2 == n:
             break
         n = n2
+    if W_AREA and wsh:
+        # d33 (SPEAKER_W_AREA): the w's onset and release interpolate AREA FUNCTIONS (Story 2005's transitions), not the
+        # tongue's parameters: (1 - share) x the tract before the w's pull + share x the w's own tract, per cell, and the
+        # length likewise. Parameter interpolation moved the constriction from velar (w) to palatal (iy) through shapes
+        # whose resonances switch over abruptly (F2 jumped ~1000 -> 2000 Hz in ~30 ms out of the /u/-shaped w: an l / stop
+        # cue, runs/d32); area interpolation narrows one constriction while the other opens. Frames where a later gesture
+        # moved the tongue after the w keep the parameter path.
+        for i, sh in wsh.items():
+            if sh <= 1e-3 or sh >= 0.999 or not np.allclose(x[i], wout[i]): continue
+            a0, l0 = frame_areas(wpre[i], n); a1, l1 = frame_areas(wtg[i], n)
+            areas[i] = (1 - sh) * a0 + sh * a1; lens[i] = (1 - sh) * l0 + sh * l1
+            aopen[i] = (1 - sh) * frame_open(wpre[i], n) + sh * frame_open(wtg[i], n)
     # C3 (plan revision 12, 2026-11-17; runs/c3): the measured front of a sibilant. Our geometric tract has no incisors
     # in the airway (the lip tube starts at the incisor edge), so s had no front cavity and no peak (runs/c3 step 0).
     # SPEAKER_FRONT=1: during an s / z gesture the last FRONT_LEN cm of the area function (and the true opening) move,
