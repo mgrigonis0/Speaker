@@ -130,10 +130,10 @@ if os.environ.get('SPEAKER_DIPH', '0') == '3':
 # D23 (runs/d23): SPEAKER_VSET=eng: every vowel target refitted to real sung English (men: NUS-48E sung + GTSinger's tenor;
 # renders/g_vowels_eng.json); the diphthongs get their own start / end targets from the same singers' 25 / 90 % paths
 VSET = os.environ.get('SPEAKER_VSET', '')
-if VSET in ('eng', 'low'):
+if VSET in ('eng', 'low', 'low2'):
     DIPH.update({'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ey1'), 'AY': ('ay0', 'ay1'), 'OY': ('oy0', 'oy1'), 'AW': ('aw0', 'aw1')})
-DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2', '3') or VSET in ('eng', 'low')
-DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p') + (('ow1', 'ey1', 'ay1', 'oy1') if VSET in ('eng', 'low') else ())
+DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2', '3') or VSET in ('eng', 'low', 'low2')
+DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p') + (('ow1', 'ey1', 'ay1', 'oy1') if VSET in ('eng', 'low', 'low2') else ())
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
 # /w/ lip opening (cm²). 0.07 (Espy-Wilson 1992 glide relation, as used since slice 1) gave a silent w (R42: −42 dB re vowel,
@@ -168,7 +168,7 @@ def targets():
         C = json.load(open(os.path.join(REN, 'g_cons.json')))
         for v, c in CARD.items(): _T[v] = np.array(G[c]['x'])
         for v, r in M.items(): _T[v] = np.array(r['x'])
-        if VSET in ('eng', 'low'):     # D27: 'low' = refitted to the men at F0 <= 180 Hz (g_vowels_low.json)
+        if VSET in ('eng', 'low', 'low2'):     # D27: 'low' = refitted to the men at F0 <= 180 Hz (g_vowels_low.json)
             E = json.load(open(os.path.join(REN, 'g_vowels_%s.json' % VSET)))
             for v, r in E.items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])

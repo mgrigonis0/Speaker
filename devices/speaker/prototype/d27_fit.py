@@ -1,6 +1,7 @@
 """D27: vowel targets refitted to the men's vowels measured at voice F0 <= 180 Hz (d27_vowels: NUS / GTSinger sung men,
 LibriSpeech spoken where the sung count is under 20), as d23_fit does it (posture prior, physical limits; F1-F3 from the
-men, F4 from the nearest cardinal at low weight). Monophthongs at 50 %, diphthongs 25 % -> 90 %.
+men, F4 from the nearest cardinal at low weight). Monophthongs at 50 %, diphthongs 25 % -> 90 % (the narrow ones, ow and ey, start at 50 %: at 25 % they are still in the
+onset consonant's transition; the engine adds its own, LOCUS).
 Lips: our fits so far left the lips free, and the optimizer opened them to the limit (5.03 cm^2) for nearly every vowel,
 English o and ow included (unrounded). Measured lip openings (narrowest area in the last 1.5 cm, Dresden Vocal Tract
 Dataset, two men, MRI; g_dvtd.py): tense u 0.35 / 0.50, tense o 0.54 / 0.83, lax u 0.95, lax o 1.74, schwa 1.69,
@@ -12,7 +13,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import g_tract as GTR, g_vowels as GV, g_tongue as GT
 from scipy.optimize import minimize
-OUT = os.path.join(HERE, '..', 'renders', 'g_vowels_low%s.json' % os.environ.get('D27_PART', ''))
+CORR = os.environ.get('D27_CORR')        # engine pass (d27_engine): target x (men / rendered) -> g_vowels_low2
+OUT = os.path.join(HERE, '..', 'renders', 'g_vowels_low%s%s.json' % ('2' if CORR else '', os.environ.get('D27_PART', '')))
 M = json.load(open(os.path.join(HERE, '..', 'research', 'runs', 'd27', 'vowels_lowf0.json')))
 def m(v, q):
     r = M.get(v + '|sung')
@@ -23,8 +25,8 @@ F4 = {c: G[c]['F'][3] for c in 'aeiou'}
 T = {'aa': (m('aa', 'F50'), 'a'), 'ae': (m('ae', 'F50'), 'a'), 'ah': (m('ah', 'F50'), 'a'), 'aw': (m('ao', 'F50'), 'o'),
      'eh': (m('eh', 'F50'), 'e'), 'ih': (m('ih', 'F50'), 'i'), 'ii': (m('iy', 'F50'), 'i'), 'uh': (m('uh', 'F50'), 'u'),
      'uu': (m('uw', 'F50'), 'u'), 'ax': (m('ah', 'F50'), 'a'),
-     'ey': (m('ey', 'F25'), 'e'), 'ey1': (m('ey', 'F90'), 'i'), 'ay0': (m('ay', 'F25'), 'a'), 'ay1': (m('ay', 'F90'), 'i'),
-     'oy0': (m('oy', 'F25'), 'o'), 'oy1': (m('oy', 'F90'), 'i'), 'ow0': (m('ow', 'F25'), 'o'), 'ow1': (m('ow', 'F90'), 'o'),
+     'ey': (m('ey', 'F50'), 'e'), 'ey1': (m('ey', 'F90'), 'i'), 'ay0': (m('ay', 'F25'), 'a'), 'ay1': (m('ay', 'F90'), 'i'),
+     'oy0': (m('oy', 'F25'), 'o'), 'oy1': (m('oy', 'F90'), 'i'), 'ow0': (m('ow', 'F50'), 'o'), 'ow1': (m('ow', 'F90'), 'o'),
      'aw0': (m('aw', 'F25'), 'a'), 'aw1': (m('aw', 'F90'), 'u')}
 LIP = {'uu': 0.43, 'uh': 0.95, 'ow0': 1.2, 'ow1': 0.69, 'aw': 1.74, 'oy0': 1.74, 'aw1': 0.95,
        'aa': 3.2, 'ah': 3.2, 'ae': 2.75, 'ay0': 3.2, 'aw0': 3.2, 'ax': 1.69,
@@ -45,6 +47,10 @@ def fitlip(t, w, la, starts):
 for k, (f, card) in T.items():
     if k in res or (len(sys.argv) > 1 and k not in sys.argv[1:]): continue
     t = np.array(list(f[:3]) + [F4[card]], float); w = np.array([1.0, 1.0, 0.5, 0.15])
+    if CORR:
+        RR = json.load(open(os.path.join(HERE, '..', 'research', 'runs', 'd27', CORR))); rend = RR[k if k in RR else 'ah']
+        PV = json.load(open(os.path.join(HERE, '..', 'renders', 'g_vowels_low.json'))); prev = PV[k if k in RR else 'ah']['F'][:3]
+        t[:3] = t[:3] * np.array(prev) / np.array(rend)    # the fit model's F -> what the engine renders from it
     starts = [np.array(G[c]['x']) for c in (card, 'a', 'e')] + [np.r_[mu, 0.6, 0.3]]
     x, c = fitlip(t, w, LIP[k], starts); F, a, seg = GV.formants(A, x, R)
     res[k] = dict(x=x.round(3).tolist(), F=np.round(F).tolist(), target=np.round(t).tolist(), err_pct=np.round(100 * (F / t - 1), 1).tolist(), lipA=round(float(a[-1]), 2), lip_target=LIP[k],

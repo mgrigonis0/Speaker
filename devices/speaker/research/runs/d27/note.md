@@ -11,3 +11,10 @@
 - w: d26's fit (formants only) reached the men's F1-F3 with an l's shape (a blade constriction 0.13 cm^2 behind open lips 0.84) — "sweet" heard as "sleet". `d27_wfit.py` fits a labial-velar w (front of the mouth kept open >= 0.5 cm^2, lips a target): w_lib3 (F1 370, lips 0.62) `SPEAKER_GLIDE_LIB=3`.
 - Fricatives at full band (`d27_fric.py men`, NUS 44.1 kHz): f level -17.3 dB re the vowel, centroid 4602; ours +4.5 dB. JLAB (lip-edge jet gain, calibrated on an older body to a different measure) 40 -> 3.2: f -17.2. Its spectrum is still too dark in band and too strong above 8 kHz (open). h ours -15 to -21 mid-phrase, -27 at a phrase start (men -9): open. v / dh too dark (noise weak under the voice): open.
 - Bench: E 3.24 -> F (VSET low + GLIDE_LIB 2) 2.93 -> G (+ GLIDE_LIB 3, JLAB 3.2) 2.82. ow 3.89 -> 2.80, iy 3.43 -> 1.63, ah 3.43 -> 2.21, uw 3.72 -> 2.23, f 8.61 -> 5.60.
+- Through the engine (`d27_engine.py`): each target rendered as a held vowel and measured like the men. The fit's tube model
+  is not the engine (walls, open glottis, radiation, nasal leak), so each fit target is moved by men / rendered and refitted
+  once (`SPEAKER_VSET=low2`, renders/g_vowels_low2.json). Held vowels vs the men, mean |F1|,|F2| error: 1.10 -> 0.94 st
+  (ah 0.79 -> 0.05, aw 0.94 -> 0.39, uu 1.73 -> 1.11). ow and ey (narrow diphthongs) now start from the men's 50 % point:
+  at 25 % the men's are still in the onset consonant's transition (ow F2 1190 at 25 % vs 1050 at 50 %), which the engine
+  adds itself. In words, ow 2.80 -> 2.13 (F2 1150 flat -> 940 rising to 1120; men 850-1170).
+- Bench H (low2 + w_lib3 + JLAB 3.2): 2.83 overall (G 2.82; ow better, hh worse: h is the largest gap, see below).
