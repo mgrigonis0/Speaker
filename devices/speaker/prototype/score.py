@@ -174,7 +174,7 @@ def targets():
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
         if GLIDE_LIB:     # D26: w and r fitted to the library's men's formants (d26_fit)
-            _T['w'] = np.array(C[{1: 'w_lib', 2: 'w_lib2', 3: 'w_lib3'}[GLIDE_LIB]]['x']); _T['r'] = np.array(C['r_lib']['x'])
+            _T['w'] = np.array(C[{1: 'w_lib', 2: 'w_lib2', 3: 'w_lib3', 4: 'w_lib4'}[GLIDE_LIB]]['x']); _T['r'] = np.array(C['r_lib']['x'])
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
     return _T

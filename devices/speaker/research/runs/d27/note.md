@@ -42,3 +42,6 @@
   is only rendered for listening (set J).
 - Renders (renders/d27/lines): moon, row, sells, coat, wr, hand ("Hold my hand and sing me home tonight", new) in sets
   H (low2 vowels), I (+ dark l; recommended), J (I + AADD 0.05); E-set references in renders/d26 and hand_E.
+- w level: ours -9 to -15 dB re the vowel in words (men -1 to -8). A w fitted with lips ~1.0 cm^2 (`SPEAKER_GLIDE_LIB=4`,
+  w_lib4: F 382 / 797 / 2304, front of the mouth still >= 0.5) gives -3.5 to -5.5 (wine -12.7). Kept as an option; the
+  recommended set stays at 3 (lips 0.62) until the user has heard "sweet" again.
