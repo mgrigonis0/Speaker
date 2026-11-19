@@ -239,5 +239,11 @@
   "kind": "calibration",
   "since": "d29",
   "why": "the w tongue moves 0.2 x (next vowel - mean vowel) tongue; engine slope vs the men's w locus (F2w = 0.25 F2v + 496) 1.03; guarded against narrowing. set P11, the user's ear 2026-11-19 15:45 (the only \"sweet\" that \"starts to stop sounding like sleet\"; runs/d29)"
+ },
+ "SPEAKER_OWN": {
+  "value": "1",
+  "kind": "design",
+  "since": "d31",
+  "why": "ow glides down like the men's (sung ow before non-coronals 566/1113 -> 486/1025 at 30/85 %; d27's held-vowel engine pass had flipped it to a rise, \"home\" -> \"hone\", and brightened the m murmur). Targets renders/g_ow_d31.json (F1 corrected through the engine on words). The user's ear 2026-11-19 21:55: \"home way better now\"."
  }
 }

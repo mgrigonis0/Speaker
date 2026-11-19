@@ -787,3 +787,7 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     ow refitted to the men's sung ow before non-coronals (`g_ow_d31.json`): "home" F2 -> 961, F1 606 -> 417, murmur dark
     (-14.9 / -12.0 dB; men -15.8 / -10.0). Bench 2.76 (= P11). Waiting for the ear: `renders/d31/listen/*_P11_then_OWN.mp3`
     ("row" moves too; D21). The other diphthongs are not flipped: ay / oy fine; ey and aw glide too little (d31 note).
+
+57. **2026-11-19 21:55, the user's ear:** OWN "home way better now" -> `SPEAKER_OWN=1` is the default (body.json; gate
+    re-recorded). Set U: "overall improvement for sure, but W gets into trouble when changing fast from another
+    consonant"; "we" still sounds a little like "lee". U stays a set (not default) until those two are fixed.
