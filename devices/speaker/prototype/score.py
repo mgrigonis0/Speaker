@@ -139,6 +139,7 @@ _T = {}
 # /w/ lip opening (cm²). 0.07 (Espy-Wilson 1992 glide relation, as used since slice 1) gave a silent w (R42: −42 dB re vowel,
 # men −21; heard "agua"). R43: declared calibration on the sound atlas (isolated a-w-a / i-w-i / u-w-u), checked held-out on the
 # R41 lines.
+GLIDE_LIB = os.environ.get('SPEAKER_GLIDE_LIB', '0') == '1'   # D26: w, r targets from the library (runs/d26)
 W_LIP = float(os.environ.get('SPEAKER_WLIP', '0.07'))
 
 
@@ -172,6 +173,8 @@ def targets():
             for v, r in E.items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
+        if GLIDE_LIB:     # D26: w and r fitted to the library's men's formants (d26_fit)
+            _T['w'] = np.array(C['w_lib']['x']); _T['r'] = np.array(C['r_lib']['x'])
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
     return _T
@@ -190,6 +193,19 @@ def kind(ph, coda=False):
     if ph == 'W': return 'glide', HOLD['w'] - 2 * GLIDE_TR
     if ph == 'Y': return 'glide', HOLD['y'] - 2 * GLIDE_TR
     raise KeyError(ph)
+
+
+R_AFTER_C = float(os.environ.get('SPEAKER_R_AFTER_C', '0'))   # D26: r's hold after a consonant, s (0 = as before)
+def onset_holds(onset, prev_coda):
+    """D26: an onset r right after a consonant (its own onset's, or the previous syllable's coda) is heard only from that
+    consonant's release (its approach is hidden in the closure): it holds R_AFTER_C (NUS men sung r after a consonant
+    95 ms, minus the exit's audible half 52 ms = 0.043 s). After a vowel the approach is heard and r keeps hold 0."""
+    out = []
+    for i, p in enumerate(onset):
+        h = kind(p)[1]
+        if p == 'R' and R_AFTER_C > 0 and (i > 0 or prev_coda): h = R_AFTER_C
+        out.append(h)
+    return out
 
 
 def trans(ph):
@@ -495,13 +511,13 @@ def timeline(sylls, P0=5.7):
     sc = []
     for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
         nxt = sylls[k_ + 1][2] if k_ + 1 < len(sylls) else []
-        need = sum(kind(p, True)[1] for p in coda) + sum(kind(p)[1] for p in nxt)
+        need = sum(kind(p, True)[1] for p in coda) + sum(onset_holds(nxt, coda))
         sc.append(min(1.0, MAX_CONS * d / need) if need > 0 else 1.0)
     t = 0.0; notes = []; vt = []; ev = []
     for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
         # onset consonants end on the note change (the singers' b releases at +0 ms); the first syllable starts at 0
         f_on = sc[k_ - 1] if k_ else 1.0
-        durs = [kind(p)[1] * f_on for p in onset]
+        durs = [h * f_on for h in onset_holds(onset, sylls[k_ - 1][4] if k_ else [])]
         # the first syllable's onset starts when the voice does (singers start voicing on the r of "row"; ours fell
         # in the breath ramp before phonation, user 15:48 "r in row weak"): breath rises as a raised cosine over
         # singer.ONSET and phonation starts at the onset threshold (gate S2: 3.88 cmH2O)
@@ -515,7 +531,7 @@ def timeline(sylls, P0=5.7):
             ev.append((kind(p)[0], p, tc, tc + dd)); tc += dd
         t_end = t + d
         nxt = sylls[k_ + 1][2] if k_ + 1 < len(sylls) else []
-        coda_d = (sum(kind(p, True)[1] for p in coda) + sum(kind(p)[1] for p in nxt)) * sc[k_]
+        coda_d = (sum(kind(p, True)[1] for p in coda) + sum(onset_holds(nxt, coda))) * sc[k_]
         vs = []
         for p in nucleus:
             if p in DIPH: vs += list(DIPH[p])
