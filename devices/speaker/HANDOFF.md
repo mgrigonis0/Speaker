@@ -800,4 +800,7 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     transitions for w, off) changes little. Ear check: `renders/d32/listen/*_D_then_W11A.mp3`. (4) The default "we" w matches the men (formants, release
     speed ~40 ms vs 35). (5) h 20 dB quiet: slow glottal jet, the 0.30 cm^2 epilarynx; aperture alone gains ~4 dB.
     (6) aw matches the sung men; ey glides too little but the tongue cannot reach the men's F2 2048.
-    New switches, all off: `SPEAKER_USHAPE`(_W), `SPEAKER_H_ADD`, `SPEAKER_W_REL`, `SPEAKER_W_AREA`. Defaults unchanged since 57.
+    (7) Story's MRI /u/ has F3 2084 in our engine (the /u/-shaped w's low F3 is the shape's); his /i/ reaches F2 1992,
+    so ey's ceiling is our tongue's reach. Sets W11A (MRI w) and US (MRI uu + w) wait for the ear (`renders/d32/listen`);
+    bench W11A 2.79 (defaults 2.76). Next for w: a shape prior from w itself (USC rtMRI, D7), not /u/.
+    New switches, all off: `SPEAKER_USHAPE`(_W, _U), `SPEAKER_H_ADD`, `SPEAKER_W_REL`, `SPEAKER_W_AREA`. Defaults unchanged since 57.

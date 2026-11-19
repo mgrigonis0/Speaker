@@ -230,7 +230,7 @@ def targets():
             # behind the lips and a velar constriction, where the formant-only fits pinched the front 3 cm behind the lips
             # (0.09-0.19 cm^2, the place of an l) and left the velum open. 1 = uu and w; 2 = w only.
             Dsh = json.load(open(os.path.join(REN, 'g_shape_d32.json')))
-            if USHAPE == 1: _T['uu'] = np.array(Dsh['uu_s0.3']['x'])
+            if USHAPE == 1: _T['uu'] = np.array(Dsh[os.environ.get('SPEAKER_USHAPE_U', 'uu_s0.3c')]['x'])
         if OWN and os.path.exists(os.path.join(REN, 'g_ow_d31.json')):
             for v, r in json.load(open(os.path.join(REN, 'g_ow_d31.json'))).items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])

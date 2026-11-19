@@ -56,6 +56,22 @@ why is U's narrow-lipped w too quiet, what is still l-like in w, and what else m
 `SPEAKER_USHAPE_W` picks the w), `SPEAKER_H_ADD`, `SPEAKER_W_REL`. Data: `renders/g_shape_d32.json`
 (uu_s0.3, uu_s1.0, w_s30, w_s50, w_sp0.8, w_sp1.1), `renders/g_ey_d32.json` (not used). OWN default (HANDOFF 57).
 
+**Added later the same night.**
+- Story's MRI shapes through our engine (held, 130 Hz): /u/ 311 / 681 / **2084**, /o/ 461 / 727 / 2299, /i/ 323 /
+  **1992** / 2890, /a/ 651 / 1090 / 2804. So (a) the low F3 of every /u/-shaped fit comes with the MRI shape (his
+  speaker), not from our acoustics; the men's sung uu F3 ~2260 and w ~2400 need a shape that differs from his /u/;
+  (b) the engine CAN give F2 ~1990 for an /i/ shape: ey's ceiling (~1814-1911) is in our geometric tongue's reach.
+- `uu_s0.3c` (the MRI-shaped uu, one engine-correction step, targets x target / rendered): engine 356 / 1171 / 2104
+  vs the men's 306 / 1261 / 2263 (the default uu renders 325 / 1230 / 2255): right in the mouth, a little further from
+  the men acoustically. In "moon": 351 / 1214 / 2527 vs the default's 350 / 1291 / 2299. `SPEAKER_USHAPE_U` picks it
+  (default uu_s0.3c with USHAPE=1). Set **US** (`sets/US.env`: MRI uu + MRI w + area transitions).
+- Bench, set W11A: 2.79 (defaults 2.76); w 2.95 -> 3.57 (its low F3, level).
+- The MRI-shaped w refitted with F3 weighted x4 toward 2400 Hz (`w_sp1.1f3`): F 323 / 904 / 1965, unchanged. A /u/-like
+  w (front cavity 3-3.5 cm^2 behind protruded lips + a velar constriction) holds F3 near 2000 in our anatomy; the men's
+  w at ~2400 likely has a smaller front cavity than a full /u/ (next: fit the w's shape prior to a w, not to /u/; the
+  USC 75-speaker rtMRI (D7) has w tokens).
+- Listening (sent ~23:45): `renders/d32/listen/{we,wr,sw,coat}_D_then_W11A.mp3`, `moon_D_then_US.mp3`.
+
 **Next (for the w).** The MRI-shaped w needs its F3 up (~2000 -> ~2400: the front cavity / lip tube balance; F3 is
 ~13 % low in every /u/-shaped fit, a property of these fits worth its own look) and lips that keep the s dark; then the
 uu with an engine-corrected shape fit. For "we" -> "lee": the onset from silence and the sung w's duration. For h: the

@@ -36,7 +36,7 @@ def shape_err(a, seg):
 
 def cost(x):
     x = np.clip(x, lo, hi); F, a, seg = GV.formants(A, x, R)
-    w = np.array([1.0, 1.0, 0.5, 0.15]); e = np.where(np.isfinite(F[:4]), np.log(F[:4] / TGT[:4]), 1.0)
+    w = np.array([1.0, 1.0, float(os.environ.get('W3', 0.5)), 0.15]); e = np.where(np.isfinite(F[:4]), np.log(F[:4] / TGT[:4]), 1.0)
     m = (x[:7] - mu) @ Ci @ (x[:7] - mu); loop = max(0.0, GT.span(x[:7], R) - 1.2 * np.pi)
     return float(np.sum(w * e ** 2) + (np.log(1.025) ** 2 / 4) * m + 10 * loop + GV.phys_penalty(a, seg, x)
                  + 0.02 * np.log(a[-1] / LIPA) ** 2 + WS * shape_err(a, seg))
