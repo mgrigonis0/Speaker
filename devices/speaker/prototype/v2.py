@@ -371,10 +371,11 @@ def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0):
+        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0):
     nc = len(cA); ne = len(E)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
+    ngl = 0.0
     nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
     am_last = 1.0      # C2: the onset limiters' sqrt-amplitude states
     af_ = 1.0 - np.exp(-DT / gfall) if gfall > 0.0 else 1.0     # (an argument: numba freezes globals in its cache)
@@ -630,7 +631,21 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                             ea = sa
                         uasp = ea * ea
                     uasp *= anoise[n]
-                    u[j] = (uo + DT / Lj * (p[a] - p[b])) / (1 + DT * (Rj + rk) / Lj)
+                    sg = 0.0
+                    if gjet > 0.0:
+                        # D25 (V2_GJET): the glottal jet as a turbulence source by the same law as every supraglottal jet
+                        # (Stevens 1998 ch. 2.3, 8: p_s ~ rho v^3 / c x sqrt(A), at the jet's first obstacle, the epilarynx
+                        # walls), with the fricatives' gain x gjet, and no Reynolds threshold; replaces the LeTalker flow source
+                        uasp = 0.0
+                        vg = min((ugl if asplp else abs(uo)) / Amin, np.sqrt(2 * max(pls[n], 0.0) / RHO))
+                        if src != 0:     # the same source spectrum as the oral jet: white below fc = 0.15 v / d (C3)
+                            fcg = 0.15 * vg / np.sqrt(4.0 * Amin / np.pi)
+                            ag_ = np.exp(-2 * np.pi * min(max(fcg, 50.0), 10000.0) * DT)
+                            ngl = ag_ * ngl + (1.0 - ag_) * noise[(n + N // 2) % N]
+                        else:
+                            ngl = noise[(n + N // 2) % N]
+                        sg = gjet * jad * (vg / C) * RHO * vg * vg * np.sqrt(Amin / 0.07) * ngl
+                    u[j] = (uo + DT / Lj * (p[a] - p[b] + sg)) / (1 + DT * (Rj + rk) / Lj)
             else:          # lungs
                 u[j] = (uo + DT / eL[j] * (pls[n] - p[b])) / (1 + DT * eR[j] / eL[j])
         for j in range(ne):
@@ -708,6 +723,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     return out, ug_o, a1_o, tr
 
 
+GJET = float(os.environ.get('V2_GJET', '0'))       # D25: glottal jet source (x the fricatives' gain); 0 = LeTalker's, as before
 WALLG = float(os.environ.get('V2_WALL', '0'))      # D24: palate-wall source gain re the teeth dipole (0 = off, as before)
 WALLD = float(os.environ.get('V2_WALLD', '1.0'))   # D24: its distance past the constriction's exit, cm
 REL = os.environ.get('V2_REL', '0') == '1'
@@ -826,7 +842,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af, Am, spf, N, ncell)
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET)
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
