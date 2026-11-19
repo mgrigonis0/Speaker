@@ -786,4 +786,4 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     than the men's n (the tongue behind the closed lips holds that fronted ow end). `SPEAKER_OWN=1` (off; `sets/OWN.env`):
     ow refitted to the men's sung ow before non-coronals (`g_ow_d31.json`): "home" F2 -> 961, F1 606 -> 417, murmur dark
     (-14.9 / -12.0 dB; men -15.8 / -10.0). Bench 2.76 (= P11). Waiting for the ear: `renders/d31/listen/*_P11_then_OWN.mp3`
-    ("row" moves too; D21). Open: the other diphthongs' engine pass (ey ay aw oy) may be flipped the same way.
+    ("row" moves too; D21). The other diphthongs are not flipped: ay / oy fine; ey and aw glide too little (d31 note).

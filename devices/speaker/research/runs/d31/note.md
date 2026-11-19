@@ -36,4 +36,8 @@ rendered words (start 590 -> targets 543; end 600 -> 394), F2 the men's own (106
 - Listening (sent ~19:30): `renders/d31/listen/{home,coat,wr}_P11_then_OWN.mp3`.
 - Open: the start F1 (~90 Hz high); the mid-vowel F2 bump in the line; an engine pass measured on words, away from the
   coda's transition, for every diphthong (d27's held-vowel pass may have flipped others: ey / ay / aw / oy unchecked).
+- The other diphthongs (bench_P11, F2 at 90 % minus 25 %, ours / men): **only ow is flipped** (all 9 rows: +90..+164 /
+  -35..-286). ay (sky light time night mine wine) and oy (voice) glide the right way and size; **ey glides too little**
+  (day stay rain way: +63..+101 / spoken +152..+241, F1 barely falls); **aw too little and starts low** ("down" -114 /
+  -283..-454; F2 at 25 % 1289 vs 1511-1627).
 - Map: none (defaults P11); HANDOFF 56.
