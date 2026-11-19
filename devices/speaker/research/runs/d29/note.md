@@ -43,6 +43,12 @@ expect an s lowered before a rounded sound and compensate; an unlowered s points
 - Word bench (d27_bench, 40 words): 2.76 (I 2.77). "sweet" s 5593 -> 5292 Hz (men's whole s 4734), w F2 741 -> 934.
   "way" sung 3.07 -> 2.16, spoken 1.32 -> 2.05; "walk" sung 4.97 -> 5.33; nothing else moves > 0.05.
 - Still on the l side: the sonorant's level in its first 25 ms (ours -6 .. +2 dB re the vowel, men's w -4.9).
-- Renders: `renders/d29/{sw,sells,coat,wr}_{I,P3,P11}.wav` (P3 = P11 with the old w: protrusion 0.23), listening set in
-  `renders/d29/listen`.
+- Sung men (GTSinger EN-Tenor-1 + NUS, `d29_swsl.py men sung`; only n 14 w / 23 l): the s's end separates them here
+  too, **4284 / 5402 Hz**; the level does not (-3.9 / -3.9 dB); onsets are steep in both (rise 28 / 23 dB, ours 11-19:
+  not abnormal for singing). The sung model calls every render of ours w (P(l) 0.00-0.05) with our w F2 outside its
+  range: not trusted at this n.
+- Calibration choice: P11's s end (3690-3915) matches the spoken men (3700) and lies below the singers' (4284); **P8**
+  (protrusion 0.8 cm: 4206-4493) matches the singers. Bench P8 2.75 (I 2.77, P11 2.76). P8 is the main candidate.
+- Renders: `renders/d29/{sw,sells,coat,wr}_{I,P3,P8,P11}.wav`, `sweet_{I,P8,P11}.wav` (P3 = P11 with the old w: protrusion 0.23); listening set `renders/d29/listen`:
+  `{sweet,sw,sells}_I_P8_P11.mp3` play I, P8, P11 with pauses.
 - Map: none (defaults unchanged); HANDOFF 53.

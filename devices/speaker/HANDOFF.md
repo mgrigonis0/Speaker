@@ -760,3 +760,11 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     - `SPEAKER_LIPAHEAD=1`: look-ahead lip rounding for w through the lip-free consonants before it (men's s before w falls
       1060 Hz; ours 100-360 -> 410-640). Protrusion left out: it moves the engine's jet to a palatal cell (one-cell jet pick).
     - Set FL = I + both (`sets/FL.env`).
+
+53. **d29 (`runs/d29`, long run): "sweet" -> "sleet" (FL still "sleet").** The men's cue is the s's end: s centroid before
+    w 3700 Hz spoken / 4284 sung, before l 4721 / 5402 (cv 0.76 alone, spoken n 291); ours 4600-5340. Our rounding only
+    narrowed the lips, which raises an s; protrusion lowers it. Switches (off): `V2_JTOL` (engine: jet at the front-most
+    near-equal constriction), `SPEAKER_LIPAHEAD=2` (rounding with protrusion through the s), `SPEAKER_GLIDE_LIB=5/8/11`
+    (w with protrusion 0.5/0.8/1.1 cm, d29_wprot), `SPEAKER_WCOART=0.2` (w anticipates a front vowel; men's locus 0.25).
+    Sets `P8` (sung-matched s, bench 2.75) and `P11` (spoken-matched, 2.76); I 2.77. Waiting for the ear:
+    `renders/d29/listen/{sweet,sw,sells}_I_P8_P11.mp3`.
