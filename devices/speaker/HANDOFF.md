@@ -735,3 +735,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       24 → 2, accuracy kept.
     - Waits for the user's ear: `renders/d16/*_{1_fixes,2_fixes_slow_ear}.wav`.
     - GTSinger English fetched and indexed (`gts.py`; DATA D3).
+49. **d24-d27 (2026-11-19, the overnight run): switches, all off by default; the recommended set for listening:**
+    `V2_RADKIN=0 V2_AADD=0 SPEAKER_EAR_HUMAN=1 SPEAKER_LOCUS=1 V2_EXP=3 SPEAKER_NVN=1 SPEAKER_VSET=low2 SPEAKER_VELTIP=1
+    SPEAKER_GL_PEAK=0 SPEAKER_GL_READD=0.07 V2_GJET=1 SPEAKER_GLIDE_LIB=3 V2_JLAB=3.2 SPEAKER_R_AFTER_C=0.043 SPEAKER_DARKL=1`.
+    d24 glottis open at the release; d25 the glottal jet by the fricatives' law (vowel HNR 24.7 dB, men 24.3); d26 r after
+    a consonant; d27 the word bench (`d27_bench.py`, 41 words vs library men: 3.24 -> 2.77), vowels refitted at F0 <= 180 Hz
+    with measured lip openings (Dresden MRI) and through the engine, diphthong ends from open syllables, w labial-velar,
+    f level, dark coda l. Open (runs/d27/note.md): h 18-25 dB weak at a glottal source with the right spectrum, its audible
+    part is the epilarynx jet, too bright (every jet's source spectrum is flat above fc after radiation); coda nasals barely
+    pull the vowel's end (home -> hone?); nasal murmur formants; v / dh too voiced; VOT by place; w 5-8 dB quiet.
