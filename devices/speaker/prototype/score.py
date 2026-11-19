@@ -47,7 +47,33 @@ FRONT_SHARE = os.environ.get('SPEAKER_FRONT_SHARE', '0') == '1'
 # an unrounded vowel and falls 1060 Hz to its end (before a vowel 460); ours fell 100-360. With the switch the w's lip
 # opening starts moving at the onset of the first consonant of its cluster that does not use the lips (s of "sweet")
 # and reaches the w's lips at the w's hold, as before. 0 = the lips start with the w's own gesture (79 ms).
-LIPAHEAD = os.environ.get('SPEAKER_LIPAHEAD', '0') == '1'
+LIPAHEAD = int(os.environ.get('SPEAKER_LIPAHEAD', '0'))   # 1 the opening; 2 (d29) opening and protrusion (needs V2_JTOL)
+# d29 (runs/d29): the w's tongue anticipates its vowel. Men (LibriSpeech, n 1072): F2 at the w = 0.25 F2(vowel) + 496
+# (before iy 998 Hz, before ao 668; after s the same 0.254). Ours was one w for every vowel (w_lib3, F2 802; 520-750 in
+# "sweet"). The w's tongue (body, blade, tip) moves by WCOART x (the next vowel's tongue - the mean vowel tongue);
+# 0.2 makes the engine's w F2 vs the men's per-vowel medians slope 1.03 (rms 108 Hz, the fixed w 124; d29_wlocus).
+# Scaled down per w until the tract is nowhere narrower than the fixed w's (back vowels pinched the pharynx to 0.05).
+# 0 = the fixed w.
+WCOART = float(os.environ.get('SPEAKER_WCOART', '0'))
+_WC = {}
+
+
+def _w_coart(v_target):
+    """the w target for a following vowel target (9 params)"""
+    T = targets(); key = tuple(np.round(v_target[:7], 4))
+    if key in _WC: return _WC[key]
+    VS = ['ii', 'ih', 'ey', 'eh', 'ae', 'ah', 'aa', 'oo', 'ow0', 'uh', 'uu', 'ax']
+    mean = np.mean([T[v][0:7] for v in VS], 0)
+    def amin(y):                                    # the narrowest tract cell behind the lips (static formant model)
+        return float(GV.formants(T['A'], y, T['R'])[1][:-3].min())
+    base = amin(T['w']); y = T['w'].copy(); sc = 1.0
+    while sc > 0.05:
+        y = T['w'].copy(); y[0:7] = y[0:7] + sc * WCOART * (np.asarray(v_target[:7]) - mean)
+        if amin(y) >= base - 1e-3: break
+        sc *= 0.8
+    else:
+        y = T['w'].copy()
+    _WC[key] = y; return y
 # phone -> (his sound, cm of his front used: from just behind his constriction's end to the lip opening)
 FRONT_PH = {'s': ('11-bass-s', 2.0), 'z': ('11-bass-s', 2.0), 'sh': ('12-schoen-sh', 4.5), 'zh': ('12-schoen-sh', 4.5)}
 FRONT_SRC = 0.4      # cm behind the lip opening: the obstacle source (runs/c3 step 1: 0.3-0.5 matches his replica)
@@ -185,7 +211,7 @@ def targets():
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
         if GLIDE_LIB:     # D26: w and r fitted to the library's men's formants (d26_fit)
-            _T['w'] = np.array(C[{1: 'w_lib', 2: 'w_lib2', 3: 'w_lib3', 4: 'w_lib4'}[GLIDE_LIB]]['x']); _T['r'] = np.array(C['r_lib']['x'])
+            _T['w'] = np.array(C[{1: 'w_lib', 2: 'w_lib2', 3: 'w_lib3', 4: 'w_lib4', 5: 'w_prot5', 8: 'w_prot8', 11: 'w_prot11'}[GLIDE_LIB]]['x']); _T['r'] = np.array(C['r_lib']['x'])
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
     return _T
@@ -778,6 +804,12 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     T_ = ov_tin[q]
                     r_ = _mj(tt, b_ - 0.5 * T_, b_ + 0.5 * T_)
                     ov_fac[j] = ov_fac[j] * (1.0 - r_); ov_fac[q] = ov_fac[q] * r_
+    ov_tgt = {}
+    if WCOART > 0:
+        for j, (env, c) in enumerate(overlays):
+            if c != 'w': continue
+            nxt = [jj for jj in range(len(vt)) if tv[jj] >= ov_hold[j][1] - 0.03]
+            if nxt: ov_tgt[j] = _w_coart(P[nxt[0]])
     for i in range(nchunk):
         act = sorted(((e[i], c) for e, c in overlays if e[i] > 1e-4), key=lambda z: z[0])
         if KIN_MRI:
@@ -796,7 +828,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     for q in ov_later[j]:
                         e *= 1.0 - ov_rise[q][i]
                 if e > 1e-4:
-                    tgt = T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i])
+                    tgt = ov_tgt[j] if j in ov_tgt else (T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i]))
                     x[i] = x[i] + (tgt - x[i]) * min(e * ov_ext[j], 1.0)      # revision 9: the body stops at its target
             continue
         for e, c in act:
@@ -835,7 +867,8 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             # the lip opening only. DEBT: protrusion (x[8]) belongs to the rounding too, but it lengthens the tract, the
             # s channel resamples 0.071 -> 0.08 cm^2 and a palatal cell (0.074, 6 cm back) becomes the engine's narrowest
             # cell: the jet moves there, out of the teeth's reach, and the s falls 35 dB (v2.run picks one narrowest cell)
-            x[g_, 7] = x[g_, 7] + (T['w'][7] - x[g_, 7]) * lip
+            for c_ in ((7, 8) if LIPAHEAD == 2 else (7,)):
+                x[g_, c_] = x[g_, c_] + (T['w'][c_] - x[g_, c_]) * lip
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
