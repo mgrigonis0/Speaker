@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-15 15:15, **fast mode (user, 2026-11-14): one step at a time, the user's ear decides, no stop points except a Fable consult before a physics design. Steps 2 (w, l, velars) and 3 (fricative levels) in `body.json`; next: Fable designs the fricative source (front-cavity shaping), then Opus builds it** (branch `stage-b`)._
+_Last updated: 2026-11-19 10:15. **Start with `research/SESSION_2026-11-18_19.md`** (rules, how to run, the approved set I, the ear log, next steps). Older status below is history._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -10,7 +10,7 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
-2. Read `CONVENTIONS.md`, this file, `research/PLAN.md` (one page: aim, method, stages), `prototype/README.md`, the note
+2. Read `research/SESSION_2026-11-18_19.md` first, then `CONVENTIONS.md`, this file, `research/PLAN.md` (one page: aim, method, stages), `prototype/README.md`, the note
    of the stage in hand (`research/runs/<tag>/note.md`) and the map node of the part in hand (`research/map/`).
    `research/RUNS.md` (R1-R43) and `research/notes/` are history: read an entry only when something points to it.
 3. The container is wiped between chats: `tools/setup.sh` in the tool's background mode (about 10 minutes for everything;
@@ -744,3 +744,7 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     f level, dark coda l. Open (runs/d27/note.md): h 18-25 dB weak at a glottal source with the right spectrum, its audible
     part is the epilarynx jet, too bright (every jet's source spectrum is flat above fc after radiation); coda nasals barely
     pull the vowel's end (home -> hone?); nasal murmur formants; v / dh too voiced; VOT by place; w 5-8 dB quiet.
+
+50. **2026-11-19 10:08, the user's ear on set I: "improved a whole lot"; "sweet" still sounds like "sleet"; "the" sounds
+    the same in I and K.** Next (`research/SESSION_2026-11-18_19.md` §7): make set I the defaults (gate re-record), then
+    sweet / sleet (the s -> w transition), home / hone, a verdict on J (brightness), h. Switch sets: `sets/*.env`.

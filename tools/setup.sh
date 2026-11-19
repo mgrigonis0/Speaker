@@ -40,4 +40,10 @@ print('wavs done', flush=True)
 PY
 # the phone recognizer (human bench): PyPI wheels (the pytorch.org index is closed here); weights download on first use
 pip install --break-system-packages -q torch transformers
+# the word library (d23-d27 word comparisons, ~3 GB: LibriSpeech + MFA, GTSinger English) and its index: tools/setup.sh library
+if [ "${1:-}" = "library" ]; then
+  pip install --break-system-packages -q pyarrow soundfile trimesh networkx
+  bash "$ROOT/tools/fetch_word_library.sh"
+  (cd "$ROOT/devices/speaker/prototype" && python3 refs.py index)
+fi
 echo "setup done"
