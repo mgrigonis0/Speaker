@@ -780,3 +780,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     (lips 0.19, protrusion 1.17). Set **U** (`sets/U.env`, with `SPEAKER_LIPAHEAD=3`: protrusion leads): "sweet"'s
     level contour like the sung men's; bench 2.81 vs 2.76, word-initial w 8-16 dB too quiet. Waiting for the ear:
     `renders/d30/listen/*_P11_then_U.mp3`. Open: narrow-lipped sonorants too quiet in the engine, or uu too front.
+
+56. **d31 (`runs/d31`): "home" -> "hone".** The men's ow glides DOWN in F2 (sung before m 1138 -> 938); ours rose
+    (938 -> 1100, the men's "-own" shape): d27's held-vowel engine pass flipped ow's targets. Our m murmur was brighter
+    than the men's n (the tongue behind the closed lips holds that fronted ow end). `SPEAKER_OWN=1` (off; `sets/OWN.env`):
+    ow refitted to the men's sung ow before non-coronals (`g_ow_d31.json`): "home" F2 -> 961, F1 606 -> 417, murmur dark
+    (-14.9 / -12.0 dB; men -15.8 / -10.0). Bench 2.76 (= P11). Waiting for the ear: `renders/d31/listen/*_P11_then_OWN.mp3`
+    ("row" moves too; D21). Open: the other diphthongs' engine pass (ey ay aw oy) may be flipped the same way.

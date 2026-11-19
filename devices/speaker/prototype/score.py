@@ -171,6 +171,13 @@ if VSET in ('eng', 'low', 'low2'):
     DIPH.update({'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ey1'), 'AY': ('ay0', 'ay1'), 'OY': ('oy0', 'oy1'), 'AW': ('aw0', 'aw1')})
 DIPH_GLIDE = os.environ.get('SPEAKER_DIPH', '0') in ('1', '2', '3') or VSET in ('eng', 'low', 'low2')
 DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p') + (('ow1', 'ey1', 'ay1', 'oy1') if VSET in ('eng', 'low', 'low2') else ())
+# d31 (runs/d31): ow's glide refitted through the engine on a word. The men's sung ow before a non-coronal (m p b l k g f v,
+# n 200) falls: F1 / F2 566 / 1113 at 30 % -> 486 / 1025 at 85 % (spoken 963 -> 842); only before t d n and a pause it
+# turns up at the end. low2's ow rose (rendered "home" F2 938 -> 1100, like the men's "-own"): d27's engine pass measured
+# a held 1 s diphthong and flipped the targets (950 -> 1062). 1 = ow0n -> ow1n (renders/g_ow_d31.json, d31_owfit.py).
+OWN = os.environ.get('SPEAKER_OWN', '0') == '1'
+if OWN:
+    DIPH['OW'] = ('ow0n', 'ow1n'); DIPH_END = DIPH_END + ('ow1n',)
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
 # /w/ lip opening (cm²). 0.07 (Espy-Wilson 1992 glide relation, as used since slice 1) gave a silent w (R42: −42 dB re vowel,
@@ -208,6 +215,8 @@ def targets():
         if VSET in ('eng', 'low', 'low2'):     # D27: 'low' = refitted to the men at F0 <= 180 Hz (g_vowels_low.json)
             E = json.load(open(os.path.join(REN, 'g_vowels_%s.json' % VSET)))
             for v, r in E.items(): _T[v] = np.array(r['x'])
+        if OWN and os.path.exists(os.path.join(REN, 'g_ow_d31.json')):
+            for v, r in json.load(open(os.path.join(REN, 'g_ow_d31.json'))).items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
         if GLIDE_LIB:     # D26: w and r fitted to the library's men's formants (d26_fit)
@@ -487,7 +496,7 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
 #   resonance must clear the top note, not the mean.
 # - F1 of the shape as sv_fit.formants4 reads it (closed glottis: the S1 probe's F1), on 47 cells (the probe's grid).
 OPEN_K = float(os.environ.get('SPEAKER_OPEN_K', '0'))
-OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'aw', 'ah', 'ax', 'ow0m', 'ow1m', 'aw1', 'ow0p', 'ow1p', 'aw1p', 'oy0')}, 'aw0': 'aa', 'aw0p': 'aa', 'ay0': 'aa', 'ay1': 'ae', 'ey1': 'ae', 'oy1': 'ae'}
+OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'ow0n', 'ow1n', 'aw', 'ah', 'ax', 'ow0m', 'ow1m', 'aw1', 'ow0p', 'ow1p', 'aw1p', 'oy0')}, 'aw0': 'aa', 'aw0p': 'aa', 'ay0': 'aa', 'ay1': 'ae', 'ey1': 'ae', 'oy1': 'ae'}
 
 
 def _f1(x):
