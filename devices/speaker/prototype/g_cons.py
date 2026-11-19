@@ -107,6 +107,8 @@ def _locus_body():
 def target(cons, x):
     """articulator vector (tongue 7, lip h, lip protrusion) for consonant `cons` laid on the context vector x"""
     x = np.array(x, float).copy()
+    if cons == 'lx':     # D27: the dark (coda) l: the tongue body to the fitted velarized body, then the l's tip
+        x[0:3] = json.load(open(OUT))['l_dark']['body']; cons = 'l'
     W = wall(); R = json.load(open(os.path.join(HERE, '..', 'renders', 'g_vowels.json')))['R']
     if cons in ('hh',):
         return x

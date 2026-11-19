@@ -29,3 +29,8 @@
   the vowel (men -9; its spectrum is right: centroid 2500, men 2476). What we heard as h (-15 to -21 mid-phrase) is mostly
   the supraglottal jet at the vowel's narrowest point, too bright (>8 kHz share -4 dB, men -27). Excluding the epilarynx
   from that search (`V2_JFROM=12`) did not remove it. Open, the largest bench gap.
+- Dark l: the men's word-final l has F2 ~900 whatever the vowel (feel 976, still 904, cold 698); ours kept the vowel's body
+  (feel 1914, still 1637). English coda l has a dorsal gesture besides the tip (Sproat & Fujimura 1993). `d27_darkl.py` fits
+  the tongue body with the l's tip laid by g_cons.target to 433 / 900 / 2580 (F2 883-899 in i, a, o contexts);
+  `SPEAKER_DARKL=1` uses it for coda l only (onset l, e.g. "gently", unchanged — the user likes it). feel l 431 / 876 / 2445,
+  still 433 / 874 / 2438, cold 470 / 801 / 2257. Bench l 3.10 -> 2.44; overall 2.77.

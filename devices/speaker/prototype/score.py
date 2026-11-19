@@ -195,6 +195,8 @@ def kind(ph, coda=False):
     raise KeyError(ph)
 
 
+DARKL = os.environ.get('SPEAKER_DARKL', '0') == '1'   # D27: coda l velarized (d27_darkl)
+_CODA_L = []
 R_AFTER_C = float(os.environ.get('SPEAKER_R_AFTER_C', '0'))   # D26: r's hold after a consonant, s (0 = as before)
 def onset_holds(onset, prev_coda):
     """D26: an onset r right after a consonant (its own onset's, or the previous syllable's coda) is heard only from that
@@ -513,7 +515,7 @@ def timeline(sylls, P0=5.7):
         nxt = sylls[k_ + 1][2] if k_ + 1 < len(sylls) else []
         need = sum(kind(p, True)[1] for p in coda) + sum(onset_holds(nxt, coda))
         sc.append(min(1.0, MAX_CONS * d / need) if need > 0 else 1.0)
-    t = 0.0; notes = []; vt = []; ev = []
+    t = 0.0; notes = []; vt = []; ev = []; del _CODA_L[:]
     for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
         # onset consonants end on the note change (the singers' b releases at +0 ms); the first syllable starts at 0
         f_on = sc[k_ - 1] if k_ else 1.0
@@ -544,7 +546,9 @@ def timeline(sylls, P0=5.7):
             vt.append((tc + span * ((0.5 if (DIPH_GLIDE and v in DIPH_END) else 0.7) if j else 0.0), v))
         tcc = t_end - coda_d
         for p in coda:
-            kk, dd = kind(p, True); dd *= sc[k_]; ev.append((kk, p, tcc, tcc + dd)); tcc += dd
+            kk, dd = kind(p, True); dd *= sc[k_]; ev.append((kk, p, tcc, tcc + dd))
+            if p == 'L': _CODA_L.append(round(tcc, 6))
+            tcc += dd
         notes.append((midi, d + lead, vs[0]))
         t = t_end
     # a stop followed by another consonant is released before the next one starts (singers release "boat"'s t before
@@ -709,7 +713,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             if k == 'h': continue
         if k in ('nasal', 'liquid', 'glide'):
             son.append((ph, k, env.copy()))
-        overlays.append((env, PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower())); ov_tin.append(tin); ov_ext.append(ext)
+        overlays.append((env, 'lx' if (DARKL and ph == 'L' and round(t_on, 6) in _CODA_L) else PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower())); ov_tin.append(tin); ov_ext.append(ext)
         busy = np.maximum(busy, env)
         if k == 'nasal':
             anp = SV.CONS[PH[ph]][7] * PORT_K     # D6: PORT_K scales the nasal port (a probe switch until measured)
