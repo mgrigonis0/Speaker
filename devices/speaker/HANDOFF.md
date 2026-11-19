@@ -748,3 +748,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 50. **2026-11-19 10:08, the user's ear on set I: "improved a whole lot"; "sweet" still sounds like "sleet"; "the" sounds
     the same in I and K.** Next (`research/SESSION_2026-11-18_19.md` §7): make set I the defaults (gate re-record), then
     sweet / sleet (the s -> w transition), home / hone, a verdict on J (brightness), h. Switch sets: `sets/*.env`.
+
+51. **2026-11-19: set I is the default** (`prototype/body.json`, one entry per switch with kind / since / why; the user's
+    ear approved it 10:08). `V2_EXP` 12 -> 3, `SPEAKER_GL_READD` 0.055 -> 0.07, `V2_JLAB` 40 -> 3.2; the rest new entries.
+    Plans with no environment = plans with `sets/I.env` (hash-identical). Gate re-recorded; its held-vowel pitch at Q = 1
+    is now 163.9 Hz (folds resting closed), was 160.9. `sets/I.env` still works (same values); J / K stay overrides.

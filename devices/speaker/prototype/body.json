@@ -49,10 +49,10 @@
   "why": "the voiced hold: the cavity's give-way command follows the closure and seals with it (form 2; v2). Men's test songs b d g mid-hold -33.0 -> -5.3 dB re the men, voiced share 0.30 -> 0.63 (0.70); kept by ear in session 5 ('mostly the same'). DEBTS: the b d g burst 5-15 dB short, the return after a short stop, b after ng"
  },
  "V2_EXP": {
-  "value": "12",
+  "value": "3",
   "kind": "calibration",
-  "since": "st4d (plan revision 10; step 4 closed, revision 11)",
-  "why": "ml the cavity gives way in a voiced hold: HELD, NOT FITTED (the objective ran to the grid's top, 14 ml; level and share cross the men's between 12 and 14). Rothenberg 1968: 4-15 ml, 6-8 in speech"
+  "since": "d23 (set I)",
+  "why": "ml the cavity gives way in a voiced hold. A SETTING, chosen by ear (best for the row line, d23), below Rothenberg 1968 4-15 ml; was 12. DEBT: to be replaced by pressure-controlled expansion. set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\") (was 12 since st4d (plan revision 10; step 4 closed, revision 11))"
  },
  "HB_RELTOK": {
   "value": "1",
@@ -61,10 +61,10 @@
   "why": "the bench releases each p t k at the singer's own burst (detector C + 3 ms, validated on ours: 50 of 60 within 6 ms) instead of REL_FRAC: release ours - singer +13 -> 0 ms; b d g keep REL_FRAC (the burst detector fires before the hold's quietest point). Bench only"
  },
  "SPEAKER_GL_READD": {
-  "value": "0.055",
+  "value": "0.07",
   "kind": "calibration",
-  "since": "a3 grid (step 4 closed, revision 11)",
-  "why": "s, the glottis' re-adduction after a voiceless stop's release (skill, kind b). Fitted on the fit songs (05, 11): |median VOT ours - singers'| p t k from their own releases: 50 / 55 / 60 / 65 ms -> 5 / 2 / 2 / 5 ms (singers 47; runs/a3_g0*); tie resolved to the shorter by the rule written first (less 3-8 kHz brightening). Bounds 40-110 (Lofqvist). Judged on the test songs in the closing rows"
+  "since": "d24",
+  "why": "s, the glottis re-adducts over 70 ms after a voiceless release (with GL_PEAK=0): VOT 54 ms on the bench phrases (men 56), flow 578 vs ~650 cm3/s; was 0.055 (a3 grid on the old body). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\") (was 0.055 since a3 grid (step 4 closed, revision 11))"
  },
  "SPEAKER_ONSET": {
   "value": "3",
@@ -103,10 +103,10 @@
   "why": "C3 (runs/c3; the user's ear 2026-11-17: 'the second version is clearly better'): free / lip-edge gain refitted on th + f atlas levels jointly (+7.5 dB); was 0.8 (st3)"
  },
  "V2_JLAB": {
-  "value": "40",
+  "value": "3.2",
   "kind": "calibration",
-  "since": "step 3, fast mode (2026-11-15)",
-  "why": "extra gain for a jet leaving at the lip edge (f v), blended by how narrow the lip opening is: f from silent to -41/-40/-40 dB (men -41), atlas 15.2 -> 7.2 (p90 9.1). DEBT: f 10-17 dB too bright above 4 kHz"
+  "since": "d27",
+  "why": "extra gain for a jet leaving at the lip edge (f v), refitted on this body to the men's full-band f level -17.3 dB re the vowel (NUS 44.1 kHz; ours -17.2); was 40 (fitted on an older body to another measure). DEBT: f spectrum too dark in band, too strong above 8 kHz. set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\") (was 40 since step 3, fast mode (2026-11-15))"
  },
  "V2_GATE": {
   "value": "1",
@@ -143,5 +143,77 @@
   "kind": "design",
   "since": "d8",
   "why": "the measured nose (Dang & Honda 1994 s1 areas and sinuses via VTL, Dang's circumferences) replaces the hand-picked map-10 nose: m murmur re aa error 5.6 -> 1.5 dB, i-m-i atlas 19.3 -> 12.6, bench -0.27 dB (runs/d8). The user's ear 2026-11-18: 'maybe a tiny bit better'"
+ },
+ "V2_RADKIN": {
+  "value": "0",
+  "kind": "design",
+  "since": "d13",
+  "why": "the exit kinetic loss charged once at the lips and nostrils (contractions already telescope to it); before it was charged twice, a physics bug (runs/d13, straw case). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "V2_AADD": {
+  "value": "0",
+  "kind": "design",
+  "since": "d13",
+  "why": "the folds rest closed, no posterior gap (IF72 default rested them 0.05 cm2 open); straw case Ptrans 1044 vs 910 Pa, flow 125 vs ~120 (runs/d13). Chosen by ear; DEBT: vowels 5-10 dB too bright at 3-5.5 kHz vs sung men (d27 tilt), V2_AADD=0.05 = set J, not yet judged. set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_EAR_HUMAN": {
+  "value": "1",
+  "kind": "plan",
+  "since": "d16",
+  "why": "the pitch reflex with a human ear latency (d5): bench pitch leaps 5 % (men 6 %), moon leaps 24 -> 2, accuracy kept (runs/d16). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_LOCUS": {
+  "value": "1",
+  "kind": "design",
+  "since": "d18-d21",
+  "why": "consonant tongue body from men's locus equations (F1 + F2 body; l excluded) (runs/d18-d21). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_NVN": {
+  "value": "1",
+  "kind": "design",
+  "since": "d22",
+  "why": "the velum stays low between nasals (Bell-Berti 1976): its flapping was the alien pitch wobble (runs/d22). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_VSET": {
+  "value": "low2",
+  "kind": "design",
+  "since": "d27",
+  "why": "vowels fitted to men at F0 <= 180 Hz (sung NUS / GTSinger + spoken LibriSpeech), lip openings from the Dresden MRI, corrected through the engine; ow / ey start at 50 %, ow / aw ends from open syllables (runs/d27). Word bench 3.24 -> 2.77 with the set. set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_VELTIP": {
+  "value": "1",
+  "kind": "design",
+  "since": "d24",
+  "why": "velars keep the tip and blade down (the k had carried a palatal channel in front of the closure) (runs/d24). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_GL_PEAK": {
+  "value": "0",
+  "kind": "calibration",
+  "since": "d24",
+  "why": "s, the glottis widest at the stop's release (Ridouane 0-10 ms): flow 578 cm3/s 10-40 ms after the release (Isshiki & Ringel ~650), with GL_READD (runs/d24). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "V2_GJET": {
+  "value": "1",
+  "kind": "design",
+  "since": "d25",
+  "why": "the glottal jet as turbulence by the same law, source spectrum and gain as every supraglottal jet (Stevens 1998), no Re threshold; replaces LeTalker's flow source and its x9. Nothing fitted. Vowel HNR 24.7 dB (men 24.3), the click at voice onset gone (runs/d25). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_GLIDE_LIB": {
+  "value": "3",
+  "kind": "design",
+  "since": "d27",
+  "why": "w labial-velar: front of the mouth kept open >= 0.5 cm2, lips 0.62 cm2, fitted to the library men's w F1-F3 (d27_wfit, runs/d27). DEBT: \"sweet\" still heard as \"sleet\". set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_R_AFTER_C": {
+  "value": "0.043",
+  "kind": "calibration",
+  "since": "d26",
+  "why": "s, r holds after a consonant: NUS men sung r after a consonant 95 ms minus the exit's audible half 52 ms; \"road\" r F3 2138 -> 1729 (runs/d26). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+ },
+ "SPEAKER_DARKL": {
+  "value": "1",
+  "kind": "design",
+  "since": "d27",
+  "why": "coda l velarized, fitted to the men's final l (d27_darkl, runs/d27). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
  }
 }
