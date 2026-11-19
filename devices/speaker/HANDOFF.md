@@ -774,3 +774,9 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     `SPEAKER_FRONT_SHARE=1`, `SPEAKER_LIPAHEAD=2`, `V2_JTOL=0.25`, `SPEAKER_WCOART=0.2`; `SPEAKER_GLIDE_LIB` 3 -> 11.
     Plans hash-identical to `sets/P11.env`; gate re-recorded. "sweet swans swim in sweet wine" still "sleet" (d30).
     Decision (user, 17:52): the woman's body (`V2_BODY=female`) waits until the man's voice is finished.
+
+55. **d30 (`runs/d30`): the fitted w's have a dark-l tongue** (lower pharynx pinched to 0.14-0.19 cm^2, mouth wider than
+    /u/'s) — the formant fit bought F1 that way. `d30_wu.py` refits w as /u/'s glide with an open pharynx: `w_u6o`
+    (lips 0.19, protrusion 1.17). Set **U** (`sets/U.env`, with `SPEAKER_LIPAHEAD=3`: protrusion leads): "sweet"'s
+    level contour like the sung men's; bench 2.81 vs 2.76, word-initial w 8-16 dB too quiet. Waiting for the ear:
+    `renders/d30/listen/*_P11_then_U.mp3`. Open: narrow-lipped sonorants too quiet in the engine, or uu too front.

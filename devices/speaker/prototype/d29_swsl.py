@@ -66,7 +66,7 @@ def men(mode='spoken'):
         seen = 0
         for tok, k in refs.find_phones(['s', son], mode=mode):
             ph = tok['phones']
-            if k + 2 >= len(ph) or ph[k + 2][2] not in FRONT: continue
+            if k + 2 >= len(ph) or (ph[k + 2][2] not in FRONT and not os.environ.get('SWSL_ALLV')): continue
             if len(out[son]) >= 150: break
             try: x, sr, t0 = refs.load(tok, pad=0.1)
             except Exception: continue
@@ -77,6 +77,7 @@ def men(mode='spoken'):
     for son in out:
         A = np.array([[r[f] for f in FEATS] for r in out[son]])
         print(mode, son, 'n', len(A), ' '.join('%s %.0f' % (f, v) if abs(v) > 20 else '%s %.2f' % (f, v) for f, v in zip(FEATS, np.median(A, 0))), flush=True)
+    mode = mode + ('_allv' if os.environ.get('SWSL_ALLV') else '')
     json.dump(out, open(os.path.join(OUT, 'swsl_men_%s.json' % mode), 'w'), indent=0)
     model(mode)
 

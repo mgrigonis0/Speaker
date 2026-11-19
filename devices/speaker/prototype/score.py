@@ -47,7 +47,7 @@ FRONT_SHARE = os.environ.get('SPEAKER_FRONT_SHARE', '0') == '1'
 # an unrounded vowel and falls 1060 Hz to its end (before a vowel 460); ours fell 100-360. With the switch the w's lip
 # opening starts moving at the onset of the first consonant of its cluster that does not use the lips (s of "sweet")
 # and reaches the w's lips at the w's hold, as before. 0 = the lips start with the w's own gesture (79 ms).
-LIPAHEAD = int(os.environ.get('SPEAKER_LIPAHEAD', '0'))   # 1 the opening; 2 (d29) opening and protrusion (needs V2_JTOL)
+LIPAHEAD = int(os.environ.get('SPEAKER_LIPAHEAD', '0'))   # 1 the opening; 2 (d29) opening and protrusion (needs V2_JTOL); 3 (d30) protrusion only
 # d29 (runs/d29): the w's tongue anticipates its vowel. Men (LibriSpeech, n 1072): F2 at the w = 0.25 F2(vowel) + 496
 # (before iy 998 Hz, before ao 668; after s the same 0.254). Ours was one w for every vowel (w_lib3, F2 802; 520-750 in
 # "sweet"). The w's tongue (body, blade, tip) moves by WCOART x (the next vowel's tongue - the mean vowel tongue);
@@ -212,6 +212,8 @@ def targets():
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
         if GLIDE_LIB:     # D26: w and r fitted to the library's men's formants (d26_fit)
             _T['w'] = np.array(C[{1: 'w_lib', 2: 'w_lib2', 3: 'w_lib3', 4: 'w_lib4', 5: 'w_prot5', 8: 'w_prot8', 11: 'w_prot11'}[GLIDE_LIB]]['x']); _T['r'] = np.array(C['r_lib']['x'])
+            if os.environ.get('SPEAKER_W_KEY'):                 # d30: any fitted w by its g_cons.json key (experiments)
+                _T['w'] = np.array(C[os.environ['SPEAKER_W_KEY']]['x'])
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
     return _T
@@ -867,7 +869,8 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             # the lip opening only. DEBT: protrusion (x[8]) belongs to the rounding too, but it lengthens the tract, the
             # s channel resamples 0.071 -> 0.08 cm^2 and a palatal cell (0.074, 6 cm back) becomes the engine's narrowest
             # cell: the jet moves there, out of the teeth's reach, and the s falls 35 dB (v2.run picks one narrowest cell)
-            for c_ in ((7, 8) if LIPAHEAD == 2 else (7,)):
+            # 3 (d30): protrusion only; the opening narrows with the w's own gesture (protrusion leads, Perkell 1986)
+            for c_ in {1: (7,), 2: (7, 8), 3: (8,)}[LIPAHEAD]:
                 x[g_, c_] = x[g_, c_] + (T['w'][c_] - x[g_, c_]) * lip
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
