@@ -42,6 +42,12 @@ FRONT = os.environ.get('SPEAKER_FRONT', '0') == '1'
 # the s envelope alone: its ~120 ms opening tail kept the incisor channel (0.1-0.2 cm^2, 1.8 cm behind the lips) through
 # the w of "sweet" while the tongue had left (an l shape behind rounded lips: "sleet"). 0 = C3's envelope weight.
 FRONT_SHARE = os.environ.get('SPEAKER_FRONT_SHARE', '0') == '1'
+# d28: look-ahead lip rounding for w (Henke 1966; Daniloff & Moll 1968: rounding starts through the consonants before a
+# rounded sound that do not use the lips). The men's s before w (library, spoken n 52) starts 540 Hz lower than before
+# an unrounded vowel and falls 1060 Hz to its end (before a vowel 460); ours fell 100-360. With the switch the w's lip
+# opening starts moving at the onset of the first consonant of its cluster that does not use the lips (s of "sweet")
+# and reaches the w's lips at the w's hold, as before. 0 = the lips start with the w's own gesture (79 ms).
+LIPAHEAD = os.environ.get('SPEAKER_LIPAHEAD', '0') == '1'
 # phone -> (his sound, cm of his front used: from just behind his constriction's end to the lip opening)
 FRONT_PH = {'s': ('11-bass-s', 2.0), 'z': ('11-bass-s', 2.0), 'sh': ('12-schoen-sh', 4.5), 'zh': ('12-schoen-sh', 4.5)}
 FRONT_SRC = 0.4      # cm behind the lip opening: the obstacle source (runs/c3 step 1: 0.3-0.5 matches his replica)
@@ -816,6 +822,20 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 continue
             g_ = (tt >= b1) & (tt <= a2)
             vp[g_] = np.maximum(vp[g_], min(float(c1.max()), float(c2.max())))
+    if LIPAHEAD:
+        evs = sorted(ev, key=lambda e: e[2])
+        for j, (k, ph, t_on, t_off) in enumerate(evs):
+            if ph != 'W': continue
+            c_on = t_on; q = j - 1
+            while q >= 0 and abs(evs[q][3] - c_on) < 0.005 and _ART.get(evs[q][1].lower()) != 'lips' and evs[q][0] != 'h':
+                c_on = evs[q][2]; q -= 1
+            if t_on - c_on <= trans(ph)[0] + 1e-6: continue          # no lip-free consonant before it: as before
+            g_ = (tt >= c_on) & (tt < t_on)
+            lip = _mj(tt[g_], c_on, t_on)
+            # the lip opening only. DEBT: protrusion (x[8]) belongs to the rounding too, but it lengthens the tract, the
+            # s channel resamples 0.071 -> 0.08 cm^2 and a palatal cell (0.074, 6 cm back) becomes the engine's narrowest
+            # cell: the jet moves there, out of the teeth's reach, and the s falls 35 dB (v2.run picks one narrowest cell)
+            x[g_, 7] = x[g_, 7] + (T['w'][7] - x[g_, 7]) * lip
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)

@@ -753,3 +753,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     ear approved it 10:08). `V2_EXP` 12 -> 3, `SPEAKER_GL_READD` 0.055 -> 0.07, `V2_JLAB` 40 -> 3.2; the rest new entries.
     Plans with no environment = plans with `sets/I.env` (hash-identical). Gate re-recorded; its held-vowel pitch at Q = 1
     is now 163.9 Hz (folds resting closed), was 160.9. `sets/I.env` still works (same values); J / K stay overrides.
+
+52. **d28 (`runs/d28`): "sweet" -> "sleet", two switches, off, waiting for the ear** (`renders/d28/listen/*.mp3`).
+    - `SPEAKER_FRONT_SHARE=1`: the s's measured front (C3) yields to later gestures as the tongue plan does; it had kept
+      an l-like 0.1-0.2 cm^2 channel behind the w's rounded lips in "sweet".
+    - `SPEAKER_LIPAHEAD=1`: look-ahead lip rounding for w through the lip-free consonants before it (men's s before w falls
+      1060 Hz; ours 100-360 -> 410-640). Protrusion left out: it moves the engine's jet to a palatal cell (one-cell jet pick).
+    - Set FL = I + both (`sets/FL.env`).

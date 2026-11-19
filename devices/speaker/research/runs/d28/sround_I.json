@@ -1,0 +1,44 @@
+{
+ "sells_0.58": {
+  "c_first": 5386,
+  "c_last": 5464,
+  "drop": -77,
+  "dip": -1.2,
+  "next": "V"
+ },
+ "sells_1.00": {
+  "c_first": 5336,
+  "c_last": 5226,
+  "drop": 110,
+  "dip": -30.5,
+  "next": "w"
+ },
+ "sw_0.28": {
+  "c_first": 5362,
+  "c_last": 5257,
+  "drop": 105,
+  "dip": -12.5,
+  "next": "w"
+ },
+ "sw_0.91": {
+  "c_first": 5333,
+  "c_last": 4974,
+  "drop": 358,
+  "dip": -18.2,
+  "next": "w"
+ },
+ "sw_1.53": {
+  "c_first": 5539,
+  "c_last": 5337,
+  "drop": 202,
+  "dip": -27.4,
+  "next": "w"
+ },
+ "sw_2.54": {
+  "c_first": 3238,
+  "c_last": 5177,
+  "drop": -1938,
+  "dip": -12.1,
+  "next": "w"
+ }
+}

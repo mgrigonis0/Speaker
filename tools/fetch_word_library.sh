@@ -11,14 +11,21 @@ done
 pip install -q --break-system-packages pyarrow soundfile
 # GTSinger English (all 2033 files): huggingface.co/datasets/GTSinger/GTSinger, folder English/ -> $D/gtsinger/English
 python3 - <<'PY'
-import json, os, urllib.request, urllib.parse
+import json, os, re, urllib.request, urllib.parse
 D = '/home/claude/data/gtsinger'
-L = json.load(urllib.request.urlopen('https://huggingface.co/api/datasets/GTSinger/GTSinger'))['siblings']
-for s in L:
-    f = s['rfilename']
-    if not f.startswith('English/'): continue
+# the dataset's file list ('siblings') stops at 100000 entries and leaves out EN-Tenor-1 (2026-11-19): walk the paginated tree
+url = 'https://huggingface.co/api/datasets/GTSinger/GTSinger/tree/main/English?recursive=true&expand=false'
+files = []
+while url:
+    r = urllib.request.urlopen(url)
+    files += [e['path'] for e in json.load(r) if e.get('type') == 'file']
+    m = re.search(r'<([^>]+)>;\s*rel="next"', r.headers.get('Link', '') or '')
+    url = m.group(1) if m else None
+print('GTSinger English files', len(files), flush=True)
+for f in files:
     p = os.path.join(D, f)
     if os.path.exists(p): continue
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    urllib.request.urlretrieve('https://huggingface.co/datasets/GTSinger/GTSinger/resolve/main/' + urllib.parse.quote(f), p)
+    urllib.request.urlretrieve('https://huggingface.co/datasets/GTSinger/GTSinger/resolve/main/' + urllib.parse.quote(f), p + '.part')
+    os.replace(p + '.part', p)
 PY
