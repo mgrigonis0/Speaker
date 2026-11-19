@@ -791,3 +791,12 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 57. **2026-11-19 21:55, the user's ear:** OWN "home way better now" -> `SPEAKER_OWN=1` is the default (body.json; gate
     re-recorded). Set U: "overall improvement for sure, but W gets into trouble when changing fast from another
     consonant"; "we" still sounds a little like "lee". U stays a set (not default) until those two are fixed.
+
+58. **d32 (`runs/d32`, broad run, night of 2026-11-19).** (1) Narrow lips are linear acoustics, not an engine loss.
+    (2) **Our uu / oo / every fitted w are front-pinched** (0.19 cm^2 3 cm behind the lips, the place of an l) where
+    Story's MRI /u/ has a big front cavity and a velar constriction; `d32_shape.py` fits formants + MRI shape (uu_s0.3,
+    w_sp1.1). (3) With the MRI-shaped w the w -> vowel transition jumps (~30 ms, l-like): the tongue's path between a
+    velar and a palatal constriction needs modelling first. (4) The default "we" w matches the men (formants, release
+    speed ~40 ms vs 35). (5) h 20 dB quiet: slow glottal jet, the 0.30 cm^2 epilarynx; aperture alone gains ~4 dB.
+    (6) aw matches the sung men; ey glides too little but the tongue cannot reach the men's F2 2048.
+    New switches, all off: `SPEAKER_USHAPE`(_W), `SPEAKER_H_ADD`, `SPEAKER_W_REL`. Defaults unchanged since 57.

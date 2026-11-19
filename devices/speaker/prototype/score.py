@@ -126,6 +126,14 @@ A_CONTACT = 0.01   # cm^2: the network's closed area (phys A_CLOSED), used to fi
 VV_TRANS = AR.VV_TRANS
 TAIL = AR.TAIL
 H_ADD = AR.H_ADD
+# d32: h has its own glottal opening (adduction at its middle). h opens the glottis less than f / aspirated stops
+# (Frokjaer-Jensen et al., ARIPUC: "the aperture is generally smaller", voice ripple kept between vowels); ours shared the
+# voiceless obstruents' 0.35 -> 0.41 cm^2, the jet slowed to ~15 m/s and h sat 20 dB below the men's (-32 vs -10 dB re
+# the vowel). Default = H_ADD (as before).
+H_ADD_H = float(os.environ.get('SPEAKER_H_ADD', str(AR.H_ADD)))
+# d32: the w's release (s, whole min-jerk), its own instead of the lips' stop release (EMA). The men's F2 out of a w into
+# iy / ih: 20 -> 80 % in 35 ms sung (n 120), 28 spoken; ours ("we") 98. Calibrated through the engine (d32 note). 0 = EMA.
+W_REL = float(os.environ.get('SPEAKER_W_REL', '0'))
 VP_LEAD = AR.VP_LEAD
 # SPEAKER_VPT: the velum port's swing time (R29b; default = CV_TRANS, so nothing changes; the velum's own time is not measured)
 VP_TRANS = float(os.environ.get('SPEAKER_VPT', CV_TRANS))
@@ -176,6 +184,7 @@ DIPH_END = ('ow1m', 'aw1', 'ow1p', 'aw1p') + (('ow1', 'ey1', 'ay1', 'oy1') if VS
 # turns up at the end. low2's ow rose (rendered "home" F2 938 -> 1100, like the men's "-own"): d27's engine pass measured
 # a held 1 s diphthong and flipped the targets (950 -> 1062). 1 = ow0n -> ow1n (renders/g_ow_d31.json, d31_owfit.py).
 OWN = os.environ.get('SPEAKER_OWN', '0') == '1'
+USHAPE = int(os.environ.get('SPEAKER_USHAPE', '0'))
 if OWN:
     DIPH['OW'] = ('ow0n', 'ow1n'); DIPH_END = DIPH_END + ('ow1n',)
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
@@ -215,6 +224,12 @@ def targets():
         if VSET in ('eng', 'low', 'low2'):     # D27: 'low' = refitted to the men at F0 <= 180 Hz (g_vowels_low.json)
             E = json.load(open(os.path.join(REN, 'g_vowels_%s.json' % VSET)))
             for v, r in E.items(): _T[v] = np.array(r['x'])
+        if USHAPE:
+            # d32 (runs/d32): uu and w fitted to formants AND Story et al.'s MRI /u/ shape (d32_shape.py): a front cavity
+            # behind the lips and a velar constriction, where the formant-only fits pinched the front 3 cm behind the lips
+            # (0.09-0.19 cm^2, the place of an l) and left the velum open. 1 = uu and w; 2 = w only.
+            Dsh = json.load(open(os.path.join(REN, 'g_shape_d32.json')))
+            if USHAPE == 1: _T['uu'] = np.array(Dsh['uu_s0.3']['x'])
         if OWN and os.path.exists(os.path.join(REN, 'g_ow_d31.json')):
             for v, r in json.load(open(os.path.join(REN, 'g_ow_d31.json'))).items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
@@ -223,6 +238,8 @@ def targets():
             _T['w'] = np.array(C[{1: 'w_lib', 2: 'w_lib2', 3: 'w_lib3', 4: 'w_lib4', 5: 'w_prot5', 8: 'w_prot8', 11: 'w_prot11'}[GLIDE_LIB]]['x']); _T['r'] = np.array(C['r_lib']['x'])
             if os.environ.get('SPEAKER_W_KEY'):                 # d30: any fitted w by its g_cons.json key (experiments)
                 _T['w'] = np.array(C[os.environ['SPEAKER_W_KEY']]['x'])
+        if USHAPE:                                          # d32: the MRI-shaped w (after GLIDE_LIB / W_KEY)
+            _T['w'] = np.array(json.load(open(os.path.join(REN, 'g_shape_d32.json')))[os.environ.get('SPEAKER_USHAPE_W', 'w_s30')]['x'])
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
     return _T
@@ -261,6 +278,8 @@ def onset_holds(onset, prev_coda):
 def trans(ph):
     if ph == 'R': return TRANS['r']
     if KIN_SRC == 'ema':              # R25: connected-speech times per articulator (MOCHA EMA, M26), /0.507 (min-jerk)
+        if ph == 'W' and W_REL > 0:   # d32: the w's own release, calibrated to the men's F2 rise into the vowel
+            return (KIN_EMA[_ART.get('w', 'lips')][0], W_REL)
         return KIN_EMA[_ART.get(ph.lower(), 'tip')]
     if KIN_MRI:                       # measured movement times for every constriction gesture, glides included
         return (KIN_CLOSE, KIN_OPEN)
@@ -757,7 +776,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             addu = np.minimum(addu, 1 - (1 - H_ADD) * g)
         elif ph in AR.VOICELESS or k == 'h':
             mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
-            addu = np.minimum(addu, 1 - (1 - H_ADD) * SV.minjerk(w))
+            addu = np.minimum(addu, 1 - (1 - (H_ADD_H if k == 'h' else H_ADD)) * SV.minjerk(w))
             if k == 'h': continue
         if k in ('nasal', 'liquid', 'glide'):
             son.append((ph, k, env.copy()))
