@@ -11,7 +11,7 @@ done
 pip install -q --break-system-packages pyarrow soundfile
 # GTSinger English (all 2033 files): huggingface.co/datasets/GTSinger/GTSinger, folder English/ -> $D/gtsinger/English
 python3 - <<'PY'
-import json, os, urllib.request
+import json, os, urllib.request, urllib.parse
 D = '/home/claude/data/gtsinger'
 L = json.load(urllib.request.urlopen('https://huggingface.co/api/datasets/GTSinger/GTSinger'))['siblings']
 for s in L:
@@ -20,5 +20,5 @@ for s in L:
     p = os.path.join(D, f)
     if os.path.exists(p): continue
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    urllib.request.urlretrieve('https://huggingface.co/datasets/GTSinger/GTSinger/resolve/main/' + f, p)
+    urllib.request.urlretrieve('https://huggingface.co/datasets/GTSinger/GTSinger/resolve/main/' + urllib.parse.quote(f), p)
 PY

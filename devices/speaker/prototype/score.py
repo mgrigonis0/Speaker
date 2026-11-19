@@ -37,6 +37,11 @@ GLOT_TIMING = os.environ.get('SPEAKER_GLOT', '1') == '1'
 GL_PEAK = float(os.environ.get('SPEAKER_GL_PEAK', '0.010'))
 GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t/ VOT 46.9 ms = men's median
 FRONT = os.environ.get('SPEAKER_FRONT', '0') == '1'
+# d28 (runs/d28): the sibilant front's weight is the s gesture's share left after the later gestures take over, as in the
+# tongue plan (each later gesture on a chunk pulls toward its own target by its own weight). Before, the front followed
+# the s envelope alone: its ~120 ms opening tail kept the incisor channel (0.1-0.2 cm^2, 1.8 cm behind the lips) through
+# the w of "sweet" while the tongue had left (an l shape behind rounded lips: "sleet"). 0 = C3's envelope weight.
+FRONT_SHARE = os.environ.get('SPEAKER_FRONT_SHARE', '0') == '1'
 # phone -> (his sound, cm of his front used: from just behind his constriction's end to the lip opening)
 FRONT_PH = {'s': ('11-bass-s', 2.0), 'z': ('11-bass-s', 2.0), 'sh': ('12-schoen-sh', 4.5), 'zh': ('12-schoen-sh', 4.5)}
 FRONT_SRC = 0.4      # cm behind the lip opening: the obstacle source (runs/c3 step 1: 0.3-0.5 matches his replica)
@@ -836,10 +841,23 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     # incisors, where his replica's noise is matched: runs/c3 step 1). Same-size men, no scaling (declared).
     teeth = 1.47 + x[:, 8]
     if FRONT:
-        for j, (env, c) in enumerate(overlays):
-            if c not in FRONT_PH:
-                continue
-            prof = _front_profile(FRONT_PH[c][0]); flen = FRONT_PH[c][1]
+        if FRONT_SHARE and KIN_MRI:
+            # the share of each sibilant gesture left in the plan: its own pull, times (1 - pull) of every gesture laid
+            # on after it in the chunk (the tongue plan's fixed order and weights); gestures with the same measured front
+            # (s / z, sh / zh) add their shares, as their targets do in the plan
+            order = sorted(range(len(overlays)), key=lambda q: ov_key[q]); acc = {}
+            for j, (env, c) in enumerate(overlays):
+                if c not in FRONT_PH:
+                    continue
+                wgt = np.minimum(env * ov_fac[j] * ov_ext[j], 1.0)
+                for q in order[order.index(j) + 1:]:
+                    wgt = wgt * (1.0 - np.minimum(overlays[q][0] * ov_fac[q] * ov_ext[q], 1.0))
+                acc[FRONT_PH[c]] = acc.get(FRONT_PH[c], 0.0) + wgt
+            fronts = [(k_[0], k_[1], w_) for k_, w_ in acc.items()]
+        else:
+            fronts = [(FRONT_PH[c][0], FRONT_PH[c][1], env) for env, c in overlays if c in FRONT_PH]
+        for snd, flen, env in fronts:
+            prof = _front_profile(snd)
             for i in np.nonzero(env > 1e-4)[0]:
                 e = min(float(env[i]), 1.0)
                 L_ = lens[i]; xb = (np.arange(n) + 0.5) * L_ / n          # cell centres from the glottis
