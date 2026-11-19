@@ -1,0 +1,6 @@
+import sys; sys.path.insert(0,'.')
+import numpy as np, line_probe as LP, lines as LN
+from scipy.io import wavfile
+for k in ('moon','row','sells'):
+    y,fs,art=LP.render_ours(*LN.LINES[k]); y=np.asarray(y,float)
+    wavfile.write('../renders/'+__import__('os').environ.get('RDIR','d8')+'/%s_%s.wav'%(k,sys.argv[1]),44100,(y/np.abs(y).max()*0.89*32767).astype(np.int16))
