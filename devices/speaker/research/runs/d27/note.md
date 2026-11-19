@@ -34,3 +34,11 @@
   the tongue body with the l's tip laid by g_cons.target to 433 / 900 / 2580 (F2 883-899 in i, a, o contexts);
   `SPEAKER_DARKL=1` uses it for coda l only (onset l, e.g. "gently", unchanged — the user likes it). feel l 431 / 876 / 2445,
   still 433 / 874 / 2438, cold 470 / 801 / 2257. Bench l 3.10 -> 2.44; overall 2.77.
+- Brightness: vowel band levels (re 0.1-7.5 kHz) ours -0.8 / -9.8 / -17.2 / -20.9 / -26.1 / -34.4 dB in 0.1-1 / 1-2 / 2-3 /
+  3-4 / 4-5.5 / 5.5-7.5 kHz; NUS sung men -0.6 / -11.9 / -20.2 / -25.9 / -35.9 / -36.8: ours 5-10 dB too bright at 3-5.5 kHz.
+  With the posterior glottal gap back (`V2_AADD=0.05`): -0.3 / -13.5 / -22.0 / -28.1 / -33.9 / -34.6, within ~2 dB of the men.
+  The final-m murmur is also 14-16 dB too bright above 1.6 kHz (men's m and n murmurs fall steeply and look alike); the gap
+  takes ~4 dB of that. But the bench gets worse with it (2.77 -> 3.21: r and n tracking) and AADD 0 was chosen by ear, so it
+  is only rendered for listening (set J).
+- Renders (renders/d27/lines): moon, row, sells, coat, wr, hand ("Hold my hand and sing me home tonight", new) in sets
+  H (low2 vowels), I (+ dark l; recommended), J (I + AADD 0.05); E-set references in renders/d26 and hand_E.
