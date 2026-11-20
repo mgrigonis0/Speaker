@@ -1,0 +1,35 @@
+{
+ "mean": 0.27666666666666667,
+ "lines": {
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Sleeps run slim in sleep line.",
+   "acc": 0.167
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sells me plan pliiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+   "acc": 0.333
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "It'll twinkle, twinkle, it'll scar how I wonder what these are.",
+   "acc": 0.6
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "Leelalorola, red, blind, rainbow",
+   "acc": 0.143
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I'm even more than word fancy.",
+   "acc": 0.25
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "May Zing be so sweet to the sound!",
+   "acc": 0.167
+  }
+ }
+}

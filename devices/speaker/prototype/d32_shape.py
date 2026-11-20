@@ -29,9 +29,19 @@ SA = np.asarray(VM.vowel(REFV), float); sdx = float(np.mean(VM.VOWEL_DX.get(REFV
 SP, SL = profile(SA[::-1][::-1], np.full(SA.size, sdx))
 
 
+SFROM = float(os.environ.get('SFROM', '0'))       # d33: the shape term only from SFROM cm behind the lips
+STO = float(os.environ.get('STO', '99'))            # d33: ... up to STO cm
+FRONTMIN = float(os.environ.get('FRONTMIN', '0'))  # d33: the first 4 cm no narrower than this (no l-like pinch)
+
+
 def shape_err(a, seg):
-    p, L = profile(a, seg); ref = np.interp(CM * SL / L, CM, SP)
-    return float(np.mean((np.log(np.maximum(p, 0.05)) - np.log(np.maximum(ref, 0.05))) ** 2))
+    p, L = profile(a, seg); ref = np.interp(CM * SL / L, CM, SP); m = (CM >= SFROM) & (CM <= STO)
+    return float(np.mean((np.log(np.maximum(p[m], 0.05)) - np.log(np.maximum(ref[m], 0.05))) ** 2))
+
+
+def front_pen(a, seg):
+    if FRONTMIN <= 0: return 0.0
+    p, L = profile(a, seg); return 20.0 * max(0.0, FRONTMIN - p[(CM >= 1.5) & (CM <= 4.0)].min()) ** 2
 
 
 def cost(x):
@@ -39,7 +49,7 @@ def cost(x):
     w = np.array([1.0, 1.0, float(os.environ.get('W3', 0.5)), 0.15]); e = np.where(np.isfinite(F[:4]), np.log(F[:4] / TGT[:4]), 1.0)
     m = (x[:7] - mu) @ Ci @ (x[:7] - mu); loop = max(0.0, GT.span(x[:7], R) - 1.2 * np.pi)
     return float(np.sum(w * e ** 2) + (np.log(1.025) ** 2 / 4) * m + 10 * loop + GV.phys_penalty(a, seg, x)
-                 + 0.02 * np.log(a[-1] / LIPA) ** 2 + WS * shape_err(a, seg))
+                 + 0.02 * np.log(a[-1] / LIPA) ** 2 + WS * shape_err(a, seg) + front_pen(a, seg))
 
 
 if __name__ == '__main__':
@@ -47,7 +57,9 @@ if __name__ == '__main__':
     L2 = json.load(open(os.path.join(HERE, '..', 'renders', 'g_vowels_low2.json')))
     starts = [np.array(L2['uu']['x']), np.array(G['u']['x']), np.r_[mu, 0.6, 0.3]]
     if 'START' in os.environ:
-        D = json.load(open(OUT)) if os.path.exists(OUT) else {}; starts.insert(0, np.array(D[os.environ['START']]['x']))
+        D = json.load(open(OUT)) if os.path.exists(OUT) else {}; s0 = np.array(D[os.environ['START']]['x'])
+        if 'START_PROT' in os.environ: s0[8] = float(os.environ['START_PROT'])
+        starts.insert(0, s0)
     best = None
     for s in starts:
         for it in range(2):

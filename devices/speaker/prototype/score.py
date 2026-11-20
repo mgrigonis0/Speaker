@@ -135,6 +135,11 @@ H_ADD_H = float(os.environ.get('SPEAKER_H_ADD', str(AR.H_ADD)))
 # iy / ih: 20 -> 80 % in 35 ms sung (n 120), 28 spoken; ours ("we") 98. Calibrated through the engine (d32 note). 0 = EMA.
 W_REL = float(os.environ.get('SPEAKER_W_REL', '0'))
 W_AREA = os.environ.get('SPEAKER_W_AREA', '0') == '1'     # d33: the w's transitions in area, not in parameters
+# d33: a stop followed by a sonorant in the same cluster (b r, g r, p l, k w ...) keeps its hold. The release-before-the-
+# next-consonant rule (for "boat gently": two closures at different places) cut it to the 20 ms floor: "brown" -> "run",
+# "grain" -> "rain" (ASR). Men sung b+r 60 ms, g+r 80, p+r 130, k+r 130 (label, n 72-217); the sonorant's gesture
+# overlaps the closure and starts at the release. 0 = the old rule for every following consonant.
+STOPSON = os.environ.get('SPEAKER_STOPSON', '0') == '1'
 VP_LEAD = AR.VP_LEAD
 # SPEAKER_VPT: the velum port's swing time (R29b; default = CV_TRANS, so nothing changes; the velum's own time is not measured)
 VP_TRANS = float(os.environ.get('SPEAKER_VPT', CV_TRANS))
@@ -626,7 +631,8 @@ def timeline(sylls, P0=5.7):
     for j in range(len(ev) - 1):
         k, p, a, b = ev[j]
         affr = p in ('D', 'T') and ev[j + 1][1] in ('ZH', 'SH') and abs(ev[j + 1][2] - b) < 1e-9   # dZ / tS: released into
-        if k == 'stop' and not affr and ev[j + 1][2] - b < 2 * CV_TRANS:                            # its fricative
+        son = STOPSON and ev[j + 1][1] in ('R', 'L', 'W', 'Y') and abs(ev[j + 1][2] - b) < 1e-9   # d33: b+r, k+w ...
+        if k == 'stop' and not affr and not son and ev[j + 1][2] - b < 2 * CV_TRANS:                # its fricative
             ev[j] = (k, p, a, max(a + 0.02, ev[j + 1][2] - 2 * CV_TRANS))
     m_, d_, v_ = notes[-1]; notes[-1] = (m_, d_ + TAIL, v_)
     return notes, vt, ev, t + TAIL

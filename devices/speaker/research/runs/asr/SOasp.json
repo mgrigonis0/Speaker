@@ -1,0 +1,45 @@
+{
+ "mean": 0.646625,
+ "lines": {
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Take my coat and walk the long road phone.",
+   "acc": 0.889
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "gave me the moon and the midnight",
+   "acc": 0.625
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quid-brung fox stumps over the lazy dog.",
+   "acc": 0.667
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "Amazingly how sweet the sound!",
+   "acc": 0.667
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "Everymore than your fancy.",
+   "acc": 0.125
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "bright summer field the yellow bean",
+   "acc": 0.5
+  },
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Row row row your boat, then feed down the speeen.",
+   "acc": 0.7
+  }
+ }
+}

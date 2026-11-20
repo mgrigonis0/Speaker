@@ -812,3 +812,13 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
       new w's velar constriction taking the jet as the s releases (V2_JTOL picks among near-equal constrictions),
       and the s no longer darkening (5146 Hz at its end)).
     - the **l of "cold"** in "Give me the moon and the cold night" is weak.
+
+60. **d33 (`runs/d33`, intelligibility run, 2026-11-20 evening).** New: an ASR intelligibility meter (`asr.py`,
+    `asr_suite.py`: Whisper small.en, 14 sung lines; US 0.662 word accuracy; its errors match the user's ear).
+    `SPEAKER_STOPSON=1` (off; set SO): stop + r/l/w/y clusters keep their measured holds (were cut to 20 ms): suite
+    0.670, the pangram 0.56 -> 1.00; exposes the w's "kw" after t ("Twinkle" -> "Quinto"). The MRI-shaped w is a large
+    win over the old w on w-lines (0.51 vs 0.28; old: "we will row" -> "Leelalorola"). Its F3 stays ~2000 in every refit
+    (structural in our anatomy; needs measured w shapes). **Top engine item: voiceless stops have ~no release breath
+    (p t k bursts 35-55 dB below the men's) and h is 20 dB quiet — one cause: D25's glottal-jet law gives the wide
+    steady jet ~20 dB too little relative to vowel breathiness; LeTalker x9 had the level but a 6 kHz spectrum.**
+    Listening: `renders/asr/listen/{n0,n7,n2,n1}_US_then_SO.mp3`.
