@@ -804,3 +804,11 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     so ey's ceiling is our tongue's reach. Sets W11A (MRI w) and US (MRI uu + w) wait for the ear (`renders/d32/listen`);
     bench W11A 2.79 (defaults 2.76). Next for w: a shape prior from w itself (USC rtMRI, D7), not /u/.
     New switches, all off: `SPEAKER_USHAPE`(_W, _U), `SPEAKER_H_ADD`, `SPEAKER_W_REL`, `SPEAKER_W_AREA`. Defaults unchanged since 57.
+
+59. **2026-11-20 20:07, the user's ear on the d32 A/B sets: "the B ... is an obvious improvement"** -> set US is the
+    default (body.json: `SPEAKER_USHAPE=1`, `SPEAKER_USHAPE_W=w_sp1.1`, `SPEAKER_USHAPE_U=uu_s0.3c`,
+    `SPEAKER_W_AREA=1`; plans identical to `sets/US.env`; gate re-recorded). Regressions heard, to fix next:
+    - "sweet" sounds like **"kweet"** in "sweet swans swim in sweet wine" (a k-like event between s and w; suspect the
+      new w's velar constriction taking the jet as the s releases (V2_JTOL picks among near-equal constrictions),
+      and the s no longer darkening (5146 Hz at its end)).
+    - the **l of "cold"** in "Give me the moon and the cold night" is weak.

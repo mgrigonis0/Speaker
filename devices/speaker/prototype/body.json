@@ -245,5 +245,29 @@
   "kind": "design",
   "since": "d31",
   "why": "ow glides down like the men's (sung ow before non-coronals 566/1113 -> 486/1025 at 30/85 %; d27's held-vowel engine pass had flipped it to a rise, \"home\" -> \"hone\", and brightened the m murmur). Targets renders/g_ow_d31.json (F1 corrected through the engine on words). The user's ear 2026-11-19 21:55: \"home way better now\"."
+ },
+ "SPEAKER_USHAPE": {
+  "value": "1",
+  "kind": "design",
+  "since": "d32",
+  "why": "uu and w fitted to formants AND Story et al.'s MRI /u/ shape (d32_shape.py): a front cavity and a velar constriction, where the formant-only fits pinched the tract 3 cm behind the lips (the place of an l). The user's ear 2026-11-20 20:07 on the d32 A/B sets: \"the B ... is an obvious improvement\" (regressions heard: \"sweet\" -> \"kweet\" in the sw line; the l of \"cold\" weak in the moon line)."
+ },
+ "SPEAKER_USHAPE_W": {
+  "value": "w_sp1.1",
+  "kind": "design",
+  "since": "d32",
+  "why": "the MRI-shaped w: lips 0.49 cm^2, protrusion 1.1 cm, velar 0.37; engine 362 / 893 / 2080 (men 333 / 800 / 2264; F3 low, the /u/ shape's). The user's ear 2026-11-20 20:07 on the d32 A/B sets: \"the B ... is an obvious improvement\" (regressions heard: \"sweet\" -> \"kweet\" in the sw line; the l of \"cold\" weak in the moon line)."
+ },
+ "SPEAKER_USHAPE_U": {
+  "value": "uu_s0.3c",
+  "kind": "calibration",
+  "since": "d32",
+  "why": "the MRI-shaped uu after one engine-correction step: engine 356 / 1171 / 2104 (men 306 / 1261 / 2263). The user's ear 2026-11-20 20:07 on the d32 A/B sets: \"the B ... is an obvious improvement\" (regressions heard: \"sweet\" -> \"kweet\" in the sw line; the l of \"cold\" weak in the moon line)."
+ },
+ "SPEAKER_W_AREA": {
+  "value": "1",
+  "kind": "design",
+  "since": "d32",
+  "why": "the w's onset and release interpolate area functions (Story 2005), not tongue parameters. The user's ear 2026-11-20 20:07 on the d32 A/B sets: \"the B ... is an obvious improvement\" (regressions heard: \"sweet\" -> \"kweet\" in the sw line; the l of \"cold\" weak in the moon line)."
  }
 }
