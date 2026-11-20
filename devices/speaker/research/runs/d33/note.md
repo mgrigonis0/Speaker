@@ -51,3 +51,12 @@ p t k (the men: h -10 dB, centroid 1.6-2.1 kHz; bursts above), without moving vo
 the jet's geometry (literature: Krane 2005; Zhang, Mongeau & Frankel 2002 on glottal-jet broadband sound; Stevens 1998
 ch. 2.3). (2) w shapes from w (USC rtMRI) for its F3. (3) Stop + sonorant holds (STOPSON) once the w's "kw" is gone.
 Listening: `renders/asr/listen/{n0,n7,n2,n1}_US_then_SO.mp3`.
+
+**Literature for (1)** (searched at the run's end). Zhang & Mongeau 2006 (JASA, confined pulsating jets in a laryngeal
+model): the broadband component is quasi-steady once turbulence is established, and its power rises with the 8th power
+of jet velocity (free subsonic jets); ours is a dipole law (v^6), calibrated on s. Zhang's thesis (Purdue 2003) gives
+empirical non-dimensional relations for the amplitude and spectrum of confined-jet noise at the glottis: a measured
+replacement for the s-calibrated law at the glottis. In voiced phonation the broadband noise comes as a short burst late
+in each cycle (vortex formation; PMC8627194), and breathy-phonation noise lies mostly above 2-3 kHz (Samlan & Story
+2011): the vowel's breath and the steady open-glottis jet (h, aspiration) are different regimes, which is why one gain
+cannot fit both.
