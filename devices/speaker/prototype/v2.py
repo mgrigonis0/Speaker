@@ -396,7 +396,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     u = np.zeros(ne); urad = np.zeros(ne)
     x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0; xb = 0.0; vb = 0.0
     out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)
-    tr = np.zeros((N if trace else 1, 6))      # D2 probe: amin, v used, U/A, Bernoulli speed of the drop across the constriction, the drop, ucon
+    tr = np.zeros((N if trace else 1, 9))      # D2 probe (+ d35: Ps, Pt, glottal flow): amin, v used, U/A, Bernoulli speed of the drop across the constriction, the drop, ucon
     psl = 0.0; ptl = 0.0; adg = np.exp(-2 * np.pi * 20.0 * DT)
     vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT); ugl = 0.0        # ugl: |glottal flow| low-passed at 500 Hz (rev. 7)
     # R37 band split of every edge flow: states = low-passes at 5 Hz, 0.8, 2, 4, 8 kHz
@@ -726,6 +726,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 uw[c] = S * wv[c]
         # ---- folds (IF72) ----
         ug = u[kglot]; Ps = p[E[kglot, 1]]; Pt = p[E[kglot, 2]]
+        if trace:
+            tr[n, 6] = Ps; tr[n, 7] = Pt; tr[n, 8] = ug
         if fp[19] > 0.0:     # DIAG: the folds feel only the slow pressures (no acoustic feedback on their forces)
             psl = adg * psl + (1 - adg) * Ps; ptl = adg * ptl + (1 - adg) * Pt
             if fp[19] == 1.0 or fp[19] == 3.0: Ps = psl
@@ -821,6 +823,7 @@ def release_arrays(releases, Af, Am, spf, N, ncell):
 # 0.2) keep the cover's mass constant (d ln m / d ln f = -0.01: the fold lengthens as it thins) and raise its stiffness as
 # f^2 (1.99): pitch is tension. V2_QB = the mass exponent: m ~ Q^-QB, k ~ Q^(2-QB); 1 = IF72 (as before), 0 = Titze-Story.
 QB = float(os.environ.get('V2_QB', '1'))
+CTV = float(os.environ.get('V2_CTV', '0'))     # d35: cricothyroid boost with a voiceless abduction (0 = off)
 PGAP = float(os.environ.get('V2_PGAP', '0'))   # d34: the posterior glottal gap's largest area, cm^2 (0 = off)
 GJRE = float(os.environ.get('V2_GJRE', '0'))   # d34: the glottal jet's critical Reynolds number (0 = no turbulent excess, as before)
 GJT = float(os.environ.get('V2_GJT', '0'))     # d34: the fully turbulent jet's excess gain above it
@@ -871,6 +874,12 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     # membranous rest gap takes the rest; 0 = all membranous (as before)
     pgs = np.minimum(np.maximum(a0s, 0.0), PGAP * FOLD_L); a0s = a0s - pgs
     qs = np.interp(t, tf, f0_frames) / F0_Q1
+    if CTV > 0:
+        # d35 (V2_CTV): the cricothyroid contracts with the abduction of a voiceless consonant (Loefqvist, Baer, McGarr &
+        # Story 1989): the folds stiffen as they part, so voicing does not die on a falling pitch (ours fell 2-3 st in
+        # the last 40 ms before a voiceless consonant; the men's sung median -13 cents) and restarts a little high.
+        # Tension x (1 + CTV x the abduction's share, 0 at full adduction .. 1 at a voiceless consonant's H_ADD).
+        qs = qs * (1.0 + CTV * np.clip((1.0 - ad) / (1.0 - H_ADD), 0.0, 1.0))
     rng = np.random.default_rng(23)
     # step 3 (fast mode, 2026-11-15): the jet noise's upper band edge. At 10 kHz (as built) our s and f put ~80 % of their
     # energy above 12 kHz (radiation adds +6 dB / oct over the skirt); measured obstacle / jet sources fall above a few kHz
