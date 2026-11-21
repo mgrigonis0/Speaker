@@ -185,3 +185,5 @@ female G4 0.0, C5-G5 0-0.25 (still the open problem). Listening: `renders/listen
   0.73 -> 0.76, alto 0.82 -> 0.86; ASR 0.452 -> 0.453 and 0.621 -> 0.587. Not a default (the "airy" colour has it).
 - The w fit with small lips + a back constriction + no front pinch: F3 2283 only through a low-pharynx constriction
   again (our tongue cannot raise F3 with a velar / uvular w). Not used.
+- 22-line checks of the f / burst switches: `V2_DIPLO` 0.4 alone 0.679 (= now); `SPEAKER_LABIODENT` 1 + DIPLO 0.679 ->
+  0.656 ("the cold night" -> "the tall knife", the pangram's "jumps over" lost; "Mary ... white as snow" better). Off.
