@@ -195,3 +195,10 @@ female G4 0.0, C5-G5 0-0.25 (still the open problem). Listening: `renders/listen
   unstressed vowel inside a word is a voiced ~25 ms flap ("little", "lady"). `lyrics.parse` now keeps the CMU stress
   per syllable (`lyrics.STRESS`, `WORD_START`). 22 lines 0.679 -> **0.706** (only gains: "little star" heard, "Mary had a
   little lamb" 0.18 -> 0.46, "my fair lady").
+- Rejected: `SPEAKER_SCHWA=1` (d18's reduced AH0) with today's defaults: 22 lines 0.706 -> 0.611 (sung unstressed
+  vowels are not reduced). Soprano suite with all final defaults 0.436 (pitch 0.73 / 0.05; noise level vs 0.458).
+
+**End of d34 — defaults added today:** SPEAKER_EAR_HI_K 1.5, V2_GJRE 1200, V2_GJT 8, SPEAKER_OPEN_MODE jaw,
+SPEAKER_OPEN_JAW_MAX 2.0, SPEAKER_OPEN_K 1.35, SPEAKER_VLEAD 1, SPEAKER_SCLUST 1, SPEAKER_FLAP 1. Men's suite set 1
+0.670 -> 0.705 (22 lines 0.622 -> 0.706 after VLEAD / FLAP); ranges male A1-F5, female D3-G5; soprano pitch within 50 c
+0.47 -> 0.73.
