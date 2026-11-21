@@ -383,8 +383,9 @@ def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None):
+        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None, tst=None, tlq0=0.0, tdlq=1.0):
     nc = len(cA); ne = len(E)
+    tsm1 = 0.0; tsm2 = 0.0; tsM = 0.0; tsk1 = 0.0; tsk2 = 0.0; tsK = 0.0; tskc = 0.0
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
     ngl = 0.0; ngw = 0.0
@@ -449,6 +450,20 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         # d34 (V2_QL, V2_QT): the fold lengthens and thins with the pitch (Titze & Story 2002 rules, CT 0 -> 1: L ~ f^0.27,
         # T ~ f^-0.22, archive/phys_glottis.ts_rules); 0 = fixed geometry (as before)
         LG = LG0 * Q ** fp[21]; d1_ = fp[12] * Q ** -fp[22]; d2_ = fp[13] * Q ** -fp[22]
+        if tst is not None:
+            # d36 (V2_FOLD=ts): the fold's mechanics from muscle activations (Titze & Story 2002 rules, ts_table): Q indexes
+            # the cricothyroid posture by the cover's natural frequency; masses, springs, length and the two masses'
+            # thicknesses follow it per sample (log-Q grid, linear interpolation; masses / springs geometric)
+            u_ = (np.log(max(Q, 1e-3)) - tlq0) / tdlq
+            if u_ < 0.0: u_ = 0.0
+            if u_ > tst.shape[0] - 1.001: u_ = tst.shape[0] - 1.001
+            j_ = int(u_); w_ = u_ - j_
+            tsm1 = np.exp((1 - w_) * tst[j_, 0] + w_ * tst[j_ + 1, 0]); tsm2 = np.exp((1 - w_) * tst[j_, 1] + w_ * tst[j_ + 1, 1])
+            tsM = np.exp((1 - w_) * tst[j_, 2] + w_ * tst[j_ + 1, 2]); tsk1 = np.exp((1 - w_) * tst[j_, 3] + w_ * tst[j_ + 1, 3])
+            tsk2 = np.exp((1 - w_) * tst[j_, 4] + w_ * tst[j_ + 1, 4]); tsK = np.exp((1 - w_) * tst[j_, 5] + w_ * tst[j_ + 1, 5])
+            tskc = np.exp((1 - w_) * tst[j_, 6] + w_ * tst[j_ + 1, 6])
+            LG = LG0 * ((1 - w_) * tst[j_, 7] + w_ * tst[j_ + 1, 7])
+            d1_ = (1 - w_) * tst[j_, 8] + w_ * tst[j_ + 1, 8]; d2_ = (1 - w_) * tst[j_, 9] + w_ * tst[j_ + 1, 9]
         # ---- folds geometry (R40 triangular glottis: rest half-gap 0 at the front, g0 at the back) ----
         if fp[25] > 0.0 and a0 <= 0.0:
             # d35 (V2_ZIP, cm): the folds' free edges are not straight: closure runs along the length (a zipper) while the
@@ -780,6 +795,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             F1, F2 = titze_forces(Ps, Pt, A1, A2, A[E[kglot, 2]], d1_, LG, d1_ + d2_)
         qm = Q ** -fp[16]; qk = Q ** (2.0 - fp[16])
         m1 = fsz * fp[0] * qm; m2 = fsz * fp[1] * qm; k1 = fsz * fp[3] * qk; k2 = fsz * fp[4] * qk; kc = fsz * fp[6] * qk
+        if tst is not None:
+            m1 = fsz * tsm1; m2 = fsz * tsm2; k1 = fsz * tsk1; k2 = fsz * tsk2; kc = fsz * tskc
         z1 = fp[8] if A1m <= 0 else fp[7]; z2 = fp[10] if A2m <= 0 else fp[9]
         r1 = 2 * z1 * np.sqrt(m1 * k1); r2 = 2 * z2 * np.sqrt(m2 * k2)
         e1 = x1 - xb; e2 = x2 - xb
@@ -791,7 +808,10 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         else:
             f1 += contact(x1, a0, k1, LG); f2 += contact(x2, a0, k2, LG)
         if body:     # D11: Story & Titze 1995 body mass under the cover (Titze & Story 2002 values)
-            mb = fsz * fp[2] * qm; kb_ = fsz * fp[5] * qk; rb = 2 * fp[11] * np.sqrt(mb * kb_)
+            mb = fsz * fp[2] * qm; kb_ = fsz * fp[5] * qk
+            if tst is not None:
+                mb = fsz * tsM; kb_ = fsz * tsK
+            rb = 2 * fp[11] * np.sqrt(mb * kb_)
             fbody = s1 + s2 + r1 * (v1 - vb) + r2 * (v2 - vb) - kb_ * xb - rb * vb
             vb += DT * fbody / mb; xb += DT * vb
         v1 += DT * f1 / m1; v2 += DT * f2 / m2
@@ -861,13 +881,51 @@ GJRE = float(os.environ.get('V2_GJRE', '0'))   # d34: the glottal jet's critical
 GJT = float(os.environ.get('V2_GJT', '0'))     # d34: the fully turbulent jet's excess gain above it
 
 
+# d36 (runs/d36, V2_FOLD=ts): the fold's mechanics from muscle activations instead of IF72's single Q. Titze & Story 2002's
+# rules (archive/phys_glottis.ts_rules: strain from cricothyroid CT, thyroarytenoid TA, lateral cricoarytenoid LC; length,
+# thickness, nodal point, body / cover depths, fibre stresses -> the three masses, springs, coupling) along a CT sweep
+# 0 -> 1 with TA falling from TS_TA0 at CT 0 to TS_TA1 at CT 1 (register: chest TA high at low pitch, head TA low at
+# high pitch; the line is hand-picked, the rules are published). Q = the cover's natural frequency sqrt((k1+k2)/(m1+m2))
+# re the posture at CT 0.2 (the body-cover default's), so the pitch map and the ear keep commanding Q (now = CT).
+TS_TA0 = float(os.environ.get('V2_TS_TA0', '0.3')); TS_TA1 = float(os.environ.get('V2_TS_TA1', '0.1'))
+TS_LC = float(os.environ.get('V2_TS_LC', '0.5')); TS_CTMAX = float(os.environ.get('V2_TS_CTMAX', '1.0'))
+_TS = {}
+
+
+def ts_table(n=160):
+    """-> (table (n, 10): ln m1, ln m2, ln M, ln k1, ln k2, ln K, ln kc, L / L_ref, d1, d2 on a uniform ln Q grid; ln Q0;
+    d ln Q; L_ref cm)"""
+    key = (TS_TA0, TS_TA1, TS_LC, TS_CTMAX)
+    if key in _TS: return _TS[key]
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'archive'))
+    import phys_glottis as PG
+    act = np.linspace(0.0, TS_CTMAX, 801); ata = TS_TA0 + (TS_TA1 - TS_TA0) * act / max(TS_CTMAX, 1e-9)
+    P = PG.ts_rules(act, ata, np.full_like(act, TS_LC))
+    m1, m2, M, k1, k2, K, kc, L, T, zn = (P[:, i] for i in (0, 1, 2, 3, 4, 5, 6, 10, 11, 12))
+    fc = np.sqrt((k1 + k2) / (m1 + m2)); r = int(np.argmin(np.abs(act - 0.2)))
+    lq = np.log(fc / fc[r])
+    keep = np.r_[True, np.diff(lq) > 0]               # monotone in Q
+    lq, cols = lq[keep], [np.log(m1), np.log(m2), np.log(M), np.log(k1), np.log(k2), np.log(K), np.log(np.maximum(kc, 1.0)), L / L[r], zn, T - zn]
+    g = np.linspace(lq[0], lq[-1], n)
+    tab = np.stack([np.interp(g, lq, c[keep]) for c in cols], 1)
+    _TS[key] = (np.ascontiguousarray(tab), float(g[0]), float(g[1] - g[0]), float(L[r]))
+    return _TS[key]
+
+
+def ts_args():
+    if FOLD != 'ts': return (None, 0.0, 1.0)
+    tab, lq0, dlq, _ = ts_table(); return (tab, lq0, dlq)
+
+
 def fold_arr():
-    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0')), float(os.environ.get('V2_GWALL', '0'))])
+    f = np.append((FOLD_BC if FOLD in ('bc', 'ts') else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0')), float(os.environ.get('V2_GWALL', '0'))])
     f[15] = 1.0 if GPRESS == 'titze' else 0.0
+    if FOLD == 'ts' and os.environ.get('V2_TS_BODY', '1') == '0': f[14] = 0.0     # d36: cover only (rigid body)
     return f
 
 
 def fold_lg():
+    if FOLD == 'ts': return ts_table()[3]
     return LG_BC if FOLD == 'bc' else LG
 
 
@@ -965,7 +1023,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af, Am, spf, N, ncell)
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args())
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
