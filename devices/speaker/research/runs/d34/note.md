@@ -80,3 +80,28 @@ alto 0.62 (D4), mezzo 0.50 (E4), soprano 0.50 (G4); alto and soprano moved to 52
 (EN-Alto-2 C5+ 0.47), the tenor 0.83 at G#3 falling to 0.54-0.64 above E4. Our women at E4-G4 lose "Hold me close"
 ("Oh / How / Only", "cuss / gosh / Nicholas"): h, k, l and the ow. Not the vowel opening (OPEN_K 0 / 1.0: same or
 worse).
+
+## Part 3 — women's suites, the soprano's pitch, colours (04:00-05:10)
+
+**Suite in the women's ranges** (`asr_suite.py` now takes `SUITE_SHIFT` semitones; tags ALTO = V2_VOICE 0.6 +10 st,
+SOP = V2_VOICE 1 +15 st; clipped word accuracy): men (T8) 0.705, alto 0.628, soprano 0.350. Pitch accuracy
+(`d34_pitchacc.py`, vowel middles within 50 cents / more than 3 st off): men 0.93 / 0.00, alto 0.81 / 0.04, **soprano
+0.47 / 0.23**. The soprano's loss is mostly pitch: "She sells sweet wine to you" on F4 (349 Hz) jumps to 640-720 Hz on
+she / sweet / wine / you. Held: her "me" / "you" (F1 ~330-400) lock under F1 (command 350 -> 279 / 299 Hz); the ear
+raises the command past the lock and the folds jump into an upper mode the ear cannot bring back (EAR_N 4: same).
+Real women sing /i/ /u/ above F1 at F4-A4 every day: our fold-tract coupling is too strong there.
+- `V2_QB=0` (Titze-Story mass law, part 1): no jumps (>3 st 0.00, within 50c 0.80) but she stops voicing (voiced 0.25:
+  amplitude ~1/f^2, threshold). + breath 9 cmH2O (SPEAKER_BREATH_P 9, real sopranos 10-20+): within 50c 0.72, voiced
+  0.67, >3 st 0.05 — in tune, but the ASR does not rise (0.17-0.38 on the 4 lines). QB 0.5: in between. Not adopted:
+  the direction (constant cover mass, more pressure, a thinner vibrating layer — the head register) needs the fold's
+  length / depth rules, not a number.
+- **Jaw opening for resonance tuning** (`SPEAKER_OPEN_MODE=jaw`, new, off): the tongue rides down with the jaw (body,
+  blade, tip y - d, lips + d/2, d <= 1.2 cm) — F1 rises, F2 holds (her ii 296/2455 -> 549/1927, ow 598/1260 ->
+  705/1335, aa 662 -> 786), where the old line toward ae / aa moved F2 by 500-900 Hz ("me" -> "make"). n3 alto 0.62 ->
+  1.00; suites ALTO 0.628 / ALTOJ 0.616, SOP 0.350 / SOPJ 0.377 (noise level). OPEN_K 1.22 / 1.3 with the jaw: worse
+  (ii at its jaw limit sounds like "may"). Kept off; physically preferable, waiting for the pitch fix.
+
+**Colours** (`colours_demo.py`, all physical knobs; every render word-perfect on "Happy birthday"; measured on the
+baritone: breathy (V2_AADD 0.08) HNR 20.3 -> 15.6 and 2-4 kHz -6 dB; pressed (breath 8 cmH2O) 2-4 kHz +3 dB; dark /
+bright larynx 1.6 / 0 cm; ring (epilarynx 0.2 cm^2); vibrato (line_probe now applies SPEAKER_VIB: it never did);
+big / small tract (V2_VOICE_T -/+ 0.25 at the same folds). Listening: `renders/listen_d34/colours_*.mp3`.

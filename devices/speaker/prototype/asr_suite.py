@@ -32,7 +32,9 @@ if __name__ == '__main__':
         for n in names:
             fn = os.path.join(outd, n + '.wav')
             if os.path.exists(fn) and '--force' not in sys.argv: continue
-            y, fs, art = LP.render_ours(*SUITE[n]); x = np.asarray(y, float)
+            # d34: SUITE_SHIFT (semitones) moves every note (a woman's suite: the same lines in her range)
+            sh_ = float(os.environ.get('SUITE_SHIFT', '0')); T_, N_ = SUITE[n]
+            y, fs, art = LP.render_ours(T_, [(m + sh_, d) for m, d in N_]); x = np.nan_to_num(np.asarray(y, float))
             wavfile.write(fn, int(fs), (x / np.abs(x).max() * 0.89 * 32767).astype(np.int16))
     if '--noasr' in sys.argv: sys.exit()
     import asr

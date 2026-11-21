@@ -555,9 +555,40 @@ def _f1(x):
 _OPEN_CACHE = {}
 
 
+# d34 (runs/d34): OPEN_MODE 'jaw' = the singer opens the JAW, not toward another vowel: the tongue's body, blade and tip
+# ride down with it (y of the body centre, blade and tip point - d cm) and the lips part (lip height + d / 2). F1 rises,
+# F2 holds (female ii 296 / 2455 -> 549 / 1927 at d 1.2, ow 598 / 1260 -> 705 / 1335, aa 662 -> 786) where the line
+# toward ae / aa moved F2 by 500-900 Hz and changed the word ("me" -> "make"; n3 at OPEN_K 1.3). Jaw opening grows with
+# the note where F0 nears F1 (Sundberg & Skoog 1997; sopranos: Joliveau, Smith & Wolfe 2004, Koeberlein et al. 2021).
+# OPEN_JAW_MAX: the largest drop, cm (hand-picked, 1.2: the tongue body's share of a ~2-3 cm incisor opening).
+OPEN_MODE = os.environ.get('SPEAKER_OPEN_MODE', 'line')
+OPEN_JAW_MAX = float(os.environ.get('SPEAKER_OPEN_JAW_MAX', '1.2'))
+
+
+def _jaw(x, d):
+    y = np.array(x, float).copy(); y[[1, 4, 6]] -= d; y[7] += 0.5 * d
+    return y
+
+
 def opened(v, f1_need):
     """vowel v's target moved toward its open neighbour until F1 = f1_need (Hz); -> (shape, share moved, F1 reached)"""
     T = targets(); x0 = T[v]; f0_ = _f1(x0)
+    if OPEN_MODE == 'jaw':
+        if not np.isfinite(f0_) or f0_ >= f1_need:
+            return x0, 0.0, f0_
+        key = ('jaw', v, int(round(f1_need / 5.0)), os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''))
+        if key in _OPEN_CACHE: return _OPEN_CACHE[key]
+        if _f1(_jaw(x0, OPEN_JAW_MAX)) <= f1_need:
+            r = (_jaw(x0, OPEN_JAW_MAX), OPEN_JAW_MAX, _f1(_jaw(x0, OPEN_JAW_MAX)))
+        else:
+            lo, hi = 0.0, OPEN_JAW_MAX
+            for _ in range(8):
+                m = 0.5 * (lo + hi); fm = _f1(_jaw(x0, m))
+                if np.isfinite(fm) and fm >= f1_need: hi = m
+                else: lo = m
+            r = (_jaw(x0, hi), hi, _f1(_jaw(x0, hi)))
+        _OPEN_CACHE[key] = r
+        return r
     if v not in OPEN_TO or not np.isfinite(f0_) or f0_ >= f1_need:
         return x0, 0.0, f0_
     key = (v, int(round(f1_need / 5.0)), os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''))

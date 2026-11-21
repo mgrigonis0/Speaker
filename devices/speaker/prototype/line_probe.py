@@ -57,8 +57,9 @@ def render_ours(text, notes):
     areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N)
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f, Pl,
                             teeth=art['teeth'], holds=hv, releases=art.get('releases'))
-    cmd = SC.pitch_command(f0, areas, art['lens'], cps)
-    (y, ug, ag), _ = SC.ear(go, cmd, f0, tt < t, cps, 400.0)
+    fv = SC.vibrato(f0, art['notes'], cps)      # d34: SPEAKER_VIB (off: f0 unchanged); the ear follows the sung target
+    cmd = SC.pitch_command(fv, areas, art['lens'], cps)
+    (y, ug, ag), _ = SC.ear(go, cmd, fv, tt < t, cps, 400.0)
     return y, getattr(v2, 'SR', 44100), art     # synth returns the output rate (44.1 kHz), not FS
 
 

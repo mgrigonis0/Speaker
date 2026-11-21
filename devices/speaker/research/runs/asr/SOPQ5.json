@@ -1,0 +1,25 @@
+{
+ "mean": 0.2605,
+ "lines": {
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "Shhh! Soo! Plankoo!",
+   "acc": 0.0
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Christmas to you!",
+   "acc": 0.75
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "So sweet in the sun!",
+   "acc": 0.167
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "It means I'm in the tonight!",
+   "acc": 0.125
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "plain": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "env": {}
+ },
+ "breathy": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "env": {
+   "V2_AADD": "0.08"
+  }
+ },
+ "dark": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "env": {
+   "V2_LARYNX": "1.6"
+  }
+ },
+ "bright": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "env": {
+   "V2_LARYNX": "0"
+  }
+ },
+ "ring": {
+  "acc": 0.75,
+  "hyp": "Happy March to you!",
+  "env": {
+   "V2_EPI_A": "0.2"
+  }
+ },
+ "vibrato": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "env": {
+   "SPEAKER_VIB": "1"
+  }
+ }
+}
