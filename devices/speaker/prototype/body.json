@@ -269,5 +269,11 @@
   "kind": "design",
   "since": "d32",
   "why": "the w's onset and release interpolate area functions (Story 2005), not tongue parameters. The user's ear 2026-11-20 20:07 on the d32 A/B sets: \"the B ... is an obvious improvement\" (regressions heard: \"sweet\" -> \"kweet\" in the sw line; the l of \"cold\" weak in the moon line)."
+ },
+ "SPEAKER_STOPSON": {
+  "value": "1",
+  "kind": "design",
+  "since": "d33",
+  "why": "a stop followed by r / l / w / y in the same cluster keeps its measured hold (men sung b+r 60 ms, g+r 80, p+r 130, k+r 130); the release-before-the-next-consonant rule had cut them to 20 ms. ASR suite 0.662 -> 0.670, the pangram 0.56 -> 1.00. The user's ear 2026-11-21 02:07: \"the B version is an improvement\" (issues heard: l in \"lazy\" weak (\"ladybug\"), \"jumps\" ~ \"junks\", \"fields of yellow\" unintelligible wobble, \"grace\" ~ \"Greece\", \"how\" ~ \"w-eh\", \"twinkle\" ~ \"twin pill\", \"wonder\" ~ \"winder\")."
  }
 }

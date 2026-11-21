@@ -822,3 +822,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     (p t k bursts 35-55 dB below the men's) and h is 20 dB quiet — one cause: D25's glottal-jet law gives the wide
     steady jet ~20 dB too little relative to vowel breathiness; LeTalker x9 had the level but a 6 kHz spectrum.**
     Listening: `renders/asr/listen/{n0,n7,n2,n1}_US_then_SO.mp3`.
+
+61. **2026-11-21 02:07, the user's ear on SO: "an improvement"** -> `SPEAKER_STOPSON=1` is the default (gate
+    re-recorded). Issues heard: l of "lazy" weak ("lady bug"), "jumps" ~ "junks" (m p -> n k: labial place again, as
+    "home" -> "hone"), "Bright summer fields of yellow grain": "fields of yellow" an unintelligible wobble, "grace" ~
+    "Greece", "how" ~ "w-eh", "twinkle twinkle" ~ "twin pill twin pill", "wonder" ~ "winder".
+    **Scope (user, 02:08): the end goal is an engine that sings anything, male or female, in all ranges and with
+    various formants / voice colours — not only the listed words.** A ~7 h run follows (d34+).
