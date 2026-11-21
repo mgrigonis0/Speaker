@@ -1,0 +1,38 @@
+{
+ "bass": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "midi": 48.0,
+  "s": "-0.26"
+ },
+ "baritone": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "midi": 52.0,
+  "s": "0"
+ },
+ "tenor": {
+  "acc": 1.0,
+  "hyp": "Happy birthday to you!",
+  "midi": 57.0,
+  "s": "0.22"
+ },
+ "alto": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "midi": 62.0,
+  "s": "0.60"
+ },
+ "mezzo": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "midi": 64.0,
+  "s": "0.74"
+ },
+ "soprano": {
+  "acc": 1.0,
+  "hyp": "Happy Birthday to you!",
+  "midi": 67.0,
+  "s": "1"
+ }
+}
