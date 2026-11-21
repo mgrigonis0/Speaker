@@ -387,7 +387,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     nc = len(cA); ne = len(E)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
-    ngl = 0.0
+    ngl = 0.0; ngw = 0.0
     nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
     am_last = 1.0      # C2: the onset limiters' sqrt-amplitude states
     af_ = 1.0 - np.exp(-DT / gfall) if gfall > 0.0 else 1.0     # (an argument: numba freezes globals in its cache)
@@ -688,10 +688,21 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                             ngl = ag_ * ngl + (1.0 - ag_) * noise[(n + N // 2) % N]
                         else:
                             ngl = noise[(n + N // 2) % N]
+                        if fp[26] > 0.0:
+                            # d35 (V2_GWALL = k): the glottal jet's sound is a WALL source (the jet along the epilarynx /
+                            # ventricular walls), not an obstacle like the teeth: its spectrum falls more steeply above the
+                            # corner (Stevens 1998 ch. 3: wall sources ~ -6 dB/oct more than obstacle sources). A second pole
+                            # at k x fc. Our h in "home" / "he" put 30-36 % of its energy above 4 kHz (centroid ~3150 Hz;
+                            # the men's h 1600-2100)
+                            aw_ = np.exp(-2 * np.pi * min(max(fp[26] * fcg if src != 0 else 2000.0, 50.0), 10000.0) * DT)
+                            ngw = aw_ * ngw + (1.0 - aw_) * ngl
+                            ngl_s = ngw * np.sqrt(1.0 + 1.0 / (fp[26] * fp[26]))     # keep the band-low level
+                        else:
+                            ngl_s = ngl
                         # d35 (V2_PGAPQ): a leak that is a thin slit (Re = v h / nu ~ 450 for 0.055 cm^2 along the folds) is
                         # laminar and radiates no broadband sound: only the vibrating (membranous) opening's jet is a source
                         aq_ = max(min(A1m, A2m), 0.0) if fp[24] > 0.0 else Amin
-                        sg = gjet * jad * (vg / C) * RHO * vg * vg * np.sqrt(aq_ / 0.07) * ngl
+                        sg = gjet * jad * (vg / C) * RHO * vg * vg * np.sqrt(aq_ / 0.07) * ngl_s
                         if fp[17] > 0.0:
                             # d34 (V2_GJRE, V2_GJT): D25's gain was set on vowels, whose glottal jets are sub-critical (the
                             # jet's own Re = speed x slit width / nu stays under ~900 at our flows); a jet above the critical
@@ -851,7 +862,7 @@ GJT = float(os.environ.get('V2_GJT', '0'))     # d34: the fully turbulent jet's 
 
 
 def fold_arr():
-    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0'))])
+    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0')), float(os.environ.get('V2_GWALL', '0'))])
     f[15] = 1.0 if GPRESS == 'titze' else 0.0
     return f
 

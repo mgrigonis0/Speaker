@@ -347,5 +347,17 @@
   "kind": "fitted",
   "since": "d35",
   "why": "the cricothyroid stiffens the folds as they part for a voiceless consonant (Loefqvist, Baer, McGarr & Story 1989): tension x (1 + 1.0 x the abduction's share). Fitted (0.3 / 0.6 / 1.0 / 2.0) to the men's pitch change over the last 40 ms before a consonant (library, same method: hh -81, f -46, th -47, s +2 cents): ours hh -418 -> -157, f -343 -> -100, th -276 -> -65, s -293 -> -192 (2.0 overshoots: f +86). The pitch dives the user heard as wobble at consonants. 22 lines 0.696 -> 0.698 ('Twinkle twinkle', the pangram, 'Clementine', 'Amazing' heard)."
+ },
+ "SPEAKER_EYN": {
+  "value": "1",
+  "kind": "fitted",
+  "since": "d35",
+  "why": "ey's glide from renders/g_ey_d32.json (d32_eyfit: the sung men's ey 526 / 1837 at 30 % -> 457 / 2048 at 85 %): our ey nucleus sat at F1 ~430 ('grace' heard as 'Greece', the user; 'say' -> 'see'). Rejected in d34 under the old body (0.693); with d35's body 22 lines 0.698 -> 0.734 ('you can say', 'Amazing place'), no losses."
+ },
+ "V2_GWALL": {
+  "value": "8",
+  "kind": "fitted",
+  "since": "d35",
+  "why": "the glottal jet's sound is a wall source (the jet along the epilarynx / ventricular walls), not an obstacle: a second pole at 8 x the source corner (Stevens 1998: wall sources fall ~6 dB/oct more). Chosen among 1 / 2 / 4 / 8 on the h's spectrum centroid vs the men's (1600-2100 Hz): 'home' 3169 -> 1651, 'hat' 2432 -> 1705, 'how' 1624 -> 1223 (36 % above 4 kHz -> 11 %). Aspiration after p/t/k mean -20.5 dB (men -19.7); 22 lines 0.734 -> 0.725 (noise)."
  }
 }

@@ -76,3 +76,13 @@ Default.
 cents; men from the library by the same method: hh -81, f -46, th -47, t -49, p -34, k -54, s +2): ours with today's
 maps hh -418, f -343, s -293, th -276, t -137. `V2_CTV` (cricothyroid with the abduction, Loefqvist et al. 1989) 1.0:
 hh -157, f -100, th -65, s -192, t -131; 2.0 overshoots (f +86, th +72).
+- **Cricothyroid, default** (`V2_CTV` 1.0): 22 lines 0.696 -> 0.698 (the pangram, "Twinkle twinkle", "Clementine",
+  "Amazing" heard). Women with all of today's defaults: soprano 0.564 (pitch within 50 c 0.87), alto 0.609 (0.93).
+- **ey, default** (`SPEAKER_EYN=1`, d32's fit, rejected in d34 under the old body): 22 lines 0.698 -> 0.734 ("words
+  can say" heard — was "see"; "Amazing place" — was "Amazingly").
+- `sing.py` "Happy birthday" up each range (`renders/listen_d35`): all word-perfect; pitch within 50 c baritone (top
+  A3 / D4 / G4) 0.94 / 0.94 / 0.87, soprano (top F#4 / B4 / E5) 0.93 / 0.91 / 0.78 (median error 2-22 cents).
+- **h too bright** ("home" -> "phone"): our h in "home" / "he" had 30-36 % of its energy above 4 kHz (centroid ~3150;
+  men 1600-2100); the glottal noise had the teeth's (obstacle) spectrum, flat after radiation. `V2_GWALL` (new): a
+  wall-source roll-off (Stevens 1998), a second pole at k x the corner: k 2 -> 900-1250 Hz (too dark), 4 -> 1100-1430,
+  8 -> home 1651, hat 1705, how 1223 Hz. On test.
