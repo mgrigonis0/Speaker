@@ -1,0 +1,29 @@
+{
+ "bass": {
+  "acc": 1.0,
+  "midi": 48
+ },
+ "baritone": {
+  "acc": 1.0,
+  "midi": 52
+ },
+ "tenor": {
+  "acc": 1.0,
+  "midi": 57
+ },
+ "alto": {
+  "acc": 0.62,
+  "midi": 62,
+  "hyp": "Only cuz and never let me go"
+ },
+ "mezzo": {
+  "acc": 0.5,
+  "midi": 64,
+  "hyp": "How it goes to never let me go."
+ },
+ "soprano": {
+  "acc": 0.5,
+  "midi": 67,
+  "hyp": "Oh, Nicholas, you never let me go!"
+ }
+}

@@ -121,6 +121,18 @@ M1, M2 = 0.125, 0.025; K1, K2, KC = 80000.0, 8000.0, 25000.0; D1, D2 = 0.25, 0.0
 #   tract: score / g_tract with Vorperian 2011's ratios (g_vowels.FEM, validated on VocalSet women).
 BODY = os.environ.get('V2_BODY', 'male')
 FOLD_L, AIR_K = (1.0 / 1.6, 0.87) if BODY == 'female' else (1.0, 1.0)
+# d34 (runs/d34): a continuous voice between the two bodies. V2_VOICE = s (0 = the man, 1 = the woman as built; outside
+# 0..1 extrapolates) scales every body ratio geometrically: folds (1 / 1.6)^s, airways 0.87^s, tract walls / lips /
+# epilarynx g_vowels.FEM^s (score.body_kw), F0 at Q = 1 by (167.7 / 160.9)^s. Singers' voice types sit on this axis by
+# their vocal fold lengths (Roers, Muerbe & Sundberg 2009, 132 singers: soprano 14.9, mezzo 16.0, alto 16.6, tenor 18.4,
+# baritone 19.5, bass 20.9 mm; s = ln(L / 19.5) / ln(14.9 / 19.5): bass -0.26, baritone 0, tenor 0.22, alto 0.60,
+# mezzo 0.74, soprano 1; voices.json). V2_VOICE_T / V2_VOICE_F set the tract's and the folds' s apart (a voice colour:
+# formants vs pitch). Unset: V2_BODY as before.
+VOICE = os.environ.get('V2_VOICE', '')
+VOICE_F = float(os.environ.get('V2_VOICE_F', VOICE or ('1' if BODY == 'female' else '0')))
+VOICE_T = float(os.environ.get('V2_VOICE_T', VOICE or ('1' if BODY == 'female' else '0')))
+if VOICE != '' or os.environ.get('V2_VOICE_F') or os.environ.get('V2_VOICE_T'):
+    FOLD_L, AIR_K = (1.0 / 1.6) ** VOICE_F, 0.87 ** VOICE_T
 ETA_K, ETA_H = 100.0, 500.0; Z1O, Z2O, Z1C, Z2C = 0.1, 0.6, 1.1, 1.9
 # D11 (runs/d11): the fold as a parameter array for run: m1 m2 M k1 k2 K kc z1o z1c z2o z2c zB d1 d2 body
 FOLD_IF72 = np.array([M1, M2, 1.0, K1, K2, 1.0, KC, Z1O, Z1C, Z2O, Z2C, 0.1, D1, D2, 0.0, 0.0])
@@ -654,11 +666,13 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                             ngl = noise[(n + N // 2) % N]
                         sg = gjet * jad * (vg / C) * RHO * vg * vg * np.sqrt(Amin / 0.07) * ngl
                         if fp[17] > 0.0:
-                            # d34 (V2_GJRE): a jet is turbulent only above a critical Reynolds number (Re = U / (nu L), the
-                            # slit's width as the length: Story's LeTalker threshold 1200); the closing slit of a voiced
-                            # cycle (Re of a few hundred) is laminar, the open glottis of h / aspiration (Re ~2500) is not
-                            rc_ = fp[17] / max(Re, 1e-9)
-                            sg *= max(0.0, 1.0 - rc_ * rc_)
+                            # d34 (V2_GJRE, V2_GJT): D25's gain was set on vowels, whose glottal jets are sub-critical (the
+                            # jet's own Re = speed x slit width / nu stays under ~900 at our flows); a jet above the critical
+                            # Reynolds number (Story's LeTalker 1200) is fully turbulent and radiates far more broadband
+                            # sound: h and the breath after p t k (open glottis, Re ~2000-3000) were 20-50 dB under the
+                            # men's. The turbulent excess: x (1 + GJT (1 - (Re_c / Re)^2)) above Re_c, none below.
+                            rc_ = fp[17] / max(RHO * vg * Amin / (MU * LG), 1e-9)
+                            sg *= 1.0 + fp[18] * max(0.0, 1.0 - rc_ * rc_)
                     u[j] = (uo + DT / Lj * (p[a] - p[b] + sg)) / (1 + DT * (Rj + rk) / Lj)
             else:          # lungs
                 u[j] = (uo + DT / eL[j] * (pls[n] - p[b])) / (1 + DT * eR[j] / eL[j])
@@ -786,11 +800,12 @@ def release_arrays(releases, Af, Am, spf, N, ncell):
 # 0.2) keep the cover's mass constant (d ln m / d ln f = -0.01: the fold lengthens as it thins) and raise its stiffness as
 # f^2 (1.99): pitch is tension. V2_QB = the mass exponent: m ~ Q^-QB, k ~ Q^(2-QB); 1 = IF72 (as before), 0 = Titze-Story.
 QB = float(os.environ.get('V2_QB', '1'))
-GJRE = float(os.environ.get('V2_GJRE', '0'))   # d34: the glottal jet source's critical Reynolds number (0 = none, as before)
+GJRE = float(os.environ.get('V2_GJRE', '0'))   # d34: the glottal jet's critical Reynolds number (0 = no turbulent excess, as before)
+GJT = float(os.environ.get('V2_GJT', '0'))     # d34: the fully turbulent jet's excess gain above it
 
 
 def fold_arr():
-    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE])
+    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE, GJT])
     f[15] = 1.0 if GPRESS == 'titze' else 0.0
     return f
 
@@ -887,7 +902,8 @@ F0_Q1 = float(os.environ.get('V2_F0Q1', '0') or 0) or 136.5     # F0 at Q = 1 (m
 # on the same held /u/ of "moon" (gate procedure, command 130 Hz at Q = 1): female 167.7 / male 160.9 Hz (the shorter
 # tract loads the folds less). Measured on the model, not fitted to women's recordings.
 F0_Q1_MAN = F0_Q1                  # the man's (plan revision 7: the breath's reference note reads the ratio)
-if BODY == 'female': F0_Q1 *= 167.7 / 160.9
+if VOICE != '' or os.environ.get('V2_VOICE_F') or os.environ.get('V2_VOICE_T'): F0_Q1 *= (167.7 / 160.9) ** VOICE_F
+elif BODY == 'female': F0_Q1 *= 167.7 / 160.9
 
 
 def lung(N, P0, onset=0.45, release=0.25, start=0.0):

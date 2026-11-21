@@ -193,6 +193,12 @@ OWN = os.environ.get('SPEAKER_OWN', '0') == '1'
 USHAPE = int(os.environ.get('SPEAKER_USHAPE', '0'))
 if OWN:
     DIPH['OW'] = ('ow0n', 'ow1n'); DIPH_END = DIPH_END + ('ow1n',)
+# d34: ey's glide from renders/g_ey_d32.json (d32_eyfit: the sung men's ey, 526 / 1837 at 30 % -> 457 / 2048 at 85 %,
+# F1 corrected by the engine's rendered / static offset). Ours started at F1 430 rendered (an /i/-like nucleus: the
+# user heard "grace" as "Greece"); ey0n renders ~510. Its F2 stays under the men's (the tongue's reach, d32). 1 = on.
+EYN = os.environ.get('SPEAKER_EYN', '0') == '1'
+if EYN:
+    DIPH['EY'] = ('ey0n', 'ey1n'); DIPH_END = DIPH_END + ('ey1n',)
 CARD = {'aa': 'a', 'eh': 'e', 'ii': 'i', 'oo': 'o', 'uu': 'u'}
 _T = {}
 # /w/ lip opening (cm²). 0.07 (Espy-Wilson 1992 glide relation, as used since slice 1) gave a silent w (R42: −42 dB re vowel,
@@ -203,7 +209,7 @@ W_LIP = float(os.environ.get('SPEAKER_WLIP', '0.07'))
 
 
 VIB = os.environ.get('SPEAKER_VIB', '0') == '1'
-VIB_RATE, VIB_SD = 5.2, 0.20     # D23: the NUS men's vibrato on 780 long sung vowels (runs/d21 vibrato_men.json): 5.2 Hz, sd 0.20 st
+VIB_RATE, VIB_SD = float(os.environ.get('SPEAKER_VIB_RATE', '5.2')), float(os.environ.get('SPEAKER_VIB_SD', '0.20'))     # D23: the NUS men's vibrato on 780 long sung vowels (runs/d21 vibrato_men.json): 5.2 Hz, sd 0.20 st
 
 
 def vibrato(f0, notes, cps, delay=0.15, ramp=0.25, min_note=0.4):
@@ -238,6 +244,8 @@ def targets():
             if USHAPE == 1: _T['uu'] = np.array(Dsh[os.environ.get('SPEAKER_USHAPE_U', 'uu_s0.3c')]['x'])
         if OWN and os.path.exists(os.path.join(REN, 'g_ow_d31.json')):
             for v, r in json.load(open(os.path.join(REN, 'g_ow_d31.json'))).items(): _T[v] = np.array(r['x'])
+        if EYN:
+            for v, r in json.load(open(os.path.join(REN, 'g_ey_d32.json'))).items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
         if GLIDE_LIB:     # D26: w and r fitted to the library's men's formants (d26_fit)
@@ -532,7 +540,7 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
 #   resonance must clear the top note, not the mean.
 # - F1 of the shape as sv_fit.formants4 reads it (closed glottis: the S1 probe's F1), on 47 cells (the probe's grid).
 OPEN_K = float(os.environ.get('SPEAKER_OPEN_K', '0'))
-OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'ow0n', 'ow1n', 'aw', 'ah', 'ax', 'ow0m', 'ow1m', 'aw1', 'ow0p', 'ow1p', 'aw1p', 'oy0')}, 'aw0': 'aa', 'aw0p': 'aa', 'ay0': 'aa', 'ay1': 'ae', 'ey1': 'ae', 'oy1': 'ae'}
+OPEN_TO = {**{v: 'ae' for v in ('ii', 'ih', 'ey', 'eh')}, **{v: 'aa' for v in ('uu', 'uh', 'oo', 'ow0', 'ow1', 'ow0n', 'ow1n', 'aw', 'ah', 'ax', 'ow0m', 'ow1m', 'aw1', 'ow0p', 'ow1p', 'aw1p', 'oy0')}, 'aw0': 'aa', 'aw0p': 'aa', 'ay0': 'aa', 'ay1': 'ae', 'ey1': 'ae', 'ey0n': 'ae', 'ey1n': 'ae', 'oy1': 'ae'}
 
 
 def _f1(x):
@@ -552,7 +560,7 @@ def opened(v, f1_need):
     T = targets(); x0 = T[v]; f0_ = _f1(x0)
     if v not in OPEN_TO or not np.isfinite(f0_) or f0_ >= f1_need:
         return x0, 0.0, f0_
-    key = (v, int(round(f1_need / 5.0)), os.environ.get('V2_BODY', 'male'))
+    key = (v, int(round(f1_need / 5.0)), os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''))
     if key in _OPEN_CACHE: return _OPEN_CACHE[key]
     x1 = T[OPEN_TO[v]]; f1_ = _f1(x1)
     if not np.isfinite(f1_) or f1_ <= f1_need:
@@ -661,10 +669,13 @@ def body_kw():
     """plan step 1b (2026-11-11): V2_BODY=female scales the walls by Vorperian et al. 2011's female / male ratios about
     the glottis end of the posterior wall, with the female lip thickness and the epilarynx length scaled by the vertical
     ratio — exactly as g_vowels validates them on VocalSet women (g_vowels.FEM; no new number). Male: no keywords."""
-    if not _BODYKW and os.environ.get('V2_BODY', 'male') == 'female':
+    import v2
+    st = v2.VOICE_T
+    if not _BODYKW and st != 0.0:
+        # d34: V2_VOICE(_T) = s: every ratio to the power s (1 = the woman as before, 0 = the man, in between / beyond)
         T = targets(); O = GTR.outer_wall(T['A'])
-        _BODYKW.update(scale=dict(x=GV.FEM['x'], y=GV.FEM['y'], about=(O[-1, 0], O[-1, 1])), lip_th=GV.FEM['lip_th'],
-                       epi=(GTR.EPI[0] * GV.FEM['y'], GTR.EPI[1]))
+        _BODYKW.update(scale=dict(x=GV.FEM['x'] ** st, y=GV.FEM['y'] ** st, about=(O[-1, 0], O[-1, 1])),
+                       lip_th=1.47 * (GV.FEM['lip_th'] / 1.47) ** st, epi=(GTR.EPI[0] * GV.FEM['y'] ** st, GTR.EPI[1]))
     return _BODYKW
 
 
@@ -958,7 +969,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     # incisors (0.2-0.5 cm^2), the lip cavity (~1.6 cm^2). Where our own tract is narrower (our constriction 0.05 cm^2)
     # ours is kept. The jet's obstacle moves with it to FRONT_SRC cm behind the lip opening (the lip cavity just past the
     # incisors, where his replica's noise is matched: runs/c3 step 1). Same-size men, no scaling (declared).
-    teeth = 1.47 + x[:, 8]
+    teeth = body_kw().get('lip_th', 1.47) + x[:, 8]       # d34: the body's own lip thickness (the woman's 1.31 was read as 1.47)
     if FRONT:
         if FRONT_SHARE and KIN_MRI:
             # the share of each sibilant gesture left in the plan: its own pull, times (1 - pull) of every gesture laid

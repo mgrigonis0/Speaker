@@ -281,5 +281,17 @@
   "kind": "hand-picked",
   "since": "d34",
   "why": "the ear's pitch tracker spans the notes it sings: ceiling >= 1.5 x the top target, floor <= the lowest / 1.5 (callers passed a fixed 70-400 Hz: men's notes above ~G4 were misread, the ear pushed the command into the F1-locked mode (held 'ma' G4 +607 cents) and a bass C2 came out at 47 Hz). 1.5 = a fifth of margin for vibrato and onsets (hand-picked). Male held 'ma' now A1-C5 within 60 cents (was F2-E4), female D3-E5 (was to E4); n3 at C4 ASR 0.62 -> 1.00."
+ },
+ "V2_GJRE": {
+  "value": "1200",
+  "kind": "published",
+  "since": "d34",
+  "why": "the glottal jet's critical Reynolds number (Story's LeTalker 1200); the jet's own Re = speed x slit width / nu. Vowel jets at our flows stay under it (Re max 650-1050), h / aspiration (open glottis, Re ~2000-3000) exceed it."
+ },
+ "V2_GJT": {
+  "value": "8",
+  "kind": "fitted",
+  "since": "d34",
+  "why": "the fully turbulent glottal jet's excess gain x (1 + 8 (1 - (1200/Re)^2)) over D25's vowel-calibrated law. Fitted to one measured target: aspiration p/t/k release->voicing (d24_vot2), our mean over a-C-a / i-C-i / u-C-u -19.2 dB vs the NUS men -19.7 (n 135; was -25). h in 'home' -30 -> -13.8 dB (men -10, partly voiced), vowel HNR unchanged (G3 29.8, C3 26.5). ASR suite 0.670 -> 0.705 ('the cold night' heard again)."
  }
 }

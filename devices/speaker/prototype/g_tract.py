@@ -97,9 +97,9 @@ def inner_wall(p, R, low=3.0):
     return np.vstack([c, ext])
 
 
-EPI = (2.4, 0.30)        # cm, cm^2: epilarynx tube, median of Story 1996's 10 vowels over the first 2.4 cm (his 2002
+EPI = (2.4, float(os.environ.get('V2_EPI_A', '0.30')))   # d34: V2_EPI_A = a voice colour (narrower: the singer's ring)        # cm, cm^2: epilarynx tube, median of Story 1996's 10 vowels over the first 2.4 cm (his 2002
                           # scans are wider, 0.3-1.0 cm^2: spread to keep in mind)
-LARYNX_DROP, HYPO_WIDEN = 0.8, 0.219    # singing vs speech, Mainka et al. 2015 (13 male singers)
+LARYNX_DROP, HYPO_WIDEN = float(os.environ.get('V2_LARYNX', '0.8')), 0.219   # d34: V2_LARYNX (cm) = a voice colour (darker / brighter)    # singing vs speech, Mainka et al. 2015 (13 male singers)
 HYPO_LEN = 1.0            # cm above the epilarynx: Mainka's hypopharyngeal area is measured 10 mm above the arytenoids
 
 

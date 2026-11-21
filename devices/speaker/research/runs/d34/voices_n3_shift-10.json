@@ -1,0 +1,14 @@
+{
+ "alto": {
+  "acc": 1.0,
+  "hyp": "Hold me close and never let me go.",
+  "midi": 52.0,
+  "s": "0.60"
+ },
+ "soprano": {
+  "acc": 1.0,
+  "hyp": "Hold me close and never let me go.",
+  "midi": 57.0,
+  "s": "1"
+ }
+}

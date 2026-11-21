@@ -1,0 +1,9 @@
+{
+ "_doc": "d34: voice types on the body axis V2_VOICE = s (0 the man, 1 the woman as built). s from the singers' vocal fold lengths (Roers, Muerbe & Sundberg 2009, J Voice 23:408, 132 professional singers, mean predicted fold length mm): s = ln(L / 19.5) / ln(14.9 / 19.5). 'mid' = a comfortable middle note (MIDI) of the voice type's usual range (Grove / standard choral ranges: bass E2-E4, baritone A2-A4, tenor C3-C5, alto F3-F5, mezzo A3-A5, soprano C4-C6), used by voices_demo.py to place a song.",
+ "bass":     {"V2_VOICE": "-0.26", "fold_mm": 20.9, "mid": 48},
+ "baritone": {"V2_VOICE": "0",     "fold_mm": 19.5, "mid": 52},
+ "tenor":    {"V2_VOICE": "0.22",  "fold_mm": 18.4, "mid": 57},
+ "alto":     {"V2_VOICE": "0.60",  "fold_mm": 16.6, "mid": 62},
+ "mezzo":    {"V2_VOICE": "0.74",  "fold_mm": 16.0, "mid": 64},
+ "soprano":  {"V2_VOICE": "1",     "fold_mm": 14.9, "mid": 67}
+}

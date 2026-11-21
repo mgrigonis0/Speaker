@@ -45,3 +45,38 @@ copes without them, at high notes (sparse harmonics) it does not.
 **Changes.** `SPEAKER_EAR_HI_K` 1.5 (default, body.json); `V2_QB` (off); tools `d34_range.py`, `d34_folds.py`,
 `d34_openfit.py` (aa / ae opened past F1 with the d27 cost: F1 saturates at ~720 Hz, renders/g_open_d34_*.json, not
 used).
+
+## Part 2 — breath noise, voices (03:00-03:45)
+
+**Glottal breath noise** (d33's open problem: h ~20 dB, voiceless releases far under the men). Our vowel flows are low
+(held "ma" at the default 5.7 cmH2O: peak 150-240 cm^3/s, max glottal area 0.08-0.12 cm^2; Holmberg et al. 1988 men's
+normal speech ac flow ~0.3 l/s — logged, not changed), so the vowel's glottal jet stays under the critical Reynolds
+number (jet's own Re = speed x slit width / nu: max 650-1050), while h / aspiration (open glottis, ~500-600 cm^3/s)
+reach Re ~2000-3000. D25's law (gain set on vowel HNR) applies the transitional regime's gain to fully turbulent jets.
+`V2_GJRE` 1200 (Story's LeTalker critical Re) + `V2_GJT`: the excess x (1 + GJT (1 - (Re_c/Re)^2)) above it, none
+below. Tried first and rejected: a pure Re threshold on the whole source (vowel HNR jumps 24 -> 80 between Re_c 800 and
+1000: a knife edge). GJT fitted to ONE measured target, the aspiration after p t k (d24_vot2, men -19.7 dB, n 135):
+GJT 8 -> ours -19.2 (was -25). h in "home" -30 -> -13.8 dB (men -10, their h partly voiced); vowel HNR unchanged
+(G3 29.8, C3 26.5). ASR suite 0.670 -> **0.705** ("the cold night" heard again). Defaults now (body.json).
+Context spread is wider than the men's pooled figure: a-C-a -9..-10, i-C-i -19..-27 (the vowel's 0.06 cm^2 palatal
+constriction chokes the flow), u-C-u -20..-29.
+
+**Stop bursts** (the 15 ms after a release, 2-8 kHz): ours t -20..-26, k -43..-48 dB re vowel (men t +3, k -3). Traced
+on "tea": the alveolar gap passes the vowel's palatal constriction (0.056 cm^2) within ~3 ms, so the jet (one source,
+the narrowest cell) jumps 4-6 cm back out of the teeth's reach; s at the same speed and area is 18 dB louder. A second,
+front jet (each constriction in series its own source; tried as V2_JET2, removed) changed nothing: once open the
+alveolar gap is ~0.3 cm^2 and slow. VTL's onset limit off at the release (V2_GATE 2) + no lower taper: +4-6 dB only.
+Open: the burst's first ms (the transient) and the i-C-i flow choke.
+
+**ey ("grace" -> "Greece")**: sung men's ey starts at F1 701 / 476 ("day" / "stay"), ours 430. `SPEAKER_EYN` (ey's
+d32 fit, g_ey_d32.json): suite 0.693 (n2 worse: "They think they sound"). Not adopted.
+
+**Voices** (`V2_VOICE` = s, continuous between the two bodies, every ratio ^s; `V2_VOICE_T` / `_F` apart; voices.json:
+s from Roers, Muerbe & Sundberg 2009's fold lengths, bass -0.26 .. soprano 1). Colour knobs exposed: `V2_EPI_A`
+(epilarynx area, ring), `V2_LARYNX` (cm, darker / brighter), `SPEAKER_VIB_RATE` / `_SD`. Fixed: the teeth sat at the
+man's lip thickness in the woman's body. `voices_demo.py` (n3 at each type's middle note): bass / baritone / tenor 1.00,
+alto 0.62 (D4), mezzo 0.50 (E4), soprano 0.50 (G4); alto and soprano moved to 52 / 57: 1.00 — the loss is the pitch.
+**The meter is fair** (`d34_ref_asr.py`, GTSinger Control_Group phrases, Whisper): real altos 0.77-0.90 from C4 to B4
+(EN-Alto-2 C5+ 0.47), the tenor 0.83 at G#3 falling to 0.54-0.64 above E4. Our women at E4-G4 lose "Hold me close"
+("Oh / How / Only", "cuss / gosh / Nicholas"): h, k, l and the ow. Not the vowel opening (OPEN_K 0 / 1.0: same or
+worse).
