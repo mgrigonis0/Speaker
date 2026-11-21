@@ -383,7 +383,7 @@ def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0):
+        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0):
     nc = len(cA); ne = len(E)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
@@ -397,6 +397,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0; xb = 0.0; vb = 0.0
     out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)
     tr = np.zeros((N if trace else 1, 6))      # D2 probe: amin, v used, U/A, Bernoulli speed of the drop across the constriction, the drop, ucon
+    psl = 0.0; ptl = 0.0; adg = np.exp(-2 * np.pi * 20.0 * DT)
     vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT); ugl = 0.0        # ugl: |glottal flow| low-passed at 500 Hz (rev. 7)
     # R37 band split of every edge flow: states = low-passes at 5 Hz, 0.8, 2, 4, 8 kHz
     hs = np.zeros((ne, 5)); fcs = np.array([5.0, 800.0, 2000.0, 4000.0, 8000.0]); ah = 1.0 - np.exp(-2 * np.pi * fcs * DT)
@@ -445,6 +446,9 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         if vp < floor:
             vp = floor
         a0 = a0s[n]; Q = qs[n]
+        # d34 (V2_QL, V2_QT): the fold lengthens and thins with the pitch (Titze & Story 2002 rules, CT 0 -> 1: L ~ f^0.27,
+        # T ~ f^-0.22, archive/phys_glottis.ts_rules); 0 = fixed geometry (as before)
+        LG = LG0 * Q ** fp[21]; d1_ = fp[12] * Q ** -fp[22]; d2_ = fp[13] * Q ** -fp[22]
         # ---- folds geometry (R40 triangular glottis: rest half-gap 0 at the front, g0 at the back) ----
         A1 = tri_area(x1, a0, LG); A2 = tri_area(x2, a0, LG)
         Amin = min(A1, A2)
@@ -518,6 +522,11 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 # man), so 4.5 cm (Birkholz's 2 cm was to the incisor edge). Elsewhere 2 cm as before (with 4.5 for every
                 # sound the /n/ closure of "sun" ran away: a dipole in a sealed front cavity). Declared.
                 w = min(1.0, rel / 0.4)
+            elif fp[20] > 0.0 and -fp[20] < rel <= 0.0:
+                # d34 (V2_DIPLO, cm): a jet leaving at or just in front of the upper incisors' line still meets an obstacle
+                # (the lower incisors and lower lip sit there): a t / d / n release whose gap is at the teeth ("take":
+                # exit 0.03 cm in front) had no dipole at all
+                w = 1.0
             if src == 0:
                 nz1 = noise[n]; nz2 = noise[n]
             else:
@@ -709,6 +718,10 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 uw[c] = S * wv[c]
         # ---- folds (IF72) ----
         ug = u[kglot]; Ps = p[E[kglot, 1]]; Pt = p[E[kglot, 2]]
+        if fp[19] > 0.0:     # DIAG: the folds feel only the slow pressures (no acoustic feedback on their forces)
+            psl = adg * psl + (1 - adg) * Ps; ptl = adg * ptl + (1 - adg) * Pt
+            if fp[19] == 1.0 or fp[19] == 3.0: Ps = psl
+            if fp[19] == 2.0 or fp[19] == 3.0: Pt = ptl
         if A1 > 0 and A2 > 0:
             # IF72 pressure drops along the glottis, scaled so that together they equal the actual transglottal drop
             # (quasi-steady split; keeps the mass pressures between Ps and Pt when the area is tiny)
@@ -805,7 +818,7 @@ GJT = float(os.environ.get('V2_GJT', '0'))     # d34: the fully turbulent jet's 
 
 
 def fold_arr():
-    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE, GJT])
+    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0'))])
     f[15] = 1.0 if GPRESS == 'titze' else 0.0
     return f
 

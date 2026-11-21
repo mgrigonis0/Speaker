@@ -44,12 +44,21 @@ def front_pen(a, seg):
     p, L = profile(a, seg); return 20.0 * max(0.0, FRONTMIN - p[(CM >= 1.5) & (CM <= 4.0)].min()) ** 2
 
 
+BACKMIN = float(os.environ.get('BACKMIN', '0'))   # d34: the dorsal constriction (narrowest point 3-16 cm from the lips) at least this far back
+
+
+def back_pen(a, seg):
+    if BACKMIN <= 0: return 0.0
+    p, L = profile(a, seg); m = CM >= 3.0; pos = CM[m][int(np.argmin(p[m]))]
+    return 2.0 * max(0.0, BACKMIN - pos) ** 2
+
+
 def cost(x):
     x = np.clip(x, lo, hi); F, a, seg = GV.formants(A, x, R)
     w = np.array([1.0, 1.0, float(os.environ.get('W3', 0.5)), 0.15]); e = np.where(np.isfinite(F[:4]), np.log(F[:4] / TGT[:4]), 1.0)
     m = (x[:7] - mu) @ Ci @ (x[:7] - mu); loop = max(0.0, GT.span(x[:7], R) - 1.2 * np.pi)
     return float(np.sum(w * e ** 2) + (np.log(1.025) ** 2 / 4) * m + 10 * loop + GV.phys_penalty(a, seg, x)
-                 + 0.02 * np.log(a[-1] / LIPA) ** 2 + WS * shape_err(a, seg) + front_pen(a, seg))
+                 + 0.02 * np.log(a[-1] / LIPA) ** 2 + WS * shape_err(a, seg) + front_pen(a, seg) + back_pen(a, seg))
 
 
 if __name__ == '__main__':

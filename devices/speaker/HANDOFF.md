@@ -829,3 +829,29 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     "Greece", "how" ~ "w-eh", "twinkle twinkle" ~ "twin pill twin pill", "wonder" ~ "winder".
     **Scope (user, 02:08): the end goal is an engine that sings anything, male or female, in all ranges and with
     various formants / voice colours — not only the listed words.** A ~7 h run follows (d34+).
+
+62. **d34 (`runs/d34`, the 7 h breadth run, 2026-11-21 02:10-): range, breath noise, voices, colours.**
+    Defaults changed (body.json, gate re-recorded):
+    - `SPEAKER_EAR_HI_K=1.5`: the ear's pitch tracker spans the notes it sings (callers passed 70-400 Hz). This was the
+      "high-pitch ceiling": male held "ma" now A1-C5 within 60 cents (was F2-E4; C2 was -574 cents, G4 +607), female
+      D3-E5 (was to E4). n3 at C4 ASR 0.62 -> 1.00.
+    - `V2_GJRE=1200`, `V2_GJT=8`: a glottal jet above the critical Reynolds number (h, aspiration) is fully turbulent;
+      D25's vowel-calibrated law x (1 + 8 (1 - (1200/Re)^2)). GJT fitted to the men's p/t/k aspiration (-19.7 dB, n 135;
+      ours -25 -> -19.2). h -30 -> -14 dB, vowel HNR unchanged, ASR suite 0.670 -> 0.705.
+    New (off unless set): `V2_VOICE` (continuous body 0 man .. 1 woman, `_T` / `_F` apart; `voices.json` bass .. soprano
+    from Roers et al. 2009 fold lengths), colour knobs `V2_EPI_A`, `V2_LARYNX`, `SPEAKER_VIB_RATE/_SD`;
+    `SPEAKER_OPEN_MODE=jaw` (resonance tuning by jaw opening, F2 kept); `V2_QB` (fold mass law, 1 = IF72);
+    `V2_DIPLO` (dipole for jets leaving at the teeth line: t +6 dB); `V2_DIAG` (diagnostic: folds without acoustic
+    pressure feedback). Fixed: the woman's teeth sat at the man's lip thickness; line renders never applied vibrato.
+    Tools: `d34_range.py`, `d34_folds.py`, `d34_pitchacc.py`, `d34_ref_asr.py`, `d34_r.py`, `voices_demo.py`,
+    `colours_demo.py`; `asr_suite.py` takes `SUITE_SHIFT`.
+    **Main open problem: the soprano's pitch.** Suites: men 0.705, alto (+10 st) 0.628, soprano (+15) 0.350 (real altos
+    0.8-0.9 with the same meter at those notes, `ref_asr.json`). Soprano pitch: 47 % of vowel frames within 50 cents,
+    23 % more than 3 st off: under each vowel's F1 the folds lock, the ear pushes past and they jump to an upper mode
+    (~2x). Removing the supraglottal acoustic pressure from the fold forces (V2_DIAG=2) removes the lock: it is the
+    level-2 source-tract coupling (Titze 2008), too strong in our folds. Titze-Story mass law (QB 0) + more breath: in
+    tune but voicing fails often. Next: a fold whose length / thickness / vibrating depth follow the pitch (Titze & Story
+    2002 rules, archive/phys_glottis.ts_rules) with realistic phonation thresholds, then resonance tuning by the jaw.
+    Rejected this run: `SPEAKER_EYN` (ey refit), a w with a back constriction and F3 2256 (heard as l again: "sleep",
+    "Leelalorola"), longer r after stops, V2_GATE 2 + DIPLO on the suite (0.697).
+    Listening: `renders/listen_d34/` (voices, range ladders, colours, breath A/B).

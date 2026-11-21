@@ -1,0 +1,35 @@
+{
+ "mean": 0.32016666666666665,
+ "lines": {
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sells free plant poo-ooo!",
+   "acc": 0.333
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Sleep slum, slim and sleep blind.",
+   "acc": 0.0
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "Leelalorola red, lion, rainbow",
+   "acc": 0.143
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Plintel, plintel, it tells car how I wonder what you are.",
+   "acc": 0.5
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Take my coat and block the long road phone.",
+   "acc": 0.778
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "May Zing be so sweet to the sound.",
+   "acc": 0.167
+  }
+ }
+}

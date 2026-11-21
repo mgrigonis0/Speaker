@@ -105,3 +105,21 @@ Real women sing /i/ /u/ above F1 at F4-A4 every day: our fold-tract coupling is 
 baritone: breathy (V2_AADD 0.08) HNR 20.3 -> 15.6 and 2-4 kHz -6 dB; pressed (breath 8 cmH2O) 2-4 kHz +3 dB; dark /
 bright larynx 1.6 / 0 cm; ring (epilarynx 0.2 cm^2); vibrato (line_probe now applies SPEAKER_VIB: it never did);
 big / small tract (V2_VOICE_T -/+ 0.25 at the same folds). Listening: `renders/listen_d34/colours_*.mp3`.
+
+## Part 4 — the lock's mechanism, bursts, w, effort (05:00-05:45)
+
+- **The lock is the supraglottal acoustic pressure on the folds** (`V2_DIAG`, diagnostic only: the fold forces see a
+  20 Hz low-passed Ps and / or Pt). Her held "me" at 10 cmH2O, command 250-550: as built 224 / 253 / 279 / 331 / 384 /
+  519 Hz (locked under F1 ~330 for 300-350); Pt low-passed (DIAG 2): 241 / 287 / 334 / 374 / 430 / 522 — smooth
+  through F1. Titze 2002 intraglottal pressures (V2_GPRESS=titze): same lock. A rest gap (V2_AADD 0.03-0.1) makes it
+  worse (lower glottal impedance = stronger coupling, as Titze 2008 predicts).
+- The fold geometry following the pitch (`V2_QL` 0.27 length, `V2_QT` 0.22 thinning, from ts_rules; with QB 0 / 0.5 /
+  1): the lock stays (350 -> 275-278 in all). Off.
+- **Bursts**: a jet leaving at the upper incisors' line had no obstacle (window 0 < rel < 2 cm): `V2_DIPLO` 0.4 gives
+  it the dipole (t burst -26 -> -20 dB; men +3). With VTL's onset limit only on closing (V2_GATE 2): suite 0.697 (no
+  gain). Off.
+- **w with a back constriction** (d32_shape `BACKMIN`, no front pinch): F 355 / 802 / 2256 (F3 up from 1954), but its
+  constriction lands in the low pharynx and the suite's w-lines collapse (0.32: "Sleep slum slim", "Leelalorola") —
+  the high-F3 w is heard as l again. The "kw" colouring is the lesser fault. `w_b10f` kept in g_shape_d32.json, unused.
+- **Effort** (SPEAKER_BREATH_P 7.5 instead of the speech 5.7): suite 0.633 ("twinkle twinkle" heard, "coat" lost). A
+  colour, not a default.
