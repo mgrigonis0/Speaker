@@ -1,0 +1,45 @@
+{
+ "mean": -3.4956249999999995,
+ "lines": {
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "Shit since we're going to you!",
+   "acc": 0.333
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "It's late, it's lunch, late, and late, bye!",
+   "acc": -0.333
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-",
+   "acc": -30.857
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Meow, meow, little star, how I wonder what you're!",
+   "acc": 0.6
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "Oh, Niko, son of a- Let me go!",
+   "acc": 0.375
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I love you more than you can see!",
+   "acc": 0.75
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "Red Sun, fill the yellow bin!",
+   "acc": 0.167
+  }
+ }
+}

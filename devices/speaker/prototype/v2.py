@@ -774,6 +774,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             psl = adg * psl + (1 - adg) * Ps; ptl = adg * ptl + (1 - adg) * Pt
             if fp[19] == 1.0 or fp[19] == 3.0: Ps = psl
             if fp[19] == 2.0 or fp[19] == 3.0: Pt = ptl
+            if fp[19] == 4.0 and A1m <= 0: Pt = ptl          # d36 diag: slow Pt only while the lower mass is shut
+            if fp[19] == 5.0 and A1m > 0: Pt = ptl           # d36 diag: slow Pt only while the glottis is open
         if A1m > 0 and A2m > 0:
             # IF72 pressure drops along the glottis, scaled so that together they equal the actual transglottal drop
             # (quasi-steady split; keeps the mass pressures between Ps and Pt when the area is tiny)
@@ -781,7 +783,13 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             dB = 0.5 * 12 * MU * LG * LG * abs(ug) * (d1_ / A1 ** 3 + d2_ / A2 ** 3) + 0.5 * RHO * ug * ug * (1 / A2 ** 2 - 1 / A1 ** 2)
             dC = 0.5 * 12 * MU * LG * LG * d2_ * abs(ug) / A2 ** 3
             tot = dA + dB + dC
-            if tot > 1e-9:
+            if fp[27] > 0.0:
+                # d36 (V2_GPQS): IF72's own mass pressures (Ishizaka & Flanagan 1972, eqs. 6-8): from Ps and the glottal
+                # flow only; the supraglottal pressure acts through the flow (the glottis' air inertance in the network),
+                # not instantaneously. Bounded below by -Ps under the lower Pt (a vanishing area with inertial flow)
+                lo_ = min(Pt, 0.0) - abs(Ps)
+                P1 = max(Ps - dA, lo_); P2 = max(P1 - dB, lo_)
+            elif tot > 1e-9:
                 sc = (Ps - Pt) / tot
                 P1 = Ps - dA * sc; P2 = P1 - dB * sc
             else:
@@ -918,8 +926,10 @@ def ts_args():
 
 
 def fold_arr():
-    f = np.append((FOLD_BC if FOLD in ('bc', 'ts') else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0')), float(os.environ.get('V2_GWALL', '0'))])
+    f = np.append((FOLD_BC if FOLD in ('bc', 'ts') else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0')), float(os.environ.get('V2_GWALL', '0')), float(os.environ.get('V2_GPQS', '0'))])
     f[15] = 1.0 if GPRESS == 'titze' else 0.0
+    if os.environ.get('V2_Z1O'): f[7] = float(os.environ['V2_Z1O'])          # d36 probe: open-phase damping ratios
+    if os.environ.get('V2_Z2O'): f[9] = float(os.environ['V2_Z2O'])
     if FOLD == 'ts' and os.environ.get('V2_TS_BODY', '1') == '0': f[14] = 0.0     # d36: cover only (rigid body)
     return f
 
@@ -1023,7 +1033,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af, Am, spf, N, ncell)
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args())
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args())
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence

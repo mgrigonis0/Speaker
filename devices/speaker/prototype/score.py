@@ -620,6 +620,35 @@ def opened(v, f1_need):
     return r
 
 
+# d36 (runs/d36, SPEAKER_SON_OPEN = k, 0 = off): the singer keeps the first resonance above the note through the glides
+# and r as well, not only in the vowels. Sopranos tune R1 to the sung pitch and give up vowel (and consonant) identity
+# to do it (Joliveau, Smith & Wolfe 2004); our folds entrain to F1 and slide with it when a y / w / r drops F1 under the
+# note (d36: her E5 "to you", F0 = F1 within 2 % from 663 down to 388 Hz, then a flip to 772). The glide's target gets
+# the same jaw opening as a vowel (_jaw: tongue body / blade / tip down, lips open) until its F1 >= k x the note; the
+# constriction's place is kept. k hand-picked (searched below OPEN_K: the glide is brief).
+SON_OPEN = float(os.environ.get('SPEAKER_SON_OPEN', '0'))
+_SON_CACHE = {}
+
+
+def son_opened(c, x0, f1_need):
+    key = (c, int(round(f1_need / 5.0)), os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''))
+    if key in _SON_CACHE: return _SON_CACHE[key]
+    f0_ = _f1(x0)
+    if not np.isfinite(f0_) or f0_ >= f1_need:
+        r = x0
+    elif _f1(_jaw(x0, OPEN_JAW_MAX)) <= f1_need:
+        r = _jaw(x0, OPEN_JAW_MAX)
+    else:
+        lo, hi = 0.0, OPEN_JAW_MAX
+        for _ in range(7):
+            m = 0.5 * (lo + hi); fm = _f1(_jaw(x0, m))
+            if np.isfinite(fm) and fm >= f1_need: hi = m
+            else: lo = m
+        r = _jaw(x0, hi)
+    _SON_CACHE[key] = r
+    return r
+
+
 def vowel_notes(vt, pitch, tend, cps):
     """the note each vowel target sings: the highest of the smoothed target pitch (Hz) over its span"""
     tp, fp = (np.asarray(pitch[0], float), np.asarray(pitch[1], float))
@@ -960,6 +989,9 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                         e *= 1.0 - ov_rise[q][i]
                 if e > 1e-4:
                     tgt = ov_tgt[j] if j in ov_tgt else (T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i]))
+                    if SON_OPEN > 0 and OPEN_K > 0 and c in ('r', 'j', 'w') and j not in ov_tgt:
+                        fn_ = float(np.interp(tt[i], pitch[0], pitch[1]))
+                        tgt = son_opened(c, tgt, SON_OPEN * fn_)
                     if W_AREA and c == 'w':
                         wpre[i] = x[i].copy(); wsh[i] = min(e * ov_ext[j], 1.0); wtg[i] = tgt
                     x[i] = x[i] + (tgt - x[i]) * min(e * ov_ext[j], 1.0)      # revision 9: the body stops at its target
