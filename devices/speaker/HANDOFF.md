@@ -860,5 +860,5 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     alto and men unchanged; her held "ma" reaches G5. Listening: `renders/listen_d34/soprano_*_old_then_jaw.mp3`.
     **Bug fixed (default `SPEAKER_VLEAD=1`): a phrase-initial vowel was silent** (the voice starts ~0.25 s after t = 0;
     consonant onsets had a lead-in, vowels did not): 22 lines 0.622 -> 0.679 ("I love you", "Oh my darling").
-    Also default: `SPEAKER_SCLUST=1` (s + voiceless stop share one glottal opening: unaspirated, "stream"'s r heard).
+    Also default: `SPEAKER_FLAP=1` (American flapping: "little", "lady"; 22 lines 0.679 -> 0.706) and `SPEAKER_SCLUST=1` (s + voiceless stop share one glottal opening: unaspirated, "stream"'s r heard).
     Meter: `asr_suite.py` `SUITE_SET=2` (8 public-domain lines; men 0.477) / `3` (all 22). `sing.py` sings anything.

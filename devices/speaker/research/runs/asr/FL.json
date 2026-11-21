@@ -1,0 +1,25 @@
+{
+ "mean": 0.6950000000000001,
+ "lines": {
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Quinto, Quinto, it'll star how I wonder what you are.",
+   "acc": 0.7
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry, have a little, and it's the squad white as snow.",
+   "acc": 0.455
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quick brown fox jumps over the lazy dog.",
+   "acc": 1.0
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "She sells seashells by the sea sharrrrr.",
+   "acc": 0.625
+  }
+ }
+}

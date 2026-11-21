@@ -191,3 +191,7 @@ female G4 0.0, C5-G5 0-0.25 (still the open problem). Listening: `renders/listen
   the stop after s / sh is unaspirated (the glottis peaks in the fricative, closes during the stop). Ours aspirated it:
   "star" VOT 51 -> 1 ms, "stream" 61 -> 36 ms; "down the steam" -> "down the screen" (the r is heard). Gate re-recorded
   (the row line's plan).
+- **Flapping** (`SPEAKER_FLAP=1`, now default; Zue & Laferriere 1979): t / d alone between a vowel (or r) and an
+  unstressed vowel inside a word is a voiced ~25 ms flap ("little", "lady"). `lyrics.parse` now keeps the CMU stress
+  per syllable (`lyrics.STRESS`, `WORD_START`). 22 lines 0.679 -> **0.706** (only gains: "little star" heard, "Mary had a
+  little lamb" 0.18 -> 0.46, "my fair lady").

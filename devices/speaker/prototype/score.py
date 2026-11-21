@@ -20,6 +20,7 @@ import os, json
 import numpy as np
 import g_tract as GTR, g_vowels as GV, g_cons as GC, story_vt as SV
 import articulate as AR
+import lyrics as LY_                                # d34: lexical stress of the last parse (flapping)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REN = os.path.join(HERE, '..', 'renders')
@@ -95,7 +96,9 @@ REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0
 VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
 LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'
 VLEAD = os.environ.get('SPEAKER_VLEAD', '0') == '1'
-SCLUST = os.environ.get('SPEAKER_SCLUST', '0') == '1'   # d34: s + voiceless stop share one glottal opening (unaspirated stop)   # d34: a phrase-initial vowel starts with the voice (0 = off)
+SCLUST = os.environ.get('SPEAKER_SCLUST', '0') == '1'
+FLAP = os.environ.get('SPEAKER_FLAP', '0') == '1'     # d34: American flapping of t / d (0 = off)
+FLAP_HOLD = 0.025          # s, Zue & Laferriere 1979 (flap durations ~25-30 ms)   # d34: s + voiceless stop share one glottal opening (unaspirated stop)   # d34: a phrase-initial vowel starts with the voice (0 = off)
 CLUSTER = os.environ.get('SPEAKER_CLUSTER', '0') == '1'   # R26: same-articulator clusters hand over sequentially
 HOLDWIN = os.environ.get('SPEAKER_HOLDWIN', '0') == '1'   # R21: a later consonant on the same articulator takes over
 _ART = {**{p: 'lips' for p in ('p', 'b', 'm', 'f', 'v', 'w')},
@@ -652,7 +655,15 @@ def timeline(sylls, P0=5.7):
     for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
         # onset consonants end on the note change (the singers' b releases at +0 ms); the first syllable starts at 0
         f_on = sc[k_ - 1] if k_ else 1.0
-        durs = [h * f_on for h in onset_holds(onset, sylls[k_ - 1][4] if k_ else [])]
+        if FLAP and k_ and onset in (['T'], ['D']) and len(LY_.STRESS) == len(sylls) and LY_.STRESS[k_] == 0 \
+                and not LY_.WORD_START[k_] and sylls[k_ - 1][4] in ([], ['R']):
+            # d34 (SPEAKER_FLAP): American English t / d between a vowel and an unstressed vowel in a word is a flap
+            # ("little", "better", "water": Zue & Laferriere 1979, ~25-30 ms, voiced). A full aspirated t split
+            # "little star" into "it tells car". Voiced, FLAP_HOLD long.
+            onset = ['D']; sylls[k_] = (midi, d, onset, nucleus, coda)
+            durs = [FLAP_HOLD]
+        else:
+            durs = [h * f_on for h in onset_holds(onset, sylls[k_ - 1][4] if k_ else [])]
         # the first syllable's onset starts when the voice does (singers start voicing on the r of "row"; ours fell
         # in the breath ramp before phonation, user 15:48 "r in row weak"): breath rises as a raised cosine over
         # singer.ONSET and phonation starts at the onset threshold (gate S2: 3.88 cmH2O)

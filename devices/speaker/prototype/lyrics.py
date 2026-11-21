@@ -51,6 +51,21 @@ def _strip(p):
     return re.sub(r'\d', '', p)
 
 
+# d34: per-syllable lexical stress (0 / 1 / 2) and word starts of the last parse (side channel for score.timeline)
+STRESS, WORD_START = [], []
+
+
+def _raw(word):
+    """the word's phones WITH stress digits (dictionary or [override]); [] if unknown"""
+    m = re.match(r"^(.*?)\[(.+)\]$", word)
+    if m: return m.group(2).split()
+    w = re.sub(r"[^a-z']", '', word.lower().replace('-', ''))
+    d = _cmu()
+    for key in (w, w.strip("'"), w.replace("'", '')):
+        if key in d: return list(d[key][0])
+    return []
+
+
 def pron(word):
     """ARPAbet phones (stress digits removed) of one word token, with optional [override]. D18: with SPEAKER_SCHWA=1 an
     unstressed AH (AH0) stays apart as AX, the schwa (runs/d18)."""
@@ -89,8 +104,13 @@ def parse(text, notes):
     """text: words separated by spaces (punctuation ignored); notes: [(midi, seconds)] one per syllable"""
     toks = re.findall(r"[^\s\[]+\[[^\]]*\]|[^\s]+", re.sub(r'[,.;:!?"]', ' ', text))
     syl = []
+    del STRESS[:]; del WORD_START[:]
     for t in toks:
-        syl += syllabify(pron(t))
+        sy = syllabify(pron(t))
+        st = [int(d) for d in re.findall(r'[A-Z]+(\d)', ' '.join(_raw(t)))]
+        STRESS.extend(st if len(st) == len(sy) else [1] * len(sy))
+        WORD_START.extend([True] + [False] * (len(sy) - 1))
+        syl += sy
     if len(syl) != len(notes):
         raise ValueError(f'{len(syl)} syllables but {len(notes)} notes: '
                          + ' | '.join(' '.join(o + n + c) for o, n, c in syl))
