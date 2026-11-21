@@ -1,0 +1,15 @@
+{
+ "mean": 0.6,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Row, row, row your boat, then feed down the screen.",
+   "acc": 0.7
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Quinto, Quinto, it tells me how I wonder what you are.",
+   "acc": 0.5
+  }
+ }
+}

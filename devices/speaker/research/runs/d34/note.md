@@ -187,3 +187,7 @@ female G4 0.0, C5-G5 0-0.25 (still the open problem). Listening: `renders/listen
   again (our tongue cannot raise F3 with a velar / uvular w). Not used.
 - 22-line checks of the f / burst switches: `V2_DIPLO` 0.4 alone 0.679 (= now); `SPEAKER_LABIODENT` 1 + DIPLO 0.679 ->
   0.656 ("the cold night" -> "the tall knife", the pangram's "jumps over" lost; "Mary ... white as snow" better). Off.
+- **s + voiceless stop = one glottal opening** (`SPEAKER_SCLUST=1`, now default; Yoshioka, Loefqvist & Hirose 1981):
+  the stop after s / sh is unaspirated (the glottis peaks in the fricative, closes during the stop). Ours aspirated it:
+  "star" VOT 51 -> 1 ms, "stream" 61 -> 36 ms; "down the steam" -> "down the screen" (the r is heard). Gate re-recorded
+  (the row line's plan).

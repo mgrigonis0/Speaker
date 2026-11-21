@@ -94,7 +94,8 @@ REL_SMOOTH = os.environ.get('SPEAKER_RELSMOOTH', '1') == '1'   # R27: release de
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
 VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
 LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'
-VLEAD = os.environ.get('SPEAKER_VLEAD', '0') == '1'   # d34: a phrase-initial vowel starts with the voice (0 = off)
+VLEAD = os.environ.get('SPEAKER_VLEAD', '0') == '1'
+SCLUST = os.environ.get('SPEAKER_SCLUST', '0') == '1'   # d34: s + voiceless stop share one glottal opening (unaspirated stop)   # d34: a phrase-initial vowel starts with the voice (0 = off)
 CLUSTER = os.environ.get('SPEAKER_CLUSTER', '0') == '1'   # R26: same-articulator clusters hand over sequentially
 HOLDWIN = os.environ.get('SPEAKER_HOLDWIN', '0') == '1'   # R21: a later consonant on the same articulator takes over
 _ART = {**{p: 'lips' for p in ('p', 'b', 'm', 'f', 'v', 'w')},
@@ -839,6 +840,12 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
         if GLOT_TIMING and k == 'stop' and ph in AR.VOICELESS:
             tp = max(t_on + 0.005, t_off - GL_PEAK)
             t_rd = tp
+            if SCLUST and any(p_ in ('S', 'SH') and abs(b_ - t_on) < 1e-6 for k_, p_, a_, b_ in ev):
+                # d34 (SPEAKER_SCLUST): s + voiceless stop ("stream", "star", "sky", "spin") is ONE glottal opening that
+                # peaks in the fricative and closes during the stop (Yoshioka, Loefqvist & Hirose 1981; Loefqvist &
+                # Yoshioka 1980): the stop is unaspirated. Ours gave the stop its own peak at the release, so the r of
+                # "stream" sat in the stop's breath (bench: r -34.7 dB re the vowel, men -0.1; heard "steam").
+                tp = t_on + 0.005; t_rd = t_on
             if XOVER:
                 # D19 (runs/d19): a voiceless stop released into another consonant (a cluster: "boat gently") stays
                 # voiceless until that consonant closes; the glottis re-adducts into the next consonant's onset instead
