@@ -383,7 +383,7 @@ def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0):
+        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None):
     nc = len(cA); ne = len(E)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
@@ -452,6 +452,14 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         # ---- folds geometry (R40 triangular glottis: rest half-gap 0 at the front, g0 at the back) ----
         A1 = tri_area(x1, a0, LG); A2 = tri_area(x2, a0, LG)
         Amin = min(A1, A2)
+        # d34 (V2_PGAP): a posterior (cartilaginous) gap beside the vibrating membranous folds (LeTalker; Soedersten &
+        # Lindestad 1990): it carries air in parallel; the membranous folds keep colliding. Total open areas for the flow.
+        pg = pgs[n] if pgs is not None else 0.0
+        if pg > 0.0:
+            A1 = max(A1, 0.0) + pg; A2 = max(A2, 0.0) + pg; Amin = min(A1, A2)
+            A1m = A1 - pg; A2m = A2 - pg
+        else:
+            A1m = A1; A2m = A2
         # ---- jet noise source: narrowest tract cell beyond the larynx ----
         kmin = jfrom; amin = A[jfrom]
         for c in range(jfrom + 1, ncell):
@@ -722,7 +730,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             psl = adg * psl + (1 - adg) * Ps; ptl = adg * ptl + (1 - adg) * Pt
             if fp[19] == 1.0 or fp[19] == 3.0: Ps = psl
             if fp[19] == 2.0 or fp[19] == 3.0: Pt = ptl
-        if A1 > 0 and A2 > 0:
+        if A1m > 0 and A2m > 0:
             # IF72 pressure drops along the glottis, scaled so that together they equal the actual transglottal drop
             # (quasi-steady split; keeps the mass pressures between Ps and Pt when the area is tiny)
             dA = 1.37 * 0.5 * RHO * (ug / A1) ** 2 + 0.5 * 12 * MU * LG * LG * d1_ * abs(ug) / A1 ** 3
@@ -734,7 +742,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 P1 = Ps - dA * sc; P2 = P1 - dB * sc
             else:
                 P1 = Ps; P2 = Ps
-        elif A1 <= 0:
+        elif A1m <= 0:
             P1 = Ps; P2 = Pt
         else:
             P1 = Ps; P2 = Ps
@@ -743,7 +751,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             F1, F2 = titze_forces(Ps, Pt, A1, A2, A[E[kglot, 2]], d1_, LG, d1_ + d2_)
         qm = Q ** -fp[16]; qk = Q ** (2.0 - fp[16])
         m1 = fsz * fp[0] * qm; m2 = fsz * fp[1] * qm; k1 = fsz * fp[3] * qk; k2 = fsz * fp[4] * qk; kc = fsz * fp[6] * qk
-        z1 = fp[8] if A1 <= 0 else fp[7]; z2 = fp[10] if A2 <= 0 else fp[9]
+        z1 = fp[8] if A1m <= 0 else fp[7]; z2 = fp[10] if A2m <= 0 else fp[9]
         r1 = 2 * z1 * np.sqrt(m1 * k1); r2 = 2 * z2 * np.sqrt(m2 * k2)
         e1 = x1 - xb; e2 = x2 - xb
         s1 = k1 * e1 * (1 + ETA_K * e1 * e1); s2 = k2 * e2 * (1 + ETA_K * e2 * e2)
@@ -813,6 +821,7 @@ def release_arrays(releases, Af, Am, spf, N, ncell):
 # 0.2) keep the cover's mass constant (d ln m / d ln f = -0.01: the fold lengthens as it thins) and raise its stiffness as
 # f^2 (1.99): pitch is tension. V2_QB = the mass exponent: m ~ Q^-QB, k ~ Q^(2-QB); 1 = IF72 (as before), 0 = Titze-Story.
 QB = float(os.environ.get('V2_QB', '1'))
+PGAP = float(os.environ.get('V2_PGAP', '0'))   # d34: the posterior glottal gap's largest area, cm^2 (0 = off)
 GJRE = float(os.environ.get('V2_GJRE', '0'))   # d34: the glottal jet's critical Reynolds number (0 = no turbulent excess, as before)
 GJT = float(os.environ.get('V2_GJT', '0'))     # d34: the fully turbulent jet's excess gain above it
 
@@ -858,6 +867,9 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     Af, Am = mono_frames(areas); Lf, Lm = mono_frames(lens); vpf, vpm = mono_frames(np.maximum(vp, FLOOR))
     t = np.arange(N) / FS; tf = np.arange(nf) / cps
     ad = np.interp(t, tf, addu); a0s = (A_ADD + (1 - ad) / (1 - H_ADD) * (A_ABD - A_ADD)) * FOLD_L
+    # d34 (V2_PGAP, cm^2 at the man's size): an abduction first opens the posterior (cartilaginous) gap up to PGAP, the
+    # membranous rest gap takes the rest; 0 = all membranous (as before)
+    pgs = np.minimum(np.maximum(a0s, 0.0), PGAP * FOLD_L); a0s = a0s - pgs
     qs = np.interp(t, tf, f0_frames) / F0_Q1
     rng = np.random.default_rng(23)
     # step 3 (fast mode, 2026-11-15): the jet noise's upper band edge. At 10 kHz (as built) our s and f put ~80 % of their
@@ -898,7 +910,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af, Am, spf, N, ncell)
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL)
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L, 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs)
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence

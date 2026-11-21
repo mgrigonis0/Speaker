@@ -6,14 +6,14 @@
 Melody: one token per syllable (the dictionary's syllables: the program says how many it expects), each a note name
 (C4, F#3, Bb4) or a MIDI number, optionally /seconds (default 0.35 s; the last note 0.7 s). Shift the whole melody with
 --transpose (semitones). Voices: voices.json (bass baritone tenor alto mezzo soprano) or --s (0 = the man, 1 = the woman,
-in between / beyond). Colours (combine with commas): breathy pressed dark bright ring vibrato big small (colours_demo.py).
+in between / beyond). Colours (combine with commas): breathy airy pressed dark bright ring vibrato big small (colours_demo.py).
 """
 import os, sys, json, argparse, re
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOTE = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
-COLOURS = {'breathy': {'V2_AADD': '0.08'}, 'pressed': {'SPEAKER_BREATH_P': '8'}, 'dark': {'V2_LARYNX': '1.6'},
+COLOURS = {'breathy': {'V2_AADD': '0.08'}, 'airy': {'V2_AADD': '0.04', 'V2_PGAP': '0.04'}, 'pressed': {'SPEAKER_BREATH_P': '8'}, 'dark': {'V2_LARYNX': '1.6'},
            'bright': {'V2_LARYNX': '0'}, 'ring': {'V2_EPI_A': '0.2'}, 'vibrato': {'SPEAKER_VIB': '1'}}
 
 

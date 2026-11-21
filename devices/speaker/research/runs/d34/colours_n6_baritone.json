@@ -1,65 +1,10 @@
 {
- "plain": {
-  "acc": 1.0,
-  "hyp": "Happy Birthday to you!",
-  "env": {}
- },
- "breathy": {
-  "acc": 1.0,
-  "hyp": "Happy birthday to you!",
-  "env": {
-   "V2_AADD": "0.08"
-  }
- },
- "pressed": {
-  "acc": 1.0,
-  "hyp": "Happy birthday to you!",
-  "env": {
-   "SPEAKER_BREATH_P": "8"
-  }
- },
- "dark": {
+ "airy": {
   "acc": 1.0,
   "hyp": "Happy Birthday to you!",
   "env": {
-   "V2_LARYNX": "1.6"
-  }
- },
- "bright": {
-  "acc": 1.0,
-  "hyp": "Happy birthday to you!",
-  "env": {
-   "V2_LARYNX": "0"
-  }
- },
- "ring": {
-  "acc": 1.0,
-  "hyp": "Happy Birthday to you!",
-  "env": {
-   "V2_EPI_A": "0.2"
-  }
- },
- "vibrato": {
-  "acc": 1.0,
-  "hyp": "Happy Birthday to you!",
-  "env": {
-   "SPEAKER_VIB": "1"
-  }
- },
- "big": {
-  "acc": 1.0,
-  "hyp": "Happy Birthday to you!",
-  "env": {
-   "V2_VOICE_T": "-0.25",
-   "V2_VOICE_F": "0.0"
-  }
- },
- "small": {
-  "acc": 1.0,
-  "hyp": "Happy birthday to you!",
-  "env": {
-   "V2_VOICE_T": "0.25",
-   "V2_VOICE_F": "0.0"
+   "V2_AADD": "0.04",
+   "V2_PGAP": "0.04"
   }
  }
 }

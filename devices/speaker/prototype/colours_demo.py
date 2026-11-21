@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 V = json.load(open(os.path.join(HERE, 'voices.json')))
 line = sys.argv[1] if len(sys.argv) > 1 else 'n6'; voice = sys.argv[2] if len(sys.argv) > 2 else 'baritone'
 s = float(V[voice]['V2_VOICE'])
-C = {'plain': {}, 'breathy': {'V2_AADD': '0.08'}, 'pressed': {'SPEAKER_BREATH_P': '8'}, 'dark': {'V2_LARYNX': '1.6'},
+C = {'plain': {}, 'breathy': {'V2_AADD': '0.08'}, 'breathy_pg': {'V2_AADD': '0.08', 'V2_PGAP': '0.08'}, 'airy': {'V2_AADD': '0.04', 'V2_PGAP': '0.04'}, 'pressed': {'SPEAKER_BREATH_P': '8'}, 'dark': {'V2_LARYNX': '1.6'},
      'bright': {'V2_LARYNX': '0'}, 'ring': {'V2_EPI_A': '0.2'}, 'vibrato': {'SPEAKER_VIB': '1'},
      'big': {'V2_VOICE_T': str(s - 0.25), 'V2_VOICE_F': str(s)}, 'small': {'V2_VOICE_T': str(s + 0.25), 'V2_VOICE_F': str(s)}}
 only = sys.argv[3].split(',') if len(sys.argv) > 3 else list(C)
