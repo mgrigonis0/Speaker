@@ -1,0 +1,75 @@
+{
+ "mean": 0.45257142857142857,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Roll, roll, roll your boat and let it down the spale!",
+   "acc": 0.3
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sells weedclin to you!",
+   "acc": 0.667
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "Give me the moon and the moonlight",
+   "acc": 0.75
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "This week is one swimming quick line",
+   "acc": -0.167
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Take my coat and walk me on the phone",
+   "acc": 0.556
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We will roar a red lion river.",
+   "acc": 0.714
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quick run fox thinks I'm a really big dog.",
+   "acc": 0.333
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Pwinkle, pwinkle, little star, how I wither with you are!",
+   "acc": 0.6
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "And his deepest thoughts lead to the sound.",
+   "acc": 0.0
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "Oh, Mikko, son, never let Mikko!",
+   "acc": 0.25
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "She's sensation by the sea shore",
+   "acc": 0.5
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I live younger than Earth can say.",
+   "acc": 0.5
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "Right, Summer, fill the yellow bin!",
+   "acc": 0.333
+  }
+ }
+}

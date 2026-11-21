@@ -122,3 +122,31 @@ Part 7 — "organic": how far ours is from real singers (00:40-01:30). New measu
   displacement): men's A1-A3 at 60 / 64 17.5 / 17.6 -> 23.8 / 20.7 dB, women's H1-H2 +1..+1.7 dB nearer — but ASR
   men 0.725 -> 0.681, soprano 0.629 -> 0.475 ("jingle" -> "tintle", "Twinkle" hallucinated). **Rejected** (spectral
   match is not clarity; the voiced stops lose their voice).
+
+Part 8 — dynamics, and a smoother clarity meter (01:30-02:30).
+- `SPEAKER_DYN = A,tau,B` (new, off; `score.dyn_gain`): each note's breath starts at (1 - A) x and rises with tau from
+  its vowel onset; unstressed syllables x (1 - B). 0.3 / 60 ms / 0.15: men's level sd in a phrase 4.6 -> 5.4 dB, note
+  onset -1.3 -> -3.3 dB (reals 8.6 dB / -8.4 dB); ASR men 0.725 -> 0.762, soprano 0.629 -> 0.465. 0.45 / 80 ms / 0.2:
+  men 0.621 (sd 6.0 dB, onset -4.3).
+- **The meter's noise.** Renders are deterministic (soprano baseline re-run: 0.629 again), but a negligible change
+  (`SPEAKER_DYN` 0.02, 60 ms, 0) moves the men's suite 0.725 -> 0.703, and the soprano's n3 flips 1.00 -> 0.25 with an
+  unchanged pitch track. Single-suite ASR differences under ~0.04 (men) / ~0.15 (soprano, 14 lines) are noise.
+- `asr_lp.py` (new): Whisper's mean log-probability per token of the lyric given the audio (teacher forcing): smooth.
+  Men vs baseline (nats / token, se over 22 lines): DYN 0.3 -0.041 (0.024; 2 lines better / 5 worse by > 0.1), DYN
+  0.45 -0.184 (0.055; 1 / 10), ZIP 0.06 -0.093 (0.040; 3 / 10). The swell costs a little clarity: the word's
+  onset is quieter.
+- Swell on held notes only (`SPEAKER_DYN_L0` 0.3 s: notes < 0.3 s do not swell, full at 0.6 s; 0.3 / 80 ms / B 0):
+  men ASR 0.674, log-prob -0.056 (se 0.018; 0 better / 7 worse); women set 3 (+15, 22 lines) 0.532 -> 0.394,
+  -0.111 (0.029; 0 / 9). Onsets -1.3 -> -3.2 dB (men), -0.7 -> -2.1 (women). **Every breath swell we tried costs
+  clarity on both meters; none is a default.** Listening pairs for the user's ear (old first, then the swell 0.3 / 60
+  ms / 0.15): `renders/listen_d36/{men,soprano}_{n2,m0,n5,n6}_old_then_swell.mp3`.
+- r in clusters is not the bench's problem: within +-80 ms of the r event our F3 dips to 1200-1810 Hz (median 1527 in
+  clusters, men sung ~1780-2130); the bench's 3048 Hz for "stream" reads r's zero-length middle (`d36_r.py`).
+
+**Run summary (d36, 2026-11-21 21:30 - 2026-11-22 03:00).** Measured: the F1-crossing target (reals vs ours), the
+fold's drag (open-phase source-tract coupling, F0 = F1 within 2 %; stable once F0 >= 1.35 x F1), that no lumped or
+sliced fold we have resists it, the organic gaps (cycle-level and note moves close to the reals; loudness shape is not),
+and a smooth clarity meter. Changed defaults: none. New switches (off): `V2_FOLD=ts`, `V2_TS_*`, `V2_GPQS`, `V2_DIAG`
+4 / 5, `V2_Z1O` / `V2_Z2O` / `V2_FSZX` (probes), `SPEAKER_SON_OPEN`, `SPEAKER_SON_BAND` (untested: the user stopped
+the avoidance route), `SPEAKER_DYN`, `SPEAKER_DYN_L0`. Tools: `d36_f1cross.py`, `d36_glide.py`, `d36_nmass.py`,
+`d36_organic.py`, `d36_moves.py`, `d36_dyn.py`, `d36_wl.py`, `d36_r.py`, `asr_lp.py`.

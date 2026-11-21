@@ -395,18 +395,20 @@ RISE_RUN = 3
 _dy = os.environ.get('SPEAKER_DYN', '')
 DYN_A, DYN_TAU, DYN_B = (tuple(float(v) for v in _dy.split(',')) + (0.0, 0.0, 0.0))[:3] if _dy else (0.0, 0.06, 0.0)
 _DYN_ONS = []
+DYN_L0 = float(os.environ.get('SPEAKER_DYN_L0', '0'))   # d36: notes shorter than this (s) do not swell; full at +0.3 s
 
 
 def dyn_gain(nf, cps):
     g = np.ones(nf)
     if (DYN_A <= 0 and DYN_B <= 0) or not _DYN_ONS: return g
     t = np.arange(nf) / cps
-    ons = list(_DYN_ONS) + [(1e9, 1)]
-    for (tv, stv), (tn, _) in zip(ons[:-1], ons[1:]):
+    ons = list(_DYN_ONS) + [(1e9, 1, 0.0)]
+    for (tv, stv, dur), (tn, _, _) in zip(ons[:-1], ons[1:]):
         s = (t >= tv - 0.08) & (t < tn - 0.08)
         if not s.any(): continue
         tt = np.maximum(t[s] - tv, 0.0)
-        gg = 1.0 - DYN_A * np.exp(-tt / max(DYN_TAU, 1e-3))
+        a_ = DYN_A * (min(1.0, max(0.0, (dur - DYN_L0) / 0.3)) if DYN_L0 > 0 else 1.0)   # swell on held notes only
+        gg = 1.0 - a_ * np.exp(-tt / max(DYN_TAU, 1e-3))
         if stv == 0: gg = gg * (1.0 - DYN_B)
         g[s] = gg
     k = max(1, int(0.02 * cps))                                  # 20 ms smoothing: no step at a note's join
@@ -1210,7 +1212,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     shapes = {v: frame_areas(T[v], n) for v in set(v for _, v in vt)}
     global _DYN_ONS
     st_ = np.cumsum([0.0] + [d for m, d, v in notes])[:-1]; vts = sorted(t for t, _ in vt)
-    _DYN_ONS = [(next((t for t in vts if t >= a - 1e-6), a), (LY_.STRESS[i] if i < len(LY_.STRESS) else 1)) for i, a in enumerate(st_)]
+    _DYN_ONS = [(next((t for t in vts if t >= a - 1e-6), a), (LY_.STRESS[i] if i < len(LY_.STRESS) else 1), notes[i][1]) for i, a in enumerate(st_)]
     return dict(_sylls=sylls, _P0=P0,
                 notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes],
                 note_areas=[shapes[v][0] for m, d, v in notes], note_lens=[shapes[v][1] for m, d, v in notes],
