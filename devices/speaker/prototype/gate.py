@@ -8,7 +8,7 @@ Checks (each on a known case; about a minute):
   map      map_check.py: the records are in step with the runs
   tube     uniform 17.5 cm rigid tube: resonances = c / 4L odd multiples with the piston end correction (R36 check 1)
   losses   closed-glottis bandwidths of the moon line's most open frame stay where R37 measured them
-  vowel    the held vowel voices, and its pitch at Q = 1 is the calibrated one (R40: 160.9 Hz; set I: 163.9)
+  vowel    the held vowel voices, and its pitch at Q = 1 is the calibrated one (R40: 160.9 Hz; set I: 163.9; d35 zipper closure: 176.4)
   plan     the three test lines' movement plans are the recorded ones (hash)
   sound    the moon line renders with no NaN, twice the same, and its sound print matches the recorded one
   finite   the woman's held aa with an h at 12.5 cmH2O stays finite (plan revision 7: it diverged before the repairs;
@@ -23,8 +23,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, 'gate_ref.json')
 TUBE = (477.0, 1432.0, 2387.0, 3342.0)          # Hz, c / 4L with the 0.85 r end correction (R36)
-F0_Q1 = 163.9                                   # Hz, held /u/ at Q = 1 with the triangular glottis (R40: 160.9; set I
-                                                # defaults 2026-11-19, folds resting closed V2_AADD=0: 163.9)
+F0_Q1 = 176.4                                   # Hz, held /u/ at Q = 1 with the triangular glottis (R40: 160.9; set I
+                                                # defaults 2026-11-19, folds resting closed V2_AADD=0: 163.9; d35 V2_ZIP 0.03: 176.4)
 BANDS = ((100, 500), (500, 1000), (1000, 2000), (2000, 4000), (4000, 8000), (8000, 16000))
 
 

@@ -323,5 +323,11 @@
   "kind": "published",
   "since": "d34",
   "why": "American English t / d alone between a vowel (or r) and an unstressed vowel inside a word is a voiced flap of ~25 ms (Zue & Laferriere 1979; the NUS / pop singers are American-style). A full aspirated t split 'little star' into 'it tells car'. 22 lines 0.679 -> 0.706 (only gains: 'little star', 'Mary had a little lamb' 0.18 -> 0.46, 'fair lady'). Stress from the CMU dictionary (lyrics.STRESS)."
+ },
+ "V2_ZIP": {
+  "value": "0.03",
+  "kind": "fitted",
+  "since": "d35",
+  "why": "the folds' free edge closes along its length (a zipper) over 0.03 cm of mid-fold displacement, not all at once. Chosen among 0.02 / 0.03 / 0.05 / 0.08 on the men's sung /a/ source spectrum (d35_source.py, refs): A1-A3 at D3 / A3 / C4 16.4 / 19.5 / 10.2 -> 22.9 / 21.0 / 17.8 dB (men 24.0 / 23.4 / 21.9): the d27 debt 'vowels 5-10 dB too bright at 3-5.5 kHz' and the user's 'squeaky' high notes. AC flow 214 -> 251 cm3/s (men 260). ASR 22 lines 0.670 -> 0.696, alto 0.585 -> 0.557, soprano 0.481 -> 0.431 (noise level); pitch within 50 c men 0.95 -> 0.93, alto 0.93 -> 0.92, soprano 0.83 -> 0.87."
  }
 }

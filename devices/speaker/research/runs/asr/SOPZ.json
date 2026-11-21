@@ -1,0 +1,75 @@
+{
+ "mean": 0.2302142857142857,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Ro-ro-ro-your-bird and any pig on this ring!",
+   "acc": 0.0
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sings with one to you.",
+   "acc": 0.5
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "It was a moment that I lied",
+   "acc": 0.0
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "It's Wix, one twin and quick line",
+   "acc": -0.167
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "It's like a temple, cause it's all your turn",
+   "acc": 0.0
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We win the perfect winery pair.",
+   "acc": 0.143
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quick run Fox James summer is in the dark.",
+   "acc": 0.222
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "We can play and dance are how I wonder what you are!",
+   "acc": 0.4
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "May they be so sweet, Lassaun!",
+   "acc": 0.0
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "I'll make a cinema, let me go!",
+   "acc": 0.375
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "It's just sensation by the sea shard.",
+   "acc": 0.375
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I'll have you more than empty!",
+   "acc": 0.375
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "Right, sir? Then, sir, hello, Ben.",
+   "acc": 0.0
+  }
+ }
+}

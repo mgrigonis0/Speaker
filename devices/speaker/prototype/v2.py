@@ -843,6 +843,8 @@ def release_arrays(releases, Af, Am, spf, N, ncell):
 # f^2 (1.99): pitch is tension. V2_QB = the mass exponent: m ~ Q^-QB, k ~ Q^(2-QB); 1 = IF72 (as before), 0 = Titze-Story.
 QB = float(os.environ.get('V2_QB', '1'))
 CTV = float(os.environ.get('V2_CTV', '0'))     # d35: cricothyroid boost with a voiceless abduction (0 = off)
+PGAP_F = float(os.environ.get('V2_PGAP_F', '0'))   # d35: the woman's posterior chink, cm^2 (0 = off)
+PGAPH = os.environ.get('V2_PGAPH', '0') == '1'   # d35: the posterior gap closes in voiced obstruent holds
 PGAP = float(os.environ.get('V2_PGAP', '0'))   # d34: the posterior glottal gap's largest area, cm^2 (0 = off)
 GJRE = float(os.environ.get('V2_GJRE', '0'))   # d34: the glottal jet's critical Reynolds number (0 = no turbulent excess, as before)
 GJT = float(os.environ.get('V2_GJT', '0'))     # d34: the fully turbulent jet's excess gain above it
@@ -892,6 +894,20 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     # d34 (V2_PGAP, cm^2 at the man's size): an abduction first opens the posterior (cartilaginous) gap up to PGAP, the
     # membranous rest gap takes the rest; 0 = all membranous (as before)
     pgs = np.minimum(np.maximum(a0s, 0.0), PGAP * FOLD_L); a0s = a0s - pgs
+    if PGAP_F > 0 and VOICE_F > 0:
+        # d35 (V2_PGAP_F, cm^2 at the woman's size): the posterior (cartilaginous) chink is normal mainly in women
+        # (Soedersten & Lindestad 1990; 86 % of young women, Thieme 2018); men and trained singers close it. Open at
+        # rest and while voicing, x the voice's fold share s (0 the man .. 1 the woman); closes in voiced holds (PGAPH).
+        pgs = np.maximum(pgs, PGAP_F * min(VOICE_F, 1.0))
+    if PGAPH and holds:
+        # d35 (V2_PGAPH): in a voiced obstruent's hold the arytenoids close the cartilaginous gap (less inflow keeps the
+        # transglottal drop, and the voicing, alive; with the leak open our b d g went 70-80 % voiceless). Smoothed over
+        # ~10 ms, on the same hold spans as the pharynx expansion (R39).
+        hm = np.zeros(N)
+        for a_, b_ in holds: hm[int(a_ * FS):max(int(a_ * FS), int(b_ * FS))] = 1.0
+        from scipy.signal import lfilter
+        al_ = 1 - np.exp(-1 / (0.010 * FS)); hm = lfilter([al_], [1, -(1 - al_)], hm)
+        pgs = pgs * (1.0 - np.clip(hm, 0.0, 1.0))
     qs = np.interp(t, tf, f0_frames) / F0_Q1
     if CTV > 0:
         # d35 (V2_CTV): the cricothyroid contracts with the abduction of a voiceless consonant (Loefqvist, Baer, McGarr &

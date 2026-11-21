@@ -1,0 +1,45 @@
+{
+ "mean": 0.404625,
+ "lines": {
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "Tingle, bell, tingle, bell, tingle all the way.",
+   "acc": 0.375
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry, have a little, and make these squad lights have snow.",
+   "acc": 0.273
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quick-brung fox-tense-over-the-lately dog.",
+   "acc": 0.667
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "London Bridge is falling down my fair lady.",
+   "acc": 1.0
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Eat my cotton-blocker on road farm.",
+   "acc": 0.222
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "He sleeps one swimmingly fine.",
+   "acc": 0.0
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "A silent night calling, I call it commonly bright.",
+   "acc": 0.2
+  },
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Roll, roll, roll your boat gently down the stream.",
+   "acc": 0.5
+  }
+ }
+}
