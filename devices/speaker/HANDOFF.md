@@ -858,3 +858,6 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     **Later in d34 (defaults, body.json): resonance tuning by the jaw** — `SPEAKER_OPEN_MODE=jaw`, `SPEAKER_OPEN_JAW_MAX=2.0`,
     `SPEAKER_OPEN_K` 1.15 -> 1.35: soprano suite pitch within 50 c 0.47 -> 0.73 (> 3 st 0.23 -> 0.05), ASR 0.350 -> 0.452;
     alto and men unchanged; her held "ma" reaches G5. Listening: `renders/listen_d34/soprano_*_old_then_jaw.mp3`.
+    **Bug fixed (default `SPEAKER_VLEAD=1`): a phrase-initial vowel was silent** (the voice starts ~0.25 s after t = 0;
+    consonant onsets had a lead-in, vowels did not): 22 lines 0.622 -> 0.679 ("I love you", "Oh my darling").
+    Meter: `asr_suite.py` `SUITE_SET=2` (8 public-domain lines; men 0.477) / `3` (all 22). `sing.py` sings anything.

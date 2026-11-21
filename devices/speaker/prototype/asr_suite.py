@@ -23,6 +23,14 @@ def melody(text):
 SUITE = {k: v for k, v in LN.LINES.items()}
 SUITE.update({'sw': D.LINES['sw'], 'coat': G.LINES['coat'], 'wr': G.LINES['wr']})
 for i, t in enumerate(NEW): SUITE['n%d' % i] = (t, melody(t))
+# d34: a second set of lines (public-domain songs, pre-1929), for a larger meter: SUITE_SET=2 uses only these, 3 both
+NEW2 = ['Mary had a little lamb its fleece was white as snow', 'London bridge is falling down my fair lady',
+        'Old MacDonald had a farm', 'Oh my darling Clementine', 'Swing low sweet chariot coming for to carry me home',
+        'Home home on the range where the deer and the antelope play', 'Jingle bells jingle bells jingle all the way',
+        'Silent night holy night all is calm all is bright']
+_S2 = {'m%d' % i: (t, melody(t)) for i, t in enumerate(NEW2)}
+if os.environ.get('SUITE_SET', '1') == '2': SUITE = _S2
+elif os.environ.get('SUITE_SET', '1') == '3': SUITE.update(_S2)
 if __name__ == '__main__':
     tag = sys.argv[1]; names = sys.argv[2].split(',') if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else list(SUITE)
     outd = os.path.join(HERE, '..', 'renders', 'asr', tag); os.makedirs(outd, exist_ok=True)

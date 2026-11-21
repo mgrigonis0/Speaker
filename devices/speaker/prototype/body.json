@@ -305,5 +305,11 @@
   "kind": "hand-picked",
   "since": "d34",
   "why": "the tongue's largest drop with the jaw, cm (sopranos' incisor openings reach ~2-3 cm at high notes); 1.2 left her ii at F1 549 (locked at C5); 2.5 with K 1.5 opened the vowels too far (ASR 0.399)."
+ },
+ "SPEAKER_VLEAD": {
+  "value": "1",
+  "kind": "design",
+  "since": "d34",
+  "why": "a phrase-initial vowel starts when the voice does (t_voice, the breath's rise), as a phrase-initial consonant already did (LEAD): the first vowel of 'I love you', 'Oh my darling', 'Old MacDonald' had been silent. ASR 22 lines (suite + public-domain set 2) 0.622 -> 0.679 ('I love you more than...' 0.25 -> 0.75, 'Oh my darling Clementine' 0.25 -> 1.0); soprano suite 0.452 -> 0.458."
  }
 }

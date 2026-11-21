@@ -169,3 +169,19 @@ tenor + ring, alto + airy, soprano; all with vibrato): ASR 1.0 / 1.0 / 1.0 / 0.5
 **Final range check** (`range_<body>.json` now = today's defaults): held "ma" male A1 -3, C3 -1, G3 +1, E4 0, C5 -14,
 E5 +61 cents; female D3 -1, C4 +1, G4 +58, C5 +6, E5 +36, G5 +3 cents. Line n3: male E4 0.5 -> 1.0 (the jaw), C5 0.5;
 female G4 0.0, C5-G5 0-0.25 (still the open problem). Listening: `renders/listen_d34/range_final_*.mp3`.
+
+## Part 7 — a larger meter, and the silent first vowel (06:20-07:25)
+
+- `asr_suite.py` set 2 (`SUITE_SET=2`; 3 = both): 8 public-domain song lines (Mary had a little lamb, London bridge, Old
+  MacDonald, Clementine, Swing low, Home on the range, Jingle bells, Silent night). Men 0.477 (pitch 0.92), soprano 0.129.
+  Harder than set 1 (0.705): "white" -> "right" (the w's low F3 again), "fleece" -> "the squad", "Old MacDonald had a
+  farm" -> nonsense.
+- **Bug: a phrase that starts on a vowel lost that vowel.** The timeline gave a consonant onset a lead-in to the voice's
+  start (t_voice, the breath rise ~0.25 s) but started a vowel at t = 0: "I" of "I love you" was silent (voicing from
+  0.28 s, the l). `SPEAKER_VLEAD=1` (now default): the vowel starts with the voice. 22 lines 0.622 -> 0.679 ("I love
+  you more than..." 0.25 -> 0.75, "Oh my darling Clementine" 0.25 -> 1.00); soprano 0.452 -> 0.458.
+- A posterior gap weakens the lock (her held "me": 400 -> 351 / 367 Hz with 0.02 / 0.04 cm^2, 331 without; 450 -> 431 /
+  434, 384 without: the gap's DC flow damps F1). Women's suites with V2_AADD = V2_PGAP = 0.03: pitch within 50 c soprano
+  0.73 -> 0.76, alto 0.82 -> 0.86; ASR 0.452 -> 0.453 and 0.621 -> 0.587. Not a default (the "airy" colour has it).
+- The w fit with small lips + a back constriction + no front pinch: F3 2283 only through a low-pharynx constriction
+  again (our tongue cannot raise F3 with a velar / uvular w). Not used.

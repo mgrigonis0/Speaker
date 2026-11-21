@@ -1,0 +1,45 @@
+{
+ "mean": -3.3085,
+ "lines": {
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry Christmas, little and little, small white and small!",
+   "acc": 0.182
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-L-",
+   "acc": -26.875
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "It's gonna be terrifying!",
+   "acc": 0.0
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "My birthday time in time",
+   "acc": -0.25
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "It's Windows Web Cherry, A determine for good carry me who.",
+   "acc": 0.2
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "Humsome and varied, where the dear and the gentle of tea",
+   "acc": 0.25
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "It's the best thing to do, oh, oh, oh, oh, oh!",
+   "acc": -0.375
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "Silent night, holy night, always come up with pride",
+   "acc": 0.4
+  }
+ }
+}

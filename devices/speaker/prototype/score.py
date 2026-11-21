@@ -94,6 +94,7 @@ REL_SMOOTH = os.environ.get('SPEAKER_RELSMOOTH', '1') == '1'   # R27: release de
 REL_RATE = {'P': 100.0, 'B': 100.0, 'T': 100.0, 'D': 100.0, 'K': 25.0, 'G': 25.0}
 VEL_SHUT = os.environ.get('SPEAKER_VELSHUT', '1') == '1'
 LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'
+VLEAD = os.environ.get('SPEAKER_VLEAD', '0') == '1'   # d34: a phrase-initial vowel starts with the voice (0 = off)
 CLUSTER = os.environ.get('SPEAKER_CLUSTER', '0') == '1'   # R26: same-articulator clusters hand over sequentially
 HOLDWIN = os.environ.get('SPEAKER_HOLDWIN', '0') == '1'   # R21: a later consonant on the same articulator takes over
 _ART = {**{p: 'lips' for p in ('p', 'b', 'm', 'f', 'v', 'w')},
@@ -659,6 +660,11 @@ def timeline(sylls, P0=5.7):
         # (R3: syllable periods run vowel onset -> vowel onset); the first note is longer by that lead (it used to start
         # the onset at t_voice inside the note: "She" overlapped "sells", the first vowel had no time)
         lead = (tc + sum(durs)) if (k_ == 0 and onset and LEAD) else 0.0
+        if k_ == 0 and not onset and LEAD and VLEAD:
+            # d34 (SPEAKER_VLEAD): a phrase that starts on a vowel ("I love you", "Old MacDonald", "Amazing grace") had
+            # its vowel from t = 0, while the voice starts at t_voice (the breath's rise, ~0.25 s): the first vowel was
+            # silent ("I love you" -> "You'll be"). The vowel now starts when the voice does, as an onset consonant does.
+            lead = t_voice(P0)
         t += lead
         for p, dd in zip(onset, durs):
             ev.append((kind(p)[0], p, tc, tc + dd)); tc += dd

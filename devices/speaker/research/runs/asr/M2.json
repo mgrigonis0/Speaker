@@ -1,0 +1,45 @@
+{
+ "mean": 0.476875,
+ "lines": {
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry have a little and it's the squad right past no.",
+   "acc": 0.182
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "London Britain's falling down my fair lady",
+   "acc": 0.75
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "Let's bong little tabber fuuuuuun!",
+   "acc": 0.0
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "My darling, famine pine.",
+   "acc": 0.25
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "Swin your sweet chariot, come in for to carry me home.",
+   "acc": 0.6
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "Fungsoong and the ring where the deer and the antelope stay.",
+   "acc": 0.583
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "Jingle Bell, Jingle Bell, Jingle all the way!",
+   "acc": 0.75
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "Silent night, holy night, all is commonly bright.",
+   "acc": 0.7
+  }
+ }
+}
