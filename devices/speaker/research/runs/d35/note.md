@@ -86,3 +86,15 @@ hh -157, f -100, th -65, s -192, t -131; 2.0 overshoots (f +86, th +72).
   men 1600-2100); the glottal noise had the teeth's (obstacle) spectrum, flat after radiation. `V2_GWALL` (new): a
   wall-source roll-off (Stevens 1998), a second pole at k x the corner: k 2 -> 900-1250 Hz (too dark), 4 -> 1100-1430,
   8 -> home 1651, hat 1705, how 1223 Hz. On test.
+- `V2_GWALL` 8, default (aspiration p/t/k mean -20.5 dB, men -19.7; 22 lines 0.734 -> 0.725, noise).
+- The man's weak fundamental: his flow pulse is too skewed (speed quotient 2.72, closing quotient 0.15; Holmberg's
+  men 1.82 / 0.22) while the glottal area opens and closes evenly: the air columns' loading. Open.
+- A small chink for her (`V2_PGAP_F` 0.012, quiet, closing in holds; own map): soprano 0.564 -> 0.419, pitch 0.87 ->
+  0.88. Rejected: she stays sealed.
+
+**End of the d35 run — defaults added:** pitch maps rebuilt per voice type with a staleness stamp; V2_ZIP 0.03;
+V2_FEM_X 0.89 / V2_FEM_Y 0.86; V2_CTV 1.0; SPEAKER_EYN 1; V2_GWALL 8. Scores (clipped Whisper word accuracy; pitch
+within 50 cents): men 22 lines 0.706 -> 0.725 (pitch 0.92 -> 0.93-0.95); soprano 0.436 -> 0.564 (0.73 -> 0.87); alto
+0.585 -> 0.609 (0.93). In-note hunting +-40..60 cents -> mostly +-10..20; dives before h / f / th -418 / -343 / -276 ->
+-157 / -100 / -65 cents (men -81 / -46 / -47). Open: dives before stops (t -131, p -98 vs men -49 / -34; the coupling),
+the man's skewed pulse, the w's "kw", f / v.

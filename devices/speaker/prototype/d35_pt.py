@@ -17,7 +17,14 @@ import parselmouth
 yy = np.nan_to_num(np.asarray(y, float))[int(0.5 * 44100):int(0.9 * 44100)]
 hnr = parselmouth.praat.call(parselmouth.Sound(yy, 44100).to_harmonicity_cc(minimum_pitch=75), 'Get mean', 0, 0)
 oq = np.mean(u > u.min() + 0.05 * (u.max() - u.min()))
-print('OQ %.2f' % oq, end=' | ')
+# one cycle around the last flow peak: opening (5 % -> peak) and closing (peak -> 5 %) times
+thr = u.min() + 0.05 * (u.max() - u.min()); ip = len(u) - 1 - int(np.argmax(u[::-1][:int(fs_in / 140)]))
+a_ = ip
+while a_ > 0 and u[a_] > thr: a_ -= 1
+b_ = ip
+while b_ < len(u) - 1 and u[b_] > thr: b_ += 1
+T0 = fs_in / (np.interp(0.7, [0, 1], [0, 1]) * 0 + 1) if False else None
+print('OQ %.2f SQ %.2f ClQ %.2f' % (oq, (ip - a_) / max(b_ - ip, 1), (b_ - ip) / (b_ - a_) * oq), end=' | ')
 print('HNR %.1f dB, AC flow %.0f, DC (min) flow %.0f cm3/s, MFDR / AC %.0f /s' % (hnr, u.max() - u.min(), u.min(), -du.min() / max(u.max() - u.min(), 1)))
 print('%s midi %d: internal rate %.0f Hz | Pl %.1f cmH2O | Ps mean %.1f p-p %.1f | Pt mean %.2f p-p %.1f cmH2O | flow max %.0f min %.0f cm3/s | MFDR %.0f L/s2'
       % (w, p, fs_in, np.median(Pl) / 980, Ps.mean() / 980, np.ptp(Ps) / 980, Pt.mean() / 980, np.ptp(Pt) / 980, u.max(), u.min(), -du.min() / 1000))

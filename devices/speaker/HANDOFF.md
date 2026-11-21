@@ -863,3 +863,16 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     Also default: `SPEAKER_FLAP=1` (American flapping: "little", "lady"; 22 lines 0.679 -> 0.706) and `SPEAKER_SCLUST=1` (s + voiceless stop share one glottal opening: unaspirated, "stream"'s r heard).
     Rejected at the end: `SPEAKER_SCHWA=1` (0.706 -> 0.611).
     Meter: `asr_suite.py` `SUITE_SET=2` (8 public-domain lines; men 0.477) / `3` (all 22). `sing.py` sings anything.
+
+63. **d35 (`runs/d35`, 2026-11-21 16:00-20:00): the wobble, the woman, the source.** The user (12:45): pitch wobble /
+    jumps, worse up high; the woman "a womanly man"; "Amazing" -> "mazing". Found: the in-note hunting came from a
+    STALE PITCH MAP (raw pitch +70..+250 cents off; the ear's large smoothed corrections hunted +-50 cents); the dives
+    before voiceless consonants from the folds parting without cricothyroid tension; the woman's F1 too low / F2 too
+    high vs real sung women; the source too pressed / bright. Defaults: pitch maps rebuilt, per voice type
+    (`pitch_map_s<s>.json`), stamped with the body (`body_hash`, a warning when body.json changes: **rebuild maps after
+    any body change**: `pitch_map2.py build`, `PM_BUILD=1 V2_VOICE=s ...`); `V2_ZIP` 0.03 (zipper closure, gate F0 at
+    Q = 1 176.4); `V2_FEM_X` 0.89 / `V2_FEM_Y` 0.86 (her tract fitted to the library's sung women / men formant
+    ratios); `V2_CTV` 1.0; `SPEAKER_EYN` 1; `V2_GWALL` 8. Rejected: the posterior leak for men (ASR) and the woman's
+    chink at 0.035 / 0.012 (soprano ASR). Scores: men 22 lines 0.706 -> 0.725, soprano 0.436 -> 0.564 (pitch 0.73 ->
+    0.87), alto ~0.61 (0.93). Tools: d35_wobble(_men).py, d35_pt.py, d35_source.py, d35_fratio.py, scratch/d35_*.
+    Listening: `renders/listen_d35/`.
