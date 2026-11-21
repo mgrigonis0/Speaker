@@ -139,3 +139,21 @@ as sopranos sing at C5) and `SPEAKER_OPEN_K` 1.35 (R1 >= 1.35 x the note):
 Defaults now (body.json). Held "ma": the woman reaches G5 (784 Hz, +3 cents; was E5), the man F5 (D5 +145 cents).
 Still: soprano n3 at G4 0.38 ("I'll make a send": the opened "me"); her ASR is far under real altos' 0.8-0.9.
 Listening: `renders/listen_d34/soprano_*_old_then_jaw.mp3`.
+
+## Part 6 — fricatives, a singing command (05:50-06:20)
+
+- **f / v** (bench: v 7.24, f 5.87 — the worst phones after h): our f centroid ~2100 Hz (men 3150-4060), v vowel-loud and
+  dark ("love" v -12.8 dB re the word's loudest frame, 1250 Hz; men -19, 2840). The plan narrows the whole 1.5 cm lip
+  tube to ~0.1 cm^2. `SPEAKER_LABIODENT` (new, off; outer lip opening, cm^2): only LD_LEN 0.4 cm at the incisor edge
+  stays narrow, the lips in front open (the lower lip under the teeth, the upper raised). With 1.0 cm^2 the f loses
+  its lip-edge source (-41 dB); with the teeth-line dipole (`V2_DIPLO` 0.4) its centroid is right (4325 / 4326 / 4900 Hz)
+  at -18..-22 dB (men -24..-28), but v gets louder (-6..-13). `SPEAKER_VFRIC_ADD` (new, off: voiced fricatives' glottis
+  slightly apart, Stevens 1998): 0.9 / 0.8 stop the voicing ("voice" v -42..-48 dB) — our folds stop rather than go
+  breathy (d10). Both off; a v needs a fold that stays voiced when slightly abducted.
+- **`sing.py`** (new): words + a melody (note names or MIDI, /seconds) + `--voice` (voices.json or `--s`) + `--colour`
+  (breathy, pressed, dark, bright, ring, vibrato, big, small) -> wav. "Twinkle twinkle little star" (C4-A4): baritone (an
+  octave down) 0.9, alto 0.5, mezzo 0.8, soprano 0.3 ("twinkle" -> "Quinto" / "Queen to": the w's "kw" again).
+  Listening: `renders/listen_d34/sing_twinkle_baritone_alto_mezzo_soprano.mp3`.
+- Word bench with today's defaults (`bench_D34`): 2.95 (W11A 2.79): hh 7.68 -> 6.03 better; r 2.63 -> 4.52 and uw
+  worse: "stream" / "dream" r now sits in the stop's breath (STOPSON + the louder aspiration; men's spoken r -0.1 dB),
+  "moon" uw from US's MRI uu.

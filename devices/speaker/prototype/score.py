@@ -454,6 +454,9 @@ EAR_SMOOTH_H = float(os.environ.get('SPEAKER_EAR_SMOOTH_H', '0.15'))   # s: the 
 # ear's correction ratio is median-filtered (in log) over this window before smoothing, so an event shorter than half
 # the window cannot move the command. 0 = off (as before).
 EAR_MED = float(os.environ.get('SPEAKER_EAR_MED', '0'))
+LABIODENT = float(os.environ.get('SPEAKER_LABIODENT', '0'))   # d34: f / v outer lip opening, cm^2 (0 = off)
+VFRIC_ADD = float(os.environ.get('SPEAKER_VFRIC_ADD', '1'))   # d34: voiced fricatives' adduction at their middle (1 = off)
+LD_LEN = 0.4                 # d34: the labiodental contact's length at the incisor edge, cm (hand-picked)
 EAR_HI_K = float(os.environ.get('SPEAKER_EAR_HI_K', '0'))   # d34: the ear's tracker ceiling >= this x the top target (0 = off)
 
 
@@ -834,6 +837,13 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     t_rd = max(tp, min(nx) - GL_READD)
             g = np.minimum(_mj(tt, t_on, tp), np.where(tt < t_rd, 1.0, 1 - _mj(tt, t_rd, t_rd + GL_READD)))
             addu = np.minimum(addu, 1 - (1 - H_ADD) * g)
+        elif VFRIC_ADD < 1.0 and k == 'fric' and ph in ('V', 'DH', 'Z', 'ZH'):
+            # d34 (SPEAKER_VFRIC_ADD): voiced fricatives keep the glottis slightly apart (Stevens 1998 ch. 8: a larger glottal
+            # opening than in vowels lets enough air through the constriction for frication while the folds still
+            # vibrate); fully adducted, ours were vowel-loud and dark ("love" v -6.9 dB re the vowel, 1250 Hz; men -19,
+            # 2840). Same window as the voiceless fricatives', adduction VFRIC_ADD at the middle (hand-picked, flagged).
+            mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
+            addu = np.minimum(addu, 1 - (1 - VFRIC_ADD) * SV.minjerk(w))
         elif ph in AR.VOICELESS or k == 'h':
             mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
             addu = np.minimum(addu, 1 - (1 - (H_ADD_H if k == 'h' else H_ADD)) * SV.minjerk(w))
@@ -1029,6 +1039,22 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     cur = arr[i, sel]
                     arr[i, sel] = cur + (np.minimum(cur, tgt) - cur) * e     # his front; ours where ours is narrower
                 teeth[i] = teeth[i] + (FRONT_SRC - teeth[i]) * e
+    if LABIODENT > 0:
+        # d34 (SPEAKER_LABIODENT = the outer opening, cm^2): f / v are made by the lower lip against the upper incisors:
+        # the constriction is short (LD_LEN at the incisor edge) and the lips in front of it are apart (the upper lip
+        # raised, the lower lip curled under the teeth). The plan narrowed the whole 1.5 cm lip tube to ~0.1 cm^2: a long
+        # viscous channel (bench "love" v -6.9 dB re the vowel, centroid 1250 Hz; men -19 dB, 2840 Hz). With the
+        # gesture's own envelope the lip tube in front of the contact opens toward LABIODENT (hand-picked, flagged).
+        for env, c in overlays:
+            if c not in ('f', 'v'):
+                continue
+            for i in np.nonzero(env > 1e-4)[0]:
+                e = min(float(env[i]), 1.0)
+                L_ = lens[i]; back = L_ - (np.arange(n) + 0.5) * L_ / n
+                sel = back < teeth[i] - LD_LEN
+                for arr in (areas, aopen):
+                    cur = arr[i, sel]
+                    arr[i, sel] = cur + (np.maximum(cur, LABIODENT) - cur) * e
     rels = []                       # (t_off, rate, closed cells, post-release opening per cell) for the network (part 2b)
     if REL_FAST:
         for ph, t_on, t_off, env, rise in stops:
