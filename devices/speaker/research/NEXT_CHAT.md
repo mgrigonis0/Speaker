@@ -1,0 +1,179 @@
+# NEXT_CHAT — start here (written 2026-11-21 21:10, end of the d34-d35 chat, Opus 5.5)
+
+Repo: GitHub `mgrigonis0/Speaker`, branch **`stage-b`**. Code: `devices/speaker/prototype`. Last commit of this chat
+is the one that adds this file. This file is the complete handover: read it whole, then
+`research/SESSION_2026-11-18_19.md` (older rules, tools, ear log; sections 1-9), HANDOFF.md items 51-63, and the run notes
+`research/runs/d34/note.md`, `research/runs/d35/note.md`.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 0. The user and how they work with us
+
+- **Goal (the user, 2026-11-21):** "an engine that can sing anything for me, in either female or male voice and in all
+  ranges, also in various formants [voice colours]". Clarity first (intelligible, organic), then range, then colour.
+- **What they want next:** "big quality improvement runs" — long autonomous runs (they asked for 2-3 h, 3-4 h, ~7 h
+  ones; the last one ran ~4 h). They decide by ear; they listen to mp3s we send and report what they hear.
+- **Their latest verdict (21:00, after d35):** "I feel an improvement, but it is not substantial enough to raise my
+  eyebrows." Specific: (1) "I love you more than ?earth? can say" (the word "words" blurs); (2) "Mary had a little
+  lamb" — unintelligible after "lamb" (maybe "snow" at the end); (3) **"to" in "Happy birthday to you" has a sudden pitch
+  bend upward at the end of the oo** (the soprano's; measured +140..+176 cents, and +440 cents on the B4 "to" just
+  before the y of "you": the fold-tract F1 lock — see §4); (4) "high pitch — model starts breaking pitches"; (5)
+  "amazing grace words feel muffled" (not yet measured); "the improved varied [voices] sound way better but has this
+  pitch bend at one point".
+- **Agreed next step (21:04):** the BIG change — rebuild the vocal folds' pitch control (§5). The user asked to switch
+  chats first and record everything (this file).
+- **Standing rules (from SESSION §1, still valid):** model, don't duct-tape: every fix names its physical cause and a
+  measured target; label honestly (modelled / fitted / hand-picked / published). Use references and data freely.
+  **Commit every step and push** (`git -c push.negotiate=true push -q origin stage-b`). Commit messages end with
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and `Claude-Session: <this chat's session URL>` (the new
+  chat uses its own URL; this chat's was https://claude.ai/code/session_01RQmNixTCbHHnm5gdrgbdGT). Short plain replies,
+  a recommendation, honest about what did not work. Send listening files as mp3 with "old first, then new".
+- **Rule we bent (be upfront about it):** SESSION §1 says a default changes only after the user approves by ear. In
+  d34-d35 many defaults were changed on measurements (ASR, pitch, library data) and only heard in mixed listening
+  sets. They are listed in §2 with revert sets. The user has heard the results and called them an improvement, not
+  individually approved. Ask whether they want per-change A/B or accept measurement-led defaults during big runs.
+
+## 1. Setting up a fresh container
+
+1. Attach the repo (add_repo mgrigonis0/Speaker, push access), clone to `/home/claude/speaker`, branch `stage-b`.
+2. `bash tools/setup.sh` (pip: numba scipy matplotlib cmudict praat-parselmouth openpyxl torch transformers; NUS + bench
+   data) then `bash tools/setup.sh library` (the word library ~3 GB: LibriSpeech+MFA, **GTSinger English incl.
+   EN-Tenor-1, EN-Alto-1/2**, index `/home/claude/data/refs_index.json`) and `bash tools/fetch_phase_data.sh` (VocalSet,
+   MRI, DVTD). Data is never in git (licences: research/DATA.md). /home/claude/data was ~10 GB here.
+3. Whisper (`openai/whisper-small.en`) downloads on first use of `asr.py` (Hugging Face cache).
+4. `cd devices/speaker/prototype && python3 gate.py` must print `gate: all pass`. (The map check needs every
+   `research/runs/*/` folder to hold a `note.md` with `# dNN — title (...)` and bold **Question.** / **Prediction.** /
+   **Reading.** parts.)
+5. **Pitch maps are in git** (`renders/pitch_map_*.json`) and stamped with the body (`body_hash`). If `pitch_map2`
+   prints "WARNING ... is stale", rebuild them (§3). A stale map was the cause of the d35 wobble.
+- Machine: 2 cores. Background jobs die a few minutes after a reply ends: keep long work in the foreground (timeout up
+  to 10 min per call; chain calls) or keep the turn going. numba caches compiled code; module globals freeze at first
+  compile, so **every new engine switch goes into the fold array `fold_arr()` / `fp[...]` (now up to fp[26]) or the
+  `v2.run` arguments**, never a plain global read inside the njit loop.
+
+## 2. The current defaults (body.json) and how to revert
+
+All engine/plan defaults live in `prototype/body.json` (value, kind, since, why); `cfg.py` sets them as env defaults
+(env overrides). Set I (2026-11-19) and everything up to d33 were approved by ear. Added since, **not individually
+approved** (heard only in mixed listening sets):
+
+| since | switch = value | what | revert |
+|---|---|---|---|
+| d34 | SPEAKER_EAR_HI_K=1.5 | the ear's pitch tracker spans the sung notes (was a fixed 70-400 Hz: the old "ceiling") | 0 |
+| d34 | V2_GJRE=1200, V2_GJT=8 | turbulent excess of the glottal jet above Re 1200 (h, aspiration) | 0, 0 |
+| d34 | SPEAKER_OPEN_MODE=jaw, _OPEN_JAW_MAX=2.0, _OPEN_K=1.35 | resonance tuning by jaw opening (F1 >= 1.35 x note) | line, 1.2, 1.15 |
+| d34 | SPEAKER_VLEAD=1 | phrase-initial vowel starts with the voice (was silent) | 0 |
+| d34 | SPEAKER_SCLUST=1 | s + voiceless stop: one glottal opening (unaspirated) | 0 |
+| d34 | SPEAKER_FLAP=1 | American flaps (little, lady); lyrics keeps CMU stress | 0 |
+| d35 | V2_ZIP=0.03 | zipper closure of the fold edge (source tilt = men's) | 0 |
+| d35 | V2_FEM_X=0.89, V2_FEM_Y=0.86 | the woman's tract ratios fitted to sung women/men formant ratios | 0.956, 0.767 |
+| d35 | V2_CTV=1.0 | cricothyroid stiffening with voiceless abduction | 0 |
+| d35 | SPEAKER_EYN=1 | ey glide refit (d32 fit) | 0 |
+| d35 | V2_GWALL=8 | glottal noise as a wall source (h spectrum) | 0 |
+
+Revert sets: `sets/PRE_D35.env`, `sets/PRE_D34.env` (use `env $(cat ../sets/PRE_D34.env) ...`). **A reverted body needs
+its own pitch maps** (`PM_TAG=x` + rebuild, §3) or the pitch will be off.
+
+## 3. How to run things (prototype/)
+
+- **Sing anything:** `python3 sing.py "words" "C4 D4/0.5 ... " --voice baritone|tenor|alto|mezzo|soprano|bass
+  [--s 0.4] [--colour breathy,airy,pressed,dark,bright,ring,vibrato,big,small] [--transpose st] -o out.wav`.
+  One melody token per dictionary syllable (it tells you the count). Voices: `voices.json` (V2_VOICE = s, 0 man .. 1
+  woman, from Roers et al. 2009 fold lengths).
+- **Intelligibility (Whisper word accuracy):** `python3 asr_suite.py TAG [lines] [--norender|--noasr]` ->
+  renders/asr/TAG/*.wav, research/runs/asr/TAG.json. Env: `SUITE_SET=1` (14 lines, default) / `2` (8 public-domain song
+  lines m0-m7) / `3` (all 22); `SUITE_SHIFT=st` (women: alto +10 with V2_VOICE=0.6, soprano +15 with V2_VOICE=1). Use
+  the **clipped mean** (negative line scores = hallucinations) — snippet: `np.mean([max(0,r['acc']) for r in
+  json.load(open(f))['lines'].values()])`. Whisper varies +-0.03-0.05 between near-identical renders: judge
+  per-line changes, not one decimal. Real singers on the same meter (`d34_ref_asr.py`): altos 0.8-0.9 at C4-B4.
+  ~12-15 min per suite of 14, ~25 min for 22 with 2 running in parallel.
+- **Pitch:** `python3 d34_pitchacc.py TAG [shift]` (share of vowel frames within 50 cents, share > 3 st, voiced; set
+  the same env as the render, incl. SUITE_SET and V2_VOICE). `scratch/d35_track.py LINE t0 t1` (pitch vs written note
+  every 20 ms), `scratch/d35_bycons.py` (pitch change in the last 40 ms before each consonant; men from the library: hh
+  -81, f -46, th -47, t -49, p -34, k -54, s +2, z -81, d -17, b -37 cents), `d35_wobble.py` / `d35_wobble_men.py`.
+- **Source:** `d35_pt.py [word] [midi]` (OQ, SQ, ClQ, HNR, AC / DC flow, MFDR/AC, Ps / Pt swing; Holmberg 1988 men:
+  OQ .60, SQ 1.82, ClQ .22, AC 0.26 l/s, DC 0.12 l/s; women AC 0.14, DC 0.09). `d35_source.py refs M|F` / `ours
+  [midis]` (H1-H2, H1-A1, A1-A3, HNR on sung /a/; note: the refs label prints midi+138 in the old output, fixed now).
+  `d35_fratio.py` (sung women / men formant ratios: 1.111 / 1.139 / 1.149).
+- **Folds / range:** `d34_folds.py [Pl,..] [f0,..]` (held vowel, command sweep: output F0, glottal swing, true F0 by
+  zero crossings; `WORD=me|ma`, V2_* env), `d34_range.py male|female [midis]`, `scratch/d34_ma.py` (held "ma" ladder).
+- **Pitch maps:** `python3 pitch_map2.py build` (the man / V2_BODY), `PM_BUILD=1 V2_VOICE=<s> python3 pitch_map2.py
+  build` for each voice type s in {-0.26, 0, 0.22, 0.60, 0.74, 1}, `V2_BODY=female python3 pitch_map2.py build`;
+  ~1 min 45 s each. `PM_TAG=x` keeps a candidate body's maps apart (`pitch_map_*_x.json`). After adopting a body
+  change: rebuild (or copy the tagged maps over the defaults) and re-stamp: `python3 -c "import json,glob,pitch_map2 as
+  P; h=P.body_hash(); [json.dump(dict(json.load(open(f)), body_hash=h), open(f,'w'), indent=1) for f in
+  glob.glob('../renders/pitch_map_*.json')]"`.
+- **Gate:** `python3 gate.py` / `python3 gate.py record` after an approved body change. `gate.py` holds F0_Q1 = 176.4
+  (the folds' pitch at Q = 1 with the zipper); a fold change moves it — update the constant with a comment.
+- **Word bench:** `python3 d27_bench.py TAG` (41 words vs library men per phone; D34 2.95).
+- **Listening files:** concat helper (ffmpeg, 0.6 s gaps, loudnorm -18): see `/tmp/cat.sh` in the old chat — recreate:
+  `ffmpeg -i a.wav -f lavfi -t 0.6 -i anullsrc=r=44100:cl=mono -i b.wav ... -filter_complex "...concat...,loudnorm=I=-18"
+  -b:a 128k out.mp3`. Put them in `renders/listen_dNN/` (mp3s are committed; wavs are git-ignored).
+
+## 4. What we know about the remaining core problem (read before §5)
+
+**The folds lock to the vocal tract's first resonance (F1) and then flip.** Evidence (d34-d35):
+- Held vowels: commanded pitch is pulled under F1 (lock band ~0.8-0.95 x F1) and then jumps above it (male "ma" stuck
+  at ~580 Hz for commands 650-900; her "me" 350 -> 279 Hz). Lines: dives into closures, +370 cents jump in a voiced
+  closure ("a da"), the soprano's "to" -> y flip (+440 cents).
+- **Mechanism, proven:** with the folds fed only the slow part of the supraglottal pressure (diagnostic `V2_DIAG=2`)
+  the lock, the "a da" jump and half the closure dives vanish. It is level-2 source-tract coupling (Titze 2008). Our
+  supraglottal pressure at the glottis swings ~18-20 cmH2O peak-to-peak at 5.6 cmH2O lung pressure (trace columns 6-8 of
+  `v2.LAST_TRACE`: Ps, Pt, glottal flow).
+- **Tried, not the fix:** wider epilarynx (0.5-1.0 cm^2), Titze 2002 intraglottal pressures (V2_GPRESS=titze), body-cover
+  fold (V2_FOLD=bc), mass law QB=0 / 0.5 (Titze-Story constant cover mass; stops voicing high up), fold length /
+  thickness laws V2_QL / V2_QT, zipper closure (V2_ZIP; helps tilt, not the lock). A **posterior leak** (DC flow,
+  V2_PGAP / V2_PGAP_F / V2_PGAPQ / V2_PGAPH) damps the lock strongly (held "me" glides through F1) but costs ASR in
+  every form (men: devoiced b/d/g, consonants; women: breathy) — rejected for both. Workarounds in place: jaw opening
+  keeps F1 above the note (OPEN_*), the cricothyroid (CTV) keeps pitch up at voiceless consonants, rebuilt maps.
+- **Why our folds may be too easy to drag:** pitch is set by ONE scalar Q (Ishizaka-Flanagan 1972): masses / Q,
+  stiffness x Q, fixed thickness and length. At high pitch the folds become very light, so acoustic pressure moves
+  them. Titze & Story 2002's muscle rules (`archive/phys_glottis.ts_rules(act_ct, act_ta, act_lc)`, from the old engine)
+  keep the cover mass ~constant (d ln m / d ln f = -0.01), stiffness ~f^2, length ~f^0.27, thickness ~f^-0.22, and
+  change the vibrating depth (body vs cover; register).
+- **Also open, linked:** the man's flow pulse is too skewed (SQ 2.72, ClQ 0.15 vs men 1.82 / 0.22) while the glottal
+  AREA opens and closes evenly (~2 ms each) -> his fundamental is ~8 dB weak (H1-H2 -6 vs men +3); the woman's H1-H2
+  +2.6 vs real +7.5 at A3.
+
+## 5. The agreed next run: rebuild the folds' pitch control (plan)
+
+1. **Measure real singers crossing F1** (new tool): library women (NUS F, GTSinger altos) singing /i/ /u/ and y / w
+   glides at A4-C5 (F0 above F1): F0 steadiness through the vowel and the glide (jumps > 100 cents per 10 ms, sd),
+   and the same for men's /i/ /u/ at E4-A4. This is the target "no flip" in numbers. Also measure in vivo-like
+   references from literature for supraglottal pressure ripple if available.
+2. **Fold model:** replace the Q scaling with physiological control: inputs = cricothyroid (CT) and thyroarytenoid (TA)
+   activations (and LCA adduction), mapped with Titze & Story 2002 rules to the body-cover parameters per frame (cover
+   and body masses, stiffnesses, length L, thickness T, cover depth); the IF72 / body-cover dynamics in `v2.run` with
+   per-sample parameters (pass arrays; LG already per-sample via V2_QL code path; masses via qm/qk). Keep the old path
+   as a switch for A/B. Pitch control: the ear and the pitch map then act on CT (and TA by register: chest = TA high,
+   head = TA low).
+3. **Validate on the folds alone:** held vowels sweep through F1 (`d34_folds.py`): no lock band; phonation threshold
+   pressure vs F0 near Titze 1992 (0.14 + 0.06 (F0/F0n)^2 kPa); flow pulse OQ / SQ / ClQ / MFDR vs Holmberg; source
+   spectrum vs `d35_source.py refs`.
+4. **Then the whole voice:** rebuild all pitch maps; suites (men SUITE_SET=3; alto +10; soprano +15), pitch accuracy,
+   wobble / bycons, ranges (`d34_range.py`), the user's problem lines (n5, m0, n2, Happy birthday ladders via sing.py),
+   gate (update F0_Q1).
+5. **Listening set** for the user, old then new: n5, m0, n2, coat, Happy birthday soprano ladder (the "to" bend), a
+   high-note ladder.
+Risk: this touches the core of the approved voice; expect more than one run. Keep it a switch until the ear approves.
+
+## 6. Other open items (after the folds)
+- "words" in n5 -> "earth"/"your"/"you": w with "kw" colour (our w F3 ~2000; every high-F3 w shape is heard as l —
+  `d32_shape.py` fits with BACKMIN/FRONTMIN found F3 only via a low-pharynx constriction) and a weak r after consonants.
+- f / v: f too dark (centroid ~2100 vs men 3150-4060) and v vowel-loud; `SPEAKER_LABIODENT` + `V2_DIPLO` fix f's
+  spectrum but v gets louder and ASR drops (0.679 -> 0.656). Folds stop (not breathy) when slightly abducted
+  (`SPEAKER_VFRIC_ADD`): another fold-model limit.
+- Stop bursts 20-40 dB weak; pitch dips before stops (t -131, p -98 vs men -49 / -34: coupling).
+- "Amazing grace" muffled: unmeasured — check consonant levels (g r s h) and the vowel tilt on n2 before changing.
+- Women: posterior chink is anatomically normal (Soedersten & Lindestad 1990) but costs ASR in our model; revisit
+  after the fold rebuild.
+
+## 7. Where everything is
+- Run notes: `research/runs/d34/note.md` (range, breath noise, voices, colours, jaw tuning, VLEAD, flaps, SCLUST),
+  `research/runs/d35/note.md` (wobble = stale maps, leak experiments, zipper, woman's formants, CTV, EYN, GWALL).
+- HANDOFF.md items 62 (d34), 63 (d35). SESSION_2026-11-18_19.md §8-9.
+- Listening: `renders/listen_d34/`, `renders/listen_d35/` (the latest: `male_*_d34_then_final.mp3`,
+  `happy_birthday_*`, `soprano_n5_before_then_now.mp3`).
+- Scores at the end (clipped ASR / pitch within 50 c): men 22 lines 0.725 / ~0.93; soprano +15 0.564 / 0.87; alto +10
+  0.609 / 0.93; per-run JSONs in `research/runs/asr/` (GW3 = final men, SOPF2 / ALTF2 = final women).
+- Claude.ai project doc `claude/speaker-overnight-2026-11-19.md` mirrors the short state.
