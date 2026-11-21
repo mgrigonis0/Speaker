@@ -50,3 +50,29 @@ library). Real women at A3 +7.5 / +0.4 / 32.1 dB, real men +3.3 / -3.6 / 23.4; o
 range (a zipper; tri_area / contact reused) — AC flow 214 -> 245-308 (men 260), the tilt darkens. Leak 0.03 (quiet) +
 zipper 0.03: men's source at 54 / 57 / 60: H1-H2 +1.9 / +0.4 / -0.8 (men +2.8 / +3.3 / +1.7), H1-A1 -0.7 / -1.5 / -4.1
 (-5.0 / -3.6 / -1.8), A1-A3 29.2 / 28.1 / 29.8 (24.0 / 23.4 / 21.9). Candidate set S, on test.
+
+**Candidate S on test** (leak 0.03 quiet + zipper 0.03, own maps): soprano pitch 0.83 -> 0.90 (> 3 st 0.00), but
+men's ASR 0.670 -> 0.557: with a leak the voiced stops lose their voicing (b 0.97 -> 0.27 of frames, d 0.84 -> 0.37,
+g 0.69 -> 0.19: "jingle" -> "chintle"). `V2_PGAPH` (the gap closes in voiced holds, with the R39 expansion's spans)
+restores it (0.91 / 0.54 / 0.66) but not the ASR (8 lines 0.70 -> 0.41). Anatomy agrees with dropping it for men:
+incomplete posterior closure is normal mainly in women (Soedersten & Lindestad 1990), men and professional singers
+close. `V2_PGAP_F` (new, off): the woman's chink x her fold share s; at 0.035 cm^2 (quiet, closing in holds) her
+minimum flow is 83 cm^3/s (women ~90) and her source nearer the women's, but soprano ASR 0.48 -> 0.24. Off.
+
+**Zipper closure, default** (`V2_ZIP` 0.03, body.json): the men's source tilt A1-A3 22.9 / 21.0 / 17.8 dB at D3 / A3 /
+C4 (men 24.0 / 23.4 / 21.9; was 16.4 / 19.5 / 10.2: the d27 brightness debt, the "squeaky" highs); AC flow 214 -> 251.
+22 lines 0.670 -> 0.696, alto 0.585 -> 0.557, soprano 0.481 -> 0.431 (noise level); pitch at Q = 1 163.9 -> 176.4 Hz
+(gate constant updated; the maps absorb it). Open: the man's fundamental is still ~8 dB weak (H1-H2 -6 vs +3): his
+open quotient is right (0.55-0.60, men 0.60) and the glottal area opens and closes evenly (~2 ms each); the flow's late
+peak (skew) is the difference. Neither a wider epilarynx (0.45 / 0.6) nor Titze's pressures change it.
+
+**The woman's formants** (`d35_fratio.py`, library sung vowels, 9 vowels x 40 tokens, notes < 300 Hz): women / men
+F1 / F2 / F3 1.111 / 1.139 / 1.149; ours 1.061 / 1.227 / 1.160 — her F1 too low and F2 too high: a man's F1 with a
+woman's F2, "a womanly man". Her tract ratios refitted (V2_FEM_X / _Y, grid on both): 0.89 / 0.86 (were Vorperian's
+0.956 / 0.767) -> 1.104 / 1.126 / 1.156. Soprano suite 0.431 -> 0.515, alto 0.557 -> 0.635, pitch unchanged.
+Default.
+
+**Pitch at voiceless consonants** (`scratch/d35_bycons.py`, the change over the last 40 ms before the consonant, median
+cents; men from the library by the same method: hh -81, f -46, th -47, t -49, p -34, k -54, s +2): ours with today's
+maps hh -418, f -343, s -293, th -276, t -137. `V2_CTV` (cricothyroid with the abduction, Loefqvist et al. 1989) 1.0:
+hh -157, f -100, th -65, s -192, t -131; 2.0 overshoots (f +86, th +72).

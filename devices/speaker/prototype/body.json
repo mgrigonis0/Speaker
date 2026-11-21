@@ -341,5 +341,11 @@
   "kind": "fitted",
   "since": "d35",
   "why": "the woman's tract, vertical ratio (was Vorperian 2011's 0.767): fitted with V2_FEM_X / _Y together to the library singers' sung women / men formant ratios (d35_fratio.py, 9 vowels x 40 tokens each, notes < 300 Hz): F1 / F2 / F3 1.111 / 1.139 / 1.149; ours were 1.061 / 1.227 / 1.160 (F1 too low, F2 too high: 'a womanly man'), now 1.104 / 1.126 / 1.156. Suites: soprano 0.431 -> 0.515, alto 0.557 -> 0.635, pitch unchanged."
+ },
+ "V2_CTV": {
+  "value": "1.0",
+  "kind": "fitted",
+  "since": "d35",
+  "why": "the cricothyroid stiffens the folds as they part for a voiceless consonant (Loefqvist, Baer, McGarr & Story 1989): tension x (1 + 1.0 x the abduction's share). Fitted (0.3 / 0.6 / 1.0 / 2.0) to the men's pitch change over the last 40 ms before a consonant (library, same method: hh -81, f -46, th -47, s +2 cents): ours hh -418 -> -157, f -343 -> -100, th -276 -> -65, s -293 -> -192 (2.0 overshoots: f +86). The pitch dives the user heard as wobble at consonants. 22 lines 0.696 -> 0.698 ('Twinkle twinkle', the pangram, 'Clementine', 'Amazing' heard)."
  }
 }
