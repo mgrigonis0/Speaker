@@ -157,3 +157,15 @@ Listening: `renders/listen_d34/soprano_*_old_then_jaw.mp3`.
 - Word bench with today's defaults (`bench_D34`): 2.95 (W11A 2.79): hh 7.68 -> 6.03 better; r 2.63 -> 4.52 and uw
   worse: "stream" / "dream" r now sits in the stop's breath (STOPSON + the louder aspiration; men's spoken r -0.1 dB),
   "moon" uw from US's MRI uu.
+
+**Suites per voice type** (today's defaults, each type's range via SUITE_SHIFT; clipped ASR / pitch within 50 c):
+bass (-4 st) 0.627 / 0.93, baritone (0) 0.705 / 0.93, tenor (+5) 0.673 / 0.91, alto (+10) 0.621 / 0.82, mezzo (+12)
+0.543 / 0.80, soprano (+15) 0.452 / 0.73. Listening: `renders/listen_d34/sing_happy_birthday_*.mp3` (sing.py: baritone,
+tenor + ring, alto + airy, soprano; all with vibrato): ASR 1.0 / 1.0 / 1.0 / 0.5 ("to you" -> "Toya": her opened u).
+- `SPEAKER_OPEN_ABOVE` (new, off): no opening once the note is already >= ratio x the vowel's closed F1 (sing over
+  the resonance, as tenors on /i/ /u/). Soprano suite: 1.25 -> 0.398 (pitch 0.69 / >3 st 0.09), 1.4 -> 0.431 (0.70 /
+  0.08), vs 0.452 (0.73 / 0.05) without: the folds jump when the note sits above a closed vowel's F1. Off.
+
+**Final range check** (`range_<body>.json` now = today's defaults): held "ma" male A1 -3, C3 -1, G3 +1, E4 0, C5 -14,
+E5 +61 cents; female D3 -1, C4 +1, G4 +58, C5 +6, E5 +36, G5 +3 cents. Line n3: male E4 0.5 -> 1.0 (the jaw), C5 0.5;
+female G4 0.0, C5-G5 0-0.25 (still the open problem). Listening: `renders/listen_d34/range_final_*.mp3`.

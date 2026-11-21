@@ -1,0 +1,75 @@
+{
+ "mean": 0.3862857142857143,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Roll roll roll your book and sit down and scream!",
+   "acc": 0.2
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sounds weak when to you!",
+   "acc": 0.5
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "Give me the moon and the sunrise!",
+   "acc": 0.75
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Swig Swag Swimming Quik Run",
+   "acc": 0.0
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Kick my cock, and walk with a road phone",
+   "acc": 0.444
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We will cry, red wine, river.",
+   "acc": 0.714
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quick run fox janks over the lily dog!",
+   "acc": 0.667
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "It went out and it goes far, how I wonder what you are.",
+   "acc": 0.3
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "We think it's so sweet in this song!",
+   "acc": -0.167
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "How many cuts and never let me go?",
+   "acc": 0.625
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "Shinsu-Sishun by the Seashore!",
+   "acc": 0.25
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "Have you heard the word fancy?",
+   "acc": 0.125
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "Right, same, muh-wee-wee, yellow, green!",
+   "acc": 0.0
+  }
+ }
+}

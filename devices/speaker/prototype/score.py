@@ -566,6 +566,7 @@ _OPEN_CACHE = {}
 # OPEN_JAW_MAX: the largest drop, cm (hand-picked, 1.2: the tongue body's share of a ~2-3 cm incisor opening).
 OPEN_MODE = os.environ.get('SPEAKER_OPEN_MODE', 'line')
 OPEN_JAW_MAX = float(os.environ.get('SPEAKER_OPEN_JAW_MAX', '1.2'))
+OPEN_ABOVE = float(os.environ.get('SPEAKER_OPEN_ABOVE', '0'))   # d34: no opening once the note >= this x the vowel's F1 (0 = off)
 
 
 def _jaw(x, d):
@@ -578,6 +579,10 @@ def opened(v, f1_need):
     T = targets(); x0 = T[v]; f0_ = _f1(x0)
     if OPEN_MODE == 'jaw':
         if not np.isfinite(f0_) or f0_ >= f1_need:
+            return x0, 0.0, f0_
+        if OPEN_ABOVE > 0 and f1_need / OPEN_K >= OPEN_ABOVE * f0_:
+            # d34 (SPEAKER_OPEN_ABOVE): the note is already well above the vowel's own F1 (past the lock band): sing over the
+            # resonance with the vowel kept (F1 below F0, as tenors on /i/ /u/), instead of opening it into another vowel
             return x0, 0.0, f0_
         key = ('jaw', v, int(round(f1_need / 5.0)), os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''))
         if key in _OPEN_CACHE: return _OPEN_CACHE[key]
