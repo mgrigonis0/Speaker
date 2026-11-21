@@ -1,0 +1,75 @@
+{
+ "mean": 0.3752142857142857,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Ro-ro-roly or both in the down-skill!",
+   "acc": 0.1
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sounds sweet, glad to you!",
+   "acc": 0.667
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "We leave the morning and the sunrise!",
+   "acc": 0.375
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Sweet swan, swimming quick, crying.",
+   "acc": 0.167
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Geek Night Co. Teen Wolf, Cleveland, Washington",
+   "acc": 0.0
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We we were red wine river",
+   "acc": 0.571
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quick run fox jinx over the easy book!",
+   "acc": 0.556
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "We do, we do, because are how I wonder what you are.",
+   "acc": 0.4
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "We made recess week this sound!",
+   "acc": 0.167
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "Oh my gosh, they never let me go!",
+   "acc": 0.5
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "She's sensation by the sea shore",
+   "acc": 0.5
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "Maybe I'm more than your fancy.",
+   "acc": 0.25
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "Right, so you think I'm yellow-green?",
+   "acc": 0.0
+  }
+ }
+}

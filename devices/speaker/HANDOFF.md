@@ -855,3 +855,6 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     Rejected this run: `SPEAKER_EYN` (ey refit), a w with a back constriction and F3 2256 (heard as l again: "sleep",
     "Leelalorola"), longer r after stops, V2_GATE 2 + DIPLO on the suite (0.697).
     Listening: `renders/listen_d34/` (voices, range ladders, colours, breath A/B).
+    **Later in d34 (defaults, body.json): resonance tuning by the jaw** — `SPEAKER_OPEN_MODE=jaw`, `SPEAKER_OPEN_JAW_MAX=2.0`,
+    `SPEAKER_OPEN_K` 1.15 -> 1.35: soprano suite pitch within 50 c 0.47 -> 0.73 (> 3 st 0.23 -> 0.05), ASR 0.350 -> 0.452;
+    alto and men unchanged; her held "ma" reaches G5. Listening: `renders/listen_d34/soprano_*_old_then_jaw.mp3`.

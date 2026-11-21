@@ -123,3 +123,19 @@ big / small tract (V2_VOICE_T -/+ 0.25 at the same folds). Listening: `renders/l
   the high-F3 w is heard as l again. The "kw" colouring is the lesser fault. `w_b10f` kept in g_shape_d32.json, unused.
 - **Effort** (SPEAKER_BREATH_P 7.5 instead of the speech 5.7): suite 0.633 ("twinkle twinkle" heard, "coat" lost). A
   colour, not a default.
+
+## Part 5 — the soprano's resonance tuning made the default (05:20-06:00)
+
+The lock band (~0.8-0.95 x F1) is the folds' (Part 4); a singer keeps R1 above it. With the jaw opening
+(`SPEAKER_OPEN_MODE=jaw`) and a larger reach (`SPEAKER_OPEN_JAW_MAX` 2.0 cm: her ii 646 / 1852 Hz, an /e/-like /i/
+as sopranos sing at C5) and `SPEAKER_OPEN_K` 1.35 (R1 >= 1.35 x the note):
+
+| suite (clipped ASR / pitch within 50 c / > 3 st) | before | jaw 2.0, K 1.2 | jaw 2.0, K 1.35 | jaw 2.5, K 1.5 |
+|---|---|---|---|---|
+| soprano (+15 st) | 0.350 / 0.47 / 0.23 | 0.375 / 0.52 / 0.19 | **0.452 / 0.73 / 0.05** | 0.399 / 0.79 / 0.02 |
+| alto (+10 st) | 0.628 / 0.81 / 0.04 | | 0.621 / 0.82 / 0.03 | |
+| men | 0.705 / 0.93 / 0.00 | | 0.705 / 0.93 / 0.00 (identical) | |
+
+Defaults now (body.json). Held "ma": the woman reaches G5 (784 Hz, +3 cents; was E5), the man F5 (D5 +145 cents).
+Still: soprano n3 at G4 0.38 ("I'll make a send": the opened "me"); her ASR is far under real altos' 0.8-0.9.
+Listening: `renders/listen_d34/soprano_*_old_then_jaw.mp3`.

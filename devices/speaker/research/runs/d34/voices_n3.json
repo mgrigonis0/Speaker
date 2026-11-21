@@ -18,20 +18,20 @@
   "s": "0.22"
  },
  "alto": {
-  "acc": 0.62,
-  "hyp": "Only cuz and never let me go",
+  "acc": 1.0,
+  "hyp": "Hold me close and never let me go",
   "midi": 62.0,
   "s": "0.60"
  },
  "mezzo": {
-  "acc": 0.5,
-  "hyp": "How it goes to never let me go.",
+  "acc": 0.62,
+  "hyp": "I'll make us and never let me go!",
   "midi": 64.0,
   "s": "0.74"
  },
  "soprano": {
-  "acc": 0.5,
-  "hyp": "Oh, Nicholas, you never let me go!",
+  "acc": 0.38,
+  "hyp": "I'll make a send-aver let me go!",
   "midi": 67.0,
   "s": "1"
  }

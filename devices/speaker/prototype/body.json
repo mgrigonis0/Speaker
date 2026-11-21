@@ -37,10 +37,10 @@
   "why": "the singer's ear, two passes (score.ear; control, kind b, clip and smoothing the bench's since R41): men failing vowels 3.0 %, p90 16 with the map and the breath (runs/b2_ear2), against 8.7 % with one pass; the same ear for the bench and typed text"
  },
  "SPEAKER_OPEN_K": {
-  "value": "1.15",
-  "kind": "plan",
-  "since": "r7 / s8 (plan revision 8)",
-  "why": "vowel opening with the note (resonance tuning, kind b): a vowel opens toward its row's open vowel until F1 = k x its note. HELD, NOT FITTED: on the women's fit songs (05 / 11) the declared objective (vowel distance) is flat from 1.15 to 1.30 and falls to the bound 1.2 (runs/r7, runs/s8); 1.15 is the last grid value whose gain over no opening is outside the noise; judged on songs 15 / 20 (women 8.4 % failing) and the men (1 of 488 targets opens). Bounds 1.0-1.2 kept. DEBT (step 8, the lock's depth in lines): close vowels at 400-450 Hz stay locked (13 of 17 of the women's 64 fail); k 1.30 would give 4.2 %, the size of the debt, not an option"
+  "value": "1.35",
+  "kind": "hand-picked",
+  "since": "d34",
+  "why": "R1 kept >= 1.35 x the note (was 1.15, held). Our folds lock in a band ~0.8-0.95 x F1 (d34: the supraglottal acoustic pressure on the folds), so the tuning must clear it by more than sopranos' measured R1/F0 ~1.0-1.2 (Joliveau et al. 2004). With the jaw opening (SPEAKER_OPEN_MODE jaw, max 2 cm): soprano suite (+15 st) pitch within 50 cents 0.47 -> 0.73, >3 st 0.23 -> 0.05, ASR 0.350 -> 0.452; K 1.2: 0.52 / 0.375; K 1.5 (max 2.5): 0.79 / 0.399 (vowels too open). Alto (+10) 0.628 -> 0.621 (same pitch accuracy); men unchanged (0.705, identical lines). Previous: vowel opening with the note (resonance tuning, kind b): a vowel opens toward its row's open vowel until F1 = k x its note. HELD, NOT FITTED: on the women's fit songs (05 / 11) the declared objective ("
  },
  "V2_EXPSEAL": {
   "value": "2",
@@ -293,5 +293,17 @@
   "kind": "fitted",
   "since": "d34",
   "why": "the fully turbulent glottal jet's excess gain x (1 + 8 (1 - (1200/Re)^2)) over D25's vowel-calibrated law. Fitted to one measured target: aspiration p/t/k release->voicing (d24_vot2), our mean over a-C-a / i-C-i / u-C-u -19.2 dB vs the NUS men -19.7 (n 135; was -25). h in 'home' -30 -> -13.8 dB (men -10, partly voiced), vowel HNR unchanged (G3 29.8, C3 26.5). ASR suite 0.670 -> 0.705 ('the cold night' heard again)."
+ },
+ "SPEAKER_OPEN_MODE": {
+  "value": "jaw",
+  "kind": "design",
+  "since": "d34",
+  "why": "resonance tuning by opening the jaw (tongue body, blade and tip ride down d cm, lips + d/2): F1 rises, F2 holds (her ii 296/2455 -> 646/1852 at d 2), where the old line toward ae / aa moved F2 by 500-900 Hz (\"me\" -> \"make\"). Sundberg & Skoog 1997; Joliveau et al. 2004; Koeberlein et al. 2021."
+ },
+ "SPEAKER_OPEN_JAW_MAX": {
+  "value": "2.0",
+  "kind": "hand-picked",
+  "since": "d34",
+  "why": "the tongue's largest drop with the jaw, cm (sopranos' incisor openings reach ~2-3 cm at high notes); 1.2 left her ii at F1 549 (locked at C5); 2.5 with K 1.5 opened the vowels too far (ASR 0.399)."
  }
 }
