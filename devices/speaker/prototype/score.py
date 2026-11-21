@@ -446,6 +446,7 @@ EAR_SMOOTH_H = float(os.environ.get('SPEAKER_EAR_SMOOTH_H', '0.15'))   # s: the 
 # ear's correction ratio is median-filtered (in log) over this window before smoothing, so an event shorter than half
 # the window cannot move the command. 0 = off (as before).
 EAR_MED = float(os.environ.get('SPEAKER_EAR_MED', '0'))
+EAR_HI_K = float(os.environ.get('SPEAKER_EAR_HI_K', '0'))   # d34: the ear's tracker ceiling >= this x the top target (0 = off)
 
 
 def voice_onset(fo, cps):
@@ -464,12 +465,22 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
     import parselmouth
     n = EAR_N if n is None else int(n)
     cmd = np.asarray(cmd, float).copy(); target = np.asarray(target, float); nf = len(cmd); fr = np.arange(nf)
+    # d34 (runs/d34): the ear hears the note it sings. Callers passed a fixed tracker ceiling (400 Hz for men): a note
+    # near or above it was misread (an octave down or unvoiced), each pass pushed the command up by the clip and the
+    # folds were driven into the F1-locked mode (held "ma" at G4 came out at 556 Hz, +607 cents). The ceiling is at least
+    # EAR_HI_K x the highest target the ear listens to. 0 = off (the caller's ceiling only, as before).
+    if EAR_HI_K > 0 and np.any(np.asarray(mask, bool) & (target > 0)):
+        f0_hi = max(f0_hi, EAR_HI_K * float(target[np.asarray(mask, bool) & (target > 0)].max()))
+    # and the floor (70 Hz) at most the lowest target / EAR_HI_K (a bass's C2 is 65 Hz)
+    f0_lo = 70.0
+    if EAR_HI_K > 0 and np.any(np.asarray(mask, bool) & (target > 0)):
+        f0_lo = min(f0_lo, float(target[np.asarray(mask, bool) & (target > 0)].min()) / EAR_HI_K)
     out = go(cmd) if out is None else out
     k = max(1, int(round(EAR_SMOOTH * cps)))
     ear.last_rise = None
     total = 0.0
     for j in range(n):
-        p = parselmouth.Sound(np.asarray(out[0], float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=70, pitch_ceiling=f0_hi)
+        p = parselmouth.Sound(np.asarray(out[0], float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=f0_lo, pitch_ceiling=f0_hi)
         fo = np.interp(fr / cps, p.xs(), p.selected_array['frequency'])
         if (j == 0 or RISE_EVERY) and RISE_EAR and rise is not None:
             # read on the tracker's own frames (centre times), not the control-rate interpolation

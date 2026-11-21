@@ -653,6 +653,12 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                         else:
                             ngl = noise[(n + N // 2) % N]
                         sg = gjet * jad * (vg / C) * RHO * vg * vg * np.sqrt(Amin / 0.07) * ngl
+                        if fp[17] > 0.0:
+                            # d34 (V2_GJRE): a jet is turbulent only above a critical Reynolds number (Re = U / (nu L), the
+                            # slit's width as the length: Story's LeTalker threshold 1200); the closing slit of a voiced
+                            # cycle (Re of a few hundred) is laminar, the open glottis of h / aspiration (Re ~2500) is not
+                            rc_ = fp[17] / max(Re, 1e-9)
+                            sg *= max(0.0, 1.0 - rc_ * rc_)
                     u[j] = (uo + DT / Lj * (p[a] - p[b] + sg)) / (1 + DT * (Rj + rk) / Lj)
             else:          # lungs
                 u[j] = (uo + DT / eL[j] * (pls[n] - p[b])) / (1 + DT * eR[j] / eL[j])
@@ -708,7 +714,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         F1 = P1 * LG * d1_; F2 = P2 * LG * d2_
         if fp[15] > 0.5:     # D12: Titze 2002's pressures from the geometry (the epilarynx = the tract's first cell)
             F1, F2 = titze_forces(Ps, Pt, A1, A2, A[E[kglot, 2]], d1_, LG, d1_ + d2_)
-        m1 = fsz * fp[0] / Q; m2 = fsz * fp[1] / Q; k1 = fsz * fp[3] * Q; k2 = fsz * fp[4] * Q; kc = fsz * fp[6] * Q
+        qm = Q ** -fp[16]; qk = Q ** (2.0 - fp[16])
+        m1 = fsz * fp[0] * qm; m2 = fsz * fp[1] * qm; k1 = fsz * fp[3] * qk; k2 = fsz * fp[4] * qk; kc = fsz * fp[6] * qk
         z1 = fp[8] if A1 <= 0 else fp[7]; z2 = fp[10] if A2 <= 0 else fp[9]
         r1 = 2 * z1 * np.sqrt(m1 * k1); r2 = 2 * z2 * np.sqrt(m2 * k2)
         e1 = x1 - xb; e2 = x2 - xb
@@ -717,7 +724,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         f2 = F2 - r2 * (v2 - vb) - s2 - kc * (x2 - x1)
         f1 += contact(x1, a0, k1, LG); f2 += contact(x2, a0, k2, LG)
         if body:     # D11: Story & Titze 1995 body mass under the cover (Titze & Story 2002 values)
-            mb = fsz * fp[2] / Q; kb_ = fsz * fp[5] * Q; rb = 2 * fp[11] * np.sqrt(mb * kb_)
+            mb = fsz * fp[2] * qm; kb_ = fsz * fp[5] * qk; rb = 2 * fp[11] * np.sqrt(mb * kb_)
             fbody = s1 + s2 + r1 * (v1 - vb) + r2 * (v2 - vb) - kb_ * xb - rb * vb
             vb += DT * fbody / mb; xb += DT * vb
         v1 += DT * f1 / m1; v2 += DT * f2 / m2
@@ -772,8 +779,18 @@ def release_arrays(releases, Af, Am, spf, N, ncell):
     return idx, np.array(lo_, np.int64), np.array(hi_, np.int64), np.array(rr), np.array(n0s, np.int64), np.array(caps)
 
 
+# d34 (runs/d34): how the fold's mass and stiffness follow the pitch command Q. IF72's Q (Ishizaka & Flanagan 1972) divides
+# the masses by Q and multiplies the springs by Q, so at 4x the pitch the folds weigh a quarter: the acoustic load of the
+# tract then drives them and they lock under the vowel's F1 (d34: every voice, every vowel; both bodies a fixed ~560-680
+# Hz tone above ~380 Hz). Titze & Story 2002's muscle rules (archive/phys_glottis.ts_rules, CT 0 -> 1 at TA 0 / 0.1 /
+# 0.2) keep the cover's mass constant (d ln m / d ln f = -0.01: the fold lengthens as it thins) and raise its stiffness as
+# f^2 (1.99): pitch is tension. V2_QB = the mass exponent: m ~ Q^-QB, k ~ Q^(2-QB); 1 = IF72 (as before), 0 = Titze-Story.
+QB = float(os.environ.get('V2_QB', '1'))
+GJRE = float(os.environ.get('V2_GJRE', '0'))   # d34: the glottal jet source's critical Reynolds number (0 = none, as before)
+
+
 def fold_arr():
-    f = (FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy()
+    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE])
     f[15] = 1.0 if GPRESS == 'titze' else 0.0
     return f
 

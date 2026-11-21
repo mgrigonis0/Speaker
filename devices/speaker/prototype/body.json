@@ -275,5 +275,11 @@
   "kind": "design",
   "since": "d33",
   "why": "a stop followed by r / l / w / y in the same cluster keeps its measured hold (men sung b+r 60 ms, g+r 80, p+r 130, k+r 130); the release-before-the-next-consonant rule had cut them to 20 ms. ASR suite 0.662 -> 0.670, the pangram 0.56 -> 1.00. The user's ear 2026-11-21 02:07: \"the B version is an improvement\" (issues heard: l in \"lazy\" weak (\"ladybug\"), \"jumps\" ~ \"junks\", \"fields of yellow\" unintelligible wobble, \"grace\" ~ \"Greece\", \"how\" ~ \"w-eh\", \"twinkle\" ~ \"twin pill\", \"wonder\" ~ \"winder\")."
+ },
+ "SPEAKER_EAR_HI_K": {
+  "value": "1.5",
+  "kind": "hand-picked",
+  "since": "d34",
+  "why": "the ear's pitch tracker spans the notes it sings: ceiling >= 1.5 x the top target, floor <= the lowest / 1.5 (callers passed a fixed 70-400 Hz: men's notes above ~G4 were misread, the ear pushed the command into the F1-locked mode (held 'ma' G4 +607 cents) and a bass C2 came out at 47 Hz). 1.5 = a fifth of margin for vibrato and onsets (hand-picked). Male held 'ma' now A1-C5 within 60 cents (was F2-E4), female D3-E5 (was to E4); n3 at C4 ASR 0.62 -> 1.00."
  }
 }

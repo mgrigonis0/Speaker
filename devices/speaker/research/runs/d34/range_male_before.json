@@ -1,0 +1,83 @@
+{
+ "36": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": -574.0,
+  "hnr": 18.6,
+  "rms_db": 110.3,
+  "asr": 1.0,
+  "hyp": "Hold me close and never let me go."
+ },
+ "41": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": -4.0,
+  "hnr": 23.3,
+  "rms_db": 112.7,
+  "asr": 1.0,
+  "hyp": "Hold me close and never let me go."
+ },
+ "45": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": -1.0,
+  "hnr": 23.3,
+  "rms_db": 111.4,
+  "asr": 1.0,
+  "hyp": "Hold me close and never let me go"
+ },
+ "50": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": -1.0,
+  "hnr": 26.7,
+  "rms_db": 111.8,
+  "asr": 1.0,
+  "hyp": "Hold me close and never let me go"
+ },
+ "55": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 1.0,
+  "hnr": 29.4,
+  "rms_db": 111.8,
+  "asr": 1.0,
+  "hyp": "Hold me close and never let me go"
+ },
+ "60": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 0.0,
+  "hnr": 28.6,
+  "rms_db": 113.8,
+  "asr": 0.62,
+  "hyp": "Holy cuss and never let me go!"
+ },
+ "64": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 0.0,
+  "hnr": 26.6,
+  "rms_db": 115.4,
+  "asr": 0.5,
+  "hyp": "Oh my gosh, never let me go!"
+ },
+ "67": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 607.0,
+  "hnr": 44.8,
+  "rms_db": 121.3,
+  "asr": 0.62,
+  "hyp": "Oh my gosh, and never let me go!"
+ },
+ "69": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 450.0,
+  "hnr": 46.3,
+  "rms_db": 124.3,
+  "asr": 0.0,
+  "hyp": "Oh my gosh, I'm so hungry!"
+ }
+}

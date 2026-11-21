@@ -1,0 +1,101 @@
+{
+ "50": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": -1.0,
+  "hnr": 20.6,
+  "rms_db": 107.2,
+  "asr": 1.0,
+  "hyp": "Hold me close and never let me go."
+ },
+ "55": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": -0.0,
+  "hnr": 21.5,
+  "rms_db": 105.7,
+  "asr": 1.0,
+  "hyp": "Hold me close and never let me go."
+ },
+ "60": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 1.0,
+  "hnr": 24.7,
+  "rms_db": 112.0,
+  "asr": 1.0,
+  "hyp": "Hold me close and never let me go."
+ },
+ "64": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 1.0,
+  "hnr": 25.1,
+  "rms_db": 113.5,
+  "asr": 0.5,
+  "hyp": "Oh my God, so never let me go."
+ },
+ "67": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 58.0,
+  "hnr": 22.1,
+  "rms_db": 113.9,
+  "asr": 0.5,
+  "hyp": "Oh my gosh, they never let me go!"
+ },
+ "69": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 1.0,
+  "hnr": 20.8,
+  "rms_db": 115.2,
+  "asr": 0.5,
+  "hyp": "I'll make a send never let me go"
+ },
+ "72": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 11.0,
+  "hnr": 24.8,
+  "rms_db": 118.2,
+  "asr": 0.25,
+  "hyp": "I'm the cost of never letting go!"
+ },
+ "74": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 88.0,
+  "hnr": 33.5,
+  "rms_db": 119.8,
+  "asr": 0.38,
+  "hyp": "Oh my gosh, I'll never let go!"
+ },
+ "76": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": 27.0,
+  "hnr": 38.8,
+  "rms_db": 121.7,
+  "asr": 0.0,
+  "hyp": "Oh, LEGO, Sonia! LEGO!"
+ },
+ "79": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": -253.0,
+  "hnr": 43.0,
+  "rms_db": 122.3,
+  "asr": 0.38,
+  "hyp": "Oh my gosh, I've never let go!"
+ },
+ "81": {
+  "finite": true,
+  "voiced": 1.0,
+  "cents": -453.0,
+  "hnr": 43.3,
+  "rms_db": 122.3,
+  "asr": 0.0,
+  "hyp": "Oh my gosh, I'm in the rectangle!"
+ }
+}
