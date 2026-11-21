@@ -386,13 +386,40 @@ RISE_FIRST = ('aa', 'ae', 'ah', 'ax', 'ao', 'aw', 'ay', 'eh', 'er', 'ey', 'ih', 
 RISE_RUN = 3
 
 
+# d36 (runs/d36, SPEAKER_DYN = "A,tau,B", off): the singer's dynamics. Real sung notes swell in: the 100 ms after a
+# voiced run starts sit 8 dB under its middle (NUS men -8.4, women -7.7; ours -1.3 / -1.4) and a phrase's level varies
+# by sd 8.6-9.1 dB (ours 4.0-4.6) (d36_dyn.py). Per note the breath starts at (1 - A) x and rises to the note's
+# pressure with time constant tau from its vowel's onset (a messa di voce's first half; SPL ~ 8-9 dB per doubling of
+# Ps, Titze 1994); unstressed syllables (lexical stress 0) sing at (1 - B) x. A / tau / B hand-picked against those
+# medians. The pitch map reads the pressure, the ear corrects the rest.
+_dy = os.environ.get('SPEAKER_DYN', '')
+DYN_A, DYN_TAU, DYN_B = (tuple(float(v) for v in _dy.split(',')) + (0.0, 0.0, 0.0))[:3] if _dy else (0.0, 0.06, 0.0)
+_DYN_ONS = []
+
+
+def dyn_gain(nf, cps):
+    g = np.ones(nf)
+    if (DYN_A <= 0 and DYN_B <= 0) or not _DYN_ONS: return g
+    t = np.arange(nf) / cps
+    ons = list(_DYN_ONS) + [(1e9, 1)]
+    for (tv, stv), (tn, _) in zip(ons[:-1], ons[1:]):
+        s = (t >= tv - 0.08) & (t < tn - 0.08)
+        if not s.any(): continue
+        tt = np.maximum(t[s] - tv, 0.0)
+        gg = 1.0 - DYN_A * np.exp(-tt / max(DYN_TAU, 1e-3))
+        if stv == 0: gg = gg * (1.0 - DYN_B)
+        g[s] = gg
+    k = max(1, int(0.02 * cps))                                  # 20 ms smoothing: no step at a note's join
+    return np.convolve(np.r_[np.full(k, g[0]), g, np.full(k, g[-1])], np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
+
+
 def breath(f0_frames, cps, N, t_voice=None, start=None):
     """lung pressure per sample (dyn / cm^2) for a target pitch per frame (Hz); off -> v2.lung(N, 5.7). start: the rise's
     start (s), as the ear placed it (SPEAKER_ONSET=2); None = the rule in force"""
     import v2
     if BREATH_P <= 0:
         return v2.lung(N, 5.7, start=start or 0.0)
-    P = breath_frames(f0_frames, cps)
+    P = breath_frames(f0_frames, cps) * dyn_gain(len(f0_frames), cps)
     Ps = np.interp(np.arange(N) / v2.FS, np.arange(len(P)) / cps, P)
     start = 0.0 if start is None else float(start)
     if BREATH_ONSET and t_voice is not None:
@@ -645,6 +672,42 @@ def son_opened(c, x0, f1_need):
             if np.isfinite(fm) and fm >= f1_need: hi = m
             else: lo = m
         r = _jaw(x0, hi)
+    _SON_CACHE[key] = r
+    return r
+
+
+# d36 part 5 (SPEAKER_SON_BAND = "lo,hi", off): keep a glide's F1 out of the folds' drag band (F1 within lo..hi x the
+# note; d36 part 4: F0 within ~0.85-1.3 x F1 slides with F1) by tightening it: tongue body / blade / tip up and lips in
+# (_jaw with d < 0) until F1 <= lo x note, the narrowest cross-section kept >= SON_AMIN cm^2 (no new fricative). A
+# tighter y / w keeps the word (opening it does not: part 4); hand-picked band, measured by d36_glide.py.
+_sb = os.environ.get('SPEAKER_SON_BAND', '')
+SON_LO, SON_HI = (float(_sb.split(',')[0]), float(_sb.split(',')[1])) if _sb else (0.0, 0.0)
+SON_AMIN = float(os.environ.get('SPEAKER_SON_AMIN', '0.10'))
+
+
+def son_banded(c, x0, fnote):
+    key = ('band', c, int(round(fnote / 5.0)), SON_LO, SON_HI, SON_AMIN, os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''))
+    if key in _SON_CACHE: return _SON_CACHE[key]
+    f = _f1(x0); r = x0
+    if np.isfinite(f) and SON_LO * fnote < f < SON_HI * fnote:
+        def amin(x): return float(np.min(frame_areas(x, 47)[0]))
+        lo, hi = -0.8, 0.0                                     # d < 0: tighter
+        if amin(_jaw(x0, lo)) < SON_AMIN:                      # the tightest allowed by the area floor
+            a_, b_ = lo, 0.0
+            for _ in range(8):
+                m = 0.5 * (a_ + b_)
+                if amin(_jaw(x0, m)) < SON_AMIN: a_ = m
+                else: b_ = m
+            lo = b_
+        if _f1(_jaw(x0, lo)) > SON_LO * fnote:
+            r = _jaw(x0, lo)                                   # as far as the floor lets it
+        else:
+            a_, b_ = lo, 0.0
+            for _ in range(8):
+                m = 0.5 * (a_ + b_); fm = _f1(_jaw(x0, m))
+                if np.isfinite(fm) and fm <= SON_LO * fnote: a_ = m
+                else: b_ = m
+            r = _jaw(x0, a_)
     _SON_CACHE[key] = r
     return r
 
@@ -992,6 +1055,8 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     if SON_OPEN > 0 and OPEN_K > 0 and c in ('r', 'j', 'w') and j not in ov_tgt:
                         fn_ = float(np.interp(tt[i], pitch[0], pitch[1]))
                         tgt = son_opened(c, tgt, SON_OPEN * fn_)
+                    if SON_LO > 0 and OPEN_K > 0 and c in ('r', 'j', 'w') and j not in ov_tgt:
+                        tgt = son_banded(c, tgt, float(np.interp(tt[i], pitch[0], pitch[1])))
                     if W_AREA and c == 'w':
                         wpre[i] = x[i].copy(); wsh[i] = min(e * ov_ext[j], 1.0); wtg[i] = tgt
                     x[i] = x[i] + (tgt - x[i]) * min(e * ov_ext[j], 1.0)      # revision 9: the body stops at its target
@@ -1143,6 +1208,9 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 # M14: the true opening grows from contact (0) at the same rate
                 aopen[i, closed] = np.maximum(aopen[i, closed], np.minimum(aopen[i1, closed], grow - 0.01))
     shapes = {v: frame_areas(T[v], n) for v in set(v for _, v in vt)}
+    global _DYN_ONS
+    st_ = np.cumsum([0.0] + [d for m, d, v in notes])[:-1]; vts = sorted(t for t, _ in vt)
+    _DYN_ONS = [(next((t for t in vts if t >= a - 1e-6), a), (LY_.STRESS[i] if i < len(LY_.STRESS) else 1)) for i, a in enumerate(st_)]
     return dict(_sylls=sylls, _P0=P0,
                 notes=[(m, d) for m, d, v in notes], note_vowels=[v for m, d, v in notes],
                 note_areas=[shapes[v][0] for m, d, v in notes], note_lens=[shapes[v][1] for m, d, v in notes],

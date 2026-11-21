@@ -89,3 +89,36 @@ not a lumped two / three-mass model (a continuum cover: more modes, the medial s
 large build; (b) the singers' avoidance done properly: per note, either tune F1 well above the note or keep the vowel
 closed when the note is >= 1.35 x F1, and move the notes in the band's way (vowel modification) — cheap, costs some
 vowel identity; (c) both.
+
+Part 6 — fold feasibility, time-boxed (2026-11-22 00:10-00:35; `d36_nmass.py`, standalone, not the engine). A fold
+of N masses stacked along the medial surface (lateral springs to a rigid body, shear springs between neighbours;
+Titze 1973's idea; N 2 ~ IF72) drives a one-resonance tract (epilarynx inertance into a parallel R-L-C peaking at F1),
+quasi-steady flow, Bernoulli pressure up to the narrowest section, Pt past it. F1 sweeps 650 -> 300 Hz under a fold
+tuned to 500 Hz. Follow = slope of ln F0 on ln F1 while F1 / F0 is 1.0-1.5:
+- peak impedance 1000: N 2 / 4 / 8 / 16 follow +0.37 / +0.25..0.37 / +0.35..0.42 / +0.10..0.42 over shear x0.3-3;
+  every N follows, then stops voicing (or flips up) once F1 < ~1.1 x F0 — the engine's behaviour in a toy.
+- peak impedance 300: mostly no stable oscillation (the toy needs an inertive load to self-oscillate), N 8-16 follow
+  +0.4..+1.0 where it voices.
+**Reading: slicing the fold finer does not loosen the drag.** In this family (quasi-steady flow, the jet's Pt past the
+narrowest point) the pull comes from the flow and the pressures, not from the masses' layout. A fold that resists
+would need different aerodynamics (unsteady / viscous flow separation, a 3D medial surface): a research build, not a
+next step. Fold work stops here; the run moves to word clarity and to "organic" (user, 00:05).
+
+Part 7 — "organic": how far ours is from real singers (00:40-01:30). New measures, library singers vs our suite renders
+(`MEN36B`: men set 3, 22 lines; `SOP36B`: soprano +15):
+- Cycle level (`d36_organic.py`, middle 70 % of sung vowels >= 0.3 s): jitter men / women 0.27 / 0.29 %, shimmer
+  0.17 / 0.27 dB, HNR 25.3 / 24.5 dB, fast wobble (sd around a 50 ms median) 3.1 / 3.3 c, slow drift 11.8 / 17.3 c,
+  loudness flicker 0.59 / 0.88 dB. Our soprano: 0.23 % / 0.23 dB / 24.2 dB / 5.8 c / 12.0 c / 1.24 dB. **Close**
+  (our fast wobble and flicker ~1.5x; our segments are voiced stretches incl. consonants, the reals' are vowels).
+- Note moves (`d36_moves.py`, NUS whole songs): 10-90 % transition 55 / 60 ms, overshoot median 39 / 38 c (> 20 c in
+  71 / 72 %), scoop into a phrase -21 / -32 c. Ours (soprano) 60 ms, 45 c (72 %), -17 c. **Close.**
+- Loudness shape (`d36_dyn.py`): level sd inside a phrase men / women **8.6 / 9.1 dB, ours 4.6 / 4.0**; phrase slope
+  IQR 4.6 / 7.8 dB/s, ours 0.8 / 1.9; a note's first 100 ms vs its middle **-8.4 / -7.7 dB, ours -1.3 / -1.4**.
+  **The gap: our notes start at full level and every note is as loud as the last** (the breath follows only the
+  pitch).
+- Source spectrum (`d35_source.py`, sung /a/): men H1-A1 -3.9 / -3.7 / -2.7 at midi 57 / 60 / 63, ours -10.3 /
+  -10.8 / -4.8 (the fundamental weak); A1-A3 25.2 / 24.1 / 26.3, ours 23.3 / 17.5 / 17.6 (too bright at 60-64).
+  Women H1-H2 +4.7 / +2.8 / -0.5 at 57 / 60 / 63, ours -3.3 / -8.2 / -8.1. `V2_ZIP` 0.06 (zipper over twice the
+  displacement): men's A1-A3 at 60 / 64 17.5 / 17.6 -> 23.8 / 20.7 dB, women's H1-H2 +1..+1.7 dB nearer — but ASR
+  men 0.725 -> 0.681, soprano 0.629 -> 0.475 ("jingle" -> "tintle", "Twinkle" hallucinated). **Rejected** (spectral
+  match is not clarity; the voiced stops lose their voice).
