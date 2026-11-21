@@ -450,7 +450,14 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         # T ~ f^-0.22, archive/phys_glottis.ts_rules); 0 = fixed geometry (as before)
         LG = LG0 * Q ** fp[21]; d1_ = fp[12] * Q ** -fp[22]; d2_ = fp[13] * Q ** -fp[22]
         # ---- folds geometry (R40 triangular glottis: rest half-gap 0 at the front, g0 at the back) ----
-        A1 = tri_area(x1, a0, LG); A2 = tri_area(x2, a0, LG)
+        if fp[25] > 0.0 and a0 <= 0.0:
+            # d35 (V2_ZIP, cm): the folds' free edges are not straight: closure runs along the length (a zipper) while the
+            # mid-fold displacement crosses a range ZIP, instead of the whole edge at once. Same open area once the edge
+            # is apart (x >= ZIP / 2); the curved triangle's area and partial contact in between (tri_area / contact).
+            zo_ = a0 / (2.0 * LG) - 0.5 * fp[25]
+            A1 = tri_area(x1 + zo_, LG * fp[25], LG); A2 = tri_area(x2 + zo_, LG * fp[25], LG)
+        else:
+            A1 = tri_area(x1, a0, LG); A2 = tri_area(x2, a0, LG)
         Amin = min(A1, A2)
         # d34 (V2_PGAP): a posterior (cartilaginous) gap beside the vibrating membranous folds (LeTalker; Soedersten &
         # Lindestad 1990): it carries air in parallel; the membranous folds keep colliding. Total open areas for the flow.
@@ -681,15 +688,24 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                             ngl = ag_ * ngl + (1.0 - ag_) * noise[(n + N // 2) % N]
                         else:
                             ngl = noise[(n + N // 2) % N]
-                        sg = gjet * jad * (vg / C) * RHO * vg * vg * np.sqrt(Amin / 0.07) * ngl
+                        # d35 (V2_PGAPQ): a leak that is a thin slit (Re = v h / nu ~ 450 for 0.055 cm^2 along the folds) is
+                        # laminar and radiates no broadband sound: only the vibrating (membranous) opening's jet is a source
+                        aq_ = max(min(A1m, A2m), 0.0) if fp[24] > 0.0 else Amin
+                        sg = gjet * jad * (vg / C) * RHO * vg * vg * np.sqrt(aq_ / 0.07) * ngl
                         if fp[17] > 0.0:
                             # d34 (V2_GJRE, V2_GJT): D25's gain was set on vowels, whose glottal jets are sub-critical (the
                             # jet's own Re = speed x slit width / nu stays under ~900 at our flows); a jet above the critical
                             # Reynolds number (Story's LeTalker 1200) is fully turbulent and radiates far more broadband
                             # sound: h and the breath after p t k (open glottis, Re ~2000-3000) were 20-50 dB under the
                             # men's. The turbulent excess: x (1 + GJT (1 - (Re_c / Re)^2)) above Re_c, none below.
-                            rc_ = fp[17] / max(RHO * vg * Amin / (MU * LG), 1e-9)
-                            sg *= 1.0 + fp[18] * max(0.0, 1.0 - rc_ * rc_)
+                            rc_ = fp[17] / max(RHO * vg * aq_ / (MU * LG), 1e-9)
+                            if fp[23] > 0.0:
+                                # d35 (V2_GJTF 1): LeTalker's growth (Story; the excess ~ Re^2 - Re_c^2, here / Re_c^2): it
+                                # starts gently above the threshold (a vowel's peak, Re ~1500: 0.56) and is large for an
+                                # open glottis (h, Re ~2500: 3.3); the old 1 - (Re_c/Re)^2 jumped to 0.36 / 0.77
+                                sg *= 1.0 + fp[18] * max(0.0, 1.0 / (rc_ * rc_) - 1.0)
+                            else:
+                                sg *= 1.0 + fp[18] * max(0.0, 1.0 - rc_ * rc_)
                     u[j] = (uo + DT / Lj * (p[a] - p[b] + sg)) / (1 + DT * (Rj + rk) / Lj)
             else:          # lungs
                 u[j] = (uo + DT / eL[j] * (pls[n] - p[b])) / (1 + DT * eR[j] / eL[j])
@@ -759,7 +775,10 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         s1 = k1 * e1 * (1 + ETA_K * e1 * e1); s2 = k2 * e2 * (1 + ETA_K * e2 * e2)
         f1 = F1 - r1 * (v1 - vb) - s1 - kc * (x1 - x2)
         f2 = F2 - r2 * (v2 - vb) - s2 - kc * (x2 - x1)
-        f1 += contact(x1, a0, k1, LG); f2 += contact(x2, a0, k2, LG)
+        if fp[25] > 0.0 and a0 <= 0.0:
+            f1 += contact(x1 + zo_, LG * fp[25], k1, LG); f2 += contact(x2 + zo_, LG * fp[25], k2, LG)
+        else:
+            f1 += contact(x1, a0, k1, LG); f2 += contact(x2, a0, k2, LG)
         if body:     # D11: Story & Titze 1995 body mass under the cover (Titze & Story 2002 values)
             mb = fsz * fp[2] * qm; kb_ = fsz * fp[5] * qk; rb = 2 * fp[11] * np.sqrt(mb * kb_)
             fbody = s1 + s2 + r1 * (v1 - vb) + r2 * (v2 - vb) - kb_ * xb - rb * vb
@@ -830,7 +849,7 @@ GJT = float(os.environ.get('V2_GJT', '0'))     # d34: the fully turbulent jet's 
 
 
 def fold_arr():
-    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0'))])
+    f = np.append((FOLD_BC if FOLD == 'bc' else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0'))])
     f[15] = 1.0 if GPRESS == 'titze' else 0.0
     return f
 

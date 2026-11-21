@@ -1,0 +1,45 @@
+{
+ "mean": 0.6212500000000001,
+ "lines": {
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Sweet scrunch swim in sweet climb.",
+   "acc": 0.667
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry Happy Little Amity Squaw's life has snow.",
+   "acc": 0.182
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "Oh my darling, Clementine!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "A bright summer fields a yellow pane.",
+   "acc": 0.5
+  },
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Raw, raw, rawly our boat, gently down the screen.",
+   "acc": 0.3
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "Give me the moon and the cold night",
+   "acc": 1.0
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We will roar the Red Lion River.",
+   "acc": 0.571
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "London Bridge is falling down my fairy-dee",
+   "acc": 0.75
+  }
+ }
+}
