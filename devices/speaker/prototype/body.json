@@ -409,10 +409,10 @@
   "why": "least-effort o vowels: their formants with the pharynx >= 0.30 cm^2 (d37_vopen.py; item 15). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
  },
  "SPEAKER_INHALE": {
-  "value": "1",
+  "value": "0",
   "kind": "modelled+fitted",
-  "since": "d37",
-  "why": "the body breathes in before a phrase: lungs below atmosphere, glottis 0.85 adducted, level fitted to NUS singers' breaths (-25/-28 dB re vowels; item 10). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+  "since": "d37 (off 2026-11-23)",
+  "why": "OFF by the user 2026-11-23 00:29: \"the breath we dont need, thats just a cheap trick which is just noise, dont even put in breath anywhere. its whats sung thats importnat.\" Was 1: the body breathes in before a phrase: lungs below atmosphere, glottis 0.85 adducted, level fitted to NUS singers' breaths (-25/-28 dB re vowels; item 10). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
  },
  "V2_GEO_ONSET": {
   "value": "0.07",
