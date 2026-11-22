@@ -1,3 +1,22 @@
+# UPDATE 2026-11-23 01:51 (d38 end, Opus 5.5) — read this first
+State: branch stage-b, all pushed. Defaults unchanged except SPEAKER_INHALE 0 (user: no breath anywhere). Gate passes.
+Done in d38:
+- Long research (user asked for LONG research, not look-ups): `research/runs/d38/research.md` (+ notes_sources.md,
+  notes_planner.md, measures *.txt, scripts prototype/d38_*.py). Also in the claude.ai project as
+  claude/speaker-research-planning-2026-11-23.md.
+- Built as switches, all OFF by default: SPEAKER_F0SHAPE=1 (note change centred 23 % into the new syllable's first voiced
+  onset consonant, library-fitted overshoot / preparation; score.note_f0, used by line_probe.render_ours and typed.py),
+  SPEAKER_VPSON=1 (velum closes into a glide / liquid right after a nasal: our w after n had been fully nasal),
+  SPEAKER_WHOLD=0.145 (sung w length). SPEAKER_WOPEN exists (lip scale), left at 1 (lips not the bottleneck).
+- Listening: renders/listen_d38/{words,mary}_{men,soprano}_A_B_C.mp3 (A defaults, B +F0SHAPE, C +VPSON +WHOLD).
+User verdict (01:51): "words sounds like wirth" (the w is there now, the vowel/ending still wrong). "C has organicity".
+"there are CLICKS now, I heard one on the h consonant." -> OPEN: find the click in C (suspects: F0SHAPE's fast pitch
+moves / preparation near a voiceless consonant or h; VPSON's velum timing). Do NOT make C default before the click is gone.
+Next candidates (proposal in research.md §7): fix the click; "words" vowel er / -ords; sonorant holds follow the note;
+vowel moves through the consonant; liquid shortening in clusters.
+User rules: no acting after a feedback message without an explicit go; "dont build anything" was the last instruction;
+research means long research; the user's ear is the judge; nothing added for effect (what is sung matters).
+
 # UPDATE 2026-11-23 (d38, Opus 5.5) — read this first
 - Breath before phrases is OFF (user: "dont even put in breath anywhere"; SPEAKER_INHALE 0).
 - d38 was research only (no engine change): `research/runs/d38/research.md`. Main lead: singers move to the new note at the
