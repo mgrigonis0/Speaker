@@ -386,6 +386,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None, tst=None, tlq0=0.0, tdlq=1.0):
     nc = len(cA); ne = len(E)
     tsm1 = 0.0; tsm2 = 0.0; tsM = 0.0; tsk1 = 0.0; tsk2 = 0.0; tsK = 0.0; tskc = 0.0
+    gph = 0.0; gpt = 0.0; gjit = 1.0; gcyc = 0.0; gon = 0.0
+    if fp[28] > 0.0: np.random.seed(7)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
     ngl = 0.0; ngw = 0.0
@@ -473,6 +475,81 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             A1 = tri_area(x1 + zo_, LG * fp[25], LG); A2 = tri_area(x2 + zo_, LG * fp[25], LG)
         else:
             A1 = tri_area(x1, a0, LG); A2 = tri_area(x2, a0, LG)
+        if fp[28] > 0.0:
+            # d36 (V2_GLOTTIS=geo): the geometric vocal fold model of VocalTractLab (Birkholz, Drechsel & Stone 2019,
+            # after Titze 1984): the folds' lower / upper edges move by a prescribed shape at the commanded F0; the flow,
+            # the tract and the subglottis stay physical (the areas drive the network: level-1 source-tract interaction
+            # kept), but F0 is not a mechanical eigenmode, so the tract cannot pull it (d36 parts 3-6).
+            #   L = L0 sqrt(f0 / f_nat) (clamped 0.6-1.6 L0), T = T0 L0 / L; x_max = c x_rel sqrt(Ptrans L0 / L),
+            #   1 mm at 800 Pa; phases a1 = 2 pi int f0, a2 = a1 - phi; skew s (piecewise linear warp, knots at
+            #   0.5 / 1.5 / 2.5 / 3.5 pi); double pulsing d on every second cycle; edges x_i(y) = x_rest_i (1 - y / L) +
+            #   x_max sin(pi y / L) sin(b_i); area 2 int max(x, 0) dy (+ chink 2 x_rest1 0.4 cm).
+            # x_rest_i = the published prephonatory gap + our abduction (a0 / L: consonants, breath). F0 gets Klatt &
+            # Klatt 1990 flutter (FL) and a per-cycle jitter (sd fp[41]).
+            f0g = Q * fp[29]
+            if fp[40] > 0.0:
+                tg_ = n / FS
+                f0g += (fp[40] / 50.0) * (f0g / 100.0) * (np.sin(2 * np.pi * 12.7 * tg_) + np.sin(2 * np.pi * 7.1 * tg_) + np.sin(2 * np.pi * 4.7 * tg_))
+            f0g *= gjit
+            gph += 2 * np.pi * f0g / FS
+            if gph >= 4 * np.pi:
+                gph -= 4 * np.pi
+            if gph - gcyc >= 2 * np.pi or gph < gcyc:            # a new cycle: draw its period's jitter
+                gcyc = gph - (gph % (2 * np.pi))
+                gjit = 1.0 + fp[41] * np.random.randn()
+            rat = f0g / fp[31]
+            if rat < 0.36: rat = 0.36
+            if rat > 2.56: rat = 2.56
+            Lg_ = fp[30] * np.sqrt(rat); Tg_ = fp[32] * fp[30] / Lg_
+            LG = Lg_; d1_ = 0.5 * Tg_; d2_ = 0.5 * Tg_
+            ptr = p[E[kglot, 1]] - p[E[kglot, 2]]
+            gpt += (ptr - gpt) * (2 * np.pi * 30.0 / FS)          # the amplitude follows the slow transglottal pressure
+            ab_ = max(a0, 0.0) / Lg_
+            # phonation threshold (Titze 1988: rises with the prephonatory gap): Pth = PTH0 + PTHX x half-gap; the
+            # amplitude grows as sqrt(P - Pth) and is 1 mm at 800 Pa when adducted. An abducted glottis (voiceless
+            # consonants, a breath) stops swinging. Values hand-picked (PTH0 2 cmH2O, 1.6 cmH2O per 0.1 mm).
+            pth = 980.0 * (fp[43] + fp[44] * ab_ * 10.0)
+            # onset needs more than keeping it going (hysteresis; Titze 1992's onset threshold pressure
+            # 0.14 + 0.06 (f0 / f_nat)^2 kPa, published, plus the same gap term): no vowel before a phrase's first consonant
+            pon = 10.0 * 980.0 * (0.14 + 0.06 * (f0g / fp[31]) ** 2) + 980.0 * fp[44] * ab_ * 10.0
+            if fp[45] > 0.0:
+                if gon == 0.0 and gpt > pon: gon = 1.0
+                if gon == 1.0 and gpt < pth: gon = 0.0
+            else:
+                gon = 1.0
+            xm = gon * 0.1 * fp[39] * np.sqrt(max(gpt - pth, 0.0) / max(8000.0 - 980.0 * fp[43], 1.0) * fp[30] / Lg_)
+            if fp[42] > 0.0 and f0g > fp[31]:
+                xm *= (fp[31] / f0g) ** fp[42]                     # d36: stiffer folds swing less (hand-picked AK)
+            Ag = 0.0; Ag2 = 0.0
+            for ie in range(2):
+                al = gph - (fp[35] if ie == 1 else 0.0)
+                while al < 0.0: al += 4 * np.pi
+                while al >= 4 * np.pi: al -= 4 * np.pi
+                sk = fp[36]
+                k1 = (0.5 + 0.5 * sk) * np.pi; k2 = (1.5 - 0.5 * sk) * np.pi; k3 = (2.5 + 0.5 * sk) * np.pi; k4 = (3.5 - 0.5 * sk) * np.pi
+                if al < k1: be = al / k1 * 0.5 * np.pi
+                elif al < k2: be = 0.5 * np.pi + (al - k1) / (k2 - k1) * np.pi
+                elif al < 2 * np.pi: be = 1.5 * np.pi + (al - k2) / (2 * np.pi - k2) * 0.5 * np.pi
+                elif al < k3: be = 2 * np.pi + (al - 2 * np.pi) / (k3 - 2 * np.pi) * 0.5 * np.pi
+                elif al < k4: be = 2.5 * np.pi + (al - k3) / (k4 - k3) * np.pi
+                else: be = 3.5 * np.pi + (al - k4) / (4 * np.pi - k4) * 0.5 * np.pi
+                if be > 1.5 * np.pi and be < 3.5 * np.pi:
+                    sb = (1 - 0.5 * fp[37]) * (np.sin(be) + 1) - 1
+                else:
+                    sb = np.sin(be)
+                xr = (fp[33] if ie == 0 else fp[34]) + ab_
+                acc = 0.0
+                for iy in range(16):
+                    yy = (iy + 0.5) / 16.0
+                    xv = xr * (1 - yy) + xm * np.sin(np.pi * yy) * sb
+                    if xv > 0: acc += xv
+                ar = 2 * acc * Lg_ / 16.0
+                if ie == 0: Ag = ar
+                else: Ag2 = ar
+            ch_ = 2 * fp[33] * 0.4 * fp[38]
+            A1 = Ag + ch_; A2 = Ag2 + ch_
+            if A1 <= 0.0: A1 = -1e-9
+            if A2 <= 0.0: A2 = -1e-9
         Amin = min(A1, A2)
         # d34 (V2_PGAP): a posterior (cartilaginous) gap beside the vibrating membranous folds (LeTalker; Soedersten &
         # Lindestad 1990): it carries air in parallel; the membranous folds keep colliding. Total open areas for the flow.
@@ -925,8 +1002,33 @@ def ts_args():
     tab, lq0, dlq, _ = ts_table(); return (tab, lq0, dlq)
 
 
+GLOTTIS = os.environ.get('V2_GLOTTIS', 'mass')
+
+
+def geo_params():
+    """d36: the geometric fold's settings (Birkholz et al. 2019, perceptually optimal male / female; published), scaled
+    to the voice's fold length: L0 (cm), f_nat (Hz, ~1 / L), T0 (cm), x_rest lower / upper (cm), phase lag (rad), skew,
+    double pulsing, chink on, x_rel, flutter FL (Klatt), per-cycle jitter sd. A voice between the two (fold length
+    between 1.2 and 1.6 cm) interpolates."""
+    L0 = fold_lg() * FOLD_L
+    w = float(np.clip((1.6 - L0) / 0.4, 0.0, 1.0))         # 0 = male, 1 = female
+    g = lambda m, f: (1 - w) * m + w * f
+    e = lambda k, v: float(os.environ.get(k, v))
+    # published male (Birkholz 2019: rest gaps 0.3 / 0.6 mm, chink, phase 70 deg, skew 0) matches the library men's sung
+    # /a/ (d36: H1-H2 +0.2 / -2.4, H1-A1 -3.9 / -4.5, A1-A3 21.6 / 21.5 dB at G3 / C4; reals ~+3, -4, 24-25). The
+    # published female (0.6 / 0.6 mm and its chink) is whisper-noisy in our tract (HNR ~1 dB): fitted to the library
+    # women instead — rest gaps 0.3 / 0.5 mm, 0.3 x the chink (HNR 21-28 dB, H1-H2 -2.5..-7.4). Double pulsing off (the
+    # sung pitch is misread an octave down), amplitude ~ f0^-0.5 above f_nat (AK, hand-picked: closure and flow stay
+    # in range up the scale). Settings fitted / hand-picked as labelled.
+    return [L0, e('V2_GEO_FNAT', g(120.0, 200.0) * (g(1.6, 1.2) / L0)), e('V2_GEO_T0', g(0.45, 0.40)),
+            e('V2_GEO_XR1', g(0.03, 0.03)), e('V2_GEO_XR2', g(0.06, 0.05)), np.radians(e('V2_GEO_PHI', g(70.0, 50.0))),
+            e('V2_GEO_SKEW', g(0.0, 0.2)), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, 0.3)), e('V2_GEO_XREL', 1.0),
+            e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0)]
+
+
 def fold_arr():
-    f = np.append((FOLD_BC if FOLD in ('bc', 'ts') else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0')), float(os.environ.get('V2_GWALL', '0')), float(os.environ.get('V2_GPQS', '0'))])
+    f = np.append((FOLD_BC if FOLD in ('bc', 'ts') else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0')), float(os.environ.get('V2_GWALL', '0')), float(os.environ.get('V2_GPQS', '0')),
+                  1.0 if GLOTTIS == 'geo' else 0.0, F0_Q1, *geo_params()])
     f[15] = 1.0 if GPRESS == 'titze' else 0.0
     if os.environ.get('V2_Z1O'): f[7] = float(os.environ['V2_Z1O'])          # d36 probe: open-phase damping ratios
     if os.environ.get('V2_Z2O'): f[9] = float(os.environ['V2_Z2O'])

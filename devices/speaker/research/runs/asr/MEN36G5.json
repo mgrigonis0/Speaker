@@ -1,0 +1,115 @@
+{
+ "mean": 0.6058636363636363,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Roll, roll, roll your boat, then feed down the stream.",
+   "acc": 0.5
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sells sweet crime to you",
+   "acc": 0.833
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "He gave me the moon and the cold night.",
+   "acc": 0.75
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Sweet scrunch swimming sweet climb",
+   "acc": 0.333
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Take my coat and walk the long road phone.",
+   "acc": 0.889
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We will roar the red wine river.",
+   "acc": 0.714
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quick brown fox dunks over the lady dog.",
+   "acc": 0.778
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "It twinkle, twinkle, it'll star how I wonder what you are.",
+   "acc": 0.8
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "Amazing grace how sweet the sound!",
+   "acc": 1.0
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "Hold me close and never let me go.",
+   "acc": 1.0
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "She sells seashells by the sea sharrr.",
+   "acc": 0.625
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I'll be more than your can say.",
+   "acc": 0.5
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "A bright summer feel the yellowed rain.",
+   "acc": 0.167
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry Abalittle and itsy squad white has snow!",
+   "acc": 0.182
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "London Bridge is falling down my fair lady",
+   "acc": 1.0
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "Oh, let's bumble have a fun!",
+   "acc": 0.0
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "Oh my, barreling, famine pine!",
+   "acc": 0.25
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "Swin your sweet cherry at the time and fart to carry me home.",
+   "acc": 0.2
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "Fung fu man, the rain, where the deer and the antelope stay",
+   "acc": 0.583
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "SINGLE BELLS, SINGLE BELLS, SINGLE ALL THE WAY!",
+   "acc": 0.625
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "Silent night, holy night, holy tunnel is bright.",
+   "acc": 0.6
+  }
+ }
+}

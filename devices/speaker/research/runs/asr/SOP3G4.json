@@ -1,0 +1,115 @@
+{
+ "mean": -2.122636363636363,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Roll, roll, roll, you're both deeply bound to scream!",
+   "acc": 0.0
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "It's a sweet one to you!",
+   "acc": 0.5
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "It gave me the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon and the moon",
+   "acc": -54.125
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "It's wick swan swim in quick line",
+   "acc": 0.167
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "It takes my car to drive along road phone",
+   "acc": 0.111
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We will roar and cry and remember",
+   "acc": 0.286
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "And the quick-run fox looks over the living dog.",
+   "acc": 0.556
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "A great, a great, a little scar, how I will do it you are!",
+   "acc": 0.1
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "And isn't this how sweet the sound?",
+   "acc": 0.5
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "Hold me close and never let me go",
+   "acc": 1.0
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "It's a sensation by the sea shore.",
+   "acc": 0.5
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I love you more than you can say",
+   "acc": 0.875
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "A bright summer filled the yellowed rain",
+   "acc": 0.167
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "And there is a belittle and with this love white as snow",
+   "acc": 0.273
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "And the bridge is falling down my fair little...",
+   "acc": 0.625
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "Oh, let's go and have a fun!",
+   "acc": -0.2
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "Oh my darling, damn and pine",
+   "acc": 0.25
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "It's swing on sweet cherry at the time and for good carry me home",
+   "acc": 0.2
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "A humble man buried where the bear and the antelope...",
+   "acc": 0.417
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "It's in the building building the whole highway",
+   "acc": 0.0
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "A silent night, a lonely night, a little lonely ride.",
+   "acc": 0.1
+  }
+ }
+}

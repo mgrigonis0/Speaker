@@ -150,3 +150,36 @@ and a smooth clarity meter. Changed defaults: none. New switches (off): `V2_FOLD
 4 / 5, `V2_Z1O` / `V2_Z2O` / `V2_FSZX` (probes), `SPEAKER_SON_OPEN`, `SPEAKER_SON_BAND` (untested: the user stopped
 the avoidance route), `SPEAKER_DYN`, `SPEAKER_DYN_L0`. Tools: `d36_f1cross.py`, `d36_glide.py`, `d36_nmass.py`,
 `d36_organic.py`, `d36_moves.py`, `d36_dyn.py`, `d36_wl.py`, `d36_r.py`, `asr_lp.py`.
+
+Part 9 — what existing synthesizers do, and the geometric glottis (2026-11-22 04:00-08:20; the user: "search the web for
+already existing vocal synthesizers ... and use the info to upgrade ours").
+- **VocalTractLab** (Birkholz; the most developed articulatory synthesizer; sings "Dona nobis pacem", Interspeech 2007)
+  does not let the folds oscillate on their own for singing: its folds are a *geometric* model after Titze 1984 — the
+  edges' motion is prescribed at the commanded F0; the glottal areas drive the aero-acoustic tube model, so the
+  source-tract interaction of the flow is kept but the tract cannot pull F0 (Birkholz, Drechsel & Stone 2019, with
+  perceptually optimal male / female settings). Pitch-dependent vowel targets (more open jaw, higher larynx when high).
+  Perry Cook's SPASM / SINGER: a waveguide tract with a wavetable glottal source (also prescribed). Consonants
+  (Birkholz 2013): context-dependent targets from /a i u/ references, "virtual" stop targets beyond contact for fast
+  releases, 7-25 ms time constants; 82 % consonant recognition.
+- `V2_GLOTTIS=geo` (new, off): Birkholz 2019's model in `v2.run` (L, T vs f0; edges x_rest (1 - y / L) + x_max
+  sin(pi y / L) sin(b); amplitude ~ sqrt(Ptrans); phase lag; skew; chink), plus what singing needed: amplitude ~ f0^-0.5
+  above f_nat (AK), a phonation threshold that rises with abduction (voiceless consonants stop the swing) and onset
+  hysteresis (Titze 1992's onset pressure 0.14 + 0.06 (f0 / f_nat)^2 kPa), Klatt flutter and per-cycle jitter. With it:
+  `SPEAKER_PITCHMAP=0` (F0 is exact), `SPEAKER_EAR_N=1` (the ear's onset alignment), `V2_CTV=0`, and the new
+  `SPEAKER_PREBREATH=0.05` (the glottis open before the phrase's first sound, closing 50 ms into it; without it the
+  lungs' rise voiced an "A" before "Happy birthday"). Preset: `V2_GLOTTIS=geo SPEAKER_PITCHMAP=0 SPEAKER_EAR_N=1
+  V2_CTV=0 SPEAKER_PREBREATH=0.05`.
+- Pitch: her "to you" through the y at G4-C6: 39-79 c (was 213-800 c), follow 0.0; Happy birthday soprano shifts 0 /
+  +5 / +10: every vowel within 50 c (was 0.83 / ... with -611 c bends), worst bend 44-53 c; high lines (+24 st, up to
+  A5-B5): > 100 c steps 5.1-5.3 -> 2.0 per s (incl. the melody's own), voiced 0.63 -> 0.76.
+- Source (sung /a/, men G3 / C4): published male settings H1-H2 +0.2 / -2.4, H1-A1 -3.9 / -4.5, A1-A3 21.6 / 21.5
+  dB (reals ~+3, -4, 24-25; the mass folds -10 / -10.8 H1-A1, 17.5 A1-A3). The published female is whisper-noisy
+  in our tract (HNR ~1 dB); hers fitted (rest gaps 0.3 / 0.5 mm, 0.3 chink).
+- Words (Whisper; men set 3 / soprano set 3 at +15; smooth meter nats/token vs the mass folds): first try -0.220 /
+  -0.226 (voiced through s / t / k, an "A" before phrases); threshold -0.259 / -0.201; lower threshold, no chink
+  -0.255 / -0.186; + PREBREATH **-0.093 / -0.055**; men with the full chink -0.082; final (half chink, flutter 12,
+  jitter 0.15 %) -0.100 (se 0.053) / -0.131 (0.060); word accuracy 0.725 -> 0.678, 0.532 -> 0.389 (the soprano's 22
+  lines swing +-0.15 on noise). PREBREATH alone on the mass folds: -0.062 (not for them).
+- **Reading:** the geometric glottis ends the pitch glitches at every range (the user's complaint 4 and the "to" bend),
+  with a small word cost (1-2 standard errors on the smooth meter). Listening pairs (old first, then geo):
+  `renders/listen_d36/geo_*_old_then_new.mp3`. Not a default yet: the user's ear decides.

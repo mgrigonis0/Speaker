@@ -395,6 +395,7 @@ RISE_RUN = 3
 _dy = os.environ.get('SPEAKER_DYN', '')
 DYN_A, DYN_TAU, DYN_B = (tuple(float(v) for v in _dy.split(',')) + (0.0, 0.0, 0.0))[:3] if _dy else (0.0, 0.06, 0.0)
 _DYN_ONS = []
+PREBREATH = float(os.environ.get('SPEAKER_PREBREATH', '0'))
 DYN_L0 = float(os.environ.get('SPEAKER_DYN_L0', '0'))   # d36: notes shorter than this (s) do not swell; full at +0.3 s
 
 
@@ -1210,6 +1211,14 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 # M14: the true opening grows from contact (0) at the same rate
                 aopen[i, closed] = np.maximum(aopen[i, closed], np.minimum(aopen[i1, closed], grow - 0.01))
     shapes = {v: frame_areas(T[v], n) for v in set(v for _, v in vt)}
+    if PREBREATH > 0:
+        # d36 (SPEAKER_PREBREATH): before the phrase's first sound the glottis is open (the breath's position: inhaled,
+        # not yet phonating) and closes over PREBREATH s into the first phone. The plan had it shut from t = 0 while the
+        # lungs pressurise, which the geometric glottis voices ("A happy birthday"); a singer adducts at the onset.
+        t0_ = min([a for k, p, a, b in ev] + [t for t, _ in vt]) if (ev or vt) else 0.0
+        tt_ = np.arange(len(addu)) / cps
+        w_ = np.clip((tt_ - (t0_ - PREBREATH)) / PREBREATH, 0.0, 1.0)
+        addu = np.minimum(addu, w_) if np.ndim(addu) else addu
     global _DYN_ONS
     st_ = np.cumsum([0.0] + [d for m, d, v in notes])[:-1]; vts = sorted(t for t, _ in vt)
     _DYN_ONS = [(next((t for t in vts if t >= a - 1e-6), a), (LY_.STRESS[i] if i < len(LY_.STRESS) else 1), notes[i][1]) for i, a in enumerate(st_)]
