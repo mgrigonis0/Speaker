@@ -377,5 +377,11 @@
   "kind": "modelled+fitted",
   "since": "d37",
   "why": "vibrato as a reflex resonance (Titze, Story, Smith & Long 2002): a noise-driven 2nd-order resonator at 5.45 Hz (Q 2.8) plus a 0.3 sine share, per-note lognormal depth and 0-0.2 s onset (score.vibrato2); its statistics fitted to the library singers' held vowels (d37_vib.py: 20-23 % of long notes with > 20 c, depth 31-34 c, rate 5.5-5.6 Hz, rate sd 0.8 Hz, depth cv 0.4). In the renders: share 0.23 (base 0.03), depth 29 c. Words neutral (men -0.008 se 0.020, soprano +0.006 se 0.018). Was: {}"
+ },
+ "SPEAKER_ROPEN": {
+  "value": "1",
+  "kind": "fitted",
+  "since": "d37",
+  "why": "r with the same library-fitted formants (409 / 1098 / 1497 Hz) at a channel >= 0.30 cm^2 (the D26 fit had reached them at 0.09): r level -5.9 -> -4.1 dB re its vowel (library men sung -0.8). Words: men +0.044 (se 0.020; 4 lines better, 0 worse), soprano +0.050 (0.032; 4 / 1), soprano accuracy 0.340 -> 0.420."
  }
 }

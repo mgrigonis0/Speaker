@@ -782,7 +782,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                         # (Stevens 1998 ch. 2.3, 8: p_s ~ rho v^3 / c x sqrt(A), at the jet's first obstacle, the epilarynx
                         # walls), with the fricatives' gain x gjet, and no Reynolds threshold; replaces the LeTalker flow source
                         uasp = 0.0
-                        vg = min((ugl if asplp else abs(uo)) / Amin, np.sqrt(2 * max(pls[n], 0.0) / RHO))
+                        vg = min((ugl if asplp else abs(uo)) / Amin, np.sqrt(2 * abs(pls[n]) / RHO))   # d37: |P|: an inhale's jet sounds too
                         if src != 0:     # the same source spectrum as the oral jet: white below fc = 0.15 v / d (C3)
                             fcg = 0.15 * vg / np.sqrt(4.0 * Amin / np.pi)
                             ag_ = np.exp(-2 * np.pi * min(max(fcg, 50.0), 10000.0) * DT)

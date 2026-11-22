@@ -60,6 +60,8 @@ def render_ours(text, notes):
     fv = SC.vibrato(f0, art['notes'], cps)      # d34: SPEAKER_VIB (off: f0 unchanged); the ear follows the sung target
     cmd = SC.pitch_command(fv, areas, art['lens'], cps)
     (y, ug, ag), _ = SC.ear(go, cmd, fv, tt < t, cps, 400.0)
+    if SC.INHALE > 0:
+        y = np.r_[SC.inhale(art), np.asarray(y, float)]
     return y, getattr(v2, 'SR', 44100), art     # synth returns the output rate (44.1 kHz), not FS
 
 

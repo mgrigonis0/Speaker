@@ -49,3 +49,26 @@ tuned on Whisper over d33-d35 and its parts compensate for one another.
    + 0.3 sine, per-note lognormal depth (median 18 c) and 0-0.2 s onset; the model's measured statistics: share 0.25,
    depth 29 c, rate 5.7, rate sd 0.62, cv 0.44. In the suites: share 0.03 -> 0.23, depth 29 c; words men -0.008 (0.020),
    soprano +0.006 (0.018). **Default** (both benchmarks agree).
+8. Loudness-brightness (`d37_tilt.py`): alpha (1-5 kHz re 0.05-1 kHz) vs level within singers 0.29 / 0.27 dB/dB (men /
+   women); ours (held ah, 3-16 cmH2O): geometric glottis 0.23, the old mass folds 0.54. Close: nothing to change.
+9. Loudness in the phrase, at the vowels (`d37_phr.py`; level re the phrase mean): library men / women stressed +0.3 /
+   +0.7 dB, function words -0.2 / -0.3, phrase start -> end -0.8 / -1.6, +0.36 / +0.71 dB per semitone, sd 2.0 / 3.2 dB;
+   ours (men / soprano suites) +0.6 / +1.2, +0.0 / +0.2, -0.0 / -0.8, +0.48 / +0.49, sd 2.5 / 3.2. **Close.** The
+   part-7 gap of d36 (level sd 8.6 vs 4.6 dB over voiced frames, notes' first 100 ms -8 vs -1 dB) is in the consonants
+   and transitions, not the vowels' dynamics: d36's swell (part 8) acted on the wrong place.
+10. Breath (`d37_breath.py`, NUS sung, pauses 0.25-1.5 s inside songs): an audible breath in 95 / 97 % of pauses, its
+   loudest 100 ms -25.1 / -27.9 dB re the vowels, centroid 2371 / 2094 Hz, pauses ~0.45 s. New `SPEAKER_INHALE=1`
+   (`score.inhale`): the body breathes in before the phrase — lungs below atmosphere (sin^2 over 0.4 s, 2.9 / 2.0 cmH2O
+   men / women, fitted to the level), glottis partly adducted (0.85: wide open gave centroid 0.9 kHz), velum shut, the
+   first vowel's shape; the glottal jet's noise cap uses |P| (v2). Ours: -29 / -30 / -31 dB, centroid 1.7-2.0 kHz.
+   Words: men -0.198 (0.019; 18 lines worse), soprano -0.117 (0.027). Off (Whisper hears the breath); listening pair.
+11. Larynx with pitch (`d37_larynx.py`): library men's F3 / F4 within singer x vowel -1.4 / -0.8 % per octave: these
+   singers keep the tract's length across the range. Nothing to model.
+12. r's channel: the in-use r (D26, library men's formants) reached them at 0.09 cm^2; refit with a 0.30 floor: the same
+   F1-F3 (409 / 1098 / 1497). `SPEAKER_ROPEN=1`: r level -5.9 -> -4.1 dB re vowel (men sung -0.8), F3 dip 1453 -> 1570.
+   Words: men +0.044 (se 0.020; 4 better / 0 worse), soprano +0.050 (0.032; 4 / 1), soprano accuracy 0.340 -> 0.420.
+   **Default** (both benchmarks agree). Gate plan hashes re-recorded (row / sells / moon carry r).
+13. Her vowels (`d37_vow.py`, library women sung <= 330 Hz vs ours at C4): mean F1 -0.86 st, F2 -0.74 st; front vowels' F2
+   low (iy -2.0, ih -2.9, ae -1.9 st), uw F2 -2.1, ah / uh F1 -3.1 / -2.8 st. The tract's horizontal ratio (V2_FEM_X 0.956
+   -> 0.92 / 0.88) hardly moves them: the gap is in the postures (the men's fits), a lead for her words.
+14. y's channel: the j fit 0.243 cm^2 -> refit 0.300 with the same formants (`SPEAKER_JOPEN=1`, g_cons.json j_open).

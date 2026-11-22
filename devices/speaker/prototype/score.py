@@ -293,9 +293,15 @@ def targets():
         if EYN:
             for v, r in json.load(open(os.path.join(REN, 'g_ey_d32.json'))).items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
+        if os.environ.get('SPEAKER_JOPEN', '0') == '1':      # d37: the same j formants with the palatal channel 0.243 -> 0.300 cm^2
+            _T['j'] = np.array(C['j_open']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
         if GLIDE_LIB:     # D26: w and r fitted to the library's men's formants (d26_fit)
             _T['w'] = np.array(C[{1: 'w_lib', 2: 'w_lib2', 3: 'w_lib3', 4: 'w_lib4', 5: 'w_prot5', 8: 'w_prot8', 11: 'w_prot11'}[GLIDE_LIB]]['x']); _T['r'] = np.array(C['r_lib']['x'])
+            if os.environ.get('SPEAKER_ROPEN', '0') == '1':
+                # d37: the same r formants (409 / 1098 / 1497 Hz) with the channel >= 0.30 cm^2 (the D26 fit reached them at
+                # 0.09, needlessly: the library men's sung r is -0.8 dB re its vowel, ours -9.5; d37_cons.py)
+                _T['r'] = np.array(C['r_lib_open']['x'])
             if os.environ.get('SPEAKER_W_KEY'):                 # d30: any fitted w by its g_cons.json key (experiments)
                 _T['w'] = np.array(C[os.environ['SPEAKER_W_KEY']]['x'])
         if USHAPE:                                          # d32: the MRI-shaped w (after GLIDE_LIB / W_KEY)
@@ -754,6 +760,34 @@ def son_banded(c, x0, fnote):
             r = _jaw(x0, a_)
     _SON_CACHE[key] = r
     return r
+
+
+# d37 (SPEAKER_INHALE = cmH2O, 0 = off): the breath before a phrase, made by the same body: the lungs below the air outside
+# (an inspiration), the glottis open (abducted), the velum shut, the mouth already in the first vowel's shape; the air
+# streaming in through the glottis is the noise (its jet's sound, |P| in the cap). Library singers (NUS, d37_breath.py):
+# an audible breath in 95-97 % of the pauses between phrases, its loudest 100 ms -25 / -28 dB re the vowels (men /
+# women), centroid 2.1-2.4 kHz, pauses ~0.45 s. The pressure is set so the level lands there (fitted); a sin^2 swell
+# over INHALE_D s, then the phrase's own lead.
+INHALE = float(os.environ.get('SPEAKER_INHALE', '0')); INHALE_D = float(os.environ.get('SPEAKER_INHALE_D', '0.4'))
+
+
+def inhale(art):
+    import v2
+    cps = v2.CPS; nf = int(INHALE_D * cps) + 2
+    A = np.asarray(art['aopen'], float); vt = art['vowel_targets']
+    k = min(int((vt[0][0] + 0.05) * cps), len(A) - 1) if vt else len(A) // 2
+    areas = np.repeat(A[k:k + 1], nf, 0); lens = np.full(nf, float(np.asarray(art['lens'])[k]))
+    N = int(nf / cps * v2.FS); t = np.arange(N) / v2.FS
+    # INHALE = 1: the pressure fitted per body so the breath lands at the singers' level (-26 / -28 dB re the vowels; men
+    # 2.9 cmH2O, women 2.0, between by fold length as the geometric glottis' settings); other values: cmH2O as given.
+    # A partly adducted glottis (0.85): a catch-breath's narrower, faster jet (wide open: centroid 0.9 kHz, the singers'
+    # 2.1-2.4; 0.85: 1.7-1.8 kHz)
+    w_ = float(np.clip((1.6 - v2.fold_lg() * v2.FOLD_L) / 0.4, 0.0, 1.0))
+    P_in = (2.9 * (1 - w_) + 2.0 * w_) if INHALE == 1.0 else INHALE
+    Pl = -P_in * 980.0 * np.sin(np.pi * np.clip(t / INHALE_D, 0, 1)) ** 2
+    ad = float(os.environ.get('SPEAKER_INHALE_ADD', '0.85'))        # adduction during the inhale (0 = wide open)
+    y, ug, ag = v2.synth(areas, lens, np.zeros(nf), np.full(nf, ad), np.full(nf, 150.0), Pl, teeth=art['teeth'])
+    return np.nan_to_num(np.asarray(y, float))
 
 
 def vowel_notes(vt, pitch, tend, cps):
