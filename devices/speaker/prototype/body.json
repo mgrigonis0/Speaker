@@ -371,5 +371,11 @@
   "kind": "modelled",
   "since": "d36",
   "why": "the glottis open before the phrase's first sound, closing over 50 ms into it (a singer adducts at the onset); without it the geometric glottis voiced an \"A\" before phrases. d36: the user by ear 2026-11-22 06:41 on the geo pairs (\"high sopranos are better - better clarity\")"
+ },
+ "SPEAKER_VIB": {
+  "value": "2",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "vibrato as a reflex resonance (Titze, Story, Smith & Long 2002): a noise-driven 2nd-order resonator at 5.45 Hz (Q 2.8) plus a 0.3 sine share, per-note lognormal depth and 0-0.2 s onset (score.vibrato2); its statistics fitted to the library singers' held vowels (d37_vib.py: 20-23 % of long notes with > 20 c, depth 31-34 c, rate 5.5-5.6 Hz, rate sd 0.8 Hz, depth cv 0.4). In the renders: share 0.23 (base 0.03), depth 29 c. Words neutral (men -0.008 se 0.020, soprano +0.006 se 0.018). Was: {}"
  }
 }

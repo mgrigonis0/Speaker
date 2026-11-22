@@ -5,6 +5,10 @@ and performance is unlike real singers, and does modelling it — our model upgr
 voice more human? Benchmarks: words (Whisper smooth meter `asr_lp.py`, per word `asr_words.py`; men set 3, soprano set
 3 at +15) and real-singer measures (library, sung).
 
+**Prediction.** Where ours differs from the library singers in a measured way (a sound's formants, its burst, the
+vibrato, the loudness shape) and the difference has a physical cause in our model, removing the cause brings the words
+and the voice closer to the singers.
+
 **Base.** `V2_GLOTTIS=geo` default (+ PITCHMAP 0, EAR_N 1, CTV 0, PREBREATH 0.05); gate made glottis-aware (the
 impulse response with the glottis shut; the vowel check expects the command); references re-recorded. Base suites
 MEN36G7 (0.678) / SOP3G7 (0.389).
@@ -35,3 +39,13 @@ MEN36G7 (0.678) / SOP3G7 (0.389).
    (0.016); "sweet wine" -> "weed-clamp" again. Not adopted alone.
 **Pattern:** three realism fixes (each closer to the singers) score neutral-to-slightly-worse on Whisper: the base was
 tuned on Whisper over d33-d35 and its parts compensate for one another.
+6. All three realism fixes together (L + REL / WALL 0.3 + DGUARD): men -0.103 (0.041), soprano +0.027 (0.052). Not adopted.
+   The user's ear and Whisper disagree at least once (d36: the user heard the geometric glottis' high soprano as clearer,
+   Whisper scored her lower): from here the singers' measures lead, Whisper guards against gross losses, and the realism
+   fixes go to the user's ear as pairs.
+7. Vibrato (`d37_vib.py`, library held sung vowels >= 0.7 s, men / women): 20 / 23 % of long notes with > 20 c, depth
+   34 / 31 c, rate 5.62 / 5.48 Hz, in-note rate sd 0.77 / 0.85 Hz, depth cv 0.39 / 0.45. Ours (D23's fixed sine, off): none.
+   New `SPEAKER_VIB=2` (`score.vibrato2`): a reflex resonance (Titze et al. 2002) — noise-driven resonator 5.45 Hz, Q 2.8
+   + 0.3 sine, per-note lognormal depth (median 18 c) and 0-0.2 s onset; the model's measured statistics: share 0.25,
+   depth 29 c, rate 5.7, rate sd 0.62, cv 0.44. In the suites: share 0.03 -> 0.23, depth 29 c; words men -0.008 (0.020),
+   soprano +0.006 (0.018). **Default** (both benchmarks agree).

@@ -214,12 +214,53 @@ W_LIP = float(os.environ.get('SPEAKER_WLIP', '0.07'))
 
 
 VIB = os.environ.get('SPEAKER_VIB', '0') == '1'
+VIB2 = os.environ.get('SPEAKER_VIB', '0') == '2'
 VIB_RATE, VIB_SD = float(os.environ.get('SPEAKER_VIB_RATE', '5.2')), float(os.environ.get('SPEAKER_VIB_SD', '0.20'))     # D23: the NUS men's vibrato on 780 long sung vowels (runs/d21 vibrato_men.json): 5.2 Hz, sd 0.20 st
+
+
+# d37 (SPEAKER_VIB=2): vibrato as a reflex resonance (Titze, Story, Smith & Long 2002: the laryngeal pitch reflex loop
+# is a lightly damped oscillator kept going by neural noise), not a sine. A 2nd-order resonator at VIB2_RATE Hz with
+# quality VIB2_Q, driven by white noise, plus a sustained share VIB2_SINE of a sine at the same rate: its rate wanders
+# and its depth breathes as real singers' do. Measured on the library's held sung vowels >= 0.7 s (d37_vib.py, men /
+# women): rate 5.62 / 5.48 Hz, in-note rate sd 0.77 / 0.85 Hz (a resonator's ~ rate / 2Q -> Q ~ 3.4), depth cv 0.39 /
+# 0.45, plateau depth 34 / 31 c where present (20 / 23 % of long notes > 20 c), half depth reached 0.03-0.04 s after
+# the vowel's start (IQR 0-0.35 s). Per note (>= VIB2_MIN s) the depth is drawn lognormal (median VIB2_EXT c, sd 0.6 in
+# ln) and the onset delay uniform 0-0.2 s, a 0.15 s fade-in; Q / depth / delay tuned so the model's measured statistics
+# match the library's (the measure, not the nominal values); seeded by the note's index (renders repeat).
+VIB2_RATE = float(os.environ.get('SPEAKER_VIB2_RATE', '5.45')); VIB2_Q = float(os.environ.get('SPEAKER_VIB2_Q', '2.8'))
+VIB2_SINE = float(os.environ.get('SPEAKER_VIB2_SINE', '0.3')); VIB2_EXT = float(os.environ.get('SPEAKER_VIB2_EXT', '18'))
+VIB2_MIN = float(os.environ.get('SPEAKER_VIB2_MIN', '0.45'))
+
+
+def vibrato2(f0, notes, cps):
+    tt = np.arange(len(f0)) / cps; c = np.zeros(len(f0)); t = 0.0
+    w = 2 * np.pi * VIB2_RATE; dt = 1.0 / cps
+    for i, (m, d) in enumerate(notes):
+        if d >= VIB2_MIN:
+            rng = np.random.default_rng(1000 + i)
+            s_ = np.where((tt >= t) & (tt < t + d))[0]; n = len(s_)
+            # resonator x'' + (w / Q) x' + w^2 x = noise, semi-implicit Euler at the frame rate (cps >= 100 >> 5.5 Hz)
+            x = 0.0; v = 0.0; out = np.zeros(n); nz = rng.standard_normal(n)
+            for k in range(n):
+                v += dt * (-(w / VIB2_Q) * v - w * w * x + nz[k] * w * w * 0.5)
+                x += dt * v; out[k] = x
+            u = tt[s_] - t
+            out = out / (np.std(out[n // 3:]) + 1e-9)                           # unit rms (sustained part)
+            sine = np.sqrt(2) * np.sin(2 * np.pi * VIB2_RATE * u + rng.uniform(0, 2 * np.pi))
+            sig = np.sqrt(1 - VIB2_SINE ** 2) * out + VIB2_SINE * sine          # rms 1
+            ext = VIB2_EXT * np.exp(0.6 * rng.standard_normal())               # half peak-to-peak, cents
+            dl = rng.uniform(0.0, 0.2)
+            g = np.clip((u - dl) / 0.15, 0, 1); g = 0.5 - 0.5 * np.cos(np.pi * g)
+            g *= np.clip((t + d - tt[s_]) / 0.08, 0, 1)                         # settle before the next note
+            c[s_] = g * ext / np.sqrt(2) * sig                                   # rms = ext / sqrt 2 (a sine's)
+        t += d
+    return f0 * 2 ** (c / 1200)
 
 
 def vibrato(f0, notes, cps, delay=0.15, ramp=0.25, min_note=0.4):
     """D23: the men's vibrato on the written pitch: a 5.2 Hz sine of sd 0.20 st (amplitude 0.28 st) on notes of at least
     0.4 s, fading in over 0.25 s after 0.15 s (onset not measured: flagged), continuous phase within a note"""
+    if VIB2: return vibrato2(f0, notes, cps)
     if not VIB: return f0
     tt = np.arange(len(f0)) / cps; st = np.zeros(len(f0)); t = 0.0
     for m, d in notes:
