@@ -118,7 +118,7 @@ Ordered by expected effect on what you hear, each step small, switchable, and ju
    constriction, not a new rule. Together with 1, this is the "words" fix.
 3. **Sonorant length follows the note.** Holds for w y l r m n as a function of note length, fitted from `cdur.txt`.
 4. **The vowel moves through the consonant.** The vowel hand-over starts with the onset consonant's gesture (in-phase), its
-   speed fitted so our renders match the singers' 61-89 % at the release (now 41-62 %).
+   speed fitted so our renders match the singers at the release (token-matched: his 67-71 %, ours 41-62 %).
 5. **Clusters timed as a whole.** The liquid after an obstruent shortened as the singers do (fl, pl, fr, br, sl), from
    `clusters.txt`.
 6. Optional, later: the voice's own reaction to a narrow constriction (pitch dips on nasals / l / w, a slightly more open
