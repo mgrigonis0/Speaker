@@ -15,6 +15,12 @@ show specific, measurable timing / overlap differences that single-sound fixes c
 - Overshoot ~35-45 c and preparation ~20 c around note changes (upper bounds, vibrato included); ours: none.
 - Literature: vowel movement happens during the consonant (Lofqvist & Gracco 1999; TADA in-phase onsets); ours: 120 ms
   hand-over centred on the vowel onset (hand-picked, flagged).
-Proposal (awaiting the user's go): (1) pitch change on the syllable's first voiced consonant with a fitted 2nd-order
-transition; (2) in-phase vowel movement through the onset consonant; (3) note-length-dependent sonorant holds;
-(4) C-centre cluster timing. Each a switch, default off, judged by ear.
+- Mean note-change shape (n 93): 10-90 % 45 ms, overshoot +22 % at +55 ms, preparation -9 %; up-steps scoop.
+- Vowel change done at the consonant's release: singers 61-89 %; ours (renders of the men's phrases, token-matched) 62 %
+  vs 71 % at stops, 41 % vs 67 % at nasals.
+- Sung "word(s)" (GTSinger n 52): w 145 ms, -2.5 dB re vowel, pitch half-way at its middle; ours 128 ms, -8.7 dB, old pitch.
+- Same-note sonorants dip in pitch (nasals -46 c, l -17 c); glides are mainly a source event (Hunt 2009).
+- Onset clusters: the liquid after an obstruent shrinks (fl's l 78 vs 114 ms alone).
+Proposal (awaiting the user's go): (1) pitch change on the syllable's first voiced consonant, fitted 2nd-order shape;
+(2) the w opened / lengthened as sung; (3) note-length-dependent sonorant holds; (4) in-phase vowel movement through the
+onset consonant; (5) liquid shortening in clusters. Each a switch, default off, judged by ear.

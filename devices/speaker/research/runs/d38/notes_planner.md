@@ -7,7 +7,9 @@
   articulator (lips 40/50 ms, tip 50/60, body 40/60 for 10-90 %, /0.507). Each chunk: x <- x + (target - x) * env, applied in a
   fixed order (closures last). Targets for most consonants computed from the current posture (GC.target(c, x)); r/j/w fixed
   postures (w with vowel-dependent tongue, WCOART 0.2).
-- Clusters on one articulator hand over sequentially; later gesture fades earlier gesture's pull.
+- Same-articulator cluster rules (R21 HOLDWIN, R26 CLUSTER) exist but are OFF by default; on by default: d33 STOPSON (a stop
+  keeps its hold before a sonorant), D26 R_AFTER_C 0.043, LIPAHEAD 2, WCOART 0.2, W_AREA 1; W_REL is 0 (the w releases at
+  the EMA lip time).
 - So: already an Ohman/overlay model with measured movement times. What it lacks (to check against literature):
   1. blending is in posture-parameter space, not in task space (constriction location/degree), except W_AREA (area interpolation).
   2. no per-gesture stiffness/dominance that differs by sound class (glides vs stops share EMA times per articulator).

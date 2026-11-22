@@ -129,3 +129,37 @@
   review (Nooteboom; Darwin & Bethell-Fox 1977): continuity of F0 and formant structure underlies perceptual integrity.
 - VOCALOID (manual via fan wiki/bilibili quote): vowel onset strictly on the note-on, consonants extend EARLIER; VEL shortens /
   lengthens consonants. Synthesizer V: onset/coda duration sliders. Sinsy: time-lag model with vowel as reference.
+
+## Batch 5: our measures, continued
+- d38_f0shape.py (NUS-48E sung, n 93 note changes across voiced consonants, mean shape aligned on the 50 % point; vibrato
+  averages out): 10-90 % in 45 ms; mean overshoot +22 % of the interval at +55 ms, back to target by ~110 ms; preparation
+  -9 % at -70 ms. Down-steps overshoot more (+35 %, n 70); up-steps (n 23) rise fast to ~80 % then creep up over ~200 ms
+  (a scoop), with a -21 % preparation dip. A 2nd-order step response with 22 % overshoot has damping ~0.43.
+- d38_vvshare.py (NUS-48E sung, F2): share of the V1->V2 F2 change done at the consonant's START / at V2 ONSET:
+  stops 0.15 / 0.70 (n 135, C 89 ms), fricatives 0.45 / 0.89 (n 95), nasals 0.17 / 0.61 (n 54). Most of the vowel change
+  happens during the consonant.
+- d38_vvours.py (same measure, our render of the man's phrase vs his own cut, token-matched; small first pass): stops at V2
+  onset his 0.66 vs OURS 0.27 (n 8), ours overshoots to 1.10 at +50 ms; nasals 0.73 vs 0.72 (n 9). Bigger pass running.
+- d38_words.py (GTSinger sung "word(s)", n 52): w label 145 ms (IQR 110-175); w level re its vowel (300-3000 Hz, middle
+  40 % of each) -2.5 dB (IQR -7.0..+2.8); with a note change into the word (n 38) the pitch at the w's middle is already
+  0.55 of the way to the new note (IQR 0.17..1.22).
+- d38_words_ours.py (our default render of "I love you more than words can say"): w hold 48 ms (+2 x 40 ms transitions),
+  w level re vowel -8.7 dB -> ~6 dB deeper than the singers' w (matches the d37 bench); pitch steps at the vowel.
+- d38_clusters.py (NUS-48E sung; C1 C2 V after a vowel or silence, includes cross-word pairs): true onset clusters are
+  shorter than the two singletons (sl 225/281 ms, fl 212/262, st 198/239, sk 221/299, fr 172/290, pl 135/243, bl 164/197,
+  sn 224/244) mostly because the liquid after an obstruent shrinks (fl's l 78 vs 114 alone; pl's l 54; fr's r 59 vs 142;
+  br's r 76); s in clusters 129-134 vs 167 alone. Exception: sw 282/290 (w keeps ~120 ms after s).
+- Hunt 2009 MIT thesis "Acoustic characterization of the glides /j/ and /w/ in American English" (dspace, via WebFetch):
+  glides are narrower than /i u/; in speech the RMS drops 14.6 dB on average vs the adjacent vowel (90 % >= 7 dB; /w/ more
+  than /j/); the glide's SOURCE changes: open quotient up (H1*-H2* > 0), HNR down, F0 dips in 50-90 % of tokens (more when
+  F1 is near F0). Perception (synthetic): the voicing-amplitude dip is the dominant glide cue, F1 dip much weaker.
+  -> a w is as much a source event (back-pressure on the folds) as a filter shape. Our geometric glottis loses amplitude with
+  back-pressure (physical) but its F0 is prescribed, so the w's F0 dip cannot happen.
+- d38_sondip.py (NUS-48E sung, sonorant between two vowels on the SAME note): F0 at the consonant's middle re the vowels:
+  nasals -46 c (IQR -73..-16, n 16), l -17 c (n 21), w -10 c (n 7, wide), y -6, r +12; 300-3000 Hz level re the next vowel:
+  l -1.1 dB, r -1.7, y -1.6, w +2.5 (n 7), nasals -4.7. Sung sonorants are nearly vowel-loud in the mid band and the voice
+  dips in pitch on nasals and l (source-tract interaction; our prescribed F0 cannot dip).
+- d38_vvours.py, full pass (14 men's songs, up to 10 phrases each, token-matched on his timing): share of the V1->V2 F2
+  change at C start / V2 onset: stops his 0.23 / 0.71 vs ours 0.07 / 0.62 (n 34 / 22); nasals his 0.23 / 0.67 vs ours
+  0.20 / 0.41 (n 32 / 25); fricatives unreliable in ours (noise in the F2 track: 1.56). -> the vowel lag is real but
+  moderate, clearest at nasals.

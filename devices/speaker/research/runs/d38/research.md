@@ -2,16 +2,18 @@
 
 The question: what makes the planning layer (how one sound turns into the next, and when) human, and what in our engine falls
 short of it? Long read of free copies (PubMed Central / Europe PMC, Haskins status reports, author PDFs, ISCA archive, arXiv,
-KTH QPSR), plus four measurements on our own singer library (NUS-48E sung labels, 12 754 consonants, ~300 note changes).
+KTH QPSR, MIT DSpace), plus eleven measurements on our own singer library (NUS-48E and GTSinger sung: 12 754 consonants,
+~300 note changes, 52 sung "word(s)") and on our own renders of 140 of the men's phrases.
 No engine change was made. Working notes with every source: `notes_sources.md`; our planner as it stands: `notes_planner.md`;
-measurement outputs: `cdur.txt`, `f0trans.txt`, `f0trans2.txt`, `f0trans3.txt` (scripts `prototype/d38_*.py`).
+measurement outputs: `*.txt` here (scripts `prototype/d38_*.py`).
 
 ## 0. A correction to what I told you
 
 I said our words are planned "as a string of target positions with smooth blends". Reading the code again, the planner is
 better than that: it is already an overlay model in the spirit of Ohman / Story / Birkholz. The vowel path is the base; each
 consonant is a gesture laid on top with its own rise and fall, its movement times come from measured articulator data (EMA,
-rtMRI), clusters on one articulator hand over, the w anticipates its vowel and rounds the lips early. So the gap is not
+rtMRI), a stop keeps its hold before a sonorant, the w anticipates its vowel and rounds the lips early. (The same-articulator
+cluster hand-over rules, R21 / R26, exist but are off by default.) So the gap is not
 "no overlap". It is more specific, and the research points at five places.
 
 ## 1. The pitch moves on the consonant, not at the vowel (strongest lead)
@@ -36,9 +38,12 @@ tail of "than", leaving "-ords" -> "earth". I have not proven this; it is the fi
 
 Saitou, Unoki & Akagi (2005) found overshoot after a note change to be the single most important pitch feature for a voice
 to sound like singing; they model it as a second-order system (5.5 Hz, damping 0.54), with a smaller "preparation" dip
-against the change before it. Our library shows overshoot ~35-45 cents and preparation ~20 cents (upper bounds: vibrato is
-mixed in). Notes also tend to end with a small downward transient (Dai & Dixon). Ours: step plus vibrato, no transition shape.
-This is organicity that belongs to what is sung, not added noise.
+against the change before it. Our library, averaging 93 note changes aligned on their midpoint (vibrato's phase is random,
+so it averages out; `f0shape.txt`): 10-90 % in 45 ms, overshoot +22 % of the interval 55 ms after the midpoint, back on the
+note by ~110 ms, preparation -9 % about 70 ms before. Steps down overshoot more (+35 %); steps up rise fast to ~80 % and then
+creep up over ~200 ms (a scoop). A second-order response with 22 % overshoot has damping ~0.43. Notes also tend to end with a
+small downward transient (Dai & Dixon). Ours: step plus vibrato, no transition shape. This is organicity that belongs to
+what is sung, not added noise.
 
 ## 3. Sonorant consonants grow with the note
 
@@ -53,9 +58,11 @@ Liberman 1979: boundary 32 -> 47 ms as the syllable grows from 80 to 296 ms), an
 
 The tongue's movement from one vowel to the next starts before a consonant's closure and mostly happens during it (Lofqvist &
 Gracco 1999); in Articulatory Phonology an onset consonant and its vowel start together (in-phase), and the vowel gesture is
-slower (TADA: consonants 8 Hz, vowels 4 Hz; sung vowels slower still, Blaylock rtMRI). Ours: the vowel hand-over is 120 ms
-centred on the vowel onset, a hand-picked value flagged as unmeasured, so half the vowel's movement happens after the
-consonant has released, inside what should already be the steady sung vowel.
+slower (TADA: consonants 8 Hz, vowels 4 Hz; sung vowels slower still, Blaylock rtMRI). Our singers (F2, `vvshare.txt`):
+15-45 % of the vowel-to-vowel change is done when the consonant starts and 61-89 % when it releases. Ours: the vowel
+hand-over is 120 ms centred on the vowel onset (hand-picked, flagged as unmeasured). Rendering the men's own phrases with
+their timing and comparing token for token (`vvours.txt`): at the release ours has done 62 % of the change across stops (his
+71 %) and 41 % across nasals (his 67 %). So the lag is real but moderate, clearest at nasals.
 
 ## 5. How gestures share the tongue and lips
 
@@ -69,6 +76,25 @@ consonant has released, inside what should already be the steady sung vowel.
   This bears on "its fleece", "was white", "as snow".
 - Syllable-final: the wider constriction comes first (velum lowers 100-350 ms before a coda nasal's closure; tongue body before
   tip in coda l; Browman & Goldstein 1992). We already model parts of this (velum timing, coda l).
+
+## 5b. The w itself, and what makes a glide a glide
+
+- Real singers' w in "word(s)" (GTSinger, n 52, `words.txt`): ~145 ms long, only -2.5 dB below its vowel (300-3000 Hz), and
+  with a note change into the word the pitch is already half-way to the new note at the w's middle. Ours in "than words":
+  128 ms (48 ms hold + transitions), -8.7 dB, pitch on the old note. Across the library, sung sonorants are nearly as loud as
+  vowels in the mid band (l -1.1 dB, r -1.7, nasals -4.7; `sondip.txt`).
+- In speech, glides are defined mostly by what the narrow constriction does to the voice: the amplitude dips, the folds stay
+  open longer, the voice gets slightly noisier, and F0 dips (Hunt 2009, MIT thesis). Listeners hear a glide mainly from the
+  amplitude dip, much less from F1. Our singers' pitch dips on sonorants sung on one note: nasals -46 cents, l -17 cents.
+  Our geometric glottis does lose amplitude to back-pressure, as a real one does, but its pitch is prescribed, so these dips
+  cannot happen.
+- So our w is too closed, too short and on the wrong pitch. The first two were known (d37); the third is new.
+
+## 5c. Clusters in our singers
+
+Onset clusters are shorter than their two consonants alone, mostly because a liquid after an obstruent shrinks: fl's l
+78 ms (114 alone), pl's l 54, fr's r 59 (142 alone); s in clusters 129-134 ms (167 alone). Exception: sw keeps its w
+(~120 ms) (`clusters.txt`). Ours handles stop + sonorant (d33) and r after a consonant (D26), not fricative + liquid.
 
 ## 6. Smaller things
 
@@ -86,17 +112,20 @@ Ordered by expected effect on what you hear, each step small, switchable, and ju
 "I love you more than words can say" and "its fleece was white as snow":
 
 1. **Pitch belongs to the syllable.** The note change starts at the onset of the syllable's first voiced consonant (or inside
-   an obstruent's closure), with a second-order transition whose speed, overshoot and preparation are fitted to our library
-   (vibrato removed first). Nothing else changes. If the w of "words" comes back, the cause is confirmed.
-2. **The vowel moves through the consonant.** The vowel hand-over starts with the onset consonant's gesture (in-phase), its
-   speed measured from our singers' formant tracks instead of the hand-picked 120 ms.
+   an obstruent's closure), shaped as a second-order response fitted to our library (10-90 % 45 ms, overshoot ~22 %,
+   preparation ~9 %; up-steps scoop). Nothing else changes. If the w of "words" comes back, the cause is confirmed.
+2. **The w as singers sing it.** Opened so it sits ~2-3 dB under its vowel instead of ~9, and ~145 ms long: the glide's
+   constriction, not a new rule. Together with 1, this is the "words" fix.
 3. **Sonorant length follows the note.** Holds for w y l r m n as a function of note length, fitted from `cdur.txt`.
-4. **Clusters timed as a whole.** C-centre timing for onset clusters and the overlap order by manner, durations from the
-   library.
-5. Optional, later: consonant pitch effects; the note-end transient; an inversion check with SPARC.
+4. **The vowel moves through the consonant.** The vowel hand-over starts with the onset consonant's gesture (in-phase), its
+   speed fitted so our renders match the singers' 61-89 % at the release (now 41-62 %).
+5. **Clusters timed as a whole.** The liquid after an obstruent shortened as the singers do (fl, pl, fr, br, sl), from
+   `clusters.txt`.
+6. Optional, later: the voice's own reaction to a narrow constriction (pitch dips on nasals / l / w, a slightly more open
+   glottis), which needs the prescribed pitch to listen to the tract; the note-end transient; an inversion check with SPARC.
 
-Steps 1-3 change the plan only (`score.py`, `line_probe.py`), not the physics. Each would be a switch in `body.json`,
-default off until you hear it.
+Steps 1, 3, 4, 5 change the plan only (`score.py`, `line_probe.py`), not the physics; step 2 changes one posture. Each would
+be a switch in `body.json`, default off until you hear it.
 
 ## Sources (free copies used)
 
@@ -107,4 +136,6 @@ Byrd 1996; Lofqvist & Gracco 1999; Blaylock ISSP 2020; Saitou, Unoki & Akagi 200
 Larrouy-Maestri & Pfordresher 2018; Zhang et al. 2021 (arXiv 2106.10045); Sinsy (arXiv 2108.02776); Duan et al. 2013
 (NUS-48E); NHSS (arXiv 2012.00337); Vurma et al. 2025 JASA; Collister & Huron 2008; Miller & Liberman 1979; Espy-Wilson 1992
 JASA; Xu & Xu 2021 (PMC8087449); Krug et al. 2021 JASA and SSW; Tanner et al. 2005; Stachurski, Summers & Roberts 2015;
-Stern & Shaw 2024 (arXiv 2410.08351); van Niekerk et al. 2022; Cho et al. 2024 SPARC; Cook 1990 thesis (OCR).
+Stern & Shaw 2024 (arXiv 2410.08351); van Niekerk et al. 2022; Cho et al. 2024 SPARC; Cook 1990 thesis (OCR); Hunt 2009 MIT
+thesis (glides); McCrea & Morris 2005, 2007 (sung VOT); Recasens DAC model; Tanner et al. 2005; Sundberg (NCVS 2004, J Voice
+2020) on velopharyngeal opening.

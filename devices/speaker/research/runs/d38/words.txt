@@ -1,0 +1,2 @@
+n 52 sung "word(s)" (GTSinger): w duration median 145 ms (IQR 110-175); w level re vowel (300-3000 Hz) median -2.5 dB (IQR -7.0..2.8)
+  with a note change >= 1 st into the word (n 38): pitch at the w's middle is 0.55 of the way to the vowel's note (IQR 0.17..1.22)
