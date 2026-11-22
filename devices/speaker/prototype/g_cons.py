@@ -91,6 +91,8 @@ def _at(s0):
 VELTIP = os.environ.get('SPEAKER_VELTIP', '0') == '1'
 VELTIP_K = float(os.environ.get('SPEAKER_VELTIP_K', '0.0'))
 LOCUS = os.environ.get('SPEAKER_LOCUS', '0') == '1'
+LLOCUS = float(os.environ.get('SPEAKER_LLOCUS', '0'))
+LCODA = os.environ.get('SPEAKER_LCODA', '0') == '1'
 LOCUS_GROUP = dict(th='dental', dh='dental', t='alveolar_stop', d='alveolar_stop', n='alveolar_nasal', s='alveolar_fric',
                    z='alveolar_fric')
 # D21: l is left out (its onset was already within 86 Hz of the men's; with the locus body the user heard it swallowed)
@@ -104,11 +106,46 @@ def _locus_body():
     return _DB['v']
 
 
+_LB = {}
+DORSAL_GUARD = os.environ.get('SPEAKER_DGUARD', '0') == '1'
+_GA = {}
+
+
+def _dorsal_min(x):
+    """narrowest area (cm^2) of the tract between 2 cm above the glottis and 2.5 cm behind the incisors (the dorsal region)"""
+    if 'A' not in _GA:
+        _GA['A'] = GTR.anatomy(GV.REF); _GA['R'] = json.load(open(os.path.join(HERE, '..', 'renders', 'g_vowels.json')))['R']
+    a, seg = GTR.area_function(_GA['A'], np.asarray(x[:7], float), _GA['R'], x[7], x[8])
+    s_ = np.r_[0, np.cumsum(seg)]; L = s_[-1]; c = 0.5 * (s_[:-1] + s_[1:])
+    b = np.asarray(a)[(c < L - 2.5) & (c > 2.0)]
+    return float(b.min()) if len(b) else 9.0
+
+
+
+
+def _lbodies():
+    if 'v' not in _LB:
+        try: _LB['v'] = json.load(open(OUT))
+        except Exception: _LB['v'] = {}
+    return _LB['v']
+
+
+def _target_nolocus(cons, x):
+    global LLOCUS
+    k = LLOCUS; LLOCUS = 0.0
+    try: return target(cons, x)
+    finally: LLOCUS = k
+
+
 def target(cons, x):
     """articulator vector (tongue 7, lip h, lip protrusion) for consonant `cons` laid on the context vector x"""
     x = np.array(x, float).copy()
     if cons == 'lx':     # D27: the dark (coda) l: the tongue body to the fitted velarized body, then the l's tip
-        x[0:3] = json.load(open(OUT))['l_dark']['body']; cons = 'l'
+        # d37 (SPEAKER_LCODA=1): the coda body fitted to the sung coda l (F2 1219, men; the spoken-fitted l_dark gave 835)
+        lc = _lbodies().get('l_coda') if LCODA else None
+        x[0:3] = lc['body'] if lc is not None else json.load(open(OUT))['l_dark']['body']; cons = 'l'
+        if lc is not None:
+            return _target_nolocus(cons, x)
     W = wall(); R = json.load(open(os.path.join(HERE, '..', 'renders', 'g_vowels.json')))['R']
     if cons in ('hh',):
         return x
@@ -117,10 +154,35 @@ def target(cons, x):
     place, g = PLACE[cons]
     if place == 'lips':
         x[7] = g; return x
+    if LLOCUS > 0 and cons == 'l':
+        # d37 (SPEAKER_LLOCUS = w): the lateral's own tongue body. To let air past the tongue's sides the l narrows and
+        # retracts the body (a dorsal gesture beside the tip's; Sproat & Fujimura 1993), so its F2 hardly follows the
+        # vowel: library men sung, l-onset F2 = 0.10 F2_vowel + 1249 Hz (n 400; d37_l.py), ours 0.93 F2_v + 17 (the
+        # body was the vowel's). The body moves to the fitted lateral body (D18) by w = 1 - the sung slope.
+        # body fitted to the sung l's formants with the posture prior and an open tract (d37_lfit.py: F 366 / 1357 / 2498
+        # vs the men's 394 / 1372 / 2580); the D18 lateral body shut the tract (the l fell 60-80 dB)
+        lb = _lbodies().get('l_body')
+        if lb is not None: x[0:3] = x[0:3] + LLOCUS * (np.array(lb['body']) - x[0:3])
     if LOCUS and cons in LOCUS_GROUP:
         # D18 (runs/d18): a coronal's tongue body moves toward its group's locus body by 1 - the men's locus slope
         D = _locus_body().get(LOCUS_GROUP[cons])
-        if D is not None: x[0:3] = x[0:3] + D['weight'] * (np.array(D['body']) - x[0:3])
+        if D is not None:
+            x0b = x[0:3].copy(); wgt = D['weight']
+            x[0:3] = x0b + wgt * (np.array(D['body']) - x0b)
+            if DORSAL_GUARD:
+                # d37 (SPEAKER_DGUARD): the locus body was fitted to the onset F2 only, and in close / rounded contexts it
+                # raised the dorsum into a second channel as narrow as the s's own (s before i 0.072 cm^2 behind, the
+                # vowel's 0.149; d37): after the s the open glottis' flow hissed there, a k ("fleece was" -> "squad",
+                # "swans" -> "scum", "wine" -> "climb"). A coronal moves the tip and blade; its body may front / back
+                # but not narrow the tract behind its place below the context vowel's: the weight shrinks until it holds.
+                lim = _dorsal_min(np.r_[x0b, x[3:]]) * 0.95
+                if _dorsal_min(x) < lim:
+                    lo_, hi_ = 0.0, wgt
+                    for _ in range(8):
+                        m_ = 0.5 * (lo_ + hi_); x[0:3] = x0b + m_ * (np.array(D['body']) - x0b)
+                        if _dorsal_min(x) < lim: hi_ = m_
+                        else: lo_ = m_
+                    x[0:3] = x0b + lo_ * (np.array(D['body']) - x0b)
     if place in ('dental', 'alveolar', 'postalveolar'):
         # dental: the front-most wall point (the incisor edge itself is where the lip tube starts: a constriction
         # there would fall between the two tubes)

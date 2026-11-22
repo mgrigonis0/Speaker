@@ -572,6 +572,15 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 if A[c] <= amin * (1.0 + jtol):
                     kmin = c; amin = A[c]
                     break
+        if fp[46] > 0.0 and rel_idx[n] >= 0:
+            # d37 (V2_RELJET): for REL_D after a stop's release the jet is the release's own gap, not the tract's narrowest
+            # cell: before a close vowel the vowel's constriction behind it is narrower (tea: the palate 0.056 cm^2 vs the
+            # opening ridge), and the noise was made there, far from the teeth (t before i -36 dB re the vowel in 2-8 kHz;
+            # the library men's sung t +0.6, d37_burst.py). The burst is the gap that opens (Stevens 1993).
+            ri_ = rel_idx[n]; kmin = rel_lo[ri_]; amin = A[kmin]
+            for c in range(max(rel_lo[ri_] - 1, jfrom), min(rel_hi[ri_] + 2, ncell)):
+                if A[c] < amin:
+                    amin = A[c]; kmin = c
         # ---- jet noise (stage 1, 2026-11-10: computed once per sample; R38's law unchanged) ----
         # dipole where the jet meets the teeth (leaves 0.4-2 cm behind them, ramped), quadrupole (free jet) otherwise.
         # The free-jet term acts on the first edge downstream of the constriction; when the constriction is the last
@@ -1023,7 +1032,8 @@ def geo_params():
     return [L0, e('V2_GEO_FNAT', g(120.0, 200.0) * (g(1.6, 1.2) / L0)), e('V2_GEO_T0', g(0.45, 0.40)),
             e('V2_GEO_XR1', g(0.03, 0.03)), e('V2_GEO_XR2', g(0.06, 0.05)), np.radians(e('V2_GEO_PHI', g(70.0, 50.0))),
             e('V2_GEO_SKEW', g(0.0, 0.2)), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, 0.3)), e('V2_GEO_XREL', 1.0),
-            e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0)]
+            e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0),
+            float(os.environ.get('V2_RELJET', '0'))]
 
 
 def _shut(f):
