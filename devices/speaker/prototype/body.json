@@ -395,5 +395,59 @@
   "kind": "fitted",
   "since": "d37",
   "why": "see SPEAKER_FEMV: K 1 overshot F1 by +1.14 st (the jaw opening counted twice); 0.5 minimises F1 + F2 error"
+ },
+ "SPEAKER_ERV": {
+  "value": "1",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "the r-coloured vowel held as a vowel, its posture fitted to the library men's sung er (436/1357/2008 Hz; runs/d37 item 17). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+ },
+ "SPEAKER_VOPEN": {
+  "value": "1",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "least-effort o vowels: their formants with the pharynx >= 0.30 cm^2 (d37_vopen.py; item 15). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+ },
+ "SPEAKER_INHALE": {
+  "value": "1",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "the body breathes in before a phrase: lungs below atmosphere, glottis 0.85 adducted, level fitted to NUS singers' breaths (-25/-28 dB re vowels; item 10). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+ },
+ "V2_GEO_ONSET": {
+  "value": "0.07",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "the geometric glottis' swing grows with tau 70 ms past threshold (a Hopf onset); notes' first 100 ms -7.0 dB re middle (NUS men -8.4, before -0.5; item 20). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+ },
+ "SPEAKER_LLOCUS": {
+  "value": "0.9",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "the l's own tongue body (d37_lfit.py, fitted to the sung l with an open tract); l-onset locus 0.10 F2v + 1216 (men sung 0.10 F2v + 1249; item 2). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+ },
+ "SPEAKER_LCODA": {
+  "value": "1",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "the coda l's body fitted to the sung coda l (F2 1219; item 2). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+ },
+ "SPEAKER_DGUARD": {
+  "value": "1",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "a coronal's locus body may not narrow the tract behind its place below the context vowel's (the hidden velar channel in s/t; item 5). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+ },
+ "V2_REL": {
+  "value": "1",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "D24's measured release opening rates (d / g bursts to the singers'; item 4). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+ },
+ "V2_WALL": {
+  "value": "0.3",
+  "kind": "modelled+fitted",
+  "since": "d37",
+  "why": "D24's palate-wall noise source at 0.3 (t / k bursts toward the singers'; item 4). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
  }
 }

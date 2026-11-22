@@ -109,3 +109,11 @@ growing onset), `V2_RELJET`, `V2_LABDENT`. Measured and close already: loudness-
 tract length vs pitch. New tools: asr_words, d37_l / lfit / cons / burst / vib / tilt / phr / breath / larynx / vow / ffit /
 vopen. Open: p's aspiration (+16 dB in 2-8 kHz), her front vowels' F2 (the anatomy cannot reach the women's /i/), the glides'
 level (w / y), "fleece".
+
+**After the run (2026-11-22 17:26 / 19:03, the user).** "Mary had a little lamb sounds exactly the same just more vibrato
+at the end. words still sounds like earth. AllRealism has organicity indeed, words are just a bit clearer. Overall, not a
+big improvement." Default by the user's go: ERV, VOPEN, INHALE, V2_GEO_ONSET 0.07, LLOCUS 0.9, LCODA, DGUARD, V2_REL,
+V2_WALL 0.3 (the defaults now render the ALLREALISM files sample for sample). Gate plan / sound re-recorded.
+Next (proposed): "words" -> "earth" = the w is missing (ours ~6 dB under the singers' w re the vowel, worse after n);
+"Mary": a reference recording of the user singing the two lines, compared sound by sound; short runs ending in a
+listening check, the ear as the gate.
