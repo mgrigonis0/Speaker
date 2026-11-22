@@ -55,6 +55,7 @@ def render_ours(text, notes):
     N = int(nf / cps * v2.FS)
     hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
     areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N)
+    v2.LAB_SPANS = [(a, b) for k_, ph, a, b, p in art['events'] if ph in ('f', 'v')]     # d37: V2_LABDENT
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f, Pl,
                             teeth=art['teeth'], holds=hv, releases=art.get('releases'))
     fv = SC.vibrato(f0, art['notes'], cps)      # d34: SPEAKER_VIB (off: f0 unchanged); the ear follows the sung target

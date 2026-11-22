@@ -298,6 +298,7 @@ def targets():
             # 0.30 cm^2 (they pinched it to 0.18-0.27 for no articulatory reason; d37_vopen.py). Applied after the d31 / d32
             # sets below via _VOPEN (see the end of targets()).
             pass
+        if 'er_d37' in C: _T['er'] = np.array(C['er_d37']['x'])   # d37: the r-coloured vowel (used with SPEAKER_ERV)
         if os.environ.get('SPEAKER_JOPEN', '0') == '1':      # d37: the same j formants with the palatal channel 0.243 -> 0.300 cm^2
             _T['j'] = np.array(C['j_open']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
@@ -460,6 +461,7 @@ RISE_RUN = 3
 _dy = os.environ.get('SPEAKER_DYN', '')
 DYN_A, DYN_TAU, DYN_B = (tuple(float(v) for v in _dy.split(',')) + (0.0, 0.0, 0.0))[:3] if _dy else (0.0, 0.06, 0.0)
 _DYN_ONS = []
+ERV = os.environ.get('SPEAKER_ERV', '0') == '1'
 PREBREATH = float(os.environ.get('SPEAKER_PREBREATH', '0'))
 DYN_L0 = float(os.environ.get('SPEAKER_DYN_L0', '0'))   # d36: notes shorter than this (s) do not swell; full at +0.3 s
 
@@ -874,6 +876,11 @@ def timeline(sylls, P0=5.7):
         vs = []
         for p in nucleus:
             if p in DIPH: vs += list(DIPH[p])
+            elif p == 'ER' and ERV:
+                # d37 (SPEAKER_ERV): the r-coloured vowel held as a vowel. Its own posture fitted to the library men's sung
+                # er (F1 439, F2 1371, F3 2013 Hz; d37: 436 / 1357 / 2008); before, 'ah' then the consonant r for the
+                # last 70 % (F2 ~1085, F3 ~1555: "words" sang "wuh-rrr-dz", 4 st darker than the singers)
+                vs.append('er')
             elif p == 'ER': vs.append('ah'); ev.append(('liquid', 'R', tc + 0.3 * (t_end - coda_d - tc), t_end - coda_d))
             else: vs.append(VOWEL[p])
         tc = max(tc, t)

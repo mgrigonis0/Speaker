@@ -81,3 +81,11 @@ tuned on Whisper over d33-d35 and its parts compensate for one another.
    hers could not reach their F2 here). Full weight overshoots F1 (+1.14 st: the jaw-tuning rule adds its opening on
    top); half (`SPEAKER_FEMV=1`, `FEMV_K=0.5`): mean |error| F1 1.23 -> 0.73 st, F2 1.40 -> 1.27 st. Words soprano +15
    +0.036 (0.060), +10 0.000 (0.050; accuracy 0.430 -> 0.473). **Default** (singers' measure better, words neutral).
+17. The r-coloured vowel: library sung er men / women F1 439 / 566, F2 1371 / 1586, F3 2013 / 2347 (IQR men 1800-2259).
+   Ours: 'ah' then the consonant r over the last 70 % (F2 ~1085, F3 ~1555: "words" sang "wuh-rrr-dz", 4 st darker). New
+   er posture fitted to the men's (436 / 1357 / 2008) held as a vowel: `SPEAKER_ERV=1` -> "words" / "bird" / "her" at
+   ~443 / 1330 / 2000. Words men -0.023 (0.017), soprano -0.034 (0.020); the word "words" -14.4 -> -14.9. Off; it is
+   the user's "words" complaint: a listening pair.
+18. p's aftermath (2-8 kHz, 20-60 ms after the release) +5..+6 dB re the vowel in every setting (reals -10). New
+   `V2_LABDENT=1` (the lip-edge jet gain JLAB only in the plan's f / v spans: a bilabial release is a free jet): no
+   change (+6.3): not the lip jet; the glottal aspiration through the open lips (GJT fitted in d34 to another measure). Open.

@@ -383,7 +383,7 @@ def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None, tst=None, tlq0=0.0, tdlq=1.0):
+        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None, tst=None, tlq0=0.0, tdlq=1.0, jlabs=None):
     nc = len(cA); ne = len(E)
     tsm1 = 0.0; tsm2 = 0.0; tsM = 0.0; tsk1 = 0.0; tsk2 = 0.0; tsK = 0.0; tskc = 0.0
     gph = 0.0; gpt = 0.0; gjit = 1.0; gcyc = 0.0; gon = 0.0
@@ -666,10 +666,11 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             # from 0 (the lip opening 1.5 x the narrowest cell or wider) to 1 (the lip opening is the narrowest), and the
             # free-jet source is split between the edge after the constriction and the lip edge by that share (a switch
             # between the two clicked). The lip-edge part is sql.
-            if jlab != 1.0:
+            jl_ = jlab if jlabs is None else jlabs[n]
+            if jl_ != 1.0:
                 rl = (1.5 * amin - A[ncell - 1]) / (0.45 * amin)
                 rl = 0.0 if rl < 0.0 else (1.0 if rl > 1.0 else rl)
-                sql = rl * (1.0 - w) * jaq * jlab * (v_ / C) ** 2 * base * (nz1 if labfc != 0 else nz2)
+                sql = rl * (1.0 - w) * jaq * jl_ * (v_ / C) ** 2 * base * (nz1 if labfc != 0 else nz2)
                 sq *= (1.0 - rl)
         uasp = 0.0
         # ---- edges ----
@@ -933,6 +934,22 @@ REL_D = 0.040          # s: after this the plan's own opening rules (continuity:
 REL_RATE = dict(p=42.0, b=42.0, t=25.0, d=25.0, k=float(os.environ.get('V2_REL_K', '15')), g=float(os.environ.get('V2_REL_K', '15')))
 
 
+# d37 (V2_LABDENT=1): the lip-edge jet's extra gain (JLAB, fitted to the men's f) belongs to the labiodentals: f / v put the
+# lower lip under the upper teeth, so the jet leaving the lips strikes them. A bilabial release (p b m) is a free jet; with
+# JLAB everywhere, the 20-60 ms after our p's release sat +5 dB re the vowel in 2-8 kHz (the library men -10; t / k under
+# theirs; d37_burst.py). The plan's f / v spans (+-20 ms) carry JLAB, elsewhere 1. LAB_SPANS is set by the caller.
+LABDENT = os.environ.get('V2_LABDENT', '0') == '1'
+LAB_SPANS = []
+
+
+def _jlabs(N):
+    if not LABDENT: return None
+    j = np.ones(N)
+    for a, b in LAB_SPANS:
+        j[max(0, int((a - 0.02) * FS)):min(N, int((b + 0.02) * FS))] = JLAB
+    return j
+
+
 def release_arrays(releases, Af, Am, spf, N, ncell):
     """releases: [(t_hold_end, phone)] -> per-sample release index and per-release cell range / rate / start / cap"""
     idx = -np.ones(N, np.int64)
@@ -1152,7 +1169,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af, Am, spf, N, ncell)
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args())
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N))
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
