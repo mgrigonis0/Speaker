@@ -1,0 +1,7 @@
+n = 95 sonorant V C V note changes >= 1.5 st
+  C duration           median  120.82  IQR   93.52 ..  165.61
+  10% from C start     median  -13.67  IQR  -89.12 ..   20.36
+  50% from C start     median   32.01  IQR    6.82 ..   87.28
+  90% from C start     median   57.31  IQR   29.44 ..  120.72
+  10-90% duration      median   65.00  IQR   45.00 ..  162.50
+  50% as share of C    median    0.23  IQR    0.05 ..    0.57

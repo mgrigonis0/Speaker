@@ -1,0 +1,19 @@
+/home/claude/speaker/devices/speaker/prototype/human_bench.py:128: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  sr, x = wavfile.read(path); x = x.astype(float)
+note changes >= 1.5 st with V C V: n = 294
+sonorant C
+   share of the change done at cs   : median  0.16  IQR -0.02.. 0.38  n 102
+   share of the change done at cm   : median  0.99  IQR  0.14.. 1.30  n 100
+   share of the change done at v0   : median  1.00  IQR  0.83.. 1.24  n 102
+   share of the change done at v50  : median  1.01  IQR  0.88.. 1.12  n 103
+   share of the change done at v100 : median  1.00  IQR  0.86.. 1.10  n 103
+   over  cents: median  45.0  IQR  20.2.. 96.4  n 103
+   prep  cents: median  19.1  IQR   0.0.. 39.3  n 104
+obstruent C
+   share of the change done at cs   : median  0.09  IQR -0.13.. 0.56  n 175
+   share of the change done at cm   : median  0.82  IQR -0.09.. 1.57  n 78
+   share of the change done at v0   : median  0.86  IQR  0.35.. 1.11  n 188
+   share of the change done at v50  : median  0.94  IQR  0.65.. 1.05  n 188
+   share of the change done at v100 : median  0.97  IQR  0.67.. 1.02  n 188
+   over  cents: median  35.5  IQR  15.9.. 63.3  n 188
+   prep  cents: median  22.4  IQR   5.6.. 47.0  n 188

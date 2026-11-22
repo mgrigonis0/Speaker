@@ -1,0 +1,23 @@
+l   n  19  50 % of the change at share  0.30 of the consonant (IQR  0.11.. 1.69)
+n   n  42  50 % of the change at share  0.33 of the consonant (IQR  0.16.. 0.81)
+r   n  16  50 % of the change at share  0.10 of the consonant (IQR -0.10.. 0.24)
+w   n  16  50 % of the change at share  0.21 of the consonant (IQR  0.06.. 0.41)
+y   n   5  50 % of the change at share  0.16 of the consonant (IQR -0.13.. 0.73)
+two-sonorant clusters n 17: 50 % point -79 ms from the C1|C2 boundary (IQR -207..110; <0 = inside C1)
+    ml     15 ms C1 74 C2 86
+    rl   -304 ms C1 184 C2 87
+    nl    110 ms C1 107 C2 59
+    nl    194 ms C1 146 C2 42
+    nl   -295 ms C1 145 C2 46
+    nl   -121 ms C1 188 C2 40
+    nl    -79 ms C1 202 C2 59
+    ngy    156 ms C1 47 C2 55
+    ngy    158 ms C1 37 C2 58
+    rl   -326 ms C1 190 C2 93
+    rl   -159 ms C1 151 C2 95
+    nl     78 ms C1 162 C2 25
+    nl    202 ms C1 117 C2 85
+    nl     53 ms C1 89 C2 42
+    nl   -216 ms C1 183 C2 36
+    nl   -145 ms C1 127 C2 36
+    nl   -207 ms C1 199 C2 72
