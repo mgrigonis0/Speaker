@@ -1,3 +1,19 @@
+# UPDATE 2026-11-22 (d36-d37, Opus 5.5) — read this first, then the rest below (older)
+
+- **Pitch is solved by design:** `V2_GLOTTIS=geo` (VocalTractLab's geometric vocal fold model after Titze; F0 is the
+  command, the flow and tract stay physical) is the default since the user's ear (06:41: "high sopranos are better -
+  better clarity"). The pitch map and the ear's corrections are off (EAR_N 1 keeps its onset alignment); SPEAKER_PREBREATH
+  0.05 opens the glottis before a phrase. §4-§5 below (the fold lock, the Titze-Story rebuild) are history: runs/d36.
+- **New defaults in d37:** reflex-resonance vibrato (SPEAKER_VIB=2), r with an open channel (ROPEN), her own vowel
+  postures (FEMV, K 0.5). Gate is glottis-aware; references re-recorded.
+- **Clarity meters:** Whisper word accuracy is noisy (±0.04 men / ±0.15 soprano per suite); use `asr_lp.py` (smooth,
+  nats/token, se over lines) and `asr_words.py` (per word). The user's ear and Whisper disagree at least once (d36), so
+  singers' measures lead and Whisper guards. The base is co-tuned on Whisper: single realism fixes score slightly worse.
+- **Waiting for the user's ear:** `renders/listen_d37/*.mp3` (switches listed in runs/d37/note.md, run summary).
+- **User's working rules (2026-11-22):** don't start acting after a feedback message without a go; for long runs, model
+  our model (no copying numbers as a model; keep our design's strengths, upgrade it); defaults may change on measurements
+  when both benchmarks agree, listed and reversible, the user's ear the final veto; progress messages every ~2 h.
+
 # NEXT_CHAT — start here (written 2026-11-21 21:10, end of the d34-d35 chat, Opus 5.5)
 
 Repo: GitHub `mgrigonis0/Speaker`, branch **`stage-b`**. Code: `devices/speaker/prototype`. Last commit of this chat

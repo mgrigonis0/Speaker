@@ -1,0 +1,35 @@
+{
+ "mean": 0.3388333333333333,
+ "lines": {
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry, happy, legal, and with this love, white and small.",
+   "acc": 0.091
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I love you more than we can say",
+   "acc": 0.875
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Birthday to you!",
+   "acc": 1.0
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "And live and rest with the sound",
+   "acc": 0.167
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "As I look like Pauline, I pull a pommel of pride.",
+   "acc": -0.1
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Swig Swon Swimming Quick Line",
+   "acc": 0.0
+  }
+ }
+}

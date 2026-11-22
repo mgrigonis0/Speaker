@@ -89,3 +89,23 @@ tuned on Whisper over d33-d35 and its parts compensate for one another.
 18. p's aftermath (2-8 kHz, 20-60 ms after the release) +5..+6 dB re the vowel in every setting (reals -10). New
    `V2_LABDENT=1` (the lip-edge jet gain JLAB only in the plan's f / v spans: a bilabial release is a free jet): no
    change (+6.3): not the lip jet; the glottal aspiration through the open lips (GJT fitted in d34 to another measure). Open.
+19. The release model alone (`V2_REL=1`: D24's measured rates; d / g bursts to the singers'): words men -0.022 (0.020),
+   soprano -0.017 (0.006). Off.
+20. Phonation onset (`V2_GEO_ONSET` = tau, new): the geometric glottis' swing rises with tau, falls in 5 ms (a Hopf
+   onset grows over cycles). Notes' first 100 ms re their middle: library men -8.4 dB; ours -0.5 (men) / -1.6 (soprano);
+   tau 25 / 50 / 70 ms: -2.9 / -5.5 / -7.0 (men), -3.5 (soprano, 70). Words (70 ms) men -0.071 (0.040), soprano +0.014
+   (0.044). Off; listening pair.
+21. Listening (`renders/listen_d37`, old first): vibrato_*, breath_*, realism_* (L + REL / WALL + DGUARD), er_*,
+   hervowels_*, r_*, onset_*, ALLREALISM_* (current defaults, then every realism switch on: ERV VOPEN INHALE
+   GEO_ONSET 0.07 LLOCUS 0.9 LCODA DGUARD REL WALL 0.3), RUN_* (this morning's base, then now).
+
+**Run summary (d37, 06:50-13:15).** Defaults changed (both benchmarks agreeing): `V2_GLOTTIS=geo` (+ PITCHMAP 0,
+EAR_N 1, CTV 0, PREBREATH 0.05; the user's ear, d36), `SPEAKER_VIB=2` (reflex-resonance vibrato), `SPEAKER_ROPEN=1` (r
+with an open channel: words better for both voices), `SPEAKER_FEMV=1` + `FEMV_K=0.5` (her own vowel postures). Switches
+built, off, closer to the singers but not better on Whisper (the user's ear decides): `SPEAKER_LLOCUS` / `LCODA` (the l's
+own body), `V2_REL` + `V2_WALL` (bursts), `SPEAKER_DGUARD` (no hidden velar channel in s / t), `SPEAKER_VOPEN`
+(least-effort o's), `SPEAKER_ERV` (the r-coloured vowel), `SPEAKER_INHALE` (a physical breath), `V2_GEO_ONSET` (a
+growing onset), `V2_RELJET`, `V2_LABDENT`. Measured and close already: loudness-brightness, phrase dynamics at the vowels,
+tract length vs pitch. New tools: asr_words, d37_l / lfit / cons / burst / vib / tilt / phr / breath / larynx / vow / ffit /
+vopen. Open: p's aspiration (+16 dB in 2-8 kHz), her front vowels' F2 (the anatomy cannot reach the women's /i/), the glides'
+level (w / y), "fleece".

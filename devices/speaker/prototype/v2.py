@@ -386,7 +386,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None, tst=None, tlq0=0.0, tdlq=1.0, jlabs=None):
     nc = len(cA); ne = len(E)
     tsm1 = 0.0; tsm2 = 0.0; tsM = 0.0; tsk1 = 0.0; tsk2 = 0.0; tsK = 0.0; tskc = 0.0
-    gph = 0.0; gpt = 0.0; gjit = 1.0; gcyc = 0.0; gon = 0.0
+    gph = 0.0; gpt = 0.0; gjit = 1.0; gcyc = 0.0; gon = 0.0; gam = 0.0
     if fp[28] > 0.0: np.random.seed(7)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
@@ -518,6 +518,13 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             else:
                 gon = 1.0
             xm = gon * 0.1 * fp[39] * np.sqrt(max(gpt - pth, 0.0) / max(8000.0 - 980.0 * fp[43], 1.0) * fp[30] / Lg_)
+            if fp[47] > 0.0:
+                # d37 (V2_GEO_ONSET = tau s): an oscillation past its threshold grows over cycles (a Hopf onset), it does not
+                # start at full swing; it dies fast. The swing's envelope rises with tau, falls with 5 ms. Real sung notes'
+                # first 100 ms sit 8 dB under their middle (NUS men -8.4; ours -0.5: d36_dyn.py)
+                if xm > gam: gam += (xm - gam) / (fp[47] * FS)
+                else: gam += (xm - gam) / (0.005 * FS)
+                xm = gam
             if fp[42] > 0.0 and f0g > fp[31]:
                 xm *= (fp[31] / f0g) ** fp[42]                     # d36: stiffer folds swing less (hand-picked AK)
             Ag = 0.0; Ag2 = 0.0
@@ -1050,7 +1057,7 @@ def geo_params():
             e('V2_GEO_XR1', g(0.03, 0.03)), e('V2_GEO_XR2', g(0.06, 0.05)), np.radians(e('V2_GEO_PHI', g(70.0, 50.0))),
             e('V2_GEO_SKEW', g(0.0, 0.2)), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, 0.3)), e('V2_GEO_XREL', 1.0),
             e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0),
-            float(os.environ.get('V2_RELJET', '0'))]
+            float(os.environ.get('V2_RELJET', '0')), float(os.environ.get('V2_GEO_ONSET', '0'))]
 
 
 def _shut(f):

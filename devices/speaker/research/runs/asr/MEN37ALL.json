@@ -1,0 +1,35 @@
+{
+ "mean": -4.411166666666667,
+ "lines": {
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry Cabo little and Mitzi's squad life has no...",
+   "acc": 0.091
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I love you more than Will can say.",
+   "acc": 0.875
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Birthday to you!",
+   "acc": 1.0
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "The amazing race has lead to the sound.",
+   "acc": 0.167
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "A silent night calling, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call, I call,",
+   "acc": -28.6
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Sweets run swimmingly blind",
+   "acc": 0.0
+  }
+ }
+}
