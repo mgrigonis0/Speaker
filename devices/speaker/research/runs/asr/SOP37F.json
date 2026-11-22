@@ -1,0 +1,115 @@
+{
+ "mean": -1.2599090909090909,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Roll roll roll your board and then play down the screen!",
+   "acc": 0.2
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sells weed-clin to you!",
+   "acc": 0.667
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "Give me the moon and the moonlight!",
+   "acc": 0.75
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "SWICK SWUN SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWIM SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim SWim",
+   "acc": -36.0
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Take my coat and walk the long road phone",
+   "acc": 0.889
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We will roar and fly and remember",
+   "acc": 0.286
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quick-run fox looks over the living dog!",
+   "acc": 0.667
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Gweetle Gweetle Gweetle Star how I will brew if you are!",
+   "acc": 0.4
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "And live in resource with the sound",
+   "acc": 0.167
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "Hold me close and never let me go",
+   "acc": 1.0
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "She's sensation by the sea shar",
+   "acc": 0.375
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I'll let me in more than you can see",
+   "acc": 0.25
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "Right, so you're filled with yellow green",
+   "acc": 0.0
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry, ever legal and with this love white as snow.",
+   "acc": 0.273
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "I've been rich in falling, and my fair lady...",
+   "acc": 0.375
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "Oh, black bun and pepper fun!",
+   "acc": -0.2
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "Oh my darling, damn I'm dying",
+   "acc": 0.25
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "Swing on sweet chariot, coming for the carrimee-oom!",
+   "acc": 0.5
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "Hums and mambrings were the beering mentality!",
+   "acc": 0.083
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "BING DAL BING DAL BING DAL ALL THE WAY",
+   "acc": 0.25
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "A silent night, a lonely night, a live, a lonely ride.",
+   "acc": 0.1
+  }
+ }
+}

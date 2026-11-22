@@ -293,6 +293,11 @@ def targets():
         if EYN:
             for v, r in json.load(open(os.path.join(REN, 'g_ey_d32.json'))).items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
+        if os.environ.get('SPEAKER_VOPEN', '0') == '1' and os.path.exists(os.path.join(REN, 'g_open_d37.json')):
+            # d37 (least effort): the o-family targets refitted to their own formants with the pharynx >= the epilarynx's
+            # 0.30 cm^2 (they pinched it to 0.18-0.27 for no articulatory reason; d37_vopen.py). Applied after the d31 / d32
+            # sets below via _VOPEN (see the end of targets()).
+            pass
         if os.environ.get('SPEAKER_JOPEN', '0') == '1':      # d37: the same j formants with the palatal channel 0.243 -> 0.300 cm^2
             _T['j'] = np.array(C['j_open']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
@@ -308,6 +313,19 @@ def targets():
             _T['w'] = np.array(json.load(open(os.path.join(REN, 'g_shape_d32.json')))[os.environ.get('SPEAKER_USHAPE_W', 'w_s30')]['x'])
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
+        if os.environ.get('SPEAKER_FEMV', '0') == '1' and os.path.exists(os.path.join(REN, 'g_vowels_fem_d37.json')):
+            # d37: the woman's own vowel postures (d37_ffit.py: fitted in her anatomy to the library women's sung F1 / F2;
+            # her front vowels' F2 had come out 2-3 st under theirs with the man's postures), along the voice axis: a
+            # voice at s takes the man's posture + s x (hers - his) (alto 0.6, soprano 1). ii keeps his (hers could not
+            # reach their F2 in this anatomy)
+            import v2 as _v2
+            s_ = float(np.clip(_v2.VOICE_T, 0.0, 1.0)) * float(os.environ.get('SPEAKER_FEMV_K', '1'))
+            if s_ > 0:
+                for k_, r_ in json.load(open(os.path.join(REN, 'g_vowels_fem_d37.json'))).items():
+                    if k_ in _T: _T[k_] = _T[k_] + s_ * (np.array(r_['x']) - _T[k_])
+        if os.environ.get('SPEAKER_VOPEN', '0') == '1' and os.path.exists(os.path.join(REN, 'g_open_d37.json')):
+            for k_, r_ in json.load(open(os.path.join(REN, 'g_open_d37.json'))).items():
+                if k_ in _T: _T[k_] = np.array(r_['x'])
     return _T
 
 

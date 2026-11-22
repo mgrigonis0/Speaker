@@ -72,3 +72,12 @@ tuned on Whisper over d33-d35 and its parts compensate for one another.
    low (iy -2.0, ih -2.9, ae -1.9 st), uw F2 -2.1, ah / uh F1 -3.1 / -2.8 st. The tract's horizontal ratio (V2_FEM_X 0.956
    -> 0.92 / 0.88) hardly moves them: the gap is in the postures (the men's fits), a lead for her words.
 14. y's channel: the j fit 0.243 cm^2 -> refit 0.300 with the same formants (`SPEAKER_JOPEN=1`, g_cons.json j_open).
+   No effect on the suites (MEN37J / SOP37J identical to the base: the plan's y does not use this target). Dropped.
+15. Least-effort o's (`d37_vopen.py`): the o-family targets pinched the pharynx to 0.18-0.27 cm^2 for no articulatory
+   reason; refitted to their formants with the floor up (all F1 kept; F2 ow0 942 -> 1082, others within 0.5 st):
+   `SPEAKER_VOPEN=1` words men -0.002 (0.010), soprano -0.023 (0.023) ("Silent night ... all is calm, all is bright" and
+   "Hold me close" now whole for the men). Switch, off (no measured gap to the singers behind it).
+16. Her own vowels (`d37_ffit.py`): each monophthong fitted in her anatomy to the library women's F1 / F2 (ii kept his:
+   hers could not reach their F2 here). Full weight overshoots F1 (+1.14 st: the jaw-tuning rule adds its opening on
+   top); half (`SPEAKER_FEMV=1`, `FEMV_K=0.5`): mean |error| F1 1.23 -> 0.73 st, F2 1.40 -> 1.27 st. Words soprano +15
+   +0.036 (0.060), +10 0.000 (0.050; accuracy 0.430 -> 0.473). **Default** (singers' measure better, words neutral).

@@ -1,0 +1,115 @@
+{
+ "mean": -0.8198636363636363,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Row, row, row, we are both lengthy, bound with scream.",
+   "acc": 0.3
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sells squidcline to you!",
+   "acc": 0.667
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "Give me the moon and the moonlight",
+   "acc": 0.75
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Sweet scum, swimming, quick climb",
+   "acc": 0.167
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Take my coat and rock the long road phone.",
+   "acc": 0.778
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We will roar the Red Line River.",
+   "acc": 0.571
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "The quick-run fox blanks all over the lady dog.",
+   "acc": 0.556
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Quinto, Quinto, it'll scar how I wonder what you are.",
+   "acc": 0.6
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "and maybe race as we do the song.",
+   "acc": -0.167
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "Hold me close and never let me go",
+   "acc": 1.0
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "She sells seashells by the sea shore.",
+   "acc": 0.75
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I love you more than herb can say",
+   "acc": 0.875
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "A bright summer filled the yellow rain",
+   "acc": 0.333
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry Ebbly-doo and let these long white pets know!",
+   "acc": 0.091
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "And then Bridget's falling down like fair lady",
+   "acc": 0.5
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "Hold me to God, you'll have a farm.",
+   "acc": -0.2
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "On my Berlin-tenen-tenen-tenen",
+   "acc": -0.25
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "His swing of sweet cherry at the moment for cookery meow",
+   "acc": 0.1
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "Humsome unburied, where the beer and the antelope",
+   "acc": 0.417
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING BING",
+   "acc": -26.875
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "I silent my poly, my poly, my poly right",
+   "acc": 0.0
+  }
+ }
+}
