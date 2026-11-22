@@ -64,6 +64,8 @@ def render(tag='typed'):
         f0 = np.zeros(nf); t = 0.0; tt = np.arange(nf) / cps
         for m, d in art['notes']:
             f0[tt >= t] = 440.0 * 2 ** ((m - 69) / 12); t += d
+        if SC.F0SHAPE:                                     # d38: the change placed / shaped as sung
+            f0 = SC.note_f0(art['notes'], art['events'], nf, cps, art.get('_sylls'))
         N = int(nf / cps * v2.FS)
         hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
         areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N)

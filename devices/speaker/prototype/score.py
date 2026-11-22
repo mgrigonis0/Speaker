@@ -154,6 +154,7 @@ VP_CENTRE = os.environ.get('SPEAKER_VPC', '0') == '1'
 # (min-jerk 0.07 / 0.507 s); opening's 90 % at the nasal closure, closing's 10 % at its release
 VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
 SEAL = os.environ.get('SPEAKER_SEAL', '0') == '1'       # D3 (runs/d3): the velopharyngeal seal during obstruents
+VPSON = os.environ.get('SPEAKER_VPSON', '0') == '1'     # d38: velum closes into a glide / liquid after a nasal
 SEAL_STOPS = ('p', 'b', 't', 'd', 'k', 'g')
 PORT_K = float(os.environ.get('SPEAKER_PORT_K', '1'))     # D6 probe: the nasal port's scale (1 = SV.CONS)
 VP_M_T = 0.07 / 0.507
@@ -211,6 +212,9 @@ _T = {}
 # R41 lines.
 GLIDE_LIB = int(os.environ.get('SPEAKER_GLIDE_LIB', '0'))   # 2: w with a labial-velar shape (d27_wfit)   # D26: w, r targets from the library (runs/d26)
 W_LIP = float(os.environ.get('SPEAKER_WLIP', '0.07'))
+W_OPEN = float(os.environ.get('SPEAKER_WOPEN', '1'))      # d38: w lip opening scale (1 = as fitted)
+# d38 (SPEAKER_WHOLD, s): the w's label length (hold + 2 GLIDE_TR); sung "word(s)" w 145 ms (GTSinger, IQR 110-175). 0 = HOLD['w']
+W_HOLD = float(os.environ.get('SPEAKER_WHOLD', '0'))
 
 
 VIB = os.environ.get('SPEAKER_VIB', '0') == '1'
@@ -230,6 +234,79 @@ VIB_RATE, VIB_SD = float(os.environ.get('SPEAKER_VIB_RATE', '5.2')), float(os.en
 VIB2_RATE = float(os.environ.get('SPEAKER_VIB2_RATE', '5.45')); VIB2_Q = float(os.environ.get('SPEAKER_VIB2_Q', '2.8'))
 VIB2_SINE = float(os.environ.get('SPEAKER_VIB2_SINE', '0.3')); VIB2_EXT = float(os.environ.get('SPEAKER_VIB2_EXT', '18'))
 VIB2_MIN = float(os.environ.get('SPEAKER_VIB2_MIN', '0.45'))
+
+
+# d38 (SPEAKER_F0SHAPE=1, runs/d38): the note change as singers sing it. Measured on the NUS-48E sung library (d38_f0trans*,
+# d38_f0shape): across a voiced consonant half the change is done 23 % into the syllable's first voiced consonant (median
+# 32 ms) and all of it by the consonant's middle; across voiceless consonants mostly by the vowel onset (0.86). The mean shape
+# (93 changes, aligned on their midpoint, vibrato averaged out): down-steps 10-90 % in ~40 ms with +35 % overshoot and a
+# -6 % preparation ~70 ms before; up-steps rise fast to ~80 % and creep the rest over ~200 ms, preparation -20 %. Modelled
+# as a 2nd-order response (overshoot -> damping; rise -> natural frequency) plus, for up-steps, a slow first-order part.
+# Before: a step at the vowel onset (the onset consonant sung on the previous note). 0 = the step.
+F0SHAPE = os.environ.get('SPEAKER_F0SHAPE', '0') == '1'
+_VOICED_C = set('w y j l r m n ng b d g v dh z zh jh'.split())
+
+
+def _so2(t, wn, z):
+    """unit step response of a 2nd-order system (underdamped), 0 for t < 0"""
+    t = np.maximum(t, 0.0); wd = wn * np.sqrt(1 - z * z)
+    r = 1 - np.exp(-z * wn * t) * (np.cos(wd * t) + z / np.sqrt(1 - z * z) * np.sin(wd * t))
+    return np.where(t > 0, r, 0.0)
+
+
+def _f0_resp(up):
+    """-> (r(t) as a function, its 50 % crossing time): the measured mean shapes"""
+    ts = np.arange(0, 0.6, 0.0005)
+    def rise(fn):                         # 10-90 % time of a response function
+        y = fn(ts); return ts[np.argmax(y >= 0.9)] - ts[np.argmax(y >= 0.1)]
+    if up:
+        z = 0.7; wn = 50.0
+        for _ in range(40):               # fast part: its own 10-90 % in 40 ms
+            wn *= rise(lambda t: _so2(t, wn, z)) / 0.040
+        fn = lambda t: 0.78 * _so2(t, wn, z) + 0.22 * np.where(t > 0, 1 - np.exp(-np.maximum(t, 0) / 0.10), 0.0)
+    else:
+        os_ = 0.35; z = -np.log(os_) / np.sqrt(np.pi ** 2 + np.log(os_) ** 2); wn = 50.0
+        for _ in range(40):
+            wn *= rise(lambda t: _so2(t, wn, z)) / 0.040
+        fn = lambda t: _so2(t, wn, z)
+    c50 = ts[np.argmax(fn(ts) >= 0.5)]
+    return fn, c50
+
+
+def note_f0(notes, events, nf, cps, sylls=None):
+    """d38: the score's pitch (Hz per control frame) with each note change placed and shaped as the library singers do.
+    notes [(midi, dur)] back to back from t = 0 (vowel onsets = note starts); events [(kind, ph, a, b, P)]; sylls: the
+    build's syllables (their onsets say which consonants before a note change belong to the new syllable; None = all
+    touching ones)"""
+    tt = np.arange(nf) / cps
+    st = np.r_[0.0, np.cumsum([d for _, d in notes])][:-1]
+    mid = np.array([float(m) for m, _ in notes])
+    y = np.full(nf, mid[0])        # the first note; each change is added as its own shaped response
+    ev = sorted([(a, b, ph) for _, ph, a, b, _p in events if b > a], key=lambda e: e[0])
+    R = {True: _f0_resp(True), False: _f0_resp(False)}
+    for k in range(1, len(notes)):
+        d = mid[k] - mid[k - 1]
+        if d == 0: continue
+        T = st[k]
+        chain = [e for e in ev if abs(e[1] - T) < 0.006]                 # the onset consonants ending on the note change
+        n_on = None
+        if sylls is not None and k < len(sylls):
+            n_on = len([q for p_ in sylls[k][2] for q in AR.AFFRIC.get(p_, [p_])])
+        while chain and (n_on is None or len(chain) < n_on):
+            prev = [e for e in ev if abs(e[1] - chain[0][0]) < 0.006 and e not in chain]
+            if not prev: break
+            chain.insert(0, prev[0])
+        if n_on == 0: chain = []
+        vo = [e for e in chain if e[2] in _VOICED_C]
+        if vo: t50 = vo[0][0] + 0.23 * (vo[0][1] - vo[0][0])
+        elif chain: t50 = T - 0.02
+        else: t50 = T
+        t50 = max(t50, st[k - 1] + 0.05)
+        fn, c50 = R[d > 0]
+        t0 = t50 - c50
+        prep = (0.20 if d > 0 else 0.06) * np.exp(-((tt - (t50 - 0.07)) / 0.035) ** 2)
+        y = y + d * (fn(tt - t0) - prep)
+    return 440.0 * 2 ** ((y - 69) / 12)
 
 
 def vibrato2(f0, notes, cps):
@@ -312,6 +389,10 @@ def targets():
                 _T['w'] = np.array(C[os.environ['SPEAKER_W_KEY']]['x'])
         if USHAPE:                                          # d32: the MRI-shaped w (after GLIDE_LIB / W_KEY)
             _T['w'] = np.array(json.load(open(os.path.join(REN, 'g_shape_d32.json')))[os.environ.get('SPEAKER_USHAPE_W', 'w_s30')]['x'])
+        if W_OPEN != 1.0:
+            # d38 (SPEAKER_WOPEN): the w's lip opening (height) x W_OPEN. Real singers' w in "word(s)" (GTSinger n 52) sits
+            # -2.5 dB under its vowel (300-3000 Hz), ours -8.7 dB: our w is narrower than sung ones. Calibrated on that level.
+            _T['w'] = _T['w'].copy(); _T['w'][7] = _T['w'][7] * W_OPEN
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
         if os.environ.get('SPEAKER_FEMV', '0') == '1' and os.path.exists(os.path.join(REN, 'g_vowels_fem_d37.json')):
@@ -340,7 +421,7 @@ def kind(ph, coda=False):
     if ph == 'HH': return 'h', HOLD['h']
     if ph == 'R': return 'liquid', HOLD['r']
     if ph == 'L': return 'liquid', HOLD['l']
-    if ph == 'W': return 'glide', HOLD['w'] - 2 * GLIDE_TR
+    if ph == 'W': return 'glide', (W_HOLD if W_HOLD > 0 else HOLD['w']) - 2 * GLIDE_TR
     if ph == 'Y': return 'glide', HOLD['y'] - 2 * GLIDE_TR
     raise KeyError(ph)
 
@@ -1109,6 +1190,14 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     # nasal's closure: shut before it, the closed tract builds pressure and the release becomes an
                     # inserted stop (n s -> n t s; first try, runs/d3: the bench's n s / n d / n b got 2-5 dB worse)
                     pf = 1 - _mj(tt, a_ - 0.5 * VP_TRANS, a_ + 0.5 * VP_TRANS)
+                elif VPSON and t_off < final:
+                    # d38 (SPEAKER_VPSON): a nasal released straight into a glide / liquid ("than words", "in love"): the
+                    # port stayed fully open VP_LEAD past the release and closed only at the vowel, so the whole w / l was
+                    # nasal (our w after n sat at the n's level, -9..-11 dB re its vowel; singers' w -2.5 dB). The velum's
+                    # raising is centred on the sonorant's onset, as for an obstruent (same rule, no new number).
+                    son_nx = [a_ for k_, p_, a_, b_ in ev if k_ in ('glide', 'liquid') and abs(a_ - t_off) < 0.006]
+                    if son_nx:
+                        a_ = son_nx[0]; pf = 1 - _mj(tt, a_ - 0.5 * VP_TRANS, a_ + 0.5 * VP_TRANS)
             vp = np.maximum(vp, anp * np.minimum(pr, pf)); nas.append((t_on, t_off, anp * np.minimum(pr, pf)))
         if k == 'stop':
             stops.append((ph, t_on, t_off, env.copy(), rise))
