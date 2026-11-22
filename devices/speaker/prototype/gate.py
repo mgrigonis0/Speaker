@@ -113,7 +113,8 @@ def checks(record=False):
     finally:
         v2.F0_Q1 = q1
     fv = v2.f0_of(y[int(0.3 * 44100):int(0.55 * 44100)], 44100); ac = float(ug[N // 2:].max() - ug[N // 2:].min())
-    add('vowel', abs(fv - F0_Q1) <= 2.0 and ac > 100, 'pitch at Q = 1 %.1f Hz (calibrated %.1f, limit 2 Hz), glottal flow swing %.0f cm3/s' % (fv, F0_Q1, ac))
+    f0x = 130.0 if v2.GLOTTIS == 'geo' else F0_Q1         # d36: the geometric glottis sings the command itself
+    add('vowel', abs(fv - f0x) <= 2.0 and ac > 100, 'pitch at Q = 1 %.1f Hz (expected %.1f, limit 2 Hz), glottal flow swing %.0f cm3/s' % (fv, f0x, ac))
 
     hs = {l: plan_hash(l) for l in ('row', 'sells', 'moon')}
     if record or 'plan' not in ref:

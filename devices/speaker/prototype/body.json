@@ -19,10 +19,10 @@
   "why": "aspiration level x9 re Story's LeTalker source as implemented: chosen on the fit songs (stop edges 41.6 -> 37.7), read on the test songs (28.8 vs 34.0; p t k holds within 6 dB of the men), preferred by ear 5 of 6 pairs, 0 against (session 2). OPEN: why the published level is ~19 dB short is not known; a constant that hides a scaling error may not carry to a woman's body"
  },
  "SPEAKER_PITCHMAP": {
-  "value": "1",
+  "value": "0",
   "kind": "plan",
   "since": "b2 (plan revision 5; 3b closed, revision 8)",
-  "why": "the pitch command through the body's own map F0(Q, pressure, F1) (pitch_map2.py, measured on held vowels 4.5-15 cmH2O, nothing fitted; renders/pitch_map_<body>.json), inverted per frame; men failing vowels 26.9 -> 8.7 % with one ear pass (runs/b2). Bounded at the map's top tension (SPEAKER_CMDTOP, code default 1, revision 7)"
+  "why": "d36: off with the geometric glottis (F0 is the command). Was: the pitch command through the body's own map F0(Q, pressure, F1) (pitch_map2.py, measured on held vowels 4.5-15 cmH2O, nothing fitted; renders/pitch_map_<body>.json), inverted per frame; men failing vowels 26.9 -> 8.7 % with one ear pass (runs/b2). Bounded at the map's top tension (SPEAKER_CMDTOP, code default 1, revision 7)"
  },
  "SPEAKER_BREATH_P": {
   "value": "5.7",
@@ -31,10 +31,10 @@
   "why": "the singer's breath per note: 5.7 x 2^(max(0, octaves above the reference note)), cap 15 cmH2O (score.breath_frames). 5.7 the speech level every caller had; s 1.0 published (Sundberg, Titze & Scherer 1993); floor and cap hand-picked, the floor checked on the men (runs/s6); the reference note is the body's own folds' at Q 1.13 (195 Hz man, 203 woman as built; revision 7, runs/s7). Removes the gap's tilt with the note at 2-8 kHz (runs/s6). DEBT: the woman sings as a man at the top of his range until step 8 scales her folds"
  },
  "SPEAKER_EAR_N": {
-  "value": "2",
+  "value": "1",
   "kind": "plan",
   "since": "b2_ear2 (plan revision 5; 3b closed, revision 8)",
-  "why": "the singer's ear, two passes (score.ear; control, kind b, clip and smoothing the bench's since R41): men failing vowels 3.0 %, p90 16 with the map and the breath (runs/b2_ear2), against 8.7 % with one pass; the same ear for the bench and typed text"
+  "why": "d36: one pass with the geometric glottis (its onset alignment; F0 is exact). Was: the singer's ear, two passes (score.ear; control, kind b, clip and smoothing the bench's since R41): men failing vowels 3.0 %, p90 16 with the map and the breath (runs/b2_ear2), against 8.7 % with one pass; the same ear for the bench and typed text"
  },
  "SPEAKER_OPEN_K": {
   "value": "1.35",
@@ -343,10 +343,10 @@
   "why": "the woman's tract, vertical ratio (was Vorperian 2011's 0.767): fitted with V2_FEM_X / _Y together to the library singers' sung women / men formant ratios (d35_fratio.py, 9 vowels x 40 tokens each, notes < 300 Hz): F1 / F2 / F3 1.111 / 1.139 / 1.149; ours were 1.061 / 1.227 / 1.160 (F1 too low, F2 too high: 'a womanly man'), now 1.104 / 1.126 / 1.156. Suites: soprano 0.431 -> 0.515, alto 0.557 -> 0.635, pitch unchanged."
  },
  "V2_CTV": {
-  "value": "1.0",
+  "value": "0",
   "kind": "fitted",
   "since": "d35",
-  "why": "the cricothyroid stiffens the folds as they part for a voiceless consonant (Loefqvist, Baer, McGarr & Story 1989): tension x (1 + 1.0 x the abduction's share). Fitted (0.3 / 0.6 / 1.0 / 2.0) to the men's pitch change over the last 40 ms before a consonant (library, same method: hh -81, f -46, th -47, s +2 cents): ours hh -418 -> -157, f -343 -> -100, th -276 -> -65, s -293 -> -192 (2.0 overshoots: f +86). The pitch dives the user heard as wobble at consonants. 22 lines 0.696 -> 0.698 ('Twinkle twinkle', the pangram, 'Clementine', 'Amazing' heard)."
+  "why": "d36: off with the geometric glottis (acts on the mass folds only). Was: the cricothyroid stiffens the folds as they part for a voiceless consonant (Loefqvist, Baer, McGarr & Story 1989): tension x (1 + 1.0 x the abduction's share). Fitted (0.3 / 0.6 / 1.0 / 2.0) to the men's pitch change over the last 40 ms before a consonant (library, same method: hh -81, f -46, th -47, s +2 cents): ours hh -418 -> -157, f -343 -> -100, th -276 -> -65, s -293 -> -192 (2.0 overshoots: f +86). The pitch dives the user heard as wobble at consonants. 22 lines 0.696 -> 0.698 ('Twinkle twinkle', the pangram, 'Clementine', 'Amazing' heard)."
  },
  "SPEAKER_EYN": {
   "value": "1",
@@ -359,5 +359,17 @@
   "kind": "fitted",
   "since": "d35",
   "why": "the glottal jet's sound is a wall source (the jet along the epilarynx / ventricular walls), not an obstacle: a second pole at 8 x the source corner (Stevens 1998: wall sources fall ~6 dB/oct more). Chosen among 1 / 2 / 4 / 8 on the h's spectrum centroid vs the men's (1600-2100 Hz): 'home' 3169 -> 1651, 'hat' 2432 -> 1705, 'how' 1624 -> 1223 (36 % above 4 kHz -> 11 %). Aspiration after p/t/k mean -20.5 dB (men -19.7); 22 lines 0.734 -> 0.725 (noise)."
+ },
+ "V2_GLOTTIS": {
+  "value": "geo",
+  "kind": "published+fitted",
+  "since": "d36",
+  "why": "the geometric vocal fold model of VocalTractLab (Birkholz, Drechsel & Stone 2019, after Titze 1984): the edges move at the commanded F0, the flow and tract stay physical; plus threshold, onset hysteresis, f0 amplitude law (runs/d36 part 9). Pitch exact at every range; words -0.10 / -0.13 nats on the smooth meter. d36: the user by ear 2026-11-22 06:41 on the geo pairs (\"high sopranos are better - better clarity\")"
+ },
+ "SPEAKER_PREBREATH": {
+  "value": "0.05",
+  "kind": "modelled",
+  "since": "d36",
+  "why": "the glottis open before the phrase's first sound, closing over 50 ms into it (a singer adducts at the onset); without it the geometric glottis voiced an \"A\" before phrases. d36: the user by ear 2026-11-22 06:41 on the geo pairs (\"high sopranos are better - better clarity\")"
  }
 }

@@ -1026,6 +1026,13 @@ def geo_params():
             e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0)]
 
 
+def _shut(f):
+    """the impulse response is the tract's with the glottis shut: the mass folds held closed (a0 = -1), never the
+    geometric glottis (its rest gaps are open)"""
+    f = f.copy(); f[28] = 0.0
+    return f
+
+
 def fold_arr():
     f = np.append((FOLD_BC if FOLD in ('bc', 'ts') else FOLD_IF72).copy(), [QB, GJRE, GJT, float(os.environ.get('V2_DIAG', '0')), float(os.environ.get('V2_DIPLO', '0')), float(os.environ.get('V2_QL', '0')), float(os.environ.get('V2_QT', '0')), float(os.environ.get('V2_GJTF', '0')), float(os.environ.get('V2_PGAPQ', '0')), float(os.environ.get('V2_ZIP', '0')), float(os.environ.get('V2_GWALL', '0')), float(os.environ.get('V2_GPQS', '0')),
                   1.0 if GLOTTIS == 'geo' else 0.0, F0_Q1, *geo_params()])
@@ -1203,7 +1210,7 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4, rad=True):
     cex = np.zeros(n); cex[0] = 1.0
     o, ug, ag, _tr = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, 1.0, vex, cex,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
-                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, fold_lg() * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH, 0, 0.0, 0, 0.0, 0, 1, fold_arr(), 1, *release_arrays(None, None, None, 1.0, N, n))
+                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, fold_lg() * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH, 0, 0.0, 0, 0.0, 0, 1, _shut(fold_arr()), 1, *release_arrays(None, None, None, 1.0, N, n))
     return o
 
 
