@@ -1,3 +1,11 @@
+# UPDATE 2026-11-23 (d38, Opus 5.5) — read this first
+- Breath before phrases is OFF (user: "dont even put in breath anywhere"; SPEAKER_INHALE 0).
+- d38 was research only (no engine change): `research/runs/d38/research.md`. Main lead: singers move to the new note at the
+  START of a voiced consonant (half done ~30 ms in); ours steps the pitch at the vowel, so in "than words" the w sits on the
+  old note. Proposal steps 1-6 there, each a switch, default off, judged by the user's ear. Awaiting the user's go.
+- User rules still hold: no acting after a feedback message without an explicit go; research = LONG research; the user's
+  ear is the final judge; nothing added "for effect" (what is sung matters).
+
 # UPDATE 2026-11-22 (d36-d37, Opus 5.5) — read this first, then the rest below (older)
 
 - **Pitch is solved by design:** `V2_GLOTTIS=geo` (VocalTractLab's geometric vocal fold model after Titze; F0 is the
