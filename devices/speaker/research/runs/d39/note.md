@@ -49,3 +49,55 @@ holds that follow the note; the vowel moving through the consonant), each a swit
   blend into a 0.002 cm^2 alveolar channel (the z target is 0.07, as s). Gesture blending (d38 research §5): open.
 - SPEAKER_HOMORG (d / t released straight into a z / s, as the affricate rule): no gain here (the d's closure then
   covers the short z); left off.
+
+## 3. Clicks after the h fix, and the homorganic rule (`SPEAKER_HOMORG`)
+- The click meter on the listening lines (men + soprano, "words", "Mary had", "Happy birthday", "Home home on the range"):
+  A 32 flags. Two more sources, both in A: "antelope play" released the first p into a 40 ms gap (x16-26, both voices),
+  and "words" had a near-closure inside the z (the d's slow falling tail laid on last, the closures-last order of M11).
+- HOMORG now: (a) two stops on one articulator in a row are ONE closure, released once (the second's phone); (b) d / t
+  hold to a following z / s and hand the tongue tip over to it (R26's minimum-jerk hand-over, only for stop -> own
+  fricative). The general R26 hand-over (`SPEAKER_CLUSTER`) also took n -> t ("antelope") and clicked there: not used.
+- "words" z with HOMORG: hiss -23 dB (singers -20.4; before -41), d closure kept and released into the z's 0.077 cm^2.
+- Listening lines (8 lines, click flags x > 4): A 32, C 36, D 3 (all at the men's "Happy" p release, 0.72 s, flagged in A
+  too: possibly just a strong p burst), E 0.
+
+## 4. Sonorants that follow the note (`SPEAKER_SONHOLD`) and l in clusters (`SPEAKER_LCLUS`)
+- SONHOLD: hold + b (V - V_ref) per class, (b, V_ref) from d38 cdur.txt (V = the syllable's vowel length from the base
+  holds). At the suite's notes (~0.35 s) +-5-16 ms; at doubled notes l 104 -> 120, y 82 -> 110, coda n 109 -> 150,
+  coda r 0 -> 55 ms.
+- LCLUS 0.70 (sl / bl / fl / pl l 54-86 ms vs 114 alone, n 104): built, off, not in the candidate. In the suite's one case
+  ("its fleece") our l is already 34 ms (singers 78): MAX_CONS (0.5 of a note, hand-picked) squeezes "ts fl" far harder
+  than singers do; that compression, not the l, is the error there. Next item.
+
+## 5. The vowel through the consonant (`SPEAKER_VINPHASE=all`, `SPEAKER_VVIN` 0.28)
+- One minimum-jerk vowel move starting with the onset's approach (EMA time) and lasting 0.28 s, fitted to d38 vvshare's
+  stop row (singers 0.15-0.23 / 0.70 / 0.95 at C start / release / +50 ms). human_bench.timeline_from now marks onsets
+  (the consonants since the previous vowel; the last one) so the token-matched check sees the switch.
+- Token-matched (d39_vvours, 4 phrases x 14 men): stops his 0.30 / 0.92 / 0.95, ours 0.03 / 0.49 / 1.09 -> 0.26 / 0.58 /
+  1.03; nasals his 0.22 / 0.66 / 0.95, ours 0.00 / 0.37 / 0.90 -> 0.19 / 0.69 / 0.88.
+
+## 6. Whole-set checks (22 lines, men; `asr_suite.py`, `asr_lp.py`)
+| set | what | smooth meter (nats / token, vs A) | Whisper clipped |
+|---|---|---|---|
+| D39A | defaults | -2.902 | 0.506 |
+| D39H | V2_GJT 0, H_ADD 0.9, VINPHASE h | +0.042 | 0.527 |
+| D39G | H + VFRIC 0.92 (Z,ZH) + SONHOLD + HOMORG | **+0.065** | 0.516 |
+| D39F | G + VINPHASE all | +0.014 | 0.540 |
+| D39N | F without HOMORG | -0.010 | 0.541 |
+- G per line: "Mary had a little lamb" +1.14, "words" (n5) +0.41, "Home home" +0.38, "quick brown fox" +0.33; worse "sweet
+  swans" -0.32, "moon" -0.29, "Silent night holy night" -0.28, "Happy birthday" -0.17 (moon / m7 already in H).
+- VINPHASE all matches the singers token for token (section 5) but costs ~0.05 on the smooth meter ("She sells sweet
+  wine" -0.46 only with it); Whisper goes the other way (noise). For the ear: listening D vs E.
+- Gate passes (all new switches default off). Defaults unchanged: the user's ear decides (sets/D39.env = the E set; D = the
+  same with SPEAKER_VINPHASE=h).
+
+## 7. Listening and reading
+`renders/listen_d39/{words,mary,happy,home}_{men,soprano}_A_C_D_E.mp3`: A defaults | C d38's switches | D C + d39 (h fix,
+z opening, sonorant holds, homorganic) | E D + the vowel in-phase with every onset.
+**Reading:** the click on the h was the h itself, not d38's switches: a stale turbulence fit (d34, before the geometric
+glottis), an h that opened like an s, and a tongue that held the previous vowel through it. "Wirth" was the z without hiss
+(and a d tail squeezing it). Each fix is a named physical cause with a measured singer target; everything is a switch.
+Open: the vowels' high band is ~9 dB darker than the singers' (-24 vs -15 dB re broadband above 1.5 kHz: the "muffled"
+item); MAX_CONS cluster compression ("its fleece" l 34 ms vs 78); gesture blending across articulators (k's body during
+z); w after stops (tw 55 vs sw 119 ms: conflicting); the singers' h before a pause voiced only half the time (ours: the
+soprano voices all of them).

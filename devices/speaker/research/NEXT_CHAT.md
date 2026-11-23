@@ -1,3 +1,18 @@
+# UPDATE 2026-11-23 ~15:40 (d39 end, Opus 5.5) — read this first
+State: branch stage-b, all pushed. Defaults unchanged (all d39 switches off). Gate passes. Run note: research/runs/d39/note.md.
+- The user asked (12:38) for a 4-5 h run, "dont compromise quality", "model instead of duct tape": d38 steps + the click.
+- The click on the h is in A (defaults) too: three causes, three switches (V2_GJT 0, SPEAKER_H_ADD 0.9, SPEAKER_VINPHASE h),
+  each measured on NUS singers' h (voicing, level, noise shape, onset click meter). "words" -> "wirth": the z had no hiss
+  (SPEAKER_VFRIC_ADD 0.92 + SPEAKER_VFRIC_SET Z,ZH) and the d's tail squeezed it (SPEAKER_HOMORG). Built too: SONHOLD,
+  VINPHASE all (+ VVIN 0.28), LCLUS (off, not in the candidate).
+- Waiting for the user's ear: renders/listen_d39/{words,mary,happy,home}_{men,soprano}_A_C_D_E.mp3 (A defaults | C d38 |
+  D C + d39 | E D + vowel in-phase everywhere). sets/D39.env = E; D = E with SPEAKER_VINPHASE=h. Smooth meter D +0.065,
+  E +0.014 (22 lines). Do NOT make anything default before the user's go.
+- Next candidates (note §7): the vowels' dark high band ("muffled", -24 vs -15 dB); MAX_CONS cluster compression; gesture
+  blending across articulators (k's body during a z); the sung h before a pause half voiceless (soprano voices all).
+- User rules: no acting after a feedback message without an explicit go; research = long research; the ear is the judge;
+  nothing added for effect; model, not duct tape.
+
 # UPDATE 2026-11-23 01:51 (d38 end, Opus 5.5) — read this first
 State: branch stage-b, all pushed. Defaults unchanged except SPEAKER_INHALE 0 (user: no breath anywhere). Gate passes.
 Done in d38:

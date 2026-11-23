@@ -461,6 +461,10 @@ def son_delta(ph, coda, V):
     b, vr = SON_LAW[(ph, int(bool(coda)))]
     return b * (min(max(V, 0.0), 1.2) - vr)
 R_AFTER_C = float(os.environ.get('SPEAKER_R_AFTER_C', '0'))   # D26: r's hold after a consonant, s (0 = as before)
+# d39 (SPEAKER_LCLUS, a factor; 0 = off): an onset l after an obstruent of its own syllable is sung shorter (NUS-48E sung,
+# d38 clusters.txt: sl 86, bl 81, fl 78, pl 54 ms vs l alone 114; n 104, weighted 0.70). Fitted ratio on our l hold.
+L_CLUS = float(os.environ.get('SPEAKER_LCLUS', '0'))
+OBSTR = ('P', 'B', 'T', 'D', 'K', 'G', 'F', 'V', 'TH', 'DH', 'S', 'Z', 'SH', 'ZH')
 def onset_holds(onset, prev_coda):
     """D26: an onset r right after a consonant (its own onset's, or the previous syllable's coda) is heard only from that
     consonant's release (its approach is hidden in the closure): it holds R_AFTER_C (NUS men sung r after a consonant
@@ -469,6 +473,7 @@ def onset_holds(onset, prev_coda):
     for i, p in enumerate(onset):
         h = kind(p)[1]
         if p == 'R' and R_AFTER_C > 0 and (i > 0 or prev_coda): h = R_AFTER_C
+        if p == 'L' and L_CLUS > 0 and i > 0 and onset[i - 1] in OBSTR: h *= L_CLUS
         out.append(h)
     return out
 
@@ -1029,8 +1034,17 @@ def timeline(sylls, P0=5.7):
         k, p, a, b = ev[j]
         affr = p in ('D', 'T') and ev[j + 1][1] in (('ZH', 'SH', 'Z', 'S') if HOMORG else ('ZH', 'SH')) and abs(ev[j + 1][2] - b) < 1e-9   # dZ / tS: released into
         son = STOPSON and ev[j + 1][1] in ('R', 'L', 'W', 'Y') and abs(ev[j + 1][2] - b) < 1e-9   # d33: b+r, k+w ...
-        if k == 'stop' and not affr and not son and ev[j + 1][2] - b < 2 * CV_TRANS:                # its fricative
+        gem = HOMORG and k == 'stop' and ev[j + 1][0] == 'stop' and _ART.get(p.lower()) == _ART.get(ev[j + 1][1].lower()) \
+            and ev[j + 1][2] - b < 2 * CV_TRANS
+        if gem:
+            # d39 (HOMORG): two stops on the same articulator in a row ("antelope play", "top part", "red dog") are one
+            # closure with no release between (ours released the first p into a 40 ms gap: a x20 burst, d39 click meter):
+            # one gesture from the first's closure to the second's release (the second's phone: its release is heard)
+            ev[j + 1] = (k, ev[j + 1][1], a, ev[j + 1][3]); ev[j] = None
+            continue
+        elif k == 'stop' and not affr and not son and ev[j + 1][2] - b < 2 * CV_TRANS:                # its fricative
             ev[j] = (k, p, a, max(a + 0.02, ev[j + 1][2] - 2 * CV_TRANS))
+    ev = [e for e in ev if e is not None]
     m_, d_, v_ = notes[-1]; notes[-1] = (m_, d_ + TAIL, v_)
     return notes, vt, ev, t + TAIL
 
@@ -1264,10 +1278,13 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     # minimum-jerk hand-over centred on the shared boundary, lasting the later consonant's closing time (M26). The
     # earlier gesture's pull x (1 - r), the later's x r; nothing changes elsewhere.
     ov_fac = [np.ones(nchunk) for _ in overlays]
-    if CLUSTER:
+    if CLUSTER or HOMORG:
         for j in range(len(overlays)):
             for q in range(len(overlays)):
                 if q == j or ov_art[q] != ov_art[j]: continue
+                # d39 (HOMORG without CLUSTER): only a stop released into its own fricative (d / t -> z / s) hands over;
+                # the general cluster hand-over also took n -> t ("antelope") and made a click there (d39 click meter)
+                if not CLUSTER and not (overlays[j][1] in ('d', 't') and overlays[q][1] in ('z', 's')): continue
                 b_ = ov_hold[j][1]
                 if ov_hold[q][0] > ov_hold[j][0] and abs(ov_hold[q][0] - b_) < 0.005:
                     T_ = ov_tin[q]

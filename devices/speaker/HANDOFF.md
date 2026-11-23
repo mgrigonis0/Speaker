@@ -876,3 +876,14 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     chink at 0.035 / 0.012 (soprano ASR). Scores: men 22 lines 0.706 -> 0.725, soprano 0.436 -> 0.564 (pitch 0.73 ->
     0.87), alto ~0.61 (0.93). Tools: d35_wobble(_men).py, d35_pt.py, d35_source.py, d35_fratio.py, scratch/d35_*.
     Listening: `renders/listen_d35/`.
+64. **d39 (`runs/d39`, 2026-11-23 12:38-, Opus 5.5): the click on the h, "words", planning steps 3-5.** The click on the h
+    was in the defaults, not from d38's switches: `V2_GJT` 8 (d34) is stale since the geometric glottis (aspiration after
+    p t k before open vowels 19 dB over the men; GJT 0 puts every context within ~5 dB); the h opened like an s (no
+    breathy voice; `SPEAKER_H_ADD` 0.9 fitted to the singers' voicing through h); the tongue held the previous vowel
+    through the h (`SPEAKER_VINPHASE=h`). "words" -> "wirth": the z had no hiss (`SPEAKER_VFRIC_ADD` 0.92 on
+    `SPEAKER_VFRIC_SET=Z,ZH`, now possible with the geometric folds) and the d's tail squeezed it (`SPEAKER_HOMORG`:
+    d / t hand over to their own z / s; same-place stop pairs are one closure). Also built, off: `SPEAKER_SONHOLD`
+    (sonorants follow the vowel length, d38 cdur fits), `SPEAKER_VINPHASE=all` + `SPEAKER_VVIN` 0.28 (vowel moves with
+    the onset; token-matched to the singers), `SPEAKER_LCLUS` (not in the candidate). Smooth meter 22 lines: D (G set)
+    +0.065, E (+ VINPHASE all) +0.014; click flags on the listening lines A 32 -> D 3 / E 0. Defaults unchanged; the ear
+    on `renders/listen_d39/*_A_C_D_E.mp3`; `sets/D39.env` = E. Tools: d39_hsing / hours / hvoice / coda / vvours / listen.
