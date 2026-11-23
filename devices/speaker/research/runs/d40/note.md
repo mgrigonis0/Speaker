@@ -105,3 +105,30 @@ Medians [IQR]:
 B's and C's extra click flags are marginal (x4.0-4.6) on consonants ("words can", the dZ of "jingle", t), none at the
 phrase starts. Vowels after the first fit pass (D40B rendered): F1 ratios 0.84-0.95 (target 0.91): a second engine-
 corrected pass from D40B.
+| D40D | C + NDECAY -3 | +0.079 (11 / 4) | **0.625** | 6 |
+| D40E | D with the 2nd-pass vowels | -0.009 (9 / 7) | 0.580 | 1 |
+- NDECAY -3 (D40D): the vowels' level slope median -3.1 dB/s (singers -3.8, C -0.8; IQR -5.5..+1.4 vs -9.6..+0.5).
+- **The 2nd vowel pass was a mistake, reverted.** It re-measured the size ratio on the 1st pass's own renders (0.895),
+  lowering every target: F1 no nearer (aa 0.91 -> 0.87, ay start 0.92 -> 0.86 of the singers'), clarity -0.088 nats and
+  Whisper 0.625 -> 0.580. The ratio is now a constant measured once (S_BODY 0.911, D40A) and the 1st pass regenerated
+  (deterministic: the same inputs); the 2nd kept as renders/g_vowels_d40_pass2.json for the record.
+| D40F | D with the regenerated 1st pass (S fixed 0.911) | +0.074 (11 / 3) | 0.586 | 6 |
+- D40F reproduces D within the meter's noise (+0.074 vs +0.079; Whisper moves +-0.04 by itself). Its vowels vs the singers
+  (F1 / F2 / F3 ratios; the target is 0.911 throughout): ah 0.85 / 0.92 / 0.89 (A 0.80 / 0.96 / 0.92), iy 0.89 / 0.86 /
+  0.89 (0.80 / 0.88 / 0.96), ey end 0.90 / 0.84 / 0.88 (0.86 / 0.86 / 0.91), ow start 0.94 / 0.92 / 0.90, **ow end 0.84 /
+  1.02 / 0.92 (unchanged: its static posture is right, 409 Hz, but before the m of "home" on a short note it renders 377)**.
+  Partly closed: F1 0.84-0.94 (A 0.80-0.98). iy / ey's F2 stays low (the tongue's reach in this anatomy, as d37).
+
+## 7. Listening, reading, open
+`renders/listen_d40/{home,mary,happy,wing}_{men,soprano}_A_B_C.mp3`: A defaults (E) | B + PREPHON + VFIT40 | C B +
+ORGANIC + NDECAY -3. Click meter: 0 events in every version. Defaults unchanged.
+**Reading.** "chwing" was the phrase start, not the w: breath through an open glottis before the voice; singers close the
+folds first. The vowels are ~10 % more closed than the singers' beyond our size; refitting closes about half of the F1
+gap in sung context (the o of "home" not at all: it does not reach its target before the m). Organicity: what ours lacks
+is not a missing mechanism at the cycle or vibrato level but variety from note to note — the singers attack a third of
+their notes from ~2.5 st below, others from above, wander, and ease off; a seven-number model fitted to their
+distributions reproduces them through our folds and ear, and clarity does not suffer (it rose).
+**Open:** the o's undershoot before a coda nasal (target reach, not posture); the click on the t of "anTelope" (not
+found; which file?); voiced stops at a phrase start voice only at the release (singers +16 ms: closure voicing);
+F2 inside held vowels moves less than the singers' (69 vs 299 c/s); pitch-loudness / pitch-brightness coupling weaker
+(0.54 / 0.05 vs 0.72 / 0.23, few phrases measured); vibrato depth less varied (IQR 8.4-17.9 vs 7.3-23.6 c).

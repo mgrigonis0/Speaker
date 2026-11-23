@@ -887,3 +887,14 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     the onset; token-matched to the singers), `SPEAKER_LCLUS` (not in the candidate). Smooth meter 22 lines: D (G set)
     +0.065, E (+ VINPHASE all) +0.014; click flags on the listening lines A 32 -> D 3 / E 0. Defaults unchanged; the ear
     on `renders/listen_d39/*_A_C_D_E.mp3`; `sets/D39.env` = E. Tools: d39_hsing / hours / hvoice / coda / vvours / listen.
+65. **d40 (`runs/d40`, 2026-11-23 22:07 - 2026-11-24, Opus 5.5): E default; "chwing"; vowel postures; organicity.** E (the
+    d39 set) became the default by the user's ear. "Wing" -> "chwing": the typed-line renderer opened the glottis
+    (PREBREATH) while the lungs rose from t = 0, so 150-250 ms of breath hissed through the w's lips before the voice
+    (`SPEAKER_PREPHON`: folds first at a voiced start, the rise placed by the folds' own onset law). "Home ... range" ->
+    "hung ... ring": our vowels are ~10 % more closed in F1 than the NUS men beyond a uniform 9 % size difference
+    (`SPEAKER_VFIT40`: all postures refitted to their quality at our size, engine-corrected). Organicity (`d40_organic.py`,
+    NUS men 1933 vowels vs ours): medians close, spread not — a third of the singers' notes are attacked from ~2.5 st
+    below and slide up, others fall in from above, pitch wanders, notes ease off (-3.8 dB/s); ours start on the note, flat
+    (`SPEAKER_ORGANIC`, 7 numbers fitted to the singers' quantiles incl. the vowel's first 120 ms; `SPEAKER_NDECAY` -3).
+    All off; listening `renders/listen_d40/*_A_B_C.mp3`. Clarity rose with each (smooth +0.042 / +0.082 / +0.079,
+    Whisper 0.560 -> 0.625).

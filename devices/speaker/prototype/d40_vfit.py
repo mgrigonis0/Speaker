@@ -10,6 +10,7 @@ from scipy.optimize import minimize
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import g_tract as GTR, g_vowels as GV, g_tongue as GT
 OUT = os.path.join(HERE, '..', 'renders', 'g_vowels_d40.json')
+S_BODY = 0.911          # median of our F2 / F3 over the NUS men's on D40A (vours_D40A.json)
 KEYS = {'ah': 'ah', 'aa': 'aa', 'ae': 'ae', 'eh': 'eh', 'ih': 'ih', 'ii': 'iy', 'uu': 'uw', 'uh': 'uh', 'oo': 'ao',
         'ey0n': 'ey@30', 'ey1n': 'ey@85', 'ow0n': 'ow@30', 'ow1n': 'ow@85', 'ay0': 'ay@30', 'ay1': 'ay@85',
         'aw0': 'aw@30', 'aw1': 'aw@85', 'oy0': 'oy@30', 'oy1': 'oy@85'}
@@ -21,7 +22,10 @@ def main(tag, S=None):
     T = SC.targets(); M = json.load(open(os.path.join(HERE, '..', 'research', 'runs', 'd40', 'vtargets_men.json')))
     O = json.load(open(os.path.join(HERE, '..', 'research', 'runs', 'd40', 'vours_%s.json' % tag)))['F']
     if S is None:
-        S = float(np.median([O[k]['F'][i] / M[k]['F'][i] for k in O if k in M for i in (1, 2)]))
+        # the body's size ratio is measured ONCE, on the renders before any refit (D40A: 0.911, IQR 0.887-0.937); a pass
+        # that re-measured it on its own refitted renders chased its own output (pass 2: 0.895, every target lower, F1
+        # no nearer, clarity -0.088 nats: renders/g_vowels_d40_pass2.json)
+        S = S_BODY
     A = GTR.anatomy(GV.REF); R, mu, Ci, Pp = GV.prior(GV.REF)
     sd = np.sqrt(np.diag(np.linalg.inv(Ci))); lo = np.r_[mu - 5 * sd, GV.LIP_H[0], 0.0]; hi = np.r_[mu + 5 * sd, GV.LIP_H[1], 1.5]
     prev = json.load(open(OUT)) if os.path.exists(OUT) and os.environ.get('VFIT_FRESH') != '1' else {}

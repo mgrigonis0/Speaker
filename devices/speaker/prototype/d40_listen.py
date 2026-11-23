@@ -1,6 +1,6 @@
 """d40: listening files. For each voice and line: A (defaults = the user's E) | B (+ SPEAKER_PREPHON: folds first at a voiced
 phrase start; SPEAKER_VFIT40: the vowel postures fitted to the singers at our size) | C (B + SPEAKER_ORGANIC: per-note
-pitch attack and wander fitted to the singers), 0.8 s apart. D40_VER (json) replaces / adds versions.
+pitch attack and wander fitted to the singers; SPEAKER_NDECAY -3: notes ease off), 0.8 s apart. D40_VER (json) replaces / adds versions.
     python3 d40_listen.py [men|soprano ...]"""
 import os, sys, json, subprocess, numpy as np
 from scipy.io import wavfile
@@ -9,7 +9,7 @@ ORG = json.load(open(os.path.join(HERE, '..', 'research', 'runs', 'd40', 'scoopf
     os.path.join(HERE, '..', 'research', 'runs', 'd40', 'scoopfit3.json')) else None
 ORGS = ','.join('%g' % ORG[k] for k in ('PU', 'DU', 'PD', 'DD', 'TAU', 'SW', 'TW')) if ORG else ''
 B = {'SPEAKER_PREPHON': '1', 'SPEAKER_VFIT40': '1'}
-VER = {'A': {}, 'B': B, 'C': dict(B, SPEAKER_ORGANIC=ORGS)}
+VER = {'A': {}, 'B': B, 'C': dict(B, SPEAKER_ORGANIC=ORGS, SPEAKER_NDECAY='-3')}
 VER.update(json.loads(os.environ.get('D40_VER', '{}')))
 q = 0.38
 LINES = {

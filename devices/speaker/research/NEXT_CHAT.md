@@ -1,3 +1,27 @@
+# UPDATE 2026-11-24 ~00:45 (d40 end, Opus 5.5) — read this first
+State: branch stage-b, pushed. **E (d39) is the default** (user 2026-11-23 22:06); gate re-recorded and passing. Run note:
+research/runs/d40/note.md.
+- New switches, all OFF, all measured against NUS-48E singers (tools d40_*.py):
+  - SPEAKER_PREPHON=1: a voiced phrase start begins with the folds together and the breath rising to start the voice on
+    the first sound (the onset threshold now from the geometric folds' own law). Fixes "Wing" -> "chwing" (pre-voice
+    noise -20 -> -46 dB; singers -32).
+  - SPEAKER_VFIT40=1: all 19 vowel postures refitted to the NUS men's vowel quality at our body's size (their F1-F3 x
+    0.911), engine-corrected once (renders/g_vowels_d40.json; a 2nd pass made it worse: note §6). For "Home home on the range" -> "hung hung ... ring".
+  - SPEAKER_ORGANIC="0.332,247.166,0.183,113.186,0.161,11.467,0.334": per-note pitch attack (a third of notes from below,
+    ~2.5 st, relaxing 0.16 s; 18 % from above) + slow wander, fitted to the singers' distributions (score.organic_pitch).
+  - SPEAKER_NDECAY=-3: notes ease off (-3 dB/s from the vowel onset; singers' median -3.8).
+- Suites (22 lines, men; smooth meter vs D40A / Whisper): B (PREPHON + VFIT40) +0.042 / 0.608; C (+ ORGANIC) +0.082 /
+  0.612; D (+ NDECAY) +0.079 / 0.625; A 0.560. A 2nd vowel pass (size ratio re-measured on its own renders) was worse
+  (-0.009 / 0.580): reverted, the ratio fixed at 0.911 (d40_vfit.S_BODY), the 1st pass regenerated: full set D40F +0.074 /
+  0.586 (= D within noise). The o of "home" still undershoots before the m (F1 377 vs 410): open.
+- Waiting for the user's ear: renders/listen_d40/{home,mary,happy,wing}_{men,soprano}_A_B_C.mp3 (A defaults | B phrase
+  start + vowels | C B + organic pitch + note decay). Do NOT make anything default before the user's go.
+- Open: the click on the t of "anTelope" (not found by any meter: burst and voicing tail as the singers'; our closure is
+  digital silence) -> ask which file; voiced stops' closure voicing at a phrase start; F2 inside held vowels moves less
+  than the singers' (69 vs 299 c/s); pitch-loudness / pitch-brightness coupling weaker (0.54 / 0.05 vs 0.72 / 0.23).
+- User rules: no acting after a feedback message without an explicit go; the ear is the judge; nothing added for effect;
+  model, not duct tape; long runs when asked.
+
 # UPDATE 2026-11-23 ~15:40 (d39 end, Opus 5.5) — read this first
 State: branch stage-b, all pushed. Defaults unchanged (all d39 switches off). Gate passes. Run note: research/runs/d39/note.md.
 - The user asked (12:38) for a 4-5 h run, "dont compromise quality", "model instead of duct tape": d38 steps + the click.
