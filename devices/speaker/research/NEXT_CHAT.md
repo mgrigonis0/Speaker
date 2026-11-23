@@ -8,7 +8,7 @@ State: branch stage-b, all pushed. Defaults unchanged (all d39 switches off). Ga
 - Waiting for the user's ear: renders/listen_d39/{words,mary,happy,home}_{men,soprano}_A_C_D_E.mp3 (A defaults | C d38 |
   D C + d39 | E D + vowel in-phase everywhere). sets/D39.env = E; D = E with SPEAKER_VINPHASE=h. Smooth meter D +0.065,
   E +0.014 (22 lines). Do NOT make anything default before the user's go.
-- Next candidates (note §7): the vowels' dark high band ("muffled", -24 vs -15 dB); MAX_CONS cluster compression; gesture
+- Next candidates (note §7-8): vowel brightness (men ~3.6 dB dark above 1.5 kHz, ah / aw ~6; reconcile with d36's A1-A3); MAX_CONS cluster compression; gesture
   blending across articulators (k's body during a z); the sung h before a pause half voiceless (soprano voices all).
 - User rules: no acting after a feedback message without an explicit go; research = long research; the ear is the judge;
   nothing added for effect; model, not duct tape.

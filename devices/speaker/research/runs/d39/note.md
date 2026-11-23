@@ -97,7 +97,15 @@ z opening, sonorant holds, homorganic) | E D + the vowel in-phase with every ons
 **Reading:** the click on the h was the h itself, not d38's switches: a stale turbulence fit (d34, before the geometric
 glottis), an h that opened like an s, and a tongue that held the previous vowel through it. "Wirth" was the z without hiss
 (and a d tail squeezing it). Each fix is a named physical cause with a measured singer target; everything is a switch.
-Open: the vowels' high band is ~9 dB darker than the singers' (-24 vs -15 dB re broadband above 1.5 kHz: the "muffled"
-item); MAX_CONS cluster compression ("its fleece" l 34 ms vs 78); gesture blending across articulators (k's body during
+Open: vowel brightness (section 8: men ~3.6 dB dark above 1.5 kHz, ah / aw ~6; the -24 vs -15 in section 1 was the
+vowel right after an h, not vowels in general); MAX_CONS cluster compression ("its fleece" l 34 ms vs 78); gesture blending across articulators (k's body during
 z); w after stops (tw 55 vs sw 119 ms: conflicting); the singers' h before a pause voiced only half the time (ours: the
 soprano voices all of them).
+
+## 8. Lead measured, not built: vowel brightness (`d39_vtilt.py`)
+Level 1.5-8 kHz re broadband, the vowel's middle 40 %, vowels > 0.15 s. NUS men (n 3823): -15.5 dB (ah -16.4, iy -12.9,
+eh -11.1, ow -23.4, uw -24.8, aa -17.7, er -17.6, aw -17.5). Ours, men (12 lines, n 104): -19.1 (ah -22.1, ii -16.9,
+ih -14.7, ae -15.2, aa -20.5, ow -25..-30, aw -23.9, eh -13.7, uu -27.8, er -19.2): ~3.6 dB darker, most on ah / aw
+(~6 dB), least on er / ih / eh (1.6-2.6). NUS women -13.6; our soprano (+15 st) -8.5 (brighter; pitch-confounded: she
+sings far higher than the NUS women). d36 found the man's held /a/ at the singers' A1-A3 (21.6 vs 24-25): reconcile the
+two measures (held vowel vs sung line, A3 vs the whole 1.5-8 kHz band) before building anything on "muffled".
