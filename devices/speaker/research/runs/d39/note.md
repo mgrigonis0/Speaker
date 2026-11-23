@@ -122,3 +122,10 @@ two measures (held vowel vs sung line, A3 vs the whole 1.5-8 kHz band) before bu
   candidate. Next form: per-consonant cluster timing from clusters.txt, not a cap.
 - Click events over the 22 suite lines (d39_click.py; flags within 15 ms = one event): A 24, G 6, F 6, GM 6. G's six sit
   on stop / affricate releases (k "chariot", k "twinkle", t "let", p "Happy", dZ "jingle" x2): plausibly real bursts.
+- Reconciled (d39_vtilt.py bands / formants, men, NUS vs ours): not a source tilt. Octave bands re the loudest, ours - men:
+  ah 1 / 2 / 4 kHz -9.9 / -8.2 / -5.2, eh -5.9 / -4.4 / -5.5, iy 2 / 4 kHz -5.0 / -3.7; aa (d36's held /a/) within 2 dB;
+  above ~5.7 kHz ours is louder (+1.3..+6.6). Formants F1 / F2 / F3, men vs ours: ah 602 / 1337 / 2566 vs 481 / 1282 /
+  2394; eh 608 / 1647 / 2539 vs 529 / 1556 / 2263; iy 367 / 2158 / 2627 vs 297 / 1903 / 2516; aa 680 / 1225 / 2557 vs
+  604 / 1134 / 2449. Every formant lower (F3 -4..-11 %: a tract ~7 % longer than these singers'), and ah / eh more closed
+  (F1 -20 / -13 %): the missing 1-4 kHz energy. A voice-colour choice as much as clarity (the NUS men are one group of
+  singers): for the user before any change. The ah posture (F1) is the clearer error.
