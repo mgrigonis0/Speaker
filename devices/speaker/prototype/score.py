@@ -145,6 +145,11 @@ W_AREA = os.environ.get('SPEAKER_W_AREA', '0') == '1'     # d33: the w's transit
 # "grain" -> "rain" (ASR). Men sung b+r 60 ms, g+r 80, p+r 130, k+r 130 (label, n 72-217); the sonorant's gesture
 # overlaps the closure and starts at the release. 0 = the old rule for every following consonant.
 STOPSON = os.environ.get('SPEAKER_STOPSON', '0') == '1'
+# d39 (SPEAKER_HOMORG): a stop released into a fricative made by the same articulator (d / t + z / s: "words", "its",
+# "cats") is one tongue-tip gesture: the closure opens straight into the fricative's channel (as d / t + zh / sh already
+# did: the affricate rule), not to an open gap and back (ours: "words can" d held 20 ms, 33 ms open, then a 42 ms z:
+# the d was lost and the z had no hiss: heard "wirth"). Browman & Goldstein 1990: same-articulator gestures blend.
+HOMORG = os.environ.get('SPEAKER_HOMORG', '0') == '1'
 VP_LEAD = AR.VP_LEAD
 # SPEAKER_VPT: the velum port's swing time (R29b; default = CV_TRANS, so nothing changes; the velum's own time is not measured)
 VP_TRANS = float(os.environ.get('SPEAKER_VPT', CV_TRANS))
@@ -428,6 +433,33 @@ def kind(ph, coda=False):
 
 DARKL = os.environ.get('SPEAKER_DARKL', '0') == '1'   # D27: coda l velarized (d27_darkl)
 _CODA_L = []
+# d39 (SPEAKER_VINPHASE): the vowel's movement starts with its syllable's onset gesture (in-phase CV onsets: Browman &
+# Goldstein 1992, Nam et al. 2012 TADA; Lofqvist & Gracco 1999: the vowel movement runs during the consonant). 'h' = only
+# for an h onset: h has no oral gesture of its own, it is the voiceless / breathy start of its vowel, so the tongue goes to
+# the vowel during the h (ours held the previous vowel's posture through the h and moved at its end: "Mary had" kept /i/'s
+# 0.15 cm^2 palatal constriction, the h's open glottis built 4.5 cmH2O behind it and the move released it like a stop:
+# the click). 'all' = every onset (research d38 step 4). '' = off (the hand-over centred on the vowel onset, as before).
+VINPHASE = os.environ.get('SPEAKER_VINPHASE', '')
+# the vowel's movement time when it starts with an onset consonant's approach ('all'): one minimum-jerk move fitted to the
+# NUS singers' F2 share across a stop (d38 vvshare.txt, n 135: 0.15-0.23 at the consonant's start, 0.70 at the release,
+# 0.95 50 ms later; C 89 ms): starting with the approach (EMA ~0.08-0.10 s before contact), 0.28 s gives 0.26 / 0.75 / 0.95.
+# Fitted (one number, three points). An h keeps VV_TRANS: it has no approach of its own and its vowel is reached in it.
+VV_IN = float(os.environ.get('SPEAKER_VVIN', '0.28'))
+_VON = {}          # vowel target index -> (onset gesture start s, first onset phone): filled by timeline()
+# d39 (SPEAKER_SONHOLD): a sung sonorant lasts longer when its vowel does (NUS-48E sung, d38 cdur.txt, n 852 w / 697 l /
+# 590 r / 1006 nasals onset; codas l 167, r 332, nasal 2097: label duration = a + b x V, V = the vowel's length <= 1.2 s;
+# the NUS authors: sung liquids / glides / nasals ~2x speech, more on long syllables; Vurma et al. 2025: longer voiced
+# consonants are recognised better in singing). Our holds stay the singers' medians and gain the fitted slope b around the
+# vowel length V_ref where the fit gives that median: hold + b (V - V_ref). (b, V_ref) fitted from cdur.txt.
+SONHOLD = os.environ.get('SPEAKER_SONHOLD', '0') == '1'
+SON_LAW = {('W', 0): (0.042, 0.214), ('Y', 0): (0.064, 0.172), ('L', 0): (0.039, 0.128), ('R', 0): (0.042, 0.119),
+           ('M', 0): (0.048, 0.208), ('N', 0): (0.048, 0.208), ('NG', 0): (0.048, 0.208),
+           ('L', 1): (0.104, 0.000), ('R', 1): (0.123, 0.187), ('M', 1): (0.070, -0.043), ('N', 1): (0.070, -0.043),
+           ('NG', 1): (0.070, -0.043)}
+def son_delta(ph, coda, V):
+    if not SONHOLD or (ph, int(bool(coda))) not in SON_LAW: return 0.0
+    b, vr = SON_LAW[(ph, int(bool(coda)))]
+    return b * (min(max(V, 0.0), 1.2) - vr)
 R_AFTER_C = float(os.environ.get('SPEAKER_R_AFTER_C', '0'))   # D26: r's hold after a consonant, s (0 = as before)
 def onset_holds(onset, prev_coda):
     """D26: an onset r right after a consonant (its own onset's, or the previous syllable's coda) is heard only from that
@@ -639,6 +671,7 @@ EAR_SMOOTH_H = float(os.environ.get('SPEAKER_EAR_SMOOTH_H', '0.15'))   # s: the 
 EAR_MED = float(os.environ.get('SPEAKER_EAR_MED', '0'))
 LABIODENT = float(os.environ.get('SPEAKER_LABIODENT', '0'))   # d34: f / v outer lip opening, cm^2 (0 = off)
 VFRIC_ADD = float(os.environ.get('SPEAKER_VFRIC_ADD', '1'))   # d34: voiced fricatives' adduction at their middle (1 = off)
+VFRIC_SET = tuple(os.environ.get('SPEAKER_VFRIC_SET', 'V,DH,Z,ZH').split(','))   # d39: which voiced fricatives open
 LD_LEN = 0.4                 # d34: the labiodental contact's length at the incisor edge, cm (hand-picked)
 EAR_HI_K = float(os.environ.get('SPEAKER_EAR_HI_K', '0'))   # d34: the ear's tracker ceiling >= this x the top target (0 = off)
 
@@ -915,14 +948,23 @@ def timeline(sylls, P0=5.7):
     """-> notes [(midi, dur, first vowel)], vowel targets [(t, vowel)], consonant events [(kind, ph, t_on, t_off)]"""
     ex = lambda ph: [q for p in ph for q in AR.AFFRIC.get(p, [p])]
     sylls = [(m, d, ex(o), n, ex(c)) for m, d, o, n, c in sylls]
+    # d39 (SONHOLD): each syllable's vowel length from the base holds (its note minus its coda and the next onset), then
+    # its own onset's and coda's sonorants get son_delta for that vowel. Without the switch both helpers return the base.
+    Vk = []
+    for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
+        nxt = sylls[k_ + 1][2] if k_ + 1 < len(sylls) else []
+        Vk.append(d - sum(kind(p, True)[1] for p in coda) - sum(onset_holds(nxt, coda)))
+    def on_h(k_, prev_coda):
+        return [max(h + son_delta(p, False, Vk[k_]), 0.0) for p, h in zip(sylls[k_][2], onset_holds(sylls[k_][2], prev_coda))]
+    def co_h(k_, p):
+        kk, dd = kind(p, True); return kk, max(dd + son_delta(p, True, Vk[k_]), 0.0)
     # room: the consonants sung inside a note (its coda + the next onset) take at most MAX_CONS of it; longer ones are
     # shortened in proportion (singers compress clusters on short notes; "the stream": s t r 0.41 s on a 0.35 s note)
     sc = []
     for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
-        nxt = sylls[k_ + 1][2] if k_ + 1 < len(sylls) else []
-        need = sum(kind(p, True)[1] for p in coda) + sum(onset_holds(nxt, coda))
+        need = sum(co_h(k_, p)[1] for p in coda) + (sum(on_h(k_ + 1, coda)) if k_ + 1 < len(sylls) else 0.0)
         sc.append(min(1.0, MAX_CONS * d / need) if need > 0 else 1.0)
-    t = 0.0; notes = []; vt = []; ev = []; del _CODA_L[:]
+    t = 0.0; notes = []; vt = []; ev = []; del _CODA_L[:]; _VON.clear()
     for k_, (midi, d, onset, nucleus, coda) in enumerate(sylls):
         # onset consonants end on the note change (the singers' b releases at +0 ms); the first syllable starts at 0
         f_on = sc[k_ - 1] if k_ else 1.0
@@ -934,7 +976,7 @@ def timeline(sylls, P0=5.7):
             onset = ['D']; sylls[k_] = (midi, d, onset, nucleus, coda)
             durs = [FLAP_HOLD]
         else:
-            durs = [h * f_on for h in onset_holds(onset, sylls[k_ - 1][4] if k_ else [])]
+            durs = [h * f_on for h in on_h(k_, sylls[k_ - 1][4] if k_ else [])]
         # the first syllable's onset starts when the voice does (singers start voicing on the r of "row"; ours fell
         # in the breath ramp before phonation, user 15:48 "r in row weak"): breath rises as a raised cosine over
         # singer.ONSET and phonation starts at the onset threshold (gate S2: 3.88 cmH2O)
@@ -953,7 +995,7 @@ def timeline(sylls, P0=5.7):
             ev.append((kind(p)[0], p, tc, tc + dd)); tc += dd
         t_end = t + d
         nxt = sylls[k_ + 1][2] if k_ + 1 < len(sylls) else []
-        coda_d = (sum(kind(p, True)[1] for p in coda) + sum(onset_holds(nxt, coda))) * sc[k_]
+        coda_d = (sum(co_h(k_, p)[1] for p in coda) + (sum(on_h(k_ + 1, coda)) if k_ + 1 < len(sylls) else 0.0)) * sc[k_]
         vs = []
         for p in nucleus:
             if p in DIPH: vs += list(DIPH[p])
@@ -965,13 +1007,16 @@ def timeline(sylls, P0=5.7):
             elif p == 'ER': vs.append('ah'); ev.append(('liquid', 'R', tc + 0.3 * (t_end - coda_d - tc), t_end - coda_d))
             else: vs.append(VOWEL[p])
         tc = max(tc, t)
+        if onset:
+            o0 = [e for e in ev if e[1] == onset[0] and e[3] <= tc + 1e-9][-1]
+            _VON[len(vt)] = (o0[2], onset[0])
         span = (t_end - coda_d) - tc
         # diphthong: the second target late in the vowel (the glide ends the syllable): at 70 % of the span
         for j, v in enumerate(vs):
             vt.append((tc + span * ((0.5 if (DIPH_GLIDE and v in DIPH_END) else 0.7) if j else 0.0), v))
         tcc = t_end - coda_d
         for p in coda:
-            kk, dd = kind(p, True); dd *= sc[k_]; ev.append((kk, p, tcc, tcc + dd))
+            kk, dd = co_h(k_, p); dd *= sc[k_]; ev.append((kk, p, tcc, tcc + dd))
             if p == 'L': _CODA_L.append(round(tcc, 6))
             tcc += dd
         notes.append((midi, d + lead, vs[0]))
@@ -982,7 +1027,7 @@ def timeline(sylls, P0=5.7):
     ev.sort(key=lambda e: e[2])
     for j in range(len(ev) - 1):
         k, p, a, b = ev[j]
-        affr = p in ('D', 'T') and ev[j + 1][1] in ('ZH', 'SH') and abs(ev[j + 1][2] - b) < 1e-9   # dZ / tS: released into
+        affr = p in ('D', 'T') and ev[j + 1][1] in (('ZH', 'SH', 'Z', 'S') if HOMORG else ('ZH', 'SH')) and abs(ev[j + 1][2] - b) < 1e-9   # dZ / tS: released into
         son = STOPSON and ev[j + 1][1] in ('R', 'L', 'W', 'Y') and abs(ev[j + 1][2] - b) < 1e-9   # d33: b+r, k+w ...
         if k == 'stop' and not affr and not son and ev[j + 1][2] - b < 2 * CV_TRANS:                # its fricative
             ev[j] = (k, p, a, max(a + 0.02, ev[j + 1][2] - 2 * CV_TRANS))
@@ -1071,6 +1116,12 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     sj = np.ones((nchunk, len(vt) + 1)); sj[:, len(vt)] = 0.0
     for j in range(1, len(vt)):
         s = _mj(tt, tv[j] - 0.5 * VV_TRANS, tv[j] + 0.5 * VV_TRANS)
+        if VINPHASE and j in _VON and (VINPHASE == 'all' or _VON[j][1] == 'HH'):
+            # d39: the hand-over starts with the onset's gesture: an h's is its glottal opening (CV_TRANS before t_on, the
+            # same window as the abduction below); another consonant's is its approach (trans(ph)[0] before t_on)
+            o_t, o_p = _VON[j]
+            g0 = o_t - (CV_TRANS if o_p == 'HH' else trans(o_p)[0])
+            s = _mj(tt, g0, g0 + (VV_TRANS if o_p == 'HH' else VV_IN))
         if DIPH_GLIDE and vt[j][1] in DIPH_END:
             # D19: a diphthong glides through most of its vowel (the men's ow / aw paths move from 10 % to 75 %), not a
             # held start and a 35 ms flip: the hand-over from the start target spans its own share of the vowel
@@ -1143,7 +1194,11 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     t_rd = max(tp, min(nx) - GL_READD)
             g = np.minimum(_mj(tt, t_on, tp), np.where(tt < t_rd, 1.0, 1 - _mj(tt, t_rd, t_rd + GL_READD)))
             addu = np.minimum(addu, 1 - (1 - H_ADD) * g)
-        elif VFRIC_ADD < 1.0 and k == 'fric' and ph in ('V', 'DH', 'Z', 'ZH'):
+        elif VFRIC_ADD < 1.0 and k == 'fric' and ph in VFRIC_SET:
+            # d39: with the geometric folds (d36) a slight opening goes breathy instead of stopping the voice (the d34
+            # failure). Fitted on the NUS singers' word-final z (n 107: hiss 3-8 kHz -20.4 dB re vowel, voiced share 0.55):
+            # 0.92 -> ours -23 dB / 0.36 (was -35 / 1.00). Their v is fully voiced (n 233: 1.00, hiss -36.7, already ours),
+            # so SPEAKER_VFRIC_SET (default all four, as d34) can leave v / dh out.
             # d34 (SPEAKER_VFRIC_ADD): voiced fricatives keep the glottis slightly apart (Stevens 1998 ch. 8: a larger glottal
             # opening than in vowels lets enough air through the constriction for frication while the folds still
             # vibrate); fully adducted, ours were vowel-loud and dark ("love" v -6.9 dB re the vowel, 1250 Hz; men -19,

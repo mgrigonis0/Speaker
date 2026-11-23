@@ -1,0 +1,3 @@
+h after voiced  n   8  voiced share median 1.00  IQR 1.00-1.00  share of h >= 80% voiced 0.88  fully voiceless (<20%) 0.00
+h after sil     n 527  voiced share median 0.45  IQR 0.05-1.00  share of h >= 80% voiced 0.44  fully voiceless (<20%) 0.40
+h other         n   3  voiced share median 1.00  IQR 0.50-1.00  share of h >= 80% voiced 0.67  fully voiceless (<20%) 0.33

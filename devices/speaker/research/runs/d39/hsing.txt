@@ -1,0 +1,14 @@
+# d39: sung h before a vowel, NUS-48E sung (n 539)
+dur        median   0.082  IQR   0.061 ..   0.109  p90   0.130  max   0.249
+bb         median -13.968  IQR -18.929 ..  -8.828  p90  -5.086  max   4.516
+vtilt      median -15.047  IQR -18.528 .. -11.660  p90  -9.070  max  -4.184
+peak_re_v  median  -2.684  IQR  -5.092 ..  -0.875  p90   0.635  max  10.480
+peak_at    median   0.918  IQR   0.886 ..   0.938  p90   0.952  max   0.971
+hb_re_v    median -10.746  IQR -14.404 ..  -6.600  p90  -1.835  max  10.288
+q1         median -12.787  IQR -19.429 ..  -8.170  p90  -3.634  max   9.851
+q2         median -11.239  IQR -15.950 ..  -6.822  p90  -2.635  max  11.706
+q3         median -10.798  IQR -14.623 ..  -6.285  p90  -1.350  max  11.114
+q4         median -10.052  IQR -14.159 ..  -5.548  p90  -1.456  max   8.480
+click      median   1.376  IQR   0.953 ..   2.497  p90   4.904  max  20.762
+after vowel n   7  peak_re_v median -0.1  click median 2.13 p90 5.20
+after sil   n 135  peak_re_v median -3.3  click median 1.06 p90 1.73

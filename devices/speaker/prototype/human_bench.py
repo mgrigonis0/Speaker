@@ -106,6 +106,13 @@ def timeline_from(seg, rel=None):
     if not vt:
         raise ValueError('phrase without a vowel')
     vt.sort(); ev.sort(key=lambda e: e[2])
+    # d39 (SPEAKER_VINPHASE): the man's labels carry no syllables; a vowel's onset = the consonants since the previous vowel
+    # target (maximal onset: a single intervocalic consonant is the onset), its first one when they are all onset-legal
+    # here taken as the last one (conservative for clusters: a coda before it is not moved)
+    SC._VON.clear()
+    for j in range(1, len(vt)):
+        cs = [e for e in ev if vt[j - 1][0] < e[2] < vt[j][0] and e[3] <= vt[j][0] + 1e-9]
+        if cs: SC._VON[j] = (cs[-1][2], cs[-1][1])
     end = seg[-1][1] + off + AR.TAIL
     return [(50, end, vt[0][1])], vt, ev, end
 
