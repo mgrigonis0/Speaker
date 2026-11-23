@@ -343,6 +343,39 @@ def vibrato2(f0, notes, cps):
     return f0 * 2 ** (c / 1200)
 
 
+# d40 (SPEAKER_ORGANIC = "PU,DU,PD,DD,TAU,SW,TW"; off when empty): the per-note pitch attack and wander of real singers.
+# NUS men (1933 vowels, d40_organic.py): every note is different. A share of notes is attacked from below and slides up
+# (10 % start >= 126 c flat, on rising, repeated AND falling steps alike), a share from above, and the pitch wanders
+# slowly (7.9 c, IQR 4.6-14.6); start and slope go together (r -0.75). Ours: on the note, flat (start p10 -35 c, trend
+# IQR -18..+30 c/s vs -37..+133). Per note: from below with probability PU (-DU x lognormal(0, 0.7)), from above with PD
+# (+DD x lognormal), relaxing with TAU; its onset smoothed over 60 ms around 30 ms before the vowel. Wander: an OU process
+# (time constant TW, sd SW) through the line. All seven fitted to the singers' quantiles of start / trend / drift under
+# the same measure (d40_scoopfit2.py). Seeded by the line: renders repeat.
+_org = os.environ.get('SPEAKER_ORGANIC', '')
+ORG = tuple(float(v) for v in _org.split(',')) if _org else None
+
+
+def organic_pitch(f0, notes, vt, cps):
+    if ORG is None: return f0
+    PU, DU, PD, DD, TAU, SW, TW = ORG
+    nf = len(f0); t = np.arange(nf) / cps; c = np.zeros(nf)
+    rng = np.random.default_rng(abs(hash(tuple(round(float(d), 3) for m, d in notes) + tuple(m for m, d in notes))) % (2 ** 32))
+    st = np.cumsum([0.0] + [d for m, d in notes])[:-1]; vts = sorted(v for v, _ in vt)
+    for a_ in st:
+        tv = next((v for v in vts if v >= a_ - 1e-6), None)
+        if tv is None: continue
+        u = rng.random(); g = np.exp(0.7 * rng.standard_normal())
+        D = -DU * g if u < PU else (DD * g if u < PU + PD else 0.0)
+        if D == 0.0: continue
+        t0 = tv - 0.06; on = np.clip((t - t0) / 0.06, 0, 1); on = on * on * on * (10 - 15 * on + 6 * on * on)
+        c += D * on * np.exp(-np.maximum(t - tv + 0.03, 0.0) / TAU)
+    if SW > 0:
+        a = np.exp(-1.0 / (cps * TW)); w = np.zeros(nf); n = rng.standard_normal(nf); w[0] = SW * n[0]
+        for k in range(1, nf): w[k] = a * w[k - 1] + SW * np.sqrt(1 - a * a) * n[k]
+        c += w
+    return np.where(f0 > 0, f0 * 2 ** (c / 1200.0), f0)
+
+
 def vibrato(f0, notes, cps, delay=0.15, ramp=0.25, min_note=0.4):
     """D23: the men's vibrato on the written pitch: a 5.2 Hz sine of sd 0.20 st (amplitude 0.28 st) on notes of at least
     0.4 s, fading in over 0.25 s after 0.15 s (onset not measured: flagged), continuous phase within a note"""
@@ -404,6 +437,13 @@ def targets():
             _T['w'] = _T['w'].copy(); _T['w'][7] = _T['w'][7] * W_OPEN
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
+        if os.environ.get('SPEAKER_VFIT40', '0') == '1' and os.path.exists(os.path.join(REN, 'g_vowels_d40.json')):
+            # d40 (d40_vfit.py): the men's vowel postures refitted to the NUS men's sung vowel quality at our body's size
+            # (their F1-F3 x 0.911, our median F2 / F3 ratio: uniform tract-length scaling, Nearey). Ours were ~10 % more
+            # closed in F1 on top of the size (ah 479 vs 547, ow end 376 vs 410, ey end 344 vs 365, iy 293 vs 334 Hz):
+            # "Home home on the range" heard as "hung hung ... ring". Corrected through the engine on the suite lines.
+            for k_, r_ in json.load(open(os.path.join(REN, 'g_vowels_d40.json'))).items():
+                if not k_.startswith('_') and k_ in _T: _T[k_] = np.array(r_['x'])
         if os.environ.get('SPEAKER_FEMV', '0') == '1' and os.path.exists(os.path.join(REN, 'g_vowels_fem_d37.json')):
             # d37: the woman's own vowel postures (d37_ffit.py: fitted in her anatomy to the library women's sung F1 / F2;
             # her front vowels' F2 had come out 2-3 st under theirs with the man's postures), along the voice axis: a
@@ -584,12 +624,32 @@ _dy = os.environ.get('SPEAKER_DYN', '')
 DYN_A, DYN_TAU, DYN_B = (tuple(float(v) for v in _dy.split(',')) + (0.0, 0.0, 0.0))[:3] if _dy else (0.0, 0.06, 0.0)
 _DYN_ONS = []
 ERV = os.environ.get('SPEAKER_ERV', '0') == '1'
+PREPHON = os.environ.get('SPEAKER_PREPHON', '0') == '1'      # d40: voiced phrase starts: folds first, rise to the voice
+VOICELESS_START = ('hh', 'h', 'p', 't', 'k', 'f', 'th', 's', 'sh', 'ch')
+_T_VOICE = [None]
 PREBREATH = float(os.environ.get('SPEAKER_PREBREATH', '0'))
 DYN_L0 = float(os.environ.get('SPEAKER_DYN_L0', '0'))   # d36: notes shorter than this (s) do not swell; full at +0.3 s
 
 
+# d40 (SPEAKER_NDECAY, dB / s; 0 = off): a sung note eases off. NUS men's vowels lose level through the note (straight-line
+# slope median -3.8 dB/s, IQR -9.6..+0.5; d40_organic.py), ours -0.8 with the organic pitch (-1.8 without): the breath held
+# every note's pressure flat. From each note's vowel onset its pressure x 2^(NDECAY t / 8.5): SPL rises ~8.5 dB per
+# doubling of the subglottal pressure (Titze 1994; d36's 8-9), so the level falls NDECAY dB/s; the next note restarts
+# (the 20 ms smoothing joins them). NDECAY fitted to the median gap (-3.0).
+NDECAY = float(os.environ.get('SPEAKER_NDECAY', '0'))
+
+
 def dyn_gain(nf, cps):
     g = np.ones(nf)
+    if NDECAY != 0 and _DYN_ONS and DYN_A <= 0 and DYN_B <= 0:
+        t = np.arange(nf) / cps; ons = list(_DYN_ONS) + [(1e9, 1, 0.0)]
+        for (tv, stv, dur), (tn, _, _) in zip(ons[:-1], ons[1:]):
+            s = (t >= tv) & (t < tn - 0.08)
+            g[s] = 2.0 ** (NDECAY * (t[s] - tv) / 8.5)
+            s2 = (t >= tn - 0.08) & (t < tn)                       # the next onset's consonants: back up over 80 ms
+            if s2.any(): g[s2] = np.interp(t[s2], [tn - 0.08, tn], [g[s][-1] if s.any() else 1.0, 1.0])
+        k = max(1, int(0.02 * cps))
+        return np.convolve(np.r_[np.full(k, g[0]), g, np.full(k, g[-1])], np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
     if (DYN_A <= 0 and DYN_B <= 0) or not _DYN_ONS: return g
     t = np.arange(nf) / cps
     ons = list(_DYN_ONS) + [(1e9, 1, 0.0)]
@@ -605,6 +665,15 @@ def dyn_gain(nf, cps):
     return np.convolve(np.r_[np.full(k, g[0]), g, np.full(k, g[-1])], np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
 
 
+def geo_onset_thr(f0):
+    """cmH2O: v2's geometric folds' onset threshold for a note f0 (Hz), fully adducted (v2.run's pon, without its lag)"""
+    import v2
+    fp = v2.geo_params(); L0, fnat, pth0, pthx = fp[0], fp[1], fp[13], fp[14]
+    rat = min(max(f0 / fnat, 0.36), 2.56); Lg = L0 * np.sqrt(rat)
+    a0 = v2.A_ADD * v2.FOLD_L; a0 = a0 - min(max(a0, 0.0), v2.PGAP * v2.FOLD_L)
+    return 10.0 * (0.14 + 0.06 * (f0 / fnat) ** 2) + pthx * max(a0, 0.0) / Lg * 10.0
+
+
 def breath(f0_frames, cps, N, t_voice=None, start=None):
     """lung pressure per sample (dyn / cm^2) for a target pitch per frame (Hz); off -> v2.lung(N, 5.7). start: the rise's
     start (s), as the ear placed it (SPEAKER_ONSET=2); None = the rule in force"""
@@ -614,9 +683,15 @@ def breath(f0_frames, cps, N, t_voice=None, start=None):
     P = breath_frames(f0_frames, cps) * dyn_gain(len(f0_frames), cps)
     Ps = np.interp(np.arange(N) / v2.FS, np.arange(len(P)) / cps, P)
     start = 0.0 if start is None else float(start)
-    if BREATH_ONSET and t_voice is not None:
+    if (BREATH_ONSET or PREPHON) and t_voice is not None:
         pt = float(P[min(len(P) - 1, int(t_voice * cps))])
-        start = max(0.0, t_voice - 0.45 * (2 / np.pi) * np.arcsin(np.sqrt(min(1.0, P_ONSET_THR / pt))))
+        thr = P_ONSET_THR
+        if PREPHON:
+            # d40: the threshold of the folds in use, at the first note (v2's geometric glottis: its onset law,
+            # 1.4 + 0.6 (f0 / f_nat)^2 + PTHX x rest half-gap, cmH2O; P_ONSET_THR 3.88 was measured on the old folds and
+            # put the voice of vowel starts 39-59 ms before the first label)
+            thr = geo_onset_thr(float(f0_frames[min(len(f0_frames) - 1, int(t_voice * cps))]))
+        start = max(0.0, t_voice - 0.45 * (2 / np.pi) * np.arcsin(np.sqrt(min(1.0, thr * 980.0 / pt if pt > 1000 else thr / pt))))
     return v2.lung(N, 1.0, start=start) * Ps
 
 
@@ -1476,7 +1551,16 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 # M14: the true opening grows from contact (0) at the same rate
                 aopen[i, closed] = np.maximum(aopen[i, closed], np.minimum(aopen[i1, closed], grow - 0.01))
     shapes = {v: frame_areas(T[v], n) for v in set(v for _, v in vt)}
-    if PREBREATH > 0:
+    # d40 (SPEAKER_PREPHON): a phrase that starts with a voiced sound starts the way singers do it, folds together first
+    # (the prephonatory set) and the breath's rise placed so the pressure reaches the onset threshold at that sound (a1's
+    # rule, applied by the caller: art['t_voice']). Ours opened the glottis until 50 ms before the first phone while the
+    # lungs rose from 0: 150-250 ms of breath noise before the voice (2-8 kHz -24 dB re the vowel at a w; the NUS singers
+    # -43 at glides / liquids, -35 at vowels, d40_onset.py): "Wing" sung as "chwing". Voiceless starts (h, s, f, p t k) keep
+    # the open glottis (their noise is the consonant).
+    _first = sorted([(a, p) for k, p, a, b in ev] + [(t, v) for t, v in vt])[0] if (ev or vt) else (0.0, '')
+    _vstart = PREPHON and PH.get(_first[1], _first[1]).lower() not in VOICELESS_START
+    _T_VOICE[0] = float(_first[0]) if _vstart else None
+    if PREBREATH > 0 and not _vstart:
         # d36 (SPEAKER_PREBREATH): before the phrase's first sound the glottis is open (the breath's position: inhaled,
         # not yet phonating) and closes over PREBREATH s into the first phone. The plan had it shut from t = 0 while the
         # lungs pressurise, which the geometric glottis voices ("A happy birthday"); a singer adducts at the onset.
@@ -1494,4 +1578,4 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 events=[(k, PH.get(p, p), a, b, p) for k, p, a, b in ev],
                 releases=[(b, PH.get(p, p)) for k, p, a, b in ev if k == 'stop'], n_chunks=nchunk, vowel_targets=vt, vw=vw, opening=opening,
                 sonorants=[(p, k, e, int(np.argmax(e))) for p, k, e in son], vowel_shapes=shapes, x=x,
-                teeth=teeth)                    # incisors at the start of the lip tube (g_tract lip_th + protrusion); C3: s / z move it
+                teeth=teeth, t_voice=_T_VOICE[0])                    # incisors at the start of the lip tube (g_tract lip_th + protrusion); C3: s / z move it

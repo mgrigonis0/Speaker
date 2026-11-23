@@ -56,11 +56,12 @@ def render_ours(text, notes):
         f0 = SC.note_f0(art['notes'], art['events'], nf, cps, art.get('_sylls'))
     N = int(nf / cps * v2.FS)
     hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
-    areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N)
+    areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N, t_voice=art.get('t_voice'))   # d40: PREPHON
     v2.LAB_SPANS = [(a, b) for k_, ph, a, b, p in art['events'] if ph in ('f', 'v')]     # d37: V2_LABDENT
     go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f, Pl,
                             teeth=art['teeth'], holds=hv, releases=art.get('releases'))
     fv = SC.vibrato(f0, art['notes'], cps)      # d34: SPEAKER_VIB (off: f0 unchanged); the ear follows the sung target
+    fv = SC.organic_pitch(fv, art['notes'], art['vowel_targets'], cps)   # d40: SPEAKER_ORGANIC (off: unchanged)
     cmd = SC.pitch_command(fv, areas, art['lens'], cps)
     (y, ug, ag), _ = SC.ear(go, cmd, fv, tt < t, cps, 400.0)
     if SC.INHALE > 0:
