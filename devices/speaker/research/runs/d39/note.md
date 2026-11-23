@@ -109,3 +109,16 @@ ih -14.7, ae -15.2, aa -20.5, ow -25..-30, aw -23.9, eh -13.7, uu -27.8, er -19.
 (~6 dB), least on er / ih / eh (1.6-2.6). NUS women -13.6; our soprano (+15 st) -8.5 (brighter; pitch-confounded: she
 sings far higher than the NUS women). d36 found the man's held /a/ at the singers' A1-A3 (21.6 vs 24-25): reconcile the
 two measures (held vowel vs sung line, A3 vs the whole 1.5-8 kHz band) before building anything on "muffled".
+
+## 9. The consonant cap (`SPEAKER_MAXCONS`), and clicks over all 22 lines (`d39_click.py`)
+- Singers (d39 cshare.txt, NUS sung, consonants between two vowels, n 1840): on 0.2-0.4 s vowel-to-vowel intervals the
+  consonants take a median 0.41-0.45 and p90 0.74-0.75 of it; clusters there are not compressed (time / sum of singles
+  0.95-1.20), only below 0.2 s (0.74). Ours: a hand-picked cap 0.5 of the note, all consonants scaled in proportion
+  ("its fleece" t s f l -> l 34 ms; singers' fl l 78).
+- SPEAKER_MAXCONS 0.74 (the p90): "its fleece" s 58 -> 86, f 43 -> 64, l 34 -> 50 ms. Suite D39GM (G + 0.74): smooth
+  -2.938 (G -2.837), Whisper 0.539 (G 0.516); per line vs G: sweet swans +0.59, row +0.39, but Bright summer fields
+  -1.13, She sells -0.90. Mixed: a single cap moves whole clusters and takes the time from the vowels; singers time each
+  consonant differently (clusters.txt: s keeps its length, the l / r after an obstruent shrinks). Off, not in the
+  candidate. Next form: per-consonant cluster timing from clusters.txt, not a cap.
+- Click events over the 22 suite lines (d39_click.py; flags within 15 ms = one event): A 24, G 6, F 6, GM 6. G's six sit
+  on stop / affricate releases (k "chariot", k "twinkle", t "let", p "Happy", dZ "jingle" x2): plausibly real bursts.

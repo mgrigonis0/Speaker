@@ -170,7 +170,11 @@ HOLD = {'stop_vl': 0.117, 'stop_vd': 0.078, 'fric_vl': 0.131, 'S': 0.177, 'fric_
 # already gives a half-depth width of ~(0.153 + 0.104) / 2 = 0.13 s; a 0.118 s hold on top made it 0.25 s (judge_geo)
 TRANS = {'r': (0.153, 0.104)}             # (entry, exit) for r; everything else CV_TRANS both ways
 GLIDE_TR = 0.04                           # w / y label durations include their transitions (hand-picked split: flagged)
-MAX_CONS = 0.5                            # share of a note its consonants may take (hand-picked: flagged)
+MAX_CONS = float(os.environ.get('SPEAKER_MAXCONS', '0.5'))   # share of a note its consonants may take (hand-picked: flagged)
+# d39 (SPEAKER_MAXCONS 0.74, fitted): NUS sung, consonants between two vowels (d39 cshare.txt, n 1840): on 0.2-0.4 s
+# vowel-to-vowel intervals (where the cap binds; n 1031) they take a median 0.41-0.45 and a 90th percentile 0.74-0.75 of
+# it, and clusters are NOT compressed there (time / sum of singles 0.95-1.20; 0.74 only below 0.2 s). 0.5 squeezed
+# "its fleece" (t s f l) to a third of its singles (l 34 ms vs the singers' fl l 78).
 PH = {'B': 'b', 'P': 'p', 'M': 'm', 'F': 'f', 'V': 'v', 'TH': 'th', 'DH': 'dh', 'T': 't', 'D': 'd', 'N': 'n',
       'S': 's', 'Z': 'z', 'L': 'l', 'SH': 'sh', 'ZH': 'zh', 'K': 'k', 'G': 'g', 'NG': 'ng', 'R': 'r', 'Y': 'j',
       'W': 'w', 'HH': 'hh'}
