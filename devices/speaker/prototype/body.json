@@ -289,10 +289,10 @@
   "why": "the glottal jet's critical Reynolds number (Story's LeTalker 1200); the jet's own Re = speed x slit width / nu. Vowel jets at our flows stay under it (Re max 650-1050), h / aspiration (open glottis, Re ~2000-3000) exceed it."
  },
  "V2_GJT": {
-  "value": "8",
-  "kind": "fitted",
-  "since": "d34",
-  "why": "the fully turbulent glottal jet's excess gain x (1 + 8 (1 - (1200/Re)^2)) over D25's vowel-calibrated law. Fitted to one measured target: aspiration p/t/k release->voicing (d24_vot2), our mean over a-C-a / i-C-i / u-C-u -19.2 dB vs the NUS men -19.7 (n 135; was -25). h in 'home' -30 -> -13.8 dB (men -10, partly voiced), vowel HNR unchanged (G3 29.8, C3 26.5). ASR suite 0.670 -> 0.705 ('the cold night' heard again)."
+  "value": "0",
+  "kind": "measured",
+  "since": "d39",
+  "why": "the d34 turbulent excess is stale since the geometric glottis (d36): a-C-a aspiration 19 dB over the NUS men; 0 puts p/t/k aspiration within ~5 dB in every context and the h at -11..-16 dB re vowel (singers -14) (runs/d39 §1). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those'). Was: 8 (d34)."
  },
  "SPEAKER_OPEN_MODE": {
   "value": "jaw",
@@ -449,5 +449,59 @@
   "kind": "modelled+fitted",
   "since": "d37",
   "why": "D24's palate-wall noise source at 0.3 (t / k bursts toward the singers'; item 4). User by ear 2026-11-22 17:26 on the ALLREALISM pairs (\"has organicity indeed, words are just a bit clearer\"); default 19:03 (\"for now, yes, go\"). Whisper alone had it slightly worse (runs/d37)."
+ },
+ "SPEAKER_F0SHAPE": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d38",
+  "why": "the note change shaped and centred early in the syllable's first voiced consonant (d38 research). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+ },
+ "SPEAKER_VPSON": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d38",
+  "why": "the velum closes into a w / y / l / r after a nasal (d38). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+ },
+ "SPEAKER_WHOLD": {
+  "value": "0.145",
+  "kind": "fitted",
+  "since": "d38",
+  "why": "sung w hold (d38 words.txt). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+ },
+ "SPEAKER_H_ADD": {
+  "value": "0.9",
+  "kind": "fitted",
+  "since": "d39",
+  "why": "the h's glottal opening, fitted to the NUS singers' voicing through h (after a sound 1.00; ours 0.81) (runs/d39 §1). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+ },
+ "SPEAKER_VINPHASE": {
+  "value": "all",
+  "kind": "modelled+fitted",
+  "since": "d39",
+  "why": "the vowel's movement starts with its onset's gesture (in-phase onsets), VVIN 0.28 s fitted to the singers' F2 share at a stop (runs/d39 §5); for h the vowel is reached in the h. User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+ },
+ "SPEAKER_VFRIC_ADD": {
+  "value": "0.92",
+  "kind": "fitted",
+  "since": "d39",
+  "why": "voiced sibilants' slight glottal opening, fitted to the NUS singers' word-final z (hiss -20 dB, voiced 0.55; ours -23 / 0.36) (runs/d39 §2). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+ },
+ "SPEAKER_VFRIC_SET": {
+  "value": "Z,ZH",
+  "kind": "measured",
+  "since": "d39",
+  "why": "v / dh keep full adduction: the singers' v is fully voiced (n 233). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+ },
+ "SPEAKER_SONHOLD": {
+  "value": "1",
+  "kind": "fitted",
+  "since": "d39",
+  "why": "sonorant holds follow the vowel length, slopes from the NUS singers (d38 cdur.txt) (runs/d39 §4). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+ },
+ "SPEAKER_HOMORG": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d39",
+  "why": "same-place stop pairs are one closure; d/t hand the tongue tip to their own z/s (runs/d39 §3). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
  }
 }
