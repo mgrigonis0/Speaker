@@ -169,10 +169,10 @@
   "why": "consonant tongue body from men's locus equations (F1 + F2 body; l excluded) (runs/d18-d21). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
  },
  "SPEAKER_NVN": {
-  "value": "1",
-  "kind": "design",
-  "since": "d22",
-  "why": "the velum stays low between nasals (Bell-Berti 1976): its flapping was the alien pitch wobble (runs/d22). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\")"
+  "value": "2",
+  "kind": "modelled",
+  "since": "d41",
+  "why": "the velum makes a trough between two nasals at its measured speed (Bell-Berti & Krakow 1991; R35 MOCHA EMA) instead of D22's hold, which kept 'home home on' fully nasal for 0.8 s ('hung hung round'); 22 lines +0.042 nats, Whisper 0.619 -> 0.633 (runs/d41 §3). User by ear 2026-11-24 05:28 on listen_d41: 'the organic attacks are indeed nice', the slow wander 'sounds like a really bad singer' (SW 0); go 05:29. Was: 1."
  },
  "SPEAKER_VSET": {
   "value": "low2",
@@ -515,5 +515,11 @@
   "kind": "fitted",
   "since": "d40",
   "why": "the men's vowel postures refitted to the NUS men's sung vowel quality at our body's size (their F1-F3 x 0.911), engine-corrected (renders/g_vowels_d40.json; runs/d40 §2, §6). User by ear 2026-11-24 01:55 on listen_d40 A/B/C: B best for 'Wing' (C still some 'hh'), B / C best on the other lines (C's pitch wobble rejected on 'Happy birthday'); default 02:00 ('yes, start with fixes')."
+ },
+ "SPEAKER_ORGANIC": {
+  "value": "0.397452,212.883,0.161369,424.062,0.224938,183.828,0.125498,200.134,0.228978,0,0.304442",
+  "kind": "fitted",
+  "since": "d41",
+  "why": "per-note pitch attack by melodic step (rise / repeat / fall), fitted to the NUS men's start quantiles (runs/d41 §2); the wander (SW) set to 0 by the user's ear. User by ear 2026-11-24 05:28 on listen_d41: 'the organic attacks are indeed nice', the slow wander 'sounds like a really bad singer' (SW 0); go 05:29."
  }
 }
