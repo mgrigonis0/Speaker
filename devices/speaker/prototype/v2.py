@@ -392,6 +392,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
     ngl = 0.0; ngw = 0.0
     nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
+    nl3 = 0.0      # d42: V2_OPOLE's second pole
     am_last = 1.0      # C2: the onset limiters' sqrt-amplitude states
     af_ = 1.0 - np.exp(-DT / gfall) if gfall > 0.0 else 1.0     # (an argument: numba freezes globals in its cache)
     A = cA.copy(); l = cl.copy(); V = A * l
@@ -399,7 +400,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     u = np.zeros(ne); urad = np.zeros(ne)
     x1 = 0.0; x2 = 0.0; v1 = 0.0; v2 = 0.0; xb = 0.0; vb = 0.0
     out = np.zeros(N); ug_o = np.zeros(N); a1_o = np.zeros(N)
-    tr = np.zeros((N if trace else 1, 9))      # D2 probe (+ d35: Ps, Pt, glottal flow): amin, v used, U/A, Bernoulli speed of the drop across the constriction, the drop, ucon
+    tr = np.zeros((N if trace else 1, 11))      # D2 probe (+ d35: Ps, Pt, glottal flow): amin, v used, U/A, Bernoulli speed of the drop across the constriction, the drop, ucon
     psl = 0.0; ptl = 0.0; adg = np.exp(-2 * np.pi * 20.0 * DT)
     vj = 0.0; aj = np.exp(-2 * np.pi * 500.0 * DT); ugl = 0.0        # ugl: |glottal flow| low-passed at 500 Hz (rev. 7)
     # R37 band split of every edge flow: states = low-passes at 5 Hz, 0.8, 2, 4, 8 kHz
@@ -608,7 +609,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             pu = p[ku - 1] if ku > 0 else 0.0
             pd = p[kd + 1] if kd < ncell - 1 else 0.0
             tr[n, 0] = amin; tr[n, 2] = abs(ucon) / amin; tr[n, 3] = np.sqrt(2 * abs(pu - pd) / RHO); tr[n, 4] = pu - pd
-            tr[n, 5] = ucon
+            tr[n, 5] = ucon; tr[n, 9] = kmin
             tr[n, 1] = min(vj, np.sqrt(2 * max(pls[n], 0.0) / RHO))
         if gate == 0:
             on_ = amin < 0.5 and ucon > 0
@@ -657,6 +658,14 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 a1_ = np.exp(-2 * np.pi * min(max(fc_, 50.0), 10000.0) * DT)
                 nl1 = a1_ * nl1 + (1.0 - a1_) * noise[n]; nl2 = al2 * nl2 + (1.0 - al2) * noise[n]
                 nz1 = nl1; nz2 = nl2
+                if fp[48] > 0.0:
+                    # d42 (V2_OPOLE = k): the oral jet's turbulence spectrum falls more steeply well above the Strouhal
+                    # corner (Shadle 1985 obstacle spectra; Stevens 1998 ch. 3: the source falls with frequency once the
+                    # eddies are much smaller than the jet): a second pole at k x fc. With the radiation's +6 dB/oct a
+                    # single pole left our s / sh flat to 16 kHz (sh 11-16 kHz +12 dB re the NUS singers, runs/d42)
+                    ao_ = np.exp(-2 * np.pi * min(fp[48] * max(fc_, 50.0), 20000.0) * DT)
+                    nl3 = ao_ * nl3 + (1.0 - ao_) * nl1
+                    nz1 = nl3 * np.sqrt(1.0 + 1.0 / (fp[48] * fp[48]))
             base = g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07)
             sq = (1.0 - w) * jaq * (v_ / C) ** 2 * base * nz1
             sd = w * jad * (v_ / C) * base * nz1
@@ -1057,7 +1066,8 @@ def geo_params():
             e('V2_GEO_XR1', g(0.03, 0.03)), e('V2_GEO_XR2', g(0.06, 0.05)), np.radians(e('V2_GEO_PHI', g(70.0, 50.0))),
             e('V2_GEO_SKEW', g(0.0, 0.2)), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, 0.3)), e('V2_GEO_XREL', 1.0),
             e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0),
-            float(os.environ.get('V2_RELJET', '0')), float(os.environ.get('V2_GEO_ONSET', '0'))]
+            float(os.environ.get('V2_RELJET', '0')), float(os.environ.get('V2_GEO_ONSET', '0')),
+            float(os.environ.get('V2_OPOLE', '0'))]      # d42: fp[48], the oral jets' second source pole (k x fc; 0 = off)
 
 
 def _shut(f):
@@ -1097,6 +1107,32 @@ def _seal(areas, cps, a, b):
     if k == 0: return max(a, t[0])
     f = (m[k - 1] - 0.01) / max(m[k - 1] - m[k], 1e-12)
     return min(b, max(a, t[k - 1] + f / cps))
+
+
+# d42 (V2_RADDIR = k; 0 = off): what a listener hears is not the on-axis point-source pressure d/dt U at every
+# frequency. A piston of radius a (the lip opening) radiates power W = U^2 Re Z_rad, Re Z_rad = rho c / A (1 -
+# J1(2ka) / ka): +6 dB/oct while ka << 1, flat once ka >> 1 (Morse 1948; Flanagan 1972 ch. 3: the mouth as a piston in
+# a sphere). Sung voices are strongly directional above ~4 kHz (Marshall & Meyer 1985; Monson, Hunter & Story 2012), so
+# a microphone off the mouth's axis, or a room, hears about the power response: d/dt U through a first-order low-pass at
+# f_d = k sqrt(2) c / (2 pi a) (|H|^2 = 1 / (1 + (f / f_d)^2), the power response's small / large ka limits), a from the
+# lip opening, sample by sample. k (the listener's angle / room, one number) fitted to the NUS singers' vowel bands
+# 4-16 kHz (runs/d42). The nose's flow passes the same filter (a nasal's lips are shut: f_d is then very high).
+RADDIR = float(os.environ.get('V2_RADDIR', '0'))
+
+
+@nb.njit(cache=True)
+def _raddir_run(y, alip, k, fs):
+    out = np.empty_like(y); z = 0.0
+    for n in range(len(y)):
+        a = np.sqrt(max(alip[n], 1e-4) / np.pi)
+        fd = min(k * 1.41421356 * C / (2.0 * np.pi * a), 0.45 * fs)
+        g = np.exp(-2.0 * np.pi * fd / fs)
+        z = g * z + (1.0 - g) * y[n]; out[n] = z
+    return out
+
+
+def raddir(y, alip):
+    return _raddir_run(np.ascontiguousarray(y, float), np.ascontiguousarray(alip, float), RADDIR, float(FS))
 
 
 def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None, holds=None, releases=None):
@@ -1184,6 +1220,8 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
         if len(bad):
             raise NonFinite(bad[0] / FS)
     y = np.diff(o, prepend=0.0) * FS            # radiated pressure ~ d/dt of the outflow
+    if RADDIR > 0.0:
+        y = raddir(y, np.interp(t, tf, areas[:, -1]))
     y = resample_poly(y, 1, 4)
     return y, ug, ag
 
