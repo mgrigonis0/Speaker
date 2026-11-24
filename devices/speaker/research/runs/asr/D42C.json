@@ -1,5 +1,5 @@
 {
- "mean": 0.6357857142857143,
+ "mean": 0.573,
  "lines": {
   "row": {
    "ref": "Row row row your boat gent-ly down the stream",
@@ -70,6 +70,46 @@
    "ref": "Bright summer fields of yellow grain",
    "hyp": "Right, Summerfield's a yellow brain.",
    "acc": 0.167
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry have a little lamb makes these wild white past snow.",
+   "acc": 0.455
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "London Bridge is falling, my fair lady.",
+   "acc": 0.875
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "Old Mutt-Bong will have a farm.",
+   "acc": 0.2
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "Oh my darling, famine pine!",
+   "acc": 0.5
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "His windows sweep chariot, permanent for who carry me home.",
+   "acc": 0.5
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "Honk honk on the rain, wear the beer and the antelope!",
+   "acc": 0.5
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "Chingle Bell, Chingle Bell, Chingle all the way!",
+   "acc": 0.375
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "A silent night all night always come, always bright",
+   "acc": 0.3
   }
  }
 }

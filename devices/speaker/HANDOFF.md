@@ -905,3 +905,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     next), ours plateau; slower consonants (`SPEAKER_SKIN`) matched it but cost -0.378 nats; a slow V-to-V move
     (`SPEAKER_VVO`, Ohman) did not produce it. Open: verify the measure before the next model. Listening
     `renders/listen_d41/*_A_B_C_D.mp3`.
+
+67. **d42 (`runs/d42`, 2026-11-24, Opus 5.5): the harsh s / sh / h and the anTelope t.** NVN 2 and the organic attacks
+    without wander became the default. Measured fricatives vs the NUS singers (`d42_fric.py`): the s 9 dB loud (a stale
+    C3 calibration: d36's glottis made the vowels 6.6 dB quieter), sh / h / vowel tops flat to 16 kHz, the soprano's t
+    burst bright above 11 kHz. Modelled: a second pole for the oral jet (V2_OPOLE), the glottal wall source refitted
+    (V2_GWALL 1.4), the listener's radiation (V2_RADDIR). All off; listen_d42 A / B / C for the ear. Debts: z hiss,
+    s front cavity, soprano front-tube resonance, f.

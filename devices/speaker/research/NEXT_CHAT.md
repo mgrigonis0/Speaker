@@ -1,3 +1,16 @@
+# UPDATE 2026-11-24 ~07:00 (d42, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d41's + SPEAKER_NVN 2 + SPEAKER_ORGANIC (11 values, SW 0) (user's go 05:29).
+Gate passes. Note: research/runs/d42/note.md.
+- Harsh s / sh / h measured vs NUS singers (d42_fric.py): s +9 dB too loud (C3's jet gain was set re the old glottis'
+  vowel; d36's geometric glottis is 6.6 dB quieter at the same pressure), sh / h / vowels too strong above 8 kHz,
+  the soprano's anTelope t burst has its energy above 11 kHz (+5 dB re 2-6 kHz; singers -22).
+- New switches, OFF: V2_OPOLE (oral jet's second source pole, k 3), V2_RADDIR (listener's radiation: power response of
+  the lip piston); refit of V2_GWALL 8 -> 1.4 (2 with RADDIR). B = OPOLE 3 + GWALL 1.4: clarity -0.007 nats, Whisper
+  0.585 -> 0.609; C = B + RADDIR 1, GWALL 2: -0.033 / 0.573. Cost: the z's hiss -6 -> -12 dB re singers; click events
+  5 -> 9-10 on stop releases.
+- Waiting for the user's ear: renders/listen_d42/{home,mary,happy,shells}_{men,soprano}_A_B_C.mp3. Nothing default
+  before a go. Open: the z's jet speed, the s's front cavity, the soprano's ~14 kHz front-tube resonance, f's 10.5 kHz.
+
 # UPDATE 2026-11-24 ~05:30 (d41 end, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d40's B (PREPHON + VFIT40 on top of E). Gate passes. Note: research/runs/d41/note.md.
 - New switches, OFF: SPEAKER_NVN=2 (velum trough between nasals, measured speed: fixes "home/on" nasal vowels; 22 lines
