@@ -183,6 +183,14 @@ DIPH = {'OW': ('ow0', 'ow1'), 'EY': ('ey', 'ih'), 'AY': ('aa', 'ih'), 'OY': ('aw
 # D19 (runs/d19): ow and aw from the NUS men's sung paths (25 % -> 90 %): ow 521 / 1109 -> 430 / 1038 (the VocalSet "row"
 # glide sat after r: F2 911, 200 Hz back of the men's); aw 701 / 1350 -> 536 / 1152 (was aa -> uh: F2 1083 -> 1040)
 NVN = os.environ.get('SPEAKER_NVN', '0') == '1'     # D22: the velum stays lowered between nasals with no obstruent between
+# d41 (SPEAKER_NVN=2): between two nasals the velum makes a TROUGH, not a hold: it rises after the first and lowers for the
+# second, and when the vowel between is short the two movements overlap and it rises only partway (Bell-Berti & Krakow 1991;
+# Kent, Carney & Severeid 1974: the trough deepens with the vowel's length). D22's hold kept the port fully open (1.04 cm^2)
+# through "home home on" (m - h - o - m - a - n, 0.8 s): both vowels fully nasal, heard "hung hung round". NVN=2: no fill,
+# and every nasal's velum moves at the measured speed (R35: MOCHA EMA, 10-90 % in 70 ms; the 35 ms swings that made D22
+# needed were the hand-picked VP_TRANS), so a short gap gives a partial trough by itself.
+NVN2 = os.environ.get('SPEAKER_NVN', '0') == '2'
+if NVN2: VP_MEAS = True
 XOVER = os.environ.get('SPEAKER_XOVER', '0') == '1'     # D19: consonant clusters cross over (no vowel between)
 if os.environ.get('SPEAKER_DIPH', '0') == '1':
     DIPH.update({'OW': ('ow0m', 'ow1m'), 'AW': ('aw0', 'aw1')})
@@ -357,15 +365,24 @@ ORG = tuple(float(v) for v in _org.split(',')) if _org else None
 
 def organic_pitch(f0, notes, vt, cps):
     if ORG is None: return f0
-    PU, DU, PD, DD, TAU, SW, TW = ORG
+    if len(ORG) == 11:
+        # d41: the attack conditioned on the step from the previous note (rise >= 50 c / repeat / fall <= -50 c): NUS men
+        # attack 27-28 % of notes after a rise from >= 60 c below, 17 % repeats, 11-13 % after a fall (the pitch rises
+        # more slowly than it falls: Sundberg 1979; Xu & Sun 2002). "PUr,DUr,PUs,DUs,PUf,DUf,PD,DD,TAU,SW,TW" fitted
+        # per class to the singers' quantiles (d41_scoopfit.py).
+        PUc = (ORG[0], ORG[2], ORG[4]); DUc = (ORG[1], ORG[3], ORG[5]); PD, DD, TAU, SW, TW = ORG[6:]
+    else:
+        PU, DU, PD, DD, TAU, SW, TW = ORG; PUc = (PU, PU, PU); DUc = (DU, DU, DU)
     nf = len(f0); t = np.arange(nf) / cps; c = np.zeros(nf)
     rng = np.random.default_rng(abs(hash(tuple(round(float(d), 3) for m, d in notes) + tuple(m for m, d in notes))) % (2 ** 32))
     st = np.cumsum([0.0] + [d for m, d in notes])[:-1]; vts = sorted(v for v, _ in vt)
-    for a_ in st:
+    for k_, a_ in enumerate(st):
         tv = next((v for v in vts if v >= a_ - 1e-6), None)
         if tv is None: continue
+        step = 100.0 * (notes[k_][0] - notes[k_ - 1][0]) if k_ > 0 else 0.0
+        c_ = 0 if step >= 50 else (2 if step <= -50 else 1)
         u = rng.random(); g = np.exp(0.7 * rng.standard_normal())
-        D = -DU * g if u < PU else (DD * g if u < PU + PD else 0.0)
+        D = -DUc[c_] * g if u < PUc[c_] else (DD * g if u < PUc[c_] + PD else 0.0)
         if D == 0.0: continue
         t0 = tv - 0.06; on = np.clip((t - t0) / 0.06, 0, 1); on = on * on * on * (10 - 15 * on + 6 * on * on)
         c += D * on * np.exp(-np.maximum(t - tv + 0.03, 0.0) / TAU)
@@ -489,6 +506,13 @@ VINPHASE = os.environ.get('SPEAKER_VINPHASE', '')
 # 0.95 50 ms later; C 89 ms): starting with the approach (EMA ~0.08-0.10 s before contact), 0.28 s gives 0.26 / 0.75 / 0.95.
 # Fitted (one number, three points). An h keeps VV_TRANS: it has no approach of its own and its vowel is reached in it.
 VV_IN = float(os.environ.get('SPEAKER_VVIN', '0.28'))
+# d41 (SPEAKER_VVO = T s; 0 = off): Ohman's (1966) V-C-V: the tongue body moves from one vowel to the next ACROSS the
+# consonant, slowly, and the consonant's constriction rides on it at its own speed. Singers' F2 bends toward the next
+# consonant ~110 ms before it and is still settling ~75 ms after it (NUS men, d41_trans.py), ours plateaued; slowing the
+# consonants instead (SPEAKER_SKIN) matched the joins but cost clarity (-0.378 nats, Whisper 0.619 -> 0.368): the
+# constrictions stay fast. A vowel after an onset consonant takes over in one minimum-jerk move of T s centred on the
+# onset consonant's middle; T fitted through the engine to the joins (d41_vvofit.py).
+VVO = float(os.environ.get('SPEAKER_VVO', '0'))
 _VON = {}          # vowel target index -> (onset gesture start s, first onset phone): filled by timeline()
 # d39 (SPEAKER_SONHOLD): a sung sonorant lasts longer when its vowel does (NUS-48E sung, d38 cdur.txt, n 852 w / 697 l /
 # 590 r / 1006 nasals onset; codas l 167, r 332, nasal 2097: label duration = a + b x V, V = the vowel's length <= 1.2 s;
@@ -522,7 +546,25 @@ def onset_holds(onset, prev_coda):
     return out
 
 
+# d41 (SPEAKER_SKIN = json {class: [approach x, release x]}; '' = off): sung gesture kinetics. Our consonants move at read
+# speech's speeds (MOCHA EMA, KIN_EMA). Singers' vowels flow: F2 is still moving 70-118 ms after an onset consonant (NUS men
+# median: stop 70, nasal 77, fric 74, l 81, r 118, w 76, y 108, h 104) and starts bending 71-124 ms before the next one
+# (stop 124, nasal 106, fric 103, l 76, r 71), where ours plateaued within 25-96 ms and turned in the last 31-93
+# (d41_trans.py). Each class's approach / release time x its factor, fitted through the engine to those medians
+# (d41_skinfit.py). 'h' -> the vowel's move through an h takes VV_IN like the others (its own VV_TRANS was the speech one).
+_skin = os.environ.get('SPEAKER_SKIN', '')
+SKIN = json.loads(_skin) if _skin else {}
+SKIN_CLASS = {**{p: 'stop' for p in ('P', 'B', 'T', 'D', 'K', 'G')}, **{p: 'nasal' for p in ('M', 'N', 'NG')},
+              **{p: 'fric' for p in ('F', 'V', 'TH', 'DH', 'S', 'Z', 'SH', 'ZH')}, 'L': 'l', 'R': 'r', 'W': 'w', 'Y': 'y'}
+
+
 def trans(ph):
+    t_ = _trans0(ph)
+    k_ = SKIN.get(SKIN_CLASS.get(ph))
+    return (t_[0] * k_[0], t_[1] * k_[1]) if k_ else t_
+
+
+def _trans0(ph):
     if ph == 'R': return TRANS['r']
     if KIN_SRC == 'ema':              # R25: connected-speech times per articulator (MOCHA EMA, M26), /0.507 (min-jerk)
         if ph == 'W' and W_REL > 0:   # d32: the w's own release, calibrated to the men's F2 rise into the vowel
@@ -1209,12 +1251,15 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     sj = np.ones((nchunk, len(vt) + 1)); sj[:, len(vt)] = 0.0
     for j in range(1, len(vt)):
         s = _mj(tt, tv[j] - 0.5 * VV_TRANS, tv[j] + 0.5 * VV_TRANS)
-        if VINPHASE and j in _VON and (VINPHASE == 'all' or _VON[j][1] == 'HH'):
+        if VVO > 0 and j in _VON:
+            cm = 0.5 * (_VON[j][0] + tv[j])
+            s = _mj(tt, cm - 0.5 * VVO, cm + 0.5 * VVO)
+        elif VINPHASE and j in _VON and (VINPHASE == 'all' or _VON[j][1] == 'HH'):
             # d39: the hand-over starts with the onset's gesture: an h's is its glottal opening (CV_TRANS before t_on, the
             # same window as the abduction below); another consonant's is its approach (trans(ph)[0] before t_on)
             o_t, o_p = _VON[j]
             g0 = o_t - (CV_TRANS if o_p == 'HH' else trans(o_p)[0])
-            s = _mj(tt, g0, g0 + (VV_TRANS if o_p == 'HH' else VV_IN))
+            s = _mj(tt, g0, g0 + (VV_TRANS if (o_p == 'HH' and 'h' not in SKIN) else VV_IN))
         if DIPH_GLIDE and vt[j][1] in DIPH_END:
             # D19: a diphthong glides through most of its vowel (the men's ow / aw paths move from 10 % to 75 %), not a
             # held start and a 35 ms flip: the hand-over from the start target spans its own share of the vowel

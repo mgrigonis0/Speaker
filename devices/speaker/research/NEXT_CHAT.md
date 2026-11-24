@@ -1,3 +1,15 @@
+# UPDATE 2026-11-24 ~05:30 (d41 end, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d40's B (PREPHON + VFIT40 on top of E). Gate passes. Note: research/runs/d41/note.md.
+- New switches, OFF: SPEAKER_NVN=2 (velum trough between nasals, measured speed: fixes "home/on" nasal vowels; 22 lines
+  +0.042 nats, Whisper 0.619 -> 0.633); SPEAKER_ORGANIC with 11 values (attack by melodic step, d41 fit); SPEAKER_SKIN
+  (slower sung consonants: matched the joins, clarity -0.378, REJECTED); SPEAKER_VVO (slow vowel-to-vowel move: does not
+  reproduce the joins).
+- Waiting for the user's ear: renders/listen_d41/{home,mary,happy,wing}_{men,soprano}_A_B_C_D.mp3 (A defaults | B +
+  NVN 2 | C B + organic attack with the singers' wander | D without the wander). Nothing default before a go.
+- Open (the user's chosen progression, gesture overlap): singers' vowels flow (F2 moving ~70 ms after a consonant,
+  bending ~110 ms before the next); ours plateau. Two models failed: settle the measure first (note §4 reading).
+- User rules: no acting after feedback without a go; ear is the judge; model, not duct tape; long runs = progression.
+
 # UPDATE 2026-11-24 ~00:45 (d40 end, Opus 5.5) — read this first
 State: branch stage-b, pushed. **E (d39) is the default** (user 2026-11-23 22:06); gate re-recorded and passing. Run note:
 research/runs/d40/note.md.

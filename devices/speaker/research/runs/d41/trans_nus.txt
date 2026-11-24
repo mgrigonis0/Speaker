@@ -1,0 +1,18 @@
+nus CV: F2 within 20 % of the vowel middle, ms after the vowel onset
+   stop   n  523  median   70  IQR   48- 106
+   nasal  n  304  median   77  IQR   40- 114
+   fric   n  264  median   74  IQR   52- 105
+   l      n  139  median   81  IQR   53- 120
+   r      n  110  median  118  IQR   74- 204
+   w      n  130  median   76  IQR   51- 149
+   y      n  110  median  108  IQR   70- 175
+   h      n   61  median  104  IQR   53- 155
+nus VC: F2 leaves the middle by 20 %, ms before the consonant
+   stop   n  250  median  124  IQR   62- 245
+   nasal  n  393  median  106  IQR   65- 195
+   fric   n  324  median  103  IQR   54- 178
+   l      n   27  median   76  IQR   56- 356
+   r      n   37  median   71  IQR   56- 145
+   w      n   36  median  103  IQR   70- 157
+   y      n   13  median  161  IQR   77- 242
+   h      n    4  median  401  IQR  373- 433

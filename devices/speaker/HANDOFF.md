@@ -898,3 +898,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     (`SPEAKER_ORGANIC`, 7 numbers fitted to the singers' quantiles incl. the vowel's first 120 ms; `SPEAKER_NDECAY` -3).
     All off; listening `renders/listen_d40/*_A_B_C.mp3`. Clarity rose with each (smooth +0.042 / +0.082 / +0.079,
     Whisper 0.560 -> 0.625).
+66. **d41 (`runs/d41`, 2026-11-24, Opus 5.5): fixes + the start of gesture overlap.** B became the default. "home ->
+    hung", "on -> round": D22's rule held the velum fully open between nasals (0.8 s of nasal vowels); `SPEAKER_NVN=2`
+    makes the measured trough (+0.042 nats). The organic attack refitted by melodic step (rises 40 %, repeats 16 %, falls
+    22 %). Gesture overlap: singers' vowels flow (F2 still moving ~70 ms after a consonant, bending ~110 ms before the
+    next), ours plateau; slower consonants (`SPEAKER_SKIN`) matched it but cost -0.378 nats; a slow V-to-V move
+    (`SPEAKER_VVO`, Ohman) did not produce it. Open: verify the measure before the next model. Listening
+    `renders/listen_d41/*_A_B_C_D.mp3`.
