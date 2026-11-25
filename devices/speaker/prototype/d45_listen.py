@@ -1,13 +1,15 @@
 """d45 (from d43_listen): listening files, men only. A today's defaults | B the d45 batch: sonorants after voiceless
 consonants voiced (SPEAKER_SONVOICE, SPEAKER_GL_READD 0.03), the h between voiced sounds as breathy voice (V2_PGAP 0.1,
-SPEAKER_H_ADDV 0.8), the velum's contact margin (SPEAKER_VPMARGIN 0.2)."""
+SPEAKER_H_ADDV 0.8), the velum's contact margin (SPEAKER_VPMARGIN 0.2); with the gap, the z's and the initial h's
+openings refitted (SPEAKER_VFRIC_ADD 0.83, SPEAKER_H_ADD 0.75)."""
 import os, sys, json, subprocess, numpy as np
 from scipy.io import wavfile
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'renders', 'listen_d45')
 ORG = json.load(open(os.path.join(HERE, '..', 'research', 'runs', 'd40', 'scoopfit3.json')))['params'] if os.path.exists(
     os.path.join(HERE, '..', 'research', 'runs', 'd40', 'scoopfit3.json')) else None
 ORGS = ','.join('%g' % ORG[k] for k in ('PU', 'DU', 'PD', 'DD', 'TAU', 'SW', 'TW')) if ORG else ''
-B = {'SPEAKER_SONVOICE': '1', 'SPEAKER_GL_READD': '0.03', 'V2_PGAP': '0.1', 'SPEAKER_H_ADDV': '0.8', 'SPEAKER_VPMARGIN': '0.2'}
+B = {'SPEAKER_SONVOICE': '1', 'SPEAKER_GL_READD': '0.03', 'V2_PGAP': '0.1', 'SPEAKER_H_ADDV': '0.8', 'SPEAKER_VPMARGIN': '0.2',
+     'SPEAKER_VFRIC_ADD': '0.83', 'SPEAKER_H_ADD': '0.75'}
 VER = {'A': {}, 'B': B}
 VER.update(json.loads(os.environ.get('D40_VER', '{}')))
 q = 0.38

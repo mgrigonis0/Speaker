@@ -45,7 +45,9 @@ VocalSet men, long tones, pp -> straight -> forte: 1-2 / 2-4 / 4-6 kHz -16.6 / -
 
 ## 2. Ranked gaps (ours = today's defaults, the 22 lines unless said)
 
-1. **The voice source is speech-tilted.** Through the formants (`d44_tilt.py`, vowels 120-260 Hz, middle 60 ms):
+1. **The voice source is speech-tilted.** *(Corrected in d45: on held vowels per vowel and pitch, against the singers'
+   spread, today's source is already near the best a skew / phase / adduction grid gives (error 1.87 vs 1.82); the
+   line-based gap below is coarticulation and per-vowel A1-A2 (ow, uw postures), not the source. Kept for the record.)* Through the formants (`d44_tilt.py`, vowels 120-260 Hz, middle 60 ms):
    A1-A3 singers aa 18.7 / 21.6 (GTSinger / NUS), eh 15.7 / 18.4, iy 18.3 / 19.2; ours aa 21.9, **eh 23.2, iy 23.9**;
    A1-A2 eh singers 7.5 / 9.3, ours **15.6**, ow 6.7 / 8.0 vs **17.7**. Our F2 / F3 are 3-9 dB weak for their F1.
    - Pressure is not the lever: ours 5.7 -> 14 cmH2O moves 4-6 kHz only +3 dB, and the s re the vowel goes -10.9 ->
