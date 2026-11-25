@@ -438,6 +438,12 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 mu[c] -= RHO * dV_exp                      # the expansion's own displacement always counts
             V[c] = Vn
         tth = teeth[min(i0, teeth.shape[0] - 1)]
+        if fp[49] > 0.0 and i0 + 1 < teeth.shape[0]:
+            # d43 (V2_TEETHI): the incisors / the obstacle are an articulator like the rest: their position moves between
+            # the plan's frames (linearly; the areas are interpolated too). Held per frame, a 10 ms step of the obstacle
+            # behind an s's jet exit stepped the dipole's share w (s -> f of "its fleece": -15 dB in one sample,
+            # a click; runs/d43)
+            tth = (1.0 - s) * teeth[i0] + s * teeth[i0 + 1]
         kteeth = ncell - 1 - int(tth / (Ltot / ncell))
         # C3 (V2_SRC=1): the obstacle source's position is continuous: split between the two cell boundaries around it
         # (Birkholz / VTL), linear in distance; the boundary after the last cell is the lip radiation edge
@@ -1067,7 +1073,8 @@ def geo_params():
             e('V2_GEO_SKEW', g(0.0, 0.2)), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, 0.3)), e('V2_GEO_XREL', 1.0),
             e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0),
             float(os.environ.get('V2_RELJET', '0')), float(os.environ.get('V2_GEO_ONSET', '0')),
-            float(os.environ.get('V2_OPOLE', '0'))]      # d42: fp[48], the oral jets' second source pole (k x fc; 0 = off)
+            float(os.environ.get('V2_OPOLE', '0')),      # d42: fp[48], the oral jets' second source pole (k x fc; 0 = off)
+            float(os.environ.get('V2_TEETHI', '0'))]     # d43: fp[49], 1 = the obstacle's position moves between frames
 
 
 def _shut(f):

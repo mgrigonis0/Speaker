@@ -136,6 +136,12 @@ H_ADD = AR.H_ADD
 # voiceless obstruents' 0.35 -> 0.41 cm^2, the jet slowed to ~15 m/s and h sat 20 dB below the men's (-32 vs -10 dB re
 # the vowel). Default = H_ADD (as before).
 H_ADD_H = float(os.environ.get('SPEAKER_H_ADD', str(AR.H_ADD)))
+# d43 (SPEAKER_H_ADDV, off = H_ADD_H): an h between voiced sounds opens the glottis much less than an h after a pause:
+# the posterior cricoarytenoid gesture of a word-medial / post-sonorant /h/ is smaller and the folds keep vibrating
+# (breathy voice; Hirose & Gay 1972; Loefqvist & McGarr 1987; Frokjaer-Jensen et al.); an initial h starts from the
+# breath's open glottis. Singers (NUS, d39_hvoice): h after a voiced sound voiced 1.00, after silence 0.45. With one
+# opening (0.9) ours stopped voicing in "home home" (m-h), "road home" (d-h): a 40 ms silent gap ("honk honk", runs/d43).
+H_ADDV = float(os.environ.get('SPEAKER_H_ADDV', '0'))
 # d32: the w's release (s, whole min-jerk), its own instead of the lips' stop release (EMA). The men's F2 out of a w into
 # iy / ih: 20 -> 80 % in 35 ms sung (n 120), 28 spoken; ours ("we") 98. Calibrated through the engine (d32 note). 0 = EMA.
 W_REL = float(os.environ.get('SPEAKER_W_REL', '0'))
@@ -150,6 +156,7 @@ STOPSON = os.environ.get('SPEAKER_STOPSON', '0') == '1'
 # did: the affricate rule), not to an open gap and back (ours: "words can" d held 20 ms, 33 ms open, then a 42 ms z:
 # the d was lost and the z had no hiss: heard "wirth"). Browman & Goldstein 1990: same-articulator gestures blend.
 HOMORG = os.environ.get('SPEAKER_HOMORG', '0') == '1'
+HANDOVER = os.environ.get('SPEAKER_HANDOVER', '0') == '1'      # d43: see the hand-over in build()
 VP_LEAD = AR.VP_LEAD
 # SPEAKER_VPT: the velum port's swing time (R29b; default = CV_TRANS, so nothing changes; the velum's own time is not measured)
 VP_TRANS = float(os.environ.get('SPEAKER_VPT', CV_TRANS))
@@ -158,6 +165,11 @@ VP_CENTRE = os.environ.get('SPEAKER_VPC', '0') == '1'
 # SPEAKER_VPM=1 (R35): velum swing from MOCHA msak0 EMA (M27 / R34, kind meas, one man, read speech): 10-90 % 0.07 s
 # (min-jerk 0.07 / 0.507 s); opening's 90 % at the nasal closure, closing's 10 % at its release
 VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
+# d43 (SPEAKER_VPSHIFT, s; 0 = R35's anchor): the velum's lowering before a nasal relative to the oral closure. R35's
+# anchor (90 % open at the closure) is read speech (MOCHA EMA); sung vowels stay oral longer before a nasal coda: the
+# NUS men's front vowels before m / n lose 26 / 57 Hz of F2 by 85 / 95 % of the vowel, ours 101 / 327 ("range" heard
+# "ring", "home" "hung"; runs/d43). Fitted through the engine on that F2 profile.
+VP_SHIFT = float(os.environ.get('SPEAKER_VPSHIFT', '0'))
 SEAL = os.environ.get('SPEAKER_SEAL', '0') == '1'       # D3 (runs/d3): the velopharyngeal seal during obstruents
 VPSON = os.environ.get('SPEAKER_VPSON', '0') == '1'     # d38: velum closes into a glide / liquid after a nasal
 SEAL_STOPS = ('p', 'b', 't', 'd', 'k', 'g')
@@ -1345,7 +1357,13 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             addu = np.minimum(addu, 1 - (1 - VFRIC_ADD) * SV.minjerk(w))
         elif ph in AR.VOICELESS or k == 'h':
             mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
-            addu = np.minimum(addu, 1 - (1 - (H_ADD_H if k == 'h' else H_ADD)) * SV.minjerk(w))
+            ha = H_ADD_H
+            if k == 'h' and H_ADDV > 0:
+                # after a voiced sound: a vowel within 0.6 s before it and no voiceless obstruent ending at its onset
+                vl_prev = any(p_ in AR.VOICELESS and abs(b_ - t_on) < 0.03 for k_, p_, a_, b_ in ev)
+                if (not vl_prev) and any(t_on - 0.6 < tv_ < t_on - 0.02 for tv_, _ in vt):
+                    ha = H_ADDV
+            addu = np.minimum(addu, 1 - (1 - (ha if k == 'h' else H_ADD)) * SV.minjerk(w))
             if k == 'h': continue
         if k in ('nasal', 'liquid', 'glide'):
             son.append((ph, k, env.copy()))
@@ -1355,7 +1373,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             anp = SV.CONS[PH[ph]][7] * PORT_K     # D6: PORT_K scales the nasal port (a probe switch until measured)
             _sh = 0.5 * (VP_TRANS - CV_TRANS) if VP_CENTRE else 0.0    # R30: shift the slow swing so its midpoint stays where the old one's was
             if VP_MEAS:      # R35: 90 % point of the opening at t_on, 10 % point of the closing at t_off (min-jerk 10 % at tau 0.247)
-                pr = _mj(tt, t_on - 0.753 * VP_M_T, t_on + 0.247 * VP_M_T)
+                pr = _mj(tt, t_on - 0.753 * VP_M_T + VP_SHIFT, t_on + 0.247 * VP_M_T + VP_SHIFT)
                 pf = 1 - _mj(tt, t_off - 0.247 * VP_M_T, t_off + 0.753 * VP_M_T) if t_off < final else np.ones_like(tt)
             else:
                 pr = _mj(tt, t_on - VP_LEAD - VP_TRANS + _sh, t_on - VP_LEAD + _sh)
@@ -1413,7 +1431,16 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 if ov_hold[q][0] > ov_hold[j][0] and abs(ov_hold[q][0] - b_) < 0.005:
                     T_ = ov_tin[q]
                     r_ = _mj(tt, b_ - 0.5 * T_, b_ + 0.5 * T_)
-                    ov_fac[j] = ov_fac[j] * (1.0 - r_); ov_fac[q] = ov_fac[q] * r_
+                    ov_fac[j] = ov_fac[j] * (1.0 - r_)
+                    if not (HANDOVER and KIN_MRI and ov_key[j] > ov_key[q]):
+                        ov_fac[q] = ov_fac[q] * r_
+                    # d43 (SPEAKER_HANDOVER): blending on one articulator keeps it fully driven (task dynamics: the
+                    # active gestures' targets are averaged by activation, Saltzman & Munhall 1989). With both pulls
+                    # scaled (1 - r, r) the vowel's posture kept 1/4 of the tongue at the hand-over's middle and the
+                    # channel opened (t -> s of "its": 0.018 -> 0.276 -> 0.071 cm^2, the s then rose 11 dB in 2 ms;
+                    # singers 2.6). Gestures are laid on in a fixed order (KIN_MRI: the stop last): the fricative
+                    # under it keeps its full pull and the stop's fades, so the tongue goes from the stop's target to
+                    # the fricative's (x = r T_s + (1 - r) T_t) and never toward the vowel.
     ov_tgt = {}
     if WCOART > 0:
         for j, (env, c) in enumerate(overlays):
