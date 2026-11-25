@@ -44,10 +44,11 @@ if __name__ == '__main__':
         for kv in sys.argv[3:]: k, v = kv.split('='); os.environ[k] = v
         rows = []
         for v, A in (('aa', 'AA1'), ('iy', 'IY1'), ('uw', 'UW1'), ('eh', 'EH1'), ('ow', 'OW1')):
-            y, fs, art = LP.render_ours('a[%s]' % A, [(50, 0.8)]); y = np.asarray(y, float)
+            y, fs, art = LP.render_ours('a[%s]' % A, [(float(os.environ.get('MIDI', '50')), 0.8)]); y = np.asarray(y, float)
             u = dict(load=lambda y=y, fs=fs: (y, fs), phones=[(0.35, 0.95, v)], singer=tag, mode='sung')
             rows += measure_utt(u)
         d = pd.DataFrame(rows); print(tag, d.groupby('ph')[['h1h2', 'h1a1', 'a1a2', 'a1a3']].median().round(1).to_string())
+        if os.environ.get('TILT_OUT'): d.to_json(os.environ['TILT_OUT'], orient='records')
     else:
         rows = []
         for src in sys.argv[1:]:

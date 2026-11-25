@@ -37,6 +37,8 @@ CV_TRANS = float(os.environ.get('SPEAKER_CVT', '0.035'))
 GLOT_TIMING = os.environ.get('SPEAKER_GLOT', '1') == '1'
 GL_PEAK = float(os.environ.get('SPEAKER_GL_PEAK', '0.010'))
 GL_READD = float(os.environ.get('SPEAKER_GL_READD', '0.05'))   # fitted (M9): /t/ VOT 46.9 ms = men's median
+SONVOICE = os.environ.get('SPEAKER_SONVOICE', '0') == '1'     # d45: sonorants after voiceless consonants voiced (see build())
+FR_READD = float(os.environ.get('SPEAKER_FR_READD', '0.015'))  # d45: fricative's re-adduction past its end, s (fitted)
 FRONT = os.environ.get('SPEAKER_FRONT', '0') == '1'
 # d28 (runs/d28): the sibilant front's weight is the s gesture's share left after the later gestures take over, as in the
 # tongue plan (each later gesture on a chunk pulls toward its own target by its own weight). Before, the front followed
@@ -1342,8 +1344,18 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 # voiceless until that consonant closes; the glottis re-adducts into the next consonant's onset instead
                 # of during the open gap, where it voiced a short vowel ("boat-uh-gently")
                 nx = [a_ for k_, p_, a_, b_ in ev if a_ >= t_off - 1e-9 and k_ != 'h' and (k_, p_, a_, b_) != (k, ph, t_on, t_off)]
+                if SONVOICE:
+                    # d45: only an obstruent keeps the stop's opening (the D19 case, "boat gently"); a sonorant after
+                    # it is voiced in singing (sw / tw / kw / pl / tr: NUS + GTSinger men voiced 1.00, -1..-2 dB re the
+                    # vowel; ours were 0-0.6 voiced at -13..-24 dB, runs/d44 gap 2)
+                    nx = [a_ for k_, p_, a_, b_ in ev if a_ >= t_off - 1e-9 and k_ in ('stop', 'fric', 'affric') and (k_, p_, a_, b_) != (k, ph, t_on, t_off)]
                 if nx and min(nx) - t_off <= 2 * CV_TRANS + 1e-6:
                     t_rd = max(tp, min(nx) - GL_READD)
+            if SONVOICE and any(k_ in ('liquid', 'glide') and abs(a_ - t_off) < 0.03 for k_, p_, a_, b_ in ev):
+                # d45: a stop released into a sonorant (tw, kw, pl, tr): the singers voice the sonorant fully (1.00,
+                # -1..-2 dB re the vowel); the folds are together by the release instead of a VOT after it (the cluster's
+                # one glottal gesture ends with the stop, as the s-stop cluster's does, d34)
+                tp = max(t_on + 0.005, t_off - GL_READD - 0.005); t_rd = tp
             g = np.minimum(_mj(tt, t_on, tp), np.where(tt < t_rd, 1.0, 1 - _mj(tt, t_rd, t_rd + GL_READD)))
             addu = np.minimum(addu, 1 - (1 - H_ADD) * g)
         elif VFRIC_ADD < 1.0 and k == 'fric' and ph in VFRIC_SET:
@@ -1359,6 +1371,12 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             addu = np.minimum(addu, 1 - (1 - VFRIC_ADD) * SV.minjerk(w))
         elif ph in AR.VOICELESS or k == 'h':
             mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
+            if SONVOICE and k == 'fric':
+                # d45: the fricative's opening peaks mid-fricative and the folds are back together by FR_READD after
+                # its end (Loefqvist & Yoshioka 1980: the glottal gesture of s ends near the fricative's offset); the
+                # symmetric window (+-CV_TRANS around the hold) kept the next sonorant / vowel breathy ("sweet")
+                wr = np.clip(1 - (tt - mid) / (0.5 * (t_off - t_on) + FR_READD), 0, 1)
+                w = np.where(tt > mid, wr, w)
             ha = H_ADD_H
             if k == 'h' and H_ADDV > 0:
                 # after a voiced sound: a vowel within 0.6 s before it and no voiceless obstruent ending at its onset
