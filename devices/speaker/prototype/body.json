@@ -355,10 +355,10 @@
   "why": "ey's glide from renders/g_ey_d32.json (d32_eyfit: the sung men's ey 526 / 1837 at 30 % -> 457 / 2048 at 85 %): our ey nucleus sat at F1 ~430 ('grace' heard as 'Greece', the user; 'say' -> 'see'). Rejected in d34 under the old body (0.693); with d35's body 22 lines 0.698 -> 0.734 ('you can say', 'Amazing place'), no losses."
  },
  "V2_GWALL": {
-  "value": "8",
+  "value": "2",
   "kind": "fitted",
-  "since": "d35",
-  "why": "the glottal jet's sound is a wall source (the jet along the epilarynx / ventricular walls), not an obstacle: a second pole at 8 x the source corner (Stevens 1998: wall sources fall ~6 dB/oct more). Chosen among 1 / 2 / 4 / 8 on the h's spectrum centroid vs the men's (1600-2100 Hz): 'home' 3169 -> 1651, 'hat' 2432 -> 1705, 'how' 1624 -> 1223 (36 % above 4 kHz -> 11 %). Aspiration after p/t/k mean -20.5 dB (men -19.7); 22 lines 0.734 -> 0.725 (noise)."
+  "since": "d42",
+  "why": "refitted with V2_OPOLE 3 and V2_RADDIR 1 to the NUS men's h bands and the vowels' 4-16 kHz (d42_fricfit.py): h centroid 2181 Hz (singers 2031; was 4139), vowels 8-11 / 11-16 kHz +7.6 / +7.3 -> +0.4 / -2.2 dB (runs/d42 §3, §5). User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49. Was: 8 (d35: the glottal jet's sound is a wall source (the jet along the epilarynx / ventricular walls), not an obstacle: a second pole at 8 x the source corner (Stevens 1998: wall sources fall ~6 dB/oct more). Chosen among 1 / 2 / 4 / 8 on the h's spectrum centroid vs the men's (1600-2100 Hz): 'home' 3169 -> 1651, 'hat' 2432 -> 1705, 'how' 1624 -> 1223 (36 % above 4 kHz -> 11 %). Aspiration after p/t/k mean -20.5 dB (men -19.7); 22 lines 0.734 -> 0.725 (noise).)"
  },
  "V2_GLOTTIS": {
   "value": "geo",
@@ -521,5 +521,17 @@
   "kind": "fitted",
   "since": "d41",
   "why": "per-note pitch attack by melodic step (rise / repeat / fall), fitted to the NUS men's start quantiles (runs/d41 §2); the wander (SW) set to 0 by the user's ear. User by ear 2026-11-24 05:28 on listen_d41: 'the organic attacks are indeed nice', the slow wander 'sounds like a really bad singer' (SW 0); go 05:29."
+ },
+ "V2_OPOLE": {
+  "value": "3",
+  "kind": "fitted",
+  "since": "d42",
+  "why": "the oral jet's turbulence falls more steeply well above its Strouhal corner (Shadle 1985; Stevens 1998 ch. 3): a second source pole at 3 x fc, fitted on a-C-a renders to the NUS men's s / sh band levels (runs/d42 §3); 22 lines: s +9.3 -> +3.2 dB re singers, sh 11-16 kHz +21 -> +5; soprano anTelope t 11-16 kHz re 2-6 kHz +5.0 -> -8.4 (singers -22). Cost: z hiss -6 -> -12 dB (open). User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49."
+ },
+ "V2_RADDIR": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d42",
+  "why": "the listener hears about the power response of the lip piston (Re Z_rad: +6 dB/oct while ka << 1, flat above; Flanagan 1972; sung-voice directivity, Monson et al. 2012), not the on-axis d/dt U: a first-order low-pass at sqrt(2) c / (2 pi a), a from the lip opening (runs/d42 §3). 22 lines with OPOLE 3 / GWALL 2: -0.033 nats, Whisper 0.585 -> 0.573, click events 5 -> 9. User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49."
  }
 }
