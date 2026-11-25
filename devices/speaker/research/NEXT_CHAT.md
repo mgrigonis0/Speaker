@@ -1,3 +1,16 @@
+# UPDATE 2026-11-25 ~10:30 (d44 learning run, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d43's C (HANDOVER, TEETHI, H_ADDV 0.95, VPSHIFT 0.03; user's go 08:26).
+Gate passes. Note: research/runs/d44/note.md (ranked gaps), atlas.md, literature.md.
+- Learning infrastructure: d44_corpus.py (NUS, GTSinger incl. paired speech, VocalSet, Libri, ours, VTL),
+  d44_tokens.py -> research/runs/d44/tokens_*.parquet (every phone measured), d44_atlas.py (singers' range vs ours).
+  VocalTractLab 2.4.2 installed + backend source at /home/claude/ref/vtlsrc/be. Data under /home/claude/data.
+- Ranked gaps: (1) the voice source is speech-tilted (A1-A3 / A1-A2 3-9 dB steep on front / mid vowels; pulse skew is
+  the lever that keeps H1-H2); (2) voiceless abduction ~2x too long (VOT 72 vs ~37-44 ms; sw / tw / kw sonorants
+  devoiced, -13..-24 dB vs singers -1..-2); (3) intervocalic h voiced but +8 dB too loud; (4) velum: no contact margin
+  (VTL has one; SPEAKER_VPMARGIN added, off) + the last 30 ms of the closing approach; (5) s / sh energy too low in
+  frequency; (6) f / v / z; (7) bursts bright, closures digitally silent.
+- Waiting for the user's choice of fix batch. Nothing in the voice changed in d44.
+
 # UPDATE 2026-11-25 ~04:30 (d43, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d42's C (V2_OPOLE 3, V2_GWALL 2, V2_RADDIR 1; user's go 02:49). Gate passes.
 Note: research/runs/d43/note.md.

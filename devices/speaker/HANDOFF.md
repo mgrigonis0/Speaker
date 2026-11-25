@@ -918,3 +918,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     (SPEAKER_HANDOVER, V2_TEETHI). "hung / honk": the h after a nasal went silent (SPEAKER_H_ADDV 0.95, intervocalic h's
     smaller opening). "ring": the nose's coupling at the vowel's end (SPEAKER_VPSHIFT partial; the nose model open).
     All off; listen_d43 A / B / C for the ear.
+
+69. **d44 (`runs/d44`, 2026-11-25, Opus 5.5): a learning run, no voice change.** C of d43 became the default. Built a
+    corpus view + token tables + atlas over NUS, GTSinger (with the singer's paired speech), VocalSet, Libri, ours and
+    VocalTractLab (installed, source cloned). Ranked gaps: the voice source (speech tilt), voiceless abduction timing,
+    the h's level, the velum's contact margin, s / sh / f / v geometry, bursts / closures. rtMRI velum tracking not done.
