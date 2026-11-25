@@ -533,5 +533,29 @@
   "kind": "modelled",
   "since": "d42",
   "why": "the listener hears about the power response of the lip piston (Re Z_rad: +6 dB/oct while ka << 1, flat above; Flanagan 1972; sung-voice directivity, Monson et al. 2012), not the on-axis d/dt U: a first-order low-pass at sqrt(2) c / (2 pi a), a from the lip opening (runs/d42 §3). 22 lines with OPOLE 3 / GWALL 2: -0.033 nats, Whisper 0.585 -> 0.573, click events 5 -> 9. User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49."
+ },
+ "SPEAKER_HANDOVER": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d43",
+  "why": "t -> s (stop -> own fricative) hand-over keeps the tongue fully driven (task-dynamic blending, Saltzman & Munhall 1989): the fricative under the stop keeps its full pull, the stop's fades; the vowel no longer reopens the channel ('its': 0.276 cm^2 gap, s rose 11 dB in 2 ms -> 5.8; singers 2.6, 90 % 5.3) (runs/d43 §1). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
+ },
+ "V2_TEETHI": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d43",
+  "why": "the incisors' position interpolated between plan frames like every area; held per frame, a step behind an s's jet exit cut the dipole in one sample ('its' s fall 8.6 -> 5.3 dB / 2 ms; 22 lines 90 % 9.5 -> 8.4, singers 7.2) (runs/d43 §1). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
+ },
+ "SPEAKER_H_ADDV": {
+  "value": "0.95",
+  "kind": "fitted",
+  "since": "d43",
+  "why": "an h after a voiced sound opens the glottis much less than an initial h (Hirose & Gay 1972; Loefqvist & McGarr 1987); fitted to the NUS singers' voicing of such h (1.00; ours 0.78 with one opening): 'home home' lost its 40 ms silent gap (Whisper 'Honk honk' -> 'Oh no, no') (runs/d43 §2). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
+ },
+ "SPEAKER_VPSHIFT": {
+  "value": "0.03",
+  "kind": "fitted",
+  "since": "d43",
+  "why": "the velum lowers 30 ms later before a nasal than R35's read-speech anchor: front vowels before m / n F2 at 85 % -101 -> -13 Hz (singers -26); the vowel's end (-276 vs -57) is the nose model's, open (runs/d43 §3). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
  }
 }
