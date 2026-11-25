@@ -377,6 +377,7 @@ def vibrato2(f0, notes, cps):
 # the same measure (d40_scoopfit2.py). Seeded by the line: renders repeat.
 _org = os.environ.get('SPEAKER_ORGANIC', '')
 ORG = tuple(float(v) for v in _org.split(',')) if _org else None
+ORG_ARRIVE = float(os.environ.get('SPEAKER_ORG_ARRIVE', '0'))   # d46: see organic_pitch()
 
 
 def organic_pitch(f0, notes, vt, cps):
@@ -401,7 +402,14 @@ def organic_pitch(f0, notes, vt, cps):
         D = -DUc[c_] * g if u < PUc[c_] else (DD * g if u < PUc[c_] + PD else 0.0)
         if D == 0.0: continue
         t0 = tv - 0.06; on = np.clip((t - t0) / 0.06, 0, 1); on = on * on * on * (10 - 15 * on + 6 * on * on)
-        c += D * on * np.exp(-np.maximum(t - tv + 0.03, 0.0) / TAU)
+        tau_ = TAU
+        if ORG_ARRIVE > 0:
+            # d46 (SPEAKER_ORG_ARRIVE = k): a singer aims to be on the note by a share of it: the attack has decayed to
+            # e^-3 (5 %) by k x the note's length. With one tau (0.23 s) the attack on a short note never arrived: "home
+            # home on" sat 235 c flat through its middle, "how" 91 c (singers' vowel middles > 100 c off: 4 %,
+            # GTSinger tenor; their settling median 50-70 ms, p90 0.23-0.26 s, NUS + GTSinger; runs/d46)
+            tau_ = min(TAU, ORG_ARRIVE * notes[k_][1] / 3.0)
+        c += D * on * np.exp(-np.maximum(t - tv + 0.03, 0.0) / tau_)
     if SW > 0:
         a = np.exp(-1.0 / (cps * TW)); w = np.zeros(nf); n = rng.standard_normal(nf); w[0] = SW * n[0]
         for k in range(1, nf): w[k] = a * w[k - 1] + SW * np.sqrt(1 - a * a) * n[k]
