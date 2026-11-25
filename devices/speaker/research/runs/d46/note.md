@@ -41,5 +41,22 @@ start > 200 c off in 12-13 % of vowels). k 0.5 / 0.35: middles > 50 c off 0 / 0 
 -91 -> -17 / -10 c; starts kept (-302 / -239 c on "on"); settle 35 / 32 ms (singers 50-70), far starts 9 / 5 %.
 Taken 0.5 (keeps more of the singers' deep starts).
 
-## 4. The 22 lines and listening
-(filled after the run)
+## 4. The 22 lines (men)
+| | D45C today | D46 attacks arrive (k 0.5) |
+|---|---|---|
+| vowel middles > 50 c off the note | 17 % | **0 %** |
+| median tuning error / start / worst > 300 c | 12 / 59 c / 11 % | 7 / 34 c / 8 % |
+| smooth clarity, nats (better / worse lines) | -2.683 | -2.660 (3 / 2) |
+| Whisper word accuracy | 0.631 | 0.598 |
+| click events | 5 | 6 |
+Whisper's drop is word flukes on five lines ("fields of yellow grain" -> "fields are yellow-brained", "words" ->
+"you"; m7 better: "holy night"), the smoother meter moves +0.024: within noise either way. "Home, home" is now heard as
+"Home, home" in both (d45's h).
+
+**Reading.** On average our pitch was already singer-like; the ear caught the few notes that never arrived (a scoop
+decaying with one 0.23 s constant). Tying the attack's decay to the note's length keeps the singers' deep starts and
+puts every middle on the note.
+
+## 5. Listening and result
+`renders/listen_d46/{home,mary,happy,twinkle,clementine}_men_A_B_C.mp3`: A today (d45's batch) | B the organic attacks
+off | C the attacks arriving by half the note (SPEAKER_ORG_ARRIVE 0.5). Defaults unchanged (beyond §0) until the ear.

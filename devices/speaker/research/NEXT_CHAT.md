@@ -1,3 +1,10 @@
+# UPDATE 2026-11-26 ~01:30 (d46, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d45's batch (user's go 19:19). Gate passes. Note: research/runs/d46/note.md.
+- The unstable pitch = the organic attacks never arriving on short notes ("home home on" 235 c flat through its middle).
+  SPEAKER_ORG_ARRIVE 0.5 (off): the attack decays to 5 % by half the note; middles > 50 c off 17 % -> 0 %.
+- Waiting for the user's ear: renders/listen_d46/{home,mary,happy,twinkle,clementine}_men_A_B_C.mp3 (A today | B attacks
+  off | C attacks arriving). Next by the atlas: the oral closing's last 30 ms, ow / uw A2, s / sh spectrum, f / v.
+
 # UPDATE 2026-11-25 ~21:00 (d45, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d43's C (unchanged). Gate passes. Note: research/runs/d45/note.md.
 - d45 fit d44's batch (switches OFF): SPEAKER_SONVOICE 1 + SPEAKER_GL_READD 0.03 (glottis around p/t/k; sonorants after

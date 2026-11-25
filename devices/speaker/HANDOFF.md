@@ -928,3 +928,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     Glottis around voiceless consonants (SONVOICE, GL_READD 0.03), h as breathy voice via the posterior gap (PGAP 0.1,
     H_ADDV 0.8), velum contact margin 0.2, z / initial h refits under the gap. Whisper 0.580 -> 0.631, nats +0.117,
     clicks 10 -> 5. All off; listen_d45 A / B (men) for the ear.
+
+71. **d46 (`runs/d46`, 2026-11-26, Opus 5.5): the unstable pitch.** d45's batch became the default. Note-holding and
+    tuning meters (d46_pitch / d46_tune) vs NUS + GTSinger: our averages sit inside the singers'; the organic attacks
+    (one 0.23 s decay) left short notes off pitch. SPEAKER_ORG_ARRIVE 0.5 (off) ties the decay to the note's length.
+    listen_d46 A / B / C (men) for the ear.
