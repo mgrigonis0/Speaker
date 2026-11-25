@@ -1,3 +1,15 @@
+# UPDATE 2026-11-25 ~04:30 (d43, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d42's C (V2_OPOLE 3, V2_GWALL 2, V2_RADDIR 1; user's go 02:49). Gate passes.
+Note: research/runs/d43/note.md.
+- New switches, OFF: SPEAKER_HANDOVER (t -> s hand-over keeps the tongue fully driven; the "its" s rose 11 dB in 2 ms),
+  V2_TEETHI (incisors interpolated between frames; the s cut off in one sample), SPEAKER_H_ADDV 0.95 (smaller glottal
+  opening for an h after a voiced sound: "home home" had a 40 ms silent gap, Whisper "Honk honk"), SPEAKER_VPSHIFT
+  (velum lowering later before a nasal; helps "range" at 85 % only).
+- Waiting for the user's ear: renders/listen_d43/{home,mary,coat}_{men,soprano}_A_B_C.mp3 (A defaults | B HANDOVER +
+  TEETHI + H_ADDV 0.95 | C B + VPSHIFT 0.03). Nothing default before a go.
+- Open: "ring" = the nose's coupling at a vowel's end (front vowels before nasals lose 330 Hz F2, singers 57; port size
+  barely matters: the nose model); initial h voiced 0.00 vs singers 0.45.
+
 # UPDATE 2026-11-24 ~07:00 (d42, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d41's + SPEAKER_NVN 2 + SPEAKER_ORGANIC (11 values, SW 0) (user's go 05:29).
 Gate passes. Note: research/runs/d42/note.md.

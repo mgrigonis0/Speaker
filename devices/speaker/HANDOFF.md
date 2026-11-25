@@ -912,3 +912,9 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     burst bright above 11 kHz. Modelled: a second pole for the oral jet (V2_OPOLE), the glottal wall source refitted
     (V2_GWALL 1.4), the listener's radiation (V2_RADDIR). All off; listen_d42 A / B / C for the ear. Debts: z hiss,
     s front cavity, soprano front-tube resonance, f.
+
+68. **d43 (`runs/d43`, 2026-11-25, Opus 5.5): the "its" click, "home" -> "hung", "range" -> "ring".** C of d42 became
+    the default. The click: the t -> s hand-over let the vowel reopen the channel, and the incisors moved in 10 ms steps
+    (SPEAKER_HANDOVER, V2_TEETHI). "hung / honk": the h after a nasal went silent (SPEAKER_H_ADDV 0.95, intervocalic h's
+    smaller opening). "ring": the nose's coupling at the vowel's end (SPEAKER_VPSHIFT partial; the nose model open).
+    All off; listen_d43 A / B / C for the ear.
