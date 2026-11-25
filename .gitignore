@@ -15,3 +15,4 @@ devices/speaker/renders/hb_*
 # (listening answers are records: kept in git)
 # typed-text renders (plan step 1c): rebuilt by prototype/typed.py
 devices/speaker/renders/ty_*
+devices/speaker/renders/vtl/
