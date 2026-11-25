@@ -61,10 +61,10 @@
   "why": "the bench releases each p t k at the singer's own burst (detector C + 3 ms, validated on ours: 50 of 60 within 6 ms) instead of REL_FRAC: release ours - singer +13 -> 0 ms; b d g keep REL_FRAC (the burst detector fires before the hold's quietest point). Bench only"
  },
  "SPEAKER_GL_READD": {
-  "value": "0.07",
-  "kind": "calibration",
-  "since": "d24",
-  "why": "s, the glottis re-adducts over 70 ms after a voiceless release (with GL_PEAK=0): VOT 54 ms on the bench phrases (men 56), flow 578 vs ~650 cm3/s; was 0.055 (a3 grid on the old body). set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\") (was 0.055 since a3 grid (step 4 closed, revision 11))"
+  "value": "0.03",
+  "kind": "fitted",
+  "since": "d45",
+  "why": "re-adduction after a voiceless stop's release, refitted with the geometric folds to the NUS men's sung VOT from the signal (t 37, k 44, p 26 ms): ours k 70 -> 40, t 60 -> 40 (runs/d45 §2). Was: 0.07. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "SPEAKER_ONSET": {
   "value": "3",
@@ -469,10 +469,10 @@
   "why": "sung w hold (d38 words.txt). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
  },
  "SPEAKER_H_ADD": {
-  "value": "0.9",
+  "value": "0.75",
   "kind": "fitted",
-  "since": "d39",
-  "why": "the h's glottal opening, fitted to the NUS singers' voicing through h (after a sound 1.00; ours 0.81) (runs/d39 §1). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+  "since": "d45",
+  "why": "the phrase-initial h's opening refitted under V2_PGAP 0.1: voiced 0.06 (singers 0.10); 'Happy' still 0.76 (open) (runs/d45 §3). Was: 0.9. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "SPEAKER_VINPHASE": {
   "value": "all",
@@ -481,10 +481,10 @@
   "why": "the vowel's movement starts with its onset's gesture (in-phase onsets), VVIN 0.28 s fitted to the singers' F2 share at a stop (runs/d39 §5); for h the vowel is reached in the h. User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
  },
  "SPEAKER_VFRIC_ADD": {
-  "value": "0.92",
+  "value": "0.83",
   "kind": "fitted",
-  "since": "d39",
-  "why": "voiced sibilants' slight glottal opening, fitted to the NUS singers' word-final z (hiss -20 dB, voiced 0.55; ours -23 / 0.36) (runs/d39 §2). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+  "since": "d45",
+  "why": "the z's glottal opening refitted under V2_PGAP 0.1 (the gap took the old 0.92's opening: z voiced 1.00): voiced ~0.5 (singers 0.53) (runs/d45 §3). Was: 0.92. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "SPEAKER_VFRIC_SET": {
   "value": "Z,ZH",
@@ -547,15 +547,33 @@
   "why": "the incisors' position interpolated between plan frames like every area; held per frame, a step behind an s's jet exit cut the dipole in one sample ('its' s fall 8.6 -> 5.3 dB / 2 ms; 22 lines 90 % 9.5 -> 8.4, singers 7.2) (runs/d43 §1). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
  },
  "SPEAKER_H_ADDV": {
-  "value": "0.95",
+  "value": "0.8",
   "kind": "fitted",
-  "since": "d43",
-  "why": "an h after a voiced sound opens the glottis much less than an initial h (Hirose & Gay 1972; Loefqvist & McGarr 1987); fitted to the NUS singers' voicing of such h (1.00; ours 0.78 with one opening): 'home home' lost its 40 ms silent gap (Whisper 'Honk honk' -> 'Oh no, no') (runs/d43 §2). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
+  "since": "d45",
+  "why": "the h between voiced sounds, with V2_PGAP 0.1: voiced 1.00 at -9.6 dB re the vowel (singers 1.00 / -9.7) (runs/d45 §3). Was: 0.95. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "SPEAKER_VPSHIFT": {
   "value": "0.03",
   "kind": "fitted",
   "since": "d43",
   "why": "the velum lowers 30 ms later before a nasal than R35's read-speech anchor: front vowels before m / n F2 at 85 % -101 -> -13 Hz (singers -26); the vowel's end (-276 vs -57) is the nose model's, open (runs/d43 §3). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
+ },
+ "SPEAKER_SONVOICE": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d45",
+  "why": "sonorants after voiceless consonants voiced as singers do (NUS + GTSinger men 1.00, -1..-2 dB re vowel): D19's cross-over only before obstruents, a stop before a sonorant re-adducts by the release, a fricative re-adducts within FR_READD 15 ms of its end (runs/d45 §2). User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+ },
+ "V2_PGAP": {
+  "value": "0.1",
+  "kind": "modelled",
+  "since": "d45",
+  "why": "the posterior (cartilaginous) gap opens first in an abduction (d34's mechanism, now on for men): a small opening leaks air while the folds keep vibrating; the h between voiced sounds becomes breathy voice (runs/d45 §3). User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+ },
+ "SPEAKER_VPMARGIN": {
+  "value": "0.2",
+  "kind": "modelled",
+  "since": "d45",
+  "why": "the velum's contact margin (VocalTractLab's VO -0.1..0.5): the port opens only past the first 20 % of the lowering; front vowels before nasals hold F2 to 85 % (-101 -> -15 Hz; singers -26) (runs/d44 §2, d45 §4). User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  }
 }
