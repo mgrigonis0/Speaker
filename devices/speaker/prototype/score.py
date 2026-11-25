@@ -170,6 +170,8 @@ VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
 # NUS men's front vowels before m / n lose 26 / 57 Hz of F2 by 85 / 95 % of the vowel, ours 101 / 327 ("range" heard
 # "ring", "home" "hung"; runs/d43). Fitted through the engine on that F2 profile.
 VP_SHIFT = float(os.environ.get('SPEAKER_VPSHIFT', '0'))
+VP_MARGIN = float(os.environ.get('SPEAKER_VPMARGIN', '0'))     # d44: the velum's contact margin (see build())
+VP_MAXA = float(os.environ.get('SPEAKER_VPMAXA', '0'))         # d44: a nasal's port area, cm^2 (0 = Story's a_np)
 SEAL = os.environ.get('SPEAKER_SEAL', '0') == '1'       # D3 (runs/d3): the velopharyngeal seal during obstruents
 VPSON = os.environ.get('SPEAKER_VPSON', '0') == '1'     # d38: velum closes into a glide / liquid after a nasal
 SEAL_STOPS = ('p', 'b', 't', 'd', 'k', 'g')
@@ -1409,7 +1411,15 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     son_nx = [a_ for k_, p_, a_, b_ in ev if k_ in ('glide', 'liquid') and abs(a_ - t_off) < 0.006]
                     if son_nx:
                         a_ = son_nx[0]; pf = 1 - _mj(tt, a_ - 0.5 * VP_TRANS, a_ + 0.5 * VP_TRANS)
-            vp = np.maximum(vp, anp * np.minimum(pr, pf)); nas.append((t_on, t_off, anp * np.minimum(pr, pf)))
+            g_ = np.minimum(pr, pf)
+            if VP_MARGIN > 0:
+                # d44 (SPEAKER_VPMARGIN = m): the velum must lower through its contact with the pharyngeal wall before
+                # a port opens (VocalTractLab: VO from -0.1 to the target, the port shut while VO <= 0; Kuehn & Moon's
+                # closure firmness). The movement (min-jerk, timed from EMA) is the velum's height; the port is the
+                # part of it past the contact margin m: area = anp' * max(0, g - m) / (1 - m).
+                g_ = np.maximum(0.0, g_ - VP_MARGIN) / (1.0 - VP_MARGIN)
+            anp_ = VP_MAXA if VP_MAXA > 0 else anp
+            vp = np.maximum(vp, anp_ * g_); nas.append((t_on, t_off, anp_ * g_))
         if k == 'stop':
             stops.append((ph, t_on, t_off, env.copy(), rise))
     # R21: for each consonant, the later consonants on the same articulator (lips / tongue tip / tongue body)
