@@ -1,3 +1,13 @@
+# UPDATE 2026-11-25 ~21:00 (d45, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d43's C (unchanged). Gate passes. Note: research/runs/d45/note.md.
+- d45 fit d44's batch (switches OFF): SPEAKER_SONVOICE 1 + SPEAKER_GL_READD 0.03 (glottis around p/t/k; sonorants after
+  voiceless consonants voiced), V2_PGAP 0.1 + SPEAKER_H_ADDV 0.8 (h between voiced sounds as breathy voice, -10 dB),
+  SPEAKER_VPMARGIN 0.2 (velum contact margin), and with the gap SPEAKER_VFRIC_ADD 0.83 + SPEAKER_H_ADD 0.75.
+  22 lines: Whisper 0.580 -> 0.631, nats +0.117 (9 better / 2 worse), clicks 10 -> 5.
+- d44's "speech-tilted source" was wrong (held-vowel fit: today's source is near-optimal); marked in d44's note.
+- Waiting for the user's ear: renders/listen_d45/{home,mary,coat,twinkle,swing}_men_A_B.mp3. Open: "Happy" initial h
+  voiced; the oral closing approach's last 30 ms; ow / uw A2; s / sh spectrum; f / v; closures.
+
 # UPDATE 2026-11-25 ~10:30 (d44 learning run, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d43's C (HANDOVER, TEETHI, H_ADDV 0.95, VPSHIFT 0.03; user's go 08:26).
 Gate passes. Note: research/runs/d44/note.md (ranked gaps), atlas.md, literature.md.

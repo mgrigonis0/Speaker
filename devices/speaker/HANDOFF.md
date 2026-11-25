@@ -923,3 +923,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     corpus view + token tables + atlas over NUS, GTSinger (with the singer's paired speech), VocalSet, Libri, ours and
     VocalTractLab (installed, source cloned). Ranked gaps: the voice source (speech tilt), voiceless abduction timing,
     the h's level, the velum's contact margin, s / sh / f / v geometry, bursts / closures. rtMRI velum tracking not done.
+
+70. **d45 (`runs/d45`, 2026-11-25, Opus 5.5): d44's fix batch.** Source fit: no change (d44's claim corrected).
+    Glottis around voiceless consonants (SONVOICE, GL_READD 0.03), h as breathy voice via the posterior gap (PGAP 0.1,
+    H_ADDV 0.8), velum contact margin 0.2, z / initial h refits under the gap. Whisper 0.580 -> 0.631, nats +0.117,
+    clicks 10 -> 5. All off; listen_d45 A / B (men) for the ear.
