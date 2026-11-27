@@ -356,7 +356,8 @@ def note_f0_2(notes, nf, cps, vt=None):
     if F0FRESH:
         for k in range(len(notes)):
             if k == 0 or mid[k - 1] <= 0:
-                rng = np.random.default_rng(4700 + k)
+                seed = int(sum((i + 1) * 131 * (int(round(m * 10)) + 1) * (1 + int(round(dd * 100))) for i, (m, dd) in enumerate(notes)))
+                rng = np.random.default_rng([4700, k, seed % (2 ** 31)])   # per line and note (was one draw for every line)
                 D = np.interp(rng.uniform(0, 10), np.arange(11), _FRESH_Q) / 100.0          # semitones
                 t0 = (vt[0][0] if vt else st[k] + 0.36) if k == 0 else st[k]   # the first note carries the lead-in
                 y = y + D * np.where(tt >= t0 - 0.03, np.exp(-np.maximum(tt - t0, 0.0) / F0FRESH_TAU), 0.0)
