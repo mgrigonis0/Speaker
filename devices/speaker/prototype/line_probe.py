@@ -52,7 +52,9 @@ def render_ours(text, notes):
     f0 = np.zeros(nf); t = 0.0; tt = np.arange(nf) / cps
     for m, d in art['notes']:
         f0[tt >= t] = 440.0 * 2 ** ((m - 69) / 12); t += d
-    if SC.F0SHAPE:                                     # d38: the change placed / shaped as sung
+    if SC.F0SHAPE2:                                    # d47: re-fitted on 4 300 sung changes, + fresh starts
+        f0 = SC.note_f0_2(art['notes'], nf, cps, art.get('vowel_targets'))
+    elif SC.F0SHAPE:                                   # d38: the change placed / shaped as sung
         f0 = SC.note_f0(art['notes'], art['events'], nf, cps, art.get('_sylls'))
     N = int(nf / cps * v2.FS)
     hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]

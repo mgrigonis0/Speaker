@@ -306,6 +306,63 @@ def _f0_resp(up):
     return fn, c50
 
 
+# d47 (SPEAKER_F0SHAPE2=1): the note change re-fitted on 4 300 changes (NUS men + GTSinger tenor, d47_trans.py): the
+# pitch carries over from the previous note and moves at the voice's own speed — falls fast and early, half done
+# ~110 ms before the new vowel (in the consonant), 10-90 % in ~50 ms, overshoot 33 / 17 / 12 / 8 % of the step for
+# 50-150 / 150-250 / 250-400 / 400+ c; rises slow and late, half done at the vowel onset, 10-90 % in 120-170 ms,
+# overshoot 24 / 11 / 5 / 1 % (Xu & Sun 2002: rises slower than falls). d38's placement (on the onset consonant) and
+# its 40 ms responses made falls ~80 ms late with twice the overshoot and rises 3x too fast. Each change: a 2nd-order
+# response with damping from the overshoot and natural frequency from the 10-90 % time, its 50 % point placed at the
+# measured time re the vowel onset (never before the previous vowel's first 50 ms). Plus fresh starts (F0FRESH): the
+# first vowel after a rest starts off the note by an offset drawn from the singers' (deciles -198 / -114 / -67 / -36 /
+# -14 / 0 / 13 / 30 / 61 c) and relaxes with tau F0FRESH_TAU (settling median 40 ms, p90 0.16 s).
+F0SHAPE2 = os.environ.get('SPEAKER_F0SHAPE2', '0') == '1'
+F0FRESH = os.environ.get('SPEAKER_F0FRESH', '0') == '1'
+F0FRESH_TAU = float(os.environ.get('SPEAKER_F0FRESH_TAU', '0.04'))
+_FRESH_Q = np.array([-260.0, -198, -114, -67, -36, -14, 0, 13, 30, 61, 120])
+_F2_T50 = {False: (-0.118, -0.106, -0.115, -0.078), True: (-0.016, -0.004, -0.003, -0.007)}
+_F2_DUR = {False: (0.065, 0.045, 0.050, 0.055), True: (0.155, 0.120, 0.170, 0.145)}
+_F2_OVR = {False: (0.33, 0.17, 0.12, 0.08), True: (0.24, 0.11, 0.05, 0.01)}
+_F2_CACHE = {}
+_F2_ADJ = __import__('json').loads(os.environ.get('SPEAKER_F0SHAPE2_ADJ', '{}'))   # {'t50_up_j': s, 'dur_up_j': x}
+
+
+def _f2_resp(os_, dur):
+    """2nd-order step response with overshoot os_ and 10-90 % time dur -> (fn, its 50 % time)"""
+    key = (round(os_, 3), round(dur, 3))
+    if key in _F2_CACHE: return _F2_CACHE[key]
+    ts = np.arange(0, 0.8, 0.0005); os_ = max(os_, 0.005)
+    z = -np.log(os_) / np.sqrt(np.pi ** 2 + np.log(os_) ** 2); z = min(z, 0.95); wn = 40.0
+    for _ in range(40):
+        y = _so2(ts, wn, z); r = ts[np.argmax(y >= 0.9)] - ts[np.argmax(y >= 0.1)]; wn *= r / dur
+    fn = lambda t, wn=wn, z=z: _so2(t, wn, z)
+    out = (fn, ts[np.argmax(fn(ts) >= 0.5)]); _F2_CACHE[key] = out
+    return out
+
+
+def note_f0_2(notes, nf, cps, vt=None):
+    tt = np.arange(nf) / cps
+    st = np.r_[0.0, np.cumsum([d for _, d in notes])][:-1]
+    mid = np.array([float(m) for m, _ in notes])
+    y = np.full(nf, mid[0])
+    for k in range(1, len(notes)):
+        d = mid[k] - mid[k - 1]
+        if d == 0 or mid[k] <= 0 or mid[k - 1] <= 0: continue
+        up = d > 0; j = int(np.digitize(abs(d) * 100, [150, 250, 400]))
+        fn, c50 = _f2_resp(_F2_OVR[up][j], _F2_DUR[up][j] * _F2_ADJ.get('dur_%d_%d' % (up, j), 1.0))
+        t50 = max(st[k] + _F2_T50[up][j] + _F2_ADJ.get('t50_%d_%d' % (up, j), 0.0), st[k - 1] + (0.05 if k > 1 else 0.40))
+        prep = (0.20 if up else 0.06) * np.exp(-((tt - (t50 - 0.07)) / 0.035) ** 2)      # d38's measured preparation
+        y = y + d * (fn(tt - (t50 - c50)) - prep)
+    if F0FRESH:
+        for k in range(len(notes)):
+            if k == 0 or mid[k - 1] <= 0:
+                rng = np.random.default_rng(4700 + k)
+                D = np.interp(rng.uniform(0, 10), np.arange(11), _FRESH_Q) / 100.0          # semitones
+                t0 = (vt[0][0] if vt else st[k] + 0.36) if k == 0 else st[k]   # the first note carries the lead-in
+                y = y + D * np.where(tt >= t0 - 0.03, np.exp(-np.maximum(tt - t0, 0.0) / F0FRESH_TAU), 0.0)
+    return 440.0 * 2 ** ((y - 69) / 12)
+
+
 def note_f0(notes, events, nf, cps, sylls=None):
     """d38: the score's pitch (Hz per control frame) with each note change placed and shaped as the library singers do.
     notes [(midi, dur)] back to back from t = 0 (vowel onsets = note starts); events [(kind, ph, a, b, P)]; sylls: the
