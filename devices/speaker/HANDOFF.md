@@ -933,3 +933,9 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     tuning meters (d46_pitch / d46_tune) vs NUS + GTSinger: our averages sit inside the singers'; the organic attacks
     (one 0.23 s decay) left short notes off pitch. SPEAKER_ORG_ARRIVE 0.5 (off) ties the decay to the note's length.
     listen_d46 A / B / C (men) for the ear.
+
+
+72. **d47 (`runs/d47`, 2026-11-27, Opus 5.5): carry-over between notes.** Organic attacks off by the user's ear (B,
+    default). Singers' note changes measured (`d47_trans.py`, NUS + GTSinger, 5 274 changes): falls 110 ms before the
+    vowel, 45-55 ms; rises at the onset, 110-180 ms. SPEAKER_F0SHAPE2 (2nd-order per change, fitted in 3 passes) +
+    SPEAKER_F0FRESH match timing / speed; falls' overshoot short; Whisper -0.07 on four lines. listen_d47 A / B (men).

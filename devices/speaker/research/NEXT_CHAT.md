@@ -1,3 +1,12 @@
+# UPDATE 2026-11-27 ~19:00 (d47, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d46's B: organic attacks off (SPEAKER_ORGANIC ''), d38's F0SHAPE. Gate passes.
+Note: research/runs/d47/note.md.
+- d47 built the carry-over note-change model (switches OFF): SPEAKER_F0SHAPE2 1 + SPEAKER_F0FRESH 1 +
+  SPEAKER_F0SHAPE2_ADJ=$(cat research/runs/d47/adj.json). Matches the singers' timing / speed per step class; falls'
+  overshoot short; Whisper 0.655 -> 0.584 (n2, m2, m3, m5) with the smooth meter level: check before any default.
+- Waiting for the user's ear: renders/listen_d47/{home,mary,happy,twinkle,clementine}_men_A_B.mp3 (A today | B new).
+- Men only (sopranos parked by the user).
+
 # UPDATE 2026-11-26 ~01:30 (d46, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d45's batch (user's go 19:19). Gate passes. Note: research/runs/d46/note.md.
 - The unstable pitch = the organic attacks never arriving on short notes ("home home on" 235 c flat through its middle).
