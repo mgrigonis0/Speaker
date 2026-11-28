@@ -605,5 +605,11 @@
   "kind": "modelled",
   "since": "d49",
   "why": "two fricatives on different articulators hand over where their constrictions are equally narrow: the first's release starts early by the time its channel takes to open to the second's area (geometry, bisection); the s -> f hole of 'its fleece' -24/-31/-31 -> -16/-24/-16 dB at -10/0/+10 ms (singers +0.4/+1.6/+1.8). User 07:10 on listen_d49: 'overall, C is probably a very slight improvement'; go 07:11."
+ },
+ "SPEAKER_AFFR": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d50",
+  "why": "an affricate is one gesture, a closure released into its own frication: the pair's time is split by the sung men's closure share (jh 0.36, ch 0.33; NUS / GTSinger d50_jh.py: jh 24-43 ms closure + 51-68 frication, ch 41-48 + 91-92; ours had 32-223 ms closure + 6-34 frication). 22 lines: Whisper 0.567 -> 0.600, clicks 5 -> 3, smooth +0.007 (1 / 0); 'home home on the range' 0.33 -> 0.75 (runs/d50). User go on the d50 order 07:11."
  }
 }
