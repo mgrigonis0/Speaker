@@ -96,7 +96,12 @@ GATE_FALL = float(os.environ.get('V2_GATE_FALL', '0'))   # s: the jet envelope's
 SRC = int(os.environ.get('V2_SRC', '0'))
 SRC_LAB = 6000.0
 NOSE_PER = float(os.environ.get('V2_NOSE_PER', '1'))   # D7 probe: the nose's wetted perimeter scale (its loss)
-SINUS = os.environ.get('V2_SINUS', '1') == '1'   # D17 probe: 0 = the measured nose without its sinuses
+SINUS = os.environ.get('V2_SINUS', '1') in ('1', 'ms')   # D17 probe: 0 = the measured nose without its sinuses
+# d51 (V2_SINUS=ms): only the maxillary and sphenoidal sinuses. VTL's four Helmholtz sinuses ring at ~1300 / 1680 / 550 /
+# 740 Hz (neck / volume); cadaver measurements (Munich, epub 57307) find marked dips only from the maxillary (~530 Hz) and
+# sphenoidal (~720 Hz), the frontal / ethmoidal negligible (narrow drainage, high impedance). The two small, wide-necked ones
+# sat on our murmurs' 1-1.5 kHz hole (-15..-20 dB re the singers, vowel-normalised; runs/d51)
+SINUS_MS = os.environ.get('V2_SINUS', '1') == 'ms'
 SINWALL = os.environ.get('V2_SINWALL', '0') == '1'     # d48: the sinus cavities get VTL's sinus walls (off: rigid)
 SIN_M, SIN_R, SIN_K = 1e-3, float(os.environ.get('V2_SIN_R', '6500')), 1.0e5      # VTL Tube.cpp (mass 0 -> 1e-3: the update divides by it)
 NOSE = os.environ.get('V2_NOSE', 'map10')   # D8: 'dang' = the measured nose (Dang & Honda 1994 s1 via VTL; runs/d8)
@@ -227,7 +232,7 @@ def build(ncell, A0, L0, vp_frac=None, piri=True):
         net.chain(nz, E_STATIC, 1)
         vel = t[int(vp_frac * (ncell - 1))]
         port = net.edge(E_PORT, vel, nz[0], 0.5, 0.0, 0)
-        for k, a_n, l_n, V in (DANG_SIN if SINUS else ()):
+        for k, a_n, l_n, V in ((DANG_SIN[2:] if SINUS_MS else DANG_SIN) if SINUS else ()):
             if SINWALL:
                 # d48 (V2_SINWALL): the sinus cavities' walls are mucosa, not rigid: VocalTractLab's sinus walls (Tube.cpp:
                 # mass 0, resistance 6500, stiffness 100000 cgs; TdsModel: the surface of a sphere of the volume). Rigid,
