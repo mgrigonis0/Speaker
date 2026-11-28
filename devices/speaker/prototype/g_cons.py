@@ -93,6 +93,13 @@ VELTIP_K = float(os.environ.get('SPEAKER_VELTIP_K', '0.0'))
 LOCUS = os.environ.get('SPEAKER_LOCUS', '0') == '1'
 LLOCUS = float(os.environ.get('SPEAKER_LLOCUS', '0'))
 LCODA = os.environ.get('SPEAKER_LCODA', '0') == '1'
+# d48 (SPEAKER_LDGEOM = cm, 0 off): the labiodental's own geometry. In f / v the lower lip is drawn back under the upper
+# incisors (VTL JD3 "ll-dental-fricative": lip protrusion -0.36 / -0.17, jaw retracted; the lip opening 0.16-0.31 cm in
+# front of the incisors, the 0.15 cm^2 constriction ~0.5 cm long at the opening; Birkholz 2014). Our f narrowed the
+# whole 1.47 cm lip tube in front of the incisors to 0.1 cm^2: a long narrow channel ringing near 10 kHz (f centroid 10.4
+# kHz vs the singers' 6.7, VTL's 5.1; runs/d48). The f / v target now also retracts the lips so that the lip tube (the
+# constriction in front of the incisor edge) is LDGEOM cm long; the gesture's envelope carries it like every target.
+LDGEOM = float(os.environ.get('SPEAKER_LDGEOM', '0'))
 LOCUS_GROUP = dict(th='dental', dh='dental', t='alveolar_stop', d='alveolar_stop', n='alveolar_nasal', s='alveolar_fric',
                    z='alveolar_fric')
 # D21: l is left out (its onset was already within 86 Hz of the men's; with the locus body the user heard it swallowed)
@@ -137,6 +144,11 @@ def _target_nolocus(cons, x):
     finally: LLOCUS = k
 
 
+def _lip_th():
+    import score as SC
+    return SC.body_kw().get('lip_th', 1.47)
+
+
 def target(cons, x):
     """articulator vector (tongue 7, lip h, lip protrusion) for consonant `cons` laid on the context vector x"""
     x = np.array(x, float).copy()
@@ -153,7 +165,10 @@ def target(cons, x):
         return x                                            # caller lays w on the /u/ context and narrows the lips
     place, g = PLACE[cons]
     if place == 'lips':
-        x[7] = g; return x
+        x[7] = g
+        if LDGEOM > 0 and cons in ('f', 'v'):
+            x[8] = LDGEOM - _lip_th()                       # lip tube = LDGEOM cm (x[8] is added to the lip thickness)
+        return x
     if LLOCUS > 0 and cons == 'l':
         # d37 (SPEAKER_LLOCUS = w): the lateral's own tongue body. To let air past the tongue's sides the l narrows and
         # retracts the body (a dorsal gesture beside the tip's; Sproat & Fujimura 1993), so its F2 hardly follows the
