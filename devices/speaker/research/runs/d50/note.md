@@ -45,6 +45,12 @@ before the l. Static check: the posture path in parameters passes through F3 ~20
 ends 2277-2401) and an F2 overshoot to 1270: an "er"-like middle; area-function interpolation (d33's W_AREA idea)
 halves the F3 dip (2213-2234) but keeps the F2 overshoot. The singers barely glide before l: the glide's planning, open.
 
+## 3b. The nasal hum: the port's position (`V2_VPFRAC`)
+The engine joins the nose at a declared 0.55 of the tract; our anatomy (g_cons.port_s, 8.15 cm behind the incisor) puts
+the port at 0.46-0.49 (8.6-9.3 cm above the glottis, ~1.4 cm lower). On sung V-N-V (d48_nasfit, bands re singers):
+0.55 -> 0.48: 1-2 kHz +3-4 dB better, but 0.5-1 kHz +1-3 and 3-4 kHz -5..-7 worse; rms 8.34 -> 8.94; murmur Burg F2 843.
+Not the cause (switch kept, off). The hum needs a sweep with a vowel-normalised objective: next.
+
 **Reading.** The user's "too high hiss" is a broadband top layer above 16 kHz in every sound (12-16 dB over the
 singers in vowels), from the glottal jet's noise and the voice pulse, not from the s's middles or edges. The j was a
 closure with a sliver of noise; splitting it as the singers do brings it back and lifts clarity (default). "Old" and

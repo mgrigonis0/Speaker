@@ -194,7 +194,15 @@ class Net:
         self.e.append((kind, a, b, aux1, aux2, kin)); return len(self.e) - 1
 
 
-def build(ncell, A0, L0, vp_frac=0.55, piri=True):
+# d50 (V2_VPFRAC): where the velopharyngeal port joins the tract, as a share of its length from the glottis. 0.55 was
+# declared; our own anatomy (g_cons.port_s: the outer wall turns down onto the posterior pharyngeal wall 8.15 cm behind
+# the incisor) puts it 8.6-9.3 cm above the glottis on our sung tracts (0.46-0.49; median 0.48). 1.4 cm too high made the
+# pharynx-nose path long: murmur F2 960-985 Hz vs the singers' 1360-1510 (1240-1380 at our size; runs/d50)
+VPFRAC = float(os.environ.get('V2_VPFRAC', '0.55'))
+
+
+def build(ncell, A0, L0, vp_frac=None, piri=True):
+    if vp_frac is None: vp_frac = VPFRAC
     """-> Net and key indices. Tract cells first (dynamic), then the rest (static geometry from the map tables)."""
     net = Net()
     t = net.cells(A0, L0 / ncell)                              # tract, glottis -> lips

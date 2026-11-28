@@ -950,3 +950,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     loaded after d40's size fit and hid d40's ow1n / oo / oy0; SPEAKER_VOPEN_SKIP restores them (default; smooth +0.095,
     7 / 0 lines, Whisper +0.03). "its fleece": a dark s (SPEAKER_FRONT_K 0.65 fitted) and a 25-30 ms hole at the s -> f
     join from M11's cluster wait across articulators (SPEAKER_FFHAND halves it). listen_d49 A / B / C (men).
+
+75. **d50 (`runs/d50`, 2026-11-28, Opus 5.5): hiss map, j, Old, hum.** The user's "too high hiss" is a top layer above
+    16 kHz in every sound (glottal jet noise + voice pulse), not the s's middles / edges; the z is too voiced. The j
+    was a closure with a sliver of noise: SPEAKER_AFFR (default; Whisper +0.033, clicks 5 -> 3). "Old": the posture
+    path's F3 dip. Port position (V2_VPFRAC) not the hum's cause. listen_d50 A / B (men).

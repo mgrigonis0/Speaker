@@ -1,3 +1,12 @@
+# UPDATE 2026-11-28 ~12:00 (d50, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d49's C (FRONT_K 0.65, FFHAND) + SPEAKER_AFFR 1 (affricates split by the
+singers' closure share). Gate passes. Note: research/runs/d50/note.md.
+- Waiting for the ear: renders/listen_d50/{home,jingle,fox,row,swing}_men_A_B.mp3 (A before | B the j / ch).
+- Open, in the order found: (1) the top layer above 16 kHz in every sound (+12..+16 dB in vowels over the singers):
+  the glottal jet's noise switched within each cycle + the voice pulse, a source-model run; (2) "Old" -> "ulg": the
+  posture path's F3 dip / F2 overshoot (singers barely glide before l); (3) the nasal hum's 0.5-2 kHz balance (port
+  position 0.48 tried: no); (4) the z too voiced / quiet (voiced 0.8 vs 0.3); (5) s -> f join recoverability timing.
+
 # UPDATE 2026-11-28 ~10:30 (d49, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d48's C (SPEAKER_LDGEOM 0.5, V2_JLAB 1.5, V2_SINWALL 1) + d49's o fix
 (SPEAKER_VOPEN_SKIP 'ow1n oo oy0': d37's override had hidden d40's o postures). Gate passes. Note: research/runs/d49/note.md.
