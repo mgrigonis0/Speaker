@@ -1,9 +1,9 @@
-"""d52: listening files, men: A today (D51G) | B + the velum by the closure, the coda l at its label, the affricate at one place (D52A).
+"""d52: listening files, men: A today (D51G) | B + the velum open by the closure after a voiced fricative or a same-place d / b (SPEAKER_VPOBS 1, VPOBS_SET fric,homo) + the affricate at one place (SPEAKER_AFFRJ 1): D52H.
     python3 d52_listen.py  -> renders/listen_d52/<line>_men_A_B.mp3"""
 import os, subprocess, numpy as np
 from scipy.io import wavfile
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'renders', 'listen_d52'); os.makedirs(OUT, exist_ok=True)
-VER = {'A': 'D51G', 'B': 'D52A'}
+VER = {'A': 'D51G', 'B': 'D52H'}
 LINES = {'moon': 'moon', 'home': 'm5', 'oldmacdonald': 'm2', 'hold': 'n3', 'jingle': 'm6', 'mary': 'm0'}
 for ln, k in LINES.items():
     parts = []
