@@ -891,6 +891,8 @@ EAR_SMOOTH_H = float(os.environ.get('SPEAKER_EAR_SMOOTH_H', '0.15'))   # s: the 
 # the window cannot move the command. 0 = off (as before).
 EAR_MED = float(os.environ.get('SPEAKER_EAR_MED', '0'))
 LABIODENT = float(os.environ.get('SPEAKER_LABIODENT', '0'))   # d34: f / v outer lip opening, cm^2 (0 = off)
+AFFR = os.environ.get('SPEAKER_AFFR', '0') == '1'              # d50: affricates split by the singers' closure share
+AFFR_CLOS = {'D': 0.36, 'T': 0.33}
 JH_ADD = float(os.environ.get('SPEAKER_JH_ADD', '1'))         # d50: the affricate j's glottal adduction (1 = off)
 VFRIC_ADD = float(os.environ.get('SPEAKER_VFRIC_ADD', '1'))   # d34: voiced fricatives' adduction at their middle (1 = off)
 VFRIC_SET = tuple(os.environ.get('SPEAKER_VFRIC_SET', 'V,DH,Z,ZH').split(','))   # d39: which voiced fricatives open
@@ -1262,6 +1264,17 @@ def timeline(sylls, P0=5.7):
         elif k == 'stop' and not affr and not son and ev[j + 1][2] - b < 2 * CV_TRANS:                # its fricative
             ev[j] = (k, p, a, max(a + 0.02, ev[j + 1][2] - 2 * CV_TRANS))
     ev = [e for e in ev if e is not None]
+    if AFFR:
+        # d50 (SPEAKER_AFFR): an affricate is one gesture, a closure released slowly into its own frication: the sung
+        # men's jh is 24-43 ms closure + 51-68 ms frication, ch 41-48 + 91-92 (NUS / GTSinger, d50_jh.py, n 108-178; the
+        # frication = from the 2-6 kHz rise to the end). Ours split d + zh / t + sh by the stops' and fricatives' own
+        # holds: 32-223 ms closure, 6-34 ms frication ("range" -> "rain", runs/d50). The pair's total (the note's room)
+        # is kept; the closure takes the singers' share of it (jh 0.36, ch 0.33: the mean of the two corpora).
+        for j in range(len(ev) - 1):
+            k1, p1, a1, b1 = ev[j]; k2, p2, a2, b2 = ev[j + 1]
+            if k1 == 'stop' and (p1, p2) in (('D', 'ZH'), ('T', 'SH')) and abs(b1 - a2) < 1e-6:
+                c_ = a1 + (AFFR_CLOS[p1] * (b2 - a1))
+                ev[j] = (k1, p1, a1, c_); ev[j + 1] = (k2, p2, c_, b2)
     m_, d_, v_ = notes[-1]; notes[-1] = (m_, d_ + TAIL, v_)
     return notes, vt, ev, t + TAIL
 
