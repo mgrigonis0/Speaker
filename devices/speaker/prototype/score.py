@@ -184,7 +184,8 @@ VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
 VP_SHIFT = float(os.environ.get('SPEAKER_VPSHIFT', '0'))
 VP_MARGIN = float(os.environ.get('SPEAKER_VPMARGIN', '0'))
 CODAL = os.environ.get('SPEAKER_CODAL', '0') == '1'       # d52: a coda l's movement starts at its label
-VPOBS = os.environ.get('SPEAKER_VPOBS', '0') == '1'        # d52: port lowering centred on the obstruent's release     # d44: the velum's contact margin (see build())
+VPOBS = os.environ.get('SPEAKER_VPOBS', '0') == '1'
+VPOBS_SET = set(os.environ.get('SPEAKER_VPOBS_SET', 'fric,stop,homo,dh').split(','))   # d52: which joins        # d52: port lowering centred on the obstruent's release     # d44: the velum's contact margin (see build())
 VP_MAXA = float(os.environ.get('SPEAKER_VPMAXA', '0'))         # d44: a nasal's port area, cm^2 (0 = Story's a_np)
 SEAL = os.environ.get('SPEAKER_SEAL', '0') == '1'       # D3 (runs/d3): the velopharyngeal seal during obstruents
 VPSON = os.environ.get('SPEAKER_VPSON', '0') == '1'     # d38: velum closes into a glide / liquid after a nasal
@@ -1596,7 +1597,8 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     a_, b_, q_ = max(prev, key=lambda r: r[1])
                     homo = abs(b_ - t_on) < (0.03 if VPOBS else 0.005) and q_ in SEAL_STOPS and _ART.get(q_, q_) == art_n
                     ts = max(s0, 0.5 * (a_ + b_)) if homo else b_
-                    if VPOBS and abs(b_ - t_on) < 0.03 and q_ in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh'):
+                    _part = 'homo' if homo else ('stop' if q_ in SEAL_STOPS else 'fric')
+                    if VPOBS and _part in VPOBS_SET and abs(b_ - t_on) < 0.03 and q_ in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh'):
                         # (voiced obstruents only: the dropout is the voice's; a voiceless one keeps its pressure to its
                         # release, and t n / p m keep D3's mid-closure nasal release)
                         # d52 (SPEAKER_VPOBS): the velum's lowering is centred on the oral release out of the obstruent
@@ -1620,7 +1622,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     # nasal's closure: shut before it, the closed tract builds pressure and the release becomes an
                     # inserted stop (n s -> n t s; first try, runs/d3: the bench's n s / n d / n b got 2-5 dB worse)
                     pf = 1 - _mj(tt, a_ - 0.5 * VP_TRANS, a_ + 0.5 * VP_TRANS)
-                    if VPOBS:
+                    if VPOBS and 'dh' in VPOBS_SET:
                         # d52: a nasal into dh ('in the', also through a short homorganic d: 'and the'): speakers nasalize the
                         # dh (Manuel 1995): the velum stays lowered through it and rises at its end. The singers' voice runs
                         # on (60-500 Hz dip, GTSinger: n dh -1.8 dB, n d dh -1.9); ours raised the velum at the d / dh onset
