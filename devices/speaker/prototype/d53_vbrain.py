@@ -94,7 +94,7 @@ LOWV = set('aa ae ah ao aw ay eh ey ow oy'.split())
 
 def _nasality(y, sr, ph):
     """A1-P0 at 20 / 50 / 80 % of the non-high vowels next to a nasal -> {(side, frac): value}"""
-    import parselmouth, d51_nasality as N5
+    import parselmouth
     snd = parselmouth.Sound(y / (np.abs(y).max() + 1e-9), sr)
     P = snd.to_pitch(time_step=0.01, pitch_floor=60, pitch_ceiling=400); F = snd.to_formant_burg(time_step=0.01, max_number_of_formants=5, maximum_formant=5000)
     out = {}
@@ -103,12 +103,25 @@ def _nasality(y, sr, ph):
         sides = [s for s, j in (('pre', i + 1), ('post', i - 1)) if 0 <= j < len(ph) and ph[j][2] in VT.NAS]
         for s in sides:
             for fr in (0.2, 0.5, 0.8):
-                t = a + fr * (b - a); v = N5.a1p0(y, sr, t, P.get_value_at_time(t) or 0, F.get_value_at_time(1, t) or 0)
+                t = a + fr * (b - a); v = a1p0(y, sr, t, P.get_value_at_time(t) or 0, F.get_value_at_time(1, t) or 0)
                 if np.isfinite(v): out.setdefault((s, fr), []).append(v)
     return out
 
 
 _ORAL = {}
+
+
+def a1p0(x, sr, t, f0, F1):
+    """A1-P0 (Chen 1997), as d51_nasality.a1p0 (copied: that file runs as a script on import)"""
+    n = int(0.04 * sr); s = x[int(t * sr) - n // 2:int(t * sr) + n // 2]
+    if len(s) < n or not (f0 > 60) or not (F1 > 400): return np.nan
+    S = np.abs(np.fft.rfft(s * np.hanning(len(s)), 8 * n)); f = np.fft.rfftfreq(8 * n, 1 / sr)
+    amp = lambda fc: 20 * np.log10(S[(f > fc - 0.3 * f0) & (f < fc + 0.3 * f0)].max() + 1e-12)
+    hs = f0 * np.arange(1, int(4000 / f0) + 1)
+    h1 = hs[np.argmin(np.abs(hs - F1))]
+    p0c = [h for h in hs if 150 <= h <= 350 and abs(h - h1) > 0.5 * f0]
+    if not p0c: return np.nan
+    return amp(h1) - max(amp(h) for h in p0c)
 def _render(args):
     text, th = args
     import voice, lyrics as LY, d44_corpus as C, v2
