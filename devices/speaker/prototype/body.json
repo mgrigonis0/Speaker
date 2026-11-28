@@ -593,5 +593,17 @@
   "kind": "modelled",
   "since": "d49",
   "why": "load-order fault: SPEAKER_VOPEN's d37 postures were loaded after d40's size-corrected ones, so d40's ow1n (F2 969), oo and oy0 never reached the plan ('home' o at F2 1025-1040 vs the singers' 880-910 at our size: 'hung'). d40's own postures for those keys: 22 lines smooth -2.757 -> -2.663 (7 better / 0 worse), Whisper 0.584 -> 0.614, 'Home, home' heard; the l before the m gone (runs/d49 s1). User 05:53: 'dont ask for go, just do both'."
+ },
+ "SPEAKER_FRONT_K": {
+  "value": "0.65",
+  "kind": "fitted",
+  "since": "d49",
+  "why": "the s / z front (C3, the Dresden man's spoken s) scaled along the tract to the sung men's brighter s: sung a-s-a bands re NUS men -5.4..+7.1 -> -5.2..+1.4 dB, centroid 5700 -> 6775 Hz (singers 7041), fricative rms 4.05 -> 3.42 (runs/d49 s2). User 07:10 on listen_d49: 'overall, C is probably a very slight improvement'; go 07:11."
+ },
+ "SPEAKER_FFHAND": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d49",
+  "why": "two fricatives on different articulators hand over where their constrictions are equally narrow: the first's release starts early by the time its channel takes to open to the second's area (geometry, bisection); the s -> f hole of 'its fleece' -24/-31/-31 -> -16/-24/-16 dB at -10/0/+10 ms (singers +0.4/+1.6/+1.8). User 07:10 on listen_d49: 'overall, C is probably a very slight improvement'; go 07:11."
  }
 }
