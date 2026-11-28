@@ -66,7 +66,7 @@ def velum(M, th):
     kept partly open through the vowel before / after a nasal (the vowel's coarticulatory nasality, d51's shape)"""
     import score as SC
     SV = SC.SV
-    tt = M['tt']; vp = np.zeros(len(tt)); lv = th.get('vlvl', {})
+    tt = M['tt']; vp = np.zeros(len(tt)); lv = th.get('vlvl', {}); gs = []
     ends = sorted(e[3] for e in M['ev']); starts = sorted(e[2] for e in M['ev'])
     for p, a, b, cp, cn in classify(M):
         anp = SV.CONS[SC.PH[p]][7] * SC.PORT_K
@@ -85,7 +85,15 @@ def velum(M, th):
                 post = lv['off'] * (1 - 0.6 * _mj(tt, b, v1)) * (1 - _mj(tt, v1 - 0.03, v1))
                 g_close = np.maximum(g_close, np.where(tt >= b, post, 0.0))
             g = np.minimum(g, g_close)
-        vp = np.maximum(vp, anp * g)
+        vp = np.maximum(vp, anp * g); gs.append((a, b, anp * g))
+    if th.get('nvn', 0):
+        # the plan's D22 bridge (NVN): between two nasals with only vowels / sonorants between, the port stays open (the
+        # brain v2 had no such rule: "moon and" opened and shut within the vowel)
+        obs = [(e[2], e[3]) for e in M['ev'] if e[0] in ('stop', 'fric', 'h')]
+        gs.sort()
+        for (a1, b1, c1), (a2, b2, c2) in zip(gs[:-1], gs[1:]):
+            if any(not (bo <= b1 - 0.005 or ao >= a2 + 0.005) for ao, bo in obs): continue
+            m_ = (tt >= b1) & (tt <= a2); vp[m_] = np.maximum(vp[m_], min(float(c1.max()), float(c2.max())))
     M = dict(M); M['vp'] = vp
     return M
 
