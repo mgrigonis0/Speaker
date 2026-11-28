@@ -1367,7 +1367,21 @@ def frame_open(x, n):
 
 
 def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
-    """pitch: the target pitch on the build's clock, (times s, Hz), for 3b-3's opening; None = from the score's notes"""
+    """the singer's plan, in two parts (d53, stage 1 of the brain): build_motor (the brain: what the articulators do, per
+    frame and per gesture) -> body_geometry (the body: the tract's shape from those movements). pitch: the target pitch on
+    the build's clock, (times s, Hz), for 3b-3's opening; None = from the score's notes"""
+    return body_geometry(build_motor(sylls, cps, n_grid, P0, pitch))
+
+
+# d53 (stage 1): the motor plan's fields: the articulators' paths x (per frame: the tongue's 7 numbers, lip opening, lip
+# protrusion), the velum's port vp, the folds' adduction addu, and the gesture score (overlays: each consonant's activation
+# and target, with the hand-over factors ov_fac / ov_ext / ov_key, stops, sonorants), the clock (cps, tt, nchunk, final)
+# and the score it came from (sylls, notes, vt, ev, vw, opening, P0). T: the vowel postures the plan used (the body's).
+MOTOR_FIELDS = ('P0', 'T', 'addu', 'busy', 'cps', 'ev', 'final', 'n_grid', 'nchunk', 'notes', 'opening', 'ov_ext', 'ov_fac', 'ov_key', 'overlays', 'son', 'stops', 'sylls', 'tt', 'vp', 'vt', 'vw', 'wout', 'wpre', 'wsh', 'wtg', 'x')
+
+
+def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
+    """the brain's part of build(): syllables -> the motor plan (dict of MOTOR_FIELDS)"""
     T = targets()
     notes, vt, ev, Tend = timeline(sylls, P0)
     nchunk = int(Tend * cps); tt = np.arange(nchunk) / cps
@@ -1786,6 +1800,14 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             # 3 (d30): protrusion only; the opening narrows with the w's own gesture (protrusion leads, Perkell 1986)
             for c_ in {1: (7,), 2: (7, 8), 3: (8,)}[LIPAHEAD]:
                 x[g_, c_] = x[g_, c_] + (T['w'][c_] - x[g_, c_]) * lip
+    return dict(P0=P0, T=T, addu=addu, busy=busy, cps=cps, ev=ev, final=final, n_grid=n_grid, nchunk=nchunk, notes=notes, opening=opening, ov_ext=ov_ext, ov_fac=ov_fac, ov_key=ov_key, overlays=overlays, son=son, stops=stops, sylls=sylls, tt=tt, vp=vp, vt=vt, vw=vw, wout=wout, wpre=wpre, wsh=wsh, wtg=wtg, x=x)
+
+
+def body_geometry(M):
+    """the body's part of build(): the motor plan -> the tract per frame (areas, true opening, lengths, incisors) and
+    the events the engine needs. M is not changed (its arrays are copied)."""
+    M = {k_: (v_.copy() if isinstance(v_, np.ndarray) else v_) for k_, v_ in M.items()}
+    (P0, T, addu, busy, cps, ev, final, n_grid, nchunk, notes, opening, ov_ext, ov_fac, ov_key, overlays, son, stops, sylls, tt, vp, vt, vw, wout, wpre, wsh, wtg, x) = (M['P0'], M['T'], M['addu'], M['busy'], M['cps'], M['ev'], M['final'], M['n_grid'], M['nchunk'], M['notes'], M['opening'], M['ov_ext'], M['ov_fac'], M['ov_key'], M['overlays'], M['son'], M['stops'], M['sylls'], M['tt'], M['vp'], M['vt'], M['vw'], M['wout'], M['wpre'], M['wsh'], M['wtg'], M['x'])
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
