@@ -58,6 +58,10 @@ def sing(text, notes, brain=None, f0=None):
     M = plan(text, notes)
     if brain is not None:
         M = brain(M)
+    elif os.environ.get('SPEAKER_VBRAIN'):
+        # d53: the trained velum (d53_vbrain.py's theta file) in place of the plan's velum rules (off: the rules)
+        import json, d53_vbrain as VB
+        M = VB.velum(M, json.load(open(os.environ['SPEAKER_VBRAIN']))['theta'])
     y, sr, art = sing_motor(M, f0=f0)
     return y, sr, art, M
 
