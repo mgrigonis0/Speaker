@@ -409,7 +409,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     if fp[28] > 0.0: np.random.seed(7)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
-    ngl = 0.0; ngw = 0.0
+    ngl = 0.0; ngw = 0.0; ege = 0.0
     nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
     nl3 = 0.0      # d42: V2_OPOLE's second pole
     nl4 = 0.0      # d49: V2_JET2's lip-jet noise state (the lip path's own SRC_LAB pole)
@@ -864,7 +864,19 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                         # d35 (V2_PGAPQ): a leak that is a thin slit (Re = v h / nu ~ 450 for 0.055 cm^2 along the folds) is
                         # laminar and radiates no broadband sound: only the vibrating (membranous) opening's jet is a source
                         aq_ = max(min(A1m, A2m), 0.0) if fp[24] > 0.0 else Amin
-                        sg = gjet * jad * (vg / C) * RHO * vg * vg * np.sqrt(aq_ / 0.07) * ngl_s
+                        amp_g = gjet * jad * (vg / C) * RHO * vg * vg * np.sqrt(aq_ / 0.07)
+                        if fp[52] > 0.0:
+                            # d51 (V2_GJGATE = Re_c): a jet is turbulent only above a critical Reynolds number (LeTalker / Story:
+                            # Re = rho U / (mu L_g), 1200). Without it the closing glottis' thin, fast jet made a bright burst at
+                            # every closure (its corner fc ~ v / d ran to the 10 kHz cap): the vowels' 16-20 kHz layer (runs/d50)
+                            Reg = RHO * (ugl if asplp else abs(uo)) / (MU * LG)
+                            amp_g = amp_g * max(0.0, 1.0 - (fp[52] / max(Reg, 1e-6)) ** 2)
+                        if fp[51] > 0.0:
+                            # d51 (V2_GJENV = Hz): turbulence cannot follow the jet's speed faster than its eddies turn over;
+                            # the noise's amplitude, switched per sample with v^3 sqrt(A) inside every cycle, spread the glottal
+                            # noise to 20 kHz (vowels' 16-20 kHz +12..+16 dB over the singers; runs/d50 s1)
+                            ege = ege + (1.0 - np.exp(-2 * np.pi * fp[51] * DT)) * (amp_g - ege); amp_g = ege
+                        sg = amp_g * ngl_s
                         if fp[17] > 0.0:
                             # d34 (V2_GJRE, V2_GJT): D25's gain was set on vowels, whose glottal jets are sub-critical (the
                             # jet's own Re = speed x slit width / nu stays under ~900 at our flows); a jet above the critical
@@ -1113,7 +1125,9 @@ def geo_params():
             float(os.environ.get('V2_RELJET', '0')), float(os.environ.get('V2_GEO_ONSET', '0')),
             float(os.environ.get('V2_OPOLE', '0')),      # d42: fp[48], the oral jets' second source pole (k x fc; 0 = off)
             float(os.environ.get('V2_TEETHI', '0')),     # d43: fp[49], 1 = the obstacle's position moves between frames
-            float(os.environ.get('V2_JET2', '0'))]       # d49: fp[50], 1 = a second (lip) jet beside the narrowest
+            float(os.environ.get('V2_JET2', '0')),       # d49: fp[50], 1 = a second (lip) jet beside the narrowest
+            float(os.environ.get('V2_GJENV', '0')),      # d51: fp[51], the glottal noise's envelope bandwidth (Hz; 0 = off)
+            float(os.environ.get('V2_GJGATE', '0'))]     # d51: fp[52], the glottal noise's laminar gate, Re_c (0 = off)
 
 
 def _shut(f):

@@ -158,7 +158,10 @@ STOPSON = os.environ.get('SPEAKER_STOPSON', '0') == '1'
 # did: the affricate rule), not to an open gap and back (ours: "words can" d held 20 ms, 33 ms open, then a 42 ms z:
 # the d was lost and the z had no hiss: heard "wirth"). Browman & Goldstein 1990: same-articulator gestures blend.
 HOMORG = os.environ.get('SPEAKER_HOMORG', '0') == '1'
-XART = os.environ.get('SPEAKER_XART', '0') == '1'              # d49: M11's cluster wait only on the same articulator
+XART = os.environ.get('SPEAKER_XART', '0') in ('1', '2')       # d49: M11's cluster wait only on the same articulator
+XART2 = os.environ.get('SPEAKER_XART', '0') == '2'             # d51: + recoverability (back-to-front clusters start late)
+_RANK = {'lips': 0, 'tip': 1, 'body': 2}
+XART2_K = float(os.environ.get('SPEAKER_XART2_K', '0.3'))
 FRONTINC = os.environ.get('SPEAKER_FRONTINC', '0') == '1'
 # d49 (SPEAKER_FRONT_K): the s / z front (C3: the Dresden man's MRI s, channel end 1.5 cm behind his lip opening; spoken
 # German) scaled along the tract: the sung men's s is brighter (centroid 6.9-8.1 kHz NUS / GTSinger, 8-11 kHz -3..-6 dB re
@@ -577,7 +580,11 @@ def kind(ph, coda=False):
     if ph in ('B', 'D', 'G'): return 'stop', HOLD['stop_vd']
     if ph == 'S': return 'fric', HOLD['S']
     if ph in ('F', 'TH', 'SH'): return 'fric', HOLD['fric_vl']
-    if ph in ('V', 'DH', 'Z', 'ZH'): return 'fric', HOLD['fric_vd']
+    if ph in ('V', 'DH', 'Z', 'ZH'):
+        # d51 (SPEAKER_VFHOLD): each voiced fricative its own sung hold (NUS / GTSinger men medians: z 85 / 101, v 80 / 70,
+        # dh 59 / 50, zh 92 / 90 ms). The pooled 62 ms is the frequent dh of "the": our z's ran 30-60 ms against the
+        # singers' 90-110 and never built their hiss (-23..-25 dB re vowels vs -17..-20; runs/d51)
+        return 'fric', (VF_HOLD[ph] if VFHOLD else HOLD['fric_vd'])
     if ph in ('M', 'N', 'NG'): return 'nasal', HOLD['nasal_coda' if coda else 'nasal']
     if ph == 'HH': return 'h', HOLD['h']
     if ph == 'R': return 'liquid', HOLD['r']
@@ -587,6 +594,9 @@ def kind(ph, coda=False):
     raise KeyError(ph)
 
 
+OWL = os.environ.get('SPEAKER_OWL', '0') == '1'                 # d51: no o off-glide before a coda l
+VFHOLD = os.environ.get('SPEAKER_VFHOLD', '0') == '1'
+VF_HOLD = {'Z': 0.093, 'V': 0.075, 'DH': 0.055, 'ZH': 0.091}
 DARKL = os.environ.get('SPEAKER_DARKL', '0') == '1'   # D27: coda l velarized (d27_darkl)
 _CODA_L = []
 # d39 (SPEAKER_VINPHASE): the vowel's movement starts with its syllable's onset gesture (in-phase CV onsets: Browman &
@@ -1222,7 +1232,15 @@ def timeline(sylls, P0=5.7):
         coda_d = (sum(co_h(k_, p)[1] for p in coda) + (sum(on_h(k_ + 1, coda)) if k_ + 1 < len(sylls) else 0.0)) * sc[k_]
         vs = []
         for p in nucleus:
-            if p in DIPH: vs += list(DIPH[p])
+            if p in DIPH:
+                if OWL and p == 'OW' and coda[:1] == ['L']:
+                    # d51 (SPEAKER_OWL): before a coda (dark) l the o's off-glide is the l's own back tongue ([oɫ], not
+                    # [oʊɫ]): the sung men's ow before l keeps F2 flat ~1020 Hz (NUS, 24 tokens). Ours glided to the end
+                    # target first, through an F3 2040 / F2 1270 middle ("Old" -> "ulg", runs/d51); the start posture
+                    # into the l is a clean path (F2 964 -> 1152, F3 2342-2401)
+                    vs.append(DIPH[p][0])
+                else:
+                    vs += list(DIPH[p])
             elif p == 'ER' and ERV:
                 # d37 (SPEAKER_ERV): the r-coloured vowel held as a vowel. Its own posture fitted to the library men's sung
                 # er (F1 439, F2 1371, F3 2013 Hz; d37: 436 / 1357 / 2008); before, 'ah' then the consonant r for the
@@ -1384,7 +1402,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     overlays = []                         # (envelope, consonant): applied per chunk weakest first, so the consonant
                                           # nearest its full target wins an overlap (the r entry of "stream" had
                                           # overwritten s and t when applied last)
-    prev_off = -1.0; prev_off_art = {}
+    prev_off = -1.0; prev_off_art = {}; last_c = (-1.0, None)
     # D3 (2026-11-17, runs/d3): the obstruents' holds, for the velopharyngeal seal (SPEAKER_SEAL)
     obs = sorted([(a_, b_, p_.lower()) for k_, p_, a_, b_ in ev if k_ in ('stop', 'fric')])
     for k, ph, t_on, t_off in sorted(ev, key=lambda e: e[2]):
@@ -1393,16 +1411,27 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
         # "its fleece" may approach at its measured speed during it (gestural overlap across articulators; Browman &
         # Goldstein 1990, Byrd 1996). Waiting on any consonant squeezed the f's lip closing into CV_TRANS: 1.6 -> 0.31 cm^2
         # in one 10 ms frame, the s cut 25 dB before the f (runs/d49). Same-articulator clusters wait as before.
-        po_ = prev_off_art.get(_ART.get(PH.get(ph, ph.lower()), 'tip'), -1.0) if XART else prev_off
-        if KIN_MRI and k != 'h' and t_on - po_ < tin:
+        a_cur = _ART.get(PH.get(ph, ph.lower()), 'tip')
+        po_ = prev_off_art.get(a_cur, -1.0) if XART else prev_off
+        late_ = None
+        if XART2 and k != 'h' and last_c[1] is not None and last_c[1] != a_cur and abs(last_c[0] - t_on) < 1e-6 \
+                and _RANK[a_cur] < _RANK[last_c[1]] and tin > 0:
+            # d51 (SPEAKER_XART=2): recoverability (Chitoran, Goldstein & Byrd 2002): when the second consonant is made in
+            # FRONT of the first (tongue -> lips: "its fleece"), its constriction would hide the first's release, so speakers
+            # overlap them less: the second's gesture starts at the first's release and moves at its measured speed (not
+            # squeezed into CV_TRANS: the f's lips shut in one 10 ms frame and cut the s, runs/d49). Front-to-back
+            # sequences (lips -> tongue) overlap freely (XART's per-articulator wait).
+            late_ = t_on - XART2_K * tin          # the share of its movement made before the first's release (fitted)
+        elif KIN_MRI and k != 'h' and t_on - po_ < tin:
             # M11: in a consonant cluster the next gesture starts from where the previous one holds (s -> t of "stream"):
             # it may not begin before the previous consonant's hold ends, so each reaches its own target (floor CV_TRANS)
             tin = max(CV_TRANS, t_on - po_)
         if k != 'h':
             prev_off = max(prev_off, t_off)
-            a_ = _ART.get(PH.get(ph, ph.lower()), 'tip'); prev_off_art[a_] = max(prev_off_art.get(a_, -1.0), t_off)
-        rise = _mj(tt, t_on - tin, t_on)
-        fall = 1 - _mj(tt, t_off, t_off + tout) if t_off < final else np.ones_like(tt)
+            prev_off_art[a_cur] = max(prev_off_art.get(a_cur, -1.0), t_off); last_c = (t_off, a_cur)
+        rise = _mj(tt, t_on - tin, t_on) if late_ is None else _mj(tt, late_, late_ + tin)
+        t_rel_ = t_off if late_ is None else max(t_off, late_ + 0.8 * tin)    # d51: a late start reaches its target first
+        fall = 1 - _mj(tt, t_rel_, t_rel_ + tout) if t_off < final else np.ones_like(tt)
         ext = 1.0
         if KIN_MRI and k in ('stop', 'nasal'):
             # M11: the consonant targets lie beyond the wall (a virtual target), so contact comes before the gesture ends:
