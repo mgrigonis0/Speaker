@@ -1,9 +1,12 @@
 """d53: the first trained part of the brain: the velum. It replaces the plan's velum rules (D3 seal, VEL_SHUT, NVN,
 VPOBS) with one learned timing per join class: for a nasal's opening (class of what is before it) and its closing (class
 of what follows), the time the port is half-open re the nasal's label edge (dt, s) and the movement's 10-90 % time
-(tau, s; min-jerk). The port's size is the body's (the nasal's a_np x PORT_K, unchanged). Movement times stay in the
-velum's measured range (Kuehn & Moon 1998: velar movements ~100-200 ms; here 40-250 ms 10-90 %), offsets within
-+-150 ms. Trained on short sung snippets against the singers' paths (d53_vtarget: 60-500 Hz and 1-4 kHz levels re
+(tau, s; min-jerk). The port's size is the body's (the nasal's a_np x PORT_K, unchanged). Movement times 60-250 ms
+10-90 % and offsets within +-150 ms (hand-picked bounds, flagged: no measured velum speed here yet).
+v1 (trained on the two level paths only) gamed them: the port stayed open 65-70 ms into the next consonant, nasal hum
+filled the singers' low band there and the consonant lost its pressure (held-out 22 lines: Whisper 0.699 -> 0.526).
+v2 adds the listener: the phone recognizer's CTC loss of the snippet's own phones (nats per phone); a setting may not
+make it worse than the plan's rules by more than LISTEN_TOL (penalty LISTEN_W dB per nat beyond). Trained on short sung snippets against the singers' paths (d53_vtarget: 60-500 Hz and 1-4 kHz levels re
 the nasal's middle, aligned on its edges; GTSinger + NUS men sung), one class at a time (each class moves only its own
 joins), then checked jointly.
     python3 d53_vbrain.py fit [classes]      -> research/runs/d53/vbrain.json (theta, losses)
@@ -30,7 +33,8 @@ SNIP = {
     ('off', 'vl'): ['dance', 'want it', 'pink', 'lamp', 'ninety'],
     ('off', 'son'): ['only', 'Henry', 'gently', 'sunrise'],
 }
-T_MIN, T_MAX, D_MAX = 0.04, 0.25, 0.15
+T_MIN, T_MAX, D_MAX = 0.06, 0.25, 0.15
+LISTEN_TOL, LISTEN_W = 0.05, 10.0
 
 
 def theta0():
@@ -142,7 +146,7 @@ def _render(args):
             if k in _ORAL[text]:
                 rows.append(dict(id=text, nas='', side='nas', cls=k[0], t=k[1], lo=float(np.median(v) - np.median(_ORAL[text][k])), hi=np.nan))
         if rows: d = pd.concat([d, pd.DataFrame(rows)])
-    return d
+    return d, y.astype(np.float32), sr, [p for a_, b_, p in ph if p != 'sil']
 
 
 _POOL = None
@@ -150,9 +154,43 @@ def measure(texts, th):
     global _POOL
     if _POOL is None:
         import multiprocessing as mp; _POOL = mp.get_context('fork').Pool(2)
-    ds = _POOL.map(_render, [(t, th) for t in texts])
-    ds = [d for d in ds if len(d)]
-    return pd.concat(ds) if ds else pd.DataFrame(columns=['side', 'cls', 't', 'lo', 'hi'])
+    res = _POOL.map(_render, [(t, th) for t in texts])
+    ds = [r[0] for r in res if len(r[0])]
+    lst = [dict(id=t, nas='', side='lst', cls='all', t=0.0, lo=listen(r[1], r[2], r[3]), hi=np.nan) for t, r in zip(texts, res)]
+    ds.append(pd.DataFrame(lst))
+    return pd.concat(ds)
+
+
+ARPA_IPA = {'aa': 'ɑː', 'ae': 'æ', 'ah': 'ʌ', 'ax': 'ə', 'ao': 'ɔː', 'aw': 'aʊ', 'ay': 'aɪ', 'eh': 'ɛ', 'er': 'ɚ', 'ey': 'eɪ',
+            'ih': 'ɪ', 'iy': 'iː', 'ow': 'oʊ', 'oy': 'ɔɪ', 'uh': 'ʊ', 'uw': 'uː', 'b': 'b', 'ch': 'tʃ', 'd': 'd', 'dh': 'ð',
+            'f': 'f', 'g': 'ɡ', 'hh': 'h', 'jh': 'dʒ', 'k': 'k', 'l': 'l', 'm': 'm', 'n': 'n', 'ng': 'ŋ', 'p': 'p', 'r': 'ɹ',
+            's': 's', 'sh': 'ʃ', 't': 't', 'th': 'θ', 'v': 'v', 'w': 'w', 'y': 'j', 'z': 'z', 'zh': 'ʒ'}
+_LM = []
+def listen(y, sr, phones):
+    """the listener: CTC loss (nats per phone) of the snippet's own phones under the phone recognizer (d48's)"""
+    import torch, d48_phones as D
+    from math import gcd
+    from scipy.signal import resample_poly
+    if D._P is None: D.recog(np.zeros(16000, np.float32), 16000)
+    voc = D._P.tokenizer.get_vocab()
+    ids = [voc[ARPA_IPA[p]] for p in phones if ARPA_IPA.get(p) in voc]
+    if not ids: return np.nan
+    g = gcd(int(sr), 16000); x = resample_poly(np.asarray(y, float), 16000 // g, int(sr) // g)
+    x = (x / (np.abs(x).max() + 1e-9)).astype(np.float32)
+    iv = D._P(x, sampling_rate=16000, return_tensors='pt').input_values
+    with torch.no_grad():
+        lp = torch.log_softmax(D._N(iv).logits[0], -1)
+    l_ = torch.nn.functional.ctc_loss(lp[:, None, :], torch.tensor([ids]), torch.tensor([lp.shape[0]]), torch.tensor([len(ids)]),
+                                      blank=D._P.tokenizer.pad_token_id, reduction='sum', zero_infinity=True)
+    return float(l_) / len(ids)
+
+
+_LREF = {}
+def listen_ref(texts):
+    key = tuple(texts)
+    if key not in _LREF:
+        d = measure(texts, None); _LREF[key] = float(d[d.side == 'lst'].lo.mean())
+    return _LREF[key]
 
 
 _TGT = None
@@ -164,7 +202,7 @@ def target():
     return _TGT
 
 
-def loss(d, side, cls):
+def loss(d, side, cls, lref=None):
     """rms (dB) of ours' median path minus the singers' for one class, the low band and half-weighted mouth band"""
     o = d[(d.side == side) & (d.cls == cls)]
     if not len(o): return np.nan
@@ -180,6 +218,9 @@ def loss(d, side, cls):
         en = [m.get(fr, np.nan) - tv for fr, tv in zip((0.2, 0.5, 0.8), tgt)]
         en = [v for v in en if np.isfinite(v)]
         if en: l_ += float(np.sqrt(np.mean(np.square(en))))
+    if lref is not None:
+        lc = d[d.side == 'lst'].lo.mean()
+        if np.isfinite(lc): l_ += LISTEN_W * max(0.0, float(lc) - lref - LISTEN_TOL)
     return l_
 
 
@@ -188,7 +229,7 @@ def fit_class(th, side, cls, log):
     texts = SNIP[(side, cls)]
     def L(dt, tau):
         t2 = json.loads(json.dumps(th)); t2[side][cls] = [float(dt), float(tau)]
-        return loss(measure(texts, t2), side, cls)
+        return loss(measure(texts, t2), side, cls, listen_ref(texts))
     best = (L(*th[side][cls]), *th[side][cls]); log.append(dict(side=side, cls=cls, dt=best[1], tau=best[2], loss=best[0], stage='start'))
     for stage, dts, taus in (('coarse', np.linspace(-D_MAX, D_MAX, 7), (0.06, 0.12, 0.20)), ('fine', None, None)):
         if stage == 'fine':
@@ -207,11 +248,11 @@ def fit_vclass(th, side, log):
     texts = SNIP[(side, 'V')]; th.setdefault('vlvl', {'on': 0.0, 'off': 0.0})
     def L(dt, tau, lv):
         t2 = json.loads(json.dumps(th)); t2[side]['V'] = [float(dt), float(tau)]; t2['vlvl'][side] = float(lv)
-        return loss(measure(texts, t2), side, 'V')
+        return loss(measure(texts, t2), side, 'V', listen_ref(texts))
     best = None
     for lv in (0.0, 0.02, 0.04, 0.08, 0.15):
         for dt in (-0.10, -0.06, -0.03, 0.0, 0.03):
-            for tau in (0.06, 0.15):
+            for tau in (max(T_MIN, 0.06), 0.15):
                 l_ = L(dt, tau, lv); log.append(dict(side=side, cls='V', dt=dt, tau=tau, lvl=lv, loss=l_, stage='v'))
                 if np.isfinite(l_) and (best is None or l_ < best[0]): best = (l_, dt, tau, lv)
         print('  %s V lvl %.2f: best so far dt %+.3f tau %.3f lvl %.2f loss %.2f' % (side, lv, best[1], best[2], best[3], best[0]), flush=True)
@@ -224,13 +265,14 @@ def evaluate(th):
     d0 = measure(texts, None); d1 = measure(texts, th); rows = []
     for (side, cls) in SNIP:
         rows.append(dict(side=side, cls=cls, rules=loss(d0, side, cls), brain=loss(d1, side, cls)))
+    rows.append(dict(side='listener', cls='nats/phone', rules=float(d0[d0.side == 'lst'].lo.mean()), brain=float(d1[d1.side == 'lst'].lo.mean())))
     return pd.DataFrame(rows)
 
 
 if __name__ == '__main__':
     os.environ['SPEAKER_EAR_N'] = '0'        # training: the velum does not need the pitch ear (set before score loads)
     cmd = sys.argv[1]
-    fn = os.path.join(OUT, 'vbrain.json')
+    fn = os.environ.get('VBRAIN_FILE', os.path.join(OUT, 'vbrain.json'))
     if cmd == 'fit':
         J = json.load(open(fn)) if os.path.exists(fn) else dict(theta=theta0(), log=[])
         th = J['theta']; only = sys.argv[2].split(',') if len(sys.argv) > 2 else None
