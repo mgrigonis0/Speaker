@@ -1,0 +1,9 @@
+{
+ "adj": {
+  "off": {
+   "vobs": 0.04,
+   "son": 0.04
+  }
+ },
+ "note": "the learned closing corrections only (on top of D52H: AFFRJ + VPOBS fric,homo)"
+}

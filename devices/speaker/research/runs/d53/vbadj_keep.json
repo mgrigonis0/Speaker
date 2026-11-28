@@ -1,0 +1,13 @@
+{
+ "adj": {
+  "on": {
+   "vfric": -0.02,
+   "vstop_h": -0.06
+  },
+  "off": {
+   "vobs": 0.04,
+   "son": 0.04
+  }
+ },
+ "note": "v3 corrections that cost nothing alone on the 22 held-out lines (d53 ablation)"
+}
