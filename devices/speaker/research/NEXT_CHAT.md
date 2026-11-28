@@ -1,3 +1,11 @@
+# UPDATE 2026-11-28 ~15:00 (d51, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d50's + SPEAKER_OWL 1, SPEAKER_VFHOLD 1, SPEAKER_XART 2 (XART2_K 0.35),
+V2_GPOLE3 3 (D51G: Whisper 0.600 -> 0.699). Gate passes. Note: research/runs/d51/note.md.
+- For the ear: V2_SINUS=ms (two real sinuses) and SPEAKER_VNAS 0.04 (vowels nasal as the singers'): listen_d51 C / D.
+- Waiting: renders/listen_d51/{home,mary,oldmacdonald,clementine,moon}_men_A_B_C_D.mp3.
+- Open: the voice pulse's top above 16 kHz, the f's 16-20 kHz, the murmur's 1.5-2 / 3-4 kHz, the nasal release, the
+  vowel after a nasal (ours too nasal at its start, oral by its end).
+
 # UPDATE 2026-11-28 ~12:00 (d50, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d49's C (FRONT_K 0.65, FFHAND) + SPEAKER_AFFR 1 (affricates split by the
 singers' closure share). Gate passes. Note: research/runs/d50/note.md.

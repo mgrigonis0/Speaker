@@ -955,3 +955,9 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     16 kHz in every sound (glottal jet noise + voice pulse), not the s's middles / edges; the z is too voiced. The j
     was a closure with a sliver of noise: SPEAKER_AFFR (default; Whisper +0.033, clicks 5 -> 3). "Old": the posture
     path's F3 dip. Port position (V2_VPFRAC) not the hum's cause. listen_d50 A / B (men).
+
+76. **d51 (`runs/d51`, 2026-11-28, Opus 5.5): all the open steps.** Our vowels next to nasals were fully oral (A1-P0),
+    the singers' nasal through (SPEAKER_VNAS fitted, for the ear). Defaults: OWL ("Old"), VFHOLD (voiced fricatives' own
+    lengths), XART 2 (recoverability timing for the s -> f join), GPOLE3 (steeper glottal noise: h, top layer):
+    Whisper 0.600 -> 0.699. Two-sinus nose (V2_SINUS=ms) improves the murmur's shape, not the meters: for the ear.
+    listen_d51 A / B / C / D (men).

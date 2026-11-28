@@ -611,5 +611,35 @@
   "kind": "modelled",
   "since": "d50",
   "why": "an affricate is one gesture, a closure released into its own frication: the pair's time is split by the sung men's closure share (jh 0.36, ch 0.33; NUS / GTSinger d50_jh.py: jh 24-43 ms closure + 51-68 frication, ch 41-48 + 91-92; ours had 32-223 ms closure + 6-34 frication). 22 lines: Whisper 0.567 -> 0.600, clicks 5 -> 3, smooth +0.007 (1 / 0); 'home home on the range' 0.33 -> 0.75 (runs/d50). User go on the d50 order 07:11."
+ },
+ "SPEAKER_OWL": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d51",
+  "why": "before a coda (dark) l the o's off-glide is the l's own back tongue ([o\u026b]): the singers' ow before l keeps F2 flat ~1020 Hz; ours glided through an F3 2040 / F2 1270 middle ('Old' -> 'ulg'); 'Old MacDonald' 0.0 -> 0.4-1.0. User 07:46: 'can you do all the steps please? take as much run time as you need, do it properly.' 22 lines (with the others): Whisper 0.600 -> 0.699, smooth +0.068 (runs/d51)."
+ },
+ "SPEAKER_VFHOLD": {
+  "value": "1",
+  "kind": "fitted",
+  "since": "d51",
+  "why": "each voiced fricative its own sung hold (NUS / GT men: z 85 / 101, v 80 / 70, dh 59 / 50, zh 92 / 90 ms); the pooled 62 ms left our z at 30-60 ms without its hiss. User 07:46: 'can you do all the steps please? take as much run time as you need, do it properly.' 22 lines (with the others): Whisper 0.600 -> 0.699, smooth +0.068 (runs/d51)."
+ },
+ "SPEAKER_XART": {
+  "value": "2",
+  "kind": "modelled",
+  "since": "d51",
+  "why": "M11's cluster wait per articulator, with recoverability (Chitoran, Goldstein & Byrd 2002): a consonant in front of the previous one (tongue -> lips) starts XART2_K of its movement before the previous release and reaches its target before releasing; the s -> f join's 2-6 kHz profile vs the singers rms 21 -> 7.5 dB. User 07:46: 'can you do all the steps please? take as much run time as you need, do it properly.' 22 lines (with the others): Whisper 0.600 -> 0.699, smooth +0.068 (runs/d51)."
+ },
+ "SPEAKER_XART2_K": {
+  "value": "0.35",
+  "kind": "fitted",
+  "since": "d51",
+  "why": "the share of the anterior consonant's movement made before the posterior one's release, fitted on 'its fleece' to the GTSinger men's s -> f join (k 0 / 0.2 / 0.35 / 0.5: rms 7.0 / 7.9 / 7.5 / 7.7 dB; 0.35 keeps the f's lips at target by +30 ms)."
+ },
+ "V2_GPOLE3": {
+  "value": "3",
+  "kind": "fitted",
+  "since": "d51",
+  "why": "a third pole at 3 x the glottal jet's corner: our h was +3.8..+6.0 dB over the singers at 4-11 kHz and the vowels' 16-20 kHz +12..+16 dB (the glottal noise too bright); h -> -1.2..-2.7 dB, vowel top -5 dB, HNR +0.4. User 07:46: 'can you do all the steps please? take as much run time as you need, do it properly.' 22 lines (with the others): Whisper 0.600 -> 0.699, smooth +0.068 (runs/d51)."
  }
 }

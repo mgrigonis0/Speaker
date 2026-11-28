@@ -62,4 +62,20 @@ sphenoidal (~720), the frontal / ethmoidal negligible. `V2_SINUS=ms` (those two 
 Left: 1.5-2 kHz -8..-12, 3-4 kHz +10 (open).
 
 ## 7. The 22 lines (men)
-(below)
+| | D50A today | D51C OWL + VFHOLD + XART 2 | D51G + GPOLE3 | D51B + SINUS ms | D51V + VNAS 0.04 |
+|---|---|---|---|---|---|
+| Whisper word accuracy | 0.600 | 0.670 | **0.699** | (a looping transcript) | 0.686 |
+| smooth clarity re D50A (better / worse) | | +0.058 (vs D50A) | **+0.068 (6 / 6)** | +0.030 (7 / 5) | +0.041 (7 / 3) |
+| click events | 3 | 2 | 3 | 4 | 4 |
+"Old MacDonald had a farm" 0.0 -> 1.0 (D51G / D51V); "Mary had a little lamb" 0.36 -> 0.73 (D51B); "Give me the moon"
+lost with the two-sinus nose (D51B / D51V); "home home on the range" 0.75 (D50A) -> 0.17-0.67.
+
+**Reading.** The vowels of "home home on the range" were not nasal at all where the singers' are; matching them (VNAS)
+and the anatomical sinuses do not raise the meters, so the ear decides them. The meters' clear gains are "Old" (no
+off-glide before a dark l), the voiced fricatives' own lengths, the recoverability timing of the s -> f join and a steeper
+glottal noise (h and the top layer): those four became the default (D51G).
+
+## 8. Listening
+`renders/listen_d51/{home,mary,oldmacdonald,clementine,moon}_men_A_B_C_D.mp3`: A d50's default | B the new default
+(OWL, VFHOLD, XART 2, GPOLE3) | C B + V2_SINUS ms (the two real sinuses) | D C + SPEAKER_VNAS 0.04 (vowels nasal as the
+singers'). Open: the voice pulse's top, the f's 16-20 kHz, the murmur's 1.5-2 / 3-4 kHz, the nasal release.
