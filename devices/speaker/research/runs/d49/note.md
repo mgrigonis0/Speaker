@@ -50,4 +50,22 @@ SPEAKER_LDGEOM 0.5, V2_JLAB 1.5, V2_SINWALL 1 (user 05:50 / 05:53); gate re-reco
   / 0.65 -> bands re singers -5.4..+7.1 / -4.8..+3.3 / -5.2..+1.4, centroid 5700 / 6495 / 6775 (singers 7041), level
   +2.8 / -0.1 / -2.0, fricative rms 4.05 / 3.55 / 3.42: 0.65.
 
-(22-line results and listening: below)
+## 3. The 22 lines (men)
+| | D48S today (d48's C) | D49O o fixed | D49F + s front 0.65 + FFHAND |
+|---|---|---|---|
+| smooth clarity, nats (better / worse lines) | -2.757 | -2.663 (7 / 0) | -2.650 (7 / 1) |
+| Whisper word accuracy | 0.584 | 0.614 | 0.567 |
+| click events | 4 | 4 | 5 |
+| s -> f join 2-6 kHz at -10 / 0 / +10 ms re the s (singers +0.4 / +1.6 / +1.8) | -24 / -31 / -31 | same | -16 / -24 / -16 |
+D49F's Whisper drop sits on s lines (n4 "She sells seashells by the seashore" scored 0.5 on "seashells" / "sea
+shells", n7 "yellowed rain", n2, sw); the smoother meter rises.
+
+**Reading.** "Hung" was a load-order fault: d40's size-corrected o end never reached the plan under d37's override;
+restoring it puts "home" on the singers' path and raises both meters (now the default, SPEAKER_VOPEN_SKIP). "its
+fleece" has two faults: a dark s (front cavity 1/0.65 too long for the sung s; fitted) and a 25-30 ms hole at the s -> f
+join from M11's cluster wait across articulators; the early release halves it, the recoverability timing (Chitoran et
+al. 2002) is the model still to build. "on the range" -> "hunger": open.
+
+## 4. Listening
+`renders/listen_d49/{home,mary,oldmacdonald,seashells,coat}_men_A_B_C.mp3`: A d48's C | B the o fixed (now default) |
+C B + SPEAKER_FRONT_K 0.65 + SPEAKER_FFHAND 1 (for the ear).

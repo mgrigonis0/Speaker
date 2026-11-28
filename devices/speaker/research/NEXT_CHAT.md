@@ -1,3 +1,11 @@
+# UPDATE 2026-11-28 ~10:30 (d49, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults = d48's C (SPEAKER_LDGEOM 0.5, V2_JLAB 1.5, V2_SINWALL 1) + d49's o fix
+(SPEAKER_VOPEN_SKIP 'ow1n oo oy0': d37's override had hidden d40's o postures). Gate passes. Note: research/runs/d49/note.md.
+- For the ear: SPEAKER_FRONT_K 0.65 (sung s front) + SPEAKER_FFHAND 1 (s -> f release) = listen_d49 C.
+- Waiting: renders/listen_d49/{home,mary,oldmacdonald,seashells,coat}_men_A_B_C.mp3.
+- Open: s -> f join (recoverability timing, Chitoran et al. 2002; XART / FRONTINC / JET2 switches built, off), "on the
+  range" -> "hunger", v too loud, nasal release slow, murmur 0.5-1 kHz excess.
+
 # UPDATE 2026-11-28 ~07:00 (d48, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults unchanged (d46's B). Note: research/runs/d48/note.md.
 - d48 (switches OFF): SPEAKER_LDGEOM 0.5 + V2_JLAB 1.5 = the f's labiodental geometry (fixes the "its fleece" high

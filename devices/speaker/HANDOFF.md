@@ -945,3 +945,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     incisors, 0.5 cm constriction) + V2_JLAB 1.5: f at the singers' level and shape, clarity level. Nasals: a phone
     recognizer hears our m / n right; ours-only: an l before the m of "home", rigid sinuses (V2_SINWALL ports VTL's
     walls), slow release, ng -> n. Ow refit (VFIT48) rejected. listen_d48 A / B / C (men).
+
+74. **d49 (`runs/d49`, 2026-11-28, Opus 5.5): "hung", "its fleece".** C became the default. "home" -> "hung": d37's VOPEN
+    loaded after d40's size fit and hid d40's ow1n / oo / oy0; SPEAKER_VOPEN_SKIP restores them (default; smooth +0.095,
+    7 / 0 lines, Whisper +0.03). "its fleece": a dark s (SPEAKER_FRONT_K 0.65 fitted) and a 25-30 ms hole at the s -> f
+    join from M11's cluster wait across articulators (SPEAKER_FFHAND halves it). listen_d49 A / B / C (men).
