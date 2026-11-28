@@ -891,6 +891,7 @@ EAR_SMOOTH_H = float(os.environ.get('SPEAKER_EAR_SMOOTH_H', '0.15'))   # s: the 
 # the window cannot move the command. 0 = off (as before).
 EAR_MED = float(os.environ.get('SPEAKER_EAR_MED', '0'))
 LABIODENT = float(os.environ.get('SPEAKER_LABIODENT', '0'))   # d34: f / v outer lip opening, cm^2 (0 = off)
+JH_ADD = float(os.environ.get('SPEAKER_JH_ADD', '1'))         # d50: the affricate j's glottal adduction (1 = off)
 VFRIC_ADD = float(os.environ.get('SPEAKER_VFRIC_ADD', '1'))   # d34: voiced fricatives' adduction at their middle (1 = off)
 VFRIC_SET = tuple(os.environ.get('SPEAKER_VFRIC_SET', 'V,DH,Z,ZH').split(','))   # d39: which voiced fricatives open
 LD_LEN = 0.4                 # d34: the labiodental contact's length at the incisor edge, cm (hand-picked)
@@ -1464,6 +1465,14 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 tp = max(t_on + 0.005, t_off - GL_READD - 0.005); t_rd = tp
             g = np.minimum(_mj(tt, t_on, tp), np.where(tt < t_rd, 1.0, 1 - _mj(tt, t_rd, t_rd + GL_READD)))
             addu = np.minimum(addu, 1 - (1 - H_ADD) * g)
+        elif JH_ADD < 1.0 and k == 'fric' and ph == 'ZH' and any(p_ == 'D' and abs(b_ - t_on) < 1e-6 for k_, p_, a_, b_ in ev):
+            # d50 (SPEAKER_JH_ADD): the affricate j's own glottis. The sung men's jh is mostly voiceless through its
+            # frication (NUS / GTSinger, n 187: voiced 0.17 / 0.37, -15.9 / -14.2 dB re vowel, 94 ms); ours, a d + a voiced zh
+            # at z's adduction (0.83), sat at -19..-28 dB and 25-35 ms of weak noise: "range" heard "rain" (runs/d50). One
+            # opening over the whole affricate (its closure and frication), adduction JH_ADD at its middle, fitted to theirs.
+            a_on = max([a_ for k_, p_, a_, b_ in ev if p_ == 'D' and abs(b_ - t_on) < 1e-6])
+            mid = 0.5 * (a_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - a_on) + CV_TRANS), 0, 1)
+            addu = np.minimum(addu, 1 - (1 - JH_ADD) * SV.minjerk(w))
         elif VFRIC_ADD < 1.0 and k == 'fric' and ph in VFRIC_SET:
             # d39: with the geometric folds (d36) a slight opening goes breathy instead of stopping the voice (the d34
             # failure). Fitted on the NUS singers' word-final z (n 107: hiss 3-8 kHz -20.4 dB re vowel, voiced share 0.55):
