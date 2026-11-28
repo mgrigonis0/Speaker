@@ -38,6 +38,9 @@ PLACE = {   # consonant -> (place, gap cm or 'lips' h)
     'l': ('alveolar', gap_oral(L_AREA)),
     'sh': ('postalveolar', gap_oral(0.05)), 'zh': ('postalveolar', gap_oral(0.05)),
     'k': ('velar', CONTACT), 'g': ('velar', CONTACT), 'ng': ('velar', CONTACT),
+    # d52: an affricate's closure is made where its frication is (the blade at the postalveolar wall: the j / ch of
+    # "range" / "church"), so its release opens straight into its own fricative channel (score.AFFRJ)
+    'dj': ('postalveolar', CONTACT), 'tj': ('postalveolar', CONTACT), 'nj': ('postalveolar', CONTACT),
 }
 _W = {}
 # R43 (2026-11-10, sound atlas R42): a velar closure is the tongue dorsum against the velum. With /a/-like vowels the shifted body

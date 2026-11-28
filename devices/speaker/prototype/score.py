@@ -182,7 +182,9 @@ VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
 # NUS men's front vowels before m / n lose 26 / 57 Hz of F2 by 85 / 95 % of the vowel, ours 101 / 327 ("range" heard
 # "ring", "home" "hung"; runs/d43). Fitted through the engine on that F2 profile.
 VP_SHIFT = float(os.environ.get('SPEAKER_VPSHIFT', '0'))
-VP_MARGIN = float(os.environ.get('SPEAKER_VPMARGIN', '0'))     # d44: the velum's contact margin (see build())
+VP_MARGIN = float(os.environ.get('SPEAKER_VPMARGIN', '0'))
+CODAL = os.environ.get('SPEAKER_CODAL', '0') == '1'       # d52: a coda l's movement starts at its label
+VPOBS = os.environ.get('SPEAKER_VPOBS', '0') == '1'        # d52: port lowering centred on the obstruent's release     # d44: the velum's contact margin (see build())
 VP_MAXA = float(os.environ.get('SPEAKER_VPMAXA', '0'))         # d44: a nasal's port area, cm^2 (0 = Story's a_np)
 SEAL = os.environ.get('SPEAKER_SEAL', '0') == '1'       # D3 (runs/d3): the velopharyngeal seal during obstruents
 VPSON = os.environ.get('SPEAKER_VPSON', '0') == '1'     # d38: velum closes into a glide / liquid after a nasal
@@ -905,6 +907,7 @@ EAR_MED = float(os.environ.get('SPEAKER_EAR_MED', '0'))
 LABIODENT = float(os.environ.get('SPEAKER_LABIODENT', '0'))   # d34: f / v outer lip opening, cm^2 (0 = off)
 AFFR = os.environ.get('SPEAKER_AFFR', '0') == '1'              # d50: affricates split by the singers' closure share
 AFFR_CLOS = {'D': 0.36, 'T': 0.33}
+AFFRJ = os.environ.get('SPEAKER_AFFRJ', '0') == '1'           # d52: the affricate's closure at its fricative's place
 JH_ADD = float(os.environ.get('SPEAKER_JH_ADD', '1'))         # d50: the affricate j's glottal adduction (1 = off)
 VFRIC_ADD = float(os.environ.get('SPEAKER_VFRIC_ADD', '1'))   # d34: voiced fricatives' adduction at their middle (1 = off)
 VFRIC_SET = tuple(os.environ.get('SPEAKER_VFRIC_SET', 'V,DH,Z,ZH').split(','))   # d39: which voiced fricatives open
@@ -1398,6 +1401,22 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
         x = x + (P[j] - P[j - 1])[None, :] * s[:, None]
     vw = np.clip(sj[:, :-1] - sj[:, 1:], 0.0, 1.0)
     vp = np.zeros(nchunk); addu = np.ones(nchunk); busy = np.zeros(nchunk); son = []
+    vpobs_pre = []; vpobs_post = []
+    # d52 (SPEAKER_AFFRJ): the stop of an affricate (D + ZH / T + SH, AFFR's split) closes with the blade at the fricative's
+    # own place. As a tip-alveolar d its release opened cells in front of the zh while the zh's blade narrowed behind: the
+    # channel flickered 0.057 -> 0 -> 0.026 -> 0.071 cm^2 and "range"'s j had ~25 ms of real frication (singers 51-68 ms;
+    # runs/d52). Its release now opens straight into the zh's channel (the stop + fricative at one place: an affricate).
+    _afj = {round(a2, 6) for (k1, p1, a1, b1), (k2, p2, a2, b2) in zip(ev[:-1], ev[1:])
+            if AFFRJ and k1 == 'stop' and (p1, p2) in (('D', 'ZH'), ('T', 'SH')) and abs(b1 - a2) < 1e-6}
+    # and a nasal right before an affricate takes its place ("range", "change", "lunch": the n is made at the j's place;
+    # homorganic within the word): an alveolar n then a postalveolar closure opened the tract between them (0.026 cm^2
+    # with the velum rising, runs/d52)
+    _afn = {round(a1, 6) for (k1, p1, a1, b1), (k2, p2, a2, b2) in zip(ev[:-1], ev[1:])
+            if AFFRJ and k1 == 'stop' and (p1, p2) in (('D', 'ZH'), ('T', 'SH')) and abs(b1 - a2) < 1e-6}
+    def _tkey(ph_, t_off_):
+        if _afj and ph_ in ('D', 'T') and round(t_off_, 6) in _afj: return {'D': 'dj', 'T': 'tj'}[ph_]
+        if _afn and ph_ == 'N' and any(abs(t_off_ - a_) < 0.005 for a_ in _afn): return 'nj'
+        return PH[ph_]
     final = Tend - TAIL - 1e-6
     stops = []; nas = []
     ov_key = []; ov_hold = []; ov_rise = []; ov_art = []; ov_tin = []; ov_ext = []
@@ -1424,6 +1443,12 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             # squeezed into CV_TRANS: the f's lips shut in one 10 ms frame and cut the s, runs/d49). Front-to-back
             # sequences (lips -> tongue) overlap freely (XART's per-articulator wait).
             late_ = t_on - XART2_K * tin          # the share of its movement made before the first's release (fitted)
+        elif CODAL and ph == 'L' and round(t_on, 6) in _CODA_L and tin > 0 and t_on - po_ >= tin:
+            # d52 (SPEAKER_CODAL): a coda l after its vowel. The singers' F2 leaves the vowel at the l's label and is still
+            # moving 40 ms into it (GTSinger men, ow / eh / ah / iy + l: the label is where the tongue starts); ours had
+            # reached the l's F2 10-20 ms BEFORE the label, its movement begun 50-60 ms into the vowel ("Old" -> "uld",
+            # the o's last third spent on the l: runs/d52). The l's movement starts at its label, at its measured speed.
+            late_ = t_on
         elif KIN_MRI and k != 'h' and t_on - po_ < tin:
             # M11: in a consonant cluster the next gesture starts from where the previous one holds (s -> t of "stream"):
             # it may not begin before the previous consonant's hold ends, so each reaches its own target (floor CV_TRANS)
@@ -1441,7 +1466,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             # CONTACT, not the end of the movement, on the singers' measured closure [t_on, t_off]: e_c = the gesture
             # share at which the closure first closes (geometry, bisection), and the paths are shifted so that
             # rise(t_on) = fall(t_off) = e_c. No new number (closed = A_CLOSED of the network).
-            ic = min(int(t_on * cps), nchunk - 1); xc = x[ic].copy(); tg = GC.target(PH[ph], xc)
+            ic = min(int(t_on * cps), nchunk - 1); xc = x[ic].copy(); tg = GC.target(_tkey(ph, t_off), xc)
             lo_, hi_ = 0.0, 1.0
             if frame_areas(tg, 40)[0].min() <= A_CONTACT:
                 for _ in range(12):
@@ -1546,7 +1571,7 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             if k == 'h': continue
         if k in ('nasal', 'liquid', 'glide'):
             son.append((ph, k, env.copy()))
-        overlays.append((env, 'lx' if (DARKL and ph == 'L' and round(t_on, 6) in _CODA_L) else PH[ph])); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower())); ov_tin.append(tin); ov_ext.append(ext)
+        overlays.append((env, 'lx' if (DARKL and ph == 'L' and round(t_on, 6) in _CODA_L) else _tkey(ph, t_off))); ov_key.append((k in ('stop', 'nasal'), t_on)); ov_hold.append((t_on, t_off)); ov_rise.append(rise); ov_art.append(_ART.get(ph.lower(), ph.lower())); ov_tin.append(tin); ov_ext.append(ext)
         busy = np.maximum(busy, env)
         if k == 'nasal':
             anp = SV.CONS[PH[ph]][7] * PORT_K     # D6: PORT_K scales the nasal port (a probe switch until measured)
@@ -1569,8 +1594,23 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 prev = [(a_, b_, q_) for a_, b_, q_ in obs if s0 < b_ <= t_on + 0.005]
                 if prev:
                     a_, b_, q_ = max(prev, key=lambda r: r[1])
-                    homo = abs(b_ - t_on) < 0.005 and q_ in SEAL_STOPS and _ART.get(q_, q_) == art_n
+                    homo = abs(b_ - t_on) < (0.03 if VPOBS else 0.005) and q_ in SEAL_STOPS and _ART.get(q_, q_) == art_n
                     ts = max(s0, 0.5 * (a_ + b_)) if homo else b_
+                    if VPOBS and abs(b_ - t_on) < 0.03 and q_ in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh'):
+                        # (voiced obstruents only: the dropout is the voice's; a voiceless one keeps its pressure to its
+                        # release, and t n / p m keep D3's mid-closure nasal release)
+                        # d52 (SPEAKER_VPOBS): the velum's lowering is centred on the oral release out of the obstruent
+                        # right before the nasal, as its raising is centred on the obstruent's onset after one (below). Begun
+                        # at the release, the port opened 20-45 ms after the tract had sealed for the nasal (lips / tongue
+                        # already shut): mouth and nose shut together, the flow collapsed and the voice dropped out ("give
+                        # me", "cold night": a 100-190 c tracker swing heard as a quick pitch wobble; the folds' own pitch
+                        # moved +-20 c). Singers across voiced obstruent -> nasal joins: 60-500 Hz dip -2 dB (GTSinger, 140);
+                        # ours -10.7 (runs/d52). A homorganic stop before the nasal (d n, b m, also across a word's edge,
+                        # 'cold night'): the singers' voice runs on through it (d-n -2.1, d-m -0.9 dB: the stop is the nasal's
+                        # own closure, its velum already lowering), so the port is centred on the stop's closure onset; D3
+                        # had it from mid-closure and VEL_SHUT kept it shut until the release (the 'cold night' dropout).
+                        ts = (a_ if homo else b_) - 0.5 * VP_TRANS
+                        vpobs_pre.append((a_, b_))
                     pr = _mj(tt, ts, ts + VP_TRANS)
                 e0 = t_off + VP_LEAD + VP_TRANS - _sh
                 nxt = [(a_, b_, q_) for a_, b_, q_ in obs if t_off - 0.005 <= a_ < e0]
@@ -1580,6 +1620,18 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     # nasal's closure: shut before it, the closed tract builds pressure and the release becomes an
                     # inserted stop (n s -> n t s; first try, runs/d3: the bench's n s / n d / n b got 2-5 dB worse)
                     pf = 1 - _mj(tt, a_ - 0.5 * VP_TRANS, a_ + 0.5 * VP_TRANS)
+                    if VPOBS:
+                        # d52: a nasal into dh ('in the', also through a short homorganic d: 'and the'): speakers nasalize the
+                        # dh (Manuel 1995): the velum stays lowered through it and rises at its end. The singers' voice runs
+                        # on (60-500 Hz dip, GTSinger: n dh -1.8 dB, n d dh -1.9); ours raised the velum at the d / dh onset
+                        # with the tip still shut from the n: a sealed tract, -9.7 dB and a pitch tracker swing.
+                        ch_ = sorted(nxt); k_ = 0
+                        if ch_ and ch_[0][2] == 'd' and len(ch_) > 1 and ch_[1][2] == 'dh': k_ = 1
+                        elif not (ch_ and ch_[0][2] == 'dh'): k_ = None
+                        if k_ is not None and ch_[k_][0] - (ch_[k_ - 1][1] if k_ else t_off) < 0.04:
+                            e_ = ch_[k_][1]
+                            pf = 1 - _mj(tt, e_ - 0.5 * VP_TRANS, e_ + 0.5 * VP_TRANS)
+                            if k_: vpobs_post.append((ch_[0][0], ch_[0][1]))
                 elif VPSON and t_off < final:
                     # d38 (SPEAKER_VPSON): a nasal released straight into a glide / liquid ("than words", "in love"): the
                     # port stayed fully open VP_LEAD past the release and closed only at the vowel, so the whole w / l was
@@ -1636,7 +1688,8 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 if q == j or ov_art[q] != ov_art[j]: continue
                 # d39 (HOMORG without CLUSTER): only a stop released into its own fricative (d / t -> z / s) hands over;
                 # the general cluster hand-over also took n -> t ("antelope") and made a click there (d39 click meter)
-                if not CLUSTER and not (overlays[j][1] in ('d', 't') and overlays[q][1] in ('z', 's')): continue
+                if not CLUSTER and not (overlays[j][1] in ('d', 't') and overlays[q][1] in ('z', 's')) \
+                        and not (overlays[j][1] in ('dj', 'tj') and overlays[q][1] in ('zh', 'sh')): continue   # d52: an affricate's own release
                 b_ = ov_hold[j][1]
                 if ov_hold[q][0] > ov_hold[j][0] and abs(ov_hold[q][0] - b_) < 0.005:
                     T_ = ov_tin[q]
@@ -1698,6 +1751,10 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
         vp = np.zeros(nchunk)
         for n_on, n_off, c in nas:
             for ph, t_on, t_off, env, rise in stops:
+                if VPOBS and any(abs(t_on - a_) < 1e-6 and abs(t_off - b_) < 1e-6 for a_, b_ in vpobs_pre) and t_off <= n_on + 0.03:
+                    continue          # d52: the stop right before the nasal: its release is the port's (SEAL, above)
+                if VPOBS and any(abs(t_on - a_) < 1e-6 and abs(t_off - b_) < 1e-6 for a_, b_ in vpobs_post):
+                    continue          # d52: the d of 'and the': the port stays open through it into the dh
                 c = c * (1.0 - (rise if t_on >= n_off - 1e-6 else env))
             vp = np.maximum(vp, c)
     if NVN and len(nas) > 1:
