@@ -59,7 +59,7 @@ if __name__ == '__main__':
             R = [r for it, r in res if it[2] == p]
             if not R: continue
             b = np.mean([(bandv(r['ltas']) - bandv(r['vltas'])) - (ref[p] - vref[it[0]]) for it, r in res if it[2] == p], 0); allerr += list(b)
-            print('  %-2s (murmur-vowel) re singers' %s | F2 murmur %4.0f | low re vowel %+.1f | F2 90/95 %+.0f / %+.0f' % (
+            print('  %-2s (murmur-vowel) re singers %s | F2 murmur %4.0f | low re vowel %+.1f | F2 90/95 %+.0f / %+.0f' % (
                 p, ' '.join('%+5.1f' % x for x in b), np.nanmedian([r['F2m'] for r in R]), np.median([r['low'] for r in R]),
                 np.nanmedian([r['d90'] for r in R]), np.nanmedian([r['d95'] for r in R])))
         print('  rms %.2f' % np.sqrt(np.mean(np.square(allerr))))

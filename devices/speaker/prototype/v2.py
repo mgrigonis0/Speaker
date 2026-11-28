@@ -413,6 +413,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
     nl3 = 0.0      # d42: V2_OPOLE's second pole
     nl4 = 0.0      # d49: V2_JET2's lip-jet noise state (the lip path's own SRC_LAB pole)
+    nl5 = 0.0      # d51: V2_LABPOLE2's state
     am_last = 1.0      # C2: the onset limiters' sqrt-amplitude states
     af_ = 1.0 - np.exp(-DT / gfall) if gfall > 0.0 else 1.0     # (an argument: numba freezes globals in its cache)
     A = cA.copy(); l = cl.copy(); V = A * l
@@ -684,6 +685,11 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 a1_ = np.exp(-2 * np.pi * min(max(fc_, 50.0), 10000.0) * DT)
                 nl1 = a1_ * nl1 + (1.0 - a1_) * noise[n]; nl2 = al2 * nl2 + (1.0 - al2) * noise[n]
                 nz1 = nl1; nz2 = nl2
+                if fp[54] > 0.0:
+                    # d51 (V2_LABPOLE2 = Hz): the lip-edge jet's noise falls more steeply well above its 6 kHz corner, as
+                    # every jet's (d42's second pole): our f rose at 16-20 kHz (+1.1 dB re its 2-6 kHz; singers -2.9 / -15.3)
+                    al5 = np.exp(-2 * np.pi * min(fp[54], 20000.0) * DT)
+                    nl5 = al5 * nl5 + (1.0 - al5) * nl2; nz2 = nl5 * np.sqrt(1.0 + (SRC_LAB / fp[54]) ** 2)
                 if fp[48] > 0.0:
                     # d42 (V2_OPOLE = k): the oral jet's turbulence spectrum falls more steeply well above the Strouhal
                     # corner (Shadle 1985 obstacle spectra; Stevens 1998 ch. 3: the source falls with frequency once the
@@ -1135,7 +1141,8 @@ def geo_params():
             float(os.environ.get('V2_JET2', '0')),       # d49: fp[50], 1 = a second (lip) jet beside the narrowest
             float(os.environ.get('V2_GJENV', '0')),      # d51: fp[51], the glottal noise's envelope bandwidth (Hz; 0 = off)
             float(os.environ.get('V2_GJGATE', '0')),     # d51: fp[52], the glottal noise's laminar gate, Re_c (0 = off)
-            float(os.environ.get('V2_GPOLE3', '0'))]     # d51: fp[53], the glottal noise's third pole, x fc (0 = off)
+            float(os.environ.get('V2_GPOLE3', '0')),     # d51: fp[53], the glottal noise's third pole, x fc (0 = off)
+            float(os.environ.get('V2_LABPOLE2', '0'))]   # d51: fp[54], the lip jet's second pole (Hz; 0 = off)
 
 
 def _shut(f):
