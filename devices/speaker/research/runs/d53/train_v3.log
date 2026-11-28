@@ -1,0 +1,28 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 51091.27it/s]
+  on V        dt -0.020 loss 4.07 (rules 4.49)
+  on vfric    dt -0.020 loss 2.45 (rules 4.27)
+  on vstop_h  dt -0.060 loss 4.05 (rules 5.65)
+  on vstop    dt -0.060 loss 3.00 (rules 3.92)
+  on vl       dt +0.000 loss 9.86 (rules 9.86)
+  on son      dt +0.000 loss 1.13 (rules 1.13)
+  off V        dt +0.000 loss 3.36 (rules 3.36)
+  off vobs     dt +0.040 loss 7.01 (rules 7.24)
+  off dh       dt +0.060 loss 1.36 (rules 4.55)
+  off vl       dt +0.060 loss 22.46 (rules 24.70)
+  off son      dt +0.040 loss 2.21 (rules 2.28)
+fit 623 s
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 40394.89it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+on   V        rules 4.74  brain 4.24
+on   vfric    rules 4.27  brain 2.45
+on   vstop_h  rules 5.65  brain 4.05
+on   vstop    rules 3.92  brain 3.00
+on   vl       rules 9.86  brain 9.86
+on   son      rules 1.13  brain 1.13
+off  V        rules 4.15  brain 4.01
+off  vobs     rules 6.94  brain 6.75
+off  dh       rules 4.55  brain 1.36
+off  vl       rules 22.26  brain 21.02
+off  son      rules 2.28  brain 2.21
+listener nats/phone rules 2.910 brain 2.826
