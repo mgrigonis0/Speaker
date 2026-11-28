@@ -26,6 +26,19 @@ ONSETS3 = {('S', 'P', 'R'), ('S', 'T', 'R'), ('S', 'K', 'R'), ('S', 'P', 'L'), (
 _dict = None
 
 
+# d53: tokens: word[ARPABET], word{IPA} / {IPA} (punctuation inside the braces is the transcription's own), plain words
+_TOK = re.compile(r"[^\s\[\{]*\{[^\}]*\}|[^\s\[]+\[[^\]]*\]|[^\s]+")
+
+
+def _tokens(text):
+    out = []
+    for t in _TOK.findall(text):
+        if '{' in t: out.append(t)
+        else:
+            out += re.sub(r'[,.;:!?"]', ' ', t).split()
+    return out
+
+
 def _cmu():
     global _dict
     if _dict is None:
@@ -57,6 +70,10 @@ STRESS, WORD_START = [], []
 
 def _raw(word):
     """the word's phones WITH stress digits (dictionary or [override]); [] if unknown"""
+    m = re.match(r"^(.*?)\{(.+)\}$", word)
+    if m:
+        import ipa
+        return ipa.to_arpa(m.group(2))
     m = re.match(r"^(.*?)\[(.+)\]$", word)
     if m: return m.group(2).split()
     w = re.sub(r"[^a-z']", '', word.lower().replace('-', ''))
@@ -69,6 +86,10 @@ def _raw(word):
 def pron(word):
     """ARPAbet phones (stress digits removed) of one word token, with optional [override]. D18: with SPEAKER_SCHWA=1 an
     unstressed AH (AH0) stays apart as AX, the schwa (runs/d18)."""
+    m = re.match(r"^(.*?)\{(.+)\}$", word)
+    if m:
+        import ipa
+        return [_strip(p) for p in ipa.to_arpa(m.group(2))]
     m = re.match(r"^(.*?)\[(.+)\]$", word)
     if m:
         return [_strip(p) for p in m.group(2).split()]
@@ -102,7 +123,7 @@ def syllabify(ph):
 
 def parse(text, notes):
     """text: words separated by spaces (punctuation ignored); notes: [(midi, seconds)] one per syllable"""
-    toks = re.findall(r"[^\s\[]+\[[^\]]*\]|[^\s]+", re.sub(r'[,.;:!?"]', ' ', text))
+    toks = _tokens(text)
     syl = []
     del STRESS[:]; del WORD_START[:]
     for t in toks:
@@ -125,7 +146,7 @@ SYL_S, FINAL_S, DEFAULT_MIDI = 0.347, 0.69, 50
 
 def default_notes(text, midi=DEFAULT_MIDI):
     """one note per dictionary syllable: the singers' median period, the last syllable phrase-final"""
-    toks = re.findall(r"[^\s\[]+\[[^\]]*\]|[^\s]+", re.sub(r'[,.;:!?"]', ' ', text))
+    toks = _tokens(text)
     n = sum(len(syllabify(pron(t))) for t in toks)
     return [(midi, SYL_S)] * (n - 1) + [(midi, FINAL_S)]
 

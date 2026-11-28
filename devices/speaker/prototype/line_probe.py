@@ -45,30 +45,10 @@ def plan_segments(text, notes):
 
 
 def render_ours(text, notes):
-    """the typed-line render (cx_probe.listen's steps) keeping the plan for the body measures"""
-    import lyrics as LY, score as SC, v2
-    sy = LY.parse(text, notes)
-    art = SC.build(sy, v2.CPS); nf = len(art['lens']); cps = v2.CPS
-    f0 = np.zeros(nf); t = 0.0; tt = np.arange(nf) / cps
-    for m, d in art['notes']:
-        f0[tt >= t] = 440.0 * 2 ** ((m - 69) / 12); t += d
-    if SC.F0SHAPE2:                                    # d47: re-fitted on 4 300 sung changes, + fresh starts
-        f0 = SC.note_f0_2(art['notes'], nf, cps, art.get('vowel_targets'))
-    elif SC.F0SHAPE:                                   # d38: the change placed / shaped as sung
-        f0 = SC.note_f0(art['notes'], art['events'], nf, cps, art.get('_sylls'))
-    N = int(nf / cps * v2.FS)
-    hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
-    areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N, t_voice=art.get('t_voice'))   # d40: PREPHON
-    v2.LAB_SPANS = [(a, b) for k_, ph, a, b, p in art['events'] if ph in ('f', 'v')]     # d37: V2_LABDENT
-    go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f, Pl,
-                            teeth=art['teeth'], holds=hv, releases=art.get('releases'))
-    fv = SC.vibrato(f0, art['notes'], cps)      # d34: SPEAKER_VIB (off: f0 unchanged); the ear follows the sung target
-    fv = SC.organic_pitch(fv, art['notes'], art['vowel_targets'], cps)   # d40: SPEAKER_ORGANIC (off: unchanged)
-    cmd = SC.pitch_command(fv, areas, art['lens'], cps)
-    (y, ug, ag), _ = SC.ear(go, cmd, fv, tt < t, cps, 400.0)
-    if SC.INHALE > 0:
-        y = np.r_[SC.inhale(art), np.asarray(y, float)]
-    return y, getattr(v2, 'SR', 44100), art     # synth returns the output rate (44.1 kHz), not FS
+    """the typed-line render, keeping the plan for the body measures (d53: through voice.sing, the same steps)"""
+    import voice
+    y, sr, art, M = voice.sing(text, notes)
+    return y, sr, art     # synth returns the output rate (44.1 kHz), not FS
 
 
 def run(key):
