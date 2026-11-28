@@ -594,6 +594,7 @@ def kind(ph, coda=False):
     raise KeyError(ph)
 
 
+VNAS = float(os.environ.get('SPEAKER_VNAS', '0'))               # d51: coarticulatory nasal port in vowels (cm^2)
 OWL = os.environ.get('SPEAKER_OWL', '0') == '1'                 # d51: no o off-glide before a coda l
 VFHOLD = os.environ.get('SPEAKER_VFHOLD', '0') == '1'
 VF_HOLD = {'Z': 0.093, 'V': 0.075, 'DH': 0.055, 'ZH': 0.091}
@@ -1594,6 +1595,25 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 # part of it past the contact margin m: area = anp' * max(0, g - m) / (1 - m).
                 g_ = np.maximum(0.0, g_ - VP_MARGIN) / (1.0 - VP_MARGIN)
             anp_ = VP_MAXA if VP_MAXA > 0 else anp
+            if VNAS > 0:
+                # d51 (SPEAKER_VNAS = cm^2): coarticulatory nasalization. The sung men's vowels before a nasal are nasal
+                # through their length, more toward it (A1-P0 re the same vowels between oral consonants at 20 / 50 / 80 %:
+                # NUS -1.6 / -2.5 / -3.1 dB, GTSinger -2.3 / -2.7 / -3.3), and after a nasal fade (-1.8 / -1.5 / -1.4, -2.4 /
+                # -1.6 / -1.0); ours were oral before (0.0 / +0.2 / -0.5) and a jolt after (-4.7 / +0.4 / +0.5): an oral
+                # vowel, then a block of hum (runs/d51; Cohn 1990; Bell-Berti & Krakow 1991: the velum lowers from the
+                # vowel's onset). A slow partial port: rising through the vowel before the nasal to VNAS at its onset,
+                # falling through the vowel after it; the vowel's span only (the consonants around keep their seal).
+                others = [(a_, b_) for k_, p_, a_, b_ in ev if (a_, b_) != (t_on, t_off) and b_ > a_ - 1e-9]
+                vb_ = [tv_ for tv_, _ in vt if tv_ < t_on - 0.02]
+                if vb_ and not any(abs(b_ - t_on) < 0.02 for a_, b_ in others):          # a vowel right before the nasal
+                    v0 = max([b_ for a_, b_ in others if b_ <= t_on - 0.02] + [0.0])        # the vowel's start
+                    g_ = np.maximum(g_, (VNAS / anp_) * _mj(tt, v0, t_on) * (tt < t_off))
+                    if os.environ.get('VNAS_DBG'): print('VNAS ant', ph, round(t_on, 3), 'v0', round(v0, 3))
+                if t_off < final and not any(abs(a_ - t_off) < 0.02 for a_, b_ in others):  # a vowel right after it
+                    nx_ = [a_ for a_, b_ in others if a_ > t_off + 0.02]
+                    v1 = min(nx_) if nx_ else t_off + 0.3                                    # the vowel's end
+                    g_ = np.maximum(g_, (VNAS / anp_) * np.where(tt >= t_off, 1 - _mj(tt, t_off, v1), 0.0))
+                    if os.environ.get('VNAS_DBG'): print('VNAS carry', ph, round(t_off, 3), 'v1', round(v1, 3))
             vp = np.maximum(vp, anp_ * g_); nas.append((t_on, t_off, anp_ * g_))
         if k == 'stop':
             stops.append((ph, t_on, t_off, env.copy(), rise))
