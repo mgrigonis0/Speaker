@@ -184,6 +184,7 @@ VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
 VP_SHIFT = float(os.environ.get('SPEAKER_VPSHIFT', '0'))
 VP_MARGIN = float(os.environ.get('SPEAKER_VPMARGIN', '0'))
 CODAL = os.environ.get('SPEAKER_CODAL', '0') == '1'       # d52: a coda l's movement starts at its label
+VB_ADJ = json.load(open(os.environ['SPEAKER_VBADJ']))['adj'] if os.environ.get('SPEAKER_VBADJ') else {}   # d53: the brain's velum (residual)
 VPOBS = os.environ.get('SPEAKER_VPOBS', '0') == '1'
 VPOBS_SET = set(os.environ.get('SPEAKER_VPOBS_SET', 'fric,stop,homo,dh').split(','))   # d52: which joins        # d52: port lowering centred on the obstruent's release     # d44: the velum's contact margin (see build())
 VP_MAXA = float(os.environ.get('SPEAKER_VPMAXA', '0'))         # d44: a nasal's port area, cm^2 (0 = Story's a_np)
@@ -1656,6 +1657,18 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     son_nx = [a_ for k_, p_, a_, b_ in ev if k_ in ('glide', 'liquid') and abs(a_ - t_off) < 0.006]
                     if son_nx:
                         a_ = son_nx[0]; pf = 1 - _mj(tt, a_ - 0.5 * VP_TRANS, a_ + 0.5 * VP_TRANS)
+            if VB_ADJ:
+                # d53 (the brain's velum, residual form): the rules' own opening / closing paths shifted in time by a
+                # learned offset per join class (d53_vbrain3: the class of the sound before the nasal / after it). All
+                # offsets 0 = the rules exactly; the rules' seal, VEL_SHUT and NVN still act on the result.
+                import d53_vtarget as _VT
+                _pv = [e for e in ev if abs(e[3] - t_on) < 0.03 and e[2] < t_on - 1e-6]
+                _nx = [e for e in ev if abs(e[2] - t_off) < 0.03 and e[2] > t_on + 1e-6]
+                _cp = _VT.on_class(_pv[-1][1].lower(), ph.lower()) if _pv else 'V'
+                _cn = _VT.off_class(_nx[0][1].lower()) if _nx else 'V'
+                _do = float(VB_ADJ.get('on', {}).get(_cp or 'V', 0.0)); _df = float(VB_ADJ.get('off', {}).get(_cn or 'V', 0.0))
+                if _do: pr = np.interp(tt - _do, tt, pr)
+                if _df and t_off < final: pf = np.interp(tt - _df, tt, pf)
             g_ = np.minimum(pr, pf)
             if VP_MARGIN > 0:
                 # d44 (SPEAKER_VPMARGIN = m): the velum must lower through its contact with the pharyngeal wall before
