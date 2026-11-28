@@ -594,7 +594,8 @@ def kind(ph, coda=False):
     raise KeyError(ph)
 
 
-VNAS = float(os.environ.get('SPEAKER_VNAS', '0'))               # d51: coarticulatory nasal port in vowels (cm^2)
+VNAS = float(os.environ.get('SPEAKER_VNAS', '0'))
+VNAS_LEVEL = os.environ.get('SPEAKER_VNAS_LEVEL', '1') == '1'   # d51: the singers' level-ish profile (0 = a plain ramp)               # d51: coarticulatory nasal port in vowels (cm^2)
 OWL = os.environ.get('SPEAKER_OWL', '0') == '1'                 # d51: no o off-glide before a coda l
 VFHOLD = os.environ.get('SPEAKER_VFHOLD', '0') == '1'
 VF_HOLD = {'Z': 0.093, 'V': 0.075, 'DH': 0.055, 'ZH': 0.091}
@@ -1607,12 +1608,16 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 vb_ = [tv_ for tv_, _ in vt if tv_ < t_on - 0.02]
                 if vb_ and not any(abs(b_ - t_on) < 0.02 for a_, b_ in others):          # a vowel right before the nasal
                     v0 = max([b_ for a_, b_ in others if b_ <= t_on - 0.02] + [0.0])        # the vowel's start
-                    g_ = np.maximum(g_, (VNAS / anp_) * _mj(tt, v0, t_on) * (tt < t_off))
+                    # the singers' profile is nearly level, growing toward the nasal: 40 % from the vowel's first 30 ms, all
+                    # of it at the nasal (shape read off A1-P0 at 20 / 50 / 80 %)
+                    ra_ = _mj(tt, v0, v0 + 0.03) * (0.4 + 0.6 * _mj(tt, v0, t_on)) if VNAS_LEVEL else _mj(tt, v0, t_on)
+                    g_ = np.maximum(g_, (VNAS / anp_) * ra_ * (tt < t_off))
                     if os.environ.get('VNAS_DBG'): print('VNAS ant', ph, round(t_on, 3), 'v0', round(v0, 3))
                 if t_off < final and not any(abs(a_ - t_off) < 0.02 for a_, b_ in others):  # a vowel right after it
                     nx_ = [a_ for a_, b_ in others if a_ > t_off + 0.02]
                     v1 = min(nx_) if nx_ else t_off + 0.3                                    # the vowel's end
-                    g_ = np.maximum(g_, (VNAS / anp_) * np.where(tt >= t_off, 1 - _mj(tt, t_off, v1), 0.0))
+                    ca_ = (1 - 0.6 * _mj(tt, t_off, v1)) * (1 - _mj(tt, v1 - 0.03, v1)) if VNAS_LEVEL else 1 - _mj(tt, t_off, v1)
+                    g_ = np.maximum(g_, (VNAS / anp_) * np.where(tt >= t_off, ca_, 0.0))
                     if os.environ.get('VNAS_DBG'): print('VNAS carry', ph, round(t_off, 3), 'v1', round(v1, 3))
             vp = np.maximum(vp, anp_ * g_); nas.append((t_on, t_off, anp_ * g_))
         if k == 'stop':

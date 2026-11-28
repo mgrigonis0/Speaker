@@ -409,7 +409,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     if fp[28] > 0.0: np.random.seed(7)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
-    ngl = 0.0; ngw = 0.0; ege = 0.0
+    ngl = 0.0; ngw = 0.0; ege = 0.0; ng3 = 0.0
     nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
     nl3 = 0.0      # d42: V2_OPOLE's second pole
     nl4 = 0.0      # d49: V2_JET2's lip-jet noise state (the lip path's own SRC_LAB pole)
@@ -859,6 +859,13 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                             aw_ = np.exp(-2 * np.pi * min(max(fp[26] * fcg if src != 0 else 2000.0, 50.0), 10000.0) * DT)
                             ngw = aw_ * ngw + (1.0 - aw_) * ngl
                             ngl_s = ngw * np.sqrt(1.0 + 1.0 / (fp[26] * fp[26]))     # keep the band-low level
+                            if fp[53] > 0.0:
+                                # d51 (V2_GPOLE3 = k): a third pole at k x fc. Our h was +4..+6 dB over the singers above 4
+                                # kHz (sung a-h-a, d42_fricfit) and our vowels' 16-20 kHz +12..+16 dB, both the glottal noise
+                                # (runs/d50): its spectrum falls too slowly; fitted on the h's band shape
+                                a3_ = np.exp(-2 * np.pi * min(max(fp[53] * fcg if src != 0 else 4000.0, 50.0), 15000.0) * DT)
+                                ng3 = a3_ * ng3 + (1.0 - a3_) * ngw
+                                ngl_s = ng3 * np.sqrt(1.0 + 1.0 / (fp[26] * fp[26])) * np.sqrt(1.0 + 1.0 / (fp[53] * fp[53]))
                         else:
                             ngl_s = ngl
                         # d35 (V2_PGAPQ): a leak that is a thin slit (Re = v h / nu ~ 450 for 0.055 cm^2 along the folds) is
@@ -1127,7 +1134,8 @@ def geo_params():
             float(os.environ.get('V2_TEETHI', '0')),     # d43: fp[49], 1 = the obstacle's position moves between frames
             float(os.environ.get('V2_JET2', '0')),       # d49: fp[50], 1 = a second (lip) jet beside the narrowest
             float(os.environ.get('V2_GJENV', '0')),      # d51: fp[51], the glottal noise's envelope bandwidth (Hz; 0 = off)
-            float(os.environ.get('V2_GJGATE', '0'))]     # d51: fp[52], the glottal noise's laminar gate, Re_c (0 = off)
+            float(os.environ.get('V2_GJGATE', '0')),     # d51: fp[52], the glottal noise's laminar gate, Re_c (0 = off)
+            float(os.environ.get('V2_GPOLE3', '0'))]     # d51: fp[53], the glottal noise's third pole, x fc (0 = off)
 
 
 def _shut(f):
