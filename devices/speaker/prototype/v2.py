@@ -404,6 +404,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     ngl = 0.0; ngw = 0.0
     nl1 = 0.0; nl2 = 0.0; al2 = np.exp(-2 * np.pi * SRC_LAB * DT)      # C3: the source spectrum's filter states
     nl3 = 0.0      # d42: V2_OPOLE's second pole
+    nl4 = 0.0      # d49: V2_JET2's lip-jet noise state (the lip path's own SRC_LAB pole)
     am_last = 1.0      # C2: the onset limiters' sqrt-amplitude states
     af_ = 1.0 - np.exp(-DT / gfall) if gfall > 0.0 else 1.0     # (an argument: numba freezes globals in its cache)
     A = cA.copy(); l = cl.copy(); V = A * l
@@ -705,6 +706,24 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 rl = 0.0 if rl < 0.0 else (1.0 if rl > 1.0 else rl)
                 sql = rl * (1.0 - w) * jaq * jl_ * (v_ / C) ** 2 * base * (nz1 if labfc != 0 else nz2)
                 sq *= (1.0 - rl)
+        # d49 (V2_JET2): a second jet at the lips. With two constrictions in series (the tongue's s still narrow while the
+        # lips close for f: "its fleece") each makes its own turbulence from its own speed (Shadle 1985 / 1991); one jet at
+        # the narrowest cell left the lips silent until they became the narrowest, and the hiss fell 25-30 dB for ~25 ms
+        # at the s -> f join (singers: continuous, GTSinger men 16 joins; runs/d49). The lip-edge free jet (as sql: its gain,
+        # its SRC_LAB noise) from the flow leaving the lips over the lip area, for the share the rl split above did not give it.
+        sql2 = 0.0
+        nl4 = al2 * nl4 + (1.0 - al2) * noise[n]
+        if fp[50] > 0.0 and kmin < ncell - 1:
+            al_ = A[ncell - 1]
+            if al_ < 0.5:
+                vl_ = min(abs(u[klip]) / max(al_, 1e-4), np.sqrt(2 * max(pls[n], 0.0) / RHO))
+                gl_ = 1.0 if al_ < 0.3 else 0.5 + 0.5 * np.cos(np.pi * (al_ - 0.3) / 0.2)
+                jl2 = jlab if jlabs is None else jlabs[n]
+                rl2 = 0.0
+                if on_:
+                    rl2 = (1.5 * amin - al_) / (0.45 * amin)
+                    rl2 = 0.0 if rl2 < 0.0 else (1.0 if rl2 > 1.0 else rl2)
+                sql2 = (1.0 - rl2) * gl_ * jaq * jl2 * (vl_ / C) ** 2 * RHO * vl_ * vl_ * np.sqrt(al_ / 0.07) * nl4
         uasp = 0.0
         # ---- edges ----
         for j in range(ne):
@@ -781,7 +800,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 rk = 0.5 * RHO * abs(uo) / (Ar * Ar) if (kin and radkin) else 0.0     # D13: radkin 0 = no second charge
                 g = DT * RR / LR                  # inductor branch solved implicitly with the flow (stiff when the lips shut)
                 Re_ = RR / (1 + g)
-                ps = (sq if (eq == -2 and j == klip) else 0.0) + (sql if j == klip else 0.0)
+                ps = (sq if (eq == -2 and j == klip) else 0.0) + (sql + sql2 if j == klip else 0.0)
                 if src != 0 and j == klip:
                     if kt0 == ncell - 1:
                         ps += sd * wt0
@@ -1085,7 +1104,8 @@ def geo_params():
             e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0),
             float(os.environ.get('V2_RELJET', '0')), float(os.environ.get('V2_GEO_ONSET', '0')),
             float(os.environ.get('V2_OPOLE', '0')),      # d42: fp[48], the oral jets' second source pole (k x fc; 0 = off)
-            float(os.environ.get('V2_TEETHI', '0'))]     # d43: fp[49], 1 = the obstacle's position moves between frames
+            float(os.environ.get('V2_TEETHI', '0')),     # d43: fp[49], 1 = the obstacle's position moves between frames
+            float(os.environ.get('V2_JET2', '0'))]       # d49: fp[50], 1 = a second (lip) jet beside the narrowest
 
 
 def _shut(f):

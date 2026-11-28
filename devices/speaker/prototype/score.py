@@ -158,6 +158,13 @@ STOPSON = os.environ.get('SPEAKER_STOPSON', '0') == '1'
 # did: the affricate rule), not to an open gap and back (ours: "words can" d held 20 ms, 33 ms open, then a 42 ms z:
 # the d was lost and the z had no hiss: heard "wirth"). Browman & Goldstein 1990: same-articulator gestures blend.
 HOMORG = os.environ.get('SPEAKER_HOMORG', '0') == '1'
+XART = os.environ.get('SPEAKER_XART', '0') == '1'              # d49: M11's cluster wait only on the same articulator
+FRONTINC = os.environ.get('SPEAKER_FRONTINC', '0') == '1'
+# d49 (SPEAKER_FRONT_K): the s / z front (C3: the Dresden man's MRI s, channel end 1.5 cm behind his lip opening; spoken
+# German) scaled along the tract: the sung men's s is brighter (centroid 6.9-8.1 kHz NUS / GTSinger, 8-11 kHz -3..-6 dB re
+# its level; ours 5.2-5.7 kHz, -14..-15: the front cavity's quarter wave). Fitted on sung a-s-a (d42_fricfit); 1 = his.
+FRONT_K = float(os.environ.get('SPEAKER_FRONT_K', '1'))      # d49: the sibilant front anchored on the incisors
+FFHAND = os.environ.get('SPEAKER_FFHAND', '0') == '1'          # d49: see the fricative-fricative hand-over in build()
 HANDOVER = os.environ.get('SPEAKER_HANDOVER', '0') == '1'      # d43: see the hand-over in build()
 VP_LEAD = AR.VP_LEAD
 # SPEAKER_VPT: the velum port's swing time (R29b; default = CV_TRANS, so nothing changes; the velum's own time is not measured)
@@ -559,8 +566,9 @@ def targets():
                 for k_, r_ in json.load(open(os.path.join(REN, 'g_vowels_fem_d37.json'))).items():
                     if k_ in _T: _T[k_] = _T[k_] + s_ * (np.array(r_['x']) - _T[k_])
         if os.environ.get('SPEAKER_VOPEN', '0') == '1' and os.path.exists(os.path.join(REN, 'g_open_d37.json')):
+            skip_ = os.environ.get('SPEAKER_VOPEN_SKIP', '').split()     # d49: keys d40's size fit owns (VOPEN overwrote them)
             for k_, r_ in json.load(open(os.path.join(REN, 'g_open_d37.json'))).items():
-                if k_ in _T: _T[k_] = np.array(r_['x'])
+                if k_ in _T and k_ not in skip_: _T[k_] = np.array(r_['x'])
     return _T
 
 
@@ -1362,17 +1370,23 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     overlays = []                         # (envelope, consonant): applied per chunk weakest first, so the consonant
                                           # nearest its full target wins an overlap (the r entry of "stream" had
                                           # overwritten s and t when applied last)
-    prev_off = -1.0
+    prev_off = -1.0; prev_off_art = {}
     # D3 (2026-11-17, runs/d3): the obstruents' holds, for the velopharyngeal seal (SPEAKER_SEAL)
     obs = sorted([(a_, b_, p_.lower()) for k_, p_, a_, b_ in ev if k_ in ('stop', 'fric')])
     for k, ph, t_on, t_off in sorted(ev, key=lambda e: e[2]):
         tin, tout = trans(ph)
-        if KIN_MRI and k != 'h' and t_on - prev_off < tin:
+        # d49 (SPEAKER_XART): M11's wait is one articulator's: the lips are free while the tongue holds an s, so the f of
+        # "its fleece" may approach at its measured speed during it (gestural overlap across articulators; Browman &
+        # Goldstein 1990, Byrd 1996). Waiting on any consonant squeezed the f's lip closing into CV_TRANS: 1.6 -> 0.31 cm^2
+        # in one 10 ms frame, the s cut 25 dB before the f (runs/d49). Same-articulator clusters wait as before.
+        po_ = prev_off_art.get(_ART.get(PH.get(ph, ph.lower()), 'tip'), -1.0) if XART else prev_off
+        if KIN_MRI and k != 'h' and t_on - po_ < tin:
             # M11: in a consonant cluster the next gesture starts from where the previous one holds (s -> t of "stream"):
             # it may not begin before the previous consonant's hold ends, so each reaches its own target (floor CV_TRANS)
-            tin = max(CV_TRANS, t_on - prev_off)
+            tin = max(CV_TRANS, t_on - po_)
         if k != 'h':
             prev_off = max(prev_off, t_off)
+            a_ = _ART.get(PH.get(ph, ph.lower()), 'tip'); prev_off_art[a_] = max(prev_off_art.get(a_, -1.0), t_off)
         rise = _mj(tt, t_on - tin, t_on)
         fall = 1 - _mj(tt, t_off, t_off + tout) if t_off < final else np.ones_like(tt)
         ext = 1.0
@@ -1400,6 +1414,27 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 rise = _mj(tt, t_on - tin * tau_c, t_on - tin * tau_c + tin)
                 if t_off < final:
                     fall = 1 - _mj(tt, t_off - tout * tau_o, t_off - tout * tau_o + tout)
+        if FFHAND and k == 'fric' and t_off < final:
+            # d49 (SPEAKER_FFHAND): two fricatives on different articulators ("its fleece": the tongue's s, then the lips'
+            # f). The acoustic boundary is where the noise source hands over: where the two constrictions are equally narrow.
+            # With the first's release starting at the boundary and the second already formed, both were fully narrow for
+            # ~25 ms: the s muffled behind the f's lips, the f's own jet choked by the tongue — the hiss fell 25-30 dB where
+            # the singers' runs on (GTSinger men, 16 s/z -> f/v joins: 2-6 kHz within 2 dB across the boundary; runs/d49).
+            # The first's release now starts early by the time its channel takes to open to the second's target area
+            # (geometry, bisection, as M11's contact share; no new number).
+            a1_ = _ART.get(PH.get(ph, ph.lower()), 'tip')
+            nx_ = [p2 for k2, p2, a2, b2 in ev if k2 == 'fric' and abs(a2 - t_off) < 1e-6 and _ART.get(PH.get(p2, p2.lower()), 'tip') != a1_]
+            if nx_:
+                ic = min(int(t_off * cps), nchunk - 1); xc = x[ic].copy()
+                tg1 = GC.target(PH.get(ph, ph.lower()), xc); A2 = float(frame_areas(GC.target(PH.get(nx_[0], nx_[0].lower()), xc), 40)[0].min())
+                if frame_areas(tg1, 40)[0].min() < A2:
+                    lo_, hi_ = 0.0, 1.0
+                    for _ in range(12):
+                        m_ = 0.5 * (lo_ + hi_)
+                        if frame_areas(tg1 + (xc - tg1) * m_, 40)[0].min() >= A2: hi_ = m_
+                        else: lo_ = m_
+                    ss = np.linspace(0, 1, 2001); tau_eq = ss[np.searchsorted(SV.minjerk(ss), hi_)]
+                    fall = 1 - _mj(tt, t_off - tout * tau_eq, t_off - tout * tau_eq + tout)
         env = np.minimum(rise, fall)
         if GLOT_TIMING and k == 'stop' and ph in AR.VOICELESS:
             tp = max(t_on + 0.005, t_off - GL_PEAK)
@@ -1674,12 +1709,19 @@ def build(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 e = min(float(env[i]), 1.0)
                 L_ = lens[i]; xb = (np.arange(n) + 0.5) * L_ / n          # cell centres from the glottis
                 back = L_ - xb                                            # cm behind the lip opening
-                sel = back < flen
-                tgt = np.interp(back[sel], prof[0], prof[1])
+                # d49 (SPEAKER_FRONTINC): the sibilant's front is the tongue's and the incisors', fixed in the head; a lip
+                # retraction d (an f / v gesture overlapping the s: "its fleece") shortens the tract in front of the
+                # incisors and must not drag the channel and its obstacle toward the opening (the channel-to-obstacle
+                # distance fell 1.22 -> 0.15 cm and the s's source collapsed before the f; runs/d49): both move with the incisors
+                d_ = max(0.0, -float(x[i, 8])) if FRONTINC else 0.0
+                bp = back + d_
+                sel = bp < flen
+                kk_ = FRONT_K if snd == '11-bass-s' else 1.0       # d49: the sung s's front length re the Dresden speaker's
+                tgt = np.interp(bp[sel], prof[0] * kk_, prof[1])
                 for arr in (areas, aopen):
                     cur = arr[i, sel]
                     arr[i, sel] = cur + (np.minimum(cur, tgt) - cur) * e     # his front; ours where ours is narrower
-                teeth[i] = teeth[i] + (FRONT_SRC - teeth[i]) * e
+                teeth[i] = teeth[i] + (max(0.0, FRONT_SRC * kk_ - d_) - teeth[i]) * e
     if LABIODENT > 0:
         # d34 (SPEAKER_LABIODENT = the outer opening, cm^2): f / v are made by the lower lip against the upper incisors:
         # the constriction is short (LD_LEN at the incisor edge) and the lips in front of it are apart (the upper lip
