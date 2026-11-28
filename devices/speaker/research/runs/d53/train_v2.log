@@ -1,2 +1,55 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 11264.51it/s]
+  on V        coarse best dt -0.150 tau 0.060 loss 1.68 dB
+  on V        fine best dt -0.135 tau 0.060 loss 1.57 dB
+  on vfric    coarse best dt +0.050 tau 0.120 loss 4.01 dB
+  on vfric    fine best dt +0.035 tau 0.084 loss 3.91 dB
+  on vstop_h  coarse best dt -0.100 tau 0.060 loss 8.37 dB
+  on vstop_h  fine best dt -0.070 tau 0.084 loss 8.25 dB
+  on vstop    coarse best dt +0.000 tau 0.200 loss 7.49 dB
+  on vstop    fine best dt +0.030 tau 0.250 loss 7.10 dB
+  on vl       coarse best dt +0.050 tau 0.060 loss 11.65 dB
+  on vl       fine best dt +0.050 tau 0.060 loss 11.65 dB
+  on son      coarse best dt +0.050 tau 0.200 loss 3.42 dB
+  on son      fine best dt +0.065 tau 0.250 loss 2.82 dB
+  off V        coarse best dt +0.040 tau 0.060 loss 1.12 dB
+  off V        fine best dt +0.040 tau 0.060 loss 1.12 dB
+  off vobs     coarse best dt +0.040 tau 0.060 loss 1.79 dB
+  off vobs     fine best dt +0.025 tau 0.084 loss 1.67 dB
+  off dh       coarse best dt +0.040 tau 0.060 loss 7.73 dB
+  off dh       fine best dt +0.040 tau 0.060 loss 7.73 dB
+  off vl       coarse best dt +0.150 tau 0.200 loss 12.18 dB
+  off vl       fine best dt +0.120 tau 0.250 loss 12.16 dB
+  off son      coarse best dt -0.100 tau 0.200 loss 7.36 dB
+  off son      fine best dt -0.085 tau 0.200 loss 6.79 dB
+fit 2561 s
+FIT_DONE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 22004.27it/s]
+  on V lvl 0.00: best so far dt +0.000 tau 0.060 lvl 0.00 loss 5.01
+  on V lvl 0.02: best so far dt +0.000 tau 0.060 lvl 0.00 loss 5.01
+  on V lvl 0.04: best so far dt +0.000 tau 0.060 lvl 0.00 loss 5.01
+  on V lvl 0.08: best so far dt +0.000 tau 0.060 lvl 0.00 loss 5.01
+  on V lvl 0.15: best so far dt +0.000 tau 0.060 lvl 0.00 loss 5.01
+  off V lvl 0.00: best so far dt -0.030 tau 0.150 lvl 0.00 loss 3.24
+  off V lvl 0.02: best so far dt -0.030 tau 0.150 lvl 0.02 loss 1.74
+  off V lvl 0.04: best so far dt -0.030 tau 0.150 lvl 0.02 loss 1.74
+  off V lvl 0.08: best so far dt -0.030 tau 0.150 lvl 0.02 loss 1.74
+  off V lvl 0.15: best so far dt -0.030 tau 0.150 lvl 0.02 loss 1.74
+fitv 764 s
+FITV_DONE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 34275.51it/s]
+        side         cls  rules  brain
+0         on           V   2.10   4.25
+1         on       vfric   4.27   2.57
+2         on     vstop_h   5.65   1.21
+3         on       vstop   3.92   1.45
+4         on          vl   9.86  11.19
+5         on         son   1.13   0.88
+6        off           V   1.49   2.54
+7        off        vobs   6.94   1.70
+8        off          dh   4.55   1.45
+9        off          vl  22.26  11.71
+10       off         son   2.28   2.26
+11  listener  nats/phone   2.91   2.73
