@@ -34,4 +34,49 @@ the release.
   loud overall (-3.9 -> -2.5 dB; singers -7..-14): open.
 
 ## 2. "home home on the range": what is measured
-(TO BE COMPLETED)
+- **Which nasal is heard** (`d48_phones.py`: wav2vec2 lv-60 espeak phone recognizer, nasal phones in each labelled
+  nasal's span). Singers (NUS / GTSinger men sung): m heard m 0.90 / 0.87, n heard n 0.92 / 0.63, ng heard ng 0.73 /
+  0.40 (before k / g 0.89-0.95 / 0.64-0.81). Ours (D48F): m 0.84, n 0.97, ng 0.36 — **ng before k / g heard as n 100 %**
+  ("twinkle", "jingle"): ours only, open. In "home home on the range" the m's and n's are heard right ("o l m h o",
+  "l m ɑ", "ɑ n", "eɪ n") but an **l is heard before the m of "home"** (3 of 5 ow-m; never in the singers').
+- **The vowel's end** (d40_vours on D48F vs the NUS men x 0.911, d40's size rule): ow's end F2 +101 Hz (toward ʌ),
+  ey's end -125, iy -113; the rest within ~50 Hz. The singers' own "home" (NUS, 15 tokens) also falls ~950 -> 850 Hz at
+  the end: the glide is theirs, its level ours.
+- **Into and out of the nasal** (`d48_vn.py`, 1-4 kHz envelope): into it ours is MORE abrupt than the singers' (10-90 %
+  32-50 ms vs 52-62) — a faster lip / tongue contact (the M11 / VTGT virtual target for nasals, Loefqvist 2005) is not
+  indicated; out of it ours is slower (20 ms into the vowel -6..-9 dB vs -0.2..-2.8): open.
+- **The murmur** (`d48_mbw.py`, `d48_ltas.py`, 400-1250 tokens per place): our first resonance is wide enough (B1
+  192-228 Hz, singers 106-179) and the hum louder (50-400 Hz re the vowel +4..+5 dB, singers +0.6..+2.4). The singers'
+  average murmur is smooth and flat 0.5-2.7 kHz for m, n and ng alike; ours has +10 dB at 0.5-1 kHz and -20..-30 dB
+  dips at 1.1-1.6 kHz, place-independent (normalised by the vowels' own differences: +4..+7 / -5..-15 dB). Port area is
+  physiological (MRI nasal vowels 0.7-1.9 cm^2, Demolin et al. 1998; ours 1.04). The nose's parts on sung V-N-V
+  (`d48_nasfit.py`, band rms re the singers): today 8.89, sinuses' mucosa walls 8.34, sinuses off 7.73, half the
+  nose's loss 8.41, the old map-10 nose 6.79: no nose variant removes the 0.5-1 kHz excess.
+- **Sinus walls** (`V2_SINWALL`): VocalTractLab's sinuses have soft walls (Tube.cpp / TdsModel.cpp: mass 0, resistance
+  6500, stiffness 100000 cgs over the cavity's sphere surface); ours were rigid. Ported: the hum 50-400 Hz re vowel
+  +4..+5 -> +1.6..+2.3 dB (singers +0.6..+2.4).
+- The m's oral pocket: our labial closure shuts all 1.6 cm of the lip tube (pocket 6.8 cm, zero ~1.29 kHz, n's 5.7-6.2
+  cm); a front-only contact as VTL's moves the zero only 50-70 Hz in the frequency-domain model: not pursued.
+
+## 3. The 22 lines (men)
+| | D47A today | D48F f geometry | D48V + ow end refit | D48S F + sinus walls |
+|---|---|---|---|---|
+| Whisper word accuracy | 0.655 | 0.645 | 0.597 | 0.584 |
+| smooth clarity, nats (better / worse lines) | -2.680 | -2.685 (1 / 2) | -2.748 (1 / 5) | -2.757 (3 / 8) |
+| click events | 5 | 5 | 5 | 4 |
+| m / n / ng heard right (phone recognizer) | | 0.84 / 0.97 / 0.36 | 0.84 / 0.97 / 0.36 | 0.68 / 0.91 / 0.55 |
+- The ow refit (`SPEAKER_VFIT48`, a second engine-corrected d40 pass, S 0.911 kept) moves ow's end F2 to its target but
+  costs exactly the ow lines ("Old MacDonald" -> "We'll let the bong-welb", "Home home" -> "So no longer"): rejected.
+- The sinus walls bring the hum to the singers' but the recognizer hears m less as m and Whisper is mixed (n0 better, n2
+  / m3 worse): for the ear only.
+
+**Reading.** (1) The "its fleece" artifact is the f: a long, narrow lip tube rang near 10 kHz; the labiodental geometry
+(the lip drawn under the incisors, VTL's) makes it flat, at the singers' level and shape, with clarity level. (2) The
+nasals' place is heard right; what is ours alone is an l-like end of "o" before m, the murmur's rigid-sinus dips and
+too-strong 0.5-1 kHz (not the nose's geometry), a slow release, and ng -> n. The two changes aimed at them that the
+meters could check (ow end, sinus walls) do not raise clarity.
+
+## 4. Listening
+`renders/listen_d48/{mary,home,fields,london,clementine}_men_A_B_C.mp3`: A today | B the f (SPEAKER_LDGEOM 0.5, V2_JLAB
+1.5) | C B + the sinus walls (V2_SINWALL 1). Defaults unchanged until the user's ear. Open: v too loud, the nasal
+release, ng -> n, the murmur's 0.5-1 kHz excess.

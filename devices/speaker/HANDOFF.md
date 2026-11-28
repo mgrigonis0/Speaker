@@ -939,3 +939,9 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
     default). Singers' note changes measured (`d47_trans.py`, NUS + GTSinger, 5 274 changes): falls 110 ms before the
     vowel, 45-55 ms; rises at the onset, 110-180 ms. SPEAKER_F0SHAPE2 (2nd-order per change, fitted in 3 passes) +
     SPEAKER_F0FRESH match timing / speed; falls' overshoot short; Whisper -0.07 on four lines. listen_d47 A / B (men).
+
+73. **d48 (`runs/d48`, 2026-11-28, Opus 5.5): "its fleece", "hong ... ring".** The artifact is the f: the whole lip tube
+    narrowed rang near 10 kHz (centroid 10.4 vs singers 6.7). SPEAKER_LDGEOM 0.5 (VTL's labiodental: lips under the
+    incisors, 0.5 cm constriction) + V2_JLAB 1.5: f at the singers' level and shape, clarity level. Nasals: a phone
+    recognizer hears our m / n right; ours-only: an l before the m of "home", rigid sinuses (V2_SINWALL ports VTL's
+    walls), slow release, ng -> n. Ow refit (VFIT48) rejected. listen_d48 A / B / C (men).

@@ -1,3 +1,11 @@
+# UPDATE 2026-11-28 ~07:00 (d48, Opus 5.5) — read this first
+State: branch stage-b, pushed. Defaults unchanged (d46's B). Note: research/runs/d48/note.md.
+- d48 (switches OFF): SPEAKER_LDGEOM 0.5 + V2_JLAB 1.5 = the f's labiodental geometry (fixes the "its fleece" high
+  artifact; clarity level); V2_SINWALL 1 = sinus mucosa walls (hum to singers', mixed clarity); SPEAKER_VFIT48 rejected.
+- Waiting for the user's ear: renders/listen_d48/{mary,home,fields,london,clementine}_men_A_B_C.mp3.
+- Open: v too loud; nasal release slow; ng before k/g heard as n; murmur 0.5-1 kHz excess. New meters: d48_phones (phone
+  recognizer), d48_vn, d48_mbw, d48_ltas, d48_nasfit, d48_fspec, d48_v. d47's F0SHAPE2 still waiting (B slightly better).
+
 # UPDATE 2026-11-27 ~19:00 (d47, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d46's B: organic attacks off (SPEAKER_ORGANIC ''), d38's F0SHAPE. Gate passes.
 Note: research/runs/d47/note.md.
