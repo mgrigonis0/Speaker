@@ -64,7 +64,7 @@
   "value": "0.03",
   "kind": "fitted",
   "since": "d45",
-  "why": "re-adduction after a voiceless stop's release, refitted with the geometric folds to the NUS men's sung VOT from the signal (t 37, k 44, p 26 ms): ours k 70 -> 40, t 60 -> 40 (runs/d45 §2). Was: 0.07. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+  "why": "re-adduction after a voiceless stop's release, refitted with the geometric folds to the NUS men's sung VOT from the signal (t 37, k 44, p 26 ms): ours k 70 -> 40, t 60 -> 40 (runs/d45 \u00a72). Was: 0.07. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "SPEAKER_ONSET": {
   "value": "3",
@@ -103,10 +103,10 @@
   "why": "C3 (runs/c3; the user's ear 2026-11-17: 'the second version is clearly better'): free / lip-edge gain refitted on th + f atlas levels jointly (+7.5 dB); was 0.8 (st3)"
  },
  "V2_JLAB": {
-  "value": "3.2",
+  "value": "1.5",
   "kind": "calibration",
-  "since": "d27",
-  "why": "extra gain for a jet leaving at the lip edge (f v), refitted on this body to the men's full-band f level -17.3 dB re the vowel (NUS 44.1 kHz; ours -17.2); was 40 (fitted on an older body to another measure). DEBT: f spectrum too dark in band, too strong above 8 kHz. set I, the user's ear 2026-11-19 (\"the I set improved a whole lot\") (was 40 since step 3, fast mode (2026-11-15))"
+  "since": "d48",
+  "why": "lip-edge jet gain refitted with the labiodental geometry (SPEAKER_LDGEOM 0.5) on sung a-f-a to the NUS men's f level: +0.7 dB re singers (was 3.2, fitted on the long lip tube: extra gain for a jet leaving at the lip edge (f v), refitted on this body to the men's full-band f level -17.3 dB re the vowel (NUS 44.1 kHz; ours -17.2); was 4). User by ear 2026-11-28 05:50 on listen_d48 A/B/C: 'C overall is best (improved overall intelligibility)'; go 05:53."
  },
  "V2_GATE": {
   "value": "1",
@@ -172,7 +172,7 @@
   "value": "2",
   "kind": "modelled",
   "since": "d41",
-  "why": "the velum makes a trough between two nasals at its measured speed (Bell-Berti & Krakow 1991; R35 MOCHA EMA) instead of D22's hold, which kept 'home home on' fully nasal for 0.8 s ('hung hung round'); 22 lines +0.042 nats, Whisper 0.619 -> 0.633 (runs/d41 §3). User by ear 2026-11-24 05:28 on listen_d41: 'the organic attacks are indeed nice', the slow wander 'sounds like a really bad singer' (SW 0); go 05:29. Was: 1."
+  "why": "the velum makes a trough between two nasals at its measured speed (Bell-Berti & Krakow 1991; R35 MOCHA EMA) instead of D22's hold, which kept 'home home on' fully nasal for 0.8 s ('hung hung round'); 22 lines +0.042 nats, Whisper 0.619 -> 0.633 (runs/d41 \u00a73). User by ear 2026-11-24 05:28 on listen_d41: 'the organic attacks are indeed nice', the slow wander 'sounds like a really bad singer' (SW 0); go 05:29. Was: 1."
  },
  "SPEAKER_VSET": {
   "value": "low2",
@@ -292,7 +292,7 @@
   "value": "0",
   "kind": "measured",
   "since": "d39",
-  "why": "the d34 turbulent excess is stale since the geometric glottis (d36): a-C-a aspiration 19 dB over the NUS men; 0 puts p/t/k aspiration within ~5 dB in every context and the h at -11..-16 dB re vowel (singers -14) (runs/d39 §1). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those'). Was: 8 (d34)."
+  "why": "the d34 turbulent excess is stale since the geometric glottis (d36): a-C-a aspiration 19 dB over the NUS men; 0 puts p/t/k aspiration within ~5 dB in every context and the h at -11..-16 dB re vowel (singers -14) (runs/d39 \u00a71). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those'). Was: 8 (d34)."
  },
  "SPEAKER_OPEN_MODE": {
   "value": "jaw",
@@ -358,7 +358,7 @@
   "value": "2",
   "kind": "fitted",
   "since": "d42",
-  "why": "refitted with V2_OPOLE 3 and V2_RADDIR 1 to the NUS men's h bands and the vowels' 4-16 kHz (d42_fricfit.py): h centroid 2181 Hz (singers 2031; was 4139), vowels 8-11 / 11-16 kHz +7.6 / +7.3 -> +0.4 / -2.2 dB (runs/d42 §3, §5). User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49. Was: 8 (d35: the glottal jet's sound is a wall source (the jet along the epilarynx / ventricular walls), not an obstacle: a second pole at 8 x the source corner (Stevens 1998: wall sources fall ~6 dB/oct more). Chosen among 1 / 2 / 4 / 8 on the h's spectrum centroid vs the men's (1600-2100 Hz): 'home' 3169 -> 1651, 'hat' 2432 -> 1705, 'how' 1624 -> 1223 (36 % above 4 kHz -> 11 %). Aspiration after p/t/k mean -20.5 dB (men -19.7); 22 lines 0.734 -> 0.725 (noise).)"
+  "why": "refitted with V2_OPOLE 3 and V2_RADDIR 1 to the NUS men's h bands and the vowels' 4-16 kHz (d42_fricfit.py): h centroid 2181 Hz (singers 2031; was 4139), vowels 8-11 / 11-16 kHz +7.6 / +7.3 -> +0.4 / -2.2 dB (runs/d42 \u00a73, \u00a75). User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49. Was: 8 (d35: the glottal jet's sound is a wall source (the jet along the epilarynx / ventricular walls), not an obstacle: a second pole at 8 x the source corner (Stevens 1998: wall sources fall ~6 dB/oct more). Chosen among 1 / 2 / 4 / 8 on the h's spectrum centroid vs the men's (1600-2100 Hz): 'home' 3169 -> 1651, 'hat' 2432 -> 1705, 'how' 1624 -> 1223 (36 % above 4 kHz -> 11 %). Aspiration after p/t/k mean -20.5 dB (men -19.7); 22 lines 0.734 -> 0.725 (noise).)"
  },
  "V2_GLOTTIS": {
   "value": "geo",
@@ -472,19 +472,19 @@
   "value": "0.75",
   "kind": "fitted",
   "since": "d45",
-  "why": "the phrase-initial h's opening refitted under V2_PGAP 0.1: voiced 0.06 (singers 0.10); 'Happy' still 0.76 (open) (runs/d45 §3). Was: 0.9. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+  "why": "the phrase-initial h's opening refitted under V2_PGAP 0.1: voiced 0.06 (singers 0.10); 'Happy' still 0.76 (open) (runs/d45 \u00a73). Was: 0.9. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "SPEAKER_VINPHASE": {
   "value": "all",
   "kind": "modelled+fitted",
   "since": "d39",
-  "why": "the vowel's movement starts with its onset's gesture (in-phase onsets), VVIN 0.28 s fitted to the singers' F2 share at a stop (runs/d39 §5); for h the vowel is reached in the h. User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+  "why": "the vowel's movement starts with its onset's gesture (in-phase onsets), VVIN 0.28 s fitted to the singers' F2 share at a stop (runs/d39 \u00a75); for h the vowel is reached in the h. User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
  },
  "SPEAKER_VFRIC_ADD": {
   "value": "0.83",
   "kind": "fitted",
   "since": "d45",
-  "why": "the z's glottal opening refitted under V2_PGAP 0.1 (the gap took the old 0.92's opening: z voiced 1.00): voiced ~0.5 (singers 0.53) (runs/d45 §3). Was: 0.92. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+  "why": "the z's glottal opening refitted under V2_PGAP 0.1 (the gap took the old 0.92's opening: z voiced 1.00): voiced ~0.5 (singers 0.53) (runs/d45 \u00a73). Was: 0.92. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "SPEAKER_VFRIC_SET": {
   "value": "Z,ZH",
@@ -496,25 +496,25 @@
   "value": "1",
   "kind": "fitted",
   "since": "d39",
-  "why": "sonorant holds follow the vowel length, slopes from the NUS singers (d38 cdur.txt) (runs/d39 §4). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+  "why": "sonorant holds follow the vowel length, slopes from the NUS singers (d38 cdur.txt) (runs/d39 \u00a74). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
  },
  "SPEAKER_HOMORG": {
   "value": "1",
   "kind": "modelled",
   "since": "d39",
-  "why": "same-place stop pairs are one closure; d/t hand the tongue tip to their own z/s (runs/d39 §3). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
+  "why": "same-place stop pairs are one closure; d/t hand the tongue tip to their own z/s (runs/d39 \u00a73). User by ear 2026-11-23 17:34 on listen_d39 A/C/D/E: E chosen on every line and both voices ('Mary men E best intelligibility, its fleece was white as snow more intelligible now'; 'the audio is less noisy'); default 22:06 ('yes, go with those')."
  },
  "SPEAKER_PREPHON": {
   "value": "1",
   "kind": "modelled",
   "since": "d40",
-  "why": "a voiced phrase start begins with the folds together and the breath's rise placed so the pressure reaches the folds' own onset threshold at the first sound (prephonatory set); pre-voice noise at 'Wing' -20 -> -46 dB (NUS singers -32) (runs/d40 §1). User by ear 2026-11-24 01:55 on listen_d40 A/B/C: B best for 'Wing' (C still some 'hh'), B / C best on the other lines (C's pitch wobble rejected on 'Happy birthday'); default 02:00 ('yes, start with fixes')."
+  "why": "a voiced phrase start begins with the folds together and the breath's rise placed so the pressure reaches the folds' own onset threshold at the first sound (prephonatory set); pre-voice noise at 'Wing' -20 -> -46 dB (NUS singers -32) (runs/d40 \u00a71). User by ear 2026-11-24 01:55 on listen_d40 A/B/C: B best for 'Wing' (C still some 'hh'), B / C best on the other lines (C's pitch wobble rejected on 'Happy birthday'); default 02:00 ('yes, start with fixes')."
  },
  "SPEAKER_VFIT40": {
   "value": "1",
   "kind": "fitted",
   "since": "d40",
-  "why": "the men's vowel postures refitted to the NUS men's sung vowel quality at our body's size (their F1-F3 x 0.911), engine-corrected (renders/g_vowels_d40.json; runs/d40 §2, §6). User by ear 2026-11-24 01:55 on listen_d40 A/B/C: B best for 'Wing' (C still some 'hh'), B / C best on the other lines (C's pitch wobble rejected on 'Happy birthday'); default 02:00 ('yes, start with fixes')."
+  "why": "the men's vowel postures refitted to the NUS men's sung vowel quality at our body's size (their F1-F3 x 0.911), engine-corrected (renders/g_vowels_d40.json; runs/d40 \u00a72, \u00a76). User by ear 2026-11-24 01:55 on listen_d40 A/B/C: B best for 'Wing' (C still some 'hh'), B / C best on the other lines (C's pitch wobble rejected on 'Happy birthday'); default 02:00 ('yes, start with fixes')."
  },
  "SPEAKER_ORGANIC": {
   "value": "",
@@ -526,54 +526,66 @@
   "value": "3",
   "kind": "fitted",
   "since": "d42",
-  "why": "the oral jet's turbulence falls more steeply well above its Strouhal corner (Shadle 1985; Stevens 1998 ch. 3): a second source pole at 3 x fc, fitted on a-C-a renders to the NUS men's s / sh band levels (runs/d42 §3); 22 lines: s +9.3 -> +3.2 dB re singers, sh 11-16 kHz +21 -> +5; soprano anTelope t 11-16 kHz re 2-6 kHz +5.0 -> -8.4 (singers -22). Cost: z hiss -6 -> -12 dB (open). User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49."
+  "why": "the oral jet's turbulence falls more steeply well above its Strouhal corner (Shadle 1985; Stevens 1998 ch. 3): a second source pole at 3 x fc, fitted on a-C-a renders to the NUS men's s / sh band levels (runs/d42 \u00a73); 22 lines: s +9.3 -> +3.2 dB re singers, sh 11-16 kHz +21 -> +5; soprano anTelope t 11-16 kHz re 2-6 kHz +5.0 -> -8.4 (singers -22). Cost: z hiss -6 -> -12 dB (open). User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49."
  },
  "V2_RADDIR": {
   "value": "1",
   "kind": "modelled",
   "since": "d42",
-  "why": "the listener hears about the power response of the lip piston (Re Z_rad: +6 dB/oct while ka << 1, flat above; Flanagan 1972; sung-voice directivity, Monson et al. 2012), not the on-axis d/dt U: a first-order low-pass at sqrt(2) c / (2 pi a), a from the lip opening (runs/d42 §3). 22 lines with OPOLE 3 / GWALL 2: -0.033 nats, Whisper 0.585 -> 0.573, click events 5 -> 9. User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49."
+  "why": "the listener hears about the power response of the lip piston (Re Z_rad: +6 dB/oct while ka << 1, flat above; Flanagan 1972; sung-voice directivity, Monson et al. 2012), not the on-axis d/dt U: a first-order low-pass at sqrt(2) c / (2 pi a), a from the lip opening (runs/d42 \u00a73). 22 lines with OPOLE 3 / GWALL 2: -0.033 nats, Whisper 0.585 -> 0.573, click events 5 -> 9. User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49."
  },
  "SPEAKER_HANDOVER": {
   "value": "1",
   "kind": "modelled",
   "since": "d43",
-  "why": "t -> s (stop -> own fricative) hand-over keeps the tongue fully driven (task-dynamic blending, Saltzman & Munhall 1989): the fricative under the stop keeps its full pull, the stop's fades; the vowel no longer reopens the channel ('its': 0.276 cm^2 gap, s rose 11 dB in 2 ms -> 5.8; singers 2.6, 90 % 5.3) (runs/d43 §1). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
+  "why": "t -> s (stop -> own fricative) hand-over keeps the tongue fully driven (task-dynamic blending, Saltzman & Munhall 1989): the fricative under the stop keeps its full pull, the stop's fades; the vowel no longer reopens the channel ('its': 0.276 cm^2 gap, s rose 11 dB in 2 ms -> 5.8; singers 2.6, 90 % 5.3) (runs/d43 \u00a71). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
  },
  "V2_TEETHI": {
   "value": "1",
   "kind": "modelled",
   "since": "d43",
-  "why": "the incisors' position interpolated between plan frames like every area; held per frame, a step behind an s's jet exit cut the dipole in one sample ('its' s fall 8.6 -> 5.3 dB / 2 ms; 22 lines 90 % 9.5 -> 8.4, singers 7.2) (runs/d43 §1). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
+  "why": "the incisors' position interpolated between plan frames like every area; held per frame, a step behind an s's jet exit cut the dipole in one sample ('its' s fall 8.6 -> 5.3 dB / 2 ms; 22 lines 90 % 9.5 -> 8.4, singers 7.2) (runs/d43 \u00a71). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
  },
  "SPEAKER_H_ADDV": {
   "value": "0.8",
   "kind": "fitted",
   "since": "d45",
-  "why": "the h between voiced sounds, with V2_PGAP 0.1: voiced 1.00 at -9.6 dB re the vowel (singers 1.00 / -9.7) (runs/d45 §3). Was: 0.95. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+  "why": "the h between voiced sounds, with V2_PGAP 0.1: voiced 1.00 at -9.6 dB re the vowel (singers 1.00 / -9.7) (runs/d45 \u00a73). Was: 0.95. User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "SPEAKER_VPSHIFT": {
   "value": "0.03",
   "kind": "fitted",
   "since": "d43",
-  "why": "the velum lowers 30 ms later before a nasal than R35's read-speech anchor: front vowels before m / n F2 at 85 % -101 -> -13 Hz (singers -26); the vowel's end (-276 vs -57) is the nose model's, open (runs/d43 §3). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
+  "why": "the velum lowers 30 ms later before a nasal than R35's read-speech anchor: front vowels before m / n F2 at 85 % -101 -> -13 Hz (singers -26); the vowel's end (-276 vs -57) is the nose model's, open (runs/d43 \u00a73). User by ear 2026-11-25 03:43 on listen_d43: 'overall, C is best'; go 08:26."
  },
  "SPEAKER_SONVOICE": {
   "value": "1",
   "kind": "modelled",
   "since": "d45",
-  "why": "sonorants after voiceless consonants voiced as singers do (NUS + GTSinger men 1.00, -1..-2 dB re vowel): D19's cross-over only before obstruents, a stop before a sonorant re-adducts by the release, a fricative re-adducts within FR_READD 15 ms of its end (runs/d45 §2). User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+  "why": "sonorants after voiceless consonants voiced as singers do (NUS + GTSinger men 1.00, -1..-2 dB re vowel): D19's cross-over only before obstruents, a stop before a sonorant re-adducts by the release, a fricative re-adducts within FR_READD 15 ms of its end (runs/d45 \u00a72). User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "V2_PGAP": {
   "value": "0.1",
   "kind": "modelled",
   "since": "d45",
-  "why": "the posterior (cartilaginous) gap opens first in an abduction (d34's mechanism, now on for men): a small opening leaks air while the folds keep vibrating; the h between voiced sounds becomes breathy voice (runs/d45 §3). User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+  "why": "the posterior (cartilaginous) gap opens first in an abduction (d34's mechanism, now on for men): a small opening leaks air while the folds keep vibrating; the h between voiced sounds becomes breathy voice (runs/d45 \u00a73). User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
  },
  "SPEAKER_VPMARGIN": {
   "value": "0.2",
   "kind": "modelled",
   "since": "d45",
-  "why": "the velum's contact margin (VocalTractLab's VO -0.1..0.5): the port opens only past the first 20 % of the lowering; front vowels before nasals hold F2 to 85 % (-101 -> -15 Hz; singers -26) (runs/d44 §2, d45 §4). User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+  "why": "the velum's contact margin (VocalTractLab's VO -0.1..0.5): the port opens only past the first 20 % of the lowering; front vowels before nasals hold F2 to 85 % (-101 -> -15 Hz; singers -26) (runs/d44 \u00a72, d45 \u00a74). User by ear 2026-11-25 19:07 on listen_d45 A/B: 'there's a bit of an improvement, but not drastic, but I like it'; go 19:19."
+ },
+ "SPEAKER_LDGEOM": {
+  "value": "0.5",
+  "kind": "modelled",
+  "since": "d48",
+  "why": "the labiodental's own geometry: f / v retract the lips so that the lip tube in front of the incisors is 0.5 cm (VTL JD3 ll-dental-fricative: lip opening 0.16-0.31 cm in front of the incisors, 0.15 cm^2 constriction ~0.5 cm long); the whole 1.47 cm lip tube narrowed to 0.1 cm^2 rang near 10 kHz ('its fleece' artifact; f centroid 10.4 kHz vs singers 6.7, Jongman 5.1). a-f-a: f bands -4.7..+14.3 -> -3.0..+3.4 dB re singers (runs/d48). User by ear 2026-11-28 05:50 on listen_d48 A/B/C: 'C overall is best (improved overall intelligibility)'; go 05:53."
+ },
+ "V2_SINWALL": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d48",
+  "why": "the paranasal sinus cavities get VocalTractLab's sinus walls (Tube.cpp / TdsModel.cpp: mass 0, resistance 6500, stiffness 100000 cgs, sphere surface); rigid, their Helmholtz pairs left -20..-30 dB murmur dips at 1.1-1.6 kHz absent in the singers; hum 50-400 Hz re vowel +4..+5 -> +1.6..+2.3 dB (singers +0.6..+2.4) (runs/d48). User by ear 2026-11-28 05:50 on listen_d48 A/B/C: 'C overall is best (improved overall intelligibility)'; go 05:53."
  }
 }
