@@ -9,7 +9,9 @@ import os, sys, json, numpy as np
 from scipy.optimize import minimize
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import g_tract as GTR, g_vowels as GV, g_tongue as GT
-OUT = os.path.join(HERE, '..', 'renders', 'g_vowels_d40.json')
+OUT = os.environ.get('VFIT_OUT', os.path.join(HERE, '..', 'renders', 'g_vowels_d40.json'))
+PREV = os.environ.get('VFIT_PREV', OUT)     # d48: a further pass starts from another file's postures
+ONLY = os.environ.get('VFIT_KEYS', '').split()
 S_BODY = 0.911          # median of our F2 / F3 over the NUS men's on D40A (vours_D40A.json)
 KEYS = {'ah': 'ah', 'aa': 'aa', 'ae': 'ae', 'eh': 'eh', 'ih': 'ih', 'ii': 'iy', 'uu': 'uw', 'uh': 'uh', 'oo': 'ao',
         'ey0n': 'ey@30', 'ey1n': 'ey@85', 'ow0n': 'ow@30', 'ow1n': 'ow@85', 'ay0': 'ay@30', 'ay1': 'ay@85',
@@ -28,10 +30,10 @@ def main(tag, S=None):
         S = S_BODY
     A = GTR.anatomy(GV.REF); R, mu, Ci, Pp = GV.prior(GV.REF)
     sd = np.sqrt(np.diag(np.linalg.inv(Ci))); lo = np.r_[mu - 5 * sd, GV.LIP_H[0], 0.0]; hi = np.r_[mu + 5 * sd, GV.LIP_H[1], 1.5]
-    prev = json.load(open(OUT)) if os.path.exists(OUT) and os.environ.get('VFIT_FRESH') != '1' else {}
-    res = dict(prev) if prev else {}; res.update({'_S': S, '_tag': tag})
+    prev = json.load(open(PREV)) if os.path.exists(PREV) and os.environ.get('VFIT_FRESH') != '1' else {}
+    res = (dict(prev) if prev else {}) if PREV == OUT else {}; res.update({'_S': S, '_tag': tag})
     for key, nk in KEYS.items():
-        if key not in T or nk not in M: continue
+        if key not in T or nk not in M or (ONLY and key not in ONLY): continue
         if key in prev and prev[key].get('_tag') == tag and os.environ.get('VFIT_REDO') != '1': continue   # resume
         x0 = np.array(prev[key]['x']) if key in prev else np.array(T[key], float)
         F0, a0, _ = GV.formants(A, x0, R); la = float(a0[-1])

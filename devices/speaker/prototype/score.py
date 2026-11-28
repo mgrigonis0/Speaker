@@ -543,6 +543,11 @@ def targets():
             # "Home home on the range" heard as "hung hung ... ring". Corrected through the engine on the suite lines.
             for k_, r_ in json.load(open(os.path.join(REN, 'g_vowels_d40.json'))).items():
                 if not k_.startswith('_') and k_ in _T: _T[k_] = np.array(r_['x'])
+        if os.environ.get('SPEAKER_VFIT48', '0') == '1' and os.path.exists(os.path.join(REN, 'g_vowels_d48.json')):
+            # d48: a second engine-corrected pass (S kept at 0.911, d40's rule) for the vowel ends d40 left short: ow's end
+            # F2 +101 Hz over the size-scaled singers ("home" toward "hung"), ey's end -125, iy -113 (d40_vours on D48F)
+            for k_, r_ in json.load(open(os.path.join(REN, 'g_vowels_d48.json'))).items():
+                if not k_.startswith('_') and k_ in _T: _T[k_] = np.array(r_['x'])
         if os.environ.get('SPEAKER_FEMV', '0') == '1' and os.path.exists(os.path.join(REN, 'g_vowels_fem_d37.json')):
             # d37: the woman's own vowel postures (d37_ffit.py: fitted in her anatomy to the library women's sung F1 / F2;
             # her front vowels' F2 had come out 2-3 st under theirs with the man's postures), along the voice axis: a

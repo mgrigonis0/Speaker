@@ -97,6 +97,8 @@ SRC = int(os.environ.get('V2_SRC', '0'))
 SRC_LAB = 6000.0
 NOSE_PER = float(os.environ.get('V2_NOSE_PER', '1'))   # D7 probe: the nose's wetted perimeter scale (its loss)
 SINUS = os.environ.get('V2_SINUS', '1') == '1'   # D17 probe: 0 = the measured nose without its sinuses
+SINWALL = os.environ.get('V2_SINWALL', '0') == '1'     # d48: the sinus cavities get VTL's sinus walls (off: rigid)
+SIN_M, SIN_R, SIN_K = 1e-3, float(os.environ.get('V2_SIN_R', '6500')), 1.0e5      # VTL Tube.cpp (mass 0 -> 1e-3: the update divides by it)
 NOSE = os.environ.get('V2_NOSE', 'map10')   # D8: 'dang' = the measured nose (Dang & Honda 1994 s1 via VTL; runs/d8)
 DANG_A = np.array([1.63, 2.07, 2.72, 3.59, 4.24, 3.26, 3.04, 3.04, 2.72, 2.5, 2.39, 2.39, 1.85, 0.76, 1.41, 1.74, 1.30, 1.74, 0.76])
 DANG_SIN = ((8, 0.185, 0.3, 11.3), (9, 0.185, 0.3, 6.8), (11, 0.145, 0.45, 33.0), (12, 0.11, 1.0, 6.2))
@@ -181,7 +183,7 @@ class Net:
         i0 = len(self.cA)
         for k, A in enumerate(areas):
             self.cA.append(A); self.cl.append(dx); self.cwall.append(1 if wall else 0)
-            self.cper.append(per[k] if per is not None else 2 * np.sqrt(np.pi * A)); self.cwm.append(1 if sg else 0)
+            self.cper.append(per[k] if per is not None else 2 * np.sqrt(np.pi * A)); self.cwm.append(int(sg) if sg else 0)
         return list(range(i0, i0 + len(areas)))
 
     def chain(self, idx, kind=E_STATIC, kin=1):
@@ -218,7 +220,15 @@ def build(ncell, A0, L0, vp_frac=0.55, piri=True):
         vel = t[int(vp_frac * (ncell - 1))]
         port = net.edge(E_PORT, vel, nz[0], 0.5, 0.0, 0)
         for k, a_n, l_n, V in (DANG_SIN if SINUS else ()):
-            cv = net.cells([V * AIR_K ** 3], 1.0, wall=False)
+            if SINWALL:
+                # d48 (V2_SINWALL): the sinus cavities' walls are mucosa, not rigid: VocalTractLab's sinus walls (Tube.cpp:
+                # mass 0, resistance 6500, stiffness 100000 cgs; TdsModel: the surface of a sphere of the volume). Rigid,
+                # their Helmholtz pairs rang undamped: our murmurs had -20..-30 dB dips at 1.1-1.6 kHz and +10 dB at
+                # 0.5-1 kHz that the singers' (NUS + GTSinger, 1000+ tokens) do not show (runs/d48)
+                Vs = V * AIR_K ** 3; Ss = 4 * np.pi * (3 * Vs / (4 * np.pi)) ** (2.0 / 3.0)
+                cv = net.cells([Vs], 1.0, wall=True, per=[Ss], sg=2)
+            else:
+                cv = net.cells([V * AIR_K ** 3], 1.0, wall=False)
             net.edge(E_STATIC, nz[k], cv[0], l_n * AIR_K, a_n * AIR_K ** 2, 0)
     else:
         prof = np.array([2.5, 2.8, 2.4, 1.8, 1.6, 1.8, 2.2, 2.4, 2.0, 1.6, 1.4])
@@ -268,6 +278,7 @@ def arrays(net):
             kbl[j] = BLL * np.sqrt(np.pi * RHO * MU) * 2 * np.sqrt(np.pi * a_n) * l_n / a_n ** 2
     wm = np.array(net.cwm, np.int64)
     Mw = np.where(wm == 1, SG_M, WALL_M); Bw = np.where(wm == 1, SG_R, WALL_R); Kw = np.where(wm == 1, SG_K, WALL_K)
+    Mw = np.where(wm == 2, SIN_M, Mw); Bw = np.where(wm == 2, SIN_R, Bw); Kw = np.where(wm == 2, SIN_K, Kw)     # d48
     return cA, cl, np.array(net.cwall, np.int64), np.array(net.cper, float), Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kbl, wm
 
 
