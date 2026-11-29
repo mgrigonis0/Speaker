@@ -641,5 +641,11 @@
   "kind": "fitted",
   "since": "d51",
   "why": "a third pole at 3 x the glottal jet's corner: our h was +3.8..+6.0 dB over the singers at 4-11 kHz and the vowels' 16-20 kHz +12..+16 dB (the glottal noise too bright); h -> -1.2..-2.7 dB, vowel top -5 dB, HNR +0.4. User 07:46: 'can you do all the steps please? take as much run time as you need, do it properly.' 22 lines (with the others): Whisper 0.600 -> 0.699, smooth +0.068 (runs/d51)."
+ },
+ "SPEAKER_VBADJ": {
+  "value": "../research/runs/d53/vbadj_keep.json",
+  "kind": "learned",
+  "since": "d53",
+  "why": "the brain's first trained part: offsets of the velum rules' own opening / closing per join class, learned from the singers' join paths (NUS + GTSinger men sung) with the phone recognizer as listener, kept only where each costs nothing on the 22 held-out lines (on vfric -0.02, on vstop_h -0.06, off vobs +0.04, off son +0.04 s). 22 lines: Whisper 0.699 -> 0.714, smooth -0.004, clicks 2 (runs/d53, D53K). User 02:35 (11-29): 'no hand fixes. make c default'."
  }
 }

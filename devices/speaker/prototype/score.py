@@ -184,7 +184,12 @@ VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
 VP_SHIFT = float(os.environ.get('SPEAKER_VPSHIFT', '0'))
 VP_MARGIN = float(os.environ.get('SPEAKER_VPMARGIN', '0'))
 CODAL = os.environ.get('SPEAKER_CODAL', '0') == '1'       # d52: a coda l's movement starts at its label
-VB_ADJ = json.load(open(os.environ['SPEAKER_VBADJ']))['adj'] if os.environ.get('SPEAKER_VBADJ') else {}   # d53: the brain's velum (residual)
+def _vbadj(p):
+    # d53: the brain's velum (residual offsets); a relative path is the prototype folder's
+    if not p: return {}
+    if not os.path.isabs(p): p = os.path.join(os.path.dirname(os.path.abspath(__file__)), p)
+    return json.load(open(p))['adj']
+VB_ADJ = _vbadj(os.environ.get('SPEAKER_VBADJ', ''))
 VPOBS = os.environ.get('SPEAKER_VPOBS', '0') == '1'
 VPOBS_SET = set(os.environ.get('SPEAKER_VPOBS_SET', 'fric,stop,homo,dh').split(','))   # d52: which joins        # d52: port lowering centred on the obstruent's release     # d44: the velum's contact margin (see build())
 VP_MAXA = float(os.environ.get('SPEAKER_VPMAXA', '0'))         # d44: a nasal's port area, cm^2 (0 = Story's a_np)
