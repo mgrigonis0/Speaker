@@ -6,6 +6,9 @@ d55; singer -34.1 / 26.5), the suite lines with voiceless -> voiced joins and h 
 import os, sys, json, subprocess, glob
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import d55_noise as N, d39_click as K
+from scipy.io import wavfile
+def rd(f):
+    sr, x = wavfile.read(f); x = x.astype(float); return (x.mean(1) if x.ndim > 1 else x), sr
 OUT = os.path.join(HERE, '..', 'research', 'runs', 'd56'); FN = os.path.join(OUT, 'noisefit.json')
 TMP = os.environ.get('D55_TMP', '/tmp')
 ONLY = 'n1,sw,m7,m6,m5,coat,n6,sells'
@@ -24,7 +27,7 @@ for g in GRID:
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     ev = {}
     for w in sorted(glob.glob(os.path.join(HERE, '..', 'renders', 'asr', tag, '*.wav'))):
-        x, sr = K.rd(w); ev[os.path.basename(w)[:-4]] = len(K.events(x, sr))
+        x, sr = rd(w); ev[os.path.basename(w)[:-4]] = len(K.events(x, sr))
     R[tag] = dict(env=g, hnr=s['hnr'], floor=s['floor'], top=s['b16_20'], clicks=sum(ev.values()), per=ev)
     json.dump(R, open(FN, 'w'), indent=1)
     print('%-34s floor %6.1f  HNR %5.1f  16-20k %6.1f  clicks %2d %s' % (tag, s['floor'], s['hnr'], s['b16_20'], sum(ev.values()), ev), flush=True)
