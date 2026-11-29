@@ -24,7 +24,7 @@ if __name__ == '__main__':
     adj = J['adj']; tmp = os.path.join(OUT, 'cbrain_try.json')
     if 'base' not in J:
         J['base'] = score(adj, lines, tmp); json.dump(J, open(FN, 'w'), indent=1)
-    best = J['base']; print('start %.4f' % best, flush=True)
+    best = J.get('best', J['base']); print('start %.4f' % best, flush=True)     # resume from the best so far
     for g in GROUPS:
         for kind in ('hold', 'tin'):
             if any(r['group'] == g and r['kind'] == kind for r in J['log']): continue    # resumable
