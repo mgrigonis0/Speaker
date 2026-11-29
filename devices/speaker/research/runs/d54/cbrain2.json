@@ -298,6 +298,121 @@
    "done": true,
    "keep": 1.0,
    "best": -3.4360365137457847
+  },
+  {
+   "group": "liquid",
+   "kind": "tin",
+   "value": 0.9,
+   "score": -3.4324980050325395,
+   "best_before": -3.4360365137457847,
+   "secs": 478
+  },
+  {
+   "group": "liquid",
+   "kind": "tin",
+   "value": 1.1,
+   "score": -3.4360849142074583,
+   "best_before": -3.4360365137457847,
+   "secs": 480
+  },
+  {
+   "group": "liquid",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4360365137457847
+  },
+  {
+   "group": "glide",
+   "kind": "hold",
+   "value": 0.9,
+   "score": -3.4304654508829118,
+   "best_before": -3.4360365137457847,
+   "secs": 486
+  },
+  {
+   "group": "glide",
+   "kind": "hold",
+   "value": 1.1,
+   "score": -3.4393502295017244,
+   "best_before": -3.4360365137457847,
+   "secs": 509
+  },
+  {
+   "group": "glide",
+   "kind": "hold",
+   "done": true,
+   "keep": 0.9,
+   "best": -3.4304654508829118
+  },
+  {
+   "group": "glide",
+   "kind": "tin",
+   "value": 0.9,
+   "score": -3.430460248887539,
+   "best_before": -3.4304654508829118,
+   "secs": 506
+  },
+  {
+   "group": "glide",
+   "kind": "tin",
+   "value": 1.1,
+   "score": -3.435575158894062,
+   "best_before": -3.4304654508829118,
+   "secs": 494
+  },
+  {
+   "group": "glide",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4304654508829118
+  },
+  {
+   "group": "h",
+   "kind": "hold",
+   "value": 0.9,
+   "score": -3.4305580362677572,
+   "best_before": -3.4304654508829118,
+   "secs": 497
+  },
+  {
+   "group": "h",
+   "kind": "hold",
+   "value": 1.1,
+   "score": -3.4214510545134544,
+   "best_before": -3.4304654508829118,
+   "secs": 500
+  },
+  {
+   "group": "h",
+   "kind": "hold",
+   "done": true,
+   "keep": 1.1,
+   "best": -3.4214510545134544
+  },
+  {
+   "group": "h",
+   "kind": "tin",
+   "value": 0.9,
+   "score": -3.4214510545134544,
+   "best_before": -3.4214510545134544,
+   "secs": 506
+  },
+  {
+   "group": "h",
+   "kind": "tin",
+   "value": 1.1,
+   "score": -3.4214510545134544,
+   "best_before": -3.4214510545134544,
+   "secs": 528
+  },
+  {
+   "group": "h",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4214510545134544
   }
  ],
  "adj": {
@@ -306,7 +421,9 @@
    "stop_vd": 0.8,
    "fric": 1.25,
    "sib": 1.1,
-   "nasal": 0.9
+   "nasal": 0.9,
+   "glide": 0.9,
+   "h": 1.1
   },
   "tin": {
    "stop_vd": 1.25
@@ -314,5 +431,5 @@
  },
  "rules": -3.48857731372118,
  "base": -3.4661309093236925,
- "best": -3.4360365137457847
+ "best": -3.4214510545134544
 }
