@@ -1,0 +1,9297 @@
+[
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0000.json",
+"text": "i will leave",
+"notes": [
+[
+58.0,
+0.43000000000000005
+],
+[
+54.0,
+0.18999999999999995
+],
+[
+54.0,
+1.3900000000000001
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Always Remember Us This Way/Control_Group/0000.json",
+"text": "you look at me and babe",
+"notes": [
+[
+60.0,
+0.2789999999999999
+],
+[
+60.0,
+0.9509999999999996
+],
+[
+60.0,
+0.1900000000000004
+],
+[
+60.0,
+0.8899999999999988
+],
+[
+59.0,
+0.25
+],
+[
+60.0,
+0.9160000000000004
+]
+]
+},
+{
+"song": "August",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/August/Control_Group/0000.json",
+"text": "and the rust on your door",
+"notes": [
+[
+47.0,
+0.21999999999999975
+],
+[
+47.0,
+0.10000000000000009
+],
+[
+55.0,
+0.7040000000000002
+],
+[
+56.0,
+0.5799999999999996
+],
+[
+56.0,
+0.45999999999999996
+],
+[
+54.0,
+1.17
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0000.json",
+"text": "i'm so glad",
+"notes": [
+[
+54.0,
+0.14999999999999997
+],
+[
+59.0,
+0.46
+],
+[
+59.0,
+0.6000000000000001
+]
+]
+},
+{
+"song": "Blank Space",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Blank Space/Control_Group/0001.json",
+"text": "look at that face",
+"notes": [
+[
+54.0,
+0.261
+],
+[
+54.0,
+0.13
+],
+[
+61.0,
+0.42999999999999994
+],
+[
+63.0,
+0.3800000000000001
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0000.json",
+"text": "we found each other",
+"notes": [
+[
+57.0,
+0.52
+],
+[
+61.0,
+0.5609999999999999
+],
+[
+63.0,
+0.5390000000000001
+],
+[
+56.0,
+0.19899999999999984
+],
+[
+58.0,
+2.253
+]
+]
+},
+{
+"song": "Cardigan",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Cardigan/Control_Group/0004.json",
+"text": "was all we needed",
+"notes": [
+[
+54.0,
+0.26
+],
+[
+56.0,
+0.38
+],
+[
+54.0,
+0.43000000000000005
+],
+[
+63.0,
+1.482
+],
+[
+61.0,
+1.3689999999999998
+]
+]
+},
+{
+"song": "Dark Paradise",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Dark Paradise/Control_Group/0000.json",
+"text": "all my friends tell me i should move on",
+"notes": [
+[
+58.0,
+0.25
+],
+[
+59.0,
+0.21999999999999997
+],
+[
+59.0,
+0.5499999999999999
+],
+[
+59.0,
+0.48
+],
+[
+61.0,
+0.43000000000000016
+],
+[
+58.0,
+0.33999999999999986
+],
+[
+59.0,
+0.5
+],
+[
+59.0,
+0.3210000000000002
+],
+[
+55.0,
+0.56
+]
+]
+},
+{
+"song": "Diamonds",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Diamonds/Control_Group/0004.json",
+"text": "so shine bright",
+"notes": [
+[
+54.0,
+0.31
+],
+[
+60.0,
+0.8
+],
+[
+61.0,
+1.421
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Enchanted/Control_Group/0001.json",
+"text": "same old tired lonely place",
+"notes": [
+[
+63.0,
+0.502
+],
+[
+65.0,
+0.29900000000000004
+],
+[
+66.0,
+0.275
+],
+[
+67.0,
+0.4849999999999999
+],
+[
+64.0,
+0.4500000000000002
+],
+[
+65.0,
+0.31599999999999984
+],
+[
+68.0,
+1.3679999999999999
+]
+]
+},
+{
+"song": "Exile",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Exile/Control_Group/0000.json",
+"text": "i can see you standing honey",
+"notes": [
+[
+59.0,
+0.27
+],
+[
+60.0,
+0.22000000000000003
+],
+[
+60.0,
+0.63
+],
+[
+60.0,
+0.16999999999999993
+],
+[
+63.0,
+0.597
+],
+[
+60.0,
+0.6930000000000001
+],
+[
+58.0,
+0.379
+],
+[
+60.0,
+0.6600000000000001
+]
+]
+},
+{
+"song": "Firework",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Firework/Control_Group/0002.json",
+"text": "six feet under screams but no one seems to hear a thing",
+"notes": [
+[
+54.0,
+0.3899999999999997
+],
+[
+60.0,
+0.3600000000000003
+],
+[
+60.0,
+0.1899999999999995
+],
+[
+55.0,
+0.15000000000000036
+],
+[
+56.0,
+0.3799999999999999
+],
+[
+55.0,
+0.1299999999999999
+],
+[
+55.0,
+0.3700000000000001
+],
+[
+55.0,
+0.20000000000000018
+],
+[
+55.0,
+0.29000000000000004
+],
+[
+52.0,
+0.16999999999999993
+],
+[
+56.0,
+0.4900000000000002
+],
+[
+55.0,
+0.08999999999999986
+],
+[
+55.0,
+1.5300000000000002
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/I Knew You Were Trouble/Control_Group/0000.json",
+"text": "i was in your sights",
+"notes": [
+[
+70.0,
+0.1800000000000006
+],
+[
+67.0,
+0.29799999999999915
+],
+[
+66.0,
+0.1620000000000008
+],
+[
+65.0,
+0.13999999999999968
+],
+[
+60.0,
+0.7400000000000002
+]
+]
+},
+{
+"song": "I Know Places",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/I Know Places/Control_Group/0000.json",
+"text": "and we run",
+"notes": [
+[
+55.0,
+0.20000000000000018
+],
+[
+61.0,
+0.3600000000000003
+],
+[
+63.0,
+0.54
+]
+]
+},
+{
+"song": "Lavender Haze",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Lavender Haze/Control_Group/0000.json",
+"text": "meet me at midnight",
+"notes": [
+[
+57.0,
+0.11
+],
+[
+56.0,
+0.23000000000000004
+],
+[
+56.0,
+0.06999999999999995
+],
+[
+56.0,
+0.641
+],
+[
+58.0,
+0.5390000000000001
+]
+]
+},
+{
+"song": "Long Live",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Long Live/Control_Group/0000.json",
+"text": "in the back of my mind",
+"notes": [
+[
+67.0,
+0.3009999999999997
+],
+[
+67.0,
+0.24900000000000055
+],
+[
+67.0,
+0.34999999999999964
+],
+[
+65.0,
+0.22000000000000064
+],
+[
+62.0,
+0.20999999999999996
+],
+[
+64.0,
+2.032
+]
+]
+},
+{
+"song": "Look What You Make Me Do",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Look What You Make Me Do/Control_Group/0001.json",
+"text": "role you made me play",
+"notes": [
+[
+62.0,
+0.4899999999999999
+],
+[
+62.0,
+0.3900000000000001
+],
+[
+62.0,
+0.5530000000000002
+],
+[
+60.0,
+0.2999999999999998
+],
+[
+59.0,
+0.6800000000000002
+]
+]
+},
+{
+"song": "Love Story",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love Story/Control_Group/0000.json",
+"text": "we were both young when i first saw you",
+"notes": [
+[
+59.0,
+0.22
+],
+[
+60.0,
+0.16999999999999998
+],
+[
+61.0,
+0.59
+],
+[
+60.0,
+0.78
+],
+[
+60.0,
+0.30999999999999983
+],
+[
+59.0,
+0.16000000000000014
+],
+[
+60.0,
+0.43000000000000016
+],
+[
+61.0,
+0.6109999999999998
+],
+[
+60.0,
+0.3500000000000001
+]
+]
+},
+{
+"song": "Love on the Brain",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love on the Brain/Control_Group/0000.json",
+"text": "and you got me let go",
+"notes": [
+[
+53.0,
+0.41
+],
+[
+59.0,
+0.23000000000000004
+],
+[
+62.0,
+0.4600000000000001
+],
+[
+62.0,
+0.20999999999999996
+],
+[
+59.0,
+0.43999999999999995
+],
+[
+63.0,
+1.0
+]
+]
+},
+{
+"song": "Million Reasons",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Million Reasons/Control_Group/0004.json",
+"text": "i bow down to pray",
+"notes": [
+[
+69.0,
+1.348
+],
+[
+67.0,
+0.492
+],
+[
+64.0,
+1.4799999999999998
+],
+[
+66.0,
+0.26000000000000023
+],
+[
+64.0,
+0.6799999999999997
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Rolling in the Deep/Control_Group/0001.json",
+"text": "go ahead and sell me out and i'll lay your ship bare",
+"notes": [
+[
+65.0,
+0.46199999999999974
+],
+[
+69.0,
+0.3210000000000006
+],
+[
+70.0,
+0.2789999999999999
+],
+[
+64.0,
+0.25
+],
+[
+64.0,
+0.35999999999999943
+],
+[
+63.0,
+0.3200000000000003
+],
+[
+59.0,
+0.16999999999999993
+],
+[
+59.0,
+0.258
+],
+[
+61.0,
+0.6120000000000001
+],
+[
+62.0,
+0.3200000000000003
+],
+[
+61.0,
+0.19599999999999973
+],
+[
+59.0,
+0.45500000000000007
+],
+[
+59.0,
+0.9499999999999993
+]
+]
+},
+{
+"song": "Shallow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Shallow/Control_Group/0004.json",
+"text": "or do you need more",
+"notes": [
+[
+67.0,
+0.2999999999999998
+],
+[
+67.0,
+0.2919999999999998
+],
+[
+67.0,
+0.31899999999999995
+],
+[
+67.0,
+0.891
+],
+[
+62.0,
+1.8890000000000011
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0000.json",
+"text": "never mind i'll find",
+"notes": [
+[
+67.0,
+0.39
+],
+[
+69.0,
+0.15999999999999992
+],
+[
+68.0,
+0.5700000000000001
+],
+[
+68.0,
+0.3899999999999999
+],
+[
+68.0,
+0.8900000000000001
+]
+]
+},
+{
+"song": "Someone You Loved",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Someone You Loved/Control_Group/0002.json",
+"text": "it's easy to say but",
+"notes": [
+[
+56.0,
+0.29
+],
+[
+59.0,
+0.25000000000000006
+],
+[
+56.0,
+0.2809999999999999
+],
+[
+57.0,
+0.09000000000000008
+],
+[
+64.0,
+0.869
+],
+[
+60.0,
+0.17100000000000004
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0000.json",
+"text": "the way you move is like a full on rainstorm",
+"notes": [
+[
+55.0,
+0.18000000000000002
+],
+[
+62.0,
+0.38999999999999996
+],
+[
+61.0,
+0.18000000000000005
+],
+[
+62.0,
+0.37
+],
+[
+59.0,
+0.26
+],
+[
+59.0,
+0.30000000000000004
+],
+[
+56.0,
+0.07999999999999985
+],
+[
+58.0,
+0.6830000000000003
+],
+[
+59.0,
+0.4179999999999997
+],
+[
+56.0,
+0.4079999999999999
+],
+[
+54.0,
+0.8320000000000003
+]
+]
+},
+{
+"song": "Stay",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Stay/Control_Group/0004.json",
+"text": "oh the reason i hold on",
+"notes": [
+[
+69.0,
+2.9059999999999997
+],
+[
+59.0,
+0.3450000000000002
+],
+[
+63.0,
+0.31599999999999984
+],
+[
+61.0,
+0.3440000000000003
+],
+[
+61.0,
+0.20999999999999996
+],
+[
+61.0,
+1.0279999999999996
+],
+[
+57.0,
+1.6470000000000002
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0000.json",
+"text": "you come and pick me up no headlights",
+"notes": [
+[
+58.0,
+0.1200000000000001
+],
+[
+59.0,
+0.31000000000000005
+],
+[
+60.0,
+0.22999999999999998
+],
+[
+60.0,
+0.33099999999999996
+],
+[
+59.0,
+0.3500000000000001
+],
+[
+58.0,
+0.21999999999999975
+],
+[
+56.0,
+0.5
+],
+[
+57.0,
+0.5099999999999998
+],
+[
+60.0,
+1.29
+]
+]
+},
+{
+"song": "Summertime Sadness",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Summertime Sadness/Control_Group/0000.json",
+"text": "i got my red dress on tonight",
+"notes": [
+[
+60.0,
+0.19999999999999998
+],
+[
+60.0,
+0.36
+],
+[
+58.0,
+0.18000000000000005
+],
+[
+58.0,
+0.5599999999999999
+],
+[
+60.0,
+0.5999999999999999
+],
+[
+60.0,
+0.4500000000000002
+],
+[
+58.0,
+0.5449999999999999
+],
+[
+55.0,
+0.6110000000000002
+]
+]
+},
+{
+"song": "Take a Bow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Take a Bow/Control_Group/0001.json",
+"text": "ooh ohh yeah",
+"notes": [
+[
+59.0,
+0.882
+],
+[
+61.0,
+1.436
+],
+[
+60.0,
+0.7919999999999998
+]
+]
+},
+{
+"song": "Talking to the Moon",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Talking to the Moon/Control_Group/0001.json",
+"text": "i want you back",
+"notes": [
+[
+55.0,
+0.405
+],
+[
+59.0,
+0.576
+],
+[
+58.0,
+0.2600000000000001
+],
+[
+55.0,
+1.6999999999999997
+]
+]
+},
+{
+"song": "Umbrella",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Umbrella/Control_Group/0000.json",
+"text": "you had my heart",
+"notes": [
+[
+55.0,
+0.32
+],
+[
+56.0,
+0.38999999999999996
+],
+[
+58.0,
+0.19000000000000006
+],
+[
+59.0,
+1.3199999999999998
+]
+]
+},
+{
+"song": "Unconditionally",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Unconditionally/Control_Group/0001.json",
+"text": "there is no fear now",
+"notes": [
+[
+63.0,
+0.41
+],
+[
+62.0,
+0.3
+],
+[
+62.0,
+0.20000000000000007
+],
+[
+68.0,
+1.0899999999999999
+],
+[
+67.0,
+1.4809999999999999
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0000.json",
+"text": "i used to float now i just fall down",
+"notes": [
+[
+71.0,
+0.358
+],
+[
+72.0,
+0.522
+],
+[
+64.0,
+0.29999999999999993
+],
+[
+67.0,
+1.89
+],
+[
+70.0,
+0.40800000000000036
+],
+[
+72.0,
+0.45299999999999985
+],
+[
+63.0,
+0.3700000000000001
+],
+[
+67.0,
+0.899
+],
+[
+65.0,
+0.8309999999999995
+]
+]
+},
+{
+"song": "Wildest Dreams",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Wildest Dreams/Control_Group/0004.json",
+"text": "red lips and rosy cheeks",
+"notes": [
+[
+60.0,
+0.32
+],
+[
+60.0,
+0.49999999999999994
+],
+[
+59.0,
+0.22000000000000008
+],
+[
+60.0,
+0.24099999999999988
+],
+[
+61.0,
+0.359
+],
+[
+60.0,
+0.9590000000000003
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/You Belong With Me/Control_Group/0001.json",
+"text": "cause she doesn't get your humor like i do",
+"notes": [
+[
+60.0,
+0.21
+],
+[
+65.0,
+0.482
+],
+[
+64.0,
+0.30200000000000005
+],
+[
+59.0,
+0.8560000000000001
+],
+[
+61.0,
+0.2719999999999998
+],
+[
+63.0,
+0.41000000000000014
+],
+[
+63.0,
+0.54
+],
+[
+61.0,
+0.2799999999999998
+],
+[
+59.0,
+0.56
+],
+[
+61.0,
+0.9729999999999999
+],
+[
+64.0,
+1.4540000000000006
+]
+]
+},
+{
+"song": "Young and Beautiful",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Young and Beautiful/Control_Group/0000.json",
+"text": "i've seen the world done it all",
+"notes": [
+[
+56.0,
+0.19999999999999998
+],
+[
+56.0,
+0.528
+],
+[
+58.0,
+0.32199999999999995
+],
+[
+58.0,
+1.16
+],
+[
+56.0,
+0.6000000000000001
+],
+[
+58.0,
+0.20100000000000007
+],
+[
+58.0,
+0.81
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0000.json",
+"text": "my heart at the door",
+"notes": [
+[
+53.0,
+0.20000000000000018
+],
+[
+56.0,
+0.8319999999999999
+],
+[
+59.0,
+0.4200000000000004
+],
+[
+60.0,
+0.13999999999999968
+],
+[
+56.0,
+1.37
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Always Remember Us This Way/Control_Group/0006.json",
+"text": "when the sun goes down",
+"notes": [
+[
+59.0,
+0.28
+],
+[
+63.0,
+0.13999999999999996
+],
+[
+64.0,
+1.28
+],
+[
+64.0,
+0.47
+],
+[
+59.0,
+1.5
+]
+]
+},
+{
+"song": "August",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/August/Control_Group/0001.json",
+"text": "of are you sure",
+"notes": [
+[
+46.0,
+0.18399999999999972
+],
+[
+54.0,
+0.5900000000000003
+],
+[
+56.0,
+0.48
+],
+[
+53.0,
+1.2699999999999996
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0000.json",
+"text": "you made time to see me",
+"notes": [
+[
+59.0,
+0.1399999999999999
+],
+[
+58.0,
+0.51
+],
+[
+59.0,
+0.2400000000000002
+],
+[
+55.0,
+0.13999999999999968
+],
+[
+58.0,
+0.492
+],
+[
+59.0,
+0.54
+]
+]
+},
+{
+"song": "Blank Space",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Blank Space/Control_Group/0001.json",
+"text": "love's a game",
+"notes": [
+[
+54.0,
+0.4900000000000002
+],
+[
+59.0,
+0.33000000000000007
+],
+[
+60.0,
+0.40000000000000036
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0000.json",
+"text": "i helped you out of a broken place",
+"notes": [
+[
+58.0,
+0.3600000000000003
+],
+[
+61.0,
+0.5899999999999999
+],
+[
+63.0,
+0.4400000000000004
+],
+[
+56.0,
+0.49099999999999966
+],
+[
+56.0,
+0.6699999999999999
+],
+[
+54.0,
+0.1200000000000001
+],
+[
+54.0,
+1.0540000000000003
+],
+[
+55.0,
+0.2959999999999994
+],
+[
+50.0,
+0.7900000000000009
+]
+]
+},
+{
+"song": "Cardigan",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Cardigan/Control_Group/0005.json",
+"text": "but now i'm bleeding",
+"notes": [
+[
+55.0,
+0.12
+],
+[
+56.0,
+0.62
+],
+[
+54.0,
+0.3700000000000001
+],
+[
+63.0,
+1.317
+],
+[
+61.0,
+2.2739999999999996
+]
+]
+},
+{
+"song": "Dark Paradise",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Dark Paradise/Control_Group/0001.json",
+"text": "that's how you sang it",
+"notes": [
+[
+58.0,
+0.40000000000000036
+],
+[
+59.0,
+0.3099999999999996
+],
+[
+59.0,
+0.20999999999999996
+],
+[
+58.0,
+0.9100000000000001
+],
+[
+63.0,
+0.2400000000000002
+]
+]
+},
+{
+"song": "Diamonds",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Diamonds/Control_Group/0004.json",
+"text": "you and i",
+"notes": [
+[
+54.0,
+0.40000000000000036
+],
+[
+61.0,
+0.6600000000000001
+],
+[
+56.0,
+1.46
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Enchanted/Control_Group/0002.json",
+"text": "vanished when i saw your face",
+"notes": [
+[
+63.0,
+0.397
+],
+[
+65.0,
+0.29399999999999993
+],
+[
+66.0,
+0.5000000000000001
+],
+[
+65.0,
+0.29000000000000004
+],
+[
+63.0,
+0.3899999999999999
+],
+[
+66.0,
+0.41999999999999993
+],
+[
+67.0,
+1.1
+]
+]
+},
+{
+"song": "Exile",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Exile/Control_Group/0000.json",
+"text": "with his arms around your body",
+"notes": [
+[
+56.0,
+0.28000000000000025
+],
+[
+57.0,
+0.27000000000000046
+],
+[
+56.0,
+0.4899999999999993
+],
+[
+56.0,
+0.29000000000000004
+],
+[
+58.0,
+0.6800000000000006
+],
+[
+56.0,
+0.4429999999999996
+],
+[
+54.0,
+0.359
+],
+[
+56.0,
+0.6509999999999998
+]
+]
+},
+{
+"song": "Firework",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Firework/Control_Group/0003.json",
+"text": "do you know that there's still a chance for you",
+"notes": [
+[
+53.0,
+0.261
+],
+[
+53.0,
+0.22999999999999998
+],
+[
+56.0,
+0.30000000000000004
+],
+[
+52.0,
+0.2799999999999999
+],
+[
+52.0,
+0.9299999999999999
+],
+[
+49.0,
+0.4330000000000003
+],
+[
+51.0,
+0.08699999999999974
+],
+[
+50.0,
+0.3599999999999999
+],
+[
+47.0,
+0.2100000000000004
+],
+[
+48.0,
+0.73
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/I Knew You Were Trouble/Control_Group/0001.json",
+"text": "you found me",
+"notes": [
+[
+60.0,
+0.18
+],
+[
+69.0,
+1.06
+],
+[
+66.0,
+0.3600000000000001
+]
+]
+},
+{
+"song": "I Know Places",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/I Know Places/Control_Group/0003.json",
+"text": "hide i know places",
+"notes": [
+[
+61.0,
+3.834
+],
+[
+52.0,
+0.28000000000000025
+],
+[
+52.0,
+0.25
+],
+[
+52.0,
+0.7689999999999992
+],
+[
+51.0,
+1.0309999999999997
+]
+]
+},
+{
+"song": "Lavender Haze",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Lavender Haze/Control_Group/0002.json",
+"text": "all this shit is new to me yeah oh yeah",
+"notes": [
+[
+55.0,
+0.1800000000000006
+],
+[
+56.0,
+0.19099999999999984
+],
+[
+56.0,
+0.17999999999999972
+],
+[
+55.0,
+0.1900000000000004
+],
+[
+54.0,
+0.17999999999999972
+],
+[
+56.0,
+0.1200000000000001
+],
+[
+56.0,
+0.4500000000000002
+],
+[
+56.0,
+0.32099999999999973
+],
+[
+60.0,
+0.34499999999999975
+],
+[
+54.0,
+1.354000000000001
+]
+]
+},
+{
+"song": "Long Live",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Long Live/Control_Group/0002.json",
+"text": "we were the kings and the queens",
+"notes": [
+[
+62.0,
+0.281
+],
+[
+62.0,
+0.32799999999999996
+],
+[
+62.0,
+0.278
+],
+[
+62.0,
+0.3699999999999999
+],
+[
+64.0,
+0.29000000000000004
+],
+[
+62.0,
+0.17000000000000015
+],
+[
+68.0,
+1.8199999999999998
+]
+]
+},
+{
+"song": "Look What You Make Me Do",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Look What You Make Me Do/Control_Group/0001.json",
+"text": "of the fool",
+"notes": [
+[
+58.0,
+0.0900000000000003
+],
+[
+58.0,
+0.06999999999999984
+],
+[
+59.0,
+0.52
+]
+]
+},
+{
+"song": "Love Story",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love Story/Control_Group/0002.json",
+"text": "see you make your way through the crowd and say hello",
+"notes": [
+[
+59.0,
+0.47
+],
+[
+60.0,
+0.26
+],
+[
+60.0,
+0.6699999999999999
+],
+[
+60.0,
+0.22999999999999998
+],
+[
+60.0,
+0.4900000000000002
+],
+[
+59.0,
+0.2799999999999998
+],
+[
+60.0,
+0.28000000000000025
+],
+[
+61.0,
+0.7409999999999997
+],
+[
+60.0,
+0.11000000000000032
+],
+[
+59.0,
+0.33999999999999986
+],
+[
+60.0,
+0.3889999999999998
+],
+[
+57.0,
+0.9670000000000005
+]
+]
+},
+{
+"song": "Love on the Brain",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love on the Brain/Control_Group/0000.json",
+"text": "what you want from me",
+"notes": [
+[
+59.0,
+0.43100000000000005
+],
+[
+59.0,
+0.12300000000000022
+],
+[
+60.0,
+0.5170000000000003
+],
+[
+56.0,
+0.4299999999999997
+],
+[
+56.0,
+0.6899999999999995
+]
+]
+},
+{
+"song": "Million Reasons",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Million Reasons/Control_Group/0005.json",
+"text": "lord show me the way",
+"notes": [
+[
+69.0,
+1.34
+],
+[
+67.0,
+0.5499999999999998
+],
+[
+64.0,
+1.49
+],
+[
+66.0,
+0.2400000000000002
+],
+[
+63.0,
+0.7199999999999998
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Rolling in the Deep/Control_Group/0004.json",
+"text": "rolling in the deep",
+"notes": [
+[
+68.0,
+0.25399999999999956
+],
+[
+67.0,
+0.4110000000000005
+],
+[
+67.0,
+0.32200000000000006
+],
+[
+65.0,
+0.2109999999999994
+],
+[
+68.0,
+2.8499999999999996
+]
+]
+},
+{
+"song": "Shallow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Shallow/Control_Group/0012.json",
+"text": "we're far from the shallow now",
+"notes": [
+[
+66.0,
+0.25
+],
+[
+67.0,
+0.38099999999999934
+],
+[
+67.0,
+0.3800000000000008
+],
+[
+67.0,
+0.16999999999999993
+],
+[
+67.0,
+0.766
+],
+[
+63.0,
+0.5839999999999996
+],
+[
+63.0,
+1.755
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0001.json",
+"text": "for you too",
+"notes": [
+[
+67.0,
+0.71
+],
+[
+65.0,
+2.213
+],
+[
+68.0,
+0.7000000000000002
+]
+]
+},
+{
+"song": "Someone You Loved",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Someone You Loved/Control_Group/0002.json",
+"text": "it's never the same",
+"notes": [
+[
+56.0,
+0.21999999999999975
+],
+[
+59.0,
+0.27
+],
+[
+57.0,
+0.27
+],
+[
+65.0,
+0.18000000000000016
+],
+[
+63.0,
+1.0899999999999999
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0000.json",
+"text": "i'm a house of cards",
+"notes": [
+[
+61.0,
+0.3099999999999996
+],
+[
+63.0,
+0.08000000000000007
+],
+[
+63.0,
+0.7000000000000002
+],
+[
+59.0,
+0.14100000000000001
+],
+[
+61.0,
+1.0499999999999998
+]
+]
+},
+{
+"song": "Stay",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Stay/Control_Group/0005.json",
+"text": "cause i need this hole gone",
+"notes": [
+[
+60.0,
+0.3900000000000001
+],
+[
+64.0,
+0.25
+],
+[
+62.0,
+0.3500000000000001
+],
+[
+61.0,
+0.3099999999999996
+],
+[
+61.0,
+1.0099999999999998
+],
+[
+57.0,
+1.6300000000000008
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0001.json",
+"text": "fade into view",
+"notes": [
+[
+56.0,
+0.4009999999999998
+],
+[
+62.0,
+0.2160000000000002
+],
+[
+63.0,
+0.31400000000000006
+],
+[
+60.0,
+0.8599999999999994
+]
+]
+},
+{
+"song": "Summertime Sadness",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Summertime Sadness/Control_Group/0001.json",
+"text": "done my hair up real big beauty queen style",
+"notes": [
+[
+59.0,
+0.27
+],
+[
+60.0,
+0.16999999999999998
+],
+[
+60.0,
+0.37999999999999995
+],
+[
+58.0,
+0.19000000000000006
+],
+[
+58.0,
+0.4909999999999999
+],
+[
+60.0,
+0.52
+],
+[
+60.0,
+0.26000000000000023
+],
+[
+58.0,
+0.1499999999999999
+],
+[
+58.0,
+0.23999999999999977
+],
+[
+57.0,
+1.0
+]
+]
+},
+{
+"song": "Take a Bow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Take a Bow/Control_Group/0001.json",
+"text": "yeah yeah yeah yeah",
+"notes": [
+[
+59.0,
+0.6499999999999999
+],
+[
+59.0,
+0.4800000000000004
+],
+[
+59.0,
+0.6399999999999997
+],
+[
+59.0,
+1.1920000000000002
+]
+]
+},
+{
+"song": "Talking to the Moon",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Talking to the Moon/Control_Group/0002.json",
+"text": "you're all i have",
+"notes": [
+[
+55.0,
+0.352
+],
+[
+59.0,
+0.68
+],
+[
+58.0,
+0.246
+],
+[
+55.0,
+1.521
+]
+]
+},
+{
+"song": "Umbrella",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Umbrella/Control_Group/0001.json",
+"text": "but you'll still be my star",
+"notes": [
+[
+53.0,
+0.32
+],
+[
+53.0,
+0.21000000000000002
+],
+[
+53.0,
+0.44299999999999995
+],
+[
+53.0,
+0.36
+],
+[
+54.0,
+0.15000000000000013
+],
+[
+51.0,
+1.44
+]
+]
+},
+{
+"song": "Unconditionally",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Unconditionally/Control_Group/0004.json",
+"text": "let go and just be free i will love you",
+"notes": [
+[
+57.0,
+0.3400000000000003
+],
+[
+52.0,
+0.41000000000000014
+],
+[
+57.0,
+0.28999999999999915
+],
+[
+61.0,
+1.04
+],
+[
+62.0,
+0.9410000000000007
+],
+[
+57.0,
+1.1819999999999995
+],
+[
+56.0,
+0.3490000000000002
+],
+[
+52.0,
+0.3689999999999998
+],
+[
+57.0,
+0.39000000000000057
+],
+[
+59.0,
+1.096
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0001.json",
+"text": "i used to know but i'm not sure now",
+"notes": [
+[
+71.0,
+0.362
+],
+[
+72.0,
+0.499
+],
+[
+64.0,
+0.29499999999999993
+],
+[
+67.0,
+1.675
+],
+[
+71.0,
+0.5499999999999998
+],
+[
+72.0,
+0.4200000000000004
+],
+[
+64.0,
+0.2709999999999999
+],
+[
+67.0,
+0.9399999999999995
+],
+[
+65.0,
+1.1400000000000006
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/You Belong With Me/Control_Group/0003.json",
+"text": "and she'll never know your story like i do",
+"notes": [
+[
+60.0,
+0.15
+],
+[
+64.0,
+0.5499999999999999
+],
+[
+63.0,
+0.28
+],
+[
+59.0,
+0.6719999999999999
+],
+[
+60.0,
+0.42999999999999994
+],
+[
+63.0,
+0.41999999999999993
+],
+[
+63.0,
+0.6520000000000001
+],
+[
+61.0,
+0.18800000000000017
+],
+[
+60.0,
+0.56
+],
+[
+61.0,
+0.952
+],
+[
+63.0,
+1.5910000000000002
+]
+]
+},
+{
+"song": "Young and Beautiful",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Young and Beautiful/Control_Group/0000.json",
+"text": "had my cake now",
+"notes": [
+[
+56.0,
+0.41000000000000014
+],
+[
+58.0,
+0.6000000000000005
+],
+[
+58.0,
+1.1109999999999998
+],
+[
+56.0,
+1.4699999999999998
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0000.json",
+"text": "i won't say a word",
+"notes": [
+[
+55.0,
+0.1800000000000006
+],
+[
+56.0,
+0.41999999999999993
+],
+[
+56.0,
+0.6189999999999998
+],
+[
+54.0,
+0.2789999999999999
+],
+[
+54.0,
+1.0429999999999993
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Always Remember Us This Way/Control_Group/0006.json",
+"text": "and the band won't play",
+"notes": [
+[
+55.0,
+0.2699999999999996
+],
+[
+56.0,
+0.14000000000000057
+],
+[
+55.0,
+1.1399999999999997
+],
+[
+55.0,
+0.5300000000000002
+],
+[
+61.0,
+1.8130000000000006
+]
+]
+},
+{
+"song": "August",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/August/Control_Group/0004.json",
+"text": "back when we were still changing for the better",
+"notes": [
+[
+62.0,
+0.4299999999999997
+],
+[
+60.0,
+0.17999999999999972
+],
+[
+62.0,
+0.20999999999999996
+],
+[
+60.0,
+0.16000000000000014
+],
+[
+62.0,
+0.33999999999999986
+],
+[
+61.0,
+0.3930000000000007
+],
+[
+62.0,
+0.40700000000000003
+],
+[
+61.0,
+0.19099999999999984
+],
+[
+60.0,
+0.10999999999999943
+],
+[
+61.0,
+0.27000000000000046
+],
+[
+58.0,
+0.6299999999999999
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0001.json",
+"text": "you've been good",
+"notes": [
+[
+54.0,
+0.20999999999999996
+],
+[
+59.0,
+0.41999999999999993
+],
+[
+59.0,
+0.5800000000000001
+]
+]
+},
+{
+"song": "Blank Space",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Blank Space/Control_Group/0002.json",
+"text": "tie i can read you like a magazine",
+"notes": [
+[
+60.0,
+0.6909999999999998
+],
+[
+61.0,
+0.28000000000000025
+],
+[
+63.0,
+0.3899999999999997
+],
+[
+62.0,
+0.35000000000000053
+],
+[
+62.0,
+0.10999999999999943
+],
+[
+61.0,
+0.2890000000000006
+],
+[
+60.0,
+0.11899999999999977
+],
+[
+60.0,
+0.21999999999999975
+],
+[
+61.0,
+0.18200000000000038
+],
+[
+60.0,
+0.8300000000000001
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0001.json",
+"text": "but falling for you was my mistake",
+"notes": [
+[
+55.0,
+0.13199999999999967
+],
+[
+57.0,
+0.3719999999999999
+],
+[
+58.0,
+0.6059999999999999
+],
+[
+63.0,
+0.40000000000000036
+],
+[
+57.0,
+0.5300000000000002
+],
+[
+58.0,
+0.7909999999999995
+],
+[
+53.0,
+0.7900000000000009
+],
+[
+59.0,
+0.37599999999999945
+],
+[
+61.0,
+1.1839999999999993
+]
+]
+},
+{
+"song": "Dark Paradise",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Dark Paradise/Control_Group/0003.json",
+"text": "that's how we played it",
+"notes": [
+[
+58.0,
+0.35
+],
+[
+59.0,
+0.36
+],
+[
+59.0,
+0.17000000000000004
+],
+[
+58.0,
+0.64
+],
+[
+61.0,
+0.48
+]
+]
+},
+{
+"song": "Diamonds",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Diamonds/Control_Group/0005.json",
+"text": "eye to eye",
+"notes": [
+[
+54.0,
+0.25
+],
+[
+61.0,
+0.5999999999999996
+],
+[
+61.0,
+1.5899999999999999
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Enchanted/Control_Group/0002.json",
+"text": "all i can say is it was",
+"notes": [
+[
+68.0,
+0.4309999999999996
+],
+[
+67.0,
+0.27000000000000046
+],
+[
+68.0,
+0.3199999999999994
+],
+[
+66.0,
+0.6750000000000007
+],
+[
+63.0,
+0.28500000000000014
+],
+[
+63.0,
+0.5939999999999994
+],
+[
+60.0,
+0.8970000000000002
+]
+]
+},
+{
+"song": "Exile",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Exile/Control_Group/0001.json",
+"text": "and it took you five whole minutes",
+"notes": [
+[
+59.0,
+0.2729999999999997
+],
+[
+60.0,
+0.16999999999999993
+],
+[
+60.0,
+0.6000000000000005
+],
+[
+60.0,
+0.11999999999999922
+],
+[
+63.0,
+0.8200000000000003
+],
+[
+60.0,
+0.45999999999999996
+],
+[
+58.0,
+0.35599999999999987
+],
+[
+60.0,
+0.5969999999999995
+]
+]
+},
+{
+"song": "Firework",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Firework/Control_Group/0003.json",
+"text": "cause there's a spark in you",
+"notes": [
+[
+48.0,
+0.1600000000000006
+],
+[
+48.0,
+0.46699999999999964
+],
+[
+48.0,
+0.06299999999999972
+],
+[
+51.0,
+0.41999999999999993
+],
+[
+48.0,
+0.25
+],
+[
+48.0,
+1.0600000000000005
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/I Knew You Were Trouble/Control_Group/0002.json",
+"text": "and i guess i liked that",
+"notes": [
+[
+59.0,
+0.1359999999999999
+],
+[
+61.0,
+0.06499999999999995
+],
+[
+69.0,
+0.3290000000000002
+],
+[
+67.0,
+0.1299999999999999
+],
+[
+65.0,
+0.5310000000000001
+],
+[
+60.0,
+0.5
+]
+]
+},
+{
+"song": "I Know Places",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/I Know Places/Control_Group/0003.json",
+"text": "i know places",
+"notes": [
+[
+52.0,
+0.23199999999999932
+],
+[
+51.0,
+0.2699999999999996
+],
+[
+51.0,
+0.6300000000000008
+],
+[
+49.0,
+1.129999999999999
+]
+]
+},
+{
+"song": "Lavender Haze",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Lavender Haze/Control_Group/0006.json",
+"text": "get it off your chest",
+"notes": [
+[
+58.0,
+0.3520000000000003
+],
+[
+59.0,
+0.35799999999999965
+],
+[
+59.0,
+0.14000000000000057
+],
+[
+58.0,
+0.43299999999999983
+],
+[
+60.0,
+0.8179999999999996
+]
+]
+},
+{
+"song": "Long Live",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Long Live/Control_Group/0004.json",
+"text": "you held your head like a hero",
+"notes": [
+[
+63.0,
+0.253
+],
+[
+62.0,
+0.388
+],
+[
+63.0,
+0.20999999999999996
+],
+[
+62.0,
+0.3400000000000001
+],
+[
+64.0,
+0.3999999999999999
+],
+[
+62.0,
+0.15000000000000013
+],
+[
+68.0,
+0.43299999999999983
+],
+[
+67.0,
+1.2160000000000002
+]
+]
+},
+{
+"song": "Look What You Make Me Do",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Look What You Make Me Do/Control_Group/0001.json",
+"text": "no i don't like you",
+"notes": [
+[
+58.0,
+0.1200000000000001
+],
+[
+58.0,
+0.11000000000000032
+],
+[
+62.0,
+0.5199999999999996
+],
+[
+62.0,
+0.46200000000000063
+],
+[
+58.0,
+0.46999999999999975
+]
+]
+},
+{
+"song": "Love Story",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love Story/Control_Group/0002.json",
+"text": "little did i know",
+"notes": [
+[
+60.0,
+0.45999999999999996
+],
+[
+59.0,
+0.22200000000000042
+],
+[
+55.0,
+0.25399999999999956
+],
+[
+55.0,
+0.6050000000000004
+],
+[
+58.0,
+1.181
+]
+]
+},
+{
+"song": "Love on the Brain",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love on the Brain/Control_Group/0001.json",
+"text": "baby you got me like oh",
+"notes": [
+[
+61.0,
+0.2250000000000001
+],
+[
+63.0,
+0.2549999999999999
+],
+[
+59.0,
+0.56
+],
+[
+62.0,
+0.3999999999999999
+],
+[
+62.0,
+0.27
+],
+[
+60.0,
+0.4700000000000002
+],
+[
+63.0,
+0.96
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Rolling in the Deep/Control_Group/0005.json",
+"text": "you had my heart inside of your hand",
+"notes": [
+[
+64.0,
+0.25
+],
+[
+67.0,
+0.39
+],
+[
+64.0,
+0.18999999999999995
+],
+[
+67.0,
+0.43000000000000005
+],
+[
+68.0,
+0.5980000000000001
+],
+[
+70.0,
+1.4139999999999997
+],
+[
+69.0,
+0.16700000000000026
+],
+[
+69.0,
+0.3039999999999998
+],
+[
+68.0,
+1.017
+]
+]
+},
+{
+"song": "Shallow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Shallow/Control_Group/0000.json",
+"text": "tell me something girl",
+"notes": [
+[
+61.0,
+0.42
+],
+[
+63.0,
+0.22000000000000003
+],
+[
+61.0,
+0.7599999999999999
+],
+[
+57.0,
+0.3600000000000001
+],
+[
+57.0,
+1.361
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0001.json",
+"text": "don't forget me i beg",
+"notes": [
+[
+68.0,
+0.45999999999999996
+],
+[
+65.0,
+0.7149999999999999
+],
+[
+68.0,
+0.23399999999999999
+],
+[
+68.0,
+0.8240000000000007
+],
+[
+69.0,
+0.5109999999999992
+],
+[
+68.0,
+0.9690000000000003
+]
+]
+},
+{
+"song": "Someone You Loved",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Someone You Loved/Control_Group/0003.json",
+"text": "now the day bleeds",
+"notes": [
+[
+54.0,
+0.3
+],
+[
+55.0,
+0.16999999999999998
+],
+[
+58.0,
+0.5900000000000001
+],
+[
+59.0,
+1.0299999999999998
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0001.json",
+"text": "kinda know that i won't get far",
+"notes": [
+[
+61.0,
+0.3100000000000005
+],
+[
+63.0,
+0.11999999999999922
+],
+[
+63.0,
+0.5900000000000007
+],
+[
+61.0,
+0.34999999999999964
+],
+[
+59.0,
+0.08000000000000007
+],
+[
+60.0,
+0.4399999999999995
+],
+[
+59.0,
+0.41000000000000014
+],
+[
+60.0,
+1.1219999999999999
+]
+]
+},
+{
+"song": "Stay",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Stay/Control_Group/0010.json",
+"text": "i want you to stay",
+"notes": [
+[
+60.0,
+0.251
+],
+[
+63.0,
+0.43000000000000005
+],
+[
+62.0,
+0.21999999999999997
+],
+[
+60.0,
+0.19999999999999996
+],
+[
+57.0,
+6.046
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0002.json",
+"text": "heard from you",
+"notes": [
+[
+58.0,
+0.31400000000000006
+],
+[
+60.0,
+0.2400000000000002
+],
+[
+60.0,
+1.064
+]
+]
+},
+{
+"song": "Summertime Sadness",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Summertime Sadness/Control_Group/0001.json",
+"text": "high heels off",
+"notes": [
+[
+54.0,
+0.2999999999999998
+],
+[
+55.0,
+0.5579999999999998
+],
+[
+54.0,
+0.7999999999999998
+]
+]
+},
+{
+"song": "Take a Bow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Take a Bow/Control_Group/0002.json",
+"text": "you look so dumb right now",
+"notes": [
+[
+61.0,
+0.25
+],
+[
+59.0,
+0.41000000000000003
+],
+[
+54.0,
+0.46999999999999986
+],
+[
+54.0,
+0.41000000000000014
+],
+[
+50.0,
+0.33999999999999986
+],
+[
+50.0,
+2.1239999999999997
+]
+]
+},
+{
+"song": "Talking to the Moon",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Talking to the Moon/Control_Group/0003.json",
+"text": "at night when the stars light on my room",
+"notes": [
+[
+55.0,
+0.192
+],
+[
+60.0,
+0.48000000000000004
+],
+[
+63.0,
+0.5299999999999999
+],
+[
+58.0,
+0.29000000000000004
+],
+[
+56.0,
+1.0699999999999998
+],
+[
+57.0,
+0.9120000000000004
+],
+[
+59.0,
+0.8199999999999994
+],
+[
+59.0,
+0.6500000000000004
+],
+[
+58.0,
+1.4500000000000002
+]
+]
+},
+{
+"song": "Umbrella",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Umbrella/Control_Group/0002.json",
+"text": "and that's when you need me there",
+"notes": [
+[
+54.0,
+0.17000000000000037
+],
+[
+54.0,
+0.19999999999999973
+],
+[
+54.0,
+0.4500000000000002
+],
+[
+54.0,
+0.31300000000000017
+],
+[
+55.0,
+0.41000000000000014
+],
+[
+54.0,
+0.16999999999999993
+],
+[
+54.0,
+1.3599999999999994
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0002.json",
+"text": "what i was made for",
+"notes": [
+[
+62.0,
+0.538
+],
+[
+64.0,
+0.383
+],
+[
+65.0,
+0.4099999999999999
+],
+[
+65.0,
+0.847
+],
+[
+64.0,
+4.142
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/You Belong With Me/Control_Group/0005.json",
+"text": "when you wake up and find that what you're",
+"notes": [
+[
+61.0,
+0.2510000000000001
+],
+[
+61.0,
+0.18999999999999995
+],
+[
+64.0,
+0.33999999999999986
+],
+[
+66.0,
+0.20000000000000018
+],
+[
+64.0,
+0.16999999999999993
+],
+[
+66.0,
+0.5899999999999999
+],
+[
+64.0,
+0.10000000000000009
+],
+[
+67.0,
+0.33099999999999996
+],
+[
+62.0,
+0.26900000000000013
+]
+]
+},
+{
+"song": "Young and Beautiful",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Young and Beautiful/Control_Group/0001.json",
+"text": "and bel air now",
+"notes": [
+[
+56.0,
+0.5800000000000001
+],
+[
+60.0,
+0.5349999999999993
+],
+[
+58.0,
+0.9060000000000006
+],
+[
+56.0,
+1.1499999999999995
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0001.json",
+"text": "they've all been said before you know",
+"notes": [
+[
+51.0,
+0.241
+],
+[
+51.0,
+0.4
+],
+[
+53.0,
+0.352
+],
+[
+53.0,
+0.58
+],
+[
+56.0,
+0.5550000000000002
+],
+[
+58.0,
+0.36499999999999977
+],
+[
+56.0,
+0.20000000000000018
+],
+[
+53.0,
+0.6299999999999999
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Always Remember Us This Way/Control_Group/0009.json",
+"text": "so when i'm all choked up",
+"notes": [
+[
+60.0,
+0.39
+],
+[
+59.0,
+0.31999999999999995
+],
+[
+63.0,
+0.27
+],
+[
+64.0,
+0.3999999999999999
+],
+[
+64.0,
+0.6499999999999999
+],
+[
+64.0,
+0.3290000000000002
+]
+]
+},
+{
+"song": "August",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/August/Control_Group/0006.json",
+"text": "so much for summer love",
+"notes": [
+[
+62.0,
+0.29000000000000004
+],
+[
+62.0,
+0.3599999999999999
+],
+[
+62.0,
+0.29000000000000004
+],
+[
+63.0,
+0.27
+],
+[
+60.0,
+0.20000000000000018
+],
+[
+60.0,
+0.38000000000000034
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0002.json",
+"text": "we small talk",
+"notes": [
+[
+56.0,
+0.06999999999999984
+],
+[
+60.0,
+0.5500000000000003
+],
+[
+59.0,
+0.6199999999999997
+]
+]
+},
+{
+"song": "Blank Space",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Blank Space/Control_Group/0003.json",
+"text": "let's be friends",
+"notes": [
+[
+55.0,
+0.27000000000000046
+],
+[
+62.0,
+0.41999999999999993
+],
+[
+63.0,
+0.47999999999999954
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0002.json",
+"text": "i put you on top",
+"notes": [
+[
+58.0,
+0.16
+],
+[
+60.0,
+0.731
+],
+[
+58.0,
+0.24
+],
+[
+61.0,
+0.3500000000000001
+],
+[
+57.0,
+0.7699999999999998
+]
+]
+},
+{
+"song": "Dark Paradise",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Dark Paradise/Control_Group/0004.json",
+"text": "it won't leave my head",
+"notes": [
+[
+60.0,
+0.19
+],
+[
+61.0,
+0.5800000000000001
+],
+[
+60.0,
+0.8999999999999999
+],
+[
+61.0,
+0.20000000000000018
+],
+[
+58.0,
+0.71
+]
+]
+},
+{
+"song": "Diamonds",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Diamonds/Control_Group/0007.json",
+"text": "shine bright like a diamond",
+"notes": [
+[
+55.0,
+0.48
+],
+[
+60.0,
+0.401
+],
+[
+55.0,
+0.20999999999999996
+],
+[
+55.0,
+0.06000000000000005
+],
+[
+61.0,
+0.5369999999999999
+],
+[
+59.0,
+0.8430000000000002
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Enchanted/Control_Group/0004.json",
+"text": "this night is sparkling",
+"notes": [
+[
+69.0,
+0.89
+],
+[
+66.0,
+0.8550000000000001
+],
+[
+69.0,
+0.4750000000000001
+],
+[
+66.0,
+0.9099999999999997
+],
+[
+63.0,
+0.43100000000000005
+]
+]
+},
+{
+"song": "Exile",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Exile/Control_Group/0002.json",
+"text": "to pack us up and leave me with it",
+"notes": [
+[
+52.0,
+0.13
+],
+[
+56.0,
+0.44999999999999996
+],
+[
+56.0,
+0.25
+],
+[
+56.0,
+0.43000000000000005
+],
+[
+56.0,
+0.31000000000000005
+],
+[
+58.0,
+0.6500000000000001
+],
+[
+56.0,
+0.48299999999999965
+],
+[
+53.0,
+0.4200000000000004
+],
+[
+56.0,
+0.73
+]
+]
+},
+{
+"song": "Firework",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Firework/Control_Group/0004.json",
+"text": "and let it shine",
+"notes": [
+[
+53.0,
+0.2610000000000001
+],
+[
+54.0,
+1.71
+],
+[
+53.0,
+0.08999999999999986
+],
+[
+55.0,
+2.01
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/I Knew You Were Trouble/Control_Group/0002.json",
+"text": "and when i fell hard",
+"notes": [
+[
+60.0,
+0.2400000000000002
+],
+[
+69.0,
+0.242
+],
+[
+67.0,
+0.15799999999999947
+],
+[
+65.0,
+0.5040000000000004
+],
+[
+60.0,
+0.5359999999999996
+]
+]
+},
+{
+"song": "Lavender Haze",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Lavender Haze/Control_Group/0007.json",
+"text": "get it off my desk",
+"notes": [
+[
+59.0,
+0.23099999999999987
+],
+[
+59.0,
+0.5869999999999997
+],
+[
+59.0,
+0.277000000000001
+],
+[
+59.0,
+0.24799999999999933
+],
+[
+59.0,
+0.9190000000000005
+]
+]
+},
+{
+"song": "Long Live",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Long Live/Control_Group/0005.json",
+"text": "but the start of an age",
+"notes": [
+[
+67.0,
+0.29000000000000004
+],
+[
+67.0,
+0.21999999999999975
+],
+[
+67.0,
+0.4300000000000006
+],
+[
+65.0,
+0.33000000000000007
+],
+[
+63.0,
+0.3179999999999996
+],
+[
+64.0,
+2.1610000000000005
+]
+]
+},
+{
+"song": "Look What You Make Me Do",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Look What You Make Me Do/Control_Group/0002.json",
+"text": "you laugh when you lie",
+"notes": [
+[
+62.0,
+0.4530000000000003
+],
+[
+62.0,
+0.5599999999999996
+],
+[
+61.0,
+0.29000000000000004
+],
+[
+61.0,
+0.33000000000000007
+],
+[
+60.0,
+0.9299999999999997
+]
+]
+},
+{
+"song": "Love Story",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love Story/Control_Group/0004.json",
+"text": "and i said",
+"notes": [
+[
+61.0,
+0.30000000000000004
+],
+[
+61.0,
+0.24
+],
+[
+58.0,
+0.6399999999999999
+]
+]
+},
+{
+"song": "Love on the Brain",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love on the Brain/Control_Group/0001.json",
+"text": "you love when i fall apart",
+"notes": [
+[
+56.0,
+0.3299999999999992
+],
+[
+54.0,
+0.5710000000000006
+],
+[
+58.0,
+0.33000000000000007
+],
+[
+59.0,
+0.17999999999999972
+],
+[
+60.0,
+0.5800000000000001
+],
+[
+54.0,
+0.5049999999999999
+],
+[
+59.0,
+1.4050000000000002
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Rolling in the Deep/Control_Group/0005.json",
+"text": "and you played it",
+"notes": [
+[
+64.0,
+0.3200000000000003
+],
+[
+64.0,
+0.14999999999999947
+],
+[
+66.0,
+0.7490000000000006
+],
+[
+66.0,
+0.25899999999999945
+]
+]
+},
+{
+"song": "Shallow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Shallow/Control_Group/0003.json",
+"text": "for change and",
+"notes": [
+[
+55.0,
+0.969
+],
+[
+57.0,
+1.79
+],
+[
+56.0,
+0.16100000000000003
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0002.json",
+"text": "sometimes it lasts in love but sometimes it",
+"notes": [
+[
+66.0,
+0.27499999999999947
+],
+[
+68.0,
+0.6750000000000007
+],
+[
+68.0,
+0.1479999999999997
+],
+[
+68.0,
+0.8250000000000002
+],
+[
+63.0,
+0.2699999999999996
+],
+[
+63.0,
+0.75
+],
+[
+63.0,
+0.15000000000000036
+],
+[
+65.0,
+0.34499999999999975
+],
+[
+63.0,
+0.5850000000000009
+],
+[
+63.0,
+0.23499999999999943
+]
+]
+},
+{
+"song": "Someone You Loved",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Someone You Loved/Control_Group/0003.json",
+"text": "and you're not here to get me through it all",
+"notes": [
+[
+55.0,
+0.2999999999999998
+],
+[
+55.0,
+0.17100000000000026
+],
+[
+59.0,
+0.4790000000000001
+],
+[
+57.0,
+0.8599999999999994
+],
+[
+54.0,
+0.1900000000000004
+],
+[
+55.0,
+0.3700000000000001
+],
+[
+54.0,
+0.14999999999999947
+],
+[
+60.0,
+0.5510000000000002
+],
+[
+62.0,
+0.1900000000000004
+],
+[
+58.0,
+0.879999999999999
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0002.json",
+"text": "you stood there front of me just",
+"notes": [
+[
+61.0,
+0.2
+],
+[
+61.0,
+0.6799999999999999
+],
+[
+59.0,
+0.35
+],
+[
+60.0,
+0.726
+],
+[
+61.0,
+0.28500000000000014
+],
+[
+59.0,
+0.6599999999999997
+],
+[
+59.0,
+0.9100000000000001
+]
+]
+},
+{
+"song": "Stay",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Stay/Control_Group/0000.json",
+"text": "all along it was a fever",
+"notes": [
+[
+64.0,
+0.474
+],
+[
+67.0,
+0.44300000000000006
+],
+[
+66.0,
+0.43999999999999995
+],
+[
+64.0,
+0.2630000000000001
+],
+[
+62.0,
+0.41999999999999993
+],
+[
+60.0,
+0.18999999999999995
+],
+[
+61.0,
+0.7250000000000001
+],
+[
+57.0,
+1.5830000000000002
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0003.json",
+"text": "look in your eye",
+"notes": [
+[
+59.0,
+0.3899999999999997
+],
+[
+61.0,
+0.25
+],
+[
+59.0,
+0.44399999999999995
+],
+[
+63.0,
+0.44599999999999973
+]
+]
+},
+{
+"song": "Summertime Sadness",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Summertime Sadness/Control_Group/0001.json",
+"text": "i'm feeling alive",
+"notes": [
+[
+53.0,
+0.1200000000000001
+],
+[
+62.0,
+0.3730000000000002
+],
+[
+64.0,
+0.3309999999999995
+],
+[
+64.0,
+0.5540000000000003
+],
+[
+63.0,
+0.9980000000000002
+]
+]
+},
+{
+"song": "Take a Bow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Take a Bow/Control_Group/0004.json",
+"text": "please just cut it out",
+"notes": [
+[
+59.0,
+0.62
+],
+[
+58.0,
+0.5199999999999999
+],
+[
+59.0,
+0.8400000000000001
+],
+[
+53.0,
+0.31700000000000017
+],
+[
+52.0,
+1.5879999999999996
+]
+]
+},
+{
+"song": "Talking to the Moon",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Talking to the Moon/Control_Group/0003.json",
+"text": "i sit by myself",
+"notes": [
+[
+55.0,
+0.2919999999999998
+],
+[
+60.0,
+0.5700000000000003
+],
+[
+60.0,
+0.41000000000000014
+],
+[
+55.0,
+0.8620000000000001
+],
+[
+57.0,
+1.936
+]
+]
+},
+{
+"song": "Umbrella",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Umbrella/Control_Group/0002.json",
+"text": "with you i'll always share",
+"notes": [
+[
+54.0,
+0.4500000000000002
+],
+[
+53.0,
+0.33999999999999986
+],
+[
+53.0,
+0.4819999999999993
+],
+[
+54.0,
+0.3520000000000003
+],
+[
+56.0,
+0.29800000000000004
+],
+[
+52.0,
+1.3320000000000007
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0003.json",
+"text": "what was i made for",
+"notes": [
+[
+63.0,
+0.42
+],
+[
+64.0,
+0.49300000000000005
+],
+[
+65.0,
+0.28
+],
+[
+65.0,
+0.9859999999999998
+],
+[
+64.0,
+4.785
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/You Belong With Me/Control_Group/0005.json",
+"text": "has been here the whole time if you can see that i'm",
+"notes": [
+[
+67.0,
+0.23000000000000043
+],
+[
+66.0,
+0.22999999999999954
+],
+[
+70.0,
+0.5200000000000005
+],
+[
+66.0,
+0.21999999999999975
+],
+[
+66.0,
+0.41999999999999993
+],
+[
+68.0,
+0.3799999999999999
+],
+[
+66.0,
+0.21999999999999975
+],
+[
+66.0,
+0.16999999999999993
+],
+[
+68.0,
+0.22000000000000064
+],
+[
+70.0,
+0.5339999999999998
+],
+[
+69.0,
+0.32699999999999996
+],
+[
+70.0,
+0.3650000000000002
+]
+]
+},
+{
+"song": "Young and Beautiful",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Young and Beautiful/Control_Group/0002.json",
+"text": "hot summer nights",
+"notes": [
+[
+48.0,
+0.51
+],
+[
+52.0,
+0.47
+],
+[
+55.0,
+0.34099999999999997
+],
+[
+54.0,
+0.9099999999999999
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0001.json",
+"text": "so why don't we",
+"notes": [
+[
+50.0,
+0.23999999999999977
+],
+[
+57.0,
+0.5419999999999998
+],
+[
+53.0,
+0.29000000000000004
+],
+[
+54.0,
+1.3100000000000005
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Always Remember Us This Way/Control_Group/0010.json",
+"text": "when the sun goes down and the band won't play",
+"notes": [
+[
+59.0,
+0.32
+],
+[
+64.0,
+0.22000000000000003
+],
+[
+64.0,
+1.18
+],
+[
+64.0,
+0.5399999999999998
+],
+[
+59.0,
+1.5300000000000002
+],
+[
+55.0,
+0.2999999999999998
+],
+[
+56.0,
+0.16000000000000014
+],
+[
+55.0,
+1.0910000000000002
+],
+[
+55.0,
+0.6099999999999994
+],
+[
+61.0,
+2.0710000000000006
+]
+]
+},
+{
+"song": "August",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/August/Control_Group/0006.json",
+"text": "and saying us",
+"notes": [
+[
+58.0,
+0.15200000000000014
+],
+[
+62.0,
+0.2699999999999996
+],
+[
+60.0,
+0.22000000000000064
+],
+[
+60.0,
+0.33999999999999986
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0002.json",
+"text": "work and the weather",
+"notes": [
+[
+57.0,
+0.4720000000000004
+],
+[
+58.0,
+0.1999999999999993
+],
+[
+55.0,
+0.14000000000000057
+],
+[
+58.0,
+0.47999999999999954
+],
+[
+59.0,
+0.5700000000000003
+]
+]
+},
+{
+"song": "Blank Space",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Blank Space/Control_Group/0003.json",
+"text": "how this one ends",
+"notes": [
+[
+54.0,
+0.17999999999999972
+],
+[
+54.0,
+0.4400000000000013
+],
+[
+62.0,
+0.5
+],
+[
+63.0,
+0.4939999999999998
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0002.json",
+"text": "i claimed you so proud",
+"notes": [
+[
+54.0,
+0.09999999999999964
+],
+[
+59.0,
+0.8499999999999996
+],
+[
+56.0,
+0.1900000000000004
+],
+[
+54.0,
+0.4299999999999997
+],
+[
+53.0,
+0.6000000000000005
+]
+]
+},
+{
+"song": "Dark Paradise",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Dark Paradise/Control_Group/0004.json",
+"text": "but i wish i was dead",
+"notes": [
+[
+59.0,
+0.2709999999999999
+],
+[
+61.0,
+0.41000000000000014
+],
+[
+61.0,
+0.629999999999999
+],
+[
+59.0,
+0.39000000000000057
+],
+[
+61.0,
+0.23000000000000043
+],
+[
+62.0,
+1.1799999999999997
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Enchanted/Control_Group/0004.json",
+"text": "don't you let it go",
+"notes": [
+[
+66.0,
+0.4490000000000003
+],
+[
+70.0,
+0.26099999999999923
+],
+[
+69.0,
+0.4800000000000004
+],
+[
+66.0,
+0.40000000000000036
+],
+[
+63.0,
+0.45999999999999996
+]
+]
+},
+{
+"song": "Exile",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Exile/Control_Group/0002.json",
+"text": "holding all this love out here in the hall",
+"notes": [
+[
+59.0,
+0.35999999999999943
+],
+[
+60.0,
+0.2599999999999998
+],
+[
+60.0,
+0.4500000000000002
+],
+[
+60.0,
+0.29000000000000004
+],
+[
+63.0,
+0.6429999999999998
+],
+[
+60.0,
+0.6000000000000005
+],
+[
+58.0,
+0.3099999999999996
+],
+[
+55.0,
+0.20000000000000018
+],
+[
+56.0,
+0.15000000000000036
+],
+[
+56.0,
+1.0970000000000004
+]
+]
+},
+{
+"song": "Firework",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Firework/Control_Group/0005.json",
+"text": "just own the night",
+"notes": [
+[
+53.0,
+0.37
+],
+[
+54.0,
+1.746
+],
+[
+49.0,
+0.2809999999999997
+],
+[
+54.0,
+1.3840000000000003
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/I Knew You Were Trouble/Control_Group/0002.json",
+"text": "you took a step back",
+"notes": [
+[
+59.0,
+0.09999999999999964
+],
+[
+69.0,
+0.39200000000000035
+],
+[
+67.0,
+0.08000000000000007
+],
+[
+65.0,
+0.5999999999999996
+],
+[
+60.0,
+0.4299999999999997
+]
+]
+},
+{
+"song": "Long Live",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Long Live/Control_Group/0008.json",
+"text": "i had the time of my life fighting dragons with you",
+"notes": [
+[
+60.0,
+0.262
+],
+[
+60.0,
+0.3450000000000002
+],
+[
+59.0,
+0.16500000000000004
+],
+[
+60.0,
+0.46999999999999975
+],
+[
+66.0,
+0.2699999999999996
+],
+[
+67.0,
+0.3600000000000003
+],
+[
+67.0,
+0.8700000000000001
+],
+[
+59.0,
+0.33000000000000007
+],
+[
+60.0,
+0.19099999999999984
+],
+[
+59.0,
+0.4299999999999997
+],
+[
+65.0,
+0.27000000000000046
+],
+[
+65.0,
+0.33000000000000007
+],
+[
+67.0,
+0.9790000000000001
+]
+]
+},
+{
+"song": "Look What You Make Me Do",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Look What You Make Me Do/Control_Group/0003.json",
+"text": "said the gun was mine",
+"notes": [
+[
+61.0,
+0.5630000000000001
+],
+[
+62.0,
+0.54
+],
+[
+62.0,
+0.4399999999999997
+],
+[
+60.0,
+0.3200000000000003
+],
+[
+58.0,
+0.6599999999999997
+]
+]
+},
+{
+"song": "Love Story",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love Story/Control_Group/0005.json",
+"text": "all there's left to do is run you'll be the prince",
+"notes": [
+[
+58.0,
+0.24
+],
+[
+59.0,
+0.21000000000000002
+],
+[
+60.0,
+0.27999999999999997
+],
+[
+58.0,
+0.10999999999999999
+],
+[
+60.0,
+0.43400000000000005
+],
+[
+58.0,
+0.16700000000000004
+],
+[
+59.0,
+0.5799999999999998
+],
+[
+58.0,
+0.43000000000000016
+],
+[
+60.0,
+0.2999999999999998
+],
+[
+57.0,
+0.14000000000000012
+],
+[
+61.0,
+0.43000000000000016
+]
+]
+},
+{
+"song": "Love on the Brain",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love on the Brain/Control_Group/0007.json",
+"text": "must be love on the brain yeah",
+"notes": [
+[
+60.0,
+0.71
+],
+[
+60.0,
+0.3500000000000001
+],
+[
+60.0,
+0.671
+],
+[
+60.0,
+0.2889999999999999
+],
+[
+58.0,
+0.121
+],
+[
+58.0,
+0.2599999999999998
+],
+[
+58.0,
+1.54
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Rolling in the Deep/Control_Group/0006.json",
+"text": "to the beat",
+"notes": [
+[
+64.0,
+0.364
+],
+[
+64.0,
+0.21599999999999997
+],
+[
+65.0,
+0.8630000000000001
+]
+]
+},
+{
+"song": "Shallow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Shallow/Control_Group/0004.json",
+"text": "tell me something boy",
+"notes": [
+[
+61.0,
+0.4
+],
+[
+62.0,
+0.271
+],
+[
+62.0,
+0.32299999999999995
+],
+[
+60.0,
+0.6970000000000001
+],
+[
+57.0,
+1.9999999999999998
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0003.json",
+"text": "i heard that you've",
+"notes": [
+[
+59.0,
+0.74
+],
+[
+57.0,
+1.3599999999999999
+],
+[
+56.0,
+0.3900000000000001
+],
+[
+53.0,
+0.7490000000000001
+]
+]
+},
+{
+"song": "Someone You Loved",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Someone You Loved/Control_Group/0004.json",
+"text": "i let my guard down",
+"notes": [
+[
+55.0,
+0.12
+],
+[
+55.0,
+0.33
+],
+[
+55.0,
+0.23000000000000004
+],
+[
+59.0,
+0.66
+],
+[
+58.0,
+0.7
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0002.json",
+"text": "close enough to touch",
+"notes": [
+[
+62.0,
+0.41999999999999993
+],
+[
+59.0,
+0.43900000000000006
+],
+[
+61.0,
+0.3019999999999996
+],
+[
+64.0,
+0.1200000000000001
+],
+[
+56.0,
+1.1500000000000004
+]
+]
+},
+{
+"song": "Stay",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Stay/Control_Group/0002.json",
+"text": "he said if you dare come a little closer",
+"notes": [
+[
+63.0,
+0.19
+],
+[
+63.0,
+0.8500000000000001
+],
+[
+66.0,
+0.34999999999999987
+],
+[
+66.0,
+0.6070000000000002
+],
+[
+66.0,
+0.9439999999999997
+],
+[
+63.0,
+0.3820000000000001
+],
+[
+61.0,
+0.19799999999999995
+],
+[
+61.0,
+0.3799999999999999
+],
+[
+60.0,
+0.28000000000000025
+],
+[
+61.0,
+0.7130000000000001
+],
+[
+56.0,
+1.8499999999999996
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0003.json",
+"text": "and i got that red lip",
+"notes": [
+[
+59.0,
+0.3440000000000003
+],
+[
+59.0,
+0.12599999999999945
+],
+[
+57.0,
+0.21000000000000085
+],
+[
+54.0,
+0.2709999999999999
+],
+[
+59.0,
+0.6369999999999996
+],
+[
+59.0,
+0.6230000000000002
+]
+]
+},
+{
+"song": "Summertime Sadness",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Summertime Sadness/Control_Group/0002.json",
+"text": "i feel it in the air telephone wires",
+"notes": [
+[
+62.0,
+0.1100000000000001
+],
+[
+63.0,
+0.4600000000000002
+],
+[
+60.0,
+0.19999999999999973
+],
+[
+62.0,
+0.28000000000000025
+],
+[
+59.0,
+0.23299999999999965
+],
+[
+63.0,
+0.28700000000000037
+],
+[
+60.0,
+0.2879999999999998
+],
+[
+63.0,
+0.21300000000000008
+],
+[
+59.0,
+0.28900000000000015
+],
+[
+63.0,
+0.2919999999999998
+],
+[
+59.0,
+0.2779999999999996
+]
+]
+},
+{
+"song": "Take a Bow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Take a Bow/Control_Group/0004.json",
+"text": "don't tell me you're sorry cause you're not",
+"notes": [
+[
+61.0,
+0.5309999999999997
+],
+[
+63.0,
+0.33999999999999986
+],
+[
+63.0,
+0.23000000000000043
+],
+[
+59.0,
+0.3799999999999999
+],
+[
+63.0,
+0.4059999999999997
+],
+[
+64.0,
+0.484
+],
+[
+61.0,
+0.49100000000000055
+],
+[
+59.0,
+0.25
+],
+[
+59.0,
+2.0459999999999994
+]
+]
+},
+{
+"song": "Talking to the Moon",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Talking to the Moon/Control_Group/0004.json",
+"text": "talking to the moon",
+"notes": [
+[
+53.0,
+0.54
+],
+[
+55.0,
+0.44000000000000006
+],
+[
+55.0,
+0.5399999999999998
+],
+[
+54.0,
+0.45999999999999996
+],
+[
+61.0,
+5.111000000000001
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0005.json",
+"text": "turns out i'm not real just something you paid for",
+"notes": [
+[
+70.0,
+0.504
+],
+[
+71.0,
+0.40800000000000003
+],
+[
+63.0,
+0.4009999999999999
+],
+[
+67.0,
+0.7700000000000002
+],
+[
+65.0,
+1.6799999999999997
+],
+[
+63.0,
+0.4299999999999997
+],
+[
+62.0,
+0.4900000000000002
+],
+[
+63.0,
+0.3700000000000001
+],
+[
+65.0,
+0.3100000000000005
+],
+[
+65.0,
+0.8999999999999995
+],
+[
+63.0,
+3.2159999999999993
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/You Belong With Me/Control_Group/0006.json",
+"text": "been here all along so why can't you",
+"notes": [
+[
+70.0,
+0.42900000000000027
+],
+[
+68.0,
+0.2709999999999999
+],
+[
+70.0,
+0.6930000000000001
+],
+[
+68.0,
+0.2989999999999995
+],
+[
+70.0,
+0.38200000000000056
+],
+[
+69.0,
+0.27200000000000024
+],
+[
+70.0,
+0.47499999999999964
+],
+[
+69.0,
+0.5800000000000001
+],
+[
+67.0,
+0.20999999999999996
+]
+]
+},
+{
+"song": "Young and Beautiful",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Young and Beautiful/Control_Group/0002.json",
+"text": "when you and i were forever wild",
+"notes": [
+[
+55.0,
+0.2610000000000001
+],
+[
+55.0,
+0.33000000000000007
+],
+[
+55.0,
+0.5499999999999998
+],
+[
+61.0,
+0.7000000000000002
+],
+[
+61.0,
+0.2400000000000002
+],
+[
+61.0,
+0.3700000000000001
+],
+[
+63.0,
+0.21300000000000008
+],
+[
+64.0,
+0.5409999999999995
+],
+[
+63.0,
+1.1669999999999998
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0002.json",
+"text": "just play pretend",
+"notes": [
+[
+62.0,
+0.25
+],
+[
+60.0,
+0.701
+],
+[
+56.0,
+0.7640000000000001
+],
+[
+57.0,
+0.716
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Always Remember Us This Way/Control_Group/0012.json",
+"text": "when you look at me",
+"notes": [
+[
+59.0,
+0.29000000000000004
+],
+[
+64.0,
+0.2999999999999998
+],
+[
+64.0,
+1.0999999999999996
+],
+[
+64.0,
+0.47000000000000064
+],
+[
+59.0,
+0.79
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0002.json",
+"text": "your guard is up and i know why",
+"notes": [
+[
+61.0,
+0.13999999999999968
+],
+[
+59.0,
+0.8100000000000005
+],
+[
+61.0,
+0.2999999999999998
+],
+[
+59.0,
+0.6319999999999997
+],
+[
+61.0,
+0.25
+],
+[
+59.0,
+0.5499999999999998
+],
+[
+61.0,
+0.33800000000000097
+],
+[
+61.0,
+2.924999999999999
+]
+]
+},
+{
+"song": "Blank Space",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Blank Space/Control_Group/0005.json",
+"text": "if the high was worth the pain",
+"notes": [
+[
+53.0,
+0.14
+],
+[
+56.0,
+0.12
+],
+[
+56.0,
+0.4
+],
+[
+56.0,
+0.30399999999999994
+],
+[
+58.0,
+0.51
+],
+[
+55.0,
+0.18999999999999995
+],
+[
+55.0,
+0.8400000000000001
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0003.json",
+"text": "and when times were rough",
+"notes": [
+[
+58.0,
+0.30000000000000027
+],
+[
+59.0,
+0.6100000000000003
+],
+[
+58.0,
+0.35999999999999943
+],
+[
+61.0,
+0.4300000000000006
+],
+[
+58.0,
+0.6499999999999995
+]
+]
+},
+{
+"song": "Dark Paradise",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Dark Paradise/Control_Group/0005.json",
+"text": "it's like a dark paradise",
+"notes": [
+[
+58.0,
+0.13200000000000056
+],
+[
+58.0,
+0.41999999999999993
+],
+[
+60.0,
+0.08999999999999986
+],
+[
+61.0,
+0.5700000000000003
+],
+[
+60.0,
+0.5729999999999995
+],
+[
+58.0,
+0.15700000000000003
+],
+[
+61.0,
+1.1150000000000002
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Enchanted/Control_Group/0005.json",
+"text": "blushing all the way home",
+"notes": [
+[
+66.0,
+0.7230000000000003
+],
+[
+65.0,
+0.14800000000000013
+],
+[
+66.0,
+0.35999999999999943
+],
+[
+67.0,
+0.4190000000000005
+],
+[
+65.0,
+0.3309999999999995
+],
+[
+63.0,
+0.6800000000000006
+]
+]
+},
+{
+"song": "Exile",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Exile/Control_Group/0004.json",
+"text": "you're not my homeland anymore",
+"notes": [
+[
+61.0,
+0.54
+],
+[
+59.0,
+0.27
+],
+[
+59.0,
+0.5
+],
+[
+58.0,
+0.641
+],
+[
+61.0,
+0.46499999999999986
+],
+[
+58.0,
+0.794
+],
+[
+59.0,
+0.21899999999999986
+],
+[
+56.0,
+0.6320000000000001
+]
+]
+},
+{
+"song": "Firework",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Firework/Control_Group/0008.json",
+"text": "come on let your colours",
+"notes": [
+[
+60.0,
+0.38
+],
+[
+58.0,
+0.21999999999999997
+],
+[
+58.0,
+0.28
+],
+[
+56.0,
+0.14
+],
+[
+55.0,
+1.6680000000000001
+],
+[
+53.0,
+0.44399999999999995
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/I Knew You Were Trouble/Control_Group/0004.json",
+"text": "and he's long gone when he's next to me",
+"notes": [
+[
+60.0,
+0.263
+],
+[
+60.0,
+0.267
+],
+[
+67.0,
+1.9109999999999998
+],
+[
+60.0,
+1.04
+],
+[
+59.0,
+0.30000000000000027
+],
+[
+59.0,
+0.2200000000000002
+],
+[
+67.0,
+1.4099999999999993
+],
+[
+67.0,
+0.49100000000000055
+],
+[
+62.0,
+0.8300000000000001
+]
+]
+},
+{
+"song": "Long Live",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Long Live/Control_Group/0010.json",
+"text": "hold on to spinning around confetti",
+"notes": [
+[
+63.0,
+0.993
+],
+[
+65.0,
+1.089
+],
+[
+65.0,
+0.20999999999999996
+],
+[
+68.0,
+0.4620000000000002
+],
+[
+69.0,
+0.34799999999999986
+],
+[
+68.0,
+0.2280000000000002
+],
+[
+67.0,
+0.8029999999999999
+],
+[
+65.0,
+0.5819999999999999
+],
+[
+63.0,
+0.9379999999999997
+],
+[
+65.0,
+0.8900000000000006
+]
+]
+},
+{
+"song": "Love Story",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love Story/Control_Group/0006.json",
+"text": "story baby just say yes",
+"notes": [
+[
+61.0,
+0.4450000000000003
+],
+[
+60.0,
+0.7260000000000009
+],
+[
+62.0,
+0.15899999999999892
+],
+[
+61.0,
+0.22100000000000009
+],
+[
+62.0,
+0.6899999999999995
+],
+[
+62.0,
+0.5500000000000007
+],
+[
+57.0,
+0.8290000000000006
+]
+]
+},
+{
+"song": "Love on the Brain",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love on the Brain/Control_Group/0010.json",
+"text": "just love me yeah",
+"notes": [
+[
+55.0,
+0.25
+],
+[
+58.0,
+0.9890000000000001
+],
+[
+55.0,
+1.5919999999999999
+],
+[
+56.0,
+0.08999999999999986
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Rolling in the Deep/Control_Group/0007.json",
+"text": "but you played it",
+"notes": [
+[
+64.0,
+0.3100000000000005
+],
+[
+65.0,
+0.11999999999999922
+],
+[
+65.0,
+0.7570000000000014
+],
+[
+65.0,
+0.4139999999999997
+]
+]
+},
+{
+"song": "Shallow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Shallow/Control_Group/0009.json",
+"text": "crash through the surface where they can't hurt us",
+"notes": [
+[
+59.0,
+0.41
+],
+[
+61.0,
+0.324
+],
+[
+61.0,
+0.18600000000000005
+],
+[
+61.0,
+0.5730000000000001
+],
+[
+60.0,
+1.247
+],
+[
+58.0,
+0.351
+],
+[
+58.0,
+0.2599999999999998
+],
+[
+59.0,
+0.48
+],
+[
+58.0,
+0.69
+],
+[
+56.0,
+0.3899999999999997
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0004.json",
+"text": "found a girl and you're",
+"notes": [
+[
+59.0,
+0.66
+],
+[
+60.0,
+0.09999999999999998
+],
+[
+57.0,
+1.18
+],
+[
+56.0,
+0.29000000000000004
+],
+[
+53.0,
+1.1190000000000002
+]
+]
+},
+{
+"song": "Someone You Loved",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Someone You Loved/Control_Group/0004.json",
+"text": "and then you pulled the rug",
+"notes": [
+[
+55.0,
+0.31000000000000005
+],
+[
+55.0,
+0.20999999999999996
+],
+[
+55.0,
+0.1499999999999999
+],
+[
+59.0,
+0.46999999999999975
+],
+[
+59.0,
+0.14000000000000012
+],
+[
+59.0,
+0.8200000000000003
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0003.json",
+"text": "to hope you couldn't see",
+"notes": [
+[
+56.0,
+0.21099999999999985
+],
+[
+59.0,
+0.5900000000000001
+],
+[
+59.0,
+0.45999999999999996
+],
+[
+59.0,
+0.7970000000000002
+],
+[
+61.0,
+0.17300000000000004
+],
+[
+60.0,
+0.52
+]
+]
+},
+{
+"song": "Stay",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Stay/Control_Group/0008.json",
+"text": "it's hard to know which one of us is",
+"notes": [
+[
+60.0,
+0.23
+],
+[
+59.0,
+0.4
+],
+[
+59.0,
+0.10999999999999999
+],
+[
+59.0,
+0.45999999999999996
+],
+[
+59.0,
+0.40000000000000013
+],
+[
+59.0,
+0.3599999999999999
+],
+[
+59.0,
+0.31000000000000005
+],
+[
+59.0,
+0.3599999999999999
+],
+[
+61.0,
+0.3810000000000002
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0004.json",
+"text": "thing that you like",
+"notes": [
+[
+59.0,
+0.3320000000000001
+],
+[
+61.0,
+0.21900000000000008
+],
+[
+59.0,
+0.2410000000000001
+],
+[
+59.0,
+0.7349999999999999
+]
+]
+},
+{
+"song": "Summertime Sadness",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Summertime Sadness/Control_Group/0005.json",
+"text": "that baby you're the best",
+"notes": [
+[
+48.0,
+0.2200000000000002
+],
+[
+51.0,
+0.3229999999999995
+],
+[
+53.0,
+0.7389999999999999
+],
+[
+53.0,
+0.5300000000000002
+],
+[
+51.0,
+0.1900000000000004
+],
+[
+51.0,
+1.2999999999999998
+]
+]
+},
+{
+"song": "Take a Bow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Take a Bow/Control_Group/0008.json",
+"text": "go on and take a bow ohh",
+"notes": [
+[
+54.0,
+0.46999999999999975
+],
+[
+57.0,
+0.3200000000000003
+],
+[
+57.0,
+0.3099999999999996
+],
+[
+57.0,
+1.0099999999999998
+],
+[
+52.0,
+0.3719999999999999
+],
+[
+51.0,
+1.849000000000001
+],
+[
+51.0,
+0.25
+]
+]
+},
+{
+"song": "Talking to the Moon",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Talking to the Moon/Control_Group/0005.json",
+"text": "try to get to you",
+"notes": [
+[
+53.0,
+0.544
+],
+[
+55.0,
+0.43599999999999994
+],
+[
+56.0,
+0.498
+],
+[
+54.0,
+0.504
+],
+[
+61.0,
+4.84
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0007.json",
+"text": "cause i i",
+"notes": [
+[
+67.0,
+0.97
+],
+[
+69.0,
+3.875
+],
+[
+67.0,
+2.0680000000000005
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/You Belong With Me/Control_Group/0007.json",
+"text": "you belong with me",
+"notes": [
+[
+67.0,
+0.22999999999999998
+],
+[
+66.0,
+0.5800000000000001
+],
+[
+63.0,
+0.19999999999999973
+],
+[
+62.0,
+0.48
+],
+[
+71.0,
+3.042
+]
+]
+},
+{
+"song": "Young and Beautiful",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Young and Beautiful/Control_Group/0003.json",
+"text": "the way you'd play with me like a child",
+"notes": [
+[
+53.0,
+0.1899999999999995
+],
+[
+54.0,
+0.3600000000000003
+],
+[
+54.0,
+0.5
+],
+[
+61.0,
+0.71
+],
+[
+61.0,
+0.30100000000000016
+],
+[
+61.0,
+0.20000000000000018
+],
+[
+63.0,
+0.6699999999999999
+],
+[
+63.0,
+0.10999999999999943
+],
+[
+63.0,
+1.7009999999999996
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0002.json",
+"text": "like we're not scared of what is coming next",
+"notes": [
+[
+52.0,
+0.23999999999999977
+],
+[
+53.0,
+0.17899999999999983
+],
+[
+56.0,
+0.15100000000000025
+],
+[
+56.0,
+0.762
+],
+[
+54.0,
+0.13900000000000023
+],
+[
+54.0,
+0.851
+],
+[
+54.0,
+0.14999999999999947
+],
+[
+54.0,
+0.33000000000000007
+],
+[
+53.0,
+0.1800000000000006
+],
+[
+51.0,
+0.4899999999999993
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Always Remember Us This Way/Control_Group/0013.json",
+"text": "and the whole world fades",
+"notes": [
+[
+55.0,
+0.28
+],
+[
+55.0,
+0.16999999999999998
+],
+[
+55.0,
+1.1600000000000001
+],
+[
+56.0,
+0.4099999999999999
+],
+[
+62.0,
+1.2919999999999998
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0003.json",
+"text": "you saw me is still burned in back of my mind",
+"notes": [
+[
+55.0,
+0.07000000000000006
+],
+[
+59.0,
+0.552
+],
+[
+59.0,
+0.48
+],
+[
+58.0,
+0.2200000000000002
+],
+[
+58.0,
+0.5399999999999996
+],
+[
+59.0,
+0.33999999999999986
+],
+[
+59.0,
+0.16999999999999993
+],
+[
+44.0,
+0.24900000000000055
+],
+[
+54.0,
+0.08499999999999996
+],
+[
+54.0,
+0.37600000000000033
+],
+[
+52.0,
+0.9419999999999993
+]
+]
+},
+{
+"song": "Blank Space",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Blank Space/Control_Group/0005.json",
+"text": "got a long list",
+"notes": [
+[
+61.0,
+0.32499999999999973
+],
+[
+63.0,
+0.07500000000000018
+],
+[
+63.0,
+0.41000000000000014
+],
+[
+61.0,
+0.262
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0003.json",
+"text": "when times were rough",
+"notes": [
+[
+59.0,
+0.681
+],
+[
+57.0,
+0.3600000000000003
+],
+[
+62.0,
+0.4399999999999995
+],
+[
+58.0,
+0.7000000000000002
+]
+]
+},
+{
+"song": "Dark Paradise",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Dark Paradise/Control_Group/0006.json",
+"text": "i'm scared that you",
+"notes": [
+[
+60.0,
+0.16999999999999993
+],
+[
+59.0,
+0.6219999999999999
+],
+[
+59.0,
+0.41000000000000014
+],
+[
+59.0,
+0.45999999999999996
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Enchanted/Control_Group/0005.json",
+"text": "i'll spend forever",
+"notes": [
+[
+70.0,
+0.6669999999999998
+],
+[
+66.0,
+0.8780000000000001
+],
+[
+69.0,
+0.3259999999999996
+],
+[
+70.0,
+0.2129999999999992
+],
+[
+66.0,
+1.5510000000000002
+]
+]
+},
+{
+"song": "Exile",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Exile/Control_Group/0004.json",
+"text": "so what am i defending now",
+"notes": [
+[
+53.0,
+0.45999999999999996
+],
+[
+56.0,
+0.5100000000000007
+],
+[
+58.0,
+0.16999999999999993
+],
+[
+58.0,
+0.14999999999999947
+],
+[
+58.0,
+0.7679999999999998
+],
+[
+59.0,
+0.21200000000000063
+],
+[
+52.0,
+0.23999999999999932
+],
+[
+52.0,
+0.46200000000000063
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/I Knew You Were Trouble/Control_Group/0005.json",
+"text": "i knew you were trouble when you walked in",
+"notes": [
+[
+63.0,
+0.34500000000000003
+],
+[
+70.0,
+0.42699999999999994
+],
+[
+63.0,
+0.4059999999999999
+],
+[
+69.0,
+0.3820000000000001
+],
+[
+60.0,
+0.2929999999999999
+],
+[
+62.0,
+0.16000000000000014
+],
+[
+63.0,
+0.2450000000000001
+],
+[
+63.0,
+0.17799999999999994
+],
+[
+63.0,
+0.5709999999999997
+],
+[
+66.0,
+1.8940000000000001
+]
+]
+},
+{
+"song": "Love on the Brain",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love on the Brain/Control_Group/0010.json",
+"text": "just love me",
+"notes": [
+[
+55.0,
+0.25
+],
+[
+58.0,
+0.6499999999999999
+],
+[
+55.0,
+0.7699999999999996
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Rolling in the Deep/Control_Group/0000.json",
+"text": "there's a fire starting in my heart",
+"notes": [
+[
+66.0,
+0.62
+],
+[
+67.0,
+0.58
+],
+[
+64.0,
+0.55
+],
+[
+59.0,
+0.5899999999999999
+],
+[
+66.0,
+0.4660000000000002
+],
+[
+67.0,
+0.4249999999999998
+],
+[
+65.0,
+0.38000000000000034
+],
+[
+63.0,
+0.5399999999999996
+],
+[
+59.0,
+0.7599999999999998
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0005.json",
+"text": "that your dreams came true",
+"notes": [
+[
+55.0,
+0.419
+],
+[
+53.0,
+0.502
+],
+[
+61.0,
+0.94
+],
+[
+56.0,
+0.9600000000000002
+],
+[
+54.0,
+0.7599999999999998
+]
+]
+},
+{
+"song": "Someone You Loved",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Someone You Loved/Control_Group/0006.json",
+"text": "for now the day bleeds",
+"notes": [
+[
+54.0,
+0.28000000000000025
+],
+[
+54.0,
+0.35999999999999943
+],
+[
+55.0,
+0.15000000000000036
+],
+[
+58.0,
+0.6500000000000004
+],
+[
+58.0,
+0.8999999999999995
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0004.json",
+"text": "meet me in the pouring rain",
+"notes": [
+[
+62.0,
+0.581
+],
+[
+61.0,
+0.33899999999999997
+],
+[
+61.0,
+0.2410000000000001
+],
+[
+59.0,
+0.13999999999999968
+],
+[
+58.0,
+0.4039999999999999
+],
+[
+59.0,
+0.8460000000000001
+],
+[
+55.0,
+0.5900000000000007
+]
+]
+},
+{
+"song": "Stay",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Stay/Control_Group/0010.json",
+"text": "makes me feel like i can't live without you",
+"notes": [
+[
+66.0,
+0.67
+],
+[
+66.0,
+0.17999999999999994
+],
+[
+66.0,
+0.7000000000000001
+],
+[
+66.0,
+0.3799999999999999
+],
+[
+66.0,
+0.13000000000000012
+],
+[
+63.0,
+0.8199999999999998
+],
+[
+61.0,
+0.33499999999999996
+],
+[
+59.0,
+0.30500000000000016
+],
+[
+61.0,
+0.6320000000000001
+],
+[
+56.0,
+1.6479999999999997
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0004.json",
+"text": "and when we go crashing down",
+"notes": [
+[
+59.0,
+0.3599999999999999
+],
+[
+59.0,
+0.20000000000000018
+],
+[
+57.0,
+0.1200000000000001
+],
+[
+54.0,
+0.3299999999999996
+],
+[
+58.0,
+0.35000000000000053
+],
+[
+59.0,
+1.0519999999999996
+],
+[
+59.0,
+0.5099999999999998
+]
+]
+},
+{
+"song": "Summertime Sadness",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Summertime Sadness/Control_Group/0007.json",
+"text": "oh oh oh oh",
+"notes": [
+[
+62.0,
+0.2919999999999998
+],
+[
+65.0,
+0.2860000000000005
+],
+[
+62.0,
+0.476
+],
+[
+60.0,
+1.4169999999999998
+]
+]
+},
+{
+"song": "Take a Bow",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Take a Bow/Control_Group/0011.json",
+"text": "hear your speech out",
+"notes": [
+[
+62.0,
+0.691
+],
+[
+60.0,
+0.691
+],
+[
+59.0,
+0.8600000000000001
+],
+[
+61.0,
+1.52
+]
+]
+},
+{
+"song": "Talking to the Moon",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Talking to the Moon/Control_Group/0006.json",
+"text": "talking to me too or am i a fool",
+"notes": [
+[
+59.0,
+0.30400000000000027
+],
+[
+60.0,
+0.4159999999999995
+],
+[
+63.0,
+0.7310000000000008
+],
+[
+63.0,
+0.3199999999999994
+],
+[
+64.0,
+0.7450000000000001
+],
+[
+60.0,
+0.3340000000000005
+],
+[
+60.0,
+0.47999999999999954
+],
+[
+59.0,
+0.1639999999999997
+],
+[
+56.0,
+0.25700000000000056
+],
+[
+59.0,
+1.8809999999999993
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0008.json",
+"text": "i don't know how to feel",
+"notes": [
+[
+70.0,
+0.29
+],
+[
+72.0,
+0.8140000000000001
+],
+[
+71.0,
+0.7529999999999999
+],
+[
+75.0,
+0.8009999999999999
+],
+[
+71.0,
+0.7749999999999999
+],
+[
+69.0,
+2.45
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/You Belong With Me/Control_Group/0012.json",
+"text": "think i know it's with me",
+"notes": [
+[
+63.0,
+0.273
+],
+[
+64.0,
+0.128
+],
+[
+66.0,
+0.31799999999999995
+],
+[
+64.0,
+0.30900000000000005
+],
+[
+66.0,
+0.24499999999999988
+],
+[
+68.0,
+2.2060000000000004
+]
+]
+},
+{
+"song": "Young and Beautiful",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Young and Beautiful/Control_Group/0006.json",
+"text": "i know you will",
+"notes": [
+[
+61.0,
+0.22
+],
+[
+60.0,
+0.49
+],
+[
+60.0,
+0.21000000000000008
+],
+[
+60.0,
+1.0710000000000002
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0003.json",
+"text": "get me wrong i know",
+"notes": [
+[
+62.0,
+0.1900000000000004
+],
+[
+64.0,
+0.75
+],
+[
+63.0,
+0.5319999999999991
+],
+[
+61.0,
+0.28000000000000025
+],
+[
+61.0,
+1.38
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Always Remember Us This Way/Control_Group/0010.json",
+"text": "so when i'm all choked up but i can't find the words",
+"notes": [
+[
+53.0,
+0.341
+],
+[
+53.0,
+0.3
+],
+[
+55.0,
+0.27
+],
+[
+58.0,
+0.3999999999999999
+],
+[
+58.0,
+0.681
+],
+[
+58.0,
+0.43900000000000006
+],
+[
+60.0,
+0.47399999999999975
+],
+[
+60.0,
+0.476
+],
+[
+61.0,
+0.5100000000000002
+],
+[
+63.0,
+1.2800000000000002
+],
+[
+61.0,
+0.5599999999999996
+],
+[
+56.0,
+1.6989999999999998
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0003.json",
+"text": "you gave me roses",
+"notes": [
+[
+55.0,
+0.10999999999999943
+],
+[
+54.0,
+0.3210000000000006
+],
+[
+54.0,
+0.1609999999999996
+],
+[
+61.0,
+0.19700000000000006
+],
+[
+62.0,
+0.8709999999999996
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0003.json",
+"text": "i made sure i held you close to me",
+"notes": [
+[
+54.0,
+0.18900000000000006
+],
+[
+59.0,
+0.5539999999999985
+],
+[
+56.0,
+0.3370000000000015
+],
+[
+55.0,
+0.4109999999999996
+],
+[
+53.0,
+1.0399999999999991
+],
+[
+50.0,
+0.3200000000000003
+],
+[
+54.0,
+0.9000000000000004
+],
+[
+61.0,
+0.4399999999999995
+],
+[
+60.0,
+1.4610000000000003
+]
+]
+},
+{
+"song": "Dark Paradise",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Dark Paradise/Control_Group/0006.json",
+"text": "won't be waiting on the other side",
+"notes": [
+[
+58.0,
+0.27000000000000046
+],
+[
+61.0,
+0.1899999999999995
+],
+[
+63.0,
+0.3210000000000006
+],
+[
+60.0,
+0.569
+],
+[
+60.0,
+0.17999999999999972
+],
+[
+60.0,
+0.16000000000000014
+],
+[
+60.0,
+0.4449999999999994
+],
+[
+62.0,
+0.2560000000000002
+],
+[
+62.0,
+1.5200000000000005
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Enchanted/Control_Group/0006.json",
+"text": "wondering if you knew",
+"notes": [
+[
+66.0,
+0.243
+],
+[
+68.0,
+0.237
+],
+[
+70.0,
+0.30100000000000005
+],
+[
+68.0,
+0.42000000000000004
+],
+[
+66.0,
+0.22999999999999998
+],
+[
+63.0,
+4.275
+]
+]
+},
+{
+"song": "Exile",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Exile/Control_Group/0005.json",
+"text": "you were my town",
+"notes": [
+[
+59.0,
+0.16
+],
+[
+64.0,
+0.23
+],
+[
+63.0,
+0.52
+],
+[
+61.0,
+0.82
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/I Knew You Were Trouble/Control_Group/0001.json",
+"text": "you found me you found me",
+"notes": [
+[
+61.0,
+0.24
+],
+[
+70.0,
+1.215
+],
+[
+65.0,
+0.8759999999999999
+],
+[
+61.0,
+0.29000000000000004
+],
+[
+69.0,
+1.04
+],
+[
+65.0,
+0.69
+]
+]
+},
+{
+"song": "Love on the Brain",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love on the Brain/Control_Group/0010.json",
+"text": "all you need to do is love me yeah",
+"notes": [
+[
+55.0,
+0.3099999999999996
+],
+[
+55.0,
+0.10000000000000053
+],
+[
+58.0,
+0.3199999999999994
+],
+[
+55.0,
+0.12200000000000077
+],
+[
+58.0,
+0.34799999999999986
+],
+[
+58.0,
+0.2999999999999998
+],
+[
+58.0,
+0.6600000000000001
+],
+[
+53.0,
+2.1710000000000003
+],
+[
+53.0,
+0.1999999999999993
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Rolling in the Deep/Control_Group/0002.json",
+"text": "see how i leave",
+"notes": [
+[
+67.0,
+0.622
+],
+[
+66.0,
+0.8150000000000001
+],
+[
+64.0,
+0.5149999999999999
+],
+[
+59.0,
+0.5
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0005.json",
+"text": "guess she gave you things",
+"notes": [
+[
+55.0,
+0.35000000000000053
+],
+[
+53.0,
+0.1999999999999993
+],
+[
+53.0,
+0.6800000000000006
+],
+[
+50.0,
+0.11899999999999977
+],
+[
+53.0,
+1.8209999999999997
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0005.json",
+"text": "take away the pain",
+"notes": [
+[
+61.0,
+0.3999999999999999
+],
+[
+60.0,
+0.22799999999999976
+],
+[
+61.0,
+0.262
+],
+[
+60.0,
+0.13000000000000034
+],
+[
+62.0,
+0.7069999999999999
+]
+]
+},
+{
+"song": "Stay",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Stay/Control_Group/0010.json",
+"text": "it takes me all the way",
+"notes": [
+[
+60.0,
+0.641
+],
+[
+59.0,
+0.4300000000000006
+],
+[
+55.0,
+0.3700000000000001
+],
+[
+59.0,
+0.6599999999999993
+],
+[
+61.0,
+0.3620000000000001
+],
+[
+61.0,
+1.4879999999999995
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0006.json",
+"text": "you've got that long hair",
+"notes": [
+[
+60.0,
+0.362
+],
+[
+59.0,
+0.39
+],
+[
+57.0,
+0.17000000000000004
+],
+[
+58.0,
+0.7999999999999999
+],
+[
+59.0,
+0.6699999999999999
+]
+]
+},
+{
+"song": "Talking to the Moon",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Talking to the Moon/Control_Group/0007.json",
+"text": "who sits alone talking to the moon",
+"notes": [
+[
+54.0,
+0.32
+],
+[
+58.0,
+0.6599999999999999
+],
+[
+56.0,
+0.5190000000000001
+],
+[
+58.0,
+1.081
+],
+[
+59.0,
+0.34299999999999997
+],
+[
+60.0,
+0.7469999999999999
+],
+[
+56.0,
+0.6100000000000003
+],
+[
+56.0,
+0.21999999999999975
+],
+[
+57.0,
+6.471
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0008.json",
+"text": "but i wanna try",
+"notes": [
+[
+67.0,
+0.41999999999999993
+],
+[
+69.0,
+0.3600000000000003
+],
+[
+67.0,
+0.41999999999999993
+],
+[
+65.0,
+0.34999999999999964
+],
+[
+64.0,
+2.5519999999999996
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/You Belong With Me/Control_Group/0006.json",
+"text": "been here all along so why can't you see",
+"notes": [
+[
+70.0,
+0.421
+],
+[
+68.0,
+0.36000000000000004
+],
+[
+71.0,
+0.58
+],
+[
+69.0,
+0.33499999999999996
+],
+[
+71.0,
+0.3350000000000002
+],
+[
+69.0,
+0.34999999999999964
+],
+[
+71.0,
+0.4800000000000004
+],
+[
+71.0,
+0.5899999999999999
+],
+[
+67.0,
+0.43100000000000005
+],
+[
+71.0,
+2.4819999999999998
+]
+]
+},
+{
+"song": "Young and Beautiful",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Young and Beautiful/Control_Group/0006.json",
+"text": "i know that you will will you still love me",
+"notes": [
+[
+61.0,
+0.2400000000000002
+],
+[
+60.0,
+0.3019999999999996
+],
+[
+60.0,
+0.34999999999999964
+],
+[
+59.0,
+0.1200000000000001
+],
+[
+60.0,
+3.3320000000000007
+],
+[
+61.0,
+0.395999999999999
+],
+[
+61.0,
+0.37400000000000055
+],
+[
+60.0,
+0.4599999999999991
+],
+[
+60.0,
+0.5400000000000009
+],
+[
+59.0,
+0.34500000000000064
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0003.json",
+"text": "there is no tomorrow",
+"notes": [
+[
+62.0,
+0.3000000000000007
+],
+[
+61.0,
+0.4599999999999991
+],
+[
+64.0,
+0.391
+],
+[
+63.0,
+0.3100000000000005
+],
+[
+61.0,
+1.0220000000000002
+],
+[
+64.0,
+2.9429999999999996
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Always Remember Us This Way/Control_Group/0013.json",
+"text": "this way way",
+"notes": [
+[
+61.0,
+0.3799999999999999
+],
+[
+61.0,
+1.484
+],
+[
+63.0,
+1.657
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0003.json",
+"text": "and i left them there to die",
+"notes": [
+[
+61.0,
+0.2599999999999998
+],
+[
+59.0,
+0.08999999999999986
+],
+[
+57.0,
+0.581999999999999
+],
+[
+58.0,
+0.3800000000000008
+],
+[
+58.0,
+0.41000000000000014
+],
+[
+56.0,
+0.17999999999999972
+],
+[
+58.0,
+2.1739999999999995
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0004.json",
+"text": "so call out my name",
+"notes": [
+[
+58.0,
+0.31999999999999995
+],
+[
+58.0,
+0.56
+],
+[
+61.0,
+0.42900000000000005
+],
+[
+63.0,
+0.484
+],
+[
+61.0,
+2.0849999999999995
+]
+]
+},
+{
+"song": "Dark Paradise",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Dark Paradise/Control_Group/0008.json",
+"text": "no one compares to you",
+"notes": [
+[
+61.0,
+0.522
+],
+[
+63.0,
+0.37
+],
+[
+59.0,
+0.2859999999999999
+],
+[
+58.0,
+0.5640000000000001
+],
+[
+61.0,
+0.15999999999999992
+],
+[
+59.0,
+0.7900000000000003
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Enchanted/Control_Group/0006.json",
+"text": "this night is flawless",
+"notes": [
+[
+69.0,
+0.75
+],
+[
+66.0,
+0.9690000000000003
+],
+[
+69.0,
+0.5839999999999996
+],
+[
+66.0,
+0.8890000000000011
+],
+[
+62.0,
+0.46799999999999997
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/I Knew You Were Trouble/Control_Group/0004.json",
+"text": "and he's long gone",
+"notes": [
+[
+60.0,
+0.29
+],
+[
+60.0,
+0.23000000000000004
+],
+[
+67.0,
+1.5499999999999998
+],
+[
+60.0,
+1.3010000000000002
+]
+]
+},
+{
+"song": "Love on the Brain",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Love on the Brain/Control_Group/0011.json",
+"text": "got me like ah ah ah ow",
+"notes": [
+[
+59.0,
+0.37
+],
+[
+60.0,
+0.31000000000000005
+],
+[
+60.0,
+0.47999999999999987
+],
+[
+60.0,
+0.40700000000000003
+],
+[
+60.0,
+0.32200000000000006
+],
+[
+60.0,
+1.0770000000000002
+],
+[
+60.0,
+0.5549999999999997
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Rolling in the Deep/Control_Group/0004.json",
+"text": "we could've had it all",
+"notes": [
+[
+65.0,
+0.2
+],
+[
+68.0,
+0.41200000000000003
+],
+[
+65.0,
+0.18800000000000006
+],
+[
+68.0,
+0.42599999999999993
+],
+[
+65.0,
+0.2669999999999999
+],
+[
+70.0,
+2.6179999999999994
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0007.json",
+"text": "why are you so shy",
+"notes": [
+[
+61.0,
+0.58
+],
+[
+60.0,
+0.09100000000000008
+],
+[
+61.0,
+0.20999999999999996
+],
+[
+59.0,
+0.8200000000000001
+],
+[
+60.0,
+1.87
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0005.json",
+"text": "cause i see",
+"notes": [
+[
+59.0,
+0.35000000000000053
+],
+[
+62.0,
+0.9799999999999995
+],
+[
+59.0,
+0.7000000000000002
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0006.json",
+"text": "white t shirt",
+"notes": [
+[
+59.0,
+0.3030000000000004
+],
+[
+60.0,
+0.6499999999999995
+],
+[
+63.0,
+0.6100000000000003
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0012.json",
+"text": "but something i can be",
+"notes": [
+[
+73.0,
+0.332
+],
+[
+70.0,
+0.532
+],
+[
+71.0,
+0.3969999999999999
+],
+[
+64.0,
+0.27
+],
+[
+67.0,
+0.95
+],
+[
+65.0,
+0.79
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/You Belong With Me/Control_Group/0007.json",
+"text": "standing by and waiting at your back door",
+"notes": [
+[
+70.0,
+0.2469999999999999
+],
+[
+71.0,
+0.5129999999999999
+],
+[
+71.0,
+0.7850000000000001
+],
+[
+66.0,
+0.16300000000000026
+],
+[
+71.0,
+0.5969999999999995
+],
+[
+69.0,
+0.2560000000000002
+],
+[
+71.0,
+0.20800000000000018
+],
+[
+69.0,
+0.18100000000000005
+],
+[
+71.0,
+0.5599999999999996
+],
+[
+66.0,
+0.6880000000000006
+]
+]
+},
+{
+"song": "Young and Beautiful",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Young and Beautiful/Control_Group/0007.json",
+"text": "when i'm no longer beautiful",
+"notes": [
+[
+61.0,
+0.404
+],
+[
+60.0,
+0.495
+],
+[
+60.0,
+0.32099999999999995
+],
+[
+60.0,
+0.33499999999999996
+],
+[
+58.0,
+0.8400000000000001
+],
+[
+61.0,
+0.258
+],
+[
+62.0,
+0.30900000000000016
+],
+[
+58.0,
+3.621
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0004.json",
+"text": "all i ask",
+"notes": [
+[
+65.0,
+0.9000000000000001
+],
+[
+64.0,
+0.913
+],
+[
+62.0,
+0.7610000000000001
+]
+]
+},
+{
+"song": "Always Remember Us This Way",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Always Remember Us This Way/Control_Group/0014.json",
+"text": "when you look at me and the whole world fades",
+"notes": [
+[
+53.0,
+0.28
+],
+[
+56.0,
+0.33599999999999997
+],
+[
+58.0,
+1.0539999999999998
+],
+[
+56.0,
+0.22999999999999998
+],
+[
+53.0,
+1.721
+],
+[
+49.0,
+0.29000000000000004
+],
+[
+45.0,
+0.254
+],
+[
+49.0,
+1.0659999999999998
+],
+[
+52.0,
+0.4900000000000002
+],
+[
+56.0,
+1.3810000000000002
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0005.json",
+"text": "and i go back to december all the time",
+"notes": [
+[
+60.0,
+0.23100000000000032
+],
+[
+59.0,
+0.6499999999999999
+],
+[
+57.0,
+0.3999999999999999
+],
+[
+57.0,
+0.40000000000000036
+],
+[
+59.0,
+0.35999999999999943
+],
+[
+60.0,
+0.5200000000000005
+],
+[
+58.0,
+0.2699999999999996
+],
+[
+59.0,
+0.20000000000000018
+],
+[
+59.0,
+0.7000000000000002
+],
+[
+55.0,
+0.16999999999999993
+],
+[
+57.0,
+0.7999999999999998
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0005.json",
+"text": "i want to you stay",
+"notes": [
+[
+58.0,
+0.164
+],
+[
+58.0,
+0.478
+],
+[
+60.0,
+0.499
+],
+[
+64.0,
+0.3460000000000001
+],
+[
+61.0,
+2.385
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Enchanted/Control_Group/0002.json",
+"text": "all i can say is i was",
+"notes": [
+[
+60.0,
+0.37
+],
+[
+60.0,
+0.26
+],
+[
+61.0,
+0.30200000000000005
+],
+[
+60.0,
+0.7199999999999999
+],
+[
+55.0,
+0.2200000000000002
+],
+[
+57.0,
+0.6399999999999999
+],
+[
+54.0,
+0.75
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/I Knew You Were Trouble/Control_Group/0004.json",
+"text": "when he's next to me",
+"notes": [
+[
+60.0,
+0.2799999999999998
+],
+[
+60.0,
+0.29000000000000004
+],
+[
+67.0,
+0.9199999999999999
+],
+[
+67.0,
+0.9400000000000004
+],
+[
+62.0,
+1.791999999999999
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Rolling in the Deep/Control_Group/0006.json",
+"text": "could've had it all",
+"notes": [
+[
+68.0,
+0.29499999999999993
+],
+[
+65.0,
+0.22599999999999998
+],
+[
+68.0,
+0.43000000000000016
+],
+[
+65.0,
+0.25
+],
+[
+70.0,
+2.6460000000000004
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0007.json",
+"text": "ain't like you to hold back",
+"notes": [
+[
+55.0,
+0.22100000000000009
+],
+[
+57.0,
+0.8199999999999994
+],
+[
+50.0,
+0.4300000000000006
+],
+[
+50.0,
+0.16000000000000014
+],
+[
+53.0,
+1.0899999999999999
+],
+[
+50.0,
+0.5209999999999999
+]
+]
+},
+{
+"song": "Sparks Fly",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Sparks Fly/Control_Group/0007.json",
+"text": "me when you're not around",
+"notes": [
+[
+60.0,
+0.23
+],
+[
+59.0,
+0.65
+],
+[
+61.0,
+0.20000000000000007
+],
+[
+61.0,
+0.3699999999999999
+],
+[
+59.0,
+0.2570000000000001
+],
+[
+62.0,
+0.5729999999999997
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0006.json",
+"text": "and i got that good girl faith",
+"notes": [
+[
+60.0,
+0.2999999999999998
+],
+[
+59.0,
+0.16000000000000014
+],
+[
+57.0,
+0.20999999999999996
+],
+[
+54.0,
+0.2519999999999998
+],
+[
+59.0,
+0.7700000000000005
+],
+[
+59.0,
+0.5599999999999996
+],
+[
+59.0,
+0.5899999999999999
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0012.json",
+"text": "something i wait for",
+"notes": [
+[
+62.0,
+0.5699999999999998
+],
+[
+64.0,
+0.3799999999999999
+],
+[
+65.0,
+0.3180000000000005
+],
+[
+65.0,
+0.8469999999999995
+],
+[
+64.0,
+3.0120000000000005
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/You Belong With Me/Control_Group/0002.json",
+"text": "and she'll never",
+"notes": [
+[
+57.0,
+0.115
+],
+[
+57.0,
+0.51
+],
+[
+58.0,
+0.34199999999999997
+],
+[
+53.0,
+0.42000000000000004
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0005.json",
+"text": "this is my last night with you",
+"notes": [
+[
+66.0,
+0.43
+],
+[
+68.0,
+0.327
+],
+[
+69.0,
+0.31300000000000006
+],
+[
+68.0,
+1.699
+],
+[
+68.0,
+1.016
+],
+[
+66.0,
+1.0510000000000002
+],
+[
+67.0,
+1.5789999999999997
+]
+]
+},
+{
+"song": "Back to December",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Back to December/Control_Group/0007.json",
+"text": "had when you were mine",
+"notes": [
+[
+62.0,
+0.48
+],
+[
+56.0,
+0.6699999999999999
+],
+[
+56.0,
+0.3800000000000001
+],
+[
+57.0,
+0.27
+],
+[
+59.0,
+1.381
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0005.json",
+"text": "i want you to stay even though you don't want me",
+"notes": [
+[
+60.0,
+0.1770000000000005
+],
+[
+63.0,
+0.5229999999999997
+],
+[
+63.0,
+0.4500000000000002
+],
+[
+61.0,
+0.3600000000000003
+],
+[
+58.0,
+0.681
+],
+[
+58.0,
+0.5030000000000001
+],
+[
+56.0,
+0.5069999999999997
+],
+[
+62.0,
+0.46999999999999975
+],
+[
+60.0,
+0.6799999999999997
+],
+[
+58.0,
+0.25
+],
+[
+61.0,
+0.45000000000000107
+],
+[
+59.0,
+0.3899999999999988
+]
+]
+},
+{
+"song": "Enchanted",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Enchanted/Control_Group/0002.json",
+"text": "enchanting to meet",
+"notes": [
+[
+60.0,
+0.5880000000000005
+],
+[
+61.0,
+0.22999999999999954
+],
+[
+59.0,
+0.2140000000000004
+],
+[
+57.0,
+0.2699999999999996
+],
+[
+64.0,
+0.5
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/I Knew You Were Trouble/Control_Group/0005.json",
+"text": "the blame is on me",
+"notes": [
+[
+57.0,
+0.17899999999999983
+],
+[
+58.0,
+0.2650000000000001
+],
+[
+58.0,
+0.26200000000000045
+],
+[
+58.0,
+0.5279999999999996
+],
+[
+57.0,
+1.388
+]
+]
+},
+{
+"song": "Rolling in the Deep",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Rolling in the Deep/Control_Group/0006.json",
+"text": "to the beat could've had it all",
+"notes": [
+[
+59.0,
+0.35
+],
+[
+58.0,
+0.10000000000000003
+],
+[
+60.0,
+1.5799999999999998
+],
+[
+61.0,
+0.3560000000000003
+],
+[
+59.0,
+0.16599999999999993
+],
+[
+61.0,
+0.43999999999999995
+],
+[
+58.0,
+0.2599999999999998
+],
+[
+62.0,
+2.66
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/Someone Like You/Control_Group/0007.json",
+"text": "or hide from the light",
+"notes": [
+[
+49.0,
+0.6599999999999993
+],
+[
+54.0,
+1.1600000000000001
+],
+[
+55.0,
+0.3000000000000007
+],
+[
+53.0,
+0.23000000000000043
+],
+[
+54.0,
+1.2530000000000001
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0007.json",
+"text": "and a tight little skirt",
+"notes": [
+[
+59.0,
+0.42
+],
+[
+56.0,
+0.16999999999999998
+],
+[
+58.0,
+0.511
+],
+[
+61.0,
+0.17999999999999994
+],
+[
+59.0,
+0.3780000000000001
+],
+[
+63.0,
+0.55
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/What Was I Made For\uff1f/Control_Group/0013.json",
+"text": "something i'm made for",
+"notes": [
+[
+59.0,
+0.5899999999999999
+],
+[
+62.0,
+0.3260000000000005
+],
+[
+63.0,
+0.44399999999999995
+],
+[
+63.0,
+0.7889999999999997
+],
+[
+62.0,
+2.912
+]
+]
+},
+{
+"song": "You Belong With Me",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/You Belong With Me/Control_Group/0002.json",
+"text": "know your story like i do",
+"notes": [
+[
+55.0,
+0.22999999999999998
+],
+[
+57.0,
+0.3800000000000001
+],
+[
+55.0,
+0.3849999999999998
+],
+[
+57.0,
+0.41500000000000004
+],
+[
+53.0,
+0.5620000000000003
+],
+[
+55.0,
+0.919
+],
+[
+57.0,
+1.7809999999999997
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0006.json",
+"text": "hold me like i'm more than just a friend",
+"notes": [
+[
+66.0,
+0.53
+],
+[
+67.0,
+0.16999999999999993
+],
+[
+64.0,
+0.8500000000000001
+],
+[
+65.0,
+0.30000000000000004
+],
+[
+66.0,
+0.7479999999999998
+],
+[
+67.0,
+0.41300000000000026
+],
+[
+70.0,
+0.9900000000000002
+],
+[
+69.0,
+0.1819999999999995
+],
+[
+66.0,
+1.8410000000000002
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0006.json",
+"text": "girl why can't you wait",
+"notes": [
+[
+58.0,
+0.242
+],
+[
+58.0,
+0.38
+],
+[
+61.0,
+0.5059999999999999
+],
+[
+63.0,
+0.45100000000000007
+],
+[
+61.0,
+2.2350000000000003
+]
+]
+},
+{
+"song": "I Knew You Were Trouble",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/I Knew You Were Trouble/Control_Group/0006.json",
+"text": "so shame on me now",
+"notes": [
+[
+60.0,
+0.25
+],
+[
+69.0,
+0.5599999999999996
+],
+[
+72.0,
+0.5700000000000003
+],
+[
+68.0,
+0.4500000000000002
+],
+[
+70.0,
+1.0309999999999997
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Someone Like You/Control_Group/0002.json",
+"text": "i heard that your",
+"notes": [
+[
+59.0,
+0.79
+],
+[
+56.0,
+1.14
+],
+[
+54.0,
+0.3699999999999999
+],
+[
+52.0,
+0.508
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0007.json",
+"text": "and when we go crashing down we",
+"notes": [
+[
+59.0,
+0.3700000000000001
+],
+[
+59.0,
+0.18000000000000016
+],
+[
+57.0,
+0.10999999999999988
+],
+[
+54.0,
+0.43000000000000016
+],
+[
+58.0,
+0.32499999999999973
+],
+[
+59.0,
+1.1069999999999998
+],
+[
+59.0,
+0.8200000000000003
+],
+[
+59.0,
+0.17999999999999972
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/What Was I Made For\uff1f/Control_Group/0009.json",
+"text": "something i can be",
+"notes": [
+[
+70.0,
+0.8
+],
+[
+71.0,
+0.391
+],
+[
+64.0,
+0.27
+],
+[
+67.0,
+0.95
+],
+[
+65.0,
+0.79
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0007.json",
+"text": "give me a memory i can use",
+"notes": [
+[
+66.0,
+0.35
+],
+[
+67.0,
+0.371
+],
+[
+69.0,
+0.22799999999999998
+],
+[
+69.0,
+1.7070000000000003
+],
+[
+71.0,
+0.258
+],
+[
+66.0,
+0.2789999999999999
+],
+[
+66.0,
+0.5800000000000001
+],
+[
+68.0,
+0.6800000000000002
+],
+[
+67.0,
+1.6899999999999995
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0006.json",
+"text": "girl why can't you wait till i fall out of love won't",
+"notes": [
+[
+61.0,
+0.23999999999999932
+],
+[
+63.0,
+0.39000000000000057
+],
+[
+63.0,
+0.6299999999999999
+],
+[
+60.0,
+0.33999999999999986
+],
+[
+59.0,
+0.5800000000000001
+],
+[
+58.0,
+0.5919999999999996
+],
+[
+56.0,
+0.25
+],
+[
+61.0,
+0.5270000000000001
+],
+[
+60.0,
+0.6360000000000001
+],
+[
+58.0,
+0.1769999999999996
+],
+[
+61.0,
+0.5500000000000007
+],
+[
+60.0,
+0.41999999999999993
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Someone Like You/Control_Group/0002.json",
+"text": "dreams came true",
+"notes": [
+[
+61.0,
+0.9099999999999997
+],
+[
+56.0,
+1.0100000000000007
+],
+[
+52.0,
+0.8849999999999998
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0008.json",
+"text": "cause we never go out of style",
+"notes": [
+[
+59.0,
+0.45999999999999996
+],
+[
+60.0,
+0.2599999999999998
+],
+[
+59.0,
+0.18999999999999995
+],
+[
+57.0,
+0.16000000000000014
+],
+[
+54.0,
+0.3999999999999999
+],
+[
+58.0,
+0.6300000000000003
+],
+[
+59.0,
+0.29000000000000004
+],
+[
+59.0,
+0.6619999999999999
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/What Was I Made For\uff1f/Control_Group/0001.json",
+"text": "but i'm not sure now",
+"notes": [
+[
+61.0,
+0.471
+],
+[
+62.0,
+0.43000000000000005
+],
+[
+54.0,
+0.26
+],
+[
+57.0,
+1.06
+],
+[
+55.0,
+0.81
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0008.json",
+"text": "take me by the hand while we do what lovers do",
+"notes": [
+[
+66.0,
+0.51
+],
+[
+66.0,
+0.18199999999999994
+],
+[
+64.0,
+0.746
+],
+[
+66.0,
+0.21399999999999997
+],
+[
+66.0,
+0.7569999999999999
+],
+[
+69.0,
+1.02
+],
+[
+66.0,
+0.3250000000000002
+],
+[
+65.0,
+0.2200000000000002
+],
+[
+66.0,
+1.4420000000000002
+],
+[
+64.0,
+1.6789999999999994
+],
+[
+67.0,
+0.7410000000000005
+],
+[
+62.0,
+1.209999999999999
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0007.json",
+"text": "you call out my name",
+"notes": [
+[
+58.0,
+0.368
+],
+[
+57.0,
+0.474
+],
+[
+60.0,
+0.41200000000000003
+],
+[
+63.0,
+0.42900000000000005
+],
+[
+61.0,
+1.9959999999999998
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Someone Like You/Control_Group/0003.json",
+"text": "gave you things",
+"notes": [
+[
+49.0,
+0.54
+],
+[
+49.0,
+0.1499999999999999
+],
+[
+52.0,
+1.6840000000000002
+]
+]
+},
+{
+"song": "Style",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Style/Control_Group/0008.json",
+"text": "we never go out of style",
+"notes": [
+[
+60.0,
+0.2999999999999998
+],
+[
+59.0,
+0.2270000000000003
+],
+[
+57.0,
+0.12300000000000022
+],
+[
+54.0,
+0.39999999999999947
+],
+[
+58.0,
+0.6300000000000008
+],
+[
+58.0,
+0.3199999999999994
+],
+[
+59.0,
+1.0310000000000006
+]
+]
+},
+{
+"song": "What Was I Made For\uff1f",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/What Was I Made For\uff1f/Control_Group/0004.json",
+"text": "cause i i don't know how to feel",
+"notes": [
+[
+55.0,
+0.776
+],
+[
+56.0,
+2.356
+],
+[
+58.0,
+3.3320000000000003
+],
+[
+59.0,
+0.9699999999999998
+],
+[
+58.0,
+1.0100000000000007
+],
+[
+63.0,
+0.8419999999999987
+],
+[
+58.0,
+0.34999999999999964
+],
+[
+56.0,
+1.9700000000000006
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Breathy/All I Ask/Control_Group/0008.json",
+"text": "it matters how this ends",
+"notes": [
+[
+67.0,
+0.11999999999999922
+],
+[
+66.0,
+0.3810000000000002
+],
+[
+67.0,
+0.47000000000000064
+],
+[
+64.0,
+0.5099999999999998
+],
+[
+62.0,
+0.6110000000000007
+],
+[
+59.0,
+2.2029999999999994
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0007.json",
+"text": "girl call out my name and i'll be on my way and",
+"notes": [
+[
+61.0,
+0.16999999999999993
+],
+[
+64.0,
+0.5800000000000001
+],
+[
+63.0,
+0.33999999999999986
+],
+[
+61.0,
+0.4400000000000004
+],
+[
+58.0,
+0.6200000000000001
+],
+[
+58.0,
+0.4820000000000002
+],
+[
+56.0,
+0.3799999999999999
+],
+[
+61.0,
+0.47999999999999954
+],
+[
+60.0,
+0.6300000000000008
+],
+[
+58.0,
+0.20999999999999908
+],
+[
+61.0,
+0.5199999999999996
+],
+[
+59.0,
+0.4300000000000015
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Someone Like You/Control_Group/0004.json",
+"text": "why you so shy",
+"notes": [
+[
+61.0,
+0.6099999999999999
+],
+[
+59.0,
+0.30000000000000027
+],
+[
+59.0,
+0.7899999999999996
+],
+[
+59.0,
+1.42
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/All I Ask/Control_Group/0007.json",
+"text": "take me by the hand while we do",
+"notes": [
+[
+66.0,
+0.542
+],
+[
+65.0,
+0.16999999999999993
+],
+[
+63.0,
+0.808
+],
+[
+65.0,
+0.29499999999999993
+],
+[
+66.0,
+0.8069999999999999
+],
+[
+70.0,
+0.77
+],
+[
+68.0,
+0.3919999999999999
+],
+[
+65.0,
+1.0
+]
+]
+},
+{
+"song": "Call Out My Name",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Mixed_Voice_and_Falsetto/Call Out My Name/Control_Group/0007.json",
+"text": "i'll be on my",
+"notes": [
+[
+58.0,
+0.2110000000000003
+],
+[
+58.0,
+0.43299999999999983
+],
+[
+60.0,
+0.5070000000000014
+],
+[
+63.0,
+0.9009999999999998
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Someone Like You/Control_Group/0007.json",
+"text": "i remember you said",
+"notes": [
+[
+65.0,
+0.40000000000000036
+],
+[
+66.0,
+0.5099999999999998
+],
+[
+65.0,
+0.1299999999999999
+],
+[
+67.0,
+1.314
+],
+[
+66.0,
+0.6070000000000002
+],
+[
+63.0,
+1.209999999999999
+]
+]
+},
+{
+"song": "All I Ask",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/All I Ask/Control_Group/0007.json",
+"text": "what lovers do",
+"notes": [
+[
+68.0,
+0.6470000000000002
+],
+[
+63.0,
+1.439
+],
+[
+65.0,
+0.5859999999999994
+],
+[
+61.0,
+1.0500000000000007
+]
+]
+},
+{
+"song": "Someone Like You",
+"src": "/home/claude/data/gtsinger/English/EN-Tenor-1/Glissando/Someone Like You/Control_Group/0008.json",
+"text": "sometimes it lasts in love",
+"notes": [
+[
+67.0,
+0.374
+],
+[
+66.0,
+0.636
+],
+[
+66.0,
+0.20999999999999996
+],
+[
+66.0,
+0.8
+],
+[
+61.0,
+0.19700000000000006
+],
+[
+62.0,
+0.556
+]
+]
+}
+]
