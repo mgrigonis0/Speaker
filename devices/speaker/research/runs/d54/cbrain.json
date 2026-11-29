@@ -2,7 +2,8 @@
  "adj": {
   "hold": {
    "stop_vl": 0.8,
-   "stop_vd": 0.8
+   "stop_vd": 0.8,
+   "fric": 1.25
   },
   "tin": {
    "stop_vd": 1.25
@@ -104,8 +105,136 @@
    "score": -3.3007923513650894,
    "best_before": -3.3130383998155595,
    "secs": 242
+  },
+  {
+   "group": "fric",
+   "kind": "hold",
+   "value": 0.8,
+   "score": -3.2931006997823715,
+   "best_before": -3.3007923513650894,
+   "secs": 248
+  },
+  {
+   "group": "fric",
+   "kind": "hold",
+   "value": 1.25,
+   "score": -3.292742544412613,
+   "best_before": -3.3007923513650894,
+   "secs": 244
+  },
+  {
+   "group": "fric",
+   "kind": "tin",
+   "value": 0.8,
+   "score": -3.2965807229280473,
+   "best_before": -3.292742544412613,
+   "secs": 251
+  },
+  {
+   "group": "fric",
+   "kind": "tin",
+   "value": 1.25,
+   "score": -3.303684428334236,
+   "best_before": -3.292742544412613,
+   "secs": 252
+  },
+  {
+   "group": "nasal",
+   "kind": "hold",
+   "value": 0.8,
+   "score": -3.3290577679872513,
+   "best_before": -3.292742544412613,
+   "secs": 248
+  },
+  {
+   "group": "nasal",
+   "kind": "hold",
+   "value": 1.25,
+   "score": -3.292272037267685,
+   "best_before": -3.292742544412613,
+   "secs": 249
+  },
+  {
+   "group": "nasal",
+   "kind": "tin",
+   "value": 0.8,
+   "score": -3.3138118267059324,
+   "best_before": -3.292742544412613,
+   "secs": 244
+  },
+  {
+   "group": "nasal",
+   "kind": "tin",
+   "value": 1.25,
+   "score": -3.3117591798305512,
+   "best_before": -3.292742544412613,
+   "secs": 250
+  },
+  {
+   "group": "liquid",
+   "kind": "hold",
+   "value": 0.8,
+   "score": -3.319608372449875,
+   "best_before": -3.292742544412613,
+   "secs": 243
+  },
+  {
+   "group": "liquid",
+   "kind": "hold",
+   "value": 1.25,
+   "score": -3.3201328843832014,
+   "best_before": -3.292742544412613,
+   "secs": 248
+  },
+  {
+   "group": "liquid",
+   "kind": "tin",
+   "value": 0.8,
+   "score": -3.304450288414955,
+   "best_before": -3.292742544412613,
+   "secs": 243
+  },
+  {
+   "group": "liquid",
+   "kind": "tin",
+   "value": 1.25,
+   "score": -3.2945926010608675,
+   "best_before": -3.292742544412613,
+   "secs": 244
+  },
+  {
+   "group": "glide",
+   "kind": "hold",
+   "value": 0.8,
+   "score": -3.302831417322159,
+   "best_before": -3.292742544412613,
+   "secs": 242
+  },
+  {
+   "group": "glide",
+   "kind": "hold",
+   "value": 1.25,
+   "score": -3.308886522054672,
+   "best_before": -3.292742544412613,
+   "secs": 248
+  },
+  {
+   "group": "glide",
+   "kind": "tin",
+   "value": 0.8,
+   "score": -3.2925425082445146,
+   "best_before": -3.292742544412613,
+   "secs": 243
+  },
+  {
+   "group": "glide",
+   "kind": "tin",
+   "value": 1.25,
+   "score": -3.298756641149521,
+   "best_before": -3.292742544412613,
+   "secs": 246
   }
  ],
  "base": -3.357287070155144,
- "best": -3.3007923513650894
+ "best": -3.292742544412613
 }
