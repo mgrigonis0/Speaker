@@ -14,6 +14,7 @@ TMP = os.environ.get('D55_TMP', '/tmp')
 ONLY = 'n1,sw,m7,m6,m5,coat,n6,sells'
 BASE = dict(SPEAKER_FFHAND='0', SPEAKER_C1LAG='0.4', SPEAKER_XART2_KF='0.2')      # step 1's cluster timing (D56S)
 GRID = [dict()] + [dict(V2_GJGATE=str(rc), V2_GJENV=str(e)) for rc in (1200, 900) for e in (0, 100, 300, 1000)]
+GRID += [dict(V2_GJGATE='1200', V2_GJSUB=str(b)) for b in (0.1, 0.2, 0.35, 0.5)]
 R = json.load(open(FN)) if os.path.exists(FN) else {}
 for g in GRID:
     tag = 'D56N_' + ('_'.join('%s%s' % (k[3:].lower(), v) for k, v in g.items()) or 'base')

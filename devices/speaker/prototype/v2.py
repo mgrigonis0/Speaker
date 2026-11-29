@@ -888,7 +888,10 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                             # Re = rho U / (mu L_g), 1200). Without it the closing glottis' thin, fast jet made a bright burst at
                             # every closure (its corner fc ~ v / d ran to the 10 kHz cap): the vowels' 16-20 kHz layer (runs/d50)
                             Reg = RHO * (ugl if asplp else abs(uo)) / (MU * LG)
-                            amp_g = amp_g * max(0.0, 1.0 - (fp[52] / max(Reg, 1e-6)) ** 2)
+                            # d56 (V2_GJSUB = share): a jet at Re 300-1200 is transitional, not laminar (free jets go unstable at
+                            # far lower Re): below Re_c the noise keeps a share of its law instead of none. Fully gated, the bare
+                            # release bursts of t / k stood out as clicks (12 vs 2) and the floor still sat 2 dB over the singer's
+                            amp_g = amp_g * max(fp[55], 1.0 - (fp[52] / max(Reg, 1e-6)) ** 2)
                         if fp[51] > 0.0:
                             # d51 (V2_GJENV = Hz): turbulence cannot follow the jet's speed faster than its eddies turn over;
                             # the noise's amplitude, switched per sample with v^3 sqrt(A) inside every cycle, spread the glottal
@@ -1147,7 +1150,8 @@ def geo_params():
             float(os.environ.get('V2_GJENV', '0')),      # d51: fp[51], the glottal noise's envelope bandwidth (Hz; 0 = off)
             float(os.environ.get('V2_GJGATE', '0')),     # d51: fp[52], the glottal noise's laminar gate, Re_c (0 = off)
             float(os.environ.get('V2_GPOLE3', '0')),     # d51: fp[53], the glottal noise's third pole, x fc (0 = off)
-            float(os.environ.get('V2_LABPOLE2', '0'))]   # d51: fp[54], the lip jet's second pole (Hz; 0 = off)
+            float(os.environ.get('V2_LABPOLE2', '0')),   # d51: fp[54], the lip jet's second pole (Hz; 0 = off)
+            float(os.environ.get('V2_GJSUB', '0'))]      # d56: fp[55], the glottal jet's sub-critical turbulence share (0 = off)
 
 
 def _shut(f):
