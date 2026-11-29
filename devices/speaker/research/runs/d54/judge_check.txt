@@ -1,0 +1,4 @@
+mean -3.356 over 40 lines (356 s) {'SPEAKER_VBADJ': ''}
+mean -3.357 over 40 lines (254 s) {'SPEAKER_VBADJ': '/home/claude/speaker/devices/speaker/prototype/../research/runs/d53/vbadj_keep.json'}
+mean -3.399 over 40 lines (250 s) {'SPEAKER_VBADJ': '/home/claude/speaker/devices/speaker/prototype/../research/runs/d53/vbadj.json'}
+mean -3.533 over 40 lines (252 s) {'SPEAKER_VBADJ': '', 'SPEAKER_VBRAIN': '/home/claude/speaker/devices/speaker/prototype/../research/runs/d53/vbrain_v1.json'}

@@ -190,6 +190,12 @@ def _vbadj(p):
     if not os.path.isabs(p): p = os.path.join(os.path.dirname(os.path.abspath(__file__)), p)
     return json.load(open(p))['adj']
 VB_ADJ = _vbadj(os.environ.get('SPEAKER_VBADJ', ''))
+# d54: the brain's consonant timing (residual): per consonant group a scale of the rules' hold ('hold') and of their
+# movement time into / out of it ('tin'); {} = the rules exactly. d54_cbrain.py trains it on whole lines.
+CB_GROUP = {'P': 'stop_vl', 'T': 'stop_vl', 'K': 'stop_vl', 'B': 'stop_vd', 'D': 'stop_vd', 'G': 'stop_vd',
+            'S': 'sib', 'Z': 'sib', 'SH': 'sib', 'ZH': 'sib', 'F': 'fric', 'V': 'fric', 'TH': 'fric', 'DH': 'fric',
+            'M': 'nasal', 'N': 'nasal', 'NG': 'nasal', 'L': 'liquid', 'R': 'liquid', 'W': 'glide', 'Y': 'glide', 'HH': 'h'}
+CB = _vbadj(os.environ.get('SPEAKER_CBRAIN', ''))
 VPOBS = os.environ.get('SPEAKER_VPOBS', '0') == '1'
 VPOBS_SET = set(os.environ.get('SPEAKER_VPOBS_SET', 'fric,stop,homo,dh').split(','))   # d52: which joins        # d52: port lowering centred on the obstruent's release     # d44: the velum's contact margin (see build())
 VP_MAXA = float(os.environ.get('SPEAKER_VPMAXA', '0'))         # d44: a nasal's port area, cm^2 (0 = Story's a_np)
@@ -585,6 +591,12 @@ def targets():
 
 
 def kind(ph, coda=False):
+    if CB.get('hold'):
+        k_, h_ = _kind(ph, coda); return k_, h_ * float(CB['hold'].get(CB_GROUP.get(ph, ''), 1.0))
+    return _kind(ph, coda)
+
+
+def _kind(ph, coda=False):
     if ph in ('P', 'T', 'K'): return 'stop', HOLD['stop_vl']
     if ph in ('B', 'D', 'G'): return 'stop', HOLD['stop_vd']
     if ph == 'S': return 'fric', HOLD['S']
@@ -1449,6 +1461,8 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     obs = sorted([(a_, b_, p_.lower()) for k_, p_, a_, b_ in ev if k_ in ('stop', 'fric')])
     for k, ph, t_on, t_off in sorted(ev, key=lambda e: e[2]):
         tin, tout = trans(ph)
+        if CB.get('tin'):
+            _ks = float(CB['tin'].get(CB_GROUP.get(ph, ''), 1.0)); tin, tout = tin * _ks, tout * _ks    # d54: the brain's
         # d49 (SPEAKER_XART): M11's wait is one articulator's: the lips are free while the tongue holds an s, so the f of
         # "its fleece" may approach at its measured speed during it (gestural overlap across articulators; Browman &
         # Goldstein 1990, Byrd 1996). Waiting on any consonant squeezed the f's lip closing into CV_TRANS: 1.6 -> 0.31 cm^2
