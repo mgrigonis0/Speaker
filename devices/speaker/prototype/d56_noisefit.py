@@ -9,7 +9,7 @@ import d55_noise as N, d39_click as K
 OUT = os.path.join(HERE, '..', 'research', 'runs', 'd56'); FN = os.path.join(OUT, 'noisefit.json')
 TMP = os.environ.get('D55_TMP', '/tmp')
 ONLY = 'n1,sw,m7,m6,m5,coat,n6,sells'
-BASE = dict(SPEAKER_XART2_K='0.2', SPEAKER_FFHAND='0', SPEAKER_C1LAG='0.4', SPEAKER_FR_READD=os.environ.get('D56_READD', '-0.005'))
+BASE = dict(SPEAKER_FFHAND='0', SPEAKER_C1LAG='0.4', SPEAKER_XART2_KF='0.2')      # step 1's cluster timing (D56S)
 GRID = [dict()] + [dict(V2_GJGATE=str(rc), V2_GJENV=str(e)) for rc in (1200, 900) for e in (0, 100, 300, 1000)]
 R = json.load(open(FN)) if os.path.exists(FN) else {}
 for g in GRID:

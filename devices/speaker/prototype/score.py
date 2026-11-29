@@ -162,6 +162,10 @@ XART = os.environ.get('SPEAKER_XART', '0') in ('1', '2')       # d49: M11's clus
 XART2 = os.environ.get('SPEAKER_XART', '0') == '2'             # d51: + recoverability (back-to-front clusters start late)
 _RANK = {'lips': 0, 'tip': 1, 'body': 2}
 XART2_K = float(os.environ.get('SPEAKER_XART2_K', '0.3'))
+# d56 (SPEAKER_XART2_KF; empty = XART2_K): the share for a fricative after a fricative (s -> f), refitted on the singers'
+# joins with the release lag (d56_fit: 0.2); glides / liquids / stops keep XART2_K (0.2 for them broke "range where",
+# "Amazing grace ... sweet" held-out)
+XART2_KF = float(os.environ.get('SPEAKER_XART2_KF') or XART2_K)
 FRONTINC = os.environ.get('SPEAKER_FRONTINC', '0') == '1'
 # d49 (SPEAKER_FRONT_K): the s / z front (C3: the Dresden man's MRI s, channel end 1.5 cm behind his lip opening; spoken
 # German) scaled along the tract: the sung men's s is brighter (centroid 6.9-8.1 kHz NUS / GTSinger, 8-11 kHz -3..-6 dB re
@@ -174,8 +178,8 @@ HANDOVER = os.environ.get('SPEAKER_HANDOVER', '0') == '1'      # d43: see the ha
 # from there. XART2's late start plus FFHAND's early release left ~20 ms with no constriction narrow enough to make
 # noise ("its fleece": s channel 0.27 cm^2 and lips 0.6 at +20 ms; 2-6 kHz -9 dB, 6-11 kHz -20 vs the singers' +-2).
 RTT = os.environ.get('SPEAKER_RTT', '0') == '1'
-# d56 (SPEAKER_C1LAG = share of the second's movement time; 0 = off): in a back-to-front cluster after a fricative (s -> f,
-# s -> w) the fricative's release waits for the second constriction to form: it starts LAG x the second's tin after the
+# d56 (SPEAKER_C1LAG = share of the second's movement time; 0 = off): in a back-to-front fricative pair (s -> f: the noise
+# hands over; not into a glide: the held channel muffled the w of "range where", held-out) the first's release waits for the second constriction to form: it starts LAG x the second's tin after the
 # boundary (fitted on the singers' joins, d56_fit: their s holds its 2-6 kHz within 1.5 dB to +20 ms, ours opened at 0).
 C1LAG = float(os.environ.get('SPEAKER_C1LAG', '0'))
 VP_LEAD = AR.VP_LEAD
@@ -1486,7 +1490,7 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             # overlap them less: the second's gesture starts at the first's release and moves at its measured speed (not
             # squeezed into CV_TRANS: the f's lips shut in one 10 ms frame and cut the s, runs/d49). Front-to-back
             # sequences (lips -> tongue) overlap freely (XART's per-articulator wait).
-            late_ = t_on - XART2_K * tin          # the share of its movement made before the first's release (fitted)
+            late_ = t_on - (XART2_KF if (k == 'fric' and last_c[2] is not None and any(k_ == 'fric' and p_ == last_c[2] and abs(b_ - t_on) < 1e-6 for k_, p_, a_, b_ in ev)) else XART2_K) * tin          # the share of its movement made before the first's release (fitted)
             if RTT:
                 # d56: anchor the share at which the second's constriction reaches the first's channel area on the
                 # boundary (bisection, as M11's contact share; no new number). Never that narrow: its target at the boundary.
@@ -1519,7 +1523,7 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
         rise = _mj(tt, t_on - tin, t_on) if late_ is None else _mj(tt, late_, late_ + tin)
         t_rel_ = t_off if late_ is None else max(t_off, late_ + 0.8 * tin)    # d51: a late start reaches its target first
         if C1LAG > 0 and XART2 and k == 'fric' and t_off < final:
-            nx2 = [(k2, p2) for k2, p2, a2, b2 in ev if k2 not in ('h',) and abs(a2 - t_off) < 1e-6
+            nx2 = [(k2, p2) for k2, p2, a2, b2 in ev if k2 == 'fric' and abs(a2 - t_off) < 1e-6
                    and _RANK[_ART.get(PH.get(p2, p2.lower()), 'tip')] < _RANK[a_cur]]
             if nx2:
                 t_rel_ = max(t_rel_, t_off + C1LAG * trans(nx2[0][1])[0])
