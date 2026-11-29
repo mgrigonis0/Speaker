@@ -129,6 +129,175 @@
    "score": -3.4481955617666245,
    "best_before": -3.4467284694314,
    "secs": 472
+  },
+  {
+   "group": "stop_vd",
+   "kind": "hold",
+   "value": 1.0,
+   "score": -3.4540232881903647,
+   "best_before": -3.4467284694314,
+   "secs": 481
+  },
+  {
+   "group": "stop_vd",
+   "kind": "hold",
+   "done": true,
+   "keep": 0.8,
+   "best": -3.4467284694314
+  },
+  {
+   "group": "stop_vd",
+   "kind": "tin",
+   "value": 1.0,
+   "score": -3.4500104635953903,
+   "best_before": -3.4467284694314,
+   "secs": 475
+  },
+  {
+   "group": "stop_vd",
+   "kind": "tin",
+   "value": 1.125,
+   "score": -3.446085347235203,
+   "best_before": -3.4467284694314,
+   "secs": 478
+  },
+  {
+   "group": "stop_vd",
+   "kind": "tin",
+   "value": 1.375,
+   "score": -3.456137827038765,
+   "best_before": -3.4467284694314,
+   "secs": 481
+  },
+  {
+   "group": "stop_vd",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.25,
+   "best": -3.4467284694314
+  },
+  {
+   "group": "fric",
+   "kind": "hold",
+   "value": 1.0,
+   "score": -3.4452537298202515,
+   "best_before": -3.4467284694314,
+   "secs": 486
+  },
+  {
+   "group": "fric",
+   "kind": "hold",
+   "value": 1.125,
+   "score": -3.4441745296120643,
+   "best_before": -3.4467284694314,
+   "secs": 490
+  },
+  {
+   "group": "fric",
+   "kind": "hold",
+   "value": 1.375,
+   "score": -3.450206111371517,
+   "best_before": -3.4467284694314,
+   "secs": 488
+  },
+  {
+   "group": "fric",
+   "kind": "hold",
+   "done": true,
+   "keep": 1.25,
+   "best": -3.4467284694314
+  },
+  {
+   "group": "fric",
+   "kind": "tin",
+   "value": 0.9,
+   "score": -3.4462847888469694,
+   "best_before": -3.4467284694314,
+   "secs": 489
+  },
+  {
+   "group": "fric",
+   "kind": "tin",
+   "value": 1.1,
+   "score": -3.4517961397767065,
+   "best_before": -3.4467284694314,
+   "secs": 474
+  },
+  {
+   "group": "fric",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4467284694314
+  },
+  {
+   "group": "nasal",
+   "kind": "hold",
+   "value": 0.9,
+   "score": -3.4360365137457847,
+   "best_before": -3.4467284694314,
+   "secs": 475
+  },
+  {
+   "group": "nasal",
+   "kind": "hold",
+   "value": 1.1,
+   "score": -3.442912462353706,
+   "best_before": -3.4467284694314,
+   "secs": 478
+  },
+  {
+   "group": "nasal",
+   "kind": "hold",
+   "done": true,
+   "keep": 0.9,
+   "best": -3.4360365137457847
+  },
+  {
+   "group": "nasal",
+   "kind": "tin",
+   "value": 0.9,
+   "score": -3.4373274445533752,
+   "best_before": -3.4360365137457847,
+   "secs": 470
+  },
+  {
+   "group": "nasal",
+   "kind": "tin",
+   "value": 1.1,
+   "score": -3.436930666863918,
+   "best_before": -3.4360365137457847,
+   "secs": 468
+  },
+  {
+   "group": "nasal",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4360365137457847
+  },
+  {
+   "group": "liquid",
+   "kind": "hold",
+   "value": 0.9,
+   "score": -3.440436193346977,
+   "best_before": -3.4360365137457847,
+   "secs": 480
+  },
+  {
+   "group": "liquid",
+   "kind": "hold",
+   "value": 1.1,
+   "score": -3.4324278116226195,
+   "best_before": -3.4360365137457847,
+   "secs": 474
+  },
+  {
+   "group": "liquid",
+   "kind": "hold",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4360365137457847
   }
  ],
  "adj": {
@@ -136,7 +305,8 @@
    "stop_vl": 0.72,
    "stop_vd": 0.8,
    "fric": 1.25,
-   "sib": 1.1
+   "sib": 1.1,
+   "nasal": 0.9
   },
   "tin": {
    "stop_vd": 1.25
@@ -144,5 +314,5 @@
  },
  "rules": -3.48857731372118,
  "base": -3.4661309093236925,
- "best": -3.4467284694314
+ "best": -3.4360365137457847
 }
