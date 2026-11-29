@@ -21,18 +21,128 @@
    "score": -3.4612107679247854,
    "best_before": -3.4661309093236925,
    "secs": 490
+  },
+  {
+   "group": "sib",
+   "kind": "hold",
+   "value": 1.1,
+   "score": -3.4592110246419905,
+   "best_before": -3.4661309093236925,
+   "secs": 481
+  },
+  {
+   "group": "sib",
+   "kind": "hold",
+   "done": true,
+   "keep": 1.1,
+   "best": -3.4592110246419905
+  },
+  {
+   "group": "sib",
+   "kind": "tin",
+   "value": 0.9,
+   "score": -3.4573194175958633,
+   "best_before": -3.4592110246419905,
+   "secs": 476
+  },
+  {
+   "group": "sib",
+   "kind": "tin",
+   "value": 1.1,
+   "score": -3.4686746135354043,
+   "best_before": -3.4592110246419905,
+   "secs": 470
+  },
+  {
+   "group": "sib",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4592110246419905
+  },
+  {
+   "group": "stop_vl",
+   "kind": "hold",
+   "value": 0.72,
+   "score": -3.4467284694314,
+   "best_before": -3.4592110246419905,
+   "secs": 477
+  },
+  {
+   "group": "stop_vl",
+   "kind": "hold",
+   "value": 0.88,
+   "score": -3.4530463814735413,
+   "best_before": -3.4592110246419905,
+   "secs": 465
+  },
+  {
+   "group": "stop_vl",
+   "kind": "hold",
+   "value": 1.0,
+   "score": -3.4737523764371874,
+   "best_before": -3.4592110246419905,
+   "secs": 470
+  },
+  {
+   "group": "stop_vl",
+   "kind": "hold",
+   "done": true,
+   "keep": 0.72,
+   "best": -3.4467284694314
+  },
+  {
+   "group": "stop_vl",
+   "kind": "tin",
+   "value": 0.9,
+   "score": -3.4519245848059654,
+   "best_before": -3.4467284694314,
+   "secs": 485
+  },
+  {
+   "group": "stop_vl",
+   "kind": "tin",
+   "value": 1.1,
+   "score": -3.4480246871709825,
+   "best_before": -3.4467284694314,
+   "secs": 478
+  },
+  {
+   "group": "stop_vl",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4467284694314
+  },
+  {
+   "group": "stop_vd",
+   "kind": "hold",
+   "value": 0.72,
+   "score": -3.4443260937929154,
+   "best_before": -3.4467284694314,
+   "secs": 469
+  },
+  {
+   "group": "stop_vd",
+   "kind": "hold",
+   "value": 0.88,
+   "score": -3.4481955617666245,
+   "best_before": -3.4467284694314,
+   "secs": 472
   }
  ],
  "adj": {
   "hold": {
-   "stop_vl": 0.8,
+   "stop_vl": 0.72,
    "stop_vd": 0.8,
-   "fric": 1.25
+   "fric": 1.25,
+   "sib": 1.1
   },
   "tin": {
    "stop_vd": 1.25
   }
  },
  "rules": -3.48857731372118,
- "base": -3.4661309093236925
+ "base": -3.4661309093236925,
+ "best": -3.4467284694314
 }
