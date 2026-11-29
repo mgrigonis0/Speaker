@@ -169,6 +169,15 @@ FRONTINC = os.environ.get('SPEAKER_FRONTINC', '0') == '1'
 FRONT_K = float(os.environ.get('SPEAKER_FRONT_K', '1'))      # d49: the sibilant front anchored on the incisors
 FFHAND = os.environ.get('SPEAKER_FFHAND', '0') == '1'          # d49: see the fricative-fricative hand-over in build()
 HANDOVER = os.environ.get('SPEAKER_HANDOVER', '0') == '1'      # d43: see the hand-over in build()
+# d56 (SPEAKER_RTT): release-to-target phasing in back-to-front clusters (Byrd 1996; Chitoran, Goldstein & Byrd 2002):
+# the second consonant's constriction becomes as narrow as the first's channel AT the boundary, and the first releases
+# from there. XART2's late start plus FFHAND's early release left ~20 ms with no constriction narrow enough to make
+# noise ("its fleece": s channel 0.27 cm^2 and lips 0.6 at +20 ms; 2-6 kHz -9 dB, 6-11 kHz -20 vs the singers' +-2).
+RTT = os.environ.get('SPEAKER_RTT', '0') == '1'
+# d56 (SPEAKER_C1LAG = share of the second's movement time; 0 = off): in a back-to-front cluster after a fricative (s -> f,
+# s -> w) the fricative's release waits for the second constriction to form: it starts LAG x the second's tin after the
+# boundary (fitted on the singers' joins, d56_fit: their s holds its 2-6 kHz within 1.5 dB to +20 ms, ours opened at 0).
+C1LAG = float(os.environ.get('SPEAKER_C1LAG', '0'))
 VP_LEAD = AR.VP_LEAD
 # SPEAKER_VPT: the velum port's swing time (R29b; default = CV_TRANS, so nothing changes; the velum's own time is not measured)
 VP_TRANS = float(os.environ.get('SPEAKER_VPT', CV_TRANS))
@@ -1456,7 +1465,7 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     overlays = []                         # (envelope, consonant): applied per chunk weakest first, so the consonant
                                           # nearest its full target wins an overlap (the r entry of "stream" had
                                           # overwritten s and t when applied last)
-    prev_off = -1.0; prev_off_art = {}; last_c = (-1.0, None)
+    prev_off = -1.0; prev_off_art = {}; last_c = (-1.0, None, None)
     # D3 (2026-11-17, runs/d3): the obstruents' holds, for the velopharyngeal seal (SPEAKER_SEAL)
     obs = sorted([(a_, b_, p_.lower()) for k_, p_, a_, b_ in ev if k_ in ('stop', 'fric')])
     for k, ph, t_on, t_off in sorted(ev, key=lambda e: e[2]):
@@ -1478,6 +1487,22 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             # squeezed into CV_TRANS: the f's lips shut in one 10 ms frame and cut the s, runs/d49). Front-to-back
             # sequences (lips -> tongue) overlap freely (XART's per-articulator wait).
             late_ = t_on - XART2_K * tin          # the share of its movement made before the first's release (fitted)
+            if RTT:
+                # d56: anchor the share at which the second's constriction reaches the first's channel area on the
+                # boundary (bisection, as M11's contact share; no new number). Never that narrow: its target at the boundary.
+                ic = min(int(t_on * cps), nchunk - 1); xc = x[ic].copy()
+                A1 = float(frame_areas(GC.target(_tkey(last_c[2], t_on), xc), 40)[0].min())
+                tg2 = GC.target(_tkey(ph, t_off), xc)
+                ec = 1.0
+                if frame_areas(tg2, 40)[0].min() <= A1:
+                    lo_, hi_ = 0.0, 1.0
+                    for _ in range(12):
+                        m_ = 0.5 * (lo_ + hi_)
+                        if frame_areas(xc + (tg2 - xc) * m_, 40)[0].min() <= A1: hi_ = m_
+                        else: lo_ = m_
+                    ec = hi_
+                ss_ = np.linspace(0, 1, 2001)
+                late_ = t_on - tin * ss_[min(np.searchsorted(SV.minjerk(ss_), ec), 2000)]
         elif CODAL and ph == 'L' and round(t_on, 6) in _CODA_L and tin > 0 and t_on - po_ >= tin:
             # d52 (SPEAKER_CODAL): a coda l after its vowel. The singers' F2 leaves the vowel at the l's label and is still
             # moving 40 ms into it (GTSinger men, ow / eh / ah / iy + l: the label is where the tongue starts); ours had
@@ -1490,9 +1515,14 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             tin = max(CV_TRANS, t_on - po_)
         if k != 'h':
             prev_off = max(prev_off, t_off)
-            prev_off_art[a_cur] = max(prev_off_art.get(a_cur, -1.0), t_off); last_c = (t_off, a_cur)
+            prev_off_art[a_cur] = max(prev_off_art.get(a_cur, -1.0), t_off); last_c = (t_off, a_cur, ph)
         rise = _mj(tt, t_on - tin, t_on) if late_ is None else _mj(tt, late_, late_ + tin)
         t_rel_ = t_off if late_ is None else max(t_off, late_ + 0.8 * tin)    # d51: a late start reaches its target first
+        if C1LAG > 0 and XART2 and k == 'fric' and t_off < final:
+            nx2 = [(k2, p2) for k2, p2, a2, b2 in ev if k2 not in ('h',) and abs(a2 - t_off) < 1e-6
+                   and _RANK[_ART.get(PH.get(p2, p2.lower()), 'tip')] < _RANK[a_cur]]
+            if nx2:
+                t_rel_ = max(t_rel_, t_off + C1LAG * trans(nx2[0][1])[0])
         fall = 1 - _mj(tt, t_rel_, t_rel_ + tout) if t_off < final else np.ones_like(tt)
         ext = 1.0
         if KIN_MRI and k in ('stop', 'nasal'):
@@ -1529,6 +1559,8 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             # (geometry, bisection, as M11's contact share; no new number).
             a1_ = _ART.get(PH.get(ph, ph.lower()), 'tip')
             nx_ = [p2 for k2, p2, a2, b2 in ev if k2 == 'fric' and abs(a2 - t_off) < 1e-6 and _ART.get(PH.get(p2, p2.lower()), 'tip') != a1_]
+            if RTT and XART2 and nx_ and _RANK[_ART.get(PH.get(nx_[0], nx_[0].lower()), 'tip')] < _RANK[a1_]:
+                nx_ = []          # d56: the second is in front: release-to-target phasing times this hand-over
             if nx_:
                 ic = min(int(t_off * cps), nchunk - 1); xc = x[ic].copy()
                 tg1 = GC.target(PH.get(ph, ph.lower()), xc); A2 = float(frame_areas(GC.target(PH.get(nx_[0], nx_[0].lower()), xc), 40)[0].min())
