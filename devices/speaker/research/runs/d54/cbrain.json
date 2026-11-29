@@ -1,0 +1,111 @@
+{
+ "adj": {
+  "hold": {
+   "stop_vl": 0.8,
+   "stop_vd": 0.8
+  },
+  "tin": {
+   "stop_vd": 1.25
+  }
+ },
+ "log": [
+  {
+   "group": "sib",
+   "kind": "hold",
+   "value": 0.8,
+   "score": -3.3716833174228666,
+   "best_before": -3.357287070155144,
+   "secs": 254
+  },
+  {
+   "group": "sib",
+   "kind": "hold",
+   "value": 1.25,
+   "score": -3.376765763759613,
+   "best_before": -3.357287070155144,
+   "secs": 254
+  },
+  {
+   "group": "sib",
+   "kind": "tin",
+   "value": 0.8,
+   "score": -3.357053741812706,
+   "best_before": -3.357287070155144,
+   "secs": 248
+  },
+  {
+   "group": "sib",
+   "kind": "tin",
+   "value": 1.25,
+   "score": -3.372088062763214,
+   "best_before": -3.357287070155144,
+   "secs": 241
+  },
+  {
+   "group": "stop_vl",
+   "kind": "hold",
+   "value": 0.8,
+   "score": -3.3379046440124513,
+   "best_before": -3.357287070155144,
+   "secs": 240
+  },
+  {
+   "group": "stop_vl",
+   "kind": "hold",
+   "value": 1.25,
+   "score": -3.3409447968006134,
+   "best_before": -3.357287070155144,
+   "secs": 242
+  },
+  {
+   "group": "stop_vl",
+   "kind": "tin",
+   "value": 0.8,
+   "score": -3.336088889837265,
+   "best_before": -3.3379046440124513,
+   "secs": 242
+  },
+  {
+   "group": "stop_vl",
+   "kind": "tin",
+   "value": 1.25,
+   "score": -3.3573676377534865,
+   "best_before": -3.3379046440124513,
+   "secs": 246
+  },
+  {
+   "group": "stop_vd",
+   "kind": "hold",
+   "value": 0.8,
+   "score": -3.3130383998155595,
+   "best_before": -3.3379046440124513,
+   "secs": 245
+  },
+  {
+   "group": "stop_vd",
+   "kind": "hold",
+   "value": 1.25,
+   "score": -3.350326511263847,
+   "best_before": -3.3379046440124513,
+   "secs": 244
+  },
+  {
+   "group": "stop_vd",
+   "kind": "tin",
+   "value": 0.8,
+   "score": -3.3422380477190017,
+   "best_before": -3.3130383998155595,
+   "secs": 244
+  },
+  {
+   "group": "stop_vd",
+   "kind": "tin",
+   "value": 1.25,
+   "score": -3.3007923513650894,
+   "best_before": -3.3130383998155595,
+   "secs": 242
+  }
+ ],
+ "base": -3.357287070155144,
+ "best": -3.3007923513650894
+}
