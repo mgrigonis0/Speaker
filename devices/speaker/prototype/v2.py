@@ -659,6 +659,12 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 tgt = np.sqrt(g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07) * (v_ / C))
                 if glim == 0:
                     ej = tgt
+                elif tgt > ej and fp[56] > 0.0 and rel_idx[n] >= 0 and amin >= amp_:
+                    # d57 (V2_RELTAU = s): VTL's 3 ms onset limit is for the implosion; at a stop's release (REL_D after it,
+                    # the gap opening) the jet's noise rises at its own time constant. With 3 ms our t / k burst (0-5 ms)
+                    # sat 18-20 dB under the sung men's and their noise came 6-10 ms after the release: a bare tick
+                    # (crest 4.6-5.3 vs 3.2-3.8; runs/d57)
+                    ej += (1.0 - np.exp(-DT / fp[56])) * (tgt - ej)
                 elif tgt > ej and (gate == 1 or amin <= amp_):      # gate 2: the limit only while the gap is closing
                     ej += ae * (tgt - ej)
                 elif gfall > 0.0 and src != 0:
@@ -1020,6 +1026,7 @@ GJET = float(os.environ.get('V2_GJET', '0'))       # D25: glottal jet source (x 
 WALLG = float(os.environ.get('V2_WALL', '0'))      # D24: palate-wall source gain re the teeth dipole (0 = off, as before)
 WALLD = float(os.environ.get('V2_WALLD', '1.0'))   # D24: its distance past the constriction's exit, cm
 REL = os.environ.get('V2_REL', '0') == '1'
+RELSPAN = float(os.environ.get('V2_RELSPAN', '0'))   # d57: the release's span, cells under this area (cm^2; 0 = shut cells only)
 REL_D = 0.040          # s: after this the plan's own opening rules (continuity: the cap is the plan's area at t_rel + REL_D)
 # D24: initial rates of the constriction's area after a stop's release (cm²/s). Labial 35-50 and alveolar 20-30 measured
 # (Poort 1995, MIT thesis, articulator data, first 10 ms); velar not measured there: Stevens & Bickley's synthesis range
@@ -1062,7 +1069,16 @@ def release_arrays(releases, Af, Am, spf, N, ncell):
         if n0 is None: continue
         prev = at(max(0, n0 - step))[io:]; shut = np.where(prev <= 2 * FLOOR)[0]
         if not len(shut): continue
-        k = len(rr); lo_.append(io + shut.min()); hi_.append(io + shut.max()); rr.append(REL_RATE[ph] / FS)
+        lo, hi = shut.min(), shut.max()
+        if RELSPAN > 0.0:
+            # d57 (V2_RELSPAN = cm^2): the contact opens at the measured rate as a whole. The plan's closure is several
+            # cells, and only the fully shut ones took the rate: the cells beside them (k: 0.0078 cm^2, t: 0.0245) kept the
+            # plan's slow opening, so they became the narrowest gap and set the burst (k's gap 0.008 cm^2 5 ms after its
+            # release, the flow 1/6 of Bernoulli's; k burst 20 dB under the sung men's; runs/d57). The span is the
+            # contiguous cells under RELSPAN (Birkholz's constriction: within 0.2 cm^2 of the narrowest)
+            while lo > 0 and prev[lo - 1] < RELSPAN: lo -= 1
+            while hi < len(prev) - 1 and prev[hi + 1] < RELSPAN: hi += 1
+        k = len(rr); lo_.append(io + lo); hi_.append(io + hi); rr.append(REL_RATE[ph] / FS)
         n0s.append(max(0, n0 - step)); caps.append(at(n0s[-1] + D))
         idx[n0s[-1]:n0s[-1] + D] = k
     if not rr:
@@ -1151,7 +1167,8 @@ def geo_params():
             float(os.environ.get('V2_GJGATE', '0')),     # d51: fp[52], the glottal noise's laminar gate, Re_c (0 = off)
             float(os.environ.get('V2_GPOLE3', '0')),     # d51: fp[53], the glottal noise's third pole, x fc (0 = off)
             float(os.environ.get('V2_LABPOLE2', '0')),   # d51: fp[54], the lip jet's second pole (Hz; 0 = off)
-            float(os.environ.get('V2_GJSUB', '0'))]      # d56: fp[55], the glottal jet's sub-critical turbulence share (0 = off)
+            float(os.environ.get('V2_GJSUB', '0')),      # d56: fp[55], the glottal jet's sub-critical turbulence share (0 = off)
+            float(os.environ.get('V2_RELTAU', '0'))]     # d57: fp[56], the jet noise's onset time at a release (s; 0 = GATE_TAU)
 
 
 def _shut(f):
