@@ -8,6 +8,7 @@ Sources:
              (breathy, falsetto, mixed voice, pharyngeal, glissando, vibrato) and paired speech (same lyrics spoken)
   libri      LibriSpeech dev/test-clean + train-clean-100 shards with MFA phones (speech; 16 kHz)
   ours:TAG   renders/asr/TAG/*.wav (22 suite lines), phones from today's plan
+  lines:TAG  renders/lines/TAG/*.wav (d62_render: the 289 GTSinger phrases sung by our body), phones as planned
   vtl:TAG    renders/vtl/TAG/*.wav, phones from the segment files written with them"""
 import os, sys, glob, json, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -95,6 +96,17 @@ def _ours(tag):
                    phones=plan_phones(vt, ev, Tend), notes=plan_notes(notes))
 
 
+def _lines(tag):
+    from scipy.io import wavfile
+    for fn in sorted(glob.glob(HERE + '/../renders/lines/%s/*.wav' % tag)):
+        j = fn[:-4] + '.json'
+        if not os.path.exists(j): continue
+        m = json.load(open(j))
+        yield dict(id='lines/%s/%s' % (tag, os.path.basename(fn)[:-4]), corpus='ours', singer=tag, sex='M', mode='sung',
+                   load=(lambda fn=fn: (lambda r: (r[1].astype(float) / 32768.0, r[0]))(wavfile.read(fn))),
+                   phones=[tuple(p) for p in m['phones']], text=m['text'], src=m['src'])
+
+
 def plan_notes(notes):
     """timeline's notes are (midi, duration, first vowel), back to back from 0 (the first carries the lead-in)."""
     out = []; t = 0.0
@@ -164,6 +176,7 @@ def utterances(src, sex='M', **kw):
     elif src == 'libri': yield from _libri(sex, **kw)
     elif src == 'vocalset': yield from _vocalset(sex)
     elif src.startswith('ours:'): yield from _ours(src[5:])
+    elif src.startswith('lines:'): yield from _lines(src[6:])
     elif src.startswith('vtl:'): yield from _vtl(src[4:])
     else: raise ValueError(src)
 
