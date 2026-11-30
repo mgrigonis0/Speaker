@@ -1065,6 +1065,12 @@ _OPEN_CACHE = {}
 OPEN_MODE = os.environ.get('SPEAKER_OPEN_MODE', 'line')
 OPEN_JAW_MAX = float(os.environ.get('SPEAKER_OPEN_JAW_MAX', '1.2'))
 OPEN_ABOVE = float(os.environ.get('SPEAKER_OPEN_ABOVE', '0'))   # d34: no opening once the note >= this x the vowel's F1 (0 = off)
+# d61 (SPEAKER_SINGJAW, cm; 0 = off): a sung jaw. Singers open the jaw wider than speakers on every vowel, not only where the
+# note nears F1 (larger jaw opening in singing than in speech at the same pitch: Sundberg 1987, ch. 6; Mitchell et al.
+# 2003). Each vowel's posture is lowered by _jaw(x, d) (tongue body, blade, tip down d; lips part d / 2) on top of any
+# note-driven opening; the consonants' constrictions are laid on top as before. User 2026-11-30: "the singing I imagine
+# comes out more open than what Im hearing".
+SINGJAW = float(os.environ.get('SPEAKER_SINGJAW', '0'))
 
 
 def _jaw(x, d):
@@ -1436,6 +1442,8 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             o = np.argsort(pitch[0]); pitch = (pitch[0][o], pitch[1][o])
         for j, (fv, (t, v)) in enumerate(zip(vowel_notes(vt, pitch, Tend - TAIL, cps), vt)):
             P[j], a, f1 = opened(v, OPEN_K * fv); opening.append((float(t), v, round(fv, 1), round(a, 3), round(f1, 1)))
+    if SINGJAW > 0:
+        P = np.array([_jaw(p, SINGJAW) if v in T and v != 'sil' else p for p, (_, v) in zip(P, vt)])
     x = np.empty((nchunk, 9)); x[:] = P[0]
     sj = np.ones((nchunk, len(vt) + 1)); sj[:, len(vt)] = 0.0
     for j in range(1, len(vt)):

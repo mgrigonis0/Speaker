@@ -1,10 +1,11 @@
 """Sing the user's poem (2026-11-30) with today's default body: men's voice, a plain D minor tune per stanza (line 1
 rises, 2 falls back, 3 climbs, 4 resolves), one note per syllable, 0.38 s each, the last of a line 1.0 s.
-    python3 d60_poem.py   -> renders/poem/poem.mp3 (+ line wavs)"""
+    [POEM_TAG=x POEM_LINES=4] python3 d60_poem.py   -> renders/poem/[x/]poem.mp3 (+ line wavs)"""
 import os, sys, numpy as np, subprocess, multiprocessing as mp
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from scipy.io import wavfile
-OUT = os.path.join(HERE, '..', 'renders', 'poem'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(HERE, '..', 'renders', 'poem', os.environ.get('POEM_TAG', '')); os.makedirs(OUT, exist_ok=True)
+NL = int(os.environ.get('POEM_LINES', '20'))   # the first NL lines
 POEM = """Now's a time to write
 See offer words no fight to me
 When possible to ride a dragon
@@ -44,7 +45,7 @@ def one(i):
 
 
 if __name__ == '__main__':
-    with mp.get_context('fork').Pool(2) as p: fns = p.map(one, range(len(POEM)))
+    with mp.get_context('fork').Pool(2) as p: fns = p.map(one, range(min(NL, len(POEM))))
     parts = []
     for i, fn in enumerate(fns):
         sr, y = wavfile.read(fn); parts += [y.astype(float) / 32767, np.zeros(int((1.1 if i % 4 == 3 else 0.45) * sr))]
