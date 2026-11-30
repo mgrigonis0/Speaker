@@ -671,5 +671,11 @@
   "kind": "fitted",
   "since": "d56",
   "why": "a jet at Re 300-1200 is transitional, not laminar: half the noise below Re_c. Held aa floor -21.8 -> -25.3 dB (singer -34.1); 22 lines Whisper 0.714 -> 0.668, clicks 2 -> 5: bare t / k release bursts the noise had masked, the next model (runs/d56 s2). User 05:33 on listen_d56: 'overall C sounds most natural - I like it most' / 'make C default'."
+ },
+ "SPEAKER_CLOSFRIC": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d59",
+  "why": "every closure (stop or nasal) released into a fricative on the same organ hands over (task dynamics); the n of \"in sweet\" was held through 60 of the s's 85 ms and burst open like a t (runs/d58, d59): s re vowel -72 -> -26 dB, \"on the\" and the j of \"range\" open; 22 lines smooth -2.580 -> -2.558, clicks 5 -> 5. User 20:05 on listen_d57 A_C: \"Sweet wine now s is heard. Good.\" / 20:08 \"1 yes\" (make it default)."
  }
 }

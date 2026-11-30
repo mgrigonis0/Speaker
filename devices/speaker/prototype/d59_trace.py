@@ -1,5 +1,5 @@
 """d59: the tongue's narrowest area through each closure -> fricative join of a line, and the 2-8 kHz level (s re vowel).
-    [SPEAKER_CLOSFRIC=1] python3 d59_trace.py   (the sw line)"""
+    [SUITE_SLOW=2] python3 d59_trace.py LINE   (a suite line; slower with SUITE_SLOW, user rule 2026-11-30)"""
 import os, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 os.environ.setdefault('SUITE_SET', '3')
