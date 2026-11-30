@@ -1016,6 +1016,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 if cwall[c] == 1 and wm[c] == 0:
                     o_ += uw[c]
         out[n] = o_; ug_o[n] = ug; a1_o[n] = Amin
+        if trace:
+            tr[n, 10] = Amin     # d60: the glottal area (the folds' narrowest)
     return out, ug_o, a1_o, tr
 
 
