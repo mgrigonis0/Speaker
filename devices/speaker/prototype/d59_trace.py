@@ -5,7 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 os.environ.setdefault('SUITE_SET', '3')
 import voice
 from scipy.signal import butter, sosfiltfilt
-LINES = {'sw': ('sweet swans swim in sweet wine', [(50, .6), (52, .6), (53, .6), (52, .35), (50, .6), (48, 1.0)])}
+import asr_suite as _AS
+LINES = dict(_AS.SUITE)
 ln = sys.argv[1] if len(sys.argv) > 1 else 'sw'
 y, sr, art, M = voice.sing(*LINES[ln]); y = np.asarray(y, float); A = np.asarray(art['areas'])
 hb = sosfiltfilt(butter(4, [2000, 8000], 'band', fs=sr, output='sos'), y)

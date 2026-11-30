@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..'
 import sys
 B = sys.argv[1] if len(sys.argv) > 1 else 'D57R'; SUF = sys.argv[2] if len(sys.argv) > 2 else 'A_B'
 VER = {'A': 'D57A', 'B': B}
-LINES = {'itsfleece': 'm0', 'silentnight': 'm7', 'takemycoat': 'coat', 'sweetswans': 'sw', 'twinkle': 'n1', 'quickfox': 'n0', 'clementine': 'm3', 'coldnight': 'moon'}
+LINES = dict(a.split('=') for a in sys.argv[3].split(',')) if len(sys.argv) > 3 else {'itsfleece': 'm0', 'silentnight': 'm7', 'takemycoat': 'coat', 'sweetswans': 'sw', 'twinkle': 'n1', 'quickfox': 'n0', 'clementine': 'm3', 'coldnight': 'moon'}
 for ln, k in LINES.items():
     parts = []
     for src in VER.values():
