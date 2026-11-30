@@ -135,6 +135,21 @@ Workflow guards that enforce it:
      - **Patch chains:** any part fixed more than twice without an improvement the user heard (the two-patch limit).
   4. Judge the whole against the aim, not only the parts against their numbers: the user's test (e.g. "does 'row' sound like row") and the comparison with real recordings (spectrograms side by side) come first.
   5. Give a short plain digest with one recommended next step (a plan change if the data begs for it), keep the full audit in the device's `research/` folder, and build nothing until the user says "go".
+- **The ear is the objective, not the meters** (user rule, 2026-11-30, after ~40 hours of runs moved meters while "sweet"
+  still sounded like "tweet" and the s stayed harsh; Routine 2 existed and was not run). Enforced by `map_check.py`
+  from d58 on:
+  - **Ear target.** Every step's note opens with the user's current complaint, quoted word for word (e.g. "still tweet
+    wine", "s too sharp and hissy in the high end"). It also says how the step changes *that* sound. A step that can't
+    name an ear target is not the next step.
+  - **The meter must hear the complaint first.** A number is used only after it shows the complaint: our render against
+    the singers on the very word the user named. Until then it's a guess and must not steer anything.
+  - **Find the cause before training or tuning.** Locate where in the body the sound goes wrong (source, tract, onset,
+    timing) on the named word first. A long run is allowed only once a cause is known.
+  - **Short loops.** No more than ~1-2 hours of runs before the user hears whole lines (never cut-up clips) of the
+    targeted words.
+  - **Ear check.** The note closes with what the user heard on the target ("fixed", "not fixed", "worse"). A meter gain
+    the user doesn't hear counts as no gain.
+  - **Two strikes.** When the same complaint survives two steps, run Routine 2 at once, before proposing anything else.
 - **"Routine 2"** (the high-level check; user rule, 2026-11-04: "checks if your decisions have a high level view too, not just low level tunnel vision"). Routine 1 audits the work against the plan; Routine 2 audits the plan and the direction. Run it when the user says "routine 2", and on your own after a step fails its pass criteria or after three steps on the same problem, before proposing the next step:
   1. **Aim:** restate the outcome the user asked for, in their words, and where the work stands in the stage plan.
   2. **Trajectory:** list the recent steps on the current problem: what each was meant to fix, what the user heard, what the numbers say. Converging or circling?
