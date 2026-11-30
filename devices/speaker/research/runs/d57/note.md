@@ -39,3 +39,21 @@ Pack renders/listen_d57/<line>_men_A_B.mp3: A D57A | B D57R.
 **Reading (so far).** Confirmed: the burst is missing, not the transient too loud. The onset limit is one cause
 (fixed for t with V2_RELTAU, off by default); the release's geometry (a long contact opening as one slit, its air
 slow to move) is the other, and it needs an orifice model the explicit solver can carry. Open: k, p, the late voicing.
+
+## 4. The glottal brain (`d57_gbrain.py`, score.py SPEAKER_GBRAIN): re-adduction per voiceless consonant, trained on lines 200-259
+Target: the sung men's gap from the consonant's end to periodic voice (d57_voice, Boersma periodicity). Loss per
+consonant (ms + 0.5 dB). Grid of 12 (readd x shift) applied to all, per-consonant choice, guarded combination.
+- Stops learn: readd 0.5, earlier by 20-35 ms -> P 26 -> 10, T 22 -> 16, K 33 -> 23. S / SH best on the rules.
+  F / TH: the singers measure voiced there (gap -70 / -80), a bad target; left on the rules.
+- The guard (worst-4 lines >= -0.10) rejected every change, down to K alone (-0.136); the run would end on the rules.
+  Every pass, however small, moves single lines both ways (worst-4 -0.13..-0.19, best-4 +0.15..+0.32, sd 0.06-0.12):
+  the d56 floor (0.025) was for a 0.1% change, not for a real timing change. Not re-tuned mid-run.
+- Held out, stop-only candidate (gb_cand.json: P T K readd 0.5, shift -0.035 / -0.02 / -0.02), 22 lines, D57G vs D57A:
+  Whisper 0.668 -> 0.691, smooth -2.580 -> -2.620 (n0 'the quick brown fox' -0.34, m3 -0.17, m0 -0.12; moon +0.11),
+  clicks 5 -> 3, voice gap dist 25.9 -> 22.8 ms (t>V 45 -> 32, k>V 46 -> 35; singers 21 / 20), vot t 42 -> 35, k 43 -> 35.
+  Clips renders/listen_d57/gb/ (A then G, each normal + half speed).
+
+**Reading.** Prediction half right: earlier, faster re-adduction brings the voice back sooner after stops (still 10-15 ms
+late: vibration builds over cycles; the rest is the release, section 2) and it removes clicks, but whole-line clarity
+does not improve (smooth -0.04, one line -0.34). After s / sh the rules are already as close as this gesture gets.
+Not a default; the user's ears decide on the clips.
