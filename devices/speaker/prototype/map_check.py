@@ -140,7 +140,7 @@ def batch_records():
             txt = open(n, encoding='utf-8').read(); notes_txt += txt
             parts = ['Question', 'Prediction', 'Reading']
             if t[0] == 'd' and t[1:].isdigit() and int(t[1:]) >= 58:     # user rule 2026-11-30 (CONVENTIONS: the objective is a functional, quality model)
-                parts += ['Evidence', 'Mechanism', 'Tunnel check', 'Heard'] + (['Slow'] if int(t[1:]) >= 60 else [])
+                parts += ['Evidence', 'Mechanism', 'Tunnel check', 'Heard'] + (['Trace'] if int(t[1:]) >= 60 else [])
             for part in parts:
                 if ('**%s' % part) not in txt:
                     out.append(f'runs/{t}/note.md: no "{part}" part')
