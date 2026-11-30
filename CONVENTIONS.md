@@ -158,16 +158,20 @@ Workflow guards that enforce it:
        human physiology), and how far is ours from it? Is the step moving toward that, or patching around the gap?
     4. Does the step improve the whole voice (every word, both sexes, all pitches), or only the case in hand?
     5. Has the user heard a difference from the last two steps on this problem? If not, stop narrowing: run Routine 2.
-  - **Check slower too** (user rule, 2026-11-30: "The lines you give me are produced in a fast manner, always try them
-    slower for checking"). Every check is also run at a slower tempo: `SUITE_SLOW=2` (each note twice as long, same
-    pitches) for the renders and the meters, alongside the normal tempo. For a troublesome word, trace the tract's
-    movements on the slow line (`SUITE_SLOW=2 python3 d59_trace.py LINE`): what the tongue, lips, velum and folds do
-    there shows the cause more clearly. A fault at the fast tempo only is a timing fault; one at both is in the shapes or
-    the sources. The note says what the slow version showed.
+  - **Check slower too** (user rule, 2026-11-30: "always try them slower for checking"; refined 20:19). The model sung
+    slower is a different performance, not a magnified copy: movements reach their targets, overlap shrinks, and the
+    parts timed in fixed milliseconds (releases, re-adduction, the velum's travel) stay the same length. So:
+    - **Diagnosis traces the actual render, finely:** what the tongue, lips, velum and folds do sample by sample on the
+      line the user heard (a release or burst takes 1-5 ms; the plan's 10 ms frames are too coarse).
+    - **Troublesome words are also re-sung slower** (`SUITE_SLOW=2`: each note twice as long, same pitches; trace with
+      `SUITE_SLOW=2 python3 d59_trace.py LINE`) to answer one question: does the fault go away when the body has time?
+      Gone slow, bad fast: timing or coordination. Bad at both: the shape or the sound source. The fast line stays the test.
+    - **Lines for the user's close listening come at both tempos** (whole lines).
+    - The note says what the fine trace and the slow version showed.
   - **Enforced** by `map_check.py` from d58 on: every note has **Evidence.** (the user's words and/or the singer
     comparison), **Mechanism.** (what in the body is wrong or missing), **Tunnel check.** (the five answers) and
-    **Heard.** (what the user heard; a meter gain the user does not hear counts as no gain) and **Slow.** (what the slow
-    tempo showed).
+    **Heard.** (what the user heard; a meter gain the user does not hear counts as no gain) and **Slow.** (what the fine
+    trace and the slow tempo showed).
 - **"Routine 2"** (the high-level check; user rule, 2026-11-04: "checks if your decisions have a high level view too, not just low level tunnel vision"). Routine 1 audits the work against the plan; Routine 2 audits the plan and the direction. Run it when the user says "routine 2", and on your own after a step fails its pass criteria or after three steps on the same problem, before proposing the next step:
   1. **Aim:** restate the outcome the user asked for, in their words, and where the work stands in the stage plan.
   2. **Trajectory:** list the recent steps on the current problem: what each was meant to fix, what the user heard, what the numbers say. Converging or circling?
