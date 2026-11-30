@@ -21,3 +21,4 @@ devices/speaker/renders/vtl/
 devices/speaker/research/runs/d48/its_*.npz
 devices/speaker/research/runs/d48/m*_*.npz
 devices/speaker/research/runs/d48/n*_*.npz
+devices/speaker/research/runs/d57/gbrain_try_*.json
