@@ -158,6 +158,12 @@ STOPSON = os.environ.get('SPEAKER_STOPSON', '0') == '1'
 # did: the affricate rule), not to an open gap and back (ours: "words can" d held 20 ms, 33 ms open, then a 42 ms z:
 # the d was lost and the z had no hiss: heard "wirth"). Browman & Goldstein 1990: same-articulator gestures blend.
 HOMORG = os.environ.get('SPEAKER_HOMORG', '0') == '1'
+# d59 (SPEAKER_CLOSFRIC, runs/d59): every closure (stop or nasal) released into a fricative made by the same organ hands
+# over (task dynamics, as HOMORG's t / d -> s / z): "in sweet" held the n's contact (0.001-0.002 cm^2) through 60 of the
+# s's 85 ms, because the n's virtual target (past the wall) and the s's near-closed slit blend past the wall, and only stops
+# have a release; the s then burst open like a t ("in tweet", runs/d58). Closure -> closure stays excluded (d39 "antelope").
+CLOSFRIC = os.environ.get('SPEAKER_CLOSFRIC', '0') == '1'
+_FRICS = ('s', 'z', 'sh', 'zh', 'th', 'dh', 'f', 'v')
 XART = os.environ.get('SPEAKER_XART', '0') in ('1', '2')       # d49: M11's cluster wait only on the same articulator
 XART2 = os.environ.get('SPEAKER_XART', '0') == '2'             # d51: + recoverability (back-to-front clusters start late)
 _RANK = {'lips': 0, 'tip': 1, 'body': 2}
@@ -1780,7 +1786,8 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 # d39 (HOMORG without CLUSTER): only a stop released into its own fricative (d / t -> z / s) hands over;
                 # the general cluster hand-over also took n -> t ("antelope") and made a click there (d39 click meter)
                 if not CLUSTER and not (overlays[j][1] in ('d', 't') and overlays[q][1] in ('z', 's')) \
-                        and not (overlays[j][1] in ('dj', 'tj') and overlays[q][1] in ('zh', 'sh')): continue   # d52: an affricate's own release
+                        and not (overlays[j][1] in ('dj', 'tj') and overlays[q][1] in ('zh', 'sh')) \
+                        and not (CLOSFRIC and ov_key[j][0] and overlays[q][1] in _FRICS): continue   # d52: an affricate's own release; d59
                 b_ = ov_hold[j][1]
                 if ov_hold[q][0] > ov_hold[j][0] and abs(ov_hold[q][0] - b_) < 0.005:
                     T_ = ov_tin[q]
