@@ -41,4 +41,6 @@ makes the fricative take the organ over from the closure, for nasals as for stop
 **Reading.** Prediction right on the plan: the s of "in sweet" sounds (-72 -> -26 dB re vowel), "on the" and the j of
 "range" open. One new click at the j of "range". Default waits for the user.
 
-**Heard.** Pending.
+**Heard.** User 20:05: "Sweet wine now s is heard. Good." Everything more or less intelligible except "home home on
+the range" (not sure of the words). Whisper agrees: D57A "FOMO MUNGER INTRO THE BEAR ON THE ANTALOPEL", D59C "Fononongva
+intweva birongva antelope" (home -> fo, on the range -> nongva).
