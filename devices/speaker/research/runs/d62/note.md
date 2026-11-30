@@ -33,6 +33,21 @@ The narrow stretch (< 0.5 cm^2) of t d n l is 1.6-2.5 cm, sometimes 4.6-5.7 cm (
 m5 d 2.71, l 4.81; m3 l 1.61; n1 t 4.45). The six cells just behind it are 0.3-0.7 cm^2: the tongue body sits high
 right behind the contact. (EPG / MRI: an alveolar contact is ~1 cm.)
 
+## 4. On 289 phrases (renders/lines/L62: the GTSinger tenor's own words and notes, today's default; n 80-130)
+| | speech F2 / F3 | sung | ours (289 phrases) |
+|---|---|---|---|
+| d | 1644 / 2465 | 1590 / 2657 | 1417 / 2201 |
+| n | 1519 / 2269 | 1445 / 2284 | 873 / 2054 |
+| l | 1364 / 2433 | 1354 / 2644 | 1393 / 2342 |
+Locus slopes: ours like the sung (loose fits everywhere; the meter does not separate).
+**The vowels too** (`d62_vform.py`, middles, F1 / F2 / F3): ours F3 2088-2408 against the tenor sung 2530-2735,
+speech 2251-2591, NUS's six men sung 2381-2688; front vowels' F2 low too (iy 1804 vs 1988 / 2155, ih 1660 vs 1850 /
+1836, ae 1427 vs 1598 / 1523). F1 alike. **The low F3 is the whole tract's, not the consonants'.**
+Our vowels' tract length (frame_areas): 17.7-19.0 cm with the singer's posture (V2_SING: larynx 0.8 cm down, the
+hypopharynx widened), 16.5-17.8 cm without; a uniform tube with the singers' F3 (2550-2700) is ~16.2-16.9 cm.
+Even the speech posture leaves F3 at 2140-2460: the body is a larger man than these singers, and the singer's posture
+adds 1.2 cm. Pack renders/listen_d62/all.mp3 (ours | the tenor, 12 phrases).
+
 **Mechanism.** g_cons.target lays only the tip's constriction on the vowel's tongue body; the body behind the contact
 is the vowel's (and the tip's virtual target past the wall drags the blade up with it). Nothing sets how much space
 the consonant leaves behind its contact: there is no tongue-body gesture of the consonant's own.
@@ -46,8 +61,9 @@ the consonant leaves behind its contact: there is no tongue-body gesture of the 
 4. Every t d n l s z r, every line.
 5. The user's description led straight here; nothing changed yet.
 
-**Reading.** Prediction right on the formants and the plan: our tip consonants are darker than the same men speaking
-or singing, with the tongue high behind a long contact. Small n for ours (7-24): the poem and more lines next.
+**Reading.** On 22 lines our tip consonants looked darker; on 289 phrases the darkness is the whole voice: every vowel's
+F3 300-500 Hz under the singers', from a tract 1-2.5 cm longer than theirs (body size + the singer's lowered larynx).
+The buttery sound is first the whole tract's length and shape; the consonants' own tongue body comes after.
 
 **Heard.** Pending.
 
