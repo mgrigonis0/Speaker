@@ -135,21 +135,32 @@ Workflow guards that enforce it:
      - **Patch chains:** any part fixed more than twice without an improvement the user heard (the two-patch limit).
   4. Judge the whole against the aim, not only the parts against their numbers: the user's test (e.g. "does 'row' sound like row") and the comparison with real recordings (spectrograms side by side) come first.
   5. Give a short plain digest with one recommended next step (a plan change if the data begs for it), keep the full audit in the device's `research/` folder, and build nothing until the user says "go".
-- **The ear is the objective, not the meters** (user rule, 2026-11-30, after ~40 hours of runs moved meters while "sweet"
-  still sounded like "tweet" and the s stayed harsh; Routine 2 existed and was not run). Enforced by `map_check.py`
-  from d58 on:
-  - **Ear target.** Every step's note opens with the user's current complaint, quoted word for word (e.g. "still tweet
-    wine", "s too sharp and hissy in the high end"). It also says how the step changes *that* sound. A step that can't
-    name an ear target is not the next step.
-  - **The meter must hear the complaint first.** A number is used only after it shows the complaint: our render against
-    the singers on the very word the user named. Until then it's a guess and must not steer anything.
-  - **Find the cause before training or tuning.** Locate where in the body the sound goes wrong (source, tract, onset,
-    timing) on the named word first. A long run is allowed only once a cause is known.
-  - **Short loops.** No more than ~1-2 hours of runs before the user hears whole lines (never cut-up clips) of the
-    targeted words.
-  - **Ear check.** The note closes with what the user heard on the target ("fixed", "not fixed", "worse"). A meter gain
-    the user doesn't hear counts as no gain.
-  - **Two strikes.** When the same complaint survives two steps, run Routine 2 at once, before proposing anything else.
+- **The objective is a functional, quality model; tests only judge it** (user rules, 2026-11-30, after ~40 hours of
+  runs moved meters while "sweet" still sounded like "tweet" and the s stayed harsh; Routine 2 existed and was not run).
+  - **Objective:** a working physical singing body that sings any typed text clearly and naturally, built from physics,
+    anatomy and measured singers. Each step adds or corrects a piece of the mechanism. Tuning settings until a test
+    passes is not a step.
+  - **Tests judge the model, they are not the goal.** The user's listening and side-by-side comparisons with the
+    singers are the test of quality; meters only check a diagnosis. A user complaint ("still tweet wine", "s too sharp
+    and hissy in the high end") is evidence that a mechanism is wrong or missing. The step finds that mechanism and
+    models it properly, so the fix holds for every word it touches, not only the named one.
+  - **A meter must show the problem first.** A number steers nothing until it shows the complaint on the named word,
+    ours against the singers.
+  - **Find the cause before tuning or training.** Long runs only once a cause in the body is known.
+  - **Short loops.** No more than ~1-2 hours of runs before the user hears whole lines (never cut-up clips).
+  - **Tunnel-vision check** (user rule, 2026-11-30: "you've limited yourself to a narrow solution searching instead of
+    constantly looking how to holistically upgrade the patch"). Before proposing a step, before any run over an hour,
+    and in every note, answer in writing:
+    1. Am I searching settings of one existing part, or asking what the whole body is missing or doing wrong?
+    2. What are all the places in the body this sound could come from (source, noise generation, tract shape, cavities,
+       radiation, timing, the brain's gestures)? Which have I ruled out by measurement, and which have I not looked at?
+    3. What would a complete, quality version of this part of the body look like (literature, working synthesisers,
+       human physiology), and how far is ours from it? Is the step moving toward that, or patching around the gap?
+    4. Does the step improve the whole voice (every word, both sexes, all pitches), or only the case in hand?
+    5. Has the user heard a difference from the last two steps on this problem? If not, stop narrowing: run Routine 2.
+  - **Enforced** by `map_check.py` from d58 on: every note has **Evidence.** (the user's words and/or the singer
+    comparison), **Mechanism.** (what in the body is wrong or missing), **Tunnel check.** (the five answers) and
+    **Heard.** (what the user heard; a meter gain the user does not hear counts as no gain).
 - **"Routine 2"** (the high-level check; user rule, 2026-11-04: "checks if your decisions have a high level view too, not just low level tunnel vision"). Routine 1 audits the work against the plan; Routine 2 audits the plan and the direction. Run it when the user says "routine 2", and on your own after a step fails its pass criteria or after three steps on the same problem, before proposing the next step:
   1. **Aim:** restate the outcome the user asked for, in their words, and where the work stands in the stage plan.
   2. **Trajectory:** list the recent steps on the current problem: what each was meant to fix, what the user heard, what the numbers say. Converging or circling?

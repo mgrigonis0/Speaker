@@ -127,7 +127,7 @@ def check():
 
 def batch_records():
     """Rule 5 (2026-11-10, PLAN §3): the batches under research/runs/. Every folder holds a scoreboard.json or a note.md;
-    every note.md has its three parts (Question, Prediction, Reading), from d58 also Ear target / Ear check; every scoreboard's tag is named in some note.md
+    every note.md has its three parts (Question, Prediction, Reading), from d58 also Evidence / Mechanism / Tunnel check / Heard; every scoreboard's tag is named in some note.md
     (its own or its stage's), except r41 / r43, which were read in from the R41 / R43 tables; BASELINE names a run that exists."""
     d = os.path.join(RES, 'runs'); out = []
     if not os.path.isdir(d):
@@ -139,8 +139,8 @@ def batch_records():
         if os.path.exists(n):
             txt = open(n, encoding='utf-8').read(); notes_txt += txt
             parts = ['Question', 'Prediction', 'Reading']
-            if t[0] == 'd' and t[1:].isdigit() and int(t[1:]) >= 58:     # user rule 2026-11-30 (CONVENTIONS: the ear is the objective)
-                parts += ['Ear target', 'Ear check']
+            if t[0] == 'd' and t[1:].isdigit() and int(t[1:]) >= 58:     # user rule 2026-11-30 (CONVENTIONS: the objective is a functional, quality model)
+                parts += ['Evidence', 'Mechanism', 'Tunnel check', 'Heard']
             for part in parts:
                 if ('**%s' % part) not in txt:
                     out.append(f'runs/{t}/note.md: no "{part}" part')
