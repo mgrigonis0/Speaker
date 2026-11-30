@@ -25,7 +25,7 @@ def singer(r):
         seq = [w for w in words[i:] if w[0] not in ('', 'sp', 'ap')][:len(want)]
         if [w[0] for w in seq] == [re.sub(r"[^a-z']", '', w) for w in want]:
             sr, x = wavfile.read(r['src'][:-5] + '.wav'); x = x.astype(float)
-            return mono(x[int((seq[0][1] - 0.05) * sr):int((seq[-1][2] + 0.15) * sr)], sr)
+            return mono(x[max(0, int((seq[0][1] - 0.05) * sr)):int((seq[-1][2] + 0.15) * sr)], sr)
     return None
 
 

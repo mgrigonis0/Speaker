@@ -3,7 +3,7 @@ sys.path.insert(0, '.')
 import d60_rf3 as RF, d44_corpus as C
 from scipy.signal import resample_poly
 VOW = RF.VOW
-for src, mode in (('gt', 'speech'), ('gt', 'sung'), ('ours:D59C', 'sung')):
+for src, mode in (('gt', 'speech'), ('gt', 'sung'), ('ours:D59C', 'sung'), ('lines:L62', 'sung')):
     R = {}
     for u in C.utterances(src):
         if u['sex'] != 'M' or u['mode'] != mode: continue
