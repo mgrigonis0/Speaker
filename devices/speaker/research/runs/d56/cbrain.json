@@ -282,6 +282,295 @@
    "done": true,
    "keep": 1.0,
    "best": -3.4657266557216646
+  },
+  {
+   "group": "fric",
+   "kind": "hold",
+   "value": 0.85,
+   "mean": -3.463178423047066,
+   "score": -3.694037285447121,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.33,
+     "work and the weather"
+    ],
+    [
+     -0.25,
+     "what was i made for"
+    ]
+   ],
+   "secs": 524
+  },
+  {
+   "group": "fric",
+   "kind": "hold",
+   "value": 1.18,
+   "mean": -3.4526356548070907,
+   "score": -3.550909289717674,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.17,
+     "work and the weather"
+    ],
+    [
+     -0.08,
+     "when you and i were forever wild"
+    ]
+   ],
+   "secs": 530
+  },
+  {
+   "group": "fric",
+   "kind": "hold",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4657266557216646
+  },
+  {
+   "group": "fric",
+   "kind": "tin",
+   "value": 0.85,
+   "mean": -3.474712201952934,
+   "score": -3.6090666145086288,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.2,
+     "when you and i were forever wild"
+    ],
+    [
+     -0.12,
+     "work and the weather"
+    ]
+   ],
+   "secs": 528
+  },
+  {
+   "group": "fric",
+   "kind": "tin",
+   "value": 1.18,
+   "mean": -3.4610055193305014,
+   "score": -3.562710891664028,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.14,
+     "i feel it in the air telephone wires"
+    ],
+    [
+     -0.1,
+     "thing that you like"
+    ]
+   ],
+   "secs": 530
+  },
+  {
+   "group": "fric",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4657266557216646
+  },
+  {
+   "group": "nasal",
+   "kind": "hold",
+   "value": 0.85,
+   "mean": -3.4625652849674227,
+   "score": -3.6307962357997896,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.19,
+     "close enough to touch"
+    ],
+    [
+     -0.17,
+     "don't you let it go"
+    ]
+   ],
+   "secs": 532
+  },
+  {
+   "group": "nasal",
+   "kind": "hold",
+   "value": 1.18,
+   "mean": -3.4602949902415276,
+   "score": -3.756227521598339,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.37,
+     "like we're not scared of what is coming next"
+    ],
+    [
+     -0.35,
+     "and when times were rough"
+    ]
+   ],
+   "secs": 534
+  },
+  {
+   "group": "nasal",
+   "kind": "hold",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4657266557216646
+  },
+  {
+   "group": "nasal",
+   "kind": "tin",
+   "value": 0.85,
+   "mean": -3.4660844072699546,
+   "score": -3.6109188064932822,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.23,
+     "close enough to touch"
+    ],
+    [
+     -0.14,
+     "when times were rough"
+    ]
+   ],
+   "secs": 528
+  },
+  {
+   "group": "nasal",
+   "kind": "tin",
+   "value": 1.18,
+   "mean": -3.4730539962649347,
+   "score": -3.7218453332781793,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.61,
+     "and saying us"
+    ],
+    [
+     -0.14,
+     "and when times were rough"
+    ]
+   ],
+   "secs": 526
+  },
+  {
+   "group": "nasal",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4657266557216646
+  },
+  {
+   "group": "liquid",
+   "kind": "hold",
+   "value": 0.85,
+   "mean": -3.464293460547924,
+   "score": -3.708898465335369,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.48,
+     "like we're not scared of what is coming next"
+    ],
+    [
+     -0.2,
+     "just love me yeah"
+    ]
+   ],
+   "secs": 526
+  },
+  {
+   "group": "liquid",
+   "kind": "hold",
+   "value": 1.18,
+   "mean": -3.4576775208115578,
+   "score": -3.6341873183846474,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.31,
+     "like we're not scared of what is coming next"
+    ],
+    [
+     -0.21,
+     "close enough to touch"
+    ]
+   ],
+   "secs": 530
+  },
+  {
+   "group": "liquid",
+   "kind": "hold",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4657266557216646
+  },
+  {
+   "group": "liquid",
+   "kind": "tin",
+   "value": 0.85,
+   "mean": -3.4561833798885346,
+   "score": -3.581234222650528,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.16,
+     "i let my guard down"
+    ],
+    [
+     -0.14,
+     "there's a fire starting in my heart"
+    ]
+   ],
+   "secs": 527
+  },
+  {
+   "group": "liquid",
+   "kind": "tin",
+   "value": 1.18,
+   "mean": -3.471900115907192,
+   "score": -3.629705975949764,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.25,
+     "like we're not scared of what is coming next"
+    ],
+    [
+     -0.15,
+     "just love me yeah"
+    ]
+   ],
+   "secs": 532
+  },
+  {
+   "group": "liquid",
+   "kind": "tin",
+   "done": true,
+   "keep": 1.0,
+   "best": -3.4657266557216646
+  },
+  {
+   "group": "glide",
+   "kind": "hold",
+   "value": 0.85,
+   "mean": -3.46063866764307,
+   "score": -3.7043851271271704,
+   "best_before": -3.4657266557216646,
+   "worst": [
+    [
+     -0.34,
+     "you took a step back"
+    ],
+    [
+     -0.25,
+     "and when times were rough"
+    ]
+   ],
+   "secs": 543
   }
  ],
  "base": -3.4657266557216646,
