@@ -209,6 +209,11 @@ CB_GROUP = {'P': 'stop_vl', 'T': 'stop_vl', 'K': 'stop_vl', 'B': 'stop_vd', 'D':
             'S': 'sib', 'Z': 'sib', 'SH': 'sib', 'ZH': 'sib', 'F': 'fric', 'V': 'fric', 'TH': 'fric', 'DH': 'fric',
             'M': 'nasal', 'N': 'nasal', 'NG': 'nasal', 'L': 'liquid', 'R': 'liquid', 'W': 'glide', 'Y': 'glide', 'HH': 'h'}
 CB = _vbadj(os.environ.get('SPEAKER_CBRAIN', ''))
+# d57: the brain's glottis (residual): per voiceless consonant (P T K S SH F TH) a scale of the rules' re-adduction
+# time ('readd': GL_READD after a stop's release, FR_READD past a fricative's end) and a shift of the re-adduction's
+# start ('shift', s; < 0 earlier). {} = the rules exactly. d57_gbrain.py trains it on the sung men's voice onsets.
+GB = _vbadj(os.environ.get('SPEAKER_GBRAIN', ''))
+_GBR = GB.get('readd', {}); _GBS = GB.get('shift', {})
 VPOBS = os.environ.get('SPEAKER_VPOBS', '0') == '1'
 VPOBS_SET = set(os.environ.get('SPEAKER_VPOBS_SET', 'fric,stop,homo,dh').split(','))   # d52: which joins        # d52: port lowering centred on the obstruent's release     # d44: the velum's contact margin (see build())
 VP_MAXA = float(os.environ.get('SPEAKER_VPMAXA', '0'))         # d44: a nasal's port area, cm^2 (0 = Story's a_np)
@@ -1603,7 +1608,8 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 # -1..-2 dB re the vowel); the folds are together by the release instead of a VOT after it (the cluster's
                 # one glottal gesture ends with the stop, as the s-stop cluster's does, d34)
                 tp = max(t_on + 0.005, t_off - GL_READD - 0.005); t_rd = tp
-            g = np.minimum(_mj(tt, t_on, tp), np.where(tt < t_rd, 1.0, 1 - _mj(tt, t_rd, t_rd + GL_READD)))
+            grd = GL_READD * _GBR.get(ph, 1.0); t_rd = max(t_on + 0.005, t_rd + _GBS.get(ph, 0.0)); tp = min(tp, t_rd)
+            g = np.minimum(_mj(tt, t_on, tp), np.where(tt < t_rd, 1.0, 1 - _mj(tt, t_rd, t_rd + grd)))
             addu = np.minimum(addu, 1 - (1 - H_ADD) * g)
         elif JH_ADD < 1.0 and k == 'fric' and ph == 'ZH' and any(p_ == 'D' and abs(b_ - t_on) < 1e-6 for k_, p_, a_, b_ in ev):
             # d50 (SPEAKER_JH_ADD): the affricate j's own glottis. The sung men's jh is mostly voiceless through its
@@ -1630,8 +1636,9 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 # d45: the fricative's opening peaks mid-fricative and the folds are back together by FR_READD after
                 # its end (Loefqvist & Yoshioka 1980: the glottal gesture of s ends near the fricative's offset); the
                 # symmetric window (+-CV_TRANS around the hold) kept the next sonorant / vowel breathy ("sweet")
-                wr = np.clip(1 - (tt - mid) / (0.5 * (t_off - t_on) + FR_READD), 0, 1)
-                w = np.where(tt > mid, wr, w)
+                frd = FR_READD * _GBR.get(ph, 1.0); m2 = mid + _GBS.get(ph, 0.0)
+                wr = np.clip(1 - (tt - m2) / max(0.5 * (t_off - t_on) + frd, 0.005), 0, 1)
+                w = np.where(tt > m2, np.minimum(wr, np.where(tt > mid, 1.0, w)), w)
             ha = H_ADD_H
             if k == 'h' and H_ADDV > 0:
                 # after a voiced sound: a vowel within 0.6 s before it and no voiceless obstruent ending at its onset
