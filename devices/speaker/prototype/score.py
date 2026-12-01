@@ -566,6 +566,9 @@ def targets():
             # sets below via _VOPEN (see the end of targets()).
             pass
         if 'er_d37' in C: _T['er'] = np.array(C['er_d37']['x'])   # d37: the r-coloured vowel (used with SPEAKER_ERV)
+        # d66 (SPEAKER_ERFIT=d66): the er refitted to the published men's er / ah ratios (Hillenbrand et al. 1995) in our body:
+        # F 431 / 1384 / 1620 (d37's 2008 F3 target was an LPC merge of F2 / F3; "words" sang "woods", runs/d66)
+        if os.environ.get('SPEAKER_ERFIT', '') == 'd66' and 'er_d66' in C: _T['er'] = np.array(C['er_d66']['x'])
         if os.environ.get('SPEAKER_JOPEN', '0') == '1':      # d37: the same j formants with the palatal channel 0.243 -> 0.300 cm^2
             _T['j'] = np.array(C['j_open']['x'])
         w = _T['uu'].copy(); w[7] = GC.h_lips(W_LIP); _T['w'] = w
