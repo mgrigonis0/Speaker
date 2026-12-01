@@ -95,6 +95,12 @@ VELTIP = os.environ.get('SPEAKER_VELTIP', '0') == '1'
 VELTIP_K = float(os.environ.get('SPEAKER_VELTIP_K', '0.0'))
 LOCUS = os.environ.get('SPEAKER_LOCUS', '0') == '1'
 LLOCUS = float(os.environ.get('SPEAKER_LLOCUS', '0'))
+# d65 (SPEAKER_CBODY = s, -1..1; 0 = off): the tongue body under a tip consonant, the hard / soft axis (user 2026-12-01: the
+# consonant's "composition"; Russian's hard / soft series differ only here: hard = the body raised and backed toward the
+# soft palate, soft = raised and fronted toward the hard palate, at a similar height; Padgett et al. 2024, ultrasound).
+# s > 0 moves the body forward by s x (the /i/ body - the /u/ body) (soft), s < 0 back (hard); the tip is laid after.
+CBODY = float(os.environ.get('SPEAKER_CBODY', '0'))
+CBODY_SET = ('t', 'd', 'n', 'l', 's', 'z', 'th', 'dh')
 LCODA = os.environ.get('SPEAKER_LCODA', '0') == '1'
 # d48 (SPEAKER_LDGEOM = cm, 0 off): the labiodental's own geometry. In f / v the lower lip is drawn back under the upper
 # incisors (VTL JD3 "ll-dental-fricative": lip protrusion -0.36 / -0.17, jaw retracted; the lip opening 0.16-0.31 cm in
@@ -201,6 +207,21 @@ def target(cons, x):
                         if _dorsal_min(x) < lim: hi_ = m_
                         else: lo_ = m_
                     x[0:3] = x0b + lo_ * (np.array(D['body']) - x0b)
+    if CBODY != 0.0 and cons in CBODY_SET:
+        import score as _SC
+        Tv = _SC.targets()                                  # the axis: the /i/ body minus the /u/ body (front vs back)
+        dv = np.array(Tv['ii'][0:3], float) - np.array(Tv['uu'][0:3], float); x0b = x[0:3].copy()
+        x[0:3] = x0b + CBODY * dv
+        # guard: the body may move but not make a second channel behind the place narrower than the context's (or 0.3 cm^2):
+        # at s = 1 the soft l shut against the palate (0.00 cm^2)
+        lim = min(_dorsal_min(np.r_[x0b, x[3:]]), 0.3)
+        if _dorsal_min(x) < lim:
+            lo_, hi_ = 0.0, 1.0
+            for _ in range(8):
+                m_ = 0.5 * (lo_ + hi_); x[0:3] = x0b + m_ * CBODY * dv
+                if _dorsal_min(x) < lim: hi_ = m_
+                else: lo_ = m_
+            x[0:3] = x0b + lo_ * CBODY * dv
     if place in ('dental', 'alveolar', 'postalveolar'):
         # dental: the front-most wall point (the incisor edge itself is where the lip tube starts: a constriction
         # there would fall between the two tubes)
