@@ -34,8 +34,16 @@ more likely to call the first hissy.
 4. Every s z sh f th; the ring is in every sound.
 5. Ear test: five s-lines, four variants (renders/words/s_*).
 
+## Low-frequency pops (user 20:03: "the Ss now produce some lower frequency pops. but overall, the rolloff is good")
+`d69_pop.py` (20-300 Hz, 5 ms, re the neighbouring vowel; men sung): the s's middle GT -27.8 / NUS -24.3 / ours -50.6.
+Around the edges (median time course): into an s the reals' low band falls to a -26 dB floor and stays, ours to -52;
+out of it the reals jump from their floor (-36) to the vowel within ~10 ms, ours rise from -52 over ~25 ms. Our s's are
+dead silent below 300 Hz (the jet noise is high-passed at 200 Hz, V2_SRC): against that silence a voice's stop and
+start may read as a pop. Not yet located on the user's files (which file, which words: asked). The click meter (d39)
+flags nothing new in any variant.
+
 **Reading.** Pending.
 
-**Heard.** Pending.
+**Heard.** 20:03: the rolloff is good (s_opole2 / s_both, which: asked); "lower frequency pops" in the s's.
 
 **Trace.** Spectra of renders; the 17.5 kHz ring's trace next.
