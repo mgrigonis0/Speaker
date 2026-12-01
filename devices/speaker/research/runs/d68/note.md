@@ -36,6 +36,9 @@ plan's area 0.30 s on), which could be the next closure: "time"'s ay 50 dB (74),
 cap for a followed release): s1_full2 / words full2, levels as the default's; clicks per line: stanza line00 x5.8,
 line01 x5.3 / x4.9; audition line02 x8.6, line03 x4.1, line06 x4.7.
 
+**Heard (full2).** User 19:08: "first words and first poem files sound better. so we're sticking to that": the
+default (lateral + er66 + CBODY -1) stays; the d68 additions (ALVPLACE, LOCUSW, RELFOLLOW, GSTR r) stay off.
+
 **Mechanism.** The coronals' own tongue body is pulled too little (and the hard body pulls it back further).
 
 **Tunnel check.**
