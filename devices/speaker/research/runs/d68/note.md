@@ -30,6 +30,12 @@ Full = (b) + RELFOLLOW + GSTR r 0.5. Clicks per line (d39): audition default lin
 x9.2, line03 x4.1 ("people"), line06 x4.7; stanza default line00 x4.0 | full line00 x5.8, line01 x5.3 / x5.1 (t into
 uw, z into n). renders/poem/s1_full, renders/words/full.
 
+**Heard (full).** User 18:57: "second poem sound dissapears, words 'time' and 'a' in 'a dragon'. but yes, first poem
+file and first words file is better" (the default over full). Cause (my bug): a followed release kept the cap (the
+plan's area 0.30 s on), which could be the next closure: "time"'s ay 50 dB (74), "a dragon"'s a 31 dB (73). Fixed (no
+cap for a followed release): s1_full2 / words full2, levels as the default's; clicks per line: stanza line00 x5.8,
+line01 x5.3 / x4.9; audition line02 x8.6, line03 x4.1, line06 x4.7.
+
 **Mechanism.** The coronals' own tongue body is pulled too little (and the hard body pulls it back further).
 
 **Tunnel check.**

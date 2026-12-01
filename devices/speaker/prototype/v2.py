@@ -457,8 +457,9 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             if ri >= 0 and rel_lo[ri] <= c <= rel_hi[ri]:
                 # D24 (runs/d24): a stop's release opens at the measured rate (Poort 1995; Stevens & Bickley), not the plan's
                 ra = abs(rel_rate[ri]) * (n - rel_n0[ri])
-                if ra > rel_cap[ri, c]:
-                    ra = rel_cap[ri, c]
+                if ra > rel_cap[ri, c] and not (fp[57] > 0.0 and rel_rate[ri] > 0.0):
+                    ra = rel_cap[ri, c]     # d68: not for a followed release: its cap (the plan 0.30 s on) can be the NEXT
+                                            # closure, which held the vowel shut ("time" -24 dB, "a dragon" -42 dB; user 18:57)
                 if fp[57] > 0.0 and rel_rate[ri] > 0.0:
                     # d68 (V2_RELFOLLOW): the contact opens at the measured rate whatever the plan does: with the tip on the
                     # ridge the plan's opening jumped 0.15 -> 0.28 cm^2 in 2 ms after a t (a click; runs/d68). Until the
