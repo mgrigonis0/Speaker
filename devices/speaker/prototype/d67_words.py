@@ -7,6 +7,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from scipy.io import wavfile
 TAG = os.environ.get('WORDS_TAG', 'default')
 OUT = os.path.join(HERE, '..', 'renders', 'words', TAG); os.makedirs(OUT, exist_ok=True)
+LINES_S = ["See offer words no fight to me", "sweet swans swim in sweet wine", "seven silver stars sing softly",
+           "its fleece was white as snow", "kiss the sea goodbye"]
 LINES = ["light love late lake lone",                 # l starting a word
          "blue play clean fly glow slow",             # l after a consonant
          "all feel cold world girl help milk",        # l ending a syllable
@@ -19,6 +21,7 @@ LINES = ["light love late lake lone",                 # l starting a word
          "really rule real rolling lyrics",           # both
          "when alone is night",                       # the user's n
          "girl world early morning"]
+if os.environ.get('WORDS_SET') == 's': LINES = LINES_S
 TUNE = [50, 52, 53, 55, 53, 52, 50, 48, 50, 52, 53, 55, 57]
 
 
