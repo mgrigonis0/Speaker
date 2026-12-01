@@ -49,6 +49,7 @@ target (merged formants), not a missing mechanism.
 **Reading.** (1) Prediction right: the reals' l has a 2-2.5 kHz dip, ours had none; the lateral makes it and keeps F1-F3
 on the reals'. (2) The er was fitted to an LPC artefact; refitted to published ratios.
 
-**Heard.** Pending (s1_er66, s1_lat).
+**Heard.** User 07:18: s1_er66 "thats it. thats how r in words is supposed to sound"; s1_lat: "the l comes out a bit
+softer than in the previous generation".
 
 **Trace.** Static ("a la lee") renders for the fit; the per-sample engine runs the pocket (finite).
