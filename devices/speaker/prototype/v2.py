@@ -456,10 +456,10 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             ri = rel_idx[n]
             if ri >= 0 and rel_lo[ri] <= c <= rel_hi[ri]:
                 # D24 (runs/d24): a stop's release opens at the measured rate (Poort 1995; Stevens & Bickley), not the plan's
-                ra = rel_rate[ri] * (n - rel_n0[ri])
+                ra = abs(rel_rate[ri]) * (n - rel_n0[ri])
                 if ra > rel_cap[ri, c]:
                     ra = rel_cap[ri, c]
-                if fp[57] > 0.0:
+                if fp[57] > 0.0 and rel_rate[ri] > 0.0:
                     # d68 (V2_RELFOLLOW): the contact opens at the measured rate whatever the plan does: with the tip on the
                     # ridge the plan's opening jumped 0.15 -> 0.28 cm^2 in 2 ms after a t (a click; runs/d68). Until the
                     # measured opening reaches the plan's area it is the area; then the plan takes over.
@@ -1113,6 +1113,10 @@ def release_arrays(releases, Af, Am, spf, N, ncell):
         return np.maximum(h00 * Af[i0] + h10 * Am[i0] + h01 * Af[i0 + 1] + h11 * Am[i0 + 1], FLOOR)
     io = int(0.55 * (ncell - 1)) + 1; lo_, hi_, rr, n0s, caps = [], [], [], [], []
     D = int(REL_D * FS); step = int(FS / 4000)
+    if float(os.environ.get('V2_RELFOLLOW', '0')) > 0:
+        # d68: a release that follows the measured rate must run until it has reached the plan's opening (a d into w:
+        # 25 cm^2/s x 40 ms = 1 cm^2 while the plan was at ~2-3; the window's end jumped there, a x14-27 click)
+        D = int(float(os.environ.get('V2_RELFOLLOW_D', '0.30')) * FS)   # long enough for k (15 cm^2/s) to reach an open vowel; min(rate, plan) never holds a closure open
     for t_off, ph in releases:
         if ph not in REL_RATE: continue
         n0 = None
@@ -1130,7 +1134,12 @@ def release_arrays(releases, Af, Am, spf, N, ncell):
             # contiguous cells under RELSPAN (Birkholz's constriction: within 0.2 cm^2 of the narrowest)
             while lo > 0 and prev[lo - 1] < RELSPAN: lo -= 1
             while hi < len(prev) - 1 and prev[hi + 1] < RELSPAN: hi += 1
-        k = len(rr); lo_.append(io + lo); hi_.append(io + hi); rr.append(REL_RATE[ph] / FS)
+        # d68: the follow (fp[57]) only for the phones in V2_RELFOLLOW_SET (default t d: their plan outran the measured rate
+        # once the tip moved to the ridge; a p into iy followed at 42 cm^2/s clicked, x8.4): others keep max(plan, rate) via
+        # a negative rate code
+        fset = os.environ.get('V2_RELFOLLOW_SET', 't,d').split(',')
+        sgn = 1.0 if (float(os.environ.get('V2_RELFOLLOW', '0')) > 0 and ph in fset) else -1.0
+        k = len(rr); lo_.append(io + lo); hi_.append(io + hi); rr.append(sgn * REL_RATE[ph] / FS)
         n0s.append(max(0, n0 - step)); caps.append(at(n0s[-1] + D))
         idx[n0s[-1]:n0s[-1] + D] = k
     if not rr:

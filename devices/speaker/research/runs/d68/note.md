@@ -16,6 +16,20 @@ w 0.75; the mid vowel (ah) stays near 0 where the reals rise +160-190: the locus
 the next free part.
 (a) = ALVPLACE 1.4 + LOCUSW fitted + CBODY 0; (b) = the same + CBODY -1. Audition renders/words/a_english, b_hard.
 
+## The combined run (user 08:21: "these can be tried to be done in one run?")
+1. **V2_RELFOLLOW** (fp[57]; t d only, V2_RELFOLLOW_SET): the contact opens at the measured rate (25 cm^2/s), slower
+   or faster than the plan, min(rate, plan) until the rate reaches the plan (window 0.30 s; a 0.04 s window jumped at
+   its end: "cold world" x14-27). Stanza (b): 1.140 gone, 9.108 gone. p / k kept on max(plan, rate) (a p into iy
+   followed at 42 cm^2/s clicked x8.4).
+2. **The nasal hum:** the murmur's band profile matches the tenor's within 1-3 dB (d63); the LPC F2 745 vs 1445 is a
+   nasal pole-zero artefact. Not changed.
+3. **Glides** (SPEAKER_GSTR, Recasens' coarticulatory resistance; 100 phrases each, landmark trajectories): r 1.0 /
+   0.7 / 0.5: mean |err| 15-50 ms 63 / 55 / **43** Hz (r VC front -358 -> -111, reals -131). y and w unchanged at any
+   strength (their pull is laid elsewhere: y +590 vs +367 on back vowels, open).
+Full = (b) + RELFOLLOW + GSTR r 0.5. Clicks per line (d39): audition default line02 x9.3, line06 x5.0 | full line02
+x9.2, line03 x4.1 ("people"), line06 x4.7; stanza default line00 x4.0 | full line00 x5.8, line01 x5.3 / x5.1 (t into
+uw, z into n). renders/poem/s1_full, renders/words/full.
+
 **Mechanism.** The coronals' own tongue body is pulled too little (and the hard body pulls it back further).
 
 **Tunnel check.**
