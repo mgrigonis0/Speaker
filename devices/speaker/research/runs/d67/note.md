@@ -42,6 +42,7 @@ body and lips with them, or too far: the vowel is bent much more and longer than
 **Reading.** Prediction partly right: the coda n is softer than real (the user's "when"), but the bigger finding is that
 our labials and glides bend the vowels 2-4x more than real English: exaggerated, slow transitions.
 
-**Heard.** Pending (audition).
+**Heard.** User 07:30 on the audition: lat_er66_cbody-1 "sounds way more intelligible. waaaay more understandable -
+this is real progress".
 
 **Trace.** Measured on renders (289 phrases); per-consonant traces next when fitting.
