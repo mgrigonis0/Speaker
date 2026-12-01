@@ -4,7 +4,7 @@ import sys, numpy as np, warnings; warnings.filterwarnings('ignore')
 sys.path.insert(0, '.')
 import d60_rf3 as RF, d44_corpus as C
 from scipy.signal import resample_poly
-V = ('iy', 'ih', 'eh', 'ae', 'aa', 'ah', 'ao', 'ow', 'uw', 'ay')
+V = ('iy', 'ih', 'eh', 'ae', 'aa', 'ah', 'ao', 'ow', 'uw', 'ay', 'er')
 for src, mode in [('gt', 'speech'), ('gt', 'sung')] + [(a, 'sung') for a in sys.argv[1:]]:
     R = {}
     for u in C.utterances(src):
