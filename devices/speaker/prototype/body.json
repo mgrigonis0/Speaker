@@ -523,10 +523,10 @@
   "why": "the organic attacks off by the user's ear (listen_d46: 'twinkle twinkle C has a pitch wobble ... Overall C best (but changes are ever so subtle)'; then 2026-11-27 17:02 'go B'): their random, step-independent depths left short notes off pitch (A) or swooped up to 5 st fast (C, SPEAKER_ORG_ARRIVE). To be replaced by a carry-over model of note transitions (runs/d46, d47). Was: 0.397452,212.883,0.161369,424.062,0.224938,183.828,0.125498,200.134,0.228978,0,0.304442."
  },
  "V2_OPOLE": {
-  "value": "3",
-  "kind": "fitted",
-  "since": "d42",
-  "why": "the oral jet's turbulence falls more steeply well above its Strouhal corner (Shadle 1985; Stevens 1998 ch. 3): a second source pole at 3 x fc, fitted on a-C-a renders to the NUS men's s / sh band levels (runs/d42 §3); 22 lines: s +9.3 -> +3.2 dB re singers, sh 11-16 kHz +21 -> +5; soprano anTelope t 11-16 kHz re 2-6 kHz +5.0 -> -8.4 (singers -22). Cost: z hiss -6 -> -12 dB (open). User by ear 2026-11-25 02:47 on listen_d42: 'Generally C sounds best, best on shh, hh, etc.'; go 02:49."
+  "value": "2",
+  "kind": "by ear",
+  "since": "d69",
+  "why": "the oral jets' second source pole at 2 x fc (was 3, d42): the s about 2 dB quieter above 4 kHz, its shape re the singers within 1 dB (runs/d69). User 20:09 on five s-lines (s_default / s_opole2 / s_jet06 / s_both): \"I liked darker top only\"; 20:14 \"yes, darker becomes default\". The s's own spectrum (peak 6.7 vs 8.3 kHz, narrow, 8-10 kHz weak) is still to model."
  },
  "V2_RADDIR": {
   "value": "1",
