@@ -20,6 +20,13 @@ l: ours +33 in / +62 out, singers +17..+46 / -16..+24: not curled.
 Geometry at the holds (22 suite plans): t d n narrowest 2.4 cm behind the lips, a 1.6 cm contact, the space in front of
 it 1.6 cm long and 3.6-4.9 cm^3 (s: 0.8 cm, 1.1 cm^3).
 
+## The hard / soft axis (user 02:53: Russian's hardness and softness signs)
+Russian's contrast is the tongue body under the same tip (Padgett et al. 2024, ultrasound; Padgett & Tabain 2005):
+hard = velarized, the body raised and backed toward the soft palate (F2 at the consonant low, ~1000 Hz into [i]);
+soft = palatalized, the body raised and fronted toward the hard palate (F2 high, ~1550-2400 Hz); similar height, the
+difference is backness. English t d n sit between (tenor d F2 1590-1644). Ours: d 1417, n 873, l 1393 (d62): on the
+hard (velarized) side, with the tip curled (above). The "space" control of d62 is this axis: soft - English - hard.
+
 **Mechanism.** (to trace) Going into t d n our F3 falls 70-110 Hz while real speakers' and singers' stays level or
 rises, and our bursts are 300-700 Hz darker: the signature of a tip curled back with a cavity under / in front of it.
 Only on the way in: the tip's approach (a virtual target past the palate, KIN_MRI) seems to curl it on its way up.
