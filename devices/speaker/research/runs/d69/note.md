@@ -42,8 +42,24 @@ dead silent below 300 Hz (the jet noise is high-passed at 200 Hz, V2_SRC): again
 start may read as a pop. Not yet located on the user's files (which file, which words: asked). The click meter (d39)
 flags nothing new in any variant.
 
-**Reading.** Pending.
+## The s's geometry in context (22 suite plans, 25 s's)
+Jet exit 1.64 cm behind the lip opening, the obstacle (incisors) 0.26 cm, channel 0.072 cm^2, front volume 1.26 cm^3,
+the lips 1.67 cm^2; some s's carry a second narrowing (0.17-0.28 cm^2) near the teeth. Peak 6.7 kHz sits between the
+two references (tenor 8.3, NUS 5.9): its frequency is not clearly wrong; what is, against both: the narrow peak, the
+weak 8-10 kHz, the slow top.
 
-**Heard.** 20:03: the rolloff is good (s_opole2 / s_both, which: asked); "lower frequency pops" in the s's.
+## The 17.5 kHz ring
+The tract's own impulse response (v2.impulse, "ah") shows it (+37 vs +25..+29 around); without the piriform fossae it
+goes (flat +18). The fossae are two uniform 1.75 cm, 0.74 cm^2 branches in 4 cells: their higher modes. Finer cells
+(6, 8) move it to 18-18.5 kHz; a taper to the apex (Dang & Honda's pyramidal recess) moves it too. Not removed;
+reverted (no switch kept). Above most adults' hearing; parked.
+
+## V2_OPOLE 2 made default (user 20:14).
+
+**Reading.** The s: the darker source top helped by ear; its narrow peak and the weak 8-10 kHz remain (the front
+cavity's shape and losses). The ring: the piriform branches' higher modes, not the s.
+
+**Heard.** 20:03: the rolloff is good; "lower frequency pops" in the s's; 20:09 "dont mind the pops now ... I liked
+darker top only" (s_opole2); 20:14 "yes, darker becomes default".
 
 **Trace.** Spectra of renders; the 17.5 kHz ring's trace next.
