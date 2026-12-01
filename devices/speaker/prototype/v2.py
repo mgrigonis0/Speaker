@@ -206,12 +206,18 @@ class Net:
 VPFRAC = float(os.environ.get('V2_VPFRAC', '0.55'))
 
 
-def build(ncell, A0, L0, vp_frac=None, piri=True):
+def build(ncell, A0, L0, vp_frac=None, piri=True, npk=0, split=0):
     if vp_frac is None: vp_frac = VPFRAC
     """-> Net and key indices. Tract cells first (dynamic), then the rest (static geometry from the map tables)."""
     net = Net()
     t = net.cells(A0, L0 / ncell)                              # tract, glottis -> lips
     net.chain(t, E_TRACT, 1)
+    if npk:
+        # d66 (V2_LATERAL): an l's supralingual pocket (Zhang & Espy-Wilson 2004): a dead-end branch off the tract where the
+        # lateral channels split from the midline, closed at the tip's contact; its areas come with the frames (floor = shut)
+        pk = net.cells(np.full(npk, FLOOR), L0 / ncell, wall=False)
+        net.chain(pk, E_TRACT, 1)
+        net.edge(E_TRACT, t[split], pk[0], 0.0, 0.0, 1)
     tr = net.cells(np.full(45, 2.5 * AIR_K ** 2), 18.0 * AIR_K / 45, sg=True)        # trachea (uniform, declared)
     net.chain(tr, E_STATIC, 0)
     net.edge(E_SRC, -1, tr[0])                                  # lungs -> trachea
@@ -407,7 +413,7 @@ def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None, tst=None, tlq0=0.0, tdlq=1.0, jlabs=None):
+        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None, tst=None, tlq0=0.0, tdlq=1.0, jlabs=None, npk=0):
     nc = len(cA); ne = len(E)
     tsm1 = 0.0; tsm2 = 0.0; tsM = 0.0; tsk1 = 0.0; tsk2 = 0.0; tsK = 0.0; tskc = 0.0
     gph = 0.0; gpt = 0.0; gjit = 1.0; gcyc = 0.0; gon = 0.0; gam = 0.0
@@ -443,7 +449,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             s = 1.0
         h00 = 2 * s ** 3 - 3 * s ** 2 + 1; h10 = s ** 3 - 2 * s ** 2 + s; h01 = -2 * s ** 3 + 3 * s ** 2; h11 = s ** 3 - s ** 2
         Ltot = h00 * Lf[i0] + h10 * Lm[i0] + h01 * Lf[i0 + 1] + h11 * Lm[i0 + 1]
-        for c in range(ncell):
+        for c in range(ncell + npk):       # d66: + the lateral's supralingual pocket (dynamic, after the tract cells)
             a = h00 * Af[i0, c] + h10 * Am[i0, c] + h01 * Af[i0 + 1, c] + h11 * Am[i0 + 1, c]
             if a < floor:
                 a = floor
@@ -456,8 +462,9 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 if ra > a:
                     a = ra
             A[c] = a; l[c] = Ltot / ncell
-            Vn = a * l[c] + cexp[c] * vexp[n]            # R39: active expansion adds volume to the pharynx cells
-            dV_exp = cexp[c] * (vexp[n] - (vexp[n - 1] if n > 0 else 0.0))
+            ce_ = cexp[c] if c < ncell else 0.0
+            Vn = a * l[c] + ce_ * vexp[n]            # R39: active expansion adds volume to the pharynx cells
+            dV_exp = ce_ * (vexp[n] - (vexp[n - 1] if n > 0 else 0.0))
             if disp:
                 mu[c] -= RHO * (Vn - V[c])
             else:
@@ -1042,6 +1049,43 @@ REL_RATE = dict(p=42.0, b=42.0, t=25.0, d=25.0, k=float(os.environ.get('V2_REL_K
 # theirs; d37_burst.py). The plan's f / v spans (+-20 ms) carry JLAB, elsewhere 1. LAB_SPANS is set by the caller.
 LABDENT = os.environ.get('V2_LABDENT', '0') == '1'
 LAB_SPANS = []
+# d66 (V2_LATERAL=1): the l as a lateral. The tip seals at the ridge; the air runs through two channels beside the tongue
+# from where they split behind the contact to past its front; the space over the tongue between that split and the seal is
+# a dead-end side cavity (Fant 1960; Stevens 1998 ch. 9; Zhang & Espy-Wilson 2004: lateral channels + a 3.1 cm
+# supralingual branch, a zero near 2.8 kHz; Narayanan, Alwan & Haker 1997, MRI: channels 0.1-0.5 cm^2 a side, running
+# back 4-5.7 cm from the lips). In the l's spans (voice.py sets LAT_SPANS) the tract's cells from the split to the
+# contact's front carry the channels' combined area LAT_A; the cells' own areas (the space over the tongue) move to the
+# pocket, which the build hangs off the split cell. LAT_LP: the pocket's length (cm). A 0.5 / LP 4.0 fitted within those
+# ranges to the tenor's sung onset l (n 286; bands 1-5 kHz 6.4 -> 4.5 dB from the reals, F 389 / 1336 / 2584 vs 411 / 1335 / 2664;
+# d66_lfit.py).
+LATERAL = os.environ.get('V2_LATERAL', '0') == '1'
+LAT_A = float(os.environ.get('V2_LAT_A', '0.5')); LAT_LP = float(os.environ.get('V2_LAT_LP', '4.0')); LAT_RAMP = 0.02
+LAT_SPANS = []
+
+
+def lateral_frames(areas, lens, cps, spans):
+    """-> (tract areas with the channels, pocket areas (nf, K), split cell, K) or None"""
+    nf, ncell = areas.shape; tf = np.arange(nf) / cps
+    w = np.zeros(nf)
+    for a_, b_ in spans:
+        w = np.maximum(w, np.clip(np.minimum((tf - a_ + LAT_RAMP) / LAT_RAMP, (b_ + LAT_RAMP - tf) / LAT_RAMP), 0.0, 1.0))
+    if not np.any(w > 0): return None
+    # the contact: the narrowest cell in the front 30 % at each span's middle; its back / front edges (area < 0.5 cm^2)
+    sp = []
+    for a_, b_ in spans:
+        i = min(nf - 1, int(round(0.5 * (a_ + b_) * cps))); ar = areas[i]; lo0 = int(0.7 * ncell)
+        c = lo0 + int(np.argmin(ar[lo0:])); cb = c; cfr = c
+        while cb > lo0 and ar[cb - 1] < 0.5: cb -= 1
+        while cfr < ncell - 1 and ar[cfr + 1] < 0.5: cfr += 1
+        sp.append((cb, cfr))
+    dx = float(np.median(lens)) / ncell; K = max(2, int(round(LAT_LP / dx)))
+    cb = int(np.median([q[0] for q in sp])); cfr = int(np.median([q[1] for q in sp])); split = cb - K
+    out = areas.copy(); pk = np.full((nf, K), FLOOR)
+    for f in np.nonzero(w > 0)[0]:
+        seg = areas[f, split + 1:cb + 1]
+        pk[f] = np.maximum(FLOOR, w[f] * seg + (1 - w[f]) * FLOOR)
+        out[f, split + 1:cfr + 1] = (1 - w[f]) * areas[f, split + 1:cfr + 1] + w[f] * LAT_A
+    return out, pk, split, K
 
 
 def _jlabs(N):
@@ -1247,9 +1291,13 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     cps = CPS if cps is None else cps
     areas = np.maximum(np.asarray(areas, float), FLOOR); nf, ncell = areas.shape
     spf = FS / cps; N = len(Pl)
-    net, key = build(ncell, areas[0], float(lens[0]))
+    LF = lateral_frames(areas, np.asarray(lens, float), cps, LAT_SPANS) if (LATERAL and LAT_SPANS) else None
+    npk, split = 0, 0
+    if LF is not None:
+        areas, pkf, split, npk = LF
+    net, key = build(ncell, areas[0], float(lens[0]), npk=npk, split=split)
     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kbl, wm = arrays(net)
-    Af, Am = mono_frames(areas); Lf, Lm = mono_frames(lens); vpf, vpm = mono_frames(np.maximum(vp, FLOOR))
+    Af, Am = mono_frames(areas if not npk else np.hstack([areas, pkf])); Lf, Lm = mono_frames(lens); vpf, vpm = mono_frames(np.maximum(vp, FLOOR))
     t = np.arange(N) / FS; tf = np.arange(nf) / cps
     ad = np.interp(t, tf, addu); a0s = (A_ADD + (1 - ad) / (1 - H_ADD) * (A_ABD - A_ADD)) * FOLD_L
     # d34 (V2_PGAP, cm^2 at the man's size): an abduction first opens the posterior (cartilaginous) gap up to PGAP, the
@@ -1312,10 +1360,10 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
             al = 1 - np.exp(-1 / (EXPT * FS)); ve = lfilter([al], [1, -(1 - al)], tgt)
         x_ = (np.arange(ncell) + 0.5) * float(np.mean(lens)) / ncell
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
-    rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af, Am, spf, N, ncell)
+    rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af[:, :ncell], Am[:, :ncell], spf, N, ncell)
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N))
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N), npk)
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
