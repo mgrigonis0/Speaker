@@ -101,6 +101,13 @@ LLOCUS = float(os.environ.get('SPEAKER_LLOCUS', '0'))
 # s > 0 moves the body forward by s x (the /i/ body - the /u/ body) (soft), s < 0 back (hard); the tip is laid after.
 CBODY = float(os.environ.get('SPEAKER_CBODY', '0'))
 CBODY_SET = ('t', 'd', 'n', 'l', 's', 'z', 'th', 'dh')
+# d65 (SPEAKER_ALVPLACE, cm along the palate from the incisor edge; 0 = S_ALV): where t d n l meet the roof of the mouth. On
+# this wall 0.6 cm (S_ALV) is the back of the upper incisors (the wall dips there, y 6.90 -> 6.79 at 1.0 cm); the ridge
+# itself is at 1.2-1.5 cm (y 6.86). With the tip at 0.6 the d's F3 fell 120-220 Hz into the closure from every vowel
+# (a curled-back tip's signature, d64: ours -68..-113 Hz into t d n, English speakers / singers +5..+26); the ridge
+# (1.4-1.5) gives +13 at any tract length (d65), the vowels' F2 kept. s / z stay at S_ALV (their jet needs the teeth).
+ALVPLACE = float(os.environ.get('SPEAKER_ALVPLACE', '0'))
+ALV_SET = ('t', 'd', 'n', 'l')
 LCODA = os.environ.get('SPEAKER_LCODA', '0') == '1'
 # d48 (SPEAKER_LDGEOM = cm, 0 off): the labiodental's own geometry. In f / v the lower lip is drawn back under the upper
 # incisors (VTL JD3 "ll-dental-fricative": lip protrusion -0.36 / -0.17, jaw retracted; the lip opening 0.16-0.31 cm in
@@ -226,6 +233,7 @@ def target(cons, x):
         # dental: the front-most wall point (the incisor edge itself is where the lip tube starts: a constriction
         # there would fall between the two tubes)
         s0 = {'dental': S_DENT, 'alveolar': S_ALV, 'postalveolar': S_POST}[place]
+        if place == 'alveolar' and ALVPLACE > 0 and cons in ALV_SET: s0 = ALVPLACE
         P, n = _at(s0)
         if place == 'postalveolar':                         # blade to the postalveolar wall, tip down behind it
             b = P + n * g; x[3:5] = b
