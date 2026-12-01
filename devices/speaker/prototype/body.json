@@ -677,5 +677,23 @@
   "kind": "modelled",
   "since": "d59",
   "why": "every closure (stop or nasal) released into a fricative on the same organ hands over (task dynamics); the n of \"in sweet\" was held through 60 of the s's 85 ms and burst open like a t (runs/d58, d59): s re vowel -72 -> -26 dB, \"on the\" and the j of \"range\" open; 22 lines smooth -2.580 -> -2.558, clicks 5 -> 5. User 20:05 on listen_d57 A_C: \"Sweet wine now s is heard. Good.\" / 20:08 \"1 yes\" (make it default)."
+ },
+ "V2_LATERAL": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d66",
+  "why": "the l as a lateral: a dead-end supralingual pocket off the split of the lateral channels (Zhang & Espy-Wilson 2004; Narayanan et al. 1997), A 0.5 cm^2 / LP 4.0 cm fitted inside the MRI ranges to the tenor's sung onset l (bands 6.4 -> 4.5 dB; F 389/1336/2584 vs 411/1335/2664; runs/d66). User 07:30 on the L/R audition: \"waaaay more understandable - this is real progress\"; 07:33 \"yes, default\"."
+ },
+ "SPEAKER_ERFIT": {
+  "value": "d66",
+  "kind": "fitted",
+  "since": "d66",
+  "why": "the er refitted to the published men's er / ah ratios (Hillenbrand et al. 1995) in our body (F 431/1384/1620): d37's F3 2013 target was an LPC merge of F2 / F3 (runs/d66). User 07:18: \"thats how r in words is supposed to sound\"; 07:33 \"yes, default\"."
+ },
+ "SPEAKER_CBODY": {
+  "value": "-1",
+  "kind": "style",
+  "since": "d65",
+  "why": "the tongue body under t d n l s z th dh moved back (hard, velarized) by the /i/ - /u/ body difference, guarded (runs/d65). Chosen by ear: user 06:27 \"the first audio is the closest\"; the audition with it 07:30 \"waaaay more understandable\"; 07:33 \"yes, default\". A style setting: the per-consonant fit (d67) refines it."
  }
 }
