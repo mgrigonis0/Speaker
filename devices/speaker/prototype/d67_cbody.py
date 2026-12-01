@@ -16,6 +16,10 @@ OUT = os.path.join(HERE, '..', 'research', 'runs', 'd67'); os.makedirs(OUT, exis
 FRONT = {'iy', 'ih', 'ey', 'eh', 'ae'}; BACK = {'aa', 'ao', 'ow', 'uh', 'uw'}; MID = {'ah', 'er', 'ay', 'aw', 'oy'}
 VOW = FRONT | BACK | MID
 OFFS = [float(v) for v in os.environ.get('D67_OFF', '0.015').split(',')]   # ms into the vowel (a trajectory when several)
+# D67_LM=1: measure from the acoustic landmark, not the label (labels differ: a human labeller starts the vowel at its first
+# pulse after the release, our plan at the release's start): the steepest level rise (CV) / fall (VC) of 0.1-8 kHz
+# (10 ms windows, 2 ms steps) within 40 ms of the label's boundary (Stevens' landmarks)
+LM = os.environ.get('D67_LM', '0') == '1'
 CONS = ('p', 'b', 'm', 'f', 'v', 'th', 'dh', 't', 'd', 'n', 's', 'z', 'l', 'r', 'sh', 'zh', 'ch', 'jh', 'k', 'g', 'ng', 'w', 'y', 'hh')
 
 
@@ -31,6 +35,15 @@ def measure(src, mode):
         ph = u['phones']
         try: x, sr = u['load'](); x = resample_poly(np.asarray(x, float), RF.FS, int(sr))
         except Exception: continue
+        if LM:
+            h = int(0.002 * RF.FS); w_ = int(0.010 * RF.FS); cs = np.r_[0, np.cumsum(x ** 2)]
+            nfr = (len(x) - w_) // h; Lv = 10 * np.log10((cs[np.arange(nfr) * h + w_] - cs[np.arange(nfr) * h]) / w_ + 1e-14)
+            dL = np.r_[0, Lv[5:] - Lv[:-5], np.zeros(4)]     # dB per 10 ms, centred
+            def landmark(t, rise):
+                j0, j1 = max(0, int((t - 0.04) / 0.002)), min(len(dL) - 1, int((t + 0.04) / 0.002))
+                if j1 <= j0: return t
+                seg = dL[j0:j1]; j = j0 + int(np.argmax(seg) if rise else np.argmin(seg))
+                return j * 0.002 + 0.005
         for i, (a, b, c) in enumerate(ph):
             if c not in CONS: continue
             for side, j in (('VC', i - 1), ('CV', i + 1)):
@@ -42,15 +55,16 @@ def measure(src, mode):
                 m2 = np.nanmedian([q[0] for q in m]); m3 = np.nanmedian([q[1] for q in m])
                 if not np.isfinite(m2) or vb - va < 2 * max(OFFS) + 0.02: continue
                 row = []
+                ref_t = (landmark(vb, False) if LM else vb) if side == 'VC' else (landmark(va, True) if LM else va)
                 for o in OFFS:
-                    e2, e3 = fm(x, vb - o if side == 'VC' else va + o); row += [e2 - m2, e3 - m3]
+                    e2, e3 = fm(x, ref_t - o if side == 'VC' else ref_t + o); row += [e2 - m2, e3 - m3]
                 if np.isfinite(row[0]):
                     R.setdefault('%s %s %s' % (c, side, cls), []).append(row)
     return {k: np.array(v).tolist() for k, v in R.items()}
 
 
 def load(src, mode):
-    fn = os.path.join(OUT, 'cbody_%s_%s%s.json' % (src.replace(':', '_'), mode, '' if OFFS == [0.015] else '_traj'))
+    fn = os.path.join(OUT, 'cbody_%s_%s%s.json' % (src.replace(':', '_'), mode, ('' if OFFS == [0.015] else '_traj') + ('_lm' if LM else '')))
     if os.path.exists(fn) and not src.startswith(('ours', 'lines')): return json.load(open(fn))
     R = measure(src, mode); json.dump(R, open(fn, 'w')); return R
 
