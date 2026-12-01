@@ -459,7 +459,13 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 ra = rel_rate[ri] * (n - rel_n0[ri])
                 if ra > rel_cap[ri, c]:
                     ra = rel_cap[ri, c]
-                if ra > a:
+                if fp[57] > 0.0:
+                    # d68 (V2_RELFOLLOW): the contact opens at the measured rate whatever the plan does: with the tip on the
+                    # ridge the plan's opening jumped 0.15 -> 0.28 cm^2 in 2 ms after a t (a click; runs/d68). Until the
+                    # measured opening reaches the plan's area it is the area; then the plan takes over.
+                    if ra < a and (n - rel_n0[ri]) >= 0:
+                        a = ra if ra > floor else floor
+                elif ra > a:
                     a = ra
             A[c] = a; l[c] = Ltot / ncell
             ce_ = cexp[c] if c < ncell else 0.0
@@ -1214,7 +1220,8 @@ def geo_params():
             float(os.environ.get('V2_GPOLE3', '0')),     # d51: fp[53], the glottal noise's third pole, x fc (0 = off)
             float(os.environ.get('V2_LABPOLE2', '0')),   # d51: fp[54], the lip jet's second pole (Hz; 0 = off)
             float(os.environ.get('V2_GJSUB', '0')),      # d56: fp[55], the glottal jet's sub-critical turbulence share (0 = off)
-            float(os.environ.get('V2_RELTAU', '0'))]     # d57: fp[56], the jet noise's onset time at a release (s; 0 = GATE_TAU)
+            float(os.environ.get('V2_RELTAU', '0')),     # d57: fp[56], the jet noise's onset time at a release (s; 0 = GATE_TAU)
+            float(os.environ.get('V2_RELFOLLOW', '0'))]  # d68: fp[57], 1 = a release opens at the measured rate, faster or slower than the plan
 
 
 def _shut(f):

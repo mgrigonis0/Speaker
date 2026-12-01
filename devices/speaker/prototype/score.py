@@ -163,6 +163,7 @@ HOMORG = os.environ.get('SPEAKER_HOMORG', '0') == '1'
 # s's 85 ms, because the n's virtual target (past the wall) and the s's near-closed slit blend past the wall, and only stops
 # have a release; the s then burst open like a t ("in tweet", runs/d58). Closure -> closure stays excluded (d39 "antelope").
 CLOSFRIC = os.environ.get('SPEAKER_CLOSFRIC', '0') == '1'
+_GSTR = json.loads(os.environ.get('SPEAKER_GSTR', '') or '{}')
 _FRICS = ('s', 'z', 'sh', 'zh', 'th', 'dh', 'f', 'v')
 XART = os.environ.get('SPEAKER_XART', '0') in ('1', '2')       # d49: M11's cluster wait only on the same articulator
 XART2 = os.environ.get('SPEAKER_XART', '0') == '2'             # d51: + recoverability (back-to-front clusters start late)
@@ -1839,6 +1840,11 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                         e *= 1.0 - ov_rise[q][i]
                 if e > 1e-4:
                     tgt = ov_tgt[j] if j in ov_tgt else (T[c] if c in ('r', 'j', 'w') else GC.target(c, x[i]))
+                    if c in _GSTR and j not in ov_tgt:
+                        # d68 (SPEAKER_GSTR, json {r|j|w: k}): a glide's pull on the vowel, as Recasens' coarticulatory
+                        # resistance: its target laid k of the way from the body's current posture (fitted to the men's
+                        # transitions from the landmark, d67: ours bent the vowel 1.5-3x more)
+                        tgt = x[i] + _GSTR[c] * (tgt - x[i])
                     if SON_OPEN > 0 and OPEN_K > 0 and c in ('r', 'j', 'w') and j not in ov_tgt:
                         fn_ = float(np.interp(tt[i], pitch[0], pitch[1]))
                         tgt = son_opened(c, tgt, SON_OPEN * fn_)

@@ -28,8 +28,8 @@ def one(i):
 
 if __name__ == '__main__':
     os.environ.setdefault('SUITE_SET', '3')
-    n = len(json.load(open(DL.FN)))
+    n = len(json.load(open(DL.FN))); a_, b_ = (int(v) for v in os.environ.get('D62_SUB', '0:%d' % n).split(':'))
     with mp.get_context('fork').Pool(2) as p:
-        for k, i in enumerate(p.imap_unordered(one, range(n))):
+        for k, i in enumerate(p.imap_unordered(one, range(a_, b_))):
             if k % 20 == 0: print('done', k, flush=True)
     print('all', n, flush=True)
