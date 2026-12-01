@@ -25,8 +25,12 @@ the next free part.
 4. Every t d n s z dh.
 5. The user compares (a) and (b).
 
-**Reading.** Pending the ear.
+**Reading.** The ear prefers the hard base over the English fit alone.
 
-**Heard.** Pending.
+**Heard.** User 08:18 (stanza 1, default | a | b): "I like b, the hard fit".
 
-**Trace.** Static targets; renders follow.
+**Trace.** Static targets for the fit. Stanza 1 clicks: (a) / (b) add 1.140 s (x5.5-6.9) and strengthen 1.515 s (x7.7-8.0;
+default x4.5 at 1.521): both are t releases ("a time", "time to"). Per-sample trace (b vs default): after the release
+the tip's opening jumps 0.15 -> 0.28 cm^2 in 2 ms (default: 0.14 -> 0.29 over 10 ms), and a second narrowing (0.25
+cm^2, cell 29) appears behind it from the fronted body. V2_RELTAU 0.3 ms: no change; the stop weight 0.75: 1.140
+weaker (x4.7), 1.515 stronger (x9.5). Open: the release's geometry at the ridge.
