@@ -15,6 +15,7 @@ from scipy.signal import resample_poly
 OUT = os.path.join(HERE, '..', 'research', 'runs', 'd67'); os.makedirs(OUT, exist_ok=True)
 FRONT = {'iy', 'ih', 'ey', 'eh', 'ae'}; BACK = {'aa', 'ao', 'ow', 'uh', 'uw'}; MID = {'ah', 'er', 'ay', 'aw', 'oy'}
 VOW = FRONT | BACK | MID
+OFFS = [float(v) for v in os.environ.get('D67_OFF', '0.015').split(',')]   # ms into the vowel (a trajectory when several)
 CONS = ('p', 'b', 'm', 'f', 'v', 'th', 'dh', 't', 'd', 'n', 's', 'z', 'l', 'r', 'sh', 'zh', 'ch', 'jh', 'k', 'g', 'ng', 'w', 'y', 'hh')
 
 
@@ -37,17 +38,19 @@ def measure(src, mode):
                 va, vb, v = ph[j]
                 if vb - va < 0.08: continue
                 cls = 'front' if v in FRONT else 'back' if v in BACK else 'mid'
-                te = vb - 0.015 if side == 'VC' else va + 0.015
-                e2, e3 = fm(x, te)
                 m = [fm(x, t) for t in (0.5 * (va + vb) - 0.01, 0.5 * (va + vb), 0.5 * (va + vb) + 0.01)]
                 m2 = np.nanmedian([q[0] for q in m]); m3 = np.nanmedian([q[1] for q in m])
-                if np.isfinite(e2) and np.isfinite(m2):
-                    R.setdefault('%s %s %s' % (c, side, cls), []).append([e2 - m2, e3 - m3])
+                if not np.isfinite(m2) or vb - va < 2 * max(OFFS) + 0.02: continue
+                row = []
+                for o in OFFS:
+                    e2, e3 = fm(x, vb - o if side == 'VC' else va + o); row += [e2 - m2, e3 - m3]
+                if np.isfinite(row[0]):
+                    R.setdefault('%s %s %s' % (c, side, cls), []).append(row)
     return {k: np.array(v).tolist() for k, v in R.items()}
 
 
 def load(src, mode):
-    fn = os.path.join(OUT, 'cbody_%s_%s.json' % (src.replace(':', '_'), mode))
+    fn = os.path.join(OUT, 'cbody_%s_%s%s.json' % (src.replace(':', '_'), mode, '' if OFFS == [0.015] else '_traj'))
     if os.path.exists(fn) and not src.startswith(('ours', 'lines')): return json.load(open(fn))
     R = measure(src, mode); json.dump(R, open(fn, 'w')); return R
 
