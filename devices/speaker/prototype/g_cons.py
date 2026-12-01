@@ -126,6 +126,13 @@ def _locus_body():
     if 'v' not in _DB:
         try: _DB['v'] = json.load(open(OUT)).get('locus_body') or {}
         except Exception: _DB['v'] = {}
+        # d68 (SPEAKER_LOCUSW, json {group: weight}): the coronal groups' pull toward their locus body, fitted to the real
+        # men's F2 transitions from the acoustic landmark (d67), replacing D18's onset-only fit
+        ow = os.environ.get('SPEAKER_LOCUSW', '')
+        if ow:
+            _DB['v'] = {k: dict(v) for k, v in _DB['v'].items()}
+            for k, w in json.loads(ow).items():
+                if k in _DB['v']: _DB['v'][k]['weight'] = float(w)
     return _DB['v']
 
 
