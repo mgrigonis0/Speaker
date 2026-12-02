@@ -46,6 +46,8 @@ int main(int argc, char** argv) {
     for (auto x : A["E"].i) net.E.push_back((int)x);
     net.kglot = (int)S["kglot"]; net.klip = (int)S["klip"]; net.knos = (int)S["knos"];
     net.fp = A["fp"].f;
+    if (A.count("pcx")) net.pcx = A["pcx"].f;
+    net.pclo = S["pclo"]; net.pchi = S["pchi"];
     net.jad = S["jad"]; net.jaq = S["jaq"]; net.jlab = S["jlab"]; net.floor_ = S["floor"]; net.bll = S["bll"];
     net.LG0 = S["LG0"]; net.rrk = S["rrk"]; net.glo = S["glo"]; net.wallg = S["wallg"]; net.walld = S["walld"];
     net.gjet = S["gjet"]; net.jtol = S["jtol"];

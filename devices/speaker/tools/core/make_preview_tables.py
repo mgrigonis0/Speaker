@@ -86,6 +86,8 @@ net = {}
 for nm in ("cA", "cl", "cper", "Mw", "Bw", "Kw", "eL", "eR", "kf", "kb", "kbl", "fp"):
     net[nm] = [float(x) for x in np.asarray(arg[nm], float)]
 net["eaux0"] = [float(x) for x in np.asarray(arg["eaux"], float)[:, 0]]
+net["pcx"] = [float(x) for x in (arg["pcx"] if arg.get("pcx") is not None else np.zeros(len(arg["E"])))]   # d72
+net["pclo"] = float(arg.get("pclo", 0.0)); net["pchi"] = float(arg.get("pchi", 0.0))
 for nm in ("cwall", "wm"):
     net[nm] = [int(x) for x in arg[nm]]
 net["E"] = [int(x) for x in np.asarray(arg["E"]).ravel()]
@@ -121,12 +123,13 @@ def main():
     import numpy as np
     out = sys.argv[1]
     jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 2
-    # phase 1: each voice's cell count = its longest tract over the grid (the deepest larynx, every vowel and jaw)
+    # one count for every voice, so the voice knob glides between networks of the same structure: the default body's
+    # own (the median of its vowels' counts at the default larynx / jaw: ~0.4 cm cells as the planner makes them). The
+    # largest count (52, the deepest voice, larynx 1.6) made the default's cells 0.35 cm: 4-10 kHz 4-5 dB off its renders
     with ThreadPoolExecutor(jobs) as ex:
-        first = dict(ex.map(lambda p: point(*p), [(v, LARYNX[-1], j) for v in VOICES for j in JAW]))
-    # one count for every voice (the largest), so the voice knob glides between networks of the same structure
-    nmax = max(max(first[(v, LARYNX[-1], j)]["ncell_own"].values()) for v in VOICES for j in JAW)
-    fixn = {v: nmax for v in VOICES}
+        dflt = dict(ex.map(lambda p: point(*p), [(0.0, 0.8, 0.0)]))
+    nd = int(np.median(list(dflt[(0.0, 0.8, 0.0)]["ncell_own"].values())))
+    fixn = {v: nd for v in VOICES}
     print("cells per voice:", fixn, flush=True)
     pts = [(v, l, j) for v in VOICES for l in LARYNX for j in JAW]
     with ThreadPoolExecutor(jobs) as ex:
@@ -154,11 +157,11 @@ def main():
         n = dict(n, E=n_ref["E"])
         for key in ("cwall", "wm", "kglot", "klip", "knos", "ncell"):
             assert n[key] == n_ref[key], ("the network's structure changes with the voice", v, key)
-        for key in ("cA", "cl", "cper", "Mw", "Bw", "Kw", "eL", "eR", "kf", "kb", "kbl", "fp", "eaux0", "cwall", "wm", "E"):
+        for key in ("cA", "cl", "cper", "Mw", "Bw", "Kw", "eL", "eR", "kf", "kb", "kbl", "fp", "eaux0", "cwall", "wm", "E", "pcx"):
             w("net." + key, n[key])
         for key in ("ncell", "kglot", "klip", "knos", "jfrom", "kin", "slit", "wrad", "asplp", "branch", "gate", "src",
                     "glim", "radkin", "labfc", "disp", "npk", "kleak", "jad", "jaq", "jlab", "floor", "bll", "LG0", "rrk",
-                    "glo", "wallg", "walld", "gjet", "jtol", "gfall"):
+                    "glo", "wallg", "walld", "gjet", "jtol", "gfall", "pclo", "pchi"):
             w("net." + key, [n[key]])
         for key in ("F0_Q1", "FOLD_L", "PGAP", "A_ADD", "noise_hi", "raddir"):
             w(key, [r0[key]])

@@ -59,6 +59,7 @@ for nm in ("Af", "Am", "Lf", "Lm", "vpf", "vpm", "a0s", "qs", "pls", "noise", "a
     put(nm, arg[nm], np.float64)
 put("eaux", arg["eaux"], np.float64)
 put("pgs", arg["pgs"] if arg["pgs"] is not None else np.zeros(arg["N"]), np.float64)
+put("pcx", arg["pcx"] if arg.get("pcx") is not None else np.zeros(len(arg["E"])), np.float64)   # d72
 for nm in ("cwall", "wm", "E", "rel_idx"):
     put(nm, arg[nm], np.int64)
 scal = dict(N=arg["N"], spf=arg["spf"], ncell=arg["ncell"], kglot=arg["kglot"], klip=arg["klip"], knos=arg["knos"],
@@ -68,7 +69,7 @@ scal = dict(N=arg["N"], spf=arg["spf"], ncell=arg["ncell"], kglot=arg["kglot"], 
             branch=int(arg["branch"]), gate=arg["gate"], src=arg["src"], glim=arg["glim"], radkin=arg["radkin"],
             labfc=arg["labfc"], jfrom=arg["jfrom"], gfall=arg["gfall"], disp=int(arg["disp"]), npk=arg["npk"],
             kleak=arg["kleak"], vexp_any=int(np.any(arg["vexp"])), tst_none=int(arg["tst"] is None),
-            jlabs_none=int(arg["jlabs"] is None))
+            jlabs_none=int(arg["jlabs"] is None), pclo=arg.get("pclo", 0.0), pchi=arg.get("pchi", 0.0))
 with open(os.path.join(out_dir, "scalars.txt"), "w") as f:
     for k, v in scal.items():
         f.write("%s %r\n" % (k, float(v)))

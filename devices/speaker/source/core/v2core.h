@@ -75,6 +75,8 @@ struct Net {
     std::vector<int> cwall, wm, E;   // E: ne x 3 (kind, a, b)
     int kglot = 0, klip = 0, knos = 0;
     std::vector<double> fp;          // the fold / source parameters (v2.fold_arr), 58 values
+    std::vector<double> pcx;         // d72 (V2_PIRIC): per edge, a piriform joint's height (cm; 0 = an ordinary edge)
+    double pclo = 0.0, pchi = 0.0;   // the joint's position bounds (cells)
     // scalar switches of run(): the values check() accepts
     double jad = 0, jaq = 0, jlab = 1, floor_ = 1e-4, bll = 0, LG0 = 1.4, rrk = 1, glo = 0, wallg = 0, walld = 1,
            gjet = 0, jtol = 0;
@@ -133,12 +135,14 @@ struct Core {
     std::vector<double> cR, cS;                // per tract cell, per sample: its half of an edge's viscous R and of sl
     std::vector<double> wDM, wDBM;             // per cell: DT / Mw and 1 + DT * Bw / Mw (constants of the wall update)
     std::vector<int> wallc, radc;              // cells with a wall; cells whose wall radiates
+    std::vector<int> pk0; std::vector<double> pfr;   // d72: each joint's cell and share now
     LegacyGauss rng;
 
     // the network's numbers changed (the voice knob glides between bodies of one structure): keep the state, update
     // the cells that are not the tract's (their built areas / lengths) and the wall constants
     void setNet(const Net& n) {
         net = n;
+        if ((int)net.pcx.size() != net.ne) net.pcx.assign(net.ne, 0.0);
         for (int c = net.ncell; c < net.nc; c++) { A[c] = net.cA[c]; l[c] = net.cl[c]; V[c] = A[c] * l[c]; }
         for (int c : wallc) { wDM[c] = DT / net.Mw[c]; wDBM[c] = 1 + DT * net.Bw[c] / net.Mw[c]; }
     }
@@ -162,6 +166,8 @@ struct Core {
         spm = std::sqrt(kPi * RHO * MU);
         for (int iy = 0; iy < 16; iy++) { yy16[iy] = (iy + 0.5) / 16.0; sy[iy] = std::sin(kPi * yy16[iy]); }
         cR.assign(nc, 0.0); cS.assign(nc, 0.0);
+        pk0.assign(ne, 0); pfr.assign(ne, 0.0);
+        if ((int)net.pcx.size() != ne) net.pcx.assign(ne, 0.0);
         wDM.assign(nc, 0.0); wDBM.assign(nc, 0.0); wallc.clear(); radc.clear();
         for (int c = 0; c < nc; c++) {
             if (net.cwall[c] == 1) {
@@ -376,6 +382,25 @@ struct Core {
                         kj = kj * (2 * std::sqrt(kPi * A[a]) * l[a] / (A[a] * A[a]) + N.cper[b] * N.cl[b] / (N.cA[b] * N.cA[b])) / s0;
                     }
                 }
+                if (N.pcx[j] > 0.0) {
+                    // d72 (V2_PIRIC): the fossa's tract end between cells k0, k0 + 1 at its height now
+                    double fi = N.pcx[j] / l[0];
+                    if (fi < N.pclo) fi = N.pclo;
+                    if (fi > N.pchi) fi = N.pchi;
+                    int k0 = (int)fi;
+                    if (k0 > ncell - 2) k0 = ncell - 2;
+                    const double fr = fi - k0;
+                    pk0[j] = k0; pfr[j] = fr;
+                    const double Ae = (1.0 - fr) * A[k0] + fr * A[k0 + 1];
+                    dp = (1.0 - fr) * p[k0] + fr * p[k0 + 1] - p[b];
+                    Lj = RHO * (l[k0] / (2 * Ae) + N.cl[b] / (2 * N.cA[b]));
+                    Rj = N.eR[j] + 0.5 * (visc(Ae, l[k0]) - visc(N.cA[a], N.cl[a]));
+                    kj = N.kbl[j];
+                    if (kj > 0) {
+                        double s0 = N.cper[a] * N.cl[a] / (N.cA[a] * N.cA[a]) + N.cper[b] * N.cl[b] / (N.cA[b] * N.cA[b]);
+                        kj = kj * (2 * std::sqrt(kPi * Ae) * l[k0] / (Ae * Ae) + N.cper[b] * N.cl[b] / (N.cA[b] * N.cA[b])) / s0;
+                    }
+                }
                 if (N.bll > 0 && kj > 0) dp -= blcorr(j, uo, kj, Rj, Lj);
                 u[j] = (uo + DT / Lj * dp) / (1 + DT * (Rj + rk) / Lj);
             } else if (kind == 2) {
@@ -454,7 +479,8 @@ struct Core {
         for (int c = 0; c < nc; c++) net_[c] = 0.0;
         for (int j = 0; j < ne; j++) {
             const int a = N.E[j * 3 + 1], b = N.E[j * 3 + 2];
-            if (a >= 0) net_[a] -= u[j];
+            if (N.pcx[j] > 0.0) { net_[pk0[j]] -= (1.0 - pfr[j]) * u[j]; net_[pk0[j] + 1] -= pfr[j] * u[j]; }   // d72
+            else if (a >= 0) net_[a] -= u[j];
             if (b >= 0) net_[b] += u[j];
         }
         net_[ga] -= uasp; net_[gb] += uasp;

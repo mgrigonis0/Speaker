@@ -69,7 +69,8 @@ struct Tables {
                 else if (k == "Mw") N.Mw = x; else if (k == "Bw") N.Bw = x; else if (k == "Kw") N.Kw = x;
                 else if (k == "eL") N.eL = x; else if (k == "eR") N.eR = x; else if (k == "kf") N.kf = x;
                 else if (k == "kb") N.kb = x; else if (k == "kbl") N.kbl = x; else if (k == "fp") N.fp = x;
-                else if (k == "eaux0") N.eaux0 = x;
+                else if (k == "eaux0") N.eaux0 = x; else if (k == "pcx") N.pcx = x;
+                else if (k == "pclo") N.pclo = x[0]; else if (k == "pchi") N.pchi = x[0];
                 else if (k == "cwall") I(N.cwall); else if (k == "wm") I(N.wm); else if (k == "E") I(N.E);
                 else if (k == "ncell") N.ncell = (int)x[0]; else if (k == "kglot") N.kglot = (int)x[0];
                 else if (k == "klip") N.klip = (int)x[0]; else if (k == "knos") N.knos = (int)x[0];
