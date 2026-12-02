@@ -134,11 +134,12 @@ struct Preview {
     // vibrato (the reflex resonator, SPEAKER_VIB=2) at the control rate
     double vx = 0, vv = 0, vph = 0, vrms = 1.0; LegacyGauss gv;
     // output: d/dt, the direction filter, low-pass, resampling
-    double o_prev = 0, rz = 0; std::vector<double> fir, hist; int hpos = 0;
+    double o_prev = 0, rz = 0; Biquad lp[4];                  // the low-pass before resampling
     std::vector<double> ring; int rpos = 0; double rd = 0.0, step = 4.0; long long written = 0;
     std::vector<double> Ablk0, Ablk1, area;       // the tract's areas at the block's ends, per sample
     double L0 = 0, L1 = 0, vp0 = 0, vp1 = 0, tth0 = 0, tth1 = 0, Q0 = 0, Q1 = 0, pl0 = 0, pl1 = 0, a00 = 0, a01 = 0, pg0 = 0, pg1 = 0;
     double outGain = 1.0;
+    double netVoice = 1e9, netFolds = 1e9;
     static constexpr int BLK = 64;                // core samples per control update (0.36 ms)
 
     bool setup(const Tables* tables, double sr) {
@@ -154,16 +155,16 @@ struct Preview {
         }
         g1.seed(23); g2.seed(24); gv.seed(1000);
         for (int i = 0; i < 20000; i++) vibStep(BLK / FS);            // settle the vibrato's level estimate (7 s)
-        // the low-pass before resampling: windowed sinc at 0.45 of the host rate (Blackman, 127 taps at 176.4 kHz)
-        int M = 127; fir.assign(M, 0.0); hist.assign(M, 0.0);
-        double fc = 0.45 * sr / FS, s = 0;
-        for (int i = 0; i < M; i++) {
-            double x = i - (M - 1) / 2.0;
-            double h = x == 0 ? 2 * fc : std::sin(2 * kPi * fc * x) / (kPi * x);
-            double w = 0.42 - 0.5 * std::cos(2 * kPi * i / (M - 1)) + 0.08 * std::cos(4 * kPi * i / (M - 1));
-            fir[i] = h * w; s += fir[i];
+        // the low-pass before resampling: 8th-order Butterworth at 0.42 of the host rate (4 biquads, bilinear with
+        // pre-warping), 20 multiplies a sample (a 127-tap FIR cost 127)
+        {
+            const double fc = 0.42 * sr, K = std::tan(kPi * fc / FS);
+            for (int q = 0; q < 4; q++) {
+                const double th = kPi * (2.0 * q + 1.0) / 16.0, a1 = 2.0 * std::sin(th);   // pole pair q of 8
+                const double nrm = 1.0 / (1.0 + a1 * K + K * K);
+                lp[q] = Biquad{K * K * nrm, 2 * K * K * nrm, K * K * nrm, 2 * (K * K - 1) * nrm, (1 - a1 * K + K * K) * nrm};
+            }
         }
-        for (auto& h : fir) h /= s;
         ring.assign(4096, 0.0); rpos = 0; rd = 0.0; written = 0;
         computeControls(Ablk0, L0, vp0, tth0, Q0, pl0, a00, pg0);
         return true;
@@ -258,11 +259,20 @@ struct Preview {
     void runBlock() {
         const double dtb = BLK / FS;
         smoothKnobs(dtb); vibStep(dtb);
-        mixNet(cur.voice);
-        if (cur.folds < 0.0) blend.fp[38] *= (1.0 + cur.folds);       // pressed: the chink closes (fp[38] -> 0)
-        core.setNet(blend);
+        if (std::fabs(cur.voice - netVoice) > 1e-5 || std::fabs(cur.folds - netFolds) > 1e-5) {
+            mixNet(cur.voice);
+            if (cur.folds < 0.0) blend.fp[38] *= (1.0 + cur.folds);   // pressed: the chink closes (fp[38] -> 0)
+            core.setNet(blend); netVoice = cur.voice; netFolds = cur.folds;
+        }
         computeControls(Ablk1, L1, vp1, tth1, Q1, pl1, a01, pg1);
         const int nc = T->ncell;
+        const double rdk = lerpv(T->raddir, cur.voice);
+        double rg = 0.0;
+        if (rdk > 0.0) {   // per block: the lip area changes slowly (the Python computes it per sample)
+            double a = std::sqrt(std::max(Ablk1[nc - 1], 1e-4) / kPi);
+            double fd = std::min(rdk * 1.41421356 * C / (2.0 * kPi * a), 0.45 * FS);
+            rg = std::exp(-2.0 * kPi * fd / FS);
+        }
         for (int s = 0; s < BLK; s++) {
             const double t = (s + 1.0) / BLK;
             for (int c = 0; c < nc; c++) area[c] = Ablk0[c] + t * (Ablk1[c] - Ablk0[c]);
@@ -272,15 +282,9 @@ struct Preview {
             k.noise = noiseSample(g1, nf1); k.noise_g = noiseSample(g2, nf2); k.anoise = 0.0;
             double o = core.step(k, n / FS); n++;
             double y = (o - o_prev) * FS; o_prev = o;                 // radiated pressure ~ d/dt of the outflow
-            if (lerpv(T->raddir, cur.voice) > 0.0) {                   // the direction filter (V2_RADDIR)
-                double a = std::sqrt(std::max(area[nc - 1], 1e-4) / kPi);
-                double fd = std::min(lerpv(T->raddir, cur.voice) * 1.41421356 * C / (2.0 * kPi * a), 0.45 * FS);
-                double g = std::exp(-2.0 * kPi * fd / FS);
-                rz = g * rz + (1.0 - g) * y; y = rz;
-            }
-            hist[hpos] = y; hpos = (hpos + 1) % (int)hist.size();
-            double acc = 0; int M = (int)fir.size();
-            for (int m = 0; m < M; m++) acc += fir[m] * hist[(hpos + m) % M];
+            if (rdk > 0.0) { rz = rg * rz + (1.0 - rg) * y; y = rz; }   // the direction filter (V2_RADDIR)
+            double acc = y;
+            for (int q = 0; q < 4; q++) acc = lp[q].run(acc);
             ring[(size_t)(written & 4095)] = acc; written++;
         }
         Ablk0.swap(Ablk1); L0 = L1; vp0 = vp1; tth0 = tth1; Q0 = Q1; pl0 = pl1; a00 = a01; pg0 = pg1;
