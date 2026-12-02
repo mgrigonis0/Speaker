@@ -39,11 +39,21 @@ def _tokens(text):
     return out
 
 
+CMU_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'cmudict', 'cmudict.dict')
+
+
 def _cmu():
+    """The CMU Pronouncing Dictionary (Carnegie Mellon University, BSD-2: data/cmudict/LICENSE), read directly: one entry
+    per line, "word PH ON ES [# comment]", variants as "word(2)", kept in file order (as the cmudict package's dict())."""
     global _dict
     if _dict is None:
-        import cmudict
-        _dict = cmudict.dict()
+        d = {}
+        with open(CMU_FILE, encoding='utf-8') as f:
+            for line in f:
+                parts = line.strip().split('#')[0].split()
+                if not parts: continue
+                d.setdefault(re.sub(r'\(\d+\)$', '', parts[0]), []).append(parts[1:])
+        _dict = d
     return _dict
 
 

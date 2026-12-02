@@ -23,11 +23,48 @@ LIPS = (2.0, 1.97)        # Baer 1991, per-plane K near the lips ~2.0, mean expo
 STEP = 0.25               # cm between wall sample points
 
 
+def xlsx_rows(path, sheet):
+    """the cell values of one worksheet (0-based) of an .xlsx, row by row from row 1 (our own reader: an .xlsx is a zip
+    of XML; numbers as int / float, text as str, empty cells None; the stored values, as openpyxl's data_only=True)"""
+    import re, zipfile
+    import xml.etree.ElementTree as ET
+    ns = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main',
+          'r': 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
+    with zipfile.ZipFile(path) as z:
+        shared = []
+        if 'xl/sharedStrings.xml' in z.namelist():
+            for si in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('m:si', ns):
+                shared.append(''.join(t.text or '' for t in si.iter('{%s}t' % ns['m'])))
+        wb = ET.fromstring(z.read('xl/workbook.xml'))
+        rid = wb.findall('m:sheets/m:sheet', ns)[sheet].get('{%s}id' % ns['r'])
+        rels = ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))
+        target = next(r.get('Target') for r in rels if r.get('Id') == rid)
+        target = target.lstrip('/') if target.startswith('/') else 'xl/' + target
+        root = ET.fromstring(z.read(target))
+    rows = []
+    for row in root.findall('m:sheetData/m:row', ns):
+        r = int(row.get('r')); cells = {}
+        for c in row.findall('m:c', ns):
+            col = 0
+            for ch in re.match(r'[A-Z]+', c.get('r')).group(0): col = col * 26 + ord(ch) - 64
+            v = c.find('m:v', ns); t = c.get('t')
+            if t == 'inlineStr':
+                val = ''.join(x.text or '' for x in c.iter('{%s}t' % ns['m']))
+            elif v is None: val = None
+            elif t == 's': val = shared[int(v.text)]
+            elif t in ('str', 'e'): val = v.text
+            elif t == 'b': val = bool(int(v.text))
+            else:
+                f = float(v.text); val = int(f) if f.is_integer() and re.fullmatch(r'-?\d+', v.text) else f
+            cells[col] = val
+        while len(rows) < r - 1: rows.append(())
+        rows.append(tuple(cells.get(k) for k in range(1, max(cells) + 1)) if cells else ())
+    return rows
+
+
 def closure_frames(s):
-    import openpyxl
-    wb = openpyxl.load_workbook(os.path.join(GA.RV, 'Velopharyngeal_Closure', 'velopharyngeal_closure.xlsx'), data_only=True)
-    ws = wb.worksheets[s - 1]
-    return [r[0] - 1 for r in ws.iter_rows(min_row=2, values_only=True) if r[1] == 1]
+    rows = xlsx_rows(os.path.join(GA.RV, 'Velopharyngeal_Closure', 'velopharyngeal_closure.xlsx'), s - 1)
+    return [r[0] - 1 for r in rows[1:] if len(r) > 1 and r[1] == 1]
 
 
 def anatomy(s):
@@ -120,9 +157,9 @@ def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, s
     j = D.argmin(1); d = D[np.arange(len(O)), j]
     # contact (slice 1): a wall point inside the tongue (tongue pushed against / past the wall) is a closure, gap 0.
     # The tongue region = its contour closed 4 cm below (the floor of the mouth / the root side).
-    from matplotlib.path import Path
+    from polygon import contains_points
     poly = np.vstack([I, I[-1] + [0.0, -4.0], I[0] + [0.0, -4.0]])
-    inside = Path(poly).contains_points(O)
+    inside = contains_points(poly, O)
     d = np.where(inside, 0.0, d)
     mid = 0.5 * (O + I[j])
     seg = np.r_[np.hypot(*np.diff(mid, axis=0).T), STEP]

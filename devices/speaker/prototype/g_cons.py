@@ -77,11 +77,11 @@ def port_s():
 
 def contact_s(x, R):
     """(first, last) arc length of outer-wall points inside the tongue, or None"""
-    from matplotlib.path import Path
+    from polygon import contains_points
     W = wall(); low = 3.0
     I = GTR.inner_wall(x[:7], R, low)
     poly = np.vstack([I, I[-1] + [0.0, -4.0], I[0] + [0.0, -4.0]])
-    ins = Path(poly).contains_points(W['O'])
+    ins = contains_points(poly, W['O'])
     k = np.nonzero(ins)[0]
     return (float(W['s'][k].min()), float(W['s'][k].max())) if len(k) else None
 

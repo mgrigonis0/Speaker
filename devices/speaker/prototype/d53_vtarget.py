@@ -5,7 +5,7 @@ the voice's low band (60-500 Hz) and the mouth's band (1-4 kHz), in dB re the na
   offset: V | vobs (voiced obstruent) | dh | vl | son
 -> research/runs/d53/vtarget_<src>.parquet (one row per join and frame) and the class medians.
     python3 d53_vtarget.py nus gt ours:TAG ..."""
-import os, sys, numpy as np, warnings, pandas as pd
+import os, sys, numpy as np, warnings
 warnings.filterwarnings('ignore')
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from scipy.signal import butter, sosfiltfilt
@@ -62,6 +62,7 @@ def joins(utts):
                 L = np.interp(anchor + grid, t, lo) - rl; H = np.interp(anchor + grid, t, hi) - rh
                 for g, l_, h_ in zip(grid, L, H):
                     R.append(dict(id=u.get('id', ''), nas=p, side=side, cls=cl, t=round(float(g), 3), lo=float(l_), hi=float(h_)))
+    import pandas as pd                # (training tables only: not on the render path)
     return pd.DataFrame(R)
 
 
