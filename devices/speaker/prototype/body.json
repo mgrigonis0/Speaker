@@ -701,5 +701,11 @@
   "kind": "modelled",
   "since": "d71",
   "why": "the s / z's second way out: a short radiating path behind the incisors (interdental gaps, buccal corridors), A 0.6 cm^2 x L 0.7 cm fitted in an anatomical range to the sung men's s (held-s score 16.3 -> 10.9; peak 6.7 -> 7.3 kHz, width 1.4 -> 2.0 kHz, 8-10 kHz +4.5 dB; runs/d71). User 04:30 on the five s-lines (s_opole2 | s_leak): \"keep the leak\"."
+ },
+ "V2_PIRIC": {
+  "value": "1",
+  "kind": "modelled",
+  "since": "d72",
+  "why": "the piriform fossae join the tract at their height (2.0 cm above the glottis) at every sample, between the cells around it, instead of the cell the line's first length rounded to at build (cell 5 vs 6: a held oo 3.9 / 6.8 dB above 1 kHz; a vowel's colour depended on how its line began; found by the live preview; runs/d72). Stanza 1 changes < 1 dB. User 09:05: \"If that fix is what makes sense, do it now\"; 09:20 on stanza 1 off / on: \"sounds okay, nothing out of the ordinary\"."
  }
 }
