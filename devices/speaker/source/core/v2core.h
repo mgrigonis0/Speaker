@@ -126,7 +126,10 @@ struct Ctl {
 struct Core {
     Net net;
     // state
-    std::vector<double> A, l, V, mu, p, wy, wv, uw, u, urad, hs, net_;
+    std::vector<double> A, l, V, mu, p, wy, wv, uw, u, urad, net_;
+    std::vector<double> hsb[5];                // the boundary layer's band memory, band-major (hsb[q][edge])
+    std::vector<double> hA, inv2, per;         // per tract cell, per sample: l / (2 A), 1 / A^2, 2 sqrt(pi A)
+    std::vector<int> ek[6];                    // the edges of each kind (the order of the flows does not matter)
     double gph = 0, gpt = 0, gjit = 1, gcyc = 0, gon = 0, gam = 0;
     double ej = 0, ea = 0, ngl = 0, ngw = 0, ng3 = 0, nl1 = 0, nl2 = 0, nl3 = 0, nl4 = 0, am_last = 1.0;
     double vj = 0, ugl = 0;
@@ -154,7 +157,11 @@ struct Core {
         A = net.cA; l = net.cl; V.resize(nc);
         for (int c = 0; c < nc; c++) V[c] = A[c] * l[c];
         mu.assign(nc, 0.0); p.assign(nc, 0.0); wy.assign(nc, 0.0); wv.assign(nc, 0.0); uw.assign(nc, 0.0);
-        u.assign(ne, 0.0); urad.assign(ne, 0.0); hs.assign((size_t)ne * 5, 0.0); net_.assign(nc, 0.0);
+        u.assign(ne, 0.0); urad.assign(ne, 0.0); net_.assign(nc, 0.0);
+        for (int q = 0; q < 5; q++) hsb[q].assign(ne, 0.0);
+        hA.assign(nc, 0.0); inv2.assign(nc, 0.0); per.assign(nc, 0.0);
+        for (int k = 0; k < 6; k++) ek[k].clear();
+        for (int j = 0; j < ne; j++) { int kd = net.E[j * 3]; ek[kd >= 0 && kd <= 4 ? kd : 5].push_back(j); }
         gph = gpt = gcyc = gon = gam = 0.0; gjit = 1.0;
         ej = ea = ngl = ngw = ng3 = nl1 = nl2 = nl3 = nl4 = 0.0; am_last = 1.0; vj = ugl = 0.0;
         ae = 1.0 - std::exp(-DT / GATE_TAU);
@@ -185,12 +192,14 @@ struct Core {
     }
 
     inline double blcorr(int j, double uu, double k, double Rv, double L) const {
-        const double* h = &hs[(size_t)j * 5];
-        const double c[5] = {h[1] - h[0], h[2] - h[1], h[3] - h[2], h[4] - h[3], uu - h[4]};
-        double cap = 0.2 * L / DT, d = 0.0;
+        const double h0 = hsb[0][j], h1 = hsb[1][j], h2 = hsb[2][j], h3 = hsb[3][j], h4 = hsb[4][j];
+        const double c[5] = {h1 - h0, h2 - h1, h3 - h2, h4 - h3, uu - h4};
+        const double cap = 0.2 * L / DT;
+        double d = 0.0;
         for (int q = 0; q < 5; q++) {
-            double r = k * fb[q] - Rv;
-            if (r > 0) d += (cap < r ? cap : r) * c[q];   // Python's min(r, cap)
+            const double r = k * fb[q] - Rv;
+            const double rr = r > 0 ? (cap < r ? cap : r) : 0.0;   // Python's min(r, cap) where r > 0, else nothing
+            d += rr * c[q];
         }
         return d;
     }
@@ -340,23 +349,25 @@ struct Core {
         double uasp = 0.0;
         // the tract cells' own terms of their edges (each was computed once per neighbouring edge in the Python)
         for (int c = 0; c < ncell; c++) {
+            hA[c] = l[c] / (2 * A[c]); inv2[c] = 1 / (A[c] * A[c]); per[c] = 2 * std::sqrt(kPi * A[c]);
             double aa = std::sqrt(A[c] / kPi), bb = aa;
             if (aa < 0.6) { aa = 0.6; bb = A[c] / (kPi * aa); }
             cR[c] = 0.5 * 2.0 * MU * l[c] * (aa * aa + bb * bb) / (kPi * (aa * aa * aa) * (bb * bb * bb));
             double pe = kPi * (3 * (aa + bb) - std::sqrt((3 * aa + bb) * (aa + 3 * bb)));
             cS[c] = 0.5 * pe * l[c] / (A[c] * A[c]);
         }
-        // ---- edges ----
-        for (int j = 0; j < ne; j++) {
-            const int kind = N.E[j * 3], a = N.E[j * 3 + 1], b = N.E[j * 3 + 2];
+        // ---- edges, kind by kind (each reads only the old pressures and its own old flow) ----
+        for (int kk : {1, 0, 2, 3, 4, 5})
+        for (int j : ek[kk]) {
+            const int kind = kk, a = N.E[j * 3 + 1], b = N.E[j * 3 + 2];
             const double uo = u[j];
             if (kind == 1) {
-                const double Lj = RHO * (l[a] / (2 * A[a]) + l[b] / (2 * A[b]));
+                const double Lj = RHO * (hA[a] + hA[b]);
                 double Rj = 0.0;
                 Rj += cR[a]; Rj += cR[b];
                 double rk = 0.0;
                 {
-                    double d = uo > 0 ? 1 / (A[b] * A[b]) - 1 / (A[a] * A[a]) : 1 / (A[a] * A[a]) - 1 / (A[b] * A[b]);
+                    double d = uo > 0 ? inv2[b] - inv2[a] : inv2[a] - inv2[b];
                     if (d > 0) rk = 0.5 * RHO * std::fabs(uo) * d;
                 }
                 double dp = p[a] - p[b];
@@ -468,9 +479,9 @@ struct Core {
                 u[j] = (uo + DT / N.eL[j] * (k.pl - p[b])) / (1 + DT * N.eR[j] / N.eL[j]);
             }
         }
-        for (int j = 0; j < ne; j++) {
-            double* h = &hs[(size_t)j * 5];
-            for (int q = 0; q < 5; q++) h[q] += ah[q] * (u[j] - h[q]);
+        for (int q = 0; q < 5; q++) {                // band-major: vectorises
+            double* h = hsb[q].data(); const double a_ = ah[q]; const double* uu = u.data();
+            for (int j = 0; j < ne; j++) h[j] += a_ * (uu[j] - h[j]);
         }
         ucon = kmin <= ncell - 2 ? u[kmin] : u[N.klip];
         vj = aj * vj + (1 - aj) * std::fmax(ucon, 0.0) / amin;
@@ -487,7 +498,7 @@ struct Core {
         for (int c = 0; c < nc; c++) {
             double uth = 0.0;
             if (N.bll > 0 && N.cwall[c] == 1) {
-                double pe = c >= ncell ? N.cper[c] : 2 * std::sqrt(kPi * A[c]);
+                double pe = c >= ncell ? N.cper[c] : per[c];
                 uth = N.bll * pe * l[c] * (1.4 - 1.0) / (RHO * C * C) * std::sqrt(kPi * 781.0 * 0.22) * p[c];
             }
             mu[c] += DT * RHO * (net_[c] - uw[c] - uth);
@@ -495,8 +506,8 @@ struct Core {
         }
         // ---- walls ----
         for (int c : wallc) {
-            double per = c >= ncell ? N.cper[c] : 2 * std::sqrt(kPi * A[c]);
-            double S = per * l[c];
+            double pw = c >= ncell ? N.cper[c] : per[c];
+            double S = pw * l[c];
             wv[c] = (wv[c] + wDM[c] * (p[c] - N.Kw[c] * wy[c])) / wDBM[c];
             wy[c] += DT * wv[c];
             uw[c] = S * wv[c];

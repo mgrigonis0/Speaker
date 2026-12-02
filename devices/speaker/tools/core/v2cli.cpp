@@ -3,6 +3,7 @@
 //     g++ -std=c++17 -O2 -I ../../source/core -o v2cli v2cli.cpp && ./v2cli CASE_DIR
 // Writes CASE_DIR/cpp_out.bin, CASE_DIR/cpp_ug.bin; prints the time per second of sound.
 #include <chrono>
+#include <cstdlib>
 #include <cstdio>
 #include <fstream>
 #include <map>
@@ -55,6 +56,7 @@ int main(int argc, char** argv) {
     net.branch = (int)S["branch"]; net.gate = (int)S["gate"]; net.src = (int)S["src"]; net.glim = (int)S["glim"];
     net.radkin = (int)S["radkin"]; net.labfc = (int)S["labfc"]; net.jfrom = (int)S["jfrom"]; net.gfall = S["gfall"];
     net.disp = (int)S["disp"];
+    if (std::getenv("V2CLI_NOBLL")) net.bll = 0.0;   // timing experiment only
     if (S["npk"] != 0 || S["kleak"] >= 0 || S["vexp_any"] != 0 || S["tst_none"] != 1 || S["jlabs_none"] != 1) {
         std::fprintf(stderr, "v2cli: case uses a pocket / leak / expansion / ts folds / jlabs: not ported\n"); return 3;
     }

@@ -16,6 +16,7 @@
 #pragma once
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <fstream>
 #include <map>
@@ -141,6 +142,8 @@ struct Preview {
     double L0 = 0, L1 = 0, vp0 = 0, vp1 = 0, tth0 = 0, tth1 = 0, Q0 = 0, Q1 = 0, pl0 = 0, pl1 = 0, a00 = 0, a01 = 0, pg0 = 0, pg1 = 0;
     double outGain = 1.0;
     double netVoice = 1e9, netFolds = 1e9;
+    bool light = false;                           // the light preview: no boundary-layer friction (26 % cheaper, brighter:
+                                                  // +1..5 dB above 1 kHz on a held ah); chosen by benchmark() at load
     static constexpr int BLK = 64;                // core samples per control update (0.36 ms)
 
     bool setup(const Tables* tables, double sr) {
@@ -263,6 +266,7 @@ struct Preview {
         if (std::fabs(cur.voice - netVoice) > 1e-5 || std::fabs(cur.folds - netFolds) > 1e-5) {
             mixNet(cur.voice);
             if (cur.folds < 0.0) blend.fp[38] *= (1.0 + cur.folds);   // pressed: the chink closes (fp[38] -> 0)
+            if (light) blend.bll = 0.0;
             core.setNet(blend); netVoice = cur.voice; netFolds = cur.folds;
         }
         computeControls(Ablk1, L1, vp1, tth1, Q1, pl1, a01, pg1);
@@ -290,6 +294,18 @@ struct Preview {
         }
         Ablk0.swap(Ablk1); L0 = L1; vp0 = vp1; tth0 = tth1; Q0 = Q1; pl0 = pl1; a00 = a01; pg0 = pg1;
     }
+
+    // how fast this computer runs the preview: seconds of work per second of sound (run on a scratch copy, off the
+    // audio thread, at load). The device uses the full body below LIGHT_ABOVE, the light one above it.
+    static double benchmark(const Tables* t, double sr, bool lightMode, double seconds = 0.5) {
+        Preview P; P.light = lightMode; P.setup(t, sr); P.press(true);
+        std::vector<float> buf(256);
+        auto t0 = std::chrono::steady_clock::now();
+        int n = (int)(seconds * sr / 256);
+        for (int i = 0; i < n; i++) P.process(buf.data(), 256);
+        return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() / (n * 256 / sr);
+    }
+    static constexpr double LIGHT_ABOVE = 0.75;   // hand-picked: a quarter of one core left for Live and the rest
 
     // the knobs: from the device (any thread; read once per block)
     void press(bool on) { want = on; }

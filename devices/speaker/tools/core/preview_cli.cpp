@@ -24,6 +24,8 @@ int main(int argc, char** argv) {
     spk::Tables T; std::string err;
     if (!T.load(argv[1], &err)) { std::fprintf(stderr, "%s\n", err.c_str()); return 3; }
     std::string script = argc > 3 ? argv[3] : "tour";
+    std::printf("benchmark: full %.2f x, light %.2f x real time (light above %.2f)\n", spk::Preview::benchmark(&T, 44100, false),
+                spk::Preview::benchmark(&T, 44100, true), spk::Preview::LIGHT_ABOVE);
     const int SR = 44100, B = 256;
     spk::Preview P; P.setup(&T, SR);
     std::vector<float> out; std::vector<float> buf(B);
