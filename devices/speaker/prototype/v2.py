@@ -205,6 +205,27 @@ class Net:
 # pharynx-nose path long: murmur F2 960-985 Hz vs the singers' 1360-1510 (1240-1380 at our size; runs/d50)
 VPFRAC = float(os.environ.get('V2_VPFRAC', '0.55'))
 
+# d72 (V2_PIRIC, 2026-12-02; 0 = off): the piriform fossae join the tract at their anatomical height (PIRI_X cm above the
+# glottis) at every sample, not at the cell the line's first frame rounded to. Each fossa keeps one edge; its tract end
+# is a point between the two cells around that height (fi = PIRI_X / l now, l = L / ncell): it reads the pressure
+# interpolated there, its cell half is the interpolated area's, and its flow is taken from the two cells in the same
+# shares (no loop: two separate edges made a path cell k -> fossa -> cell k + 1 around the tract, 2 dB at a 5 % share).
+# On a whole cell it is the old edge exactly. Before: int(round(2.0 / (L0 / ncell))) at build: one cell up or down with
+# the line's first length and cell count (cell 5 vs 6 on a held oo: 1-4 kHz 3.9 dB, 4-10 kHz 6.8 dB; found by the live
+# preview, 12-02). No new number: 2.0 cm as before.
+PIRIC = os.environ.get('V2_PIRIC', '0') == '1'
+PIRI_X = float(os.environ.get('V2_PIRI_X', '2.0'))   # cm above the glottis (the old rounding's 2.0; env for checks)
+
+
+def pc_args(net, ne):
+    """-> (pcx, pck, lo, hi) for run(): the continuous piriform's edges (None when V2_PIRIC is off)"""
+    if not getattr(net, 'pc', None):
+        return None, None, 0.0, 0.0
+    pcx = np.zeros(ne); pck = np.zeros(ne)
+    for j in net.pc:
+        pcx[j] = PIRI_X
+    return pcx, pck, 0.0, float(net.pc_hi)
+
 
 def build(ncell, A0, L0, vp_frac=None, piri=True, npk=0, split=0, nlk=0, leak_at=0):
     if vp_frac is None: vp_frac = VPFRAC
@@ -234,7 +255,9 @@ def build(ncell, A0, L0, vp_frac=None, piri=True, npk=0, split=0, nlk=0, leak_at
     for l_, a_ in (((1.75, 0.74), (1.75, 0.74)) if piri else ()):   # piriform fossae (Dang & Honda; map 05)
         p = net.cells(np.full(4, a_ * AIR_K ** 2), l_ * AIR_K / 4)
         net.chain(p, E_STATIC, 0)
-        net.edge(E_STATIC, t[min(ncell - 1, int(round(2.0 / (L0 / ncell))))], p[0], 0.0, 0.0, 0)
+        j_ = net.edge(E_STATIC, t[min(ncell - 1, int(round(2.0 / (L0 / ncell))))], p[0], 0.0, 0.0, 0)
+        if PIRIC:                                                # d72: its tract end moves with the length (run())
+            net.pc = getattr(net, 'pc', []) + [j_]; net.pc_hi = ncell - 1
     if NOSE == 'dang':
         # D8 (runs/d8): the measured nose. Areas: Dang & Honda (1994) subject 1, 19 sections x 0.6 cm (11.4 cm), port end
         # first, as VTL's Tube.cpp carries them; wetted perimeter: Dang, Honda & Suzuki's mean circumferences (TR-H-0030:
@@ -423,8 +446,9 @@ def titze_forces(psg, pe, a1, a2, Ae, zn, L, T):
 @nb.njit(cache=True, fastmath=False)
 def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, teeth, jad, jaq, jlab, vexp, cexp,
         cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, kglot, klip, knos, disp, kin, floor, slit, kbl, wm, bll, wrad,
-        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None, tst=None, tlq0=0.0, tdlq=1.0, jlabs=None, npk=0, kleak=-1):
+        LG0, fsz, rrk, asplp, branch, gate=0, glo=0.0, src=0, gfall=0.0, trace=0, glim=1, fp=None, radkin=1, rel_idx=None, rel_lo=None, rel_hi=None, rel_rate=None, rel_n0=None, rel_cap=None, wallg=0.0, walld=1.0, gjet=0.0, labfc=0, jfrom=4, jtol=0.0, pgs=None, tst=None, tlq0=0.0, tdlq=1.0, jlabs=None, npk=0, kleak=-1, pcx=None, pck=None, pclo=0.0, pchi=0.0):
     nc = len(cA); ne = len(E)
+    pk0 = np.zeros(ne, np.int64); pfr = np.zeros(ne)         # d72: each continuous joint's cell and share now
     tsm1 = 0.0; tsm2 = 0.0; tsM = 0.0; tsk1 = 0.0; tsk2 = 0.0; tsK = 0.0; tskc = 0.0
     gph = 0.0; gpt = 0.0; gjit = 1.0; gcyc = 0.0; gon = 0.0; gam = 0.0
     if fp[28] > 0.0: np.random.seed(7)
@@ -831,6 +855,23 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     if kj > 0:
                         s0 = cper[a] * cl[a] / cA[a] ** 2 + cper[b] * cl[b] / cA[b] ** 2
                         kj = kj * (2 * np.sqrt(np.pi * A[a]) * l[a] / A[a] ** 2 + cper[b] * cl[b] / cA[b] ** 2) / s0
+                if pcx is not None and pcx[j] > 0.0:
+                    # d72 (V2_PIRIC): the fossa's tract end between cells k0, k0 + 1 at its height now
+                    fi = pcx[j] / l[0]
+                    if fi < pclo: fi = pclo
+                    if fi > pchi: fi = pchi
+                    k0 = int(fi)
+                    if k0 > ncell - 2: k0 = ncell - 2
+                    fr = fi - k0
+                    pk0[j] = k0; pfr[j] = fr
+                    Ae = (1.0 - fr) * A[k0] + fr * A[k0 + 1]
+                    dp = (1.0 - fr) * p[k0] + fr * p[k0 + 1] - p[b]
+                    Lj = RHO * (l[k0] / (2 * Ae) + cl[b] / (2 * cA[b]))
+                    Rj = eR[j] + 0.5 * (visc_nb(Ae, l[k0], slit) - visc_nb(cA[a], cl[a], slit))
+                    kj = kbl[j]
+                    if kj > 0:
+                        s0 = cper[a] * cl[a] / cA[a] ** 2 + cper[b] * cl[b] / cA[b] ** 2
+                        kj = kj * (2 * np.sqrt(np.pi * Ae) * l[k0] / Ae ** 2 + cper[b] * cl[b] / cA[b] ** 2) / s0
                 if bll > 0 and kj > 0:
                     dp -= blcorr(hs, j, uo, kj, Rj, Lj, fb)
                 u[j] = (uo + DT / Lj * dp) / (1 + DT * (Rj + rk) / Lj)
@@ -956,7 +997,9 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
         net = np.zeros(nc)
         for j in range(ne):
             a = E[j, 1]; b = E[j, 2]
-            if a >= 0:
+            if pcx is not None and pcx[j] > 0.0:              # d72: the joint's flow from its two cells in its shares
+                net[pk0[j]] -= (1.0 - pfr[j]) * u[j]; net[pk0[j] + 1] -= pfr[j] * u[j]
+            elif a >= 0:
                 net[a] -= u[j]
             if b >= 0:
                 net[b] += u[j]
@@ -1408,7 +1451,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af[:, :ncell], Am[:, :ncell], spf, N, ncell)
     o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N), npk + nlk, key['leak'])
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N), npk + nlk, key['leak'], *pc_args(net, len(E)))
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence
@@ -1478,7 +1521,8 @@ def impulse(areas, L, walls=True, bll=None, piri=True, dur=0.4, rad=True):
     cex = np.zeros(n); cex[0] = 1.0
     o, ug, ag, _tr = run(N, FS / 100.0, n, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, z, z, np.full(2, 1.9), 0.0, 0.0, 1.0, vex, cex,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux, key['glot'], key['lip'], key['nos'],
-                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, fold_lg() * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH, 0, 0.0, 0, 0.0, 0, 1, _shut(fold_arr()), 1, *release_arrays(None, None, None, 1.0, N, n))
+                    False, KIN, FLOOR, SLIT, kbl, wm, BLL if bll is None else bll, False, fold_lg() * FOLD_L, FOLD_L, 1.0 if rad else 1e6, ASPLP, BRANCH, 0, 0.0, 0, 0.0, 0, 1, _shut(fold_arr()), 1, *release_arrays(None, None, None, 1.0, N, n),
+                    **dict(zip(('pcx', 'pck', 'pclo', 'pchi'), pc_args(net, len(E)))))
     return o
 
 
