@@ -1,12 +1,10 @@
-# The model's libraries inside the device (prototype 1, 2026-12-02). Pinned: numba 0.62.1 is the last release with
-# Intel Mac builds, and with numpy 2.3.5 it renders bit-identically to the workspace's numba 0.68.1 / numpy 2.5.3
-# (render_job.py --selftest, 2026-12-02). The CI's Linux job renders with the same pins and the Mac job compares.
+# The model's libraries inside the device. Pinned: numba 0.62.1 is the last release with Intel Mac builds, and with
+# numpy 2.3.5 it renders bit-identically to the workspace's numba 0.68.1 / numpy 2.5.3 (render_job.py --selftest,
+# 2026-12-02). The CI's Linux job renders with the same pins and the Mac job compares.
+# Only libraries free to ship in a closed program (BSD), credited in LICENSES.md. Since 2026-12-02 (user: "replace any
+# code that needs licensing, I want this to be mine completely"): no parselmouth / cmudict (GPL), matplotlib, pandas,
+# openpyxl: our own code does their work (pitch_ac.py, lyrics.py, polygon.py, g_tract.xlsx_rows).
 numpy==2.3.5
 scipy==1.18.1
 numba==0.62.1
 llvmlite==0.45.1
-matplotlib==3.11.2
-pandas==3.1.2
-openpyxl==3.1.5
-cmudict==1.1.3
-praat-parselmouth==0.4.7

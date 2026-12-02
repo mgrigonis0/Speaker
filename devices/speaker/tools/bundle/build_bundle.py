@@ -107,6 +107,8 @@ def main():
             shutil.copy2(f, mp / f.name)
     for f in sorted((PROTO / "out").glob("*.npy")):
         shutil.copy2(f, mp / "out" / f.name)
+    # the CMU Pronouncing Dictionary (BSD-2) with its licence, read by lyrics.py
+    shutil.copytree(PROTO / "data" / "cmudict", mp / "data" / "cmudict")
     # every fitted table at the top of renders/ (~9 MB): settings the trace does not use open others (V2_VOICE reads
     # pitch_map_s<voice>.json), and the device will expose such settings
     (out / "model" / "renders").mkdir(parents=True)
@@ -148,7 +150,6 @@ def main():
 D="$(cd "$(dirname "$0")" && pwd)"
 unset PYTHONHOME PYTHONPATH PYTHONSTARTUP
 export RUTHVEN_DIR="$D/model/data/ruthven"
-export MPLCONFIGDIR="${TMPDIR:-/tmp}/speaker-mpl"
 exec "$D/python/bin/python3" -s "$D/model/prototype/render_job.py" "$@"
 """)
     launcher.chmod(0o755)
