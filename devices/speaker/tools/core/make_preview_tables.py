@@ -30,6 +30,7 @@ NOTES = [38, 42, 46, 50, 54, 58, 62, 66]
 WORKER = r'''
 import os, sys, json, numpy as np
 sys.path.insert(0, os.environ["PROTO"]); os.chdir(os.environ["PROTO"])
+os.environ["SPEAKER_CORE"] = "numba"   # the wrap below captures numba's run
 import cfg, v2, voice, score as SC
 VOWELS = json.loads(os.environ["VOWELS"]); NOTES = json.loads(os.environ["NOTES"]); REF = float(os.environ["REF_MIDI"])
 cap = {}
