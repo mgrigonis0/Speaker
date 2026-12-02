@@ -6,7 +6,7 @@
 //   |  beau-ti-ful dra-gon / ...                |      deep <-> high             |  (o)     (o)     (o)
 //   | [Render][Stop]  SINGING 1 OF 2 [====  ]  |  PREVIEW [Ah][Eh][Ee][Oo]      | TONGUE  JAW     VIBRATO
 //   | TAKE 4.1 s  0:38   [Play]                 |  hold a knob or a key to hear  |  (o)     (o)     (o)
-// Live's own dials sit on top (Voice 40 x 40, the six body dials 24 x 24 on 40 px columns): this view draws the
+// Live's own dials sit on top (Voice 40 x 40, the six body dials 24 x 24 on 40 px columns, Gain 24 x 24): this view draws the
 // panels, labels, values, buttons and the head around them. The head (the TRACT accent) is the model's organs (its
 // tongue, palate and throat walls) in a head drawn from the Ruthven subject-4 scan (head.json, tools/ui/
 // make_head_data.py), as design/tract3d.py draws it, moving with the knobs.
@@ -15,7 +15,7 @@
 //      "take <s>", "playpos <s>", "error <text>"; from speaker.node.js: "syl <n> <split>", "unknown <words>",
 //      "progress <k> <n>", "early <s>", "done <path> <s> <t>", "error <text>"; from speaker.live.js: "count <n>"
 // out: "p vowel <0..3>" (the hidden Live parameter), "render", "stop", "play", "stoptake"
-// Max calls a function named like an incoming message instead of anything(): no function here is named voice,
+// Max calls a function named like an incoming message instead of anything(): no function here is named voice, gain,
 // larynx, jaw, breath, folds, vibrato, tongue, vowel, mode, take, playpos, error, syl, unknown, progress, done, early, count.
 
 inlets = 1;
@@ -37,6 +37,7 @@ var Y = 4, PH = 161;
 var AX = 4, AW = 236, BX = 244, BW = 176, CX = 424, CW = 136;
 var TOP2 = Y + 100, DIV = Y + 95;
 var VOICE_XY = [274, 60];                                  // Live's 40 x 40 Voice dial
+var GAIN_XY = [400, 133];                                  // Live's 24 x 24 preview Gain dial
 var ROW_X = [452, 492, 532], ROW_Y1 = 51, ROW_Y2 = 129;   // the body dials (24 x 24): Larynx Breath Folds / Tongue Jaw Vibrato
 var WELL = [12, 26, 220, 68];                              // the lyrics well; the textedit covers its top WELL_EDIT px
 var WELL_EDIT = 50;
@@ -44,9 +45,9 @@ var HEAD_XY = [379, 61], HEAD_SIZE = 68;
 function renderRect() { return [12, TOP2 + 6, 52, 13]; }
 function stopRect() { return [68, TOP2 + 6, 52, 13]; }
 function playRect() { return [192, TOP2 + 38, 40, 13]; }
-function vowelRect(i) { return [BX + (BW - 116) / 2 + i * 30, TOP2 + 14, 26, 13]; }
+function vowelRect(i) { return [BX + 10 + i * 30, TOP2 + 14, 26, 13]; }
 
-var P = { voice: 0, larynx: 0.8, jaw: 0, breath: 5.7, folds: 0, vibrato: 18, tongue: -1, vowel: 0 };
+var P = { voice: 0, larynx: 0.8, jaw: 0, breath: 5.7, folds: 0, vibrato: 18, tongue: -1, vowel: 0, gain: -8 };
 var S = { mode: "", modex: 0, take: 0, playpos: -1, syl: -1, split: "", unknown: "", notes: -1, prog: -1, progn: 0,
           rendering: 0, err: "", lastRender: 0, lastSecs: 0, early: 0 };
 var VOWELS = ["Ah", "Eh", "Ee", "Oo"], VKEY = ["ah", "eh", "ee", "oo"];
@@ -109,6 +110,7 @@ function valueText(name) {
     if (name === "breath") return v < 4.5 ? "soft" : (v < 8.0 ? "medium" : "strong");
     if (name === "folds") return Math.abs(v) < 0.05 ? "neutral" : (v < 0 ? "pressed " : "breathy ") + Math.round(Math.abs(v) * 100) + "%";
     if (name === "vibrato") return Math.round(v) + " c";
+    if (name === "gain") return (v > 0.05 ? "+" : (v < -0.05 ? MINUS : "")) + Math.abs(v).toFixed(1) + " dB";
     if (name === "tongue") return v <= -0.5 ? "hard" : (v >= 0.5 ? "soft" : "middle");
     return String(v);
 }
@@ -380,11 +382,13 @@ function paint() {
     text("deep " + ARROWS + " high", vx, VOICE_XY[1] + 16, 6.5, C.dim, 2, 0);
     drawHead(HEAD_XY[0], HEAD_XY[1], HEAD_SIZE);
     rect(BX + 8, DIV, BW - 16, 0.8, 0, C.divider);
-    text("PREVIEW", BX + BW / 2, TOP2 + 8, 6.8, C.label, 0, 1, 0.25);
+    text("PREVIEW", BX + 10, TOP2 + 8, 6.8, C.label, 0, 0, 0.25);
     var vi = Math.max(0, Math.min(3, Math.round(P.vowel)));
     for (var i = 0; i < 4; i++) button(vowelRect(i), VOWELS[i], i === vi);
-    text("hold a knob or a key to hear", BX + BW / 2, TOP2 + 42, 6.5, C.label, 2, 1);
-    text(S.mode === "light" ? "light (brighter): " + S.modex.toFixed(2) + " x" : (S.mode === "full" ? "full body" : "starting"), BX + BW / 2, TOP2 + 52, 6.5, S.mode === "light" ? C.accent : C.label, 2, 1);
+    text("turn a knob, play a key", BX + 10, TOP2 + 42, 6.5, C.label, 2, 0);
+    text(S.mode === "light" ? "light (brighter) " + S.modex.toFixed(2) + " x" : (S.mode === "full" ? "full body" : "starting"), BX + 10, TOP2 + 52, 6.5, S.mode === "light" ? C.accent : C.label, 2, 0);
+    text("GAIN", GAIN_XY[0], GAIN_XY[1] - 17, 6.8, C.label, 0, 1, 0.25);
+    text(valueText("gain"), GAIN_XY[0], GAIN_XY[1] + 23, 6.8, C.text, 2, 1);
 
     // BODY: the six dials' labels and values
     panel(CX, CW, "BODY");

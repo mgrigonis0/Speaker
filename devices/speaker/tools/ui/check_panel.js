@@ -101,7 +101,7 @@ expect(m.ctx.HEAD !== null && m.ctx.HEAD !== undefined, "reads head.json");
     const names = [...gen.matchAll(/^\s+\("(\w+)", "/gm)].map(x => x[1]);
     const more = ["mode", "take", "playpos", "error", "syl", "unknown", "progress", "done", "early", "count"];
     const clash = names.concat(more).filter(n => typeof m.ctx[n] === "function");
-    expect(names.length === 8 && clash.length === 0, "no panel function is named like an incoming message (" + (clash.join(", ") || names.join(" ")) + ")");
+    expect(names.length === 9 && clash.length === 0, "no panel function is named like an incoming message (" + (clash.join(", ") || names.join(" ")) + ")");
 }
 
 const fresh = paintOps(m);
@@ -109,7 +109,7 @@ save("panel_fresh.json", fresh);
 expect(["LYRICS", "VOICE", "BODY", "PREVIEW", "TAKE"].every(l => has(fresh, l)), "paints the three panels' titles (" + txt(fresh) + ")");
 expect(["LARYNX", "BREATH", "FOLDS", "TONGUE", "JAW", "VIBRATO"].every(l => has(fresh, l)), "labels the six body knobs");
 expect(["Ah", "Eh", "Ee", "Oo", "Render", "Stop", "Play"].every(l => has(fresh, l)), "draws the vowel, Render, Stop and Play buttons");
-expect(["baritone", "8 mm low", "medium", "neutral", "hard", "closed", "18 c"].every(l => has(fresh, l)), "default values");
+expect(["baritone", "8 mm low", "medium", "neutral", "hard", "closed", "18 c", "\u22128.0 dB", "GAIN"].every(l => has(fresh, l)), "default values");
 expect(clean(fresh) && inside(fresh), "nothing undefined or NaN, nothing beyond the box (564 x 169)");
 expect(fresh.filter(o => o[0] === "fill_preserve").length > 200, "draws the head (" + fresh.filter(o => o[0] === "fill_preserve").length + " faces)");
 
@@ -124,10 +124,10 @@ const moved = paintOps(m);
 save("panel_moved.json", moved);
 expect(["low bass", "16 mm low", "1.0 cm", "strong", "breathy 100%", "soft", "40 c"].every(l => has(moved, l)), "values follow the knobs (" + txt(moved) + ")");
 expect(clean(moved) && inside(moved), "moved: nothing undefined, nothing outside");
-msg(m, "folds", -1); msg(m, "voice", 0.5); msg(m, "larynx", 0);
+msg(m, "folds", -1); msg(m, "voice", 0.5); msg(m, "larynx", 0); msg(m, "gain", 6);
 const other = paintOps(m);
 save("panel_other.json", other);
-expect(has(other, "pressed 100%") && has(other, "high tenor") && has(other, "high") && clean(other), "pressed, high tenor, larynx high");
+expect(has(other, "pressed 100%") && has(other, "high tenor") && has(other, "high") && has(other, "+6.0 dB") && clean(other), "pressed, high tenor, larynx high, gain +6");
 
 // repaints: echoes of the same value repaint nothing (but the head's knobs always repaint: the head moves smoothly)
 m.ops.length = 0;
@@ -179,7 +179,7 @@ save("panel_error.json", err);
 expect(has(err, "ERROR") && clean(err), "an error is shown");
 msg(m, "unknown", "zzyzx");
 expect(has(paintOps(m), "not in the dictionary: zzyzx"), "unknown words are named under the lyrics");
-m.sent.length = 0; m.ctx.onclick(274, 60, 1, 0, 0, 0, 0, 0); m.ctx.onclick(452, 51, 1, 0, 0, 0, 0, 0); m.ctx.onclick(100, 40, 1, 0, 0, 0, 0, 0);
+m.sent.length = 0; m.ctx.onclick(274, 60, 1, 0, 0, 0, 0, 0); m.ctx.onclick(452, 51, 1, 0, 0, 0, 0, 0); m.ctx.onclick(400, 133, 1, 0, 0, 0, 0, 0); m.ctx.onclick(100, 40, 1, 0, 0, 0, 0, 0);
 expect(m.sent.length === 0, "a click on a dial or in the lyrics sends nothing (Live's dials, the textedit)");
 
 console.log(failures ? `\n${failures} failed` : "\npanel: all checks passed");

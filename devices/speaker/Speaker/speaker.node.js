@@ -2,7 +2,7 @@
 // program that ships in the device folder (speaker-render: the body's Python model, bundled; nothing is installed and
 // nothing connects anywhere) and turns the lyrics, the clip's notes and the knobs into a render job.
 //
-// in:  lyrics <text>                 the lyrics box (one sung phrase per line); counted at once (speaker-render --syllables)
+// in:  lyrics <text>                 the lyrics box (the song's lines separated with "/"); counted at once (speaker-render --syllables)
 //      notes <tempo> <s d p ...>      the clip's notes from speaker.live.js (start / duration in beats, pitch)
 //      set <name> <value>             a knob (voice larynx jaw breath folds vibrato tongue)
 //      render | stop
@@ -11,6 +11,7 @@
 //      progress <k> <n>               phrase k of n is being sung      done <path> <seconds> <render seconds>
 //      early <s>                      the take starts s seconds before the clip (its first breath); 0: at the clip's start
 //      take <path>                    (to speaker~) load it            error <text>
+//      ready                          (once, at start) the patch sends the lyrics again
 // Takes go to ~/Music/Speaker Takes/ (the user adds the folder to Live's browser and drags them onto an audio track).
 "use strict";
 const maxApi = require("max-api");
@@ -66,7 +67,7 @@ function runSyllables() {
 }
 
 maxApi.addHandler("lyrics", (...a) => {
-    lyrics = a.join(" ").replace(/\r\n?/g, "\n");
+    lyrics = a.join(" ").replace(/\r\n?/g, "\n").replace(/\s*\/\s*/g, "\n");   // the song's lines: "/" (or new lines)
     clearTimeout(sylTimer);
     sylTimer = setTimeout(runSyllables, 300);
 });
@@ -148,3 +149,4 @@ maxApi.addHandler("render", () => {
 maxApi.addHandler("stop", () => { if (child) child.kill(); });
 
 maxApi.post("speaker.node.js ready: takes go to " + TAKES);
+maxApi.outlet("ready");                                  // the lyrics come again (they may have been sent before this started)

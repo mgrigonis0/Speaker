@@ -11,8 +11,9 @@ Preview:  notein -> speaker.press.js ("key p v") and every Live parameter's chan
 Render:   the panel's Render -> speaker.node.js (node.script, Max's own Node) -> "getnotes" -> speaker.live.js (the
           MIDI clip in Live's clip view) -> "notes ..." -> speaker.node.js -> speaker-render (the body's Python model,
           bundled in this folder) -> the take, saved in ~/Music/Speaker Takes -> "take <path>" -> speaker~ (Play).
-Lyrics:   a textedit over the panel's well; its text is kept in the Live set by [pattr lyrics] (a blob Live
-          parameter, hidden from automation) and counted by speaker.node.js (speaker-render --syllables).
+Lyrics:   a textedit over the panel's well (lines separated with "/"); speaker.lyrics.js keeps its text in the Live
+          set by [pattr lyrics] (a blob Live parameter, hidden from automation; written back into the box only on
+          load or undo) and passes it to speaker.node.js, which counts the syllables (speaker-render --syllables).
 Knobs:    Live's own dials (right-click, automation and mapping work only on those): Voice 40 x 40, the six body dials
           24 x 24. Every parameter -> [prepend <name>] -> speaker~ and the panel; [prepend set <name>] -> speaker.node.js.
 Buttons:  the preview vowel (Ah Eh Ee Oo) is a hidden Live parameter; the panel draws its buttons ("p vowel i").
@@ -116,7 +117,7 @@ wire(lroute, 0, lnotes, 0)
 # Node: the lyrics' syllables and the render
 node = obj("node.script speaker.node.js @autostart 1 @watch 0", (800, 340, 260, 22), ins=1, outs=2)
 wire(lnotes, 0, node, 0)
-nroute = obj("route getnotes take", (800, 380, 130, 22), ins=2, outs=3)
+nroute = obj("route getnotes take ready", (800, 380, 170, 22), ins=2, outs=4)
 wire(node, 0, nroute, 0)
 gmsg = msg("getnotes", (800, 410, 60, 22))
 wire(nroute, 0, gmsg, 0); wire(gmsg, 0, live, 0)
@@ -137,24 +138,26 @@ PARAMS = [
     ("jaw", "Jaw", "Jaw", 0, 0.0, 1.0, 0.0, 1, 1.0, None),                 # SPEAKER_SINGJAW: cm
     ("vibrato", "Vibrato", "Vibrato", 0, 0.0, 50.0, 18.0, 1, 1.0, None),   # SPEAKER_VIB2_EXT: cents
     ("vowel", "Preview Vowel", "Vowel", 2, 0, 3, 0, 0, 1.0, ["Ah", "Eh", "Ee", "Oo"]),
+    ("gain", "Preview Gain", "Gain", 0, -36.0, 6.0, -8.0, 4, 1.0, None),   # the preview's level (dB; not the take)
 ]
 NAMES = [p[0] for p in PARAMS]
 BUTTONS = ["vowel"]   # hidden: the panel draws their buttons
 TO_NODE = ["voice", "larynx", "breath", "folds", "tongue", "jaw", "vibrato"]
 
 INFO = ("Speaker sings: a physical model of a man's voice (lungs, vocal folds, throat, tongue, jaw and lips). Type the "
-        "lyrics (one sung line per line), put Speaker on a MIDI track and write the tune in a clip, one note per "
+        "lyrics (separate the song's lines with /), put Speaker on a MIDI track and write the tune in a clip, one note per "
         "syllable, then open the clip and press Render: the take is saved in Music / Speaker Takes, to drag onto an "
         "audio track, and Play plays it here. Rendering takes longer than the song. Turn a knob, or hold a key, to "
         "hear the voice at once on the chosen vowel. Voice: deep to high. Larynx: how low it sits. Breath: the lungs' "
         "pressure (louder, brighter). Folds: pressed to breathy. Tongue: hard to soft (heard in the render only). "
-        "Jaw: how far it opens on open vowels. Vibrato: its depth.")
+        "Jaw: how far it opens on open vowels. Vibrato: its depth. Gain: the preview's level (not the take's).")
 
 # the layout (design/make_mockup_05.py, 1x): the panel 0..564; Voice's dial centred at (274, 60); the body's six dials
 # on 40 px columns at y 51 and 129 (Larynx Breath Folds / Tongue Jaw Vibrato).
 DEVICE_W, DEV_H = 564, 169
 DIAL, BIG = 24, 40
 VOICE_XY = [274, 60]
+GAIN_XY = [400, 133]   # the preview's level, in the VOICE panel's lower half
 ROW_X, ROW_Y1, ROW_Y2 = [452, 492, 532], 51, 129
 WELL, WELL_EDIT = [12, 26, 220, 68], 50
 view = box("jsui", (40, 520, 300, 60), ins=1, outs=1, pres=(0, 0, DEVICE_W, DEV_H), filename="speaker.panel.js",
@@ -162,7 +165,7 @@ view = box("jsui", (40, 520, 300, 60), ins=1, outs=1, pres=(0, 0, DEVICE_W, DEV_
 wire(eng, 2, view, 0)
 for r in (lroute,):
     wire(r, 1, view, 0)            # count / error from speaker.live.js
-wire(nroute, 2, view, 0)           # syl unknown progress done error from speaker.node.js
+wire(nroute, 3, view, 0)           # syl unknown progress done early error from speaker.node.js
 
 vroute = obj("route p render stop play stoptake", (40, 600, 220, 22), ins=2, outs=6)
 wire(view, 0, vroute, 0)
@@ -172,30 +175,29 @@ for i, (m, dst) in enumerate((("render", node), ("stop", node), ("play", eng), (
     mm = msg(m, (280 + i * 60, 640, 50, 22))
     wire(vroute, 1 + i, mm, 0); wire(mm, 0, dst, 0)
 
-# the lyrics: a textedit over the well (return makes a new line; it is read 300 ms after the last key) and its text
-# kept in the set by a pattr blob
+# the lyrics: a textedit over the well (Return ends the typing; the song's lines are separated with "/"; it is read
+# 300 ms after the last key). speaker.lyrics.js passes it on and keeps it in the set through a pattr blob, writing
+# into the box only what comes back from the set (a loaded set, an undo): typing is never fed back into the box.
 PANEL, WELLC, TRACK, NEEDLE, TEXT = (c255(0x1f, 0x1f, 0x20), c255(0x10, 0x0f, 0x11), c255(0x4b, 0x4c, 0x4e),
                                       c255(0xef, 0xee, 0xef), c255(0xef, 0xee, 0xef))
 ACCENT = (0xd8, 0xc9, 0xa8)   # ivory (Speaker's, the user's choice)
 ted = box("textedit", (40, 760, 220, 50), ins=1, outs=4, outtypes=["", "int", "", ""],
-          pres=(WELL[0] + 3, WELL[1] + 3, WELL[2] - 6, WELL_EDIT - 4), keymode=1, outputmode=1, wordwrap=1, lines=0,
+          pres=(WELL[0] + 3, WELL[1] + 3, WELL[2] - 6, WELL_EDIT - 4), keymode=0, outputmode=1, wordwrap=1, lines=0,
           border=0, rounded=0, bgcolor=WELLC, textcolor=TEXT, fontname="Menlo", fontsize=8.0, tabmode=0,
           varname="lyrics_edit")
 tkey = obj("t b", (280, 760, 30, 22), outtypes=["bang"])
 tdel = obj("delay 300", (280, 790, 60, 22), ins=2, outs=1, outtypes=["bang"])
 wire(ted, 1, tkey, 0); wire(tkey, 0, tdel, 0); wire(tdel, 0, ted, 0)
-troute = obj("route text", (40, 830, 70, 22), ins=2, outs=2)
-wire(ted, 0, troute, 0)
+lyr = obj("js speaker.lyrics.js", (40, 830, 130, 22), ins=2, outs=3)
+wire(ted, 0, lyr, 0)
 pat = obj("pattr lyrics", (40, 860, 80, 22), ins=1, outs=3, outtypes=["", "", ""], parameter_enable=1,
           saved_attribute_attributes=valueof("Lyrics", "Lyrics", 3, 0, 1, 0, 0, invisible=1))
 pat_box = next(b["box"] for b in boxes if b["box"]["id"] == pat)
 pat_box["saved_attribute_attributes"]["valueof"]["parameter_initial_enable"] = 0
 pat_box["saved_attribute_attributes"]["valueof"].pop("parameter_initial")
-wire(troute, 0, pat, 0)
-pset = obj("prepend set", (40, 890, 80, 22))
-plyr = obj("prepend lyrics", (140, 890, 90, 22))
-wire(pat, 0, pset, 0); wire(pset, 0, ted, 0)
-wire(pat, 0, plyr, 0); wire(plyr, 0, node, 0)
+wire(lyr, 0, ted, 0); wire(lyr, 1, pat, 0); wire(pat, 0, lyr, 1); wire(lyr, 2, node, 0)
+resend = msg("resend", (980, 410, 50, 22))
+wire(nroute, 2, resend, 0); wire(resend, 0, lyr, 0)
 
 
 # The dials: Live paints a live.dial at least 24 units across and grows a smaller box from its top-left corner
@@ -209,7 +211,7 @@ def knob_style(accent, cx, cy, size=DIAL):
 
 
 ROW1, ROW2 = ["larynx", "breath", "folds"], ["tongue", "jaw", "vibrato"]
-KNOBS = {"voice": knob_style(ACCENT, VOICE_XY[0], VOICE_XY[1], BIG)}
+KNOBS = {"voice": knob_style(ACCENT, VOICE_XY[0], VOICE_XY[1], BIG), "gain": knob_style(ACCENT, GAIN_XY[0], GAIN_XY[1])}
 for i, n in enumerate(ROW1):
     KNOBS[n] = knob_style(ACCENT, ROW_X[i], ROW_Y1)
 for i, n in enumerate(ROW2):
@@ -250,7 +252,7 @@ patcher = {
         "boxes": boxes, "lines": lines,
         "dependency_cache": [
             {"name": n, "bootpath": ".", "patcherrelativepath": ".", "type": "TEXT", "implicit": 1}
-            for n in ("speaker.panel.js", "speaker.live.js", "speaker.press.js", "speaker.node.js")
+            for n in ("speaker.panel.js", "speaker.live.js", "speaker.press.js", "speaker.lyrics.js", "speaker.node.js")
         ] + [{"name": "speaker~.mxo", "type": "iLaX"}],
         "latency": 0, "is_mpe": 0, "minimum_live_version": "", "minimum_max_version": "",
         "platform_compatibility": 0,
@@ -314,7 +316,7 @@ def check():
         m = re.search(rf"\b{k} = (\[[^\]]*\]|[\d.]+)", js)
         assert m, f"speaker.panel.js has no {k}"
         return json.loads(m.group(1))
-    for k, v in (("VOICE_XY", VOICE_XY), ("ROW_X", ROW_X), ("ROW_Y1", ROW_Y1), ("ROW_Y2", ROW_Y2), ("WELL", WELL),
+    for k, v in (("VOICE_XY", VOICE_XY), ("GAIN_XY", GAIN_XY), ("ROW_X", ROW_X), ("ROW_Y1", ROW_Y1), ("ROW_Y2", ROW_Y2), ("WELL", WELL),
                  ("WELL_EDIT", WELL_EDIT)):
         assert jsval(k) == v, f"the panel's {k} differs from the generator's ({v})"
     assert re.search(r"var W = %d, H = %d;" % (DEVICE_W, DEV_H), js), "speaker.panel.js's size differs"
@@ -322,7 +324,7 @@ def check():
     # the panel's vowel buttons and the parameter's names; the scripts are plain ASCII ES5 (Max 8's js)
     assert next(p for p in PARAMS if p[0] == "vowel")[9] == ["Ah", "Eh", "Ee", "Oo"]
     assert re.search(r'VOWELS = \["Ah", "Eh", "Ee", "Oo"\]', js)
-    for n in ("speaker.panel.js", "speaker.live.js", "speaker.press.js"):
+    for n in ("speaker.panel.js", "speaker.live.js", "speaker.press.js", "speaker.lyrics.js"):
         s = (OUT / n).read_text()
         assert all(ord(c) < 128 for c in s), f"{n} is not plain ASCII"
         code = re.sub(r"//[^\n]*", "", s)

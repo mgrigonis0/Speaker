@@ -7,6 +7,7 @@
 //   voice <-0.5..0.5>  larynx <cm 0..1.6>  jaw <cm 0..1>  breath <cmH2O 2..12>  folds <-1..1>  vibrato <cents 0..60>
 //   tongue <-1..1> (no effect on a held vowel: consonants only)  vowel <0 ah | 1 eh | 2 ee | 3 oo>  note <midi>
 //   press <0|1>   a knob held (the preview sings) / let go (it fades)
+//   gain <dB>     the preview's level (default -8 dB); the take is not affected
 //   take <path>   load a rendered take (16-bit PCM .wav)        play / stop   audition it
 // Outlets: 0 left, 1 right (signal), 2 info for the panel:
 //   mode full|light <x real time>   the load-time benchmark's choice (preview.h LIGHT_ABOVE)
@@ -41,6 +42,7 @@ struct t_speaker {
     std::atomic<Take*> take;
     Take* old;                       // the previous take, freed on the main thread
     std::atomic<bool> playing;
+    std::atomic<double> pgain;       // the preview's level (the Gain knob, linear); the take plays as rendered
     double pos;                      // the take's read position (its own samples)
     double hostSR;
     bool ready;
@@ -140,7 +142,9 @@ static void spk_anything(t_speaker* x, t_symbol* s, long argc, t_atom* argv) {
     }
     if (!std::strcmp(n, "stop")) { x->playing.store(false); return; }
     const double v = firstNumber(argc, argv);
-    if (!std::isfinite(v) || !x->pv) return;
+    if (!std::isfinite(v)) return;
+    if (!std::strcmp(n, "gain")) { x->pgain.store(std::pow(10.0, std::fmax(-70.0, std::fmin(12.0, v)) / 20.0)); return; }
+    if (!x->pv) return;
     Knobs& k = x->pv->target;
     if (!std::strcmp(n, "voice")) k.voice = v;
     else if (!std::strcmp(n, "larynx")) k.larynx = v;
@@ -167,11 +171,12 @@ static void spk_perform64(t_speaker* x, t_object*, double**, long, double** outs
         const long m = (n - done) < 4096 ? (n - done) : 4096;
         if (x->ready && x->pv) x->pv->process(buf, (int)m);
         else for (long i = 0; i < m; i++) buf[i] = 0.0f;
+        const double g = x->pgain.load();
         Take* t = x->take.load();
         const bool play = x->playing.load() && t;
         const double step = t ? t->sr / x->hostSR : 0.0;
         for (long i = 0; i < m; i++) {
-            double y = buf[i];
+            double y = buf[i] * g;
             if (play) {
                 const size_t k = (size_t)x->pos;
                 if (k + 1 < t->x.size()) {
@@ -210,6 +215,7 @@ static void* spk_new(t_symbol*, long argc, t_atom* argv) {
     x->tables = nullptr; x->pv = nullptr; x->old = nullptr;
     new (&x->take) std::atomic<Take*>(nullptr);
     new (&x->playing) std::atomic<bool>(false);
+    new (&x->pgain) std::atomic<double>(std::pow(10.0, -8.0 / 20.0));
     x->pos = 0.0; x->hostSR = sys_getsr(); x->ready = false;
     x->prefix = gensym("spk");
     if (argc > 0 && atom_gettype(argv) == A_SYM) x->prefix = atom_getsym(argv);

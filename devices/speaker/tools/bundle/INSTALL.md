@@ -25,16 +25,18 @@ xattr -dr com.apple.quarantine ~/Documents/Max\ 8/Library/Speaker
   headphones). Every note you click or draw is then sung on the chosen vowel, at exactly its pitch, the way Live
   plays any instrument. Playing the clip sings the whole tune on that vowel. The render sings the same pitches.
   (The deepest Voice settings can't reach the top notes, from about A4 up.)
-- **Lyrics:** click the dark box and type. One sung line per line. Under the box you see how Speaker splits the words
-  into syllables. Words with a `?` are not in its dictionary yet.
+- **Lyrics:** click the dark box and type. Separate the song's lines with `/`, for example
+  `give me the moon / and I will sing`. Under the box you see how Speaker splits the words into syllables. Words
+  with a `?` are not in its dictionary yet.
 - **Tune and rhythm:** in a MIDI clip on Speaker's track, write one note per syllable, in order. Line 1 of the lyrics
-  takes the first notes, line 2 the next, and so on. Each line starts where its first note is.
+  (up to the first `/`) takes the first notes, line 2 the next, and so on. Each line starts where its first note is.
 - **Render:** click the clip so it shows in Live's clip view, then press **Render**. Singing takes longer than the
   song itself (about 3 seconds of work for each second of singing). The take is saved in **Music / Speaker Takes**.
   **Play** plays it in the device. To put it in your song, add that folder to Live's browser (drag it into
   Places) and drag the take onto an audio track, at the bar where the clip starts. If the first note is right at
   the clip's start, the take begins a little earlier (the breath before the first note): the device says how much,
   so leave a beat empty at the start of the clip to keep it simple.
+- **Gain:** the preview's loudness (starts at -8 dB). It doesn't change the takes.
 - **Knobs:** Voice (deep to high), Larynx (how low it sits), Breath (soft to strong), Folds (pressed to breathy),
   Tongue (hard to soft; only heard in the render), Jaw (how far it opens), Vibrato (how deep).
 
