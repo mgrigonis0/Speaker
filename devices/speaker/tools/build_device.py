@@ -146,6 +146,7 @@ PARAMS = [
 ]
 NAMES = [p[0] for p in PARAMS]
 BUTTONS = ["vowel"]   # hidden: the panel draws their buttons
+NO_PREVIEW = ["gain"]  # user: "the gain knob should not react to the preview, it should just control the level"
 TO_NODE = ["voice", "larynx", "breath", "folds", "tongue", "jaw", "vibrato"]
 
 INFO = ("Speaker sings: a physical model of a man's voice (lungs, vocal folds, throat, tongue, jaw and lips). Type the "
@@ -232,7 +233,8 @@ for i, (name, longn, short, ptype, lo, hi, init, ustyle, expo, enum) in enumerat
     wire(d, 0, pre, 0)
     wire(pre, 0, eng, 0)
     wire(pre, 0, view, 0)
-    wire(d, 0, knob_msg, 0)
+    if name not in NO_PREVIEW:
+        wire(d, 0, knob_msg, 0)      # turning it sings the preview for a moment
     if name in TO_NODE:
         pn = obj(f"prepend set {name}", (px, py + 80, 90, 22))
         wire(d, 0, pn, 0); wire(pn, 0, node, 0)
@@ -324,6 +326,8 @@ def check():
                  ("WELL_EDIT", WELL_EDIT)):
         assert jsval(k) == v, f"the panel's {k} differs from the generator's ({v})"
     assert re.search(r"var W = %d, H = %d;" % (DEVICE_W, DEV_H), js), "speaker.panel.js's size differs"
+    gain_box = next(b["box"]["id"] for b in boxes if b["box"].get("varname") == "Preview Gain")
+    assert not any(l["patchline"]["source"][0] == gain_box and l["patchline"]["destination"][0] == knob_msg for l in lines), "Gain must not sing"
     assert patcher["patcher"]["project"]["amxdtype"] == int.from_bytes(b"iiii", "big")
     # the panel's vowel buttons and the parameter's names; the scripts are plain ASCII ES5 (Max 8's js)
     assert next(p for p in PARAMS if p[0] == "vowel")[9] == ["Ah", "Eh", "Ee", "Oo"]
