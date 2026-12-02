@@ -4,12 +4,18 @@ are the same code path.
 
     python3 render_job.py job.json out.wav
     python3 render_job.py --selftest out.wav          (CI: one known line, prints the time it took)
+    python3 render_job.py --syllables lyrics.txt      (the device's count: one JSON line, fast: no physics loaded)
 
 job.json:
     {"text": "Give me the moon",
      "notes": [[50, 0.35], [50, 0.35], [52, 0.35], [53, 1.0]],     # [midi, seconds] per syllable; omit = default tune
      "midi": 50,                                                   # only used when "notes" is omitted
      "settings": {"V2_VOICE": 0.22}}                               # SPEAKER_* / V2_* overrides of body.json
+
+A whole clip (the device, 12-02): {"phrases": [{"text": "...", "t0": beat of its first note (s from the clip's
+start), "notes": [[midi, seconds], ...]}, ...], "settings": {...}}: each phrase is sung by itself and placed so its
+first beat lands on t0 (the planner's lead-in, the breath and the first consonant, goes before it), then all are mixed
+into one take. A sidecar out.wav.json says where the take starts re the clip ("start": s, negative = before it).
 
 Output: 16-bit mono .wav at the model's rate, peak-normalised to -1 dB (as voice.py, what the user has been hearing).
 Progress lines on stdout start with "speaker:" so the device can show them; the last line is
@@ -20,7 +26,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "2026-12-02a"
+VERSION = "2026-12-02b"
 SELFTEST = {"text": "Give me the moon", "notes": [[50, 0.35], [50, 0.35], [50, 0.35], [50, 0.35]]}
 
 
@@ -47,6 +53,43 @@ def check_notes(notes):
     return out
 
 
+def syllables(path):
+    """the device's syllable count: per lyric line, its words, each with its dictionary syllables and a split of the
+    written word for display (letters cut before each vowel group's onset consonant; the count is the dictionary's)"""
+    import re
+    sys.path.insert(0, HERE)
+    import lyrics as LY
+    lines = [l.strip() for l in open(path, encoding="utf-8").read().splitlines()]
+    res = []
+    for line in lines:
+        if not line:
+            continue
+        words = []
+        for t in LY._tokens(line):
+            try:
+                n = len(LY.syllabify(LY.pron(t)))
+                ok = True
+            except Exception:
+                n, ok = 0, False
+            w = re.sub(r"\[.*\]|\{.*\}", "", t)
+            groups = [m.start() for m in re.finditer(r"[aeiouy]+", w.lower())]
+            if ok and len(groups) == n and n > 1:
+                cuts = []
+                for g in groups[1:]:
+                    c = g - 1 if g - 1 > 0 and w[g - 1].lower() not in "aeiouy" else g
+                    cuts.append(c)
+                parts, prev = [], 0
+                for c in cuts:
+                    parts.append(w[prev:c]); prev = c
+                parts.append(w[prev:])
+                split = "-".join(parts)
+            else:
+                split = w
+            words.append({"w": w, "n": n, "known": ok, "split": split})
+        res.append({"line": line, "n": sum(x["n"] for x in words), "words": words})
+    print(json.dumps({"lines": res}), flush=True)
+
+
 def render(job, out):
     t0 = time.time()
     apply_settings(job.get("settings"))
@@ -56,6 +99,8 @@ def render(job, out):
     import cfg  # noqa: F401  (body.json's defaults, under the job's overrides)
     import lyrics as LY
     import voice
+    if job.get("phrases"):
+        return render_phrases(job, out, t0, np, wavfile, LY, voice)
     text = str(job["text"]).strip()
     if not text:
         raise ValueError("no lyrics")
@@ -76,9 +121,40 @@ def render(job, out):
     say("done", out, "%.2f" % (len(y) / sr), "%.1f" % (time.time() - t0))
 
 
+def render_phrases(job, out, t_start, np, wavfile, LY, voice):
+    """a whole clip: each phrase sung alone, its first beat placed at its t0, all mixed into one take"""
+    ph = job["phrases"]
+    takes, sr = [], None
+    for k, p in enumerate(ph):
+        text = str(p["text"]).strip()
+        notes = check_notes(p["notes"])
+        nsyl = len(LY.default_notes(text))
+        if len(notes) != nsyl:
+            raise ValueError("line %d: %d syllables but %d notes" % (k + 1, nsyl, len(notes)))
+        say("phrase", k + 1, "of", len(ph), repr(text))
+        y, sr, art, M = voice.sing(text, notes)
+        lead = float(art["notes"][0][1]) - notes[0][1]       # the planner's lead-in before the first beat
+        takes.append((float(p["t0"]) - lead, np.nan_to_num(np.asarray(y, float))))
+    start = min(t for t, _ in takes)
+    end = max(t + len(y) / sr for t, y in takes)
+    mix = np.zeros(int(np.ceil((end - start) * sr)) + 1)
+    for t, y in takes:
+        i = int(round((t - start) * sr)); mix[i:i + len(y)] += y
+    mix = mix / (np.abs(mix).max() + 1e-9) * 0.89
+    tmp = out + ".part"
+    wavfile.write(tmp, int(sr), (mix * 32767).astype(np.int16))
+    os.replace(tmp, out)
+    with open(out + ".json", "w") as f:
+        json.dump({"start": start, "seconds": len(mix) / sr, "phrases": len(ph), "version": VERSION}, f)
+    say("done", out, "%.2f" % (len(mix) / sr), "%.1f" % (time.time() - t_start))
+
+
 def main(argv):
     say("render_job", VERSION)
     try:
+        if len(argv) == 3 and argv[1] == "--syllables":
+            syllables(argv[2])
+            return 0
         if len(argv) == 3 and argv[1] == "--selftest":
             render(dict(SELFTEST), argv[2])
         elif len(argv) == 3:
