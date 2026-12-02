@@ -1,0 +1,118 @@
+name: speaker
+
+# Prototype 1 (2026-12-02): the render bundle for the Max device. Linux renders the self-test line with the pinned
+# libraries (the reference, after the gate); an Intel Mac builds the bundle (portable Python + libraries + the model),
+# renders the same line from it, compares, and publishes "Speaker — latest build".
+# Runs only when the render path or the bundle changes (macOS minutes are costly on a private repository): update the
+# path list when the model imports a new module (tools/bundle/build_bundle.py's trace lists what a render opens).
+
+on:
+  push:
+    branches: [stage-b, main]
+    paths:
+      - ".github/workflows/speaker.yml"
+      - "devices/speaker/tools/bundle/**"
+      - "devices/speaker/device/**"
+      - "devices/speaker/prototype/body.json"
+      - "devices/speaker/prototype/render_job.py"
+      - "devices/speaker/prototype/voice.py"
+      - "devices/speaker/prototype/v2.py"
+      - "devices/speaker/prototype/score.py"
+      - "devices/speaker/prototype/lyrics.py"
+      - "devices/speaker/prototype/cfg.py"
+      - "devices/speaker/prototype/g_*.py"
+      - "devices/speaker/prototype/articulate.py"
+      - "devices/speaker/prototype/phys_tract.py"
+      - "devices/speaker/prototype/pitch_map2.py"
+      - "devices/speaker/prototype/story_vt.py"
+      - "devices/speaker/prototype/sv_fit.py"
+      - "devices/speaker/prototype/vt_model.py"
+      - "devices/speaker/prototype/d53_vtarget.py"
+      - "devices/speaker/renders/*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RUTHVEN_URL: "https://zenodo.org/records/10046815/files/data.zip?download=1"
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: The pinned libraries
+        run: pip install -q -r devices/speaker/tools/bundle/requirements.txt
+      - name: The MRI masks (Ruthven et al. 2023, CC BY)
+        run: |
+          mkdir -p /tmp/ruthven && cd /tmp/ruthven
+          curl -sSL --retry 3 -o data.zip "$RUTHVEN_URL" && unzip -oq data.zip && rm -rf data.zip __MACOSX
+      - name: The gate (the body as recorded)
+        working-directory: devices/speaker/prototype
+        env:
+          RUTHVEN_DIR: /tmp/ruthven/data
+        run: python3 gate.py run
+      - name: The self-test line, rendered as the reference
+        working-directory: devices/speaker/prototype
+        env:
+          RUTHVEN_DIR: /tmp/ruthven/data
+        run: python3 render_job.py --selftest /tmp/reference.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference
+          path: /tmp/reference.wav
+
+  mac-intel:
+    runs-on: macos-15-intel
+    needs: reference
+    steps:
+      - uses: actions/checkout@v4
+      - name: Portable Python (python-build-standalone, x86_64 macOS, 3.13)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh release view --repo astral-sh/python-build-standalone --json tagName --jq .tagName)
+          gh release download "$TAG" --repo astral-sh/python-build-standalone --dir /tmp/pbs \
+            --pattern "cpython-3.13.*+${TAG}-x86_64-apple-darwin-install_only.tar.gz"
+          ls -la /tmp/pbs
+          echo "PBS_TAR=$(ls /tmp/pbs/*.tar.gz | head -1)" >> "$GITHUB_ENV"
+      - name: The MRI masks (Ruthven et al. 2023, CC BY)
+        run: |
+          mkdir -p /tmp/ruthven && cd /tmp/ruthven
+          curl -sSL --retry 3 -o data.zip "$RUTHVEN_URL" && unzip -oq data.zip && rm -rf data.zip __MACOSX
+      - name: Build the bundle
+        run: python3 devices/speaker/tools/bundle/build_bundle.py --python "$PBS_TAR" --ruthven /tmp/ruthven/data --out /tmp/out
+      - uses: actions/download-artifact@v4
+        with:
+          name: reference
+          path: /tmp/ref
+      - name: Check it (renders from a copy away from the repository, compares with Linux)
+        run: |
+          /tmp/out/Speaker/python/bin/python3 -s devices/speaker/tools/bundle/check_bundle.py /tmp/out/Speaker /tmp/ref/reference.wav
+          file /tmp/out/Speaker/python/bin/python3
+      - name: Package
+        run: |
+          cp devices/speaker/tools/bundle/INSTALL.md /tmp/out/Speaker/
+          cd /tmp/out && ditto -c -k --sequesterRsrc --keepParent Speaker "$GITHUB_WORKSPACE/speaker-mac.zip"
+          ls -la "$GITHUB_WORKSPACE/speaker-mac.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: speaker-mac
+          path: |
+            speaker-mac.zip
+            /tmp/out/selftest.wav
+      - name: Publish as the "speaker-latest" download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: speaker-latest
+          target_commitish: ${{ github.sha }}
+          name: Speaker — latest build
+          prerelease: true
+          files: speaker-mac.zip
+          body: |
+            Automatic build from ${{ github.sha }} (${{ github.ref_name }}).
+            Download speaker-mac.zip, unzip it, and follow INSTALL.md inside.
