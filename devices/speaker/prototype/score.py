@@ -975,7 +975,7 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
     listens to (where the target means a note). out: go(cmd) if already rendered. rise: (t_voice, set_start) -- with
     SPEAKER_ONSET=2 the first pass hears the voice onset and calls set_start(shift) so that go's breath rises later by
     t_voice - onset (>= 0; a2). -> (go's output, command) after n passes; the shift is in ear.last_rise."""
-    import parselmouth
+    import pitch_ac                    # our own pitch tracker (Boersma 1993; replaces parselmouth, GPL, 2026-12-02)
     n = EAR_N if n is None else int(n)
     cmd = np.asarray(cmd, float).copy(); target = np.asarray(target, float); nf = len(cmd); fr = np.arange(nf)
     # d34 (runs/d34): the ear hears the note it sings. Callers passed a fixed tracker ceiling (400 Hz for men): a note
@@ -993,13 +993,13 @@ def ear(go, cmd, target, mask, cps, f0_hi, n=None, out=None, rise=None):
     ear.last_rise = None
     total = 0.0
     for j in range(n):
-        p = parselmouth.Sound(np.asarray(out[0], float), 44100).to_pitch(time_step=1.0 / cps, pitch_floor=f0_lo, pitch_ceiling=f0_hi)
-        fo = np.interp(fr / cps, p.xs(), p.selected_array['frequency'])
+        pxs, pf = pitch_ac.to_pitch(np.asarray(out[0], float), 44100, 1.0 / cps, f0_lo, f0_hi)
+        fo = np.interp(fr / cps, pxs, pf)
         if (j == 0 or RISE_EVERY) and RISE_EAR and rise is not None:
             # read on the tracker's own frames (centre times), not the control-rate interpolation
-            t_on = voice_onset(p.selected_array['frequency'], 1.0 / (p.xs()[1] - p.xs()[0]))
+            t_on = voice_onset(pf, 1.0 / (pxs[1] - pxs[0]))
             if t_on is not None:
-                t_on += p.xs()[0]
+                t_on += pxs[0]
                 shift = max(0.0, total + rise[0] - t_on)
                 if ear.last_rise is None:
                     ear.last_rise = dict(t_voice=float(rise[0]), heard=float(t_on), shift=float(shift), moves=[])
