@@ -1,0 +1,57 @@
+// Play the live preview offline: a scripted sequence of knob moves -> a WAV, the time it took, and a steady default
+// vowel for comparison with a Python render (tools/core/preview_check.py).
+//     g++ -std=c++17 -O3 -fno-math-errno -I ../../source/core -o preview_cli preview_cli.cpp
+//     ./preview_cli TABLES out.wav [script]      script: "steady" (3 s of each vowel at defaults) | "tour" (every knob)
+#include <chrono>
+#include <cstdio>
+#include <cstring>
+#include <string>
+#include <vector>
+
+#include "preview.h"
+
+static void wav(const char* path, const std::vector<float>& x, int sr) {
+    FILE* f = std::fopen(path, "wb"); int n = (int)x.size(), b = n * 2;
+    auto w32 = [&](int v) { std::fwrite(&v, 4, 1, f); }; auto w16 = [&](short v) { std::fwrite(&v, 2, 1, f); };
+    std::fwrite("RIFF", 1, 4, f); w32(36 + b); std::fwrite("WAVEfmt ", 1, 8, f); w32(16); w16(1); w16(1); w32(sr);
+    w32(sr * 2); w16(2); w16(16); std::fwrite("data", 1, 4, f); w32(b);
+    for (float v : x) { float c = v > 1 ? 1 : (v < -1 ? -1 : v); w16((short)(c * 32767)); }
+    std::fclose(f);
+}
+
+int main(int argc, char** argv) {
+    if (argc < 3) { std::fprintf(stderr, "usage: preview_cli TABLES out.wav [steady|tour]\n"); return 2; }
+    spk::Tables T; std::string err;
+    if (!T.load(argv[1], &err)) { std::fprintf(stderr, "%s\n", err.c_str()); return 3; }
+    std::string script = argc > 3 ? argv[3] : "tour";
+    const int SR = 44100, B = 256;
+    spk::Preview P; P.setup(&T, SR);
+    std::vector<float> out; std::vector<float> buf(B);
+    auto run = [&](double sec) { int n = (int)(sec * SR / B); for (int i = 0; i < n; i++) { P.process(buf.data(), B); out.insert(out.end(), buf.begin(), buf.end()); } };
+    auto t0 = std::chrono::steady_clock::now();
+    if (script == "steady0") {                                       // the same, vibrato off
+        P.target.vibrato = 0.0; P.cur.vibrato = 0.0;
+        for (int w = 0; w < 4; w++) { P.target.vowel = w; P.press(true); run(3.0); P.press(false); run(0.6); }
+    } else if (script == "steady") {
+        for (int w = 0; w < 4; w++) { P.target.vowel = w; P.press(true); run(3.0); P.press(false); run(0.6); }
+    } else {
+        P.press(true); run(1.5);                                         // ah at the defaults
+        for (int i = 0; i <= 40; i++) { P.target.voice = -0.5 + i / 40.0; run(0.05); }   // voice deep -> high
+        P.target.voice = 0.0; run(0.5);
+        for (int w : {1, 2, 3, 0}) { P.target.vowel = w; run(0.7); }    // eh ee oo ah
+        for (int i = 0; i <= 40; i++) { P.target.larynx = 1.6 * i / 40.0; run(0.05); }   // larynx high -> low
+        P.target.larynx = 0.8; run(0.4);
+        for (int i = 0; i <= 40; i++) { P.target.jaw = i / 40.0; run(0.05); }  P.target.jaw = 0.0; run(0.4);
+        for (int i = 0; i <= 40; i++) { P.target.breath = 2.0 + 10.0 * i / 40.0; run(0.05); } P.target.breath = 5.7; run(0.4);
+        for (int i = 0; i <= 40; i++) { P.target.folds = -1.0 + 2.0 * i / 40.0; run(0.05); } P.target.folds = 0.0; run(0.4);
+        for (int i = 0; i <= 40; i++) { P.target.vibrato = 60.0 * i / 40.0; run(0.05); } P.target.vibrato = 18.0; run(0.4);
+        P.press(false); run(0.6);
+    }
+    double sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    double peak = 0; for (float v : out) peak = std::max(peak, (double)std::fabs(v));
+    std::printf("preview_cli: %.2f s of sound in %.2f s (%.2f x real time), peak %.3g\n", out.size() / (double)SR, sec,
+                sec / (out.size() / (double)SR), peak);
+    if (peak > 0) for (auto& v : out) v = (float)(v / peak * 0.89);           // as the renders (voice.py)
+    wav(argv[2], out, SR);
+    return 0;
+}

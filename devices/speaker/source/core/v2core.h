@@ -135,6 +135,14 @@ struct Core {
     std::vector<int> wallc, radc;              // cells with a wall; cells whose wall radiates
     LegacyGauss rng;
 
+    // the network's numbers changed (the voice knob glides between bodies of one structure): keep the state, update
+    // the cells that are not the tract's (their built areas / lengths) and the wall constants
+    void setNet(const Net& n) {
+        net = n;
+        for (int c = net.ncell; c < net.nc; c++) { A[c] = net.cA[c]; l[c] = net.cl[c]; V[c] = A[c] * l[c]; }
+        for (int c : wallc) { wDM[c] = DT / net.Mw[c]; wDBM[c] = 1 + DT * net.Bw[c] / net.Mw[c]; }
+    }
+
     void init(const Net& n) {
         n.check();
         net = n;

@@ -72,6 +72,10 @@ jobs:
           /tmp/v2cli /tmp/case_ah
           python3 devices/speaker/tools/core/compare.py /tmp/case_ah
           rm /tmp/case_ah/cpp_*.bin
+      - name: The live preview plays the knob tour (stable, finite)
+        run: |
+          g++ -std=c++17 -O3 -fno-math-errno -Wall -I devices/speaker/source/core -o /tmp/preview_cli devices/speaker/tools/core/preview_cli.cpp
+          /tmp/preview_cli devices/speaker/source/core/data/preview_tables.txt /tmp/preview_tour.wav tour
       - uses: actions/upload-artifact@v4
         with:
           name: reference
@@ -119,6 +123,8 @@ jobs:
           clang++ -std=c++17 -O3 -fno-math-errno -I devices/speaker/source/core -o /tmp/v2cli devices/speaker/tools/core/v2cli.cpp
           for i in 1 2 3; do /tmp/v2cli /tmp/case_ah; done
           /tmp/out/Speaker/python/bin/python3 -s devices/speaker/tools/core/compare.py /tmp/case_ah -150
+          clang++ -std=c++17 -O3 -fno-math-errno -I devices/speaker/source/core -o /tmp/preview_cli devices/speaker/tools/core/preview_cli.cpp
+          for i in 1 2; do /tmp/preview_cli devices/speaker/source/core/data/preview_tables.txt /tmp/preview_tour.wav tour; done
       - name: Package
         run: |
           cp devices/speaker/tools/bundle/INSTALL.md /tmp/out/Speaker/
