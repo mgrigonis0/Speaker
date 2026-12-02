@@ -121,20 +121,59 @@ def render(job, out):
     say("done", out, "%.2f" % (len(y) / sr), "%.1f" % (time.time() - t0))
 
 
+def sing_phrase(text, notes):
+    """one phrase, alone (also in a worker process): -> (lead-in before the first beat in s, sound, rate)"""
+    sys.path.insert(0, HERE)
+    import numpy as np
+    import cfg  # noqa: F401
+    import voice
+    y, sr, art, M = voice.sing(text, notes)
+    return float(art["notes"][0][1]) - notes[0][1], np.nan_to_num(np.asarray(y, float)), sr
+
+
+def workers(n_phrases):
+    """phrases are sung side by side, one per processor core (SPEAKER_WORKERS caps it; 1 = one after another)"""
+    cap = int(os.environ.get("SPEAKER_WORKERS", "0") or 0)
+    n = os.cpu_count() or 1
+    if cap > 0:
+        n = min(n, cap)
+    return max(1, min(n, n_phrases))
+
+
 def render_phrases(job, out, t_start, np, wavfile, LY, voice):
-    """a whole clip: each phrase sung alone, its first beat placed at its t0, all mixed into one take"""
+    """a whole clip: each phrase sung alone, its first beat placed at its t0, all mixed into one take. The phrases are
+    independent (each its own breath, its own ear), so they are sung side by side on the processor's cores; the take
+    is the same sample for sample as singing them one after another."""
     ph = job["phrases"]
-    takes, sr = [], None
+    todo = []
     for k, p in enumerate(ph):
         text = str(p["text"]).strip()
         notes = check_notes(p["notes"])
         nsyl = len(LY.default_notes(text))
         if len(notes) != nsyl:
             raise ValueError("line %d: %d syllables but %d notes" % (k + 1, nsyl, len(notes)))
-        say("phrase", k + 1, "of", len(ph), repr(text))
-        y, sr, art, M = voice.sing(text, notes)
-        lead = float(art["notes"][0][1]) - notes[0][1]       # the planner's lead-in before the first beat
-        takes.append((float(p["t0"]) - lead, np.nan_to_num(np.asarray(y, float))))
+        todo.append((text, notes))
+    nw = workers(len(todo))
+    res = [None] * len(todo)
+    say("phrase", 0, "of", len(ph), "on %d core%s" % (nw, "" if nw == 1 else "s"))
+    if nw == 1:
+        for k, (text, notes) in enumerate(todo):
+            res[k] = sing_phrase(text, notes)
+            say("phrase", k + 1, "of", len(ph), "sung")
+    else:
+        import multiprocessing as mp
+        from concurrent.futures import ProcessPoolExecutor, as_completed
+        with ProcessPoolExecutor(max_workers=nw, mp_context=mp.get_context("spawn")) as ex:
+            fut = {ex.submit(sing_phrase, t, n): k for k, (t, n) in enumerate(todo)}
+            done = 0
+            for f in as_completed(fut):
+                res[fut[f]] = f.result()
+                done += 1
+                say("phrase", done, "of", len(ph), "sung")
+    takes, sr = [], None
+    for k, p in enumerate(ph):
+        lead, y, sr = res[k]
+        takes.append((float(p["t0"]) - lead, y))
     start = min(0.0, min(t for t, _ in takes))              # the take starts at the clip's start (or earlier: a lead-in)
     end = max(t + len(y) / sr for t, y in takes)
     mix = np.zeros(int(np.ceil((end - start) * sr)) + 1)

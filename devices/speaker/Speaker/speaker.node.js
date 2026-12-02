@@ -8,7 +8,7 @@
 //      render | stop
 // out: syl <total> <split text>      the syllable count and the written words' splits, for the panel
 //      unknown <words>                words the dictionary does not know (they cannot be sung yet)
-//      progress <k> <n>               phrase k of n is being sung      done <path> <seconds> <render seconds>
+//      progress <k> <n>               k of the n lines are sung (they are sung side by side, one per core)      done <path> <seconds> <render seconds>
 //      early <s>                      the take starts s seconds before the clip (its first breath); 0: at the clip's start
 //      take <path>                    (to speaker~) load it            error <text>
 //      ready                          (once, at start) the patch sends the lyrics again

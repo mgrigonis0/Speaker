@@ -114,9 +114,21 @@ def resample(poly, step):
     return np.c_[np.interp(t, d, poly[:, 0]), np.interp(t, d, poly[:, 1])]
 
 
+_OUTER = {}
+
+
 def outer_wall(A, low=3.0):
     """wall from the upper incisor back to the glottis: drop wall points in front of the incisor, smooth, then extend
-    the posterior wall straight down by `low` cm below the labelled bottom."""
+    the posterior wall straight down by `low` cm below the labelled bottom. The same anatomy gives the same wall: it is
+    computed once per (wall, incisor, low) and kept (a render asked for it ~4000 times: 40 % of its time, 2026-12-02);
+    the copy returned is the caller's own."""
+    key = (A['wall'].tobytes(), np.asarray(A['incisor'], float).tobytes(), float(low))
+    if key not in _OUTER:
+        _OUTER[key] = _outer_wall(A, low)
+    return _OUTER[key].copy()
+
+
+def _outer_wall(A, low):
     W = A['wall']; inc = A['incisor']
     W = W[~((W[:, 0] > inc[0]) & (W[:, 1] < inc[1] + 0.4))]          # lip region handled by the lip tube
     W = np.vstack([inc[None, :], W])

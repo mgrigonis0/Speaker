@@ -363,10 +363,10 @@ function paint() {
     button(renderRect(), "Render", S.rendering === 1);
     button(stopRect(), "Stop", false, S.rendering !== 1);
     var px0 = 128, px1 = 232;
-    var plabel = S.err ? "ERROR" : (S.rendering === 1 ? (S.prog > 0 ? "SINGING LINE " + S.prog + " OF " + S.progn : "STARTING") : (S.take > 0 ? "READY" : "NO TAKE YET"));
+    var plabel = S.err ? "ERROR" : (S.rendering === 1 ? (S.progn > 0 ? "SUNG " + S.prog + " OF " + S.progn + " LINES" : "STARTING") : (S.take > 0 ? "READY" : "NO TAKE YET"));
     text(plabel, px0, TOP2 + 10, 6.8, S.err ? C.accent : C.label, 0, 0, 0.25);
     rect(px0, TOP2 + 14, px1 - px0, 5, 0, C.grid);
-    var frac = S.rendering === 1 && S.progn > 0 ? Math.max(0, S.prog - 0.5) / S.progn : (S.take > 0 ? 1 : 0);
+    var frac = S.rendering === 1 && S.progn > 0 ? S.prog / S.progn : (S.take > 0 ? 1 : 0);
     if (frac > 0) rect(px0, TOP2 + 14, (px1 - px0) * frac, 5, 0, C.accent, 0.5);
     text("TAKE", AX + 8, TOP2 + 34, 6.8, C.label, 0, 0, 0.25);
     var tk = S.err ? fit(S.err, 190, 7, 2) : (S.take > 0 ? S.take.toFixed(1) + " s  rendered in " + mmss(S.lastRender) : "Render sings the clip in the clip view");

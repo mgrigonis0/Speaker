@@ -164,7 +164,7 @@ expect(m.sent.join() === "render", "Render: render");
 msg(m, "progress", 1, 2);
 const sing = paintOps(m);
 save("panel_render.json", sing);
-expect(has(sing, "SINGING LINE 1 OF 2"), "progress: SINGING LINE 1 OF 2");
+expect(has(sing, "SUNG 1 OF 2 LINES"), "progress: SUNG 1 OF 2 LINES");
 m.sent.length = 0; m.ctx.onclick(r[0] + 5, r[1] + 5, 1, 0, 0, 0, 0, 0);
 expect(m.sent.length === 0, "Render while singing: nothing");
 r = m.ctx.stopRect(); m.ctx.onclick(r[0] + 5, r[1] + 5, 1, 0, 0, 0, 0, 0);
