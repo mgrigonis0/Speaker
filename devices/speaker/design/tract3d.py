@@ -7,7 +7,8 @@ same code can later move to the device's C++ painter (polygons + flat fills).
 """
 import math
 
-YAW, PITCH = math.radians(32), math.radians(-16)   # turned toward the viewer, looked at from slightly above
+YAW, PITCH = math.radians(30), math.radians(-4)    # turned toward the viewer, nearly level (user 05:53: "B 30/-4")
+PERSP = 60.0                                         # camera distance, cm: a mild perspective
 LIGHT = (0.55, 0.65, 0.55)                          # from the upper right, in front: the face catches it
 
 
@@ -25,6 +26,9 @@ def _rot(p):
     x, z = x * math.cos(YAW) - z * math.sin(YAW), x * math.sin(YAW) + z * math.cos(YAW)
     # pitch about the horizontal axis: look down
     y, z = y * math.cos(PITCH) - z * math.sin(PITCH), y * math.sin(PITCH) + z * math.cos(PITCH)
+    if PERSP > 0:                                    # a mild perspective: the far side shrinks a little
+        k = PERSP / (PERSP - z)
+        x, y = x * k, y * k
     return x, y, z
 
 
