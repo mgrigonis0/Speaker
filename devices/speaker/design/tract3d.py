@@ -84,6 +84,26 @@ def _slab(poly, z0, z1, closed=True):
     return quads, cap
 
 
+def _bevel(poly, z0, z1, inset=0.25, bz=0.35):
+    """a slab whose front edge is rounded: sides from z0 to z1 - bz, a sloped ring to the front face inset by `inset`"""
+    cxp = sum(p[0] for p in poly) / len(poly); cyp = sum(p[1] for p in poly) / len(poly)
+    inner = []
+    for i, (x, y) in enumerate(poly):                  # inset along the local normal (toward the inside)
+        a = poly[i - 1]; b = poly[(i + 1) % len(poly)]
+        tx, ty = b[0] - a[0], b[1] - a[1]; n = math.hypot(tx, ty) or 1
+        nx, ny = -ty / n, tx / n
+        if (cxp - x) * nx + (cyp - y) * ny < 0:
+            nx, ny = -nx, -ny
+        inner.append((x + nx * inset, y + ny * inset))
+    quads, _ = _slab(poly, z0, z1 - bz)
+    ring = []
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]; ai, bi = inner[i], inner[(i + 1) % len(poly)]
+        ring.append([(a[0], a[1], z1 - bz), (b[0], b[1], z1 - bz), (bi[0], bi[1], z1), (ai[0], ai[1], z1)])
+    cap = [(x, y, z1) for x, y in inner]
+    return quads + ring, cap
+
+
 def _normal(q):
     (ax, ay, az), (bx, by, bz), (cx, cy, cz) = q[0], q[1], q[2]
     u = (bx - ax, by - ay, bz - az); v = (cx - ax, cy - ay, cz - az)
@@ -99,7 +119,52 @@ def _rot2(p, c, deg):
 STATE0 = dict(larynx=0.0, jaw=0.0, tongue=0.0, breath=0.5, folds=0.0, voice=0.0)
 
 
-def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), panel=(31, 31, 32), state=None):
+def pick_frame(fr, frames):
+    """the MRI frame whose tongue is nearest the model's (its airway-side points to the model's contour above y 2)"""
+    import numpy as np
+    m = np.array([p for p in fr["inner"] if p[1] > 2.0])
+    best, bi = 1e9, 0
+    for i, f in enumerate(frames):
+        t = np.array([p for p, a in zip(f["tongue"], f["tongue_air"]) if a and p[1] > 2.0])
+        if len(t) == 0:
+            continue
+        dd = np.sqrt(((m[:, None, :] - t[None, :, :]) ** 2).sum(-1)).min(1).mean()
+        if dd < best:
+            best, bi = dd, i
+    return bi
+
+
+def _arc_above(c, ycut):
+    """the part of a closed outline above ycut that holds its top, from its back crossing to its front crossing"""
+    n = len(c)
+    above = [p[1] > ycut for p in c]
+    top = max(range(n), key=lambda i: c[i][1])
+    i0 = top
+    while above[(i0 - 1) % n]:
+        i0 = (i0 - 1) % n
+    i1 = top
+    while above[(i1 + 1) % n]:
+        i1 = (i1 + 1) % n
+    arc = [c[(i0 + k) % n] for k in range((i1 - i0) % n + 1)]
+    return arc if arc[0][0] < arc[-1][0] else arc[::-1]                 # back -> over the top -> front
+
+
+def _lower_run(c, air):
+    """the longest run of outline points not facing the airway (the tongue's underside and front against the jaw)"""
+    n = len(c); best, bs, cur, cs = 0, 0, 0, 0
+    for k in range(2 * n):
+        if not air[k % n]:
+            if cur == 0:
+                cs = k
+            cur += 1
+            if cur > best and cur <= n:
+                best, bs = cur, cs
+        else:
+            cur = 0
+    return [c[(bs + k) % n] for k in range(best)]
+
+
+def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), panel=(31, 31, 32), state=None, mri=None):
     """-> an SVG fragment: the organs fitted into a size x size box centred at (cx, cy) (device px).
     state (the knobs, display only): larynx cm (+ lower), jaw deg (+ open), tongue cm (+ back = hard), breath 0..1,
     folds -1 (breathy, open) .. +1 (pressed), voice -1 (deep) .. +1 (high)."""
@@ -160,31 +225,42 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), pane
         off.append((x - ty / n * 0.5, y + tx / n * 0.5))
     wall = shell + off[::-1]
     q, cap = _slab(wall, -D, 0.0)
+    i_shell = len(parts)
     parts += [(qq, grey, 1.0) for qq in q] + [(cap, grey, 1.0)]
-    # the tongue (a muscle: muted flesh, not the accent; user 06:04 "I see no tongue"): the model's contour with its
-    # corners rounded for display, the tip dipping to the floor behind the lower teeth, then the floor of the mouth
-    # back to the root; shifted back by the tongue knob, carried part-way by the jaw
-    tip = inner[0]
-    con = [tuple(p) for p in inner if p[1] > bottom + 0.6]          # the contour, tip -> root, above the larynx
+    j_shell = len(parts)
+    # the tongue (a muscle: muted flesh, not the accent). Its upper and back surface is the model's own contour (it
+    # shapes the airway and the sound); the front, the tip and the underside are drawn as a real tongue's (user 06:08:
+    # the model's circle-and-tangent tip reads as a wall): the dorsum curves down to a tip resting behind the lower
+    # incisors, the underside runs back along the floor of the mouth and fans down to the hyoid. Rounded edges.
+    con = [tuple(p) for p in inner if p[1] > bottom + 0.6]          # the contour, tip -> root
     con = [(x - st["tongue"] * max(0.0, min(1.0, (y - 1.0) / 3.0)), y) for x, y in con]
-    con = _smooth(con, 7)
-    t0 = con[0]
-    con = [p for p in con if p[1] > -1.4]                              # the root down to the hyoid's level
-    root = con[-1]
-    front = [(t0[0] + 0.15, t0[1] - 0.35), (t0[0] - 0.1, t0[1] - 0.9)]   # the tip rounds down behind the lower teeth
-    # the body: from the root along the hyoid forward to the inside of the chin (genioglossus), up behind the lower
-    # incisors to the tip (anatomy: the tongue fills the floor of the mouth down to the hyoid)
-    floor = _curve(root, (root[0] + 0.6, -1.9), (4.6, -1.5)) + [(4.6, -1.5)] + _curve((4.6, -1.5), (7.6, -1.3), (8.2, 0.6)) \
-        + [(8.2, 0.6)] + _curve((8.2, 0.6), (8.3, 1.9), (t0[0] - 0.3, t0[1] - 1.4))
-    body = front[::-1] + con + floor
+    con = _smooth(con, 5)
+    ytop = max(p[1] for p in con)
+    k = next(i for i, p in enumerate(con) if p[1] >= ytop - 0.35)    # where the dorsum begins (skip the blade)
+    dors = con[k:]
+    dors = [p for p in dors if p[1] > -1.4]                           # down to the hyoid's level
+    root = dors[-1]
+    ly0 = inc[1] - 0.35 - lh                                          # the lower incisors' edge (jaw closed)
+    tipp = (inc[0] - 0.75, ly0 - 0.25)                                # the tip behind them
+    d0 = dors[0]
+    front = _curve(tipp, (d0[0] + 0.55, d0[1] - 0.15), d0, 12)        # the front of the dorsum, convex, down to the tip
+    # under the tip: a thin tip (~0.5 cm), a hollow under it (the space under the tongue), then the lower muscle
+    # (genioglossus) fanning forward and down to the inside of the chin, and the floor back to the hyoid
+    under = [(tipp[0] - 0.45, tipp[1] - 0.32), (tipp[0] - 0.75, tipp[1] - 0.55)] \
+        + _curve((tipp[0] - 0.75, tipp[1] - 0.55), (tipp[0] - 0.75, tipp[1] - 1.4), (7.9, 0.5), 8)
+    floor = _curve((7.9, 0.5), (6.8, -0.9), (4.0, -1.5), 10) + [(4.0, -1.5)] \
+        + _curve((4.0, -1.5), (root[0] + 0.7, -1.9), root, 8)
+    body = [tipp] + front + dors + floor[::-1] + [(7.9, 0.5)] + under[::-1]
     body = [_rot2(p, TMJ, -jaw * 0.6) for p in body]
-    flesh = (196, 132, 124)
-    q, cap = _slab(_smooth(body, 2), -D, 0.0)
+    flesh = (190, 128, 120)
+    q, cap = _bevel(_smooth(body, 2), -D, 0.0, inset=0.28, bz=0.4)
     parts += [(qq, flesh, 1.0) for qq in q] + [(cap, flesh, 1.0)]
+    sheen = [_rot2((x - 0.15 * 0, y - 0.45), TMJ, -jaw * 0.6) for x, y in (front[len(front) // 2:] + dors[: len(dors) // 2])]
     # the larynx: the thyroid cartilage in front of the airway's bottom, the folds across it (accent); it rides on the
     # larynx knob
     gx = (shell[-1][0] + inner[-1][0]) / 2
     gy = bottom + 0.4 - ldrop
+    i_lar = len(parts)
     thy = [(gx + 0.6, gy + 1.0), (gx + 1.8, gy + 0.8), (gx + 2.0, gy - 0.2), (gx + 1.6, gy - 1.2), (gx + 0.7, gy - 1.3),
            (gx + 0.45, gy - 0.2)]
     q, cap = _slab(_catmull(thy, 3, closed=True), -D * 0.9, -0.1)
@@ -192,6 +268,7 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), pane
     ring = [(gx + 0.55 * math.cos(a), gy - 1.1 + 0.3 * math.sin(a)) for a in [k * math.pi / 8 for k in range(16)]]
     q, cap = _slab(ring, -D * 0.8, 0.0)                                # the cricoid ring below
     parts += [(qq, (120, 119, 123), 1.0) for qq in q] + [(cap, (135, 134, 138), 1.0)]
+    j_lar = len(parts)
     # the lips (the lower one rides on the jaw) and the upper incisor
     for sgn in (1, -1):
         yc = inc[1] - 0.2 + sgn * (lh / 2 + 0.3)
@@ -204,6 +281,48 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), pane
     q, cap = _slab(tooth, -D * 0.7, 0.0)
     parts += [(qq, (235, 234, 236), 1.0) for qq in q] + [(cap, (235, 234, 236), 1.0)]
 
+    if mri is not None:
+        # the real anatomy (Ruthven et al. 2023, subject 4: the speaker the model's walls come from): the head, the jaw
+        # with the lower lip and the floor of the mouth, the soft palate, the teeth; the tongue's upper surface is the
+        # model's, its underside the scan's (user 06:08). The scan ends just under the chin: the neck runs on into the fade.
+        rj = lambda p: _rot2(p, TMJ, -jaw)
+        # the scan's head outline above the level where its labels stop at the back (y ~ 0); below it the neck: its back
+        # straight down from the back of the head, its front from under the chin past the larynx (front of the neck at
+        # ~5 cm, adult male), into the fade
+        arc = _arc_above([tuple(p) for p in mri["head"]], 1.2)
+        back, front = arc[0], arc[-1]
+        hd = [(rj(p) if (p[1] < 4.7 and p[0] > 5.5) else p) for p in arc] + [(5.6, -1.2), (5.0, -3.5), (4.9, -12.5),
+                                                                              (-6.0, -12.5), (-6.2, -3.5), (back[0] + 1.6, -0.8)]
+        head = []
+        q, cap = _slab(_smooth(hd, 2), -3.4, 0.0)
+        head += [(qq, (78, 77, 82), 1.0) for qq in q] + [(cap, (46, 46, 49), 1.0)]
+        keep = parts[i_shell:j_shell] + parts[i_lar:j_lar]            # the wall shell and the larynx built above
+        parts = []
+        jw = [rj(tuple(p)) for p in mri["jaw"] if p[1] > 0.1]          # the scan's cut edge under the chin dropped
+        q, cap = _bevel(_smooth(jw, 2), -2.2, -0.05, inset=0.18, bz=0.25)
+        parts += [(qq, (92, 88, 92), 1.0) for qq in q] + [(cap, (100, 94, 98), 1.0)]
+        if mri.get("velum"):
+            q, cap = _bevel(_smooth([tuple(p) for p in mri["velum"]], 2), -1.6, 0.0, inset=0.12, bz=0.2)
+            parts += [(qq, (170, 116, 112), 1.0) for qq in q] + [(cap, (176, 120, 116), 1.0)]
+        if mri.get("teeth"):
+            q, cap = _slab([tuple(p) for p in mri["teeth"]], -1.2, 0.0)
+            parts += [(qq, (225, 224, 226), 1.0) for qq in q] + [(cap, (235, 234, 236), 1.0)]
+        # the tongue: the model's contour (tip -> root, above the scan's lowest tongue point), then the scan's underside
+        tl = [tuple(p) for p in mri["tongue"]]
+        ybot = min(p[1] for p in tl) + 0.15
+        mc = [(x - st["tongue"] * max(0.0, min(1.0, (y - 1.0) / 3.0)), y) for x, y in inner if y > ybot]
+        mc = _smooth(mc, 4)
+        low = _lower_run(tl, mri["tongue_air"])
+        if low:
+            # orient the underside from the root (near the model's root) to the front (near the model's tip)
+            d0 = (low[0][0] - mc[-1][0]) ** 2 + (low[0][1] - mc[-1][1]) ** 2
+            d1 = (low[-1][0] - mc[-1][0]) ** 2 + (low[-1][1] - mc[-1][1]) ** 2
+            low = low if d0 <= d1 else low[::-1]
+        tb = [_rot2(p, TMJ, -jaw * 0.6) for p in mc + low]
+        q, cap = _bevel(_smooth(tb, 3), -D, 0.0, inset=0.25, bz=0.35)
+        parts += [(qq, (190, 128, 120), 1.0) for qq in q] + [(cap, (190, 128, 120), 1.0)]
+        parts += keep
+        sheen = [_rot2((x, y - 0.4), TMJ, -jaw * 0.6) for x, y in mc if y > 2.5][::3]
     # project: fit the rotated head into the box (the neck below the fade is not counted)
     pts = [_rot(p) for poly, _, _ in head + parts for p in poly if p[1] > -9.3]
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
@@ -219,7 +338,7 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), pane
         j = min(tng, key=lambda t: (t[0] - x) ** 2 + (t[1] - y) ** 2)
         cl.append(((x + j[0]) / 2, (y + j[1]) / 2))
     cl = [(gx, gy + 0.2)] + _smooth(cl, 3) + [(inc[0] + 1.6, inc[1] - 0.2)]
-    glow = dict(line=[proj(_rot((x, y, -0.4))) for x, y in cl], breath=st["breath"], folds=st["folds"],
+    glow = dict(sheen=[proj(_rot((x, y, 0.0))) for x, y in sheen], line=[proj(_rot((x, y, -0.4))) for x, y in cl], breath=st["breath"], folds=st["folds"],
                 larynx=proj(_rot((gx, gy, -0.4))))
 
     faces = []
@@ -262,6 +381,8 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), pane
         if layer == 0 and is_cap:
             out.append('<path d="%s" fill="none" stroke="url(#%s_rim)" stroke-width="%.2f" stroke-linejoin="round"/>'
                        % (d, gid, 0.7 * S))                                # the rim light on the head's cut edge
+    sh = "M" + " L".join("%.2f %.2f" % (x * S, y * S) for x, y in glow["sheen"])
+    out.append('<path d="%s" fill="none" stroke="rgba(255,236,228,0.16)" stroke-width="%.2f" stroke-linecap="round"/>' % (sh, size * 0.012 * S))
     # the breath: air rising through the airway, a soft glow (stacked strokes, no blur); brighter with more breath
     br = max(0.0, min(1.0, glow["breath"]))
     dl = "M" + " L".join("%.2f %.2f" % (x * S, y * S) for x, y in glow["line"])
@@ -280,7 +401,7 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), pane
     # colour drawn over the lower neck, from clear where the neck meets the jaw to solid below its last point
     # (an overlay, not a mask: the device's painter has gradients but no masks)
     ys = [proj(p)[1] for _, _, _, r, _, _, _ in faces for p in r]
-    y_top = proj(_rot((2.0, -3.6, -1.7)))[1]
+    y_top = proj(_rot((2.0, -0.2 if mri is not None else -3.6, -1.7)))[1]
     y_end = max(ys) + 1.0
     y_solid = proj(_rot((0.0, -8.8, -1.7)))[1]
     out.append('<defs><linearGradient id="%s_fade" x1="0" y1="%.1f" x2="0" y2="%.1f" gradientUnits="userSpaceOnUse">'

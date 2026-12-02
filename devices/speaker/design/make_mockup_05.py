@@ -89,8 +89,10 @@ p.text(x, cy + 16, "deep &#8596; high", 6.5, t["dim"], "start", 500, mono)
 import json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tract3d
-fr = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tract_frames_01.json")))[os.environ.get("VOWEL", "ah")]
-p.add(tract3d.draw(fr, BX + BW - 8 - 33, Y + 57, 68, ACC, S))
+HERE = os.path.dirname(os.path.abspath(__file__))
+fr = json.load(open(os.path.join(HERE, "tract_frames_01.json")))[os.environ.get("VOWEL", "ah")]
+MRI = json.load(open(os.path.join(HERE, "mri_s4_outlines.json")))["frames"]
+p.add(tract3d.draw(fr, BX + BW - 8 - 33, Y + 57, 68, ACC, S, mri=MRI[tract3d.pick_frame(fr, MRI)], panel=(31, 31, 32)))
 divider(BX + 8, BX + BW - 8)
 # the live preview: which vowel it sustains while a knob is held
 p.text(BX + BW / 2, TOP2 + 8, "PREVIEW", 6.8, t["label"], "middle", 600, lsp)
