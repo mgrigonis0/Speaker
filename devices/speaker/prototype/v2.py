@@ -1405,14 +1405,11 @@ def _core_lib():
     return _CORE[0]
 
 
-_RUN_ARGS = None
+_RUN_ARGS = run.py_func.__code__.co_varnames[:run.py_func.__code__.co_argcount]   # (tools may wrap run later)
 
 
 def run_any(*a):
     """run(*a) (the same arguments), in C++ when it can: -> (out, ug, ag, trace)"""
-    global _RUN_ARGS
-    if _RUN_ARGS is None:
-        _RUN_ARGS = run.py_func.__code__.co_varnames[:run.py_func.__code__.co_argcount]
     d = dict(zip(_RUN_ARGS, a))
     why = None
     lib = _core_lib() if CORE_MODE != 'numba' else None

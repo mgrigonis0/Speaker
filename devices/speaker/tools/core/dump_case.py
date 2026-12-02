@@ -14,6 +14,7 @@ import numpy as np
 PROTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "prototype")
 sys.path.insert(0, PROTO)
 os.chdir(PROTO)
+os.environ["SPEAKER_CORE"] = "numba"   # the case is numba's: the C++ is what gets compared
 import cfg  # noqa: F401,E402
 import v2  # noqa: E402
 import voice  # noqa: E402
