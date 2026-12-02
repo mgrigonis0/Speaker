@@ -9,7 +9,11 @@
 //   press <0|1>   a knob held (the preview sings) / let go (it fades)
 //   gain <dB>     the preview's level (default 0 dB); the take is not affected
 //   status        send mode (and take) again
-//   take <path>   load a rendered take (16-bit PCM .wav)        play / stop   audition it
+//   take <path>   load a rendered take (16-bit PCM .wav)        play / stop   audition it from its start
+//   takesync <0|1>  the Sync switch      taketempo <bpm>  the take's tempo (its beats -> its seconds)
+//   syncplay <0|1>  Live plays the clip's music now      sync <beats into the take>  where (speaker.live.js)
+// Inlet 0, signal: Live's beat ramp ([plugphasor~]): with Sync on, while Live plays, the take sounds at the place
+// Live is at, to the sample (source/core/takesync.h); the Play button's own playback is for when Live is stopped.
 // Outlets: 0 left, 1 right (signal), 2 info for the panel:
 //   mode full|light <x real time>   the load-time benchmark's choice (preview.h LIGHT_ABOVE)
 //   take <seconds> | take none      playpos <seconds> (10 a second while playing)      error <text>
@@ -24,6 +28,7 @@
 #include "z_dsp.h"
 
 #include "../../core/preview.h"
+#include "../../core/takesync.h"
 #include "../../core/version.h"
 
 #include <atomic>
@@ -44,6 +49,9 @@ struct t_speaker {
     Take* old;                       // the previous take, freed on the main thread
     std::atomic<bool> playing;
     std::atomic<double> pgain;       // the preview's level (the Gain knob, linear); the take plays as rendered
+    TakeSync sync;                   // the take in time with Live (Sync on)
+    std::atomic<bool> syncSwitch;    // the Sync switch
+    std::atomic<double> takeTempo;   // the take's tempo (bpm)
     double pos;                      // the take's read position (its own samples)
     double hostSR;
     bool ready;
@@ -164,6 +172,10 @@ static void spk_anything(t_speaker* x, t_symbol* s, long argc, t_atom* argv) {
     const double v = firstNumber(argc, argv);
     if (!std::isfinite(v)) return;
     if (!std::strcmp(n, "gain")) { x->pgain.store(std::pow(10.0, std::fmax(-70.0, std::fmin(12.0, v)) / 20.0)); return; }
+    if (!std::strcmp(n, "takesync")) { x->syncSwitch.store(v > 0.5); return; }
+    if (!std::strcmp(n, "taketempo")) { if (v > 0) x->takeTempo.store(v); return; }
+    if (!std::strcmp(n, "syncplay")) { x->sync.on.store(v > 0.5); return; }
+    if (!std::strcmp(n, "sync")) { x->sync.told.store(v); return; }
     if (!x->pv) return;
     Knobs& k = x->pv->target;
     if (!std::strcmp(n, "voice")) k.voice = v;
@@ -182,9 +194,10 @@ static void spk_anything(t_speaker* x, t_symbol* s, long argc, t_atom* argv) {
 static void spk_int(t_speaker*, long) {}
 static void spk_float(t_speaker*, double) {}
 
-static void spk_perform64(t_speaker* x, t_object*, double**, long, double** outs, long numouts, long n, long, void*) {
+static void spk_perform64(t_speaker* x, t_object*, double** ins, long numins, double** outs, long numouts, long n, long, void*) {
     if (numouts < 2) return;
     double* L = outs[0]; double* R = outs[1];
+    const double* ramp = numins > 0 ? ins[0] : nullptr;
     float buf[4096];
     long done = 0;
     while (done < n) {
@@ -193,11 +206,23 @@ static void spk_perform64(t_speaker* x, t_object*, double**, long, double** outs
         else for (long i = 0; i < m; i++) buf[i] = 0.0f;
         const double g = x->pgain.load();
         Take* t = x->take.load();
-        const bool play = x->playing.load() && t;
+        const bool synced = t && ramp && x->syncSwitch.load() && x->sync.on.load();
+        const bool play = !synced && x->playing.load() && t;
         const double step = t ? t->sr / x->hostSR : 0.0;
+        const double secPerBeat = 60.0 / x->takeTempo.load();
+        if (!synced && x->sync.known) x->sync.reset();    // Live stopped: the next start waits for a message
         for (long i = 0; i < m; i++) {
             double y = softLimit(buf[i] * g);
-            if (play) {
+            if (synced) {
+                const double b = x->sync.step(ramp[done + i]);
+                if (!std::isnan(b)) {
+                    const double p = b * secPerBeat * t->sr;
+                    if (p >= 0.0) {
+                        const size_t k = (size_t)p;
+                        if (k + 1 < t->x.size()) y += t->x[k] + (p - (double)k) * (t->x[k + 1] - t->x[k]);
+                    }
+                }
+            } else if (play) {
                 const size_t k = (size_t)x->pos;
                 if (k + 1 < t->x.size()) {
                     const double f = x->pos - (double)k;
@@ -218,7 +243,7 @@ static void spk_dsp64(t_speaker* x, t_object* dsp64, short*, double samplerate, 
 }
 
 static void spk_assist(t_speaker*, void*, long m, long a, char* s) {
-    if (m == ASSIST_INLET) std::snprintf(s, 256, "%s", "the knobs, press, take <path>, play, stop");
+    if (m == ASSIST_INLET) std::snprintf(s, 256, "%s", "(signal) Live's beat ramp (plugphasor~); the knobs, press, take <path>, play, stop, sync");
     else {
         const char* t[3] = {"(signal) Left out", "(signal) Right out", "info for the panel (mode, take, playpos, error)"};
         std::snprintf(s, 256, "%s", t[a < 0 ? 0 : (a > 2 ? 2 : a)]);
@@ -228,7 +253,7 @@ static void spk_assist(t_speaker*, void*, long m, long a, char* s) {
 static void* spk_new(t_symbol*, long argc, t_atom* argv) {
     t_speaker* x = (t_speaker*)object_alloc(s_class);
     if (!x) return nullptr;
-    dsp_setup((t_pxobject*)x, 0);
+    dsp_setup((t_pxobject*)x, 1);                        // Live's beat ramp (plugphasor~)
     x->infoOut = outlet_new((t_object*)x, NULL);
     outlet_new((t_object*)x, "signal");
     outlet_new((t_object*)x, "signal");
@@ -236,6 +261,9 @@ static void* spk_new(t_symbol*, long argc, t_atom* argv) {
     new (&x->take) std::atomic<Take*>(nullptr);
     new (&x->playing) std::atomic<bool>(false);
     new (&x->pgain) std::atomic<double>(1.0);
+    new (&x->sync) TakeSync();
+    new (&x->syncSwitch) std::atomic<bool>(false);
+    new (&x->takeTempo) std::atomic<double>(120.0);
     x->pos = 0.0; x->hostSR = sys_getsr(); x->ready = false;
     x->prefix = gensym("spk");
     if (argc > 0 && atom_gettype(argv) == A_SYM) x->prefix = atom_getsym(argv);

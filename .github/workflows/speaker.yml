@@ -96,6 +96,8 @@ jobs:
           python3 devices/speaker/tools/build_device.py
           mkdir -p /tmp/panel && node devices/speaker/tools/ui/check_panel.js devices/speaker/Speaker/speaker.panel.js devices/speaker/source/core/data/head.json /tmp/panel
           node devices/speaker/tools/ui/check_lyrics.js devices/speaker/Speaker/speaker.lyrics.js
+          node devices/speaker/tools/ui/check_live.js devices/speaker/Speaker/speaker.live.js
+          c++ -std=c++17 -O2 -I devices/speaker/source/core devices/speaker/tools/core/takesync_check.cpp -o /tmp/takesync_check && /tmp/takesync_check
           git diff --exit-code devices/speaker/Speaker devices/speaker/tools/ui/dials.json || (echo "Speaker.amxd is not the generator's output: run tools/build_device.py and commit" && exit 1)
       - uses: actions/upload-artifact@v4
         with:

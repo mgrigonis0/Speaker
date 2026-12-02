@@ -5,7 +5,7 @@
 //   | [ the lyrics box (a textedit on top) ]   |  (O) VOICE  baritone   [head]  | LARYNX  BREATH  FOLDS
 //   |  beau-ti-ful dra-gon / ...                |      deep <-> high             |  (o)     (o)     (o)
 //   | [Render][Stop]  SINGING 1 OF 2 [====  ]  |  PREVIEW [Ah][Eh][Ee][Oo]      | TONGUE  JAW     VIBRATO
-//   | TAKE 4.1 s  0:38   [Play]                 |  hold a knob or a key to hear  |  (o)     (o)     (o)
+//   | TAKE 4.1 s  0:38        [Sync][Play]      |  hold a knob or a key to hear  |  (o)     (o)     (o)
 // Live's own dials sit on top (Voice 40 x 40, the six body dials 24 x 24 on 40 px columns, Gain 24 x 24): this view draws the
 // panels, labels, values, buttons and the head around them. The head (the TRACT accent) is the model's organs (its
 // tongue, palate and throat walls) in a head drawn from the Ruthven subject-4 scan (head.json, tools/ui/
@@ -14,9 +14,9 @@
 // in:  the Live parameters' values ("voice 0", "larynx 0.8", "vowel 2", ...); from speaker~: "mode full|light x",
 //      "take <s>", "playpos <s>", "error <text>"; from speaker.node.js: "syl <n> <split>", "unknown <words>",
 //      "progress <k> <n>", "early <bars>", "done <path> <s> <t>", "error <text>"; from speaker.live.js: "count <n>"
-// out: "p vowel <0..3>" (the hidden Live parameter), "render", "stop", "play", "stoptake"
+// out: "p vowel <0..3>", "p takesync <0|1>" (hidden Live parameters; Sync: the take plays in time with Live), "render", "stop", "play", "stoptake"
 // Max calls a function named like an incoming message instead of anything() (error() is Max's own: redefined
-// below for the error message); no other function here is named voice, gain,
+// below for the error message); no other function here is named voice, gain, takesync,
 // larynx, jaw, breath, folds, vibrato, tongue, vowel, mode, take, playpos, error, syl, unknown, progress, done, early, count (nor post).
 
 inlets = 1;
@@ -46,9 +46,10 @@ var HEAD_XY = [379, 61], HEAD_SIZE = 68;
 function renderRect() { return [12, TOP2 + 6, 52, 13]; }
 function stopRect() { return [68, TOP2 + 6, 52, 13]; }
 function playRect() { return [192, TOP2 + 38, 40, 13]; }
+function syncRect() { return [148, TOP2 + 38, 40, 13]; }
 function vowelRect(i) { return [BX + 10 + i * 30, TOP2 + 14, 26, 13]; }
 
-var P = { voice: 0, larynx: 0.8, jaw: 0, breath: 5.7, folds: 0, vibrato: 18, tongue: -1, vowel: 0, gain: 0 };
+var P = { voice: 0, larynx: 0.8, jaw: 0, breath: 5.7, folds: 0, vibrato: 18, tongue: -1, vowel: 0, gain: 0, takesync: 0 };
 var S = { mode: "", modex: 0, take: 0, playpos: -1, syl: -1, split: "", unknown: "", notes: -1, prog: -1, progn: 0,
           rendering: 0, err: "", lastRender: 0, lastSecs: 0, early: 0 };
 var VOWELS = ["Ah", "Eh", "Ee", "Oo"], VKEY = ["ah", "eh", "ee", "oo"];
@@ -372,6 +373,7 @@ function paint() {
     var tk = S.err ? fit(S.err, 190, 7, 2) : (S.take > 0 ? S.take.toFixed(1) + " s  rendered in " + mmss(S.lastRender) : "Render sings the clip in the clip view");
     text(tk, AX + 8 + 30, TOP2 + 34, S.err ? 7 : 7.5, S.err ? C.accent : C.text, 2, 0);
     button(playRect(), S.playpos >= 0 ? "Stop" : "Play", S.playpos >= 0, S.take <= 0);
+    button(syncRect(), "Sync", P.takesync > 0.5, S.take <= 0);
     var where = S.take > 0 ? (S.early > 0 ? "drop it " + S.early + " bar" + (S.early > 1 ? "s" : "") + " before the clip" : "drop it at the clip's start") : "in Music / Speaker Takes";
     text(where, AX + 8, TOP2 + 48, 6.5, C.label, 2, 0);
 
@@ -404,7 +406,7 @@ function paint() {
 }
 
 // ------------------------------------------------------------------------------------------------- messages
-var HEAD_KNOBS = { voice: 1, larynx: 1, jaw: 1, breath: 1, folds: 1, tongue: 1, vowel: 1 };
+var HEAD_KNOBS = { voice: 1, larynx: 1, jaw: 1, breath: 1, folds: 1, tongue: 1, vowel: 1, takesync: 1 };
 function anything() {
     var a = arrayfromargs(arguments), name = messagename;
     if (P.hasOwnProperty(name)) {
@@ -440,4 +442,5 @@ function onclick(x, y, but, cmd, shift, capslock, option, ctrl) {
     if (inRect(x, y, renderRect())) { if (S.rendering !== 1) { S.err = ""; outlet(0, "render"); } return; }
     if (inRect(x, y, stopRect())) { if (S.rendering === 1) outlet(0, "stop"); return; }
     if (inRect(x, y, playRect())) { if (S.take > 0) outlet(0, S.playpos >= 0 ? "stoptake" : "play"); return; }
+    if (inRect(x, y, syncRect())) { outlet(0, "p", "takesync", P.takesync > 0.5 ? 0 : 1); return; }
 }

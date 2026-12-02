@@ -12,6 +12,7 @@
 //      early <bars>                   the take starts this many bars before the clip (its first breath); 0: at its start
 //      take <path>                    (to speaker~) load it            error <text>
 //      ready                          (once, at start) the patch sends the lyrics again
+//      takeinfo <beats> <tempo>       (to speaker.live.js) where the take starts in the clip's beats, its tempo
 // Takes go to ~/Music/Speaker Takes/ (the user adds the folder to Live's browser and drags them onto an audio track).
 "use strict";
 const maxApi = require("max-api");
@@ -139,6 +140,10 @@ function startRender() {
                     early = Math.max(0, Math.round(-side.start / (4 * 60 / side.tempo)));
                 } catch (e) { }
                 maxApi.outlet("early", early);
+                try {                                            // where the take starts in the clip's beats, its tempo
+                    const side = JSON.parse(fs.readFileSync(m[1] + ".json", "utf8"));
+                    maxApi.outlet("takeinfo", side.start * side.tempo / 60, side.tempo);
+                } catch (e) { }
                 maxApi.outlet("done", m[1], Number(m[2]), Number(m[3]));
                 maxApi.outlet("take", m[1]);
             } else if ((m = line.match(/^speaker: error (.*)$/))) maxApi.outlet("error", m[1]);

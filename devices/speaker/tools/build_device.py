@@ -113,15 +113,21 @@ lmetro_on = msg("1", (600, 160, 30, 22))
 lmetro = obj("metro 1000", (600, 190, 70, 22), ins=2, outs=1, outtypes=["bang"])
 lcount = msg("count", (600, 220, 50, 22))
 wire(tinit, 0, lmetro_on, 0); wire(lmetro_on, 0, lmetro, 0); wire(lmetro, 0, lcount, 0); wire(lcount, 0, live, 0)
-lroute = obj("route notes", (600, 280, 90, 22), ins=2, outs=2)
+lroute = obj("route notes sync syncplay taketempo", (600, 280, 200, 22), ins=2, outs=5)
 wire(live, 0, lroute, 0)
+# synced playback: Live's beat ramp (sample-exact) into speaker~, and where it is (speaker.live.js, 25 a second)
+phasor = obj("plugphasor~", (40, 260, 80, 22), ins=1, outs=1, outtypes=["signal"])
+wire(phasor, 0, eng, 0)
+for i, nm in enumerate(("sync", "syncplay", "taketempo")):
+    pp = obj(f"prepend {nm}", (620 + i * 95, 340, 90, 22))
+    wire(lroute, 1 + i, pp, 0); wire(pp, 0, eng, 0)
 lnotes = obj("prepend notes", (600, 310, 90, 22))
 wire(lroute, 0, lnotes, 0)
 
 # Node: the lyrics' syllables and the render
 node = obj("node.script speaker.node.js @autostart 1 @watch 0", (800, 340, 260, 22), ins=1, outs=2)
 wire(lnotes, 0, node, 0)
-nroute = obj("route getnotes take ready", (800, 380, 170, 22), ins=2, outs=4)
+nroute = obj("route getnotes take ready takeinfo", (800, 380, 220, 22), ins=2, outs=5)
 wire(node, 0, nroute, 0)
 gmsg = msg("getnotes", (800, 410, 60, 22))
 wire(nroute, 0, gmsg, 0); wire(gmsg, 0, live, 0)
@@ -143,10 +149,11 @@ PARAMS = [
     ("vibrato", "Vibrato", "Vibrato", 0, 0.0, 50.0, 18.0, 1, 1.0, None),   # SPEAKER_VIB2_EXT: cents
     ("vowel", "Preview Vowel", "Vowel", 2, 0, 3, 0, 0, 1.0, ["Ah", "Eh", "Ee", "Oo"]),
     ("gain", "Preview Gain", "Gain", 0, -18.0, 18.0, 0.0, 4, 1.0, None),  # the preview's level (dB; not the take); 0 points up
+    ("takesync", "Take Sync", "Sync", 2, 0, 1, 0, 0, 1.0, ["Off", "On"]),   # the take plays in time with Live (2026-12-03)
 ]
 NAMES = [p[0] for p in PARAMS]
-BUTTONS = ["vowel"]   # hidden: the panel draws their buttons
-NO_PREVIEW = ["gain"]  # user: "the gain knob should not react to the preview, it should just control the level"
+BUTTONS = ["vowel", "takesync"]   # hidden: the panel draws their buttons
+NO_PREVIEW = ["gain", "takesync"]  # user: "the gain knob should not react to the preview, it should just control the level"
 TO_NODE = ["voice", "larynx", "breath", "folds", "tongue", "jaw", "vibrato"]
 
 INFO = ("Speaker sings: a physical model of a man's voice (lungs, vocal folds, throat, tongue, jaw and lips). Type the "
@@ -169,8 +176,10 @@ view = box("jsui", (40, 520, 300, 60), ins=1, outs=1, pres=(0, 0, DEVICE_W, DEV_
            parameter_enable=0, border=0, annotation=INFO, annotation_name="Speaker", background=1)
 wire(eng, 2, view, 0)
 for r in (lroute,):
-    wire(r, 1, view, 0)            # count / error from speaker.live.js
-wire(nroute, 3, view, 0)           # syl unknown progress done early error from speaker.node.js
+    wire(r, 4, view, 0)            # count / error from speaker.live.js
+wire(nroute, 4, view, 0)           # syl unknown progress done early error from speaker.node.js
+tinfo = obj("prepend takeinfo", (1040, 410, 100, 22))
+wire(nroute, 3, tinfo, 0); wire(tinfo, 0, live, 0)
 
 vroute = obj("route p render stop play stoptake", (40, 600, 220, 22), ins=2, outs=6)
 wire(view, 0, vroute, 0)
@@ -235,6 +244,8 @@ for i, (name, longn, short, ptype, lo, hi, init, ustyle, expo, enum) in enumerat
     wire(pre, 0, view, 0)
     if name not in NO_PREVIEW:
         wire(d, 0, knob_msg, 0)      # turning it sings the preview for a moment
+    if name == "takesync":
+        wire(pre, 0, live, 0)          # speaker.live.js follows Live's playhead while it is on
     if name in TO_NODE:
         pn = obj(f"prepend set {name}", (px, py + 80, 90, 22))
         wire(d, 0, pn, 0); wire(pn, 0, node, 0)

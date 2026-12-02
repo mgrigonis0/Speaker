@@ -38,6 +38,10 @@ xattr -dr com.apple.quarantine ~/Documents/Max\ 8/Library/Speaker
   Each take is made exactly 1, 2, 4, 8 or 16 bars long at the clip's tempo, which is what Live expects of a short
   file, so Live plays it at the right speed. If a take ever plays too fast or too slow, switch **Warp** off on its
   clip: the take is already at your song's tempo.
+- **Sync:** switch it on, and the take in the device plays in time with Live whenever Live plays the take's clip:
+  from wherever the playhead is, so you hear it with your song without dragging it in. (Turn it off once the take
+  is on an audio track, or you hear it twice.) **Play** still plays the take alone, from its start, when Live is
+  stopped.
 - **Gain:** the preview's loudness (starts at 0 dB). It doesn't change the takes.
 - **Knobs:** Voice (deep to high), Larynx (how low it sits), Breath (soft to strong), Folds (pressed to breathy),
   Tongue (hard to soft; only heard in the render), Jaw (how far it opens), Vibrato (how deep).

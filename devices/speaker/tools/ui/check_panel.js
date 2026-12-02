@@ -107,7 +107,7 @@ expect(m.ctx.HEAD !== null && m.ctx.HEAD !== undefined, "reads head.json");
     const names = [...gen.matchAll(/^\s+\("(\w+)", "/gm)].map(x => x[1]);
     const more = ["mode", "take", "playpos", "error", "syl", "unknown", "progress", "done", "early", "count"];
     const clash = names.concat(more).filter(n => n !== "error" && typeof m.ctx[n] === "function");
-    expect(names.length === 9 && clash.length === 0, "no panel function is named like an incoming message (" + (clash.join(", ") || names.join(" ")) + ")");
+    expect(names.length === 10 && clash.length === 0, "no panel function is named like an incoming message (" + (clash.join(", ") || names.join(" ")) + ")");
 }
 
 const fresh = paintOps(m);
@@ -182,6 +182,10 @@ expect(m.sent.join() === "stoptake" && has(paintOps(m), "Stop"), "while playing:
 msg(m, "error", "not", "in", "the", "dictionary:", "zzyzx");
 const err = paintOps(m);
 save("panel_error.json", err);
+m.sent.length = 0; r = m.ctx.syncRect(); m.ctx.onclick(r[0] + 5, r[1] + 5, 1, 0, 0, 0, 0, 0);
+expect(m.sent.join() === "p takesync 1", "Sync off: a click turns it on (" + m.sent.join() + ")");
+msg(m, "takesync", 1); m.sent.length = 0; m.ctx.onclick(r[0] + 5, r[1] + 5, 1, 0, 0, 0, 0, 0);
+expect(m.sent.join() === "p takesync 0" && has(paintOps(m), "Sync"), "Sync on: lit, a click turns it off");
 expect(has(err, "ERROR") && clean(err) && maxErrors.length === 0, "an error is shown in the panel (not only in the Max window)");
 msg(m, "unknown", "zzyzx");
 expect(has(paintOps(m), "not in the dictionary: zzyzx"), "unknown words are named under the lyrics");
