@@ -90,20 +90,40 @@ def _normal(q):
     return _norm((u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]))
 
 
-def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), panel=(31, 31, 32)):
-    """-> an SVG fragment: the organs fitted into a size x size box centred at (cx, cy) (device px)"""
+def _rot2(p, c, deg):
+    """rotate a 2-D point about c by deg (counter-clockwise)"""
+    a = math.radians(deg); x, y = p[0] - c[0], p[1] - c[1]
+    return (c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a))
+
+
+STATE0 = dict(larynx=0.0, jaw=0.0, tongue=0.0, breath=0.5, folds=0.0, voice=0.0)
+
+
+def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), panel=(31, 31, 32), state=None):
+    """-> an SVG fragment: the organs fitted into a size x size box centred at (cx, cy) (device px).
+    state (the knobs, display only): larynx cm (+ lower), jaw deg (+ open), tongue cm (+ back = hard), breath 0..1,
+    folds -1 (breathy, open) .. +1 (pressed), voice -1 (deep) .. +1 (high)."""
+    st = dict(STATE0); st.update(state or {})
     outer, inner, inc, lh = fr["outer"], fr["inner"], fr["incisor"], fr["lip_h"]
     bottom = -2.4
     D = 1.6                                            # slab half-depth, cm (a display choice, not anatomy)
+    TMJ = (2.6, 5.6)                                   # the jaw's hinge, in front of the ear (display)
+    jaw = st["jaw"]
+    ldrop = st["larynx"]
+    # voice: a deeper voice = a longer, larger throat: the larynx sits lower (display: 0.8 cm per unit)
+    ldrop += -0.8 * st["voice"]
     parts = []                                         # (polygon in 3D, colour, alpha)
-    head = []                                          # drawn first, faint: the head the organs sit in
+    head = []                                          # drawn first: the head the organs sit in
     # the head in profile, cm, in the model's frame (incisor ~ (8.5, 4.9), palate top ~7.5, larynx ~ -2.4): proportions
-    # from adult male head anthropometry, a display shape only (the model has no skin, skull or spine)
-    prof = [(4.4, -9.0), (4.9, -4.2), (5.7, -2.6), (5.6, -1.6), (6.4, -0.9), (8.4, -0.4), (9.9, 0.2), (10.4, 1.3),
-            (10.2, 2.3), (9.9, 2.7), (10.5, 3.5), (10.4, 4.3), (10.0, 4.7), (10.6, 5.2), (10.6, 6.2), (10.3, 6.8),
-            (11.2, 7.0), (12.3, 7.7), (12.2, 8.3), (11.2, 9.8), (10.4, 11.1), (10.9, 12.2), (10.8, 13.6), (10.4, 15.2),
-            (9.2, 17.1), (6.0, 19.0), (1.0, 19.7), (-4.0, 18.6), (-7.4, 15.6), (-8.6, 11.5), (-8.2, 7.6), (-6.4, 4.6),
-            (-5.2, 2.0), (-4.8, -9.0)]
+    # from adult male head anthropometry, a display shape only (the model has no skin, skull or spine). The neck runs
+    # straight on below the fade (it continues into a body: user 05:56).
+    prof = [(4.7, -12.5), (4.7, -9.0), (4.9, -4.2), (5.7, -2.6), (5.6, -1.6), (6.4, -0.9), (8.4, -0.4), (9.9, 0.2),
+            (10.4, 1.3), (10.2, 2.3), (9.9, 2.7), (10.5, 3.5), (10.4, 4.3), (10.0, 4.7), (10.6, 5.2), (10.6, 6.2),
+            (10.3, 6.8), (11.2, 7.0), (12.3, 7.7), (12.2, 8.3), (11.2, 9.8), (10.4, 11.1), (10.9, 12.2), (10.8, 13.6),
+            (10.4, 15.2), (9.2, 17.1), (6.0, 19.0), (1.0, 19.7), (-4.0, 18.6), (-7.4, 15.6), (-8.6, 11.5), (-8.2, 7.6),
+            (-6.4, 4.6), (-5.2, 2.0), (-5.0, -9.0), (-5.0, -12.5)]
+    # the chin and lower lip ride on the jaw: profile points below the mouth turn about the hinge
+    prof = [(_rot2(p, TMJ, -jaw) if (p[1] < 4.7 and p[0] > 5.5) else p) for p in prof]
     prof = _catmull(prof, 5, closed=True)
     q, cap = _slab(prof, -3.4, 0.0)
     head += [(qq, (78, 77, 82), 1.0) for qq in q] + [(cap, (46, 46, 49), 1.0)]
@@ -113,13 +133,23 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), pane
         vb = _catmull([(-3.0, yb + 0.1), (-1.5, yb + 0.15), (-1.35, yb + 0.8), (-1.5, yb + 1.45), (-3.0, yb + 1.5), (-3.15, yb + 0.8)], 3, closed=True)
         q, cap = _slab(vb, -1.2, 0.0)
         parts += [(qq, (88, 87, 92), 1.0) for qq in q] + [(cap, (92, 91, 96), 1.0)]
-    # the lower incisor
+    # the jaw bone (mandible): the chin at the front, the body under the tongue's floor, back to its angle; it turns
+    # about the hinge with the jaw knob and carries the lower teeth, the lower lip, the tongue's floor
+    mand = [(9.7, 0.5), (10.0, 1.6), (9.6, 2.9), (9.0, 3.3), (8.7, 2.2), (7.0, 1.1), (4.6, 1.2), (3.3, 1.9), (2.9, 3.2),
+            (2.3, 3.0), (2.4, 0.9), (3.4, -0.1), (6.4, -0.3), (8.8, -0.2)]
+    mand = [(x, y - 1.1) if x < 8.6 else (x, y - 0.5 * max(0.0, 2.2 - y) / 2.2) for x, y in mand]   # under the tongue's floor
+    mand = [_rot2(p, TMJ, -jaw) for p in mand]
+    q, cap = _slab(_catmull(mand, 3, closed=True), -1.3, -0.2)
+    parts += [(qq, (138, 137, 142), 1.0) for qq in q] + [(cap, (150, 149, 153), 1.0)]
     ly = inc[1] - 0.35 - lh
     lt = [(inc[0] - 0.35, ly), (inc[0] - 0.05, ly), (inc[0] + 0.05, ly - 0.85), (inc[0] - 0.3, ly - 0.85)]
+    lt = [_rot2(p, TMJ, -jaw) for p in lt]
     q, cap = _slab(lt, -D * 0.7, 0.0)
     parts += [(qq, (235, 234, 236), 1.0) for qq in q] + [(cap, (235, 234, 236), 1.0)]
-    # the head behind the airway: the palate / back wall as a thin shell 0.5 cm thick above / behind the outer wall
+    # the palate / back wall as a thin shell 0.5 cm thick above / behind the outer wall; its lowest part (below the
+    # epiglottis) follows the larynx
     shell = _smooth([tuple(p) for p in outer], 4)
+    shell = [(x, y - ldrop * max(0.0, min(1.0, (1.0 - y) / 3.0))) for x, y in shell]
     off = []
     for i, (x, y) in enumerate(shell):                 # offset outward (up / back) by 0.5 cm along the local normal
         a = shell[max(0, i - 1)]; b = shell[min(len(shell) - 1, i + 1)]
@@ -128,36 +158,57 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), pane
     wall = shell + off[::-1]
     q, cap = _slab(wall, -D, 0.0)
     parts += [(qq, grey, 1.0) for qq in q] + [(cap, grey, 1.0)]
-    # the tongue and the floor of the mouth, down to the larynx: the organ that moves (accent)
+    # the tongue and the floor of the mouth (accent): shifted back by the tongue knob, carried half-way by the jaw
     tip = inner[0]
     con = [tuple(p) for p in inner if p[1] > bottom + 0.6]          # the contour, tip -> root, above the larynx
+    con = [(x - st["tongue"] * max(0.0, min(1.0, (y - 1.0) / 3.0)), y) for x, y in con]
     root = con[-1]
     under = (tip[0] - 0.3, tip[1] - 1.2)                              # under the tip: the floor of the mouth
     body = con + _curve(root, (root[0] + 0.3, -0.6), (root[0] + 2.2, 0.4)) + [(root[0] + 2.2, 0.4)] \
         + _curve((root[0] + 2.2, 0.4), (under[0] - 1.0, 0.4), under) + [under]
+    body = [_rot2(p, TMJ, -jaw * 0.6) for p in body]
     q, cap = _slab(_catmull(body[::2], 3, closed=True), -D, 0.0)
     parts += [(qq, acc, 1.0) for qq in q] + [(cap, acc, 1.0)]
-    # the larynx: a short ring at the bottom of the airway (grey), its folds an accent line
-    gx = (outer[-1][0] + inner[-1][0]) / 2
-    ring = [(gx + 0.75 * math.cos(a), bottom + 0.35 + 0.35 * math.sin(a)) for a in [k * math.pi / 8 for k in range(16)]]
-    q, cap = _slab(ring, -D * 0.8, 0.0)
-    parts += [(qq, grey, 1.0) for qq in q] + [(cap, dark, 1.0)]
-    # the lips and the upper incisor
+    # the larynx: the thyroid cartilage in front of the airway's bottom, the folds across it (accent); it rides on the
+    # larynx knob
+    gx = (shell[-1][0] + inner[-1][0]) / 2
+    gy = bottom + 0.4 - ldrop
+    thy = [(gx + 0.6, gy + 1.0), (gx + 1.8, gy + 0.8), (gx + 2.0, gy - 0.2), (gx + 1.6, gy - 1.2), (gx + 0.7, gy - 1.3),
+           (gx + 0.45, gy - 0.2)]
+    q, cap = _slab(_catmull(thy, 3, closed=True), -D * 0.9, -0.1)
+    parts += [(qq, (150, 149, 153), 1.0) for qq in q] + [(cap, (168, 167, 171), 1.0)]
+    ring = [(gx + 0.55 * math.cos(a), gy - 1.1 + 0.3 * math.sin(a)) for a in [k * math.pi / 8 for k in range(16)]]
+    q, cap = _slab(ring, -D * 0.8, 0.0)                                # the cricoid ring below
+    parts += [(qq, (120, 119, 123), 1.0) for qq in q] + [(cap, (135, 134, 138), 1.0)]
+    # the lips (the lower one rides on the jaw) and the upper incisor
     for sgn in (1, -1):
         yc = inc[1] - 0.2 + sgn * (lh / 2 + 0.3)
         lip = [(inc[0] + 0.35 + 0.65 * math.cos(a) + 0.65, yc + 0.34 * math.sin(a)) for a in [k * math.pi / 8 for k in range(16)]]
+        if sgn < 0:
+            lip = [_rot2(p, TMJ, -jaw) for p in lip]
         q, cap = _slab(lip, -D * 0.8, 0.0)
         parts += [(qq, grey, 1.0) for qq in q] + [(cap, grey, 1.0)]
     tooth = [(inc[0] - 0.18, inc[1] + 0.9), (inc[0] + 0.18, inc[1] + 0.9), (inc[0] + 0.12, inc[1]), (inc[0] - 0.12, inc[1])]
     q, cap = _slab(tooth, -D * 0.7, 0.0)
     parts += [(qq, (235, 234, 236), 1.0) for qq in q] + [(cap, (235, 234, 236), 1.0)]
 
-    # project: fit the rotated cloud into the box
-    pts = [_rot(p) for poly, _, _ in head + parts for p in poly]
+    # project: fit the rotated head into the box (the neck below the fade is not counted)
+    pts = [_rot(p) for poly, _, _ in head + parts for p in poly if p[1] > -9.3]
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
     sc = size / max(max(xs) - min(xs), max(ys) - min(ys))
     mx, my = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
     proj = lambda p: (cx + (p[0] - mx) * sc, cy - (p[1] - my) * sc)
+    # the airway's centre line (for the breath): midway between the wall and the tongue, larynx -> lips
+    tng = [_rot2(p, TMJ, -jaw * 0.6) for p in con]
+    cl = []
+    for x, y in shell[::-1]:
+        if y < gy + 0.3:
+            continue
+        j = min(tng, key=lambda t: (t[0] - x) ** 2 + (t[1] - y) ** 2)
+        cl.append(((x + j[0]) / 2, (y + j[1]) / 2))
+    cl = [(gx, gy + 0.2)] + _smooth(cl, 3) + [(inc[0] + 1.6, inc[1] - 0.2)]
+    glow = dict(line=[proj(_rot((x, y, -0.4))) for x, y in cl], breath=st["breath"], folds=st["folds"],
+                larynx=proj(_rot((gx, gy, -0.4))))
 
     faces = []
     for layer, group in ((0, head), (1, parts)):
@@ -191,16 +242,38 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), pane
         if layer == 0 and is_cap:
             out.append('<path d="%s" fill="none" stroke="url(#%s_rim)" stroke-width="%.2f" stroke-linejoin="round"/>'
                        % (d, gid, 0.7 * S))                                # the rim light on the head's cut edge
+    # the breath: air rising through the airway, a soft glow (stacked strokes, no blur); brighter with more breath
+    br = max(0.0, min(1.0, glow["breath"]))
+    dl = "M" + " L".join("%.2f %.2f" % (x * S, y * S) for x, y in glow["line"])
+    core = tuple(min(255, int(c * 0.35 + 255 * 0.65)) for c in acc)   # the glow's core: the accent lifted toward white
+    for w, a, c in ((6.0, 0.07, acc), (3.6, 0.13, acc), (2.0, 0.26, core), (0.9, 0.8, core)):
+        out.append('<path d="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linecap="round" stroke-linejoin="round"/>'
+                   % (dl, _hx(c, a * (0.2 + 0.8 * br)), w * S * (0.6 + 0.6 * br)))
+    # the folds, seen from above in a small circle next to the neck, joined to the larynx by a thin line:
+    # open (breathy) <-> closed (pressed)
+    lx, ly_ = glow["larynx"]
+    ox, oy, R = cx - size * 0.37, cy + size * 0.30, size * 0.085
+    out.append('<path d="M%.2f %.2f L%.2f %.2f" stroke="%s" stroke-width="%.2f"/>'
+               % (lx * S, ly_ * S, (ox + R * 0.9) * S, (oy - R * 0.4) * S, _hx((150, 150, 155), 0.5), 0.5 * S))
+    out.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="#100f11" stroke="%s" stroke-width="%.2f"/>'
+               % (ox * S, oy * S, R * S, _hx((75, 76, 78)), 0.8 * S))
+    gap = R * (0.30 - 0.26 * (glow["folds"] + 1) / 2)                 # half-width of the glottis at the back
+    for sgn in (-1, 1):
+        # one fold: from the front (top of the circle) to the back, a soft lens; the gap opens toward the back
+        f = [(ox + sgn * 0.02 * R, oy - 0.72 * R), (ox + sgn * (gap + 0.42 * R), oy + 0.05 * R),
+             (ox + sgn * (gap + 0.30 * R), oy + 0.62 * R), (ox + sgn * gap, oy + 0.62 * R), (ox + sgn * 0.02 * R, oy - 0.6 * R)]
+        out.append('<path d="M%s Z" fill="%s"/>' % (" L".join("%.2f %.2f" % (x * S, y * S) for x, y in _catmull(f, 4, closed=True)), _hx(acc, 0.85)))
     # the neck fades into the panel (it continues into a body, it is not cut off): a vertical gradient in the panel's
     # colour drawn over the lower neck, from clear where the neck meets the jaw to solid below its last point
     # (an overlay, not a mask: the device's painter has gradients but no masks)
     ys = [proj(p)[1] for _, _, _, r, _, _, _ in faces for p in r]
     y_top = proj(_rot((2.0, -3.6, -1.7)))[1]
     y_end = max(ys) + 1.0
+    y_solid = proj(_rot((0.0, -8.8, -1.7)))[1]
     out.append('<defs><linearGradient id="%s_fade" x1="0" y1="%.1f" x2="0" y2="%.1f" gradientUnits="userSpaceOnUse">'
-               '<stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset="0.75" stop-color="%s" stop-opacity="1"/>'
+               '<stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset="0.85" stop-color="%s" stop-opacity="1"/>'
                '<stop offset="1" stop-color="%s" stop-opacity="1"/></linearGradient></defs>'
-               % (gid, y_top * S, y_end * S, _hx(panel), _hx(panel), _hx(panel)))
+               % (gid, y_top * S, y_solid * S, _hx(panel), _hx(panel), _hx(panel)))
     out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="url(#%s_fade)"/>'
                % ((cx - size) * S, y_top * S, 2 * size * S, (y_end - y_top) * S, gid))
     return "\n".join(out)
