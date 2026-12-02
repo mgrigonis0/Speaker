@@ -75,6 +75,30 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
     bottom = -2.4
     D = 1.6                                            # slab half-depth, cm (a display choice, not anatomy)
     parts = []                                         # (polygon in 3D, colour, alpha)
+    head = []                                          # drawn first, faint: the head the organs sit in
+    # the head in profile, cm, in the model's frame (incisor ~ (8.5, 4.9), palate top ~7.5, larynx ~ -2.4): proportions
+    # from adult male head anthropometry, a display shape only (the model has no skin, skull or spine)
+    prof = [(4.4, -9.0), (4.9, -4.2), (5.7, -2.6), (5.6, -1.6), (6.4, -0.9), (8.4, -0.4), (9.9, 0.2), (10.4, 1.3),
+            (10.2, 2.3), (9.9, 2.7), (10.5, 3.5), (10.4, 4.3), (10.0, 4.7), (10.6, 5.2), (10.6, 6.2), (10.3, 6.8),
+            (11.2, 7.0), (12.3, 7.7), (12.2, 8.3), (11.2, 9.8), (10.4, 11.1), (10.9, 12.2), (10.8, 13.6), (10.4, 15.2),
+            (9.2, 17.1), (6.0, 19.0), (1.0, 19.7), (-4.0, 18.6), (-7.4, 15.6), (-8.6, 11.5), (-8.2, 7.6), (-6.4, 4.6),
+            (-5.2, 2.0), (-4.8, -9.0)]
+    q, cap = _slab(prof, -2.2, 0.0)
+    head += [(qq, dark, 0.5) for qq in q] + [(cap, (52, 52, 55), 0.6)]
+    # the neck vertebrae behind the throat
+    for k in range(4):
+        yb = -7.4 + k * 2.2
+        vb = [(-3.0, yb), (-1.4, yb + 0.12), (-1.35, yb + 1.45), (-3.0, yb + 1.55)]
+        q, cap = _slab(vb, -1.2, 0.0)
+        parts += [(qq, (105, 104, 108), 1.0) for qq in q] + [(cap, (105, 104, 108), 1.0)]
+    # the chin's bone (the mandible's symphysis: the only part of the jaw on the midline cut) and the lower incisor
+    chin = [(8.7, -0.6), (9.6, -0.4), (9.9, 1.0), (9.6, 2.6), (9.0, 3.0), (8.5, 1.4)]
+    q, cap = _slab(_smooth(chin, 1), -1.2, 0.0)
+    parts += [(qq, (150, 149, 153), 1.0) for qq in q] + [(cap, (150, 149, 153), 1.0)]
+    ly = inc[1] - 0.35 - lh
+    lt = [(inc[0] - 0.35, ly), (inc[0] - 0.05, ly), (inc[0] + 0.05, ly - 0.85), (inc[0] - 0.3, ly - 0.85)]
+    q, cap = _slab(lt, -D * 0.7, 0.0)
+    parts += [(qq, (235, 234, 236), 1.0) for qq in q] + [(cap, (235, 234, 236), 1.0)]
     # the head behind the airway: the palate / back wall as a thin shell 0.5 cm thick above / behind the outer wall
     shell = _smooth([tuple(p) for p in outer], 4)
     off = []
@@ -102,7 +126,7 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
     # the lips and the upper incisor
     for sgn in (1, -1):
         yc = inc[1] - 0.2 + sgn * (lh / 2 + 0.3)
-        lip = [(inc[0] + 0.1 + 1.4 * math.cos(a) * 0.5 + 0.7, yc + 0.32 * math.sin(a)) for a in [k * math.pi / 8 for k in range(16)]]
+        lip = [(inc[0] + 0.35 + 0.65 * math.cos(a) + 0.65, yc + 0.34 * math.sin(a)) for a in [k * math.pi / 8 for k in range(16)]]
         q, cap = _slab(lip, -D * 0.8, 0.0)
         parts += [(qq, grey, 1.0) for qq in q] + [(cap, grey, 1.0)]
     tooth = [(inc[0] - 0.18, inc[1] + 0.9), (inc[0] + 0.18, inc[1] + 0.9), (inc[0] + 0.12, inc[1]), (inc[0] - 0.12, inc[1])]
@@ -110,14 +134,15 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
     parts += [(qq, (235, 234, 236), 1.0) for qq in q] + [(cap, (235, 234, 236), 1.0)]
 
     # project: fit the rotated cloud into the box
-    pts = [_rot(p) for poly, _, _ in parts for p in poly]
+    pts = [_rot(p) for poly, _, _ in head + parts for p in poly]
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
     sc = size / max(max(xs) - min(xs), max(ys) - min(ys))
     mx, my = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
     proj = lambda p: (cx + (p[0] - mx) * sc, cy - (p[1] - my) * sc)
 
     faces = []
-    for poly, col, al in parts:
+    for layer, group in ((0, head), (1, parts)):
+      for poly, col, al in group:
         r = [_rot(p) for p in poly]
         nrm = _normal(r) if len(r) >= 3 else (0, 0, 1)
         if nrm[2] < 0:
@@ -125,11 +150,12 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
         is_cap = len(poly) > 4
         depth = sum(p[2] for p in r) / len(r) + (0.05 if is_cap else 0.0)
         lit = 0.45 + 0.55 * max(0.0, sum(a * b for a, b in zip(nrm, L)))
-        faces.append((depth, is_cap, r, _shade(col, lit), al))
-    faces.sort(key=lambda f: f[0])                     # painter's order: far first (a cap just after its sides)
+        faces.append((layer, depth, is_cap, r, _shade(col, lit), al))
+    faces.sort(key=lambda f: (f[0], f[1]))             # the head first; then far first (a cap just after its sides)
     out = []
-    for depth, is_cap, r, col, al in faces:
+    for layer, depth, is_cap, r, col, al in faces:
         d = "M" + " L".join("%.2f %.2f" % (proj(p)[0] * S, proj(p)[1] * S) for p in r) + " Z"
+        edge = (_hx((150, 150, 155), 0.75), 0.55) if (layer == 0 and is_cap) else (_hx(col, al), 0.25)
         out.append('<path d="%s" fill="%s" stroke="%s" stroke-width="%.2f" stroke-linejoin="round"/>'
-                   % (d, _hx(col, al), _hx(col, al), 0.25 * S))
+                   % (d, _hx(col, al), edge[0], edge[1] * S))
     return "\n".join(out)
