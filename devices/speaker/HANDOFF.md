@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-11-19 10:15. **Start with `research/SESSION_2026-11-18_19.md`** (rules, how to run, the approved set I, the ear log, next steps). Older status below is history._
+_Last updated: 2026-12-02 04:40. **Start with `research/SESSION_2026-11-30_12-02.md`** (rules, defaults, switches, findings, open list, tools, ear log, next steps), then `CONVENTIONS.md`. `research/SESSION_2026-11-18_19.md` and the status below are history._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).

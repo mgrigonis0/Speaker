@@ -1,3 +1,9 @@
+# UPDATE 2026-12-02 ~04:40 (d56-d71, Opus 5.5) — read this first
+**Start with `research/SESSION_2026-11-30_12-02.md`** (rules incl. the new objective / tunnel-check / trace rules, every
+default change with the user's words, switches built but off, findings, open list, tools, ear log, next steps).
+Defaults now add: CLOSFRIC 1, V2_LATERAL 1, SPEAKER_ERFIT d66, SPEAKER_CBODY -1, V2_OPOLE 2, V2_LEAK 1. Gate passes.
+Next: the Max for Live prototype (ask: Mac / Windows, Python?) or the overnight consonant fit.
+
 # UPDATE 2026-11-28 ~15:00 (d51, Opus 5.5) — read this first
 State: branch stage-b, pushed. Defaults = d50's + SPEAKER_OWL 1, SPEAKER_VFHOLD 1, SPEAKER_XART 2 (XART2_K 0.35),
 V2_GPOLE3 3 (D51G: Whisper 0.600 -> 0.699). Gate passes. Note: research/runs/d51/note.md.
