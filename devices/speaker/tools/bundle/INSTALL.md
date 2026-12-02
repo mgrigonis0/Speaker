@@ -21,6 +21,10 @@ xattr -dr com.apple.quarantine ~/Documents/Max\ 8/Library/Speaker
 - **Hear the voice now:** turn any knob, or play a key on your MIDI keyboard. It holds the chosen vowel (Ah Eh Ee
   Oo) at once. The line under the vowels says "full body", or "light" if your computer needed the lighter version
   (a bit brighter).
+- **Hear the notes as you write them:** in the clip's note editor, switch on Live's **Preview** button (the
+  headphones). Every note you click or draw is then sung on the chosen vowel, at exactly its pitch, the way Live
+  plays any instrument. Playing the clip sings the whole tune on that vowel. The render sings the same pitches.
+  (The deepest Voice settings can't reach the top notes, from about A4 up.)
 - **Lyrics:** click the dark box and type. One sung line per line. Under the box you see how Speaker splits the words
   into syllables. Words with a `?` are not in its dictionary yet.
 - **Tune and rhythm:** in a MIDI clip on Speaker's track, write one note per syllable, in order. Line 1 of the lyrics

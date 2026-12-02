@@ -2,8 +2,10 @@
 // vowel for comparison with a Python render (tools/core/preview_check.py).
 //     g++ -std=c++17 -O3 -fno-math-errno -I ../../source/core -o preview_cli preview_cli.cpp
 //     ./preview_cli TABLES out.wav [script]      script: "steady" (3 s of each vowel at defaults) | "tour" (every knob)
+//                                                 | "notes VOICE VOWEL" (MIDI 33..72, 1.2 s on + 0.4 s off each)
 #include <chrono>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -34,6 +36,15 @@ int main(int argc, char** argv) {
     if (script == "steady0") {                                       // the same, vibrato off
         P.target.vibrato = 0.0; P.cur.vibrato = 0.0;
         for (int w = 0; w < 4; w++) { P.target.vowel = w; P.press(true); run(3.0); P.press(false); run(0.6); }
+    } else if (script == "notes") {                                  // pitch: every MIDI note 33..72, 1.2 s each (vibrato off)
+        P.target.voice = P.cur.voice = argc > 4 ? std::atof(argv[4]) : 0.0;
+        P.target.vowel = argc > 5 ? std::atoi(argv[5]) : 0;
+        P.target.vibrato = P.cur.vibrato = 0.0;
+        for (int w = 0; w < 4; w++) P.wv[w] = w == P.target.vowel ? 1.0 : 0.0;
+        for (int m = 33; m <= 72; m++) { P.target.note = m; P.press(true); run(1.2); P.press(false); run(0.4); }
+    } else if (script == "jumps") {                                  // octave jumps from silence: 40 <-> 64, 1 s each
+        P.target.vibrato = P.cur.vibrato = 0.0;
+        for (int k = 0; k < 6; k++) { P.target.note = k % 2 ? 64 : 40; P.press(true); run(1.0); P.press(false); run(0.6); }
     } else if (script == "steady") {
         for (int w = 0; w < 4; w++) { P.target.vowel = w; P.press(true); run(3.0); P.press(false); run(0.6); }
     } else {

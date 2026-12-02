@@ -22,6 +22,7 @@
 #include <map>
 #include <sstream>
 #include <string>
+#include <atomic>
 #include <vector>
 
 #include "v2core.h"
@@ -232,7 +233,7 @@ struct Preview {
         cur.voice += a * (target.voice - cur.voice); cur.larynx += a * (target.larynx - cur.larynx);
         cur.jaw += a * (target.jaw - cur.jaw); cur.breath += a * (target.breath - cur.breath);
         cur.folds += a * (target.folds - cur.folds); cur.vibrato += a * (target.vibrato - cur.vibrato);
-        cur.note += a * (target.note - cur.note);
+        cur.note += (1.0 - std::exp(-dt / 0.010)) * (target.note - cur.note);   // legato: 90 % in ~25 ms
         const double av = 1.0 - std::exp(-dt / 0.04);                // the vowel glide (~0.1 s to 90 %)
         for (int w = 0; w < 4; w++) wv[w] += av * ((w == target.vowel ? 1.0 : 0.0) - wv[w]);
         const double al = 1.0 - std::exp(-dt / (want ? 0.08 : 0.12));
@@ -244,6 +245,7 @@ struct Preview {
 
     // fill out[nOut] at the host rate
     void process(float* out, int nOut) {
+        if (snapNote.exchange(false)) cur.note = target.note;
         if (!want && lungs == 0.0 && !running) { for (int i = 0; i < nOut; i++) out[i] = 0.0f; return; }
         running = true;
         for (int i = 0; i < nOut; i++) {
@@ -308,7 +310,10 @@ struct Preview {
     static constexpr double LIGHT_ABOVE = 0.75;   // hand-picked: a quarter of one core left for Live and the rest
 
     // the knobs: from the device (any thread; read once per block)
-    void press(bool on) { want = on; }
+    // a new press starts on its note (no slide from the last one: auditioning notes); held, notes glide in ~30 ms
+    // (called from Max's main thread: the audio thread takes the note at its next block)
+    std::atomic<bool> snapNote{false};
+    void press(bool on) { if (on && !want) snapNote.store(true); want = on; }
 };
 
 }  // namespace spk
