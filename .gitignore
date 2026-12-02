@@ -23,3 +23,5 @@ devices/speaker/research/runs/d48/m*_*.npz
 devices/speaker/research/runs/d48/n*_*.npz
 devices/speaker/research/runs/d57/gbrain_try_*.json
 devices/speaker/renders/lines/
+# the C++ physics library, built (tools/core/cpp_check.py; the CI builds the device's)
+devices/speaker/prototype/libspkcore.*

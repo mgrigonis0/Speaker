@@ -72,6 +72,12 @@ jobs:
         env:
           RUTHVEN_DIR: /tmp/ruthven/data
         run: python3 render_job.py --selftest /tmp/reference.wav
+      - name: The render's physics in C++ (libspkcore) against numba, call by call and take by take
+        env:
+          RUTHVEN_DIR: /tmp/ruthven/data
+        run: |
+          g++ -std=c++17 -O3 -fno-math-errno -shared -fPIC -o /tmp/libspkcore.so devices/speaker/source/projects/spkcore/spkcore.cpp
+          python3 devices/speaker/tools/core/cpp_check.py --quick --lib /tmp/libspkcore.so
       - name: The live-preview core (C++) against the Python on a held vowel
         env:
           RUTHVEN_DIR: /tmp/ruthven/data
@@ -118,13 +124,20 @@ jobs:
         run: |
           mkdir -p /tmp/ruthven && cd /tmp/ruthven
           curl -sSL --retry 3 -o data.zip "$RUTHVEN_URL" && unzip -oq data.zip && rm -rf data.zip __MACOSX
+      - name: The render's physics in C++ for the Intel Mac (libspkcore.dylib, macOS 10.13+)
+        run: |
+          clang++ -std=c++17 -O3 -fno-math-errno -shared -fPIC -arch x86_64 -mmacosx-version-min=10.13 \
+            -o /tmp/libspkcore.dylib devices/speaker/source/projects/spkcore/spkcore.cpp
+          file /tmp/libspkcore.dylib
       - name: Build the bundle
-        run: python3 devices/speaker/tools/bundle/build_bundle.py --python "$PBS_TAR" --ruthven /tmp/ruthven/data --out /tmp/out
+        run: python3 devices/speaker/tools/bundle/build_bundle.py --python "$PBS_TAR" --ruthven /tmp/ruthven/data --out /tmp/out --core /tmp/libspkcore.dylib
       - uses: actions/download-artifact@v4
         with:
           name: reference
           path: /tmp/ref
-      - name: Check it (renders from a copy away from the repository, compares with Linux)
+      - name: Check it (renders from a copy away from the repository, with the C++ physics, compares with Linux)
+        env:
+          SPEAKER_CORE: cpp
         run: |
           /tmp/out/Speaker/python/bin/python3 -s devices/speaker/tools/bundle/check_bundle.py /tmp/out/Speaker /tmp/ref/reference.wav
           file /tmp/out/Speaker/python/bin/python3

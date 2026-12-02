@@ -34,7 +34,8 @@ def main():
         out = os.path.join(work, "self%d.wav" % i)
         t = time.time()
         r = subprocess.run([os.path.join(dst, "speaker-render"), "--selftest", out], cwd=work,
-                           capture_output=True, text=True, env={"PATH": "/usr/bin:/bin", "HOME": work, "TMPDIR": work})
+                           capture_output=True, text=True, env=dict({"PATH": "/usr/bin:/bin", "HOME": work, "TMPDIR": work},
+                                    **({"SPEAKER_CORE": os.environ["SPEAKER_CORE"]} if os.environ.get("SPEAKER_CORE") else {})))
         times.append(time.time() - t)
         print(r.stdout.strip(), flush=True)
         if r.returncode != 0 or not os.path.exists(out):

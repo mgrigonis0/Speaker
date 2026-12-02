@@ -75,6 +75,7 @@ def main():
     ap.add_argument("--ruthven", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--platform", default="macos-x86_64", choices=["macos-x86_64", "host"])
+    ap.add_argument("--core", help="libspkcore (.dylib / .so): the physics in C++, next to v2.py (without it: numba)")
     a = ap.parse_args()
     out = Path(a.out).resolve() / "Speaker"
     ruth = Path(a.ruthven).resolve()
@@ -107,6 +108,8 @@ def main():
             shutil.copy2(f, mp / f.name)
     for f in sorted((PROTO / "out").glob("*.npy")):
         shutil.copy2(f, mp / "out" / f.name)
+    if a.core:      # the render's physics in C++ (source/core/v2run.h through source/projects/spkcore)
+        shutil.copy2(a.core, mp / os.path.basename(a.core))
     # the CMU Pronouncing Dictionary (BSD-2) with its licence, read by lyrics.py
     shutil.copytree(PROTO / "data" / "cmudict", mp / "data" / "cmudict")
     # every fitted table at the top of renders/ (~9 MB): settings the trace does not use open others (V2_VOICE reads

@@ -83,6 +83,10 @@ struct Net {
     int kin = 1, slit = 1, wrad = 1, asplp = 1, branch = 1, gate = 1, src = 1, glim = 1, radkin = 0, labfc = 0, jfrom = 4;
     double gfall = 0;
     int disp = 0;
+    // a sung line's extras (2026-12-02, the render): cells after the tract whose areas the plan moves (the lateral's
+    // pocket, the s / z leak: V2_LATERAL / V2_LEAK), the leak's radiation edge, the pharynx's active expansion (R39)
+    int npk = 0, kleak = -1;
+    std::vector<double> cexp;        // per tract cell: its share of the expansion volume (empty: none)
 
     void check() const {
         auto need = [](bool ok, const char* what) { if (!ok) throw std::runtime_error(std::string("v2core: unsupported: ") + what); };
@@ -121,6 +125,8 @@ struct Ctl {
     double anoise = 0.0;         // the LeTalker aspiration noise (anoise[n]; multiplied by 0 with GJET on, kept for the limiter)
     double tth = 1.9;            // the incisors' distance behind the lip opening (cm)
     double pgs = 0.0;            // the posterior gap (0: off)
+    double vexp = 0.0, dvexp = 0.0;   // R39: the expansion volume now, and its change since the last sample
+    double jl = -1.0;            // the lip-edge jet's gain now (V2_LABDENT's jlabs; < 0: the net's jlab)
 };
 
 struct Core {
@@ -146,7 +152,8 @@ struct Core {
     void setNet(const Net& n) {
         net = n;
         if ((int)net.pcx.size() != net.ne) net.pcx.assign(net.ne, 0.0);
-        for (int c = net.ncell; c < net.nc; c++) { A[c] = net.cA[c]; l[c] = net.cl[c]; V[c] = A[c] * l[c]; }
+        for (int c = net.ncell + net.npk; c < net.nc; c++) { A[c] = net.cA[c]; l[c] = net.cl[c]; V[c] = A[c] * l[c]; cellTerms(c); }
+        if ((int)net.cexp.size() != net.ncell) net.cexp.assign(net.ncell, 0.0);
         for (int c : wallc) { wDM[c] = DT / net.Mw[c]; wDBM[c] = 1 + DT * net.Bw[c] / net.Mw[c]; }
     }
 
@@ -173,6 +180,8 @@ struct Core {
         spm = std::sqrt(kPi * RHO * MU);
         for (int iy = 0; iy < 16; iy++) { yy16[iy] = (iy + 0.5) / 16.0; sy[iy] = std::sin(kPi * yy16[iy]); }
         cR.assign(nc, 0.0); cS.assign(nc, 0.0);
+        for (int c = 0; c < nc; c++) cellTerms(c);
+        if ((int)net.cexp.size() != net.ncell) net.cexp.assign(net.ncell, 0.0);
         pk0.assign(ne, 0); pfr.assign(ne, 0.0);
         if ((int)net.pcx.size() != ne) net.pcx.assign(ne, 0.0);
         wDM.assign(nc, 0.0); wDBM.assign(nc, 0.0); wallc.clear(); radc.clear();
@@ -183,6 +192,16 @@ struct Core {
             }
         }
         if (net.fp[28] > 0.0) rng.seed(7);
+    }
+
+    // a cell's own terms of its edges, from its area and length now
+    inline void cellTerms(int c) {
+        hA[c] = l[c] / (2 * A[c]); inv2[c] = 1 / (A[c] * A[c]); per[c] = 2 * std::sqrt(kPi * A[c]);
+        double aa = std::sqrt(A[c] / kPi), bb = aa;
+        if (aa < 0.6) { aa = 0.6; bb = A[c] / (kPi * aa); }
+        cR[c] = 0.5 * 2.0 * MU * l[c] * (aa * aa + bb * bb) / (kPi * (aa * aa * aa) * (bb * bb * bb));
+        double pe = kPi * (3 * (aa + bb) - std::sqrt((3 * aa + bb) * (aa + 3 * bb)));
+        cS[c] = 0.5 * pe * l[c] / (A[c] * A[c]);
     }
 
     static double visc(double Aa, double ll) {   // visc_nb with slit
@@ -211,12 +230,14 @@ struct Core {
         const int ncell = N.ncell, nc = N.nc, ne = N.ne;
         const double flo = N.floor_;
         // ---- controls: the tract cells take the plan's areas and lengths (extra cells keep theirs) ----
-        for (int c = 0; c < ncell; c++) {
+        const int ndyn = ncell + N.npk;
+        for (int c = 0; c < ndyn; c++) {
             double a = k.A[c];
             if (a < flo) a = flo;
-            A[c] = a; l[c] = k.Ltot / ncell;
-            double Vn = a * l[c];
-            V[c] = Vn;   // disp 0, no expansion: mu unchanged
+            A[c] = a; l[c] = c < ncell ? k.Ltot / ncell : N.cl[c];   // d71: extra cells keep their built length
+            const double ce_ = c < ncell ? N.cexp[c] : 0.0;
+            V[c] = a * l[c] + ce_ * k.vexp;           // R39: the expansion adds volume to the pharynx cells
+            if (ce_ != 0.0) mu[c] -= RHO * ce_ * k.dvexp;   // its own displacement (disp 0)
         }
         const double tth = k.tth;
         const double ef_ = ncell - 1 - tth / (k.Ltot / ncell);
@@ -337,7 +358,7 @@ struct Core {
                 ew = kmin + 1 + (int)(N.walld / l[0]);
                 if (ew > ncell - 2) { ew = -1; sw = 0.0; }
             }
-            const double jl_ = N.jlab;
+            const double jl_ = k.jl >= 0.0 ? k.jl : N.jlab;
             if (jl_ != 1.0) {
                 double rl = (1.5 * amin - A[ncell - 1]) / (0.45 * amin);
                 rl = rl < 0.0 ? 0.0 : (rl > 1.0 ? 1.0 : rl);
@@ -348,14 +369,7 @@ struct Core {
         nl4 = al2 * nl4 + (1.0 - al2) * k.noise;   // V2_JET2's state (off: kept in step with the Python)
         double uasp = 0.0;
         // the tract cells' own terms of their edges (each was computed once per neighbouring edge in the Python)
-        for (int c = 0; c < ncell; c++) {
-            hA[c] = l[c] / (2 * A[c]); inv2[c] = 1 / (A[c] * A[c]); per[c] = 2 * std::sqrt(kPi * A[c]);
-            double aa = std::sqrt(A[c] / kPi), bb = aa;
-            if (aa < 0.6) { aa = 0.6; bb = A[c] / (kPi * aa); }
-            cR[c] = 0.5 * 2.0 * MU * l[c] * (aa * aa + bb * bb) / (kPi * (aa * aa * aa) * (bb * bb * bb));
-            double pe = kPi * (3 * (aa + bb) - std::sqrt((3 * aa + bb) * (aa + 3 * bb)));
-            cS[c] = 0.5 * pe * l[c] / (A[c] * A[c]);
-        }
+        for (int c = 0; c < ndyn; c++) cellTerms(c);
         // ---- edges, kind by kind (each reads only the old pressures and its own old flow) ----
         for (int kk : {1, 0, 2, 3, 4, 5})
         for (int j : ek[kk]) {
@@ -515,6 +529,7 @@ struct Core {
         // ---- folds: with the geometric folds (fp[28]) the two-mass state feeds nothing back (A1 / A2 come from the
         //      prescribed motion above), so it is not integrated here ----
         double o_ = u[N.klip] + u[N.knos];
+        if (N.kleak >= 0) o_ += u[N.kleak];          // d71: the leak's own radiation
         for (int c : radc) o_ += uw[c];
         if (ug_out) *ug_out = u[N.kglot];
         if (amin_out) *amin_out = Amin;

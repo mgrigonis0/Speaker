@@ -1360,6 +1360,111 @@ def raddir(y, alip):
     return _raddir_run(np.ascontiguousarray(y, float), np.ascontiguousarray(alip, float), RADDIR, float(FS))
 
 
+# 2026-12-02 (the render's speed; user: "go"): the physics of a line in C++ (source/core/v2core.h + v2run.h, built as
+# libspkcore next to this file): the same kernel, line for line, checked against run() sample by sample (tools/core/
+# cpp_check.py). run_any uses it when the library is there and takes the configuration; otherwise run() (numba).
+# SPEAKER_CORE=numba forces run(); SPEAKER_CORE=cpp makes a refusal an error (tests).
+import ctypes as _ct
+_CORE = [None, False]                  # the library, tried
+CORE_MODE = os.environ.get('SPEAKER_CORE', 'auto')
+CORE_LAST = ['']                      # which kernel ran the last line ('cpp' / 'numba: <why>')
+
+
+class _SpkNet(_ct.Structure):
+    _fields_ = [(n, _ct.c_int) for n in ('ncell', 'nc', 'ne', 'npk', 'kleak', 'kglot', 'klip', 'knos')] + \
+        [(n, _ct.c_void_p) for n in ('cA', 'cl', 'cper', 'Mw', 'Bw', 'Kw', 'eL', 'eR', 'kf', 'kb', 'kbl', 'eaux')] + \
+        [('eaux_cols', _ct.c_int)] + [(n, _ct.c_void_p) for n in ('cwall', 'wm', 'E', 'fp')] + [('nfp', _ct.c_int)] + \
+        [('pcx', _ct.c_void_p), ('pclo', _ct.c_double), ('pchi', _ct.c_double), ('cexp', _ct.c_void_p)] + \
+        [(n, _ct.c_double) for n in ('jad', 'jaq', 'jlab', 'floor_', 'bll', 'LG0', 'rrk', 'glo', 'wallg', 'walld', 'gjet', 'jtol', 'gfall')] + \
+        [(n, _ct.c_int) for n in ('kin', 'slit', 'wrad', 'asplp', 'branch', 'gate', 'src', 'glim', 'radkin', 'labfc', 'jfrom', 'disp')]
+
+
+class _LineIn(_ct.Structure):
+    _fields_ = [('N', _ct.c_int), ('spf', _ct.c_double), ('nf', _ct.c_int), ('ncol', _ct.c_int)] + \
+        [(n, _ct.c_void_p) for n in ('Af', 'Am', 'Lf', 'Lm', 'vpf', 'vpm')] + [('nteeth', _ct.c_int), ('teeth', _ct.c_void_p)] + \
+        [(n, _ct.c_void_p) for n in ('a0s', 'qs', 'pls', 'noise', 'anoise', 'pgs', 'vexp', 'jlabs', 'rel_idx')] + \
+        [('nrel', _ct.c_int), ('relcols', _ct.c_int)] + [(n, _ct.c_void_p) for n in ('rel_lo', 'rel_hi', 'rel_n0', 'rel_rate', 'rel_cap')]
+
+
+def _core_lib():
+    if not _CORE[1]:
+        _CORE[1] = True
+        here = os.path.dirname(os.path.abspath(__file__))
+        for nm in ([os.environ['SPEAKER_CORE_LIB']] if os.environ.get('SPEAKER_CORE_LIB') else []) + \
+                [os.path.join(here, 'libspkcore.dylib'), os.path.join(here, 'libspkcore.so')]:
+            if os.path.exists(nm):
+                try:
+                    lib = _ct.CDLL(nm)
+                    lib.spk_run_line.restype = _ct.c_int
+                    lib.spk_run_line.argtypes = [_ct.POINTER(_SpkNet), _ct.POINTER(_LineIn), _ct.c_void_p, _ct.c_void_p, _ct.c_void_p]
+                    lib.spk_error.restype = _ct.c_char_p
+                    _CORE[0] = lib
+                    break
+                except OSError:
+                    pass
+    return _CORE[0]
+
+
+_RUN_ARGS = None
+
+
+def run_any(*a):
+    """run(*a) (the same arguments), in C++ when it can: -> (out, ug, ag, trace)"""
+    global _RUN_ARGS
+    if _RUN_ARGS is None:
+        _RUN_ARGS = run.py_func.__code__.co_varnames[:run.py_func.__code__.co_argcount]
+    d = dict(zip(_RUN_ARGS, a))
+    why = None
+    lib = _core_lib() if CORE_MODE != 'numba' else None
+    if CORE_MODE == 'numba': why = 'SPEAKER_CORE=numba'
+    elif lib is None: why = 'no libspkcore'
+    elif d.get('trace'): why = 'trace'
+    elif d.get('tst') is not None: why = 'V2_FOLD=ts'
+    if why is None:
+        keep = []
+        def f64(x):
+            x = np.ascontiguousarray(np.asarray(x, np.float64)); keep.append(x); return x.ctypes.data
+        def i64(x):
+            x = np.ascontiguousarray(np.asarray(x, np.int64)); keep.append(x); return x.ctypes.data
+        nc = len(d['cA']); ne = len(d['E']); N = int(d['N'])
+        eaux = np.ascontiguousarray(np.asarray(d['eaux'], np.float64)); keep.append(eaux)
+        fp = np.ascontiguousarray(np.asarray(d['fp'], np.float64)); keep.append(fp)
+        net = _SpkNet(ncell=int(d['ncell']), nc=nc, ne=ne, npk=int(d.get('npk') or 0), kleak=int(d.get('kleak', -1)),
+                      kglot=int(d['kglot']), klip=int(d['klip']), knos=int(d['knos']),
+                      cA=f64(d['cA']), cl=f64(d['cl']), cper=f64(d['cper']), Mw=f64(d['Mw']), Bw=f64(d['Bw']), Kw=f64(d['Kw']),
+                      eL=f64(d['eL']), eR=f64(d['eR']), kf=f64(d['kf']), kb=f64(d['kb']), kbl=f64(d['kbl']),
+                      eaux=eaux.ctypes.data, eaux_cols=eaux.shape[1] if eaux.ndim == 2 else 1,
+                      cwall=i64(d['cwall']), wm=i64(d['wm']), E=i64(d['E']), fp=fp.ctypes.data, nfp=len(fp),
+                      pcx=f64(d['pcx']) if d.get('pcx') is not None else None, pclo=float(d.get('pclo') or 0.0),
+                      pchi=float(d.get('pchi') or 0.0), cexp=f64(d['cexp']),
+                      jad=float(d['jad']), jaq=float(d['jaq']), jlab=float(d['jlab']), floor_=float(d['floor']), bll=float(d['bll']),
+                      LG0=float(d['LG0']), rrk=float(d['rrk']), glo=float(d['glo']), wallg=float(d['wallg']), walld=float(d['walld']),
+                      gjet=float(d['gjet']), jtol=float(d['jtol']), gfall=float(d['gfall']),
+                      kin=int(d['kin']), slit=int(d['slit']), wrad=int(d['wrad']), asplp=int(d['asplp']), branch=int(d['branch']),
+                      gate=int(d['gate']), src=int(d['src']), glim=int(d['glim']), radkin=int(d['radkin']), labfc=int(d['labfc']),
+                      jfrom=int(d['jfrom']), disp=int(d['disp']))
+        Af = np.ascontiguousarray(d['Af'], np.float64); keep.append(Af)
+        rc = np.ascontiguousarray(np.atleast_2d(np.asarray(d['rel_cap'], np.float64))); keep.append(rc)
+        vexp = d['vexp']
+        li = _LineIn(N=N, spf=float(d['spf']), nf=Af.shape[0], ncol=Af.shape[1], Af=Af.ctypes.data, Am=f64(d['Am']),
+                     Lf=f64(d['Lf']), Lm=f64(d['Lm']), vpf=f64(d['vpf']), vpm=f64(d['vpm']), nteeth=len(d['teeth']),
+                     teeth=f64(d['teeth']), a0s=f64(d['a0s']), qs=f64(d['qs']), pls=f64(d['pls']), noise=f64(d['noise']),
+                     anoise=f64(d['anoise']), pgs=f64(d['pgs']) if d.get('pgs') is not None else None,
+                     vexp=f64(vexp) if (vexp is not None and np.any(vexp)) else None,
+                     jlabs=f64(d['jlabs']) if d.get('jlabs') is not None else None,
+                     rel_idx=i64(d['rel_idx']), nrel=rc.shape[0], relcols=rc.shape[1], rel_lo=i64(d['rel_lo']),
+                     rel_hi=i64(d['rel_hi']), rel_n0=i64(d['rel_n0']), rel_rate=f64(d['rel_rate']), rel_cap=rc.ctypes.data)
+        out = np.zeros(N); ug = np.zeros(N); ag = np.zeros(N)
+        if lib.spk_run_line(_ct.byref(net), _ct.byref(li), out.ctypes.data, ug.ctypes.data, ag.ctypes.data) == 0:
+            CORE_LAST[0] = 'cpp'
+            return out, ug, ag, np.zeros((1, 11))
+        why = lib.spk_error().decode()
+    if CORE_MODE == 'cpp':
+        raise RuntimeError('SPEAKER_CORE=cpp but the C++ core did not run: ' + why)
+    CORE_LAST[0] = 'numba: ' + why
+    return run(*a)
+
+
 def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None, holds=None, releases=None):
     """frames at cps (default CPS, the rate every plan is built at): areas (nf, ncell) glottis->lips, lens (nf), vp (nf),
     addu (nf), f0 target (nf, Hz), Pl per sample. -> (sound at 44.1 kHz, glottal flow at FS, min glottal area at FS)"""
@@ -1449,7 +1554,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
         x_ = (np.arange(ncell) + 0.5) * float(np.mean(lens)) / ncell
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af[:, :ncell], Am[:, :ncell], spf, N, ncell)
-    o, ug, ag, _tr = run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
+    o, ug, ag, _tr = run_any(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
                     key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N), npk + nlk, key['leak'], *pc_args(net, len(E)))
     global LAST_TRACE

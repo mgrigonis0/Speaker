@@ -26,7 +26,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "2026-12-02c"
+VERSION = "2026-12-02d"
 SELFTEST = {"text": "Give me the moon", "notes": [[50, 0.35], [50, 0.35], [50, 0.35], [50, 0.35]]}
 
 
