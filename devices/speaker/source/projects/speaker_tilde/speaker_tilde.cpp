@@ -7,7 +7,8 @@
 //   voice <-0.5..0.5>  larynx <cm 0..1.6>  jaw <cm 0..1>  breath <cmH2O 2..12>  folds <-1..1>  vibrato <cents 0..60>
 //   tongue <-1..1> (no effect on a held vowel: consonants only)  vowel <0 ah | 1 eh | 2 ee | 3 oo>  note <midi>
 //   press <0|1>   a knob held (the preview sings) / let go (it fades)
-//   gain <dB>     the preview's level (default -8 dB); the take is not affected
+//   gain <dB>     the preview's level (default 0 dB); the take is not affected
+//   status        send mode (and take) again
 //   take <path>   load a rendered take (16-bit PCM .wav)        play / stop   audition it
 // Outlets: 0 left, 1 right (signal), 2 info for the panel:
 //   mode full|light <x real time>   the load-time benchmark's choice (preview.h LIGHT_ABOVE)
@@ -52,7 +53,16 @@ struct t_speaker {
 };
 
 static t_class* s_class = nullptr;
-constexpr double PREVIEW_GAIN = 6.0e-7;   // hand-picked: the default ah at about -2 dBFS peak (preview_cli: peak 1.23e6)
+// the default ah peaks at about -18 dBFS: a strong breath on a high note is up to +20 dB louder (preview_cli loud),
+// and the soft limit below keeps even that, with Gain at +18 dB, from clipping (user, 2026-12-02: "it kept clipping")
+constexpr double PREVIEW_GAIN = 9.5e-8;
+static inline double softLimit(double y) {                // linear up to 0.7, then bends smoothly to 1.0 at most
+    const double a = std::fabs(y);
+    if (a <= 0.7) return y;
+    const double z = 0.7 + 0.3 * std::tanh((a - 0.7) / 0.3);
+    return y < 0 ? -z : z;
+}
+static bool s_mode_light = false; static double s_mode_x = -1.0;
 
 static void spk_info(t_speaker* x, const char* what, double v) {
     t_atom a; atom_setfloat(&a, v);
@@ -85,6 +95,7 @@ static void spk_load(t_speaker* x, t_symbol*, long, t_atom*) {
     x->ready = true;
     t_atom a[2]; atom_setsym(a, gensym(light ? "light" : "full")); atom_setfloat(a + 1, full_x);
     outlet_anything(x->infoOut, gensym("mode"), 2, a);
+    s_mode_light = light; s_mode_x = full_x;
     post("speaker~ %s: the live preview runs at %.2f x real time here: %s", VERSION, full_x, light ? "light (no boundary layer)" : "full body");
 }
 
@@ -136,6 +147,15 @@ static void spk_anything(t_speaker* x, t_symbol* s, long argc, t_atom* argv) {
         spk_info(x, "take", t->x.size() / t->sr);
         return;
     }
+    if (!std::strcmp(n, "status")) {                      // again for the panel (it may have loaded after speaker~)
+        if (s_mode_x >= 0) {
+            t_atom a[2]; atom_setsym(a, gensym(s_mode_light ? "light" : "full")); atom_setfloat(a + 1, s_mode_x);
+            outlet_anything(x->infoOut, gensym("mode"), 2, a);
+        }
+        Take* t = x->take.load();
+        if (t) spk_info(x, "take", t->x.size() / t->sr);
+        return;
+    }
     if (!std::strcmp(n, "play")) {
         if (!x->take.load()) { spk_info(x, "take", 0.0); return; }
         x->pos = 0.0; x->playing.store(true); clock_fdelay(x->posClock, 0.); return;
@@ -176,7 +196,7 @@ static void spk_perform64(t_speaker* x, t_object*, double**, long, double** outs
         const bool play = x->playing.load() && t;
         const double step = t ? t->sr / x->hostSR : 0.0;
         for (long i = 0; i < m; i++) {
-            double y = buf[i] * g;
+            double y = softLimit(buf[i] * g);
             if (play) {
                 const size_t k = (size_t)x->pos;
                 if (k + 1 < t->x.size()) {
@@ -215,7 +235,7 @@ static void* spk_new(t_symbol*, long argc, t_atom* argv) {
     x->tables = nullptr; x->pv = nullptr; x->old = nullptr;
     new (&x->take) std::atomic<Take*>(nullptr);
     new (&x->playing) std::atomic<bool>(false);
-    new (&x->pgain) std::atomic<double>(std::pow(10.0, -8.0 / 20.0));
+    new (&x->pgain) std::atomic<double>(1.0);
     x->pos = 0.0; x->hostSR = sys_getsr(); x->ready = false;
     x->prefix = gensym("spk");
     if (argc > 0 && atom_gettype(argv) == A_SYM) x->prefix = atom_getsym(argv);

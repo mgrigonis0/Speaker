@@ -77,8 +77,17 @@ maxApi.addHandler("set", (name, v) => { if (name in knobs && isFinite(v)) knobs[
 maxApi.addHandler("notes", (tempo, ...a) => {
     const list = [];
     for (let i = 0; i + 2 < a.length; i += 3) list.push([Number(a[i]), Number(a[i + 1]), Number(a[i + 2])]);
-    list.sort((x, y) => x[0] - y[0]);
-    notes = { tempo: Number(tempo), list };
+    // one voice sings one note at a time: notes starting together (a chord, a doubled note) -> the highest one
+    list.sort((x, y) => x[0] - y[0] || y[2] - x[2]);
+    const mono = [];
+    for (const n of list) {
+        if (mono.length && n[0] - mono[mono.length - 1][0] < 1e-4) continue;
+        if (n[1] > 1e-4) mono.push(n);
+    }
+    if (mono.length < list.length)
+        maxApi.post(`speaker: ${list.length - mono.length} note(s) start together with another one: the highest of each is sung`);
+    maxApi.post(`speaker: ${mono.length} notes at ${Number(tempo)} bpm`);
+    notes = { tempo: Number(tempo), list: mono };
     if (pending) { pending = false; startRender(); }
 });
 

@@ -32,6 +32,7 @@ const found = banned.filter(b => b[0].test(code)).map(b => b[1]);
 expect(found.length === 0, "ES5 only (no " + (found.join(", ") || "later syntax") + ")");
 expect(!/[^\x00-\x7f]/.test(src), "plain ASCII (non-ASCII text is written as \\u escapes)");
 
+const maxErrors = [];
 function makeMax(withHead) {
     const ops = [], sent = [];
     const mg = { size: [W, H], relative_coords: 0, autofill: 0, _font: 10 };
@@ -65,7 +66,9 @@ function makeMax(withHead) {
     Task.prototype.schedule = function () {};
     Task.prototype.cancel = function () {};
     const ctx = {
-        Task, File, mgraphics: mg, inlets: 1, outlets: 1, post: () => {}, messagename: "",
+        Task, File, mgraphics: mg, inlets: 1, outlets: 1, messagename: "",
+        post: () => {}, cpost: () => {}, messnamed: () => {}, include: () => {},
+        error: (...a) => { maxErrors.push(a.join(" ")); },     // Max's own: prints to the Max window
         outlet: (i, ...a) => sent.push(a.join(" ")),
         arrayfromargs: args => Array.prototype.slice.call(args),
         Math, String, Object, Array, JSON, Date,
@@ -74,7 +77,10 @@ function makeMax(withHead) {
     vm.runInContext(src, ctx, { filename: path.basename(file) });
     return { ctx, ops, sent };
 }
-function msg(m, name, ...args) { m.ctx.messagename = name; m.ctx.anything(...args); }
+function msg(m, name, ...args) {      // as Max does: a function named like the message, else anything()
+    m.ctx.messagename = name;
+    if (typeof m.ctx[name] === "function" && name !== "anything") m.ctx[name](...args); else m.ctx.anything(...args);
+}
 function paintOps(m) { m.ops.length = 0; m.ctx.paint(); return m.ops.slice(); }
 const txt = ops => {
     const out = []; let y = null, run = false;
@@ -100,7 +106,7 @@ expect(m.ctx.HEAD !== null && m.ctx.HEAD !== undefined, "reads head.json");
     const gen = fs.readFileSync(path.join(path.dirname(file), "..", "tools", "build_device.py"), "utf8");
     const names = [...gen.matchAll(/^\s+\("(\w+)", "/gm)].map(x => x[1]);
     const more = ["mode", "take", "playpos", "error", "syl", "unknown", "progress", "done", "early", "count"];
-    const clash = names.concat(more).filter(n => typeof m.ctx[n] === "function");
+    const clash = names.concat(more).filter(n => n !== "error" && typeof m.ctx[n] === "function");
     expect(names.length === 9 && clash.length === 0, "no panel function is named like an incoming message (" + (clash.join(", ") || names.join(" ")) + ")");
 }
 
@@ -109,7 +115,7 @@ save("panel_fresh.json", fresh);
 expect(["LYRICS", "VOICE", "BODY", "PREVIEW", "TAKE"].every(l => has(fresh, l)), "paints the three panels' titles (" + txt(fresh) + ")");
 expect(["LARYNX", "BREATH", "FOLDS", "TONGUE", "JAW", "VIBRATO"].every(l => has(fresh, l)), "labels the six body knobs");
 expect(["Ah", "Eh", "Ee", "Oo", "Render", "Stop", "Play"].every(l => has(fresh, l)), "draws the vowel, Render, Stop and Play buttons");
-expect(["baritone", "8 mm low", "medium", "neutral", "hard", "closed", "18 c", "\u22128.0 dB", "GAIN"].every(l => has(fresh, l)), "default values");
+expect(["baritone", "8 mm low", "medium", "neutral", "hard", "closed", "18 c", "0.0 dB", "GAIN"].every(l => has(fresh, l)), "default values");
 expect(clean(fresh) && inside(fresh), "nothing undefined or NaN, nothing beyond the box (564 x 169)");
 expect(fresh.filter(o => o[0] === "fill_preserve").length > 200, "draws the head (" + fresh.filter(o => o[0] === "fill_preserve").length + " faces)");
 
@@ -176,7 +182,7 @@ expect(m.sent.join() === "stoptake" && has(paintOps(m), "Stop"), "while playing:
 msg(m, "error", "not", "in", "the", "dictionary:", "zzyzx");
 const err = paintOps(m);
 save("panel_error.json", err);
-expect(has(err, "ERROR") && clean(err), "an error is shown");
+expect(has(err, "ERROR") && clean(err) && maxErrors.length === 0, "an error is shown in the panel (not only in the Max window)");
 msg(m, "unknown", "zzyzx");
 expect(has(paintOps(m), "not in the dictionary: zzyzx"), "unknown words are named under the lyrics");
 m.sent.length = 0; m.ctx.onclick(274, 60, 1, 0, 0, 0, 0, 0); m.ctx.onclick(452, 51, 1, 0, 0, 0, 0, 0); m.ctx.onclick(400, 133, 1, 0, 0, 0, 0, 0); m.ctx.onclick(100, 40, 1, 0, 0, 0, 0, 0);

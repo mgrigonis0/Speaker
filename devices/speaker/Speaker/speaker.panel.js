@@ -15,8 +15,9 @@
 //      "take <s>", "playpos <s>", "error <text>"; from speaker.node.js: "syl <n> <split>", "unknown <words>",
 //      "progress <k> <n>", "early <s>", "done <path> <s> <t>", "error <text>"; from speaker.live.js: "count <n>"
 // out: "p vowel <0..3>" (the hidden Live parameter), "render", "stop", "play", "stoptake"
-// Max calls a function named like an incoming message instead of anything(): no function here is named voice, gain,
-// larynx, jaw, breath, folds, vibrato, tongue, vowel, mode, take, playpos, error, syl, unknown, progress, done, early, count.
+// Max calls a function named like an incoming message instead of anything() (error() is Max's own: redefined
+// below for the error message); no other function here is named voice, gain,
+// larynx, jaw, breath, folds, vibrato, tongue, vowel, mode, take, playpos, error, syl, unknown, progress, done, early, count (nor post).
 
 inlets = 1;
 outlets = 1;
@@ -47,7 +48,7 @@ function stopRect() { return [68, TOP2 + 6, 52, 13]; }
 function playRect() { return [192, TOP2 + 38, 40, 13]; }
 function vowelRect(i) { return [BX + 10 + i * 30, TOP2 + 14, 26, 13]; }
 
-var P = { voice: 0, larynx: 0.8, jaw: 0, breath: 5.7, folds: 0, vibrato: 18, tongue: -1, vowel: 0, gain: -8 };
+var P = { voice: 0, larynx: 0.8, jaw: 0, breath: 5.7, folds: 0, vibrato: 18, tongue: -1, vowel: 0, gain: 0 };
 var S = { mode: "", modex: 0, take: 0, playpos: -1, syl: -1, split: "", unknown: "", notes: -1, prog: -1, progn: 0,
           rendering: 0, err: "", lastRender: 0, lastSecs: 0, early: 0 };
 var VOWELS = ["Ah", "Eh", "Ee", "Oo"], VKEY = ["ah", "eh", "ee", "oo"];
@@ -417,7 +418,6 @@ function anything() {
     if (name === "mode") { S.mode = String(a[0]); S.modex = a[1] || 0; }
     else if (name === "take") { S.take = a[0] || 0; S.err = ""; }
     else if (name === "playpos") { var was = S.playpos >= 0; S.playpos = a[0]; if ((S.playpos >= 0) === was) return; }
-    else if (name === "error") { S.err = a.join(" "); S.rendering = 0; }
     else if (name === "syl") { S.syl = a[0]; S.split = a.slice(1).join(" "); }
     else if (name === "unknown") { S.unknown = a.join(" "); }
     else if (name === "progress") { S.rendering = 1; S.prog = a[0]; S.progn = a[1]; S.err = ""; if (a[0] === 0) S.t0 = new Date().getTime(); }
@@ -427,6 +427,10 @@ function anything() {
     else return;
     mgraphics.redraw();
 }
+
+// "error" is a function of Max's own js (it prints to the Max window): Max calls it, not anything(), so it is
+// redefined here
+function error() { S.err = arrayfromargs(arguments).join(" "); S.rendering = 0; mgraphics.redraw(); }
 
 function inRect(x, y, r) { return x >= r[0] - 1.5 && x < r[0] + r[2] + 1.5 && y >= r[1] - 3 && y < r[1] + r[3] + 3; }
 

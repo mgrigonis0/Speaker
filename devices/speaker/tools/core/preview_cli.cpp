@@ -45,6 +45,18 @@ int main(int argc, char** argv) {
     } else if (script == "jumps") {                                  // octave jumps from silence: 40 <-> 64, 1 s each
         P.target.vibrato = P.cur.vibrato = 0.0;
         for (int k = 0; k < 6; k++) { P.target.note = k % 2 ? 64 : 40; P.press(true); run(1.0); P.press(false); run(0.6); }
+    } else if (script == "loud") {                                   // the peak at each corner of the knobs (level setting)
+        double ref = 0;
+        for (double v : {-0.5, 0.0, 0.5}) for (double b : {5.7, 12.0}) for (double fo : {-1.0, 0.0, 1.0}) for (int w = 0; w < 4; w++)
+        for (double nt : {40.0, 52.0, 64.0}) for (double j : {0.0, 1.0}) {
+            if (v == -0.5 && nt > 64) continue;
+            P.target.voice = v; P.target.breath = b; P.target.folds = fo; P.target.vowel = w; P.target.note = nt; P.target.jaw = j;
+            size_t a = out.size(); P.press(true); run(0.8); P.press(false); run(0.5);
+            double pk = 0; for (size_t i = a; i < out.size(); i++) pk = std::max(pk, (double)std::fabs(out[i]));
+            if (v == 0.0 && b == 5.7 && fo == 0.0 && w == 0 && nt == 52.0 && j == 0.0) ref = pk;
+            std::printf("loud voice %+.1f breath %4.1f folds %+.0f vowel %d note %.0f jaw %.0f peak %.4g\n", v, b, fo, w, nt, j, pk);
+        }
+        std::printf("loud ref (defaults, ah, 52) %.4g\n", ref);
     } else if (script == "steady") {
         for (int w = 0; w < 4; w++) { P.target.vowel = w; P.press(true); run(3.0); P.press(false); run(0.6); }
     } else {

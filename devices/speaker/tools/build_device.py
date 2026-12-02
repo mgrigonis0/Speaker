@@ -101,6 +101,10 @@ arm_delay = obj("delay 1000", (420, 160, 70, 22), ins=2, outs=1, outtypes=["bang
 arm_msg = msg("armed 1", (420, 190, 60, 22))
 wire(tinit, 0, arm_delay, 0); wire(arm_delay, 0, arm_msg, 0); wire(arm_msg, 0, press, 0)
 knob_msg = msg("knob", (500, 220, 40, 22))
+# speaker~ reports its mode once it has loaded, possibly before the panel had: ask again after the device has loaded
+st_delay = obj("delay 1500", (160, 160, 70, 22), ins=2, outs=1, outtypes=["bang"])
+st_msg = msg("status", (160, 190, 50, 22))
+wire(tinit, 0, st_delay, 0); wire(st_delay, 0, st_msg, 0); wire(st_msg, 0, eng, 0)
 wire(knob_msg, 0, press, 0)
 
 # Live: the clip's notes, and their count every second (once the device has loaded: LiveAPI needs it)
@@ -138,7 +142,7 @@ PARAMS = [
     ("jaw", "Jaw", "Jaw", 0, 0.0, 1.0, 0.0, 1, 1.0, None),                 # SPEAKER_SINGJAW: cm
     ("vibrato", "Vibrato", "Vibrato", 0, 0.0, 50.0, 18.0, 1, 1.0, None),   # SPEAKER_VIB2_EXT: cents
     ("vowel", "Preview Vowel", "Vowel", 2, 0, 3, 0, 0, 1.0, ["Ah", "Eh", "Ee", "Oo"]),
-    ("gain", "Preview Gain", "Gain", 0, -36.0, 6.0, -8.0, 4, 1.0, None),   # the preview's level (dB; not the take)
+    ("gain", "Preview Gain", "Gain", 0, -18.0, 18.0, 0.0, 4, 1.0, None),  # the preview's level (dB; not the take); 0 points up
 ]
 NAMES = [p[0] for p in PARAMS]
 BUTTONS = ["vowel"]   # hidden: the panel draws their buttons

@@ -55,6 +55,15 @@ function waitFor(pred, ms) {
     handlers.notes(120, 0, 1, 50, 1, 1, 52);
     err = await waitFor(a => a[0] === "error", 2000);
     expect(err && /5 syllables but only 2 notes/.test(err[1]), "too few notes: " + (err || []).join(" "));
+    // notes starting together (a chord, a doubled note): one is sung, no zero-length note reaches the render
+    out.length = 0;
+    handlers.lyrics("my"); await waitFor(a => a[0] === "syl" && a[1] === 1, 60000);
+    out.length = 0;
+    handlers.render(); handlers.notes(120, 0, 1, 50, 0, 1, 50, 0, 1, 45);
+    const dd = await waitFor(a => a[0] === "done" || a[0] === "error", 900000);
+    expect(dd && dd[0] === "done", "a doubled note and a chord: sung as one note (" + (dd || []).join(" ") + ")");
+    out.length = 0;
+    handlers.lyrics("Hello my darling"); await waitFor(a => a[0] === "syl" && a[1] === 5, 60000);
     // a real render: 5 syllables on 5 notes (90 bpm), deep voice, some vibrato
     out.length = 0;
     handlers.set("voice", -0.25); handlers.set("vibrato", 25);
