@@ -99,7 +99,7 @@ expect(m.ctx.HEAD !== null && m.ctx.HEAD !== undefined, "reads head.json");
 {
     const gen = fs.readFileSync(path.join(path.dirname(file), "..", "tools", "build_device.py"), "utf8");
     const names = [...gen.matchAll(/^\s+\("(\w+)", "/gm)].map(x => x[1]);
-    const more = ["mode", "take", "playpos", "error", "syl", "unknown", "progress", "done", "count"];
+    const more = ["mode", "take", "playpos", "error", "syl", "unknown", "progress", "done", "early", "count"];
     const clash = names.concat(more).filter(n => typeof m.ctx[n] === "function");
     expect(names.length === 8 && clash.length === 0, "no panel function is named like an incoming message (" + (clash.join(", ") || names.join(" ")) + ")");
 }
@@ -163,10 +163,10 @@ m.sent.length = 0; m.ctx.onclick(r[0] + 5, r[1] + 5, 1, 0, 0, 0, 0, 0);
 expect(m.sent.length === 0, "Render while singing: nothing");
 r = m.ctx.stopRect(); m.ctx.onclick(r[0] + 5, r[1] + 5, 1, 0, 0, 0, 0, 0);
 expect(m.sent.join() === "stop", "Stop while singing: stop");
-msg(m, "done", "/x/y.wav", 9.4, 142); msg(m, "take", 9.4);
+msg(m, "early", 0.36); msg(m, "done", "/x/y.wav", 9.4, 142); msg(m, "take", 9.4);
 const done = paintOps(m);
 save("panel_take.json", done);
-expect(has(done, "READY") && has(done, "9.4 s  rendered in 2:22"), "done: READY, the take's length and render time (" + txt(done) + ")");
+expect(has(done, "READY") && has(done, "9.4 s  rendered in 2:22") && has(done, "starts 0.36 s before the clip"), "done: READY, the take's length, render time and start (" + txt(done) + ")");
 m.sent.length = 0; r = m.ctx.playRect(); m.ctx.onclick(r[0] + 5, r[1] + 5, 1, 0, 0, 0, 0, 0);
 expect(m.sent.join() === "play", "Play: play");
 m.ops.length = 0; msg(m, "playpos", 0.0); msg(m, "playpos", 0.1); msg(m, "playpos", 0.2);

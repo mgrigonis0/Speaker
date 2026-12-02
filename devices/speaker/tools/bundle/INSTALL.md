@@ -1,27 +1,49 @@
-# Speaker: install and first check
+# Speaker: install and first use
 
-For an Intel Mac, macOS 10.15 or newer (also runs on Apple Silicon through Rosetta). Everything runs on this
+For Live 11 with Max 8 on an Intel Mac, macOS 10.15 or newer (Apple Silicon works too). Everything runs on this
 computer; nothing connects to the internet.
 
-## This build (2026-12-02a): the render program only
-
-The Live device itself comes next. This build is the part it will call: the singing body as a program. You can check
-it on your Mac now with one command, or skip that and wait for the device.
+## Install
 
 1. On the repository's Releases page, open **"Speaker — latest build"**, download **speaker-mac.zip** and unzip it.
    You get a folder `Speaker`.
 2. Copy the whole `Speaker` folder into `~/Documents/Max 8/Library` (Finder: Cmd+Shift+G).
-3. Open **Terminal** and paste (nothing is printed when it works):
+3. Open **Terminal** and paste (nothing is printed when it works). It lets macOS run the downloaded program:
 
 ```
 xattr -dr com.apple.quarantine ~/Documents/Max\ 8/Library/Speaker
 ```
 
-4. Optional check: paste this into Terminal. It sings "Give me the moon" into a file on your Desktop:
+4. In Live, drag `Speaker.amxd` from that folder onto an empty **MIDI track**.
+
+## Use
+
+- **Hear the voice now:** turn any knob, or play a key on your MIDI keyboard. It holds the chosen vowel (Ah Eh Ee
+  Oo) at once. The line under the vowels says "full body", or "light" if your computer needed the lighter version
+  (a bit brighter).
+- **Lyrics:** click the dark box and type. One sung line per line. Under the box you see how Speaker splits the words
+  into syllables. Words with a `?` are not in its dictionary yet.
+- **Tune and rhythm:** in a MIDI clip on Speaker's track, write one note per syllable, in order. Line 1 of the lyrics
+  takes the first notes, line 2 the next, and so on. Each line starts where its first note is.
+- **Render:** click the clip so it shows in Live's clip view, then press **Render**. Singing takes longer than the
+  song itself (about 3 seconds of work for each second of singing). The take is saved in **Music / Speaker Takes**.
+  **Play** plays it in the device. To put it in your song, add that folder to Live's browser (drag it into
+  Places) and drag the take onto an audio track, at the bar where the clip starts. If the first note is right at
+  the clip's start, the take begins a little earlier (the breath before the first note): the device says how much,
+  so leave a beat empty at the start of the clip to keep it simple.
+- **Knobs:** Voice (deep to high), Larynx (how low it sits), Breath (soft to strong), Folds (pressed to breathy),
+  Tongue (hard to soft; only heard in the render), Jaw (how far it opens), Vibrato (how deep).
+
+The first Render takes longer (about half a minute extra: it prepares the body's code for your computer, once).
+If something fails, the device shows ERROR with a short reason. Max's window (right-click the device, Open in Max,
+then Window > Max Console) has the details: copy them and send them.
+
+## Optional check without Live
+
+Paste this into Terminal. It sings "Give me the moon" into a file on your Desktop:
 
 ```
 ~/Documents/Max\ 8/Library/Speaker/speaker-render --selftest ~/Desktop/speaker-test.wav
 ```
 
-The first run takes longer (about half a minute: it prepares the body's code for your computer, once). It ends with
-a line `speaker: done ... 2.01 <seconds>`. If it ends with `speaker: error`, copy the last lines and send them.
+It ends with a line `speaker: done ... 2.01 <seconds>`.

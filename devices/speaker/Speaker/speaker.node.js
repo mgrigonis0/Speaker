@@ -9,6 +9,7 @@
 // out: syl <total> <split text>      the syllable count and the written words' splits, for the panel
 //      unknown <words>                words the dictionary does not know (they cannot be sung yet)
 //      progress <k> <n>               phrase k of n is being sung      done <path> <seconds> <render seconds>
+//      early <s>                      the take starts s seconds before the clip (its first breath); 0: at the clip's start
 //      take <path>                    (to speaker~) load it            error <text>
 // Takes go to ~/Music/Speaker Takes/ (the user adds the folder to Live's browser and drags them onto an audio track).
 "use strict";
@@ -122,6 +123,9 @@ function startRender() {
             let m;
             if ((m = line.match(/^speaker: phrase (\d+) of (\d+)/))) maxApi.outlet("progress", Number(m[1]), Number(m[2]));
             else if ((m = line.match(/^speaker: done (.+) ([\d.]+) ([\d.]+)$/))) {
+                let early = 0;
+                try { early = Math.max(0, -JSON.parse(fs.readFileSync(m[1] + ".json", "utf8")).start); } catch (e) { }
+                maxApi.outlet("early", early);                   // seconds the take starts before the clip
                 maxApi.outlet("done", m[1], Number(m[2]), Number(m[3]));
                 maxApi.outlet("take", m[1]);
             } else if ((m = line.match(/^speaker: error (.*)$/))) maxApi.outlet("error", m[1]);

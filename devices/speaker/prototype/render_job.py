@@ -26,7 +26,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "2026-12-02b"
+VERSION = "2026-12-02c"
 SELFTEST = {"text": "Give me the moon", "notes": [[50, 0.35], [50, 0.35], [50, 0.35], [50, 0.35]]}
 
 
@@ -135,7 +135,7 @@ def render_phrases(job, out, t_start, np, wavfile, LY, voice):
         y, sr, art, M = voice.sing(text, notes)
         lead = float(art["notes"][0][1]) - notes[0][1]       # the planner's lead-in before the first beat
         takes.append((float(p["t0"]) - lead, np.nan_to_num(np.asarray(y, float))))
-    start = min(t for t, _ in takes)
+    start = min(0.0, min(t for t, _ in takes))              # the take starts at the clip's start (or earlier: a lead-in)
     end = max(t + len(y) / sr for t, y in takes)
     mix = np.zeros(int(np.ceil((end - start) * sr)) + 1)
     for t, y in takes:

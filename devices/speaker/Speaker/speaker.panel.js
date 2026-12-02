@@ -13,10 +13,10 @@
 //
 // in:  the Live parameters' values ("voice 0", "larynx 0.8", "vowel 2", ...); from speaker~: "mode full|light x",
 //      "take <s>", "playpos <s>", "error <text>"; from speaker.node.js: "syl <n> <split>", "unknown <words>",
-//      "progress <k> <n>", "done <path> <s> <t>", "error <text>"; from speaker.live.js: "count <n>"
+//      "progress <k> <n>", "early <s>", "done <path> <s> <t>", "error <text>"; from speaker.live.js: "count <n>"
 // out: "p vowel <0..3>" (the hidden Live parameter), "render", "stop", "play", "stoptake"
 // Max calls a function named like an incoming message instead of anything(): no function here is named voice,
-// larynx, jaw, breath, folds, vibrato, tongue, vowel, mode, take, playpos, error, syl, unknown, progress, done, count.
+// larynx, jaw, breath, folds, vibrato, tongue, vowel, mode, take, playpos, error, syl, unknown, progress, done, early, count.
 
 inlets = 1;
 outlets = 1;
@@ -48,7 +48,7 @@ function vowelRect(i) { return [BX + (BW - 116) / 2 + i * 30, TOP2 + 14, 26, 13]
 
 var P = { voice: 0, larynx: 0.8, jaw: 0, breath: 5.7, folds: 0, vibrato: 18, tongue: -1, vowel: 0 };
 var S = { mode: "", modex: 0, take: 0, playpos: -1, syl: -1, split: "", unknown: "", notes: -1, prog: -1, progn: 0,
-          rendering: 0, err: "", lastRender: 0, lastSecs: 0 };
+          rendering: 0, err: "", lastRender: 0, lastSecs: 0, early: 0 };
 var VOWELS = ["Ah", "Eh", "Ee", "Oo"], VKEY = ["ah", "eh", "ee", "oo"];
 
 // ------------------------------------------------------------------------------------------------- drawing helpers
@@ -369,7 +369,8 @@ function paint() {
     var tk = S.err ? fit(S.err, 190, 7, 2) : (S.take > 0 ? S.take.toFixed(1) + " s  rendered in " + mmss(S.lastRender) : "Render sings the clip in the clip view");
     text(tk, AX + 8 + 30, TOP2 + 34, S.err ? 7 : 7.5, S.err ? C.accent : C.text, 2, 0);
     button(playRect(), S.playpos >= 0 ? "Stop" : "Play", S.playpos >= 0, S.take <= 0);
-    text("in Music / Speaker Takes", AX + 8, TOP2 + 48, 6.5, C.label, 2, 0);
+    var where = S.take > 0 ? (S.early > 0.005 ? "starts " + S.early.toFixed(2) + " s before the clip" : "starts at the clip's start") : "in Music / Speaker Takes";
+    text(where, AX + 8, TOP2 + 48, 6.5, C.label, 2, 0);
 
     // VOICE: the voice dial's name and value, the head, the live preview
     panel(BX, BW, "VOICE");
@@ -417,6 +418,7 @@ function anything() {
     else if (name === "unknown") { S.unknown = a.join(" "); }
     else if (name === "progress") { S.rendering = 1; S.prog = a[0]; S.progn = a[1]; S.err = ""; if (a[0] === 0) S.t0 = new Date().getTime(); }
     else if (name === "done") { S.rendering = 0; S.lastRender = a[2] || 0; S.lastSecs = a[1] || 0; }
+    else if (name === "early") { S.early = a[0] || 0; }
     else if (name === "count") { if (S.notes === a[0]) return; S.notes = a[0]; }
     else return;
     mgraphics.redraw();

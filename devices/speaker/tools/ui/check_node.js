@@ -68,7 +68,16 @@ function waitFor(pred, ms) {
                "the take is in ~/Music/Speaker Takes (" + wav + ")");
         expect(out.some(a => a[0] === "progress" && a[1] === 1) && out.some(a => a[0] === "take" && a[1] === wav), "progress, then the take for speaker~");
         const side = JSON.parse(fs.readFileSync(wav + ".json", "utf8"));
-        expect(Math.abs(side.start - 0) < 1e-6 || side.start <= 0, "the take starts at the first note (lead-in before it: " + side.start + " s)");
+        const early = out.find(a => a[0] === "early");
+        expect(side.start <= 0 && early && Math.abs(early[1] + side.start) < 1e-9, "the take starts at the clip's start or before it (" + side.start + " s), and the panel is told");
+    }
+    {   // a first note a bar in: the take starts at the clip's start (silence before the breath)
+        out.length = 0;
+        handlers.lyrics("my"); await waitFor(a => a[0] === "syl" && a[1] === 1, 60000);
+        handlers.render(); handlers.notes(120, 4, 1, 50);
+        const d2 = await waitFor(a => a[0] === "done" || a[0] === "error", 900000);
+        const e2 = out.find(a => a[0] === "early");
+        expect(d2 && d2[0] === "done" && e2 && e2[1] === 0 && d2[2] > 2.0, "first note at 2 s: the take starts at the clip's start (" + (d2 || []).join(" ") + ")");
     }
     console.log(failures ? `\n${failures} failed` : "\nnode: all checks passed");
     process.exit(failures ? 1 : 0);
