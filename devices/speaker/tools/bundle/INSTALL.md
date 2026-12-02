@@ -31,18 +31,18 @@ xattr -dr com.apple.quarantine ~/Documents/Max\ 8/Library/Speaker
 - **Tune and rhythm:** in a MIDI clip on Speaker's track, write one note per syllable, in order. Line 1 of the lyrics
   (up to the first `/`) takes the first notes, line 2 the next, and so on. Each line starts where its first note is.
 - **Render:** click the clip so it shows in Live's clip view, then press **Render**. Singing takes longer than the
-  song itself (about 3 seconds of work for each second of singing). The take is saved in **Music / Speaker Takes**.
+  song itself (a few seconds of work for each second of singing; the lines of a clip are sung side by side). The take is saved in **Music / Speaker Takes**.
   **Play** plays it in the device. To put it in your song, add that folder to Live's browser (drag it into
   Places) and drag the take onto an audio track, at the bar where the clip starts. The device says where: "drop it
   at the clip's start", or "drop it 1 bar before the clip" when the first breath comes before the first note.
   Each take is made exactly 1, 2, 4, 8 or 16 bars long at the clip's tempo, which is what Live expects of a short
   file, so Live plays it at the right speed. If a take ever plays too fast or too slow, switch **Warp** off on its
   clip: the take is already at your song's tempo.
-- **Gain:** the preview's loudness (starts at -8 dB). It doesn't change the takes.
+- **Gain:** the preview's loudness (starts at 0 dB). It doesn't change the takes.
 - **Knobs:** Voice (deep to high), Larynx (how low it sits), Breath (soft to strong), Folds (pressed to breathy),
   Tongue (hard to soft; only heard in the render), Jaw (how far it opens), Vibrato (how deep).
 
-The first Render takes longer (about half a minute extra: it prepares the body's code for your computer, once).
+The first Render after installing takes a little longer (about 10 seconds extra: it prepares the code for your computer, once).
 If something fails, the device shows ERROR with a short reason. Max's window (right-click the device, Open in Max,
 then Window > Max Console) has the details: copy them and send them.
 
