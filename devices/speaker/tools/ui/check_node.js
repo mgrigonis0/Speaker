@@ -78,7 +78,11 @@ function waitFor(pred, ms) {
         expect(out.some(a => a[0] === "progress" && a[1] === 1) && out.some(a => a[0] === "take" && a[1] === wav), "progress, then the take for speaker~");
         const side = JSON.parse(fs.readFileSync(wav + ".json", "utf8"));
         const early = out.find(a => a[0] === "early");
-        expect(side.start <= 0 && early && Math.abs(early[1] + side.start) < 1e-9, "the take starts at the clip's start or before it (" + side.start + " s), and the panel is told");
+        const bar = 4 * 60 / 90;
+        expect(side.start <= 0 && Math.abs(side.start / bar - Math.round(side.start / bar)) < 1e-9 && early && early[1] === Math.round(-side.start / bar),
+               "the take starts on a bar line at the clip's start or whole bars before it (" + side.start + " s), and the panel is told (" + (early || []).join(" ") + ")");
+        expect([1, 2, 4, 8, 16].indexOf(side.bars) >= 0 && Math.abs(side.seconds - side.bars * bar) < 1.5 / 44100,
+               "the take is exactly " + side.bars + " bars of 4/4 at the clip's tempo (" + side.seconds + " s), so Live reads its tempo right");
     }
     {   // a first note a bar in: the take starts at the clip's start (silence before the breath)
         out.length = 0;

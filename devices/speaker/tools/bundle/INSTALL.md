@@ -33,9 +33,11 @@ xattr -dr com.apple.quarantine ~/Documents/Max\ 8/Library/Speaker
 - **Render:** click the clip so it shows in Live's clip view, then press **Render**. Singing takes longer than the
   song itself (about 3 seconds of work for each second of singing). The take is saved in **Music / Speaker Takes**.
   **Play** plays it in the device. To put it in your song, add that folder to Live's browser (drag it into
-  Places) and drag the take onto an audio track, at the bar where the clip starts. If the first note is right at
-  the clip's start, the take begins a little earlier (the breath before the first note): the device says how much,
-  so leave a beat empty at the start of the clip to keep it simple.
+  Places) and drag the take onto an audio track, at the bar where the clip starts. The device says where: "drop it
+  at the clip's start", or "drop it 1 bar before the clip" when the first breath comes before the first note.
+  Each take is made exactly 1, 2, 4, 8 or 16 bars long at the clip's tempo, which is what Live expects of a short
+  file, so Live plays it at the right speed. If a take ever plays too fast or too slow, switch **Warp** off on its
+  clip: the take is already at your song's tempo.
 - **Gain:** the preview's loudness (starts at -8 dB). It doesn't change the takes.
 - **Knobs:** Voice (deep to high), Larynx (how low it sits), Breath (soft to strong), Folds (pressed to breathy),
   Tongue (hard to soft; only heard in the render), Jaw (how far it opens), Vibrato (how deep).

@@ -26,7 +26,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "2026-12-02d"
+VERSION = "2026-12-02e"
 SELFTEST = {"text": "Give me the moon", "notes": [[50, 0.35], [50, 0.35], [50, 0.35], [50, 0.35]]}
 
 
@@ -176,15 +176,34 @@ def render_phrases(job, out, t_start, np, wavfile, LY, voice):
         takes.append((float(p["t0"]) - lead, y))
     start = min(0.0, min(t for t, _ in takes))              # the take starts at the clip's start (or earlier: a lead-in)
     end = max(t + len(y) / sr for t, y in takes)
-    mix = np.zeros(int(np.ceil((end - start) * sr)) + 1)
+    bars = 0
+    tempo = float(job.get("tempo") or 0.0)
+    if tempo > 0:
+        # Live plays a short file it is given as a loop of 1, 2, 4, 8 or 16 bars of 4/4 and sets its tempo from that
+        # (Live 11 manual, "Audio Clips, Tempo, and Warping"): the take is made exactly that long at the clip's tempo,
+        # and starts on a bar line (the clip's start, or whole bars before it when the first breath comes earlier),
+        # so Live's guess is the clip's own tempo and the take plays as sung (user 2026-12-02: "make the device fix the
+        # tempo"). Longer takes: whole bars.
+        bar = 4 * 60.0 / tempo
+        if start < 0:
+            start = -np.ceil(-start / bar - 1e-9) * bar
+        need = (end - start) / bar
+        bars = 1
+        while bars < need - 1e-9 and bars < 16:
+            bars *= 2
+        if bars < need - 1e-9:
+            bars = int(np.ceil(need - 1e-9))
+        end = start + bars * bar
+    mix = np.zeros(int(round((end - start) * sr)) if bars else int(np.ceil((end - start) * sr)) + 1)
     for t, y in takes:
-        i = int(round((t - start) * sr)); mix[i:i + len(y)] += y
+        i = int(round((t - start) * sr)); y = y[:max(0, len(mix) - i)]; mix[i:i + len(y)] += y
     mix = mix / (np.abs(mix).max() + 1e-9) * 0.89
     tmp = out + ".part"
     wavfile.write(tmp, int(sr), (mix * 32767).astype(np.int16))
     os.replace(tmp, out)
     with open(out + ".json", "w") as f:
-        json.dump({"start": start, "seconds": len(mix) / sr, "phrases": len(ph), "version": VERSION}, f)
+        json.dump({"start": start, "seconds": len(mix) / sr, "bars": bars, "tempo": tempo, "phrases": len(ph),
+                   "version": VERSION}, f)
     say("done", out, "%.2f" % (len(mix) / sr), "%.1f" % (time.time() - t_start))
 
 

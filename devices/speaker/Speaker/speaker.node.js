@@ -9,7 +9,7 @@
 // out: syl <total> <split text>      the syllable count and the written words' splits, for the panel
 //      unknown <words>                words the dictionary does not know (they cannot be sung yet)
 //      progress <k> <n>               k of the n lines are sung (they are sung side by side, one per core)      done <path> <seconds> <render seconds>
-//      early <s>                      the take starts s seconds before the clip (its first breath); 0: at the clip's start
+//      early <bars>                   the take starts this many bars before the clip (its first breath); 0: at its start
 //      take <path>                    (to speaker~) load it            error <text>
 //      ready                          (once, at start) the patch sends the lyrics again
 // Takes go to ~/Music/Speaker Takes/ (the user adds the folder to Live's browser and drags them onto an audio track).
@@ -108,7 +108,7 @@ function job() {
         phrases.push({ text: l.line, t0: ns[0][0] * spb, notes: nn });
         k += l.n;
     }
-    return { phrases, settings: settings() };
+    return { phrases, tempo: notes.tempo, settings: settings() };
 }
 
 let pending = false;
@@ -133,9 +133,12 @@ function startRender() {
             let m;
             if ((m = line.match(/^speaker: phrase (\d+) of (\d+)/))) maxApi.outlet("progress", Number(m[1]), Number(m[2]));
             else if ((m = line.match(/^speaker: done (.+) ([\d.]+) ([\d.]+)$/))) {
-                let early = 0;
-                try { early = Math.max(0, -JSON.parse(fs.readFileSync(m[1] + ".json", "utf8")).start); } catch (e) { }
-                maxApi.outlet("early", early);                   // seconds the take starts before the clip
+                let early = 0;                                   // whole bars the take starts before the clip
+                try {
+                    const side = JSON.parse(fs.readFileSync(m[1] + ".json", "utf8"));
+                    early = Math.max(0, Math.round(-side.start / (4 * 60 / side.tempo)));
+                } catch (e) { }
+                maxApi.outlet("early", early);
                 maxApi.outlet("done", m[1], Number(m[2]), Number(m[3]));
                 maxApi.outlet("take", m[1]);
             } else if ((m = line.match(/^speaker: error (.*)$/))) maxApi.outlet("error", m[1]);

@@ -13,7 +13,7 @@
 //
 // in:  the Live parameters' values ("voice 0", "larynx 0.8", "vowel 2", ...); from speaker~: "mode full|light x",
 //      "take <s>", "playpos <s>", "error <text>"; from speaker.node.js: "syl <n> <split>", "unknown <words>",
-//      "progress <k> <n>", "early <s>", "done <path> <s> <t>", "error <text>"; from speaker.live.js: "count <n>"
+//      "progress <k> <n>", "early <bars>", "done <path> <s> <t>", "error <text>"; from speaker.live.js: "count <n>"
 // out: "p vowel <0..3>" (the hidden Live parameter), "render", "stop", "play", "stoptake"
 // Max calls a function named like an incoming message instead of anything() (error() is Max's own: redefined
 // below for the error message); no other function here is named voice, gain,
@@ -372,7 +372,7 @@ function paint() {
     var tk = S.err ? fit(S.err, 190, 7, 2) : (S.take > 0 ? S.take.toFixed(1) + " s  rendered in " + mmss(S.lastRender) : "Render sings the clip in the clip view");
     text(tk, AX + 8 + 30, TOP2 + 34, S.err ? 7 : 7.5, S.err ? C.accent : C.text, 2, 0);
     button(playRect(), S.playpos >= 0 ? "Stop" : "Play", S.playpos >= 0, S.take <= 0);
-    var where = S.take > 0 ? (S.early > 0.005 ? "starts " + S.early.toFixed(2) + " s before the clip" : "starts at the clip's start") : "in Music / Speaker Takes";
+    var where = S.take > 0 ? (S.early > 0 ? "drop it " + S.early + " bar" + (S.early > 1 ? "s" : "") + " before the clip" : "drop it at the clip's start") : "in Music / Speaker Takes";
     text(where, AX + 8, TOP2 + 48, 6.5, C.label, 2, 0);
 
     // VOICE: the voice dial's name and value, the head, the live preview
