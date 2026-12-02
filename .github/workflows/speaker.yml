@@ -12,6 +12,8 @@ on:
     paths:
       - ".github/workflows/speaker.yml"
       - "devices/speaker/tools/bundle/**"
+      - "devices/speaker/tools/core/**"
+      - "devices/speaker/source/**"
       - "devices/speaker/device/**"
       - "devices/speaker/prototype/body.json"
       - "devices/speaker/prototype/render_job.py"
@@ -61,10 +63,23 @@ jobs:
         env:
           RUTHVEN_DIR: /tmp/ruthven/data
         run: python3 render_job.py --selftest /tmp/reference.wav
+      - name: The live-preview core (C++) against the Python on a held vowel
+        env:
+          RUTHVEN_DIR: /tmp/ruthven/data
+        run: |
+          python3 devices/speaker/tools/core/dump_case.py /tmp/case_ah ah 50 1.5
+          g++ -std=c++17 -O3 -fno-math-errno -Wall -Wextra -I devices/speaker/source/core -o /tmp/v2cli devices/speaker/tools/core/v2cli.cpp
+          /tmp/v2cli /tmp/case_ah
+          python3 devices/speaker/tools/core/compare.py /tmp/case_ah
+          rm /tmp/case_ah/cpp_*.bin
       - uses: actions/upload-artifact@v4
         with:
           name: reference
           path: /tmp/reference.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: case_ah
+          path: /tmp/case_ah
 
   mac-intel:
     runs-on: macos-15-intel
@@ -94,6 +109,16 @@ jobs:
         run: |
           /tmp/out/Speaker/python/bin/python3 -s devices/speaker/tools/bundle/check_bundle.py /tmp/out/Speaker /tmp/ref/reference.wav
           file /tmp/out/Speaker/python/bin/python3
+      - uses: actions/download-artifact@v4
+        with:
+          name: case_ah
+          path: /tmp/case_ah
+      - name: The live-preview core on the Intel Mac (speed; same samples as the Python)
+        run: |
+          sysctl -n machdep.cpu.brand_string; sysctl -n hw.ncpu
+          clang++ -std=c++17 -O3 -fno-math-errno -I devices/speaker/source/core -o /tmp/v2cli devices/speaker/tools/core/v2cli.cpp
+          for i in 1 2 3; do /tmp/v2cli /tmp/case_ah; done
+          /tmp/out/Speaker/python/bin/python3 -s devices/speaker/tools/core/compare.py /tmp/case_ah -150
       - name: Package
         run: |
           cp devices/speaker/tools/bundle/INSTALL.md /tmp/out/Speaker/
