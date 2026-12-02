@@ -40,6 +40,11 @@ on:
 permissions:
   contents: write
 
+# a newer push replaces a running build (an older one finishing later would publish an older zip)
+concurrency:
+  group: speaker-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   RUTHVEN_URL: "https://zenodo.org/records/10046815/files/data.zip?download=1"
 
