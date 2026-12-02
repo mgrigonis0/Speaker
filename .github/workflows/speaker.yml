@@ -15,6 +15,10 @@ on:
       - "devices/speaker/tools/core/**"
       - "devices/speaker/source/**"
       - "devices/speaker/device/**"
+      - "devices/speaker/Speaker/**"
+      - "devices/speaker/CMakeLists.txt"
+      - "devices/speaker/tools/build_device.py"
+      - "devices/speaker/tools/ui/**"
       - "devices/speaker/prototype/body.json"
       - "devices/speaker/prototype/render_job.py"
       - "devices/speaker/prototype/voice.py"
@@ -76,6 +80,11 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -fno-math-errno -Wall -I devices/speaker/source/core -o /tmp/preview_cli devices/speaker/tools/core/preview_cli.cpp
           /tmp/preview_cli devices/speaker/source/core/data/preview_tables.txt /tmp/preview_tour.wav tour
+      - name: The device (generator checks) and its panel (offline)
+        run: |
+          python3 devices/speaker/tools/build_device.py
+          mkdir -p /tmp/panel && node devices/speaker/tools/ui/check_panel.js devices/speaker/Speaker/speaker.panel.js devices/speaker/source/core/data/head.json /tmp/panel
+          git diff --exit-code devices/speaker/Speaker devices/speaker/tools/ui/dials.json || (echo "Speaker.amxd is not the generator's output: run tools/build_device.py and commit" && exit 1)
       - uses: actions/upload-artifact@v4
         with:
           name: reference
@@ -125,9 +134,27 @@ jobs:
           /tmp/out/Speaker/python/bin/python3 -s devices/speaker/tools/core/compare.py /tmp/case_ah -150
           clang++ -std=c++17 -O3 -fno-math-errno -I devices/speaker/source/core -o /tmp/preview_cli devices/speaker/tools/core/preview_cli.cpp
           for i in 1 2; do /tmp/preview_cli devices/speaker/source/core/data/preview_tables.txt /tmp/preview_tour.wav tour; done
-      - name: Package
+      - name: Get max-sdk-base
         run: |
-          cp devices/speaker/tools/bundle/INSTALL.md /tmp/out/Speaker/
+          git clone -q https://github.com/Cycling74/max-sdk-base devices/speaker/max-sdk-base
+          git -C devices/speaker/max-sdk-base checkout -q c03a292
+      - name: "Build speaker~ (universal: Intel + Apple Silicon)"
+        working-directory: devices/speaker
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
+          cmake --build build --config Release
+          ls -la externals
+          X="externals/speaker~.mxo/Contents/MacOS/speaker~"
+          file "$X"; lipo -archs "$X" | grep -q x86_64; lipo -archs "$X" | grep -q arm64
+      - name: Package (the device, its scripts and data, the external, the render bundle)
+        run: |
+          D=devices/speaker
+          python3 $D/tools/build_device.py
+          cp $D/Speaker/Speaker.amxd $D/Speaker/*.js /tmp/out/Speaker/
+          cp $D/source/core/data/preview_tables.txt $D/source/core/data/head.json /tmp/out/Speaker/
+          cp -R "$D/externals/speaker~.mxo" /tmp/out/Speaker/
+          cp $D/tools/bundle/INSTALL.md /tmp/out/Speaker/
+          SPEAKER_RENDER=/tmp/out/Speaker/speaker-render node $D/tools/ui/check_node.js $D/Speaker/speaker.node.js
           cd /tmp/out && ditto -c -k --sequesterRsrc --keepParent Speaker "$GITHUB_WORKSPACE/speaker-mac.zip"
           ls -la "$GITHUB_WORKSPACE/speaker-mac.zip"
       - uses: actions/upload-artifact@v4
@@ -146,4 +173,4 @@ jobs:
           files: speaker-mac.zip
           body: |
             Automatic build from ${{ github.sha }} (${{ github.ref_name }}).
-            Download speaker-mac.zip, unzip it, and follow INSTALL.md inside.
+            Download speaker-mac.zip, unzip it, and follow INSTALL.md inside (drop Speaker.amxd on a MIDI track).

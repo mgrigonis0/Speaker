@@ -104,9 +104,9 @@ function voiceName(v) {
 function valueText(name) {
     var v = P[name];
     if (name === "voice") return voiceName(v);
-    if (name === "larynx") return Math.abs(v) < 0.05 ? "rest" : MINUS + Math.round(v * 10) + " mm";
+    if (name === "larynx") return v < 0.05 ? "high" : Math.round(v * 10) + " mm low";
     if (name === "jaw") return v < 0.05 ? "closed" : v.toFixed(1) + " cm";
-    if (name === "breath") return v.toFixed(1) + " cmH2O";
+    if (name === "breath") return v < 4.5 ? "soft" : (v < 8.0 ? "medium" : "strong");
     if (name === "folds") return Math.abs(v) < 0.05 ? "neutral" : (v < 0 ? "pressed " : "breathy ") + Math.round(Math.abs(v) * 100) + "%";
     if (name === "vibrato") return Math.round(v) + " c";
     if (name === "tongue") return v <= -0.5 ? "hard" : (v >= 0.5 ? "soft" : "middle");
@@ -390,7 +390,7 @@ function paint() {
     var L1 = ["LARYNX", "BREATH", "FOLDS"], N1 = ["larynx", "breath", "folds"], L2 = ["TONGUE", "JAW", "VIBRATO"], N2 = ["tongue", "jaw", "vibrato"];
     for (var k = 0; k < 3; k++) {
         text(L1[k], ROW_X[k], ROW_Y1 - 17, 6.8, C.label, 0, 1, 0.25);
-        text(valueText(N1[k]), ROW_X[k], ROW_Y1 + 23, N1[k] === "breath" || N1[k] === "folds" ? 6.2 : 7.5, C.text, 2, 1);
+        text(valueText(N1[k]), ROW_X[k], ROW_Y1 + 23, N1[k] === "folds" ? 6.2 : 7.5, C.text, 2, 1);
         text(L2[k], ROW_X[k], ROW_Y2 - 17, 6.8, C.label, 0, 1, 0.25);
         text(valueText(N2[k]), ROW_X[k], ROW_Y2 + 23, 7.5, C.text, 2, 1);
     }

@@ -18,7 +18,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const RENDER = path.join(__dirname, "speaker-render");
+const RENDER = process.env.SPEAKER_RENDER || path.join(__dirname, "speaker-render");   // (the env: tests only)
 const TAKES = path.join(os.homedir(), "Music", "Speaker Takes");
 const TMP = path.join(os.tmpdir(), "speaker-device");
 fs.mkdirSync(TMP, { recursive: true });
@@ -105,7 +105,8 @@ function startRender() {
     let j;
     try { j = job(); } catch (e) { maxApi.outlet("error", e.message); return; }
     fs.mkdirSync(TAKES, { recursive: true });
-    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15);
+    const d = new Date(), z = (v) => String(v).padStart(2, "0");      // local time
+    const stamp = `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`;
     const words = j.phrases[0].text.replace(/[^A-Za-z0-9 ]/g, "").split(" ").slice(0, 4).join(" ");
     const out = path.join(TAKES, `${stamp} ${words}.wav`);
     const jf = path.join(TMP, "job.json");
