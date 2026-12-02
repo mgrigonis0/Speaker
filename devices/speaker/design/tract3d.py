@@ -90,7 +90,7 @@ def _normal(q):
     return _norm((u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]))
 
 
-def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
+def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74), panel=(31, 31, 32)):
     """-> an SVG fragment: the organs fitted into a size x size box centred at (cx, cy) (device px)"""
     outer, inner, inc, lh = fr["outer"], fr["inner"], fr["incisor"], fr["lip_h"]
     bottom = -2.4
@@ -180,11 +180,6 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
            '<linearGradient id="%s_rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%s" stop-opacity="0.95"/>'
            '<stop offset="0.6" stop-color="%s" stop-opacity="0.25"/><stop offset="1" stop-color="%s" stop-opacity="0"/></linearGradient>'
            '</defs>' % (gid, gid, _hx(acc), _hx(acc), _hx(acc))]
-    # a soft shadow under the neck: a few concentric low-alpha ellipses (no blur filter: the device's painter has none)
-    hx_, hy_ = proj(_rot((0.0, -9.6, -1.7)))
-    for k in range(5):
-        out.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="rgba(0,0,0,0.10)"/>'
-                   % (hx_ * S, hy_ * S, (size * 0.30 - k * size * 0.04) * S, (size * 0.05 - k * size * 0.006) * S))
     for layer, depth, is_cap, r, col, lit, al in faces:
         fog = 0.45 * (z1 - depth) / max(z1 - z0, 1e-6)  # far surfaces sink into the panel: depth
         c = tuple(int(BG[i] * fog + min(255, col[i] * lit) * (1 - fog)) for i in range(3))
@@ -196,4 +191,16 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
         if layer == 0 and is_cap:
             out.append('<path d="%s" fill="none" stroke="url(#%s_rim)" stroke-width="%.2f" stroke-linejoin="round"/>'
                        % (d, gid, 0.7 * S))                                # the rim light on the head's cut edge
+    # the neck fades into the panel (it continues into a body, it is not cut off): a vertical gradient in the panel's
+    # colour drawn over the lower neck, from clear where the neck meets the jaw to solid below its last point
+    # (an overlay, not a mask: the device's painter has gradients but no masks)
+    ys = [proj(p)[1] for _, _, _, r, _, _, _ in faces for p in r]
+    y_top = proj(_rot((2.0, -3.6, -1.7)))[1]
+    y_end = max(ys) + 1.0
+    out.append('<defs><linearGradient id="%s_fade" x1="0" y1="%.1f" x2="0" y2="%.1f" gradientUnits="userSpaceOnUse">'
+               '<stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset="0.75" stop-color="%s" stop-opacity="1"/>'
+               '<stop offset="1" stop-color="%s" stop-opacity="1"/></linearGradient></defs>'
+               % (gid, y_top * S, y_end * S, _hx(panel), _hx(panel), _hx(panel)))
+    out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="url(#%s_fade)"/>'
+               % ((cx - size) * S, y_top * S, 2 * size * S, (y_end - y_top) * S, gid))
     return "\n".join(out)
