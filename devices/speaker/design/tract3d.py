@@ -8,7 +8,7 @@ same code can later move to the device's C++ painter (polygons + flat fills).
 import math
 
 YAW, PITCH = math.radians(32), math.radians(-16)   # turned toward the viewer, looked at from slightly above
-LIGHT = (-0.35, 0.75, 0.55)                         # from the upper left, in front
+LIGHT = (0.55, 0.65, 0.55)                          # from the upper right, in front: the face catches it
 
 
 def _norm(v):
@@ -43,6 +43,23 @@ def _smooth(poly, k):
         w = poly[max(0, i - k):i + k + 1]
         out.append((sum(p[0] for p in w) / len(w), sum(p[1] for p in w) / len(w)))
     out[0] = poly[0]
+    return out
+
+
+def _catmull(poly, n=6, closed=False):
+    """a Catmull-Rom curve through the points (n per span): soft organic outlines instead of straight segments"""
+    P = list(poly); m = len(P); out = []
+    rng = range(m) if closed else range(m - 1)
+    for i in rng:
+        p0 = P[(i - 1) % m] if closed else P[max(i - 1, 0)]
+        p1, p2 = P[i], P[(i + 1) % m]
+        p3 = P[(i + 2) % m] if closed else P[min(i + 2, m - 1)]
+        for k in range(n):
+            t = k / n; t2 = t * t; t3 = t2 * t
+            out.append(tuple(0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2
+                                    + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3) for j in (0, 1)))
+    if not closed:
+        out.append(tuple(P[-1]))
     return out
 
 
@@ -83,18 +100,16 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
             (11.2, 7.0), (12.3, 7.7), (12.2, 8.3), (11.2, 9.8), (10.4, 11.1), (10.9, 12.2), (10.8, 13.6), (10.4, 15.2),
             (9.2, 17.1), (6.0, 19.0), (1.0, 19.7), (-4.0, 18.6), (-7.4, 15.6), (-8.6, 11.5), (-8.2, 7.6), (-6.4, 4.6),
             (-5.2, 2.0), (-4.8, -9.0)]
-    q, cap = _slab(prof, -2.2, 0.0)
-    head += [(qq, dark, 0.5) for qq in q] + [(cap, (52, 52, 55), 0.6)]
+    prof = _catmull(prof, 5, closed=True)
+    q, cap = _slab(prof, -3.4, 0.0)
+    head += [(qq, (78, 77, 82), 1.0) for qq in q] + [(cap, (46, 46, 49), 1.0)]
     # the neck vertebrae behind the throat
     for k in range(4):
         yb = -7.4 + k * 2.2
-        vb = [(-3.0, yb), (-1.4, yb + 0.12), (-1.35, yb + 1.45), (-3.0, yb + 1.55)]
+        vb = _catmull([(-3.0, yb + 0.1), (-1.5, yb + 0.15), (-1.35, yb + 0.8), (-1.5, yb + 1.45), (-3.0, yb + 1.5), (-3.15, yb + 0.8)], 3, closed=True)
         q, cap = _slab(vb, -1.2, 0.0)
-        parts += [(qq, (105, 104, 108), 1.0) for qq in q] + [(cap, (105, 104, 108), 1.0)]
-    # the chin's bone (the mandible's symphysis: the only part of the jaw on the midline cut) and the lower incisor
-    chin = [(8.7, -0.6), (9.6, -0.4), (9.9, 1.0), (9.6, 2.6), (9.0, 3.0), (8.5, 1.4)]
-    q, cap = _slab(_smooth(chin, 1), -1.2, 0.0)
-    parts += [(qq, (150, 149, 153), 1.0) for qq in q] + [(cap, (150, 149, 153), 1.0)]
+        parts += [(qq, (88, 87, 92), 1.0) for qq in q] + [(cap, (92, 91, 96), 1.0)]
+    # the lower incisor
     ly = inc[1] - 0.35 - lh
     lt = [(inc[0] - 0.35, ly), (inc[0] - 0.05, ly), (inc[0] + 0.05, ly - 0.85), (inc[0] - 0.3, ly - 0.85)]
     q, cap = _slab(lt, -D * 0.7, 0.0)
@@ -116,7 +131,7 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
     under = (tip[0] - 0.3, tip[1] - 1.2)                              # under the tip: the floor of the mouth
     body = con + _curve(root, (root[0] + 0.3, -0.6), (root[0] + 2.2, 0.4)) + [(root[0] + 2.2, 0.4)] \
         + _curve((root[0] + 2.2, 0.4), (under[0] - 1.0, 0.4), under) + [under]
-    q, cap = _slab(body, -D, 0.0)
+    q, cap = _slab(_catmull(body[::2], 3, closed=True), -D, 0.0)
     parts += [(qq, acc, 1.0) for qq in q] + [(cap, acc, 1.0)]
     # the larynx: a short ring at the bottom of the airway (grey), its folds an accent line
     gx = (outer[-1][0] + inner[-1][0]) / 2
@@ -149,13 +164,32 @@ def draw(fr, cx, cy, size, acc, S, grey=(190, 189, 192), dark=(70, 70, 74)):
             nrm = tuple(-a for a in nrm)               # winding varies: face the viewer
         is_cap = len(poly) > 4
         depth = sum(p[2] for p in r) / len(r) + (0.05 if is_cap else 0.0)
-        lit = 0.45 + 0.55 * max(0.0, sum(a * b for a, b in zip(nrm, L)))
-        faces.append((layer, depth, is_cap, r, _shade(col, lit), al))
+        lit = 0.40 + 0.70 * max(0.0, sum(a * b for a, b in zip(nrm, L)))
+        faces.append((layer, depth, is_cap, r, col, lit, al))
+    zs = [f[1] for f in faces]; z0, z1 = min(zs), max(zs)
     faces.sort(key=lambda f: (f[0], f[1]))             # the head first; then far first (a cap just after its sides)
-    out = []
-    for layer, depth, is_cap, r, col, al in faces:
+    BG = (31, 31, 32)
+    gid = "t3d%d" % (int(cx * 7 + cy * 13) % 100000)
+    out = ['<defs>'
+           '<linearGradient id="%s_cap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.16"/>'
+           '<stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/></linearGradient>'
+           '<linearGradient id="%s_rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%s" stop-opacity="0.95"/>'
+           '<stop offset="0.6" stop-color="%s" stop-opacity="0.25"/><stop offset="1" stop-color="%s" stop-opacity="0"/></linearGradient>'
+           '</defs>' % (gid, gid, _hx(acc), _hx(acc), _hx(acc))]
+    # a soft shadow under the neck: a few concentric low-alpha ellipses (no blur filter: the device's painter has none)
+    hx_, hy_ = proj(_rot((0.0, -9.6, -1.7)))
+    for k in range(5):
+        out.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="rgba(0,0,0,0.10)"/>'
+                   % (hx_ * S, hy_ * S, (size * 0.30 - k * size * 0.04) * S, (size * 0.05 - k * size * 0.006) * S))
+    for layer, depth, is_cap, r, col, lit, al in faces:
+        fog = 0.45 * (z1 - depth) / max(z1 - z0, 1e-6)  # far surfaces sink into the panel: depth
+        c = tuple(int(BG[i] * fog + min(255, col[i] * lit) * (1 - fog)) for i in range(3))
         d = "M" + " L".join("%.2f %.2f" % (proj(p)[0] * S, proj(p)[1] * S) for p in r) + " Z"
-        edge = (_hx((150, 150, 155), 0.75), 0.55) if (layer == 0 and is_cap) else (_hx(col, al), 0.25)
         out.append('<path d="%s" fill="%s" stroke="%s" stroke-width="%.2f" stroke-linejoin="round"/>'
-                   % (d, _hx(col, al), edge[0], edge[1] * S))
+                   % (d, _hx(c, al), _hx(c, al), 0.3 * S))
+        if is_cap:
+            out.append('<path d="%s" fill="url(#%s_cap)"/>' % (d, gid))      # soft light across each front face
+        if layer == 0 and is_cap:
+            out.append('<path d="%s" fill="none" stroke="url(#%s_rim)" stroke-width="%.2f" stroke-linejoin="round"/>'
+                       % (d, gid, 0.7 * S))                                # the rim light on the head's cut edge
     return "\n".join(out)
