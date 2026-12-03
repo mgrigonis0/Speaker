@@ -837,7 +837,35 @@ DYN_L0 = float(os.environ.get('SPEAKER_DYN_L0', '0'))   # d36: notes shorter tha
 NDECAY = float(os.environ.get('SPEAKER_NDECAY', '0'))
 
 
+# d75 (runs/d75; both 0 = off): the line's shape. VocalSet's men (sung excerpts, d75_lines.py) end a line 2.2-2.5 dB
+# under its median note and rise ~0.8 dB per semitone within it; ours ended -0.8..-1.7 and rose ~0.66 (the breath rule
+# rises only above F_REF). LINE_FINAL dB: the line's last note sings that much softer; LINE_HILOUD dB per semitone: each
+# note re the line's median note ("high-loud" and phrase-final rules of performance models: Friberg, Bresin & Sundberg
+# 2006). Applied to the breath as pressure: SPL ~8.5 dB per doubling (Titze 1994), so a factor 2^(dB / 8.5). Both
+# searched against the men (d75_search.py).
+LINE_FINAL = float(os.environ.get('SPEAKER_LINE_FINAL', '0'))
+LINE_HILOUD = float(os.environ.get('SPEAKER_LINE_HILOUD', '0'))
+LINE_GMIN = 0.70                     # hand-picked: never under 0.7 x the breath (the folds' onset threshold below ~4 cmH2O)
+_DYN_MIDI = []
+
+
+def line_gain(nf, cps):
+    g = np.ones(nf)
+    if (LINE_FINAL == 0 and LINE_HILOUD == 0) or not _DYN_ONS or len(_DYN_MIDI) != len(_DYN_ONS): return g
+    t = np.arange(nf) / cps; med = float(np.median(_DYN_MIDI)); n = len(_DYN_ONS)
+    for i, (tv, stv, dur) in enumerate(_DYN_ONS):
+        a = -1e9 if i == 0 else tv - 0.08; b = 1e9 if i == n - 1 else _DYN_ONS[i + 1][0] - 0.08
+        db = LINE_HILOUD * (_DYN_MIDI[i] - med) - (LINE_FINAL if i == n - 1 and n > 1 else 0.0)
+        g[(t >= a) & (t < b)] = max(LINE_GMIN, 2.0 ** (db / 8.5))
+    k = max(1, int(0.02 * cps))
+    return np.convolve(np.r_[np.full(k, g[0]), g, np.full(k, g[-1])], np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
+
+
 def dyn_gain(nf, cps):
+    return _dyn_gain(nf, cps) * line_gain(nf, cps)
+
+
+def _dyn_gain(nf, cps):
     g = np.ones(nf)
     if NDECAY != 0 and _DYN_ONS and DYN_A <= 0 and DYN_B <= 0:
         t = np.arange(nf) / cps; ons = list(_DYN_ONS) + [(1e9, 1, 0.0)]
@@ -2084,7 +2112,8 @@ def body_geometry(M):
         tt_ = np.arange(len(addu)) / cps
         w_ = np.clip((tt_ - (t0_ - PREBREATH)) / PREBREATH, 0.0, 1.0)
         addu = np.minimum(addu, w_) if np.ndim(addu) else addu
-    global _DYN_ONS
+    global _DYN_ONS, _DYN_MIDI
+    _DYN_MIDI = [float(m) for m, d, v in notes]
     st_ = np.cumsum([0.0] + [d for m, d, v in notes])[:-1]; vts = sorted(t for t, _ in vt)
     _DYN_ONS = [(next((t for t in vts if t >= a - 1e-6), a), (LY_.STRESS[i] if i < len(LY_.STRESS) else 1), notes[i][1]) for i, a in enumerate(st_)]
     return dict(_sylls=sylls, _P0=P0,
