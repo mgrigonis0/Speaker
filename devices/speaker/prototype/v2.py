@@ -104,6 +104,10 @@ SINUS = os.environ.get('V2_SINUS', '1') in ('1', 'ms')   # D17 probe: 0 = the me
 SINUS_MS = os.environ.get('V2_SINUS', '1') == 'ms'
 SINWALL = os.environ.get('V2_SINWALL', '0') == '1'     # d48: the sinus cavities get VTL's sinus walls (off: rigid)
 SIN_M, SIN_R, SIN_K = 1e-3, float(os.environ.get('V2_SIN_R', '6500')), 1.0e5      # VTL Tube.cpp (mass 0 -> 1e-3: the update divides by it)
+# 2026-12-03 (the live preview's cost): the trachea's cells (a uniform 18 cm tube: 45 cells of 0.4 cm, a third of the
+# network). V2_TRACH_N only for the preview's tables and checks; the render keeps 45.
+TRACH_N = int(os.environ.get('V2_TRACH_N', '45'))
+NOSE_DX = float(os.environ.get('V2_NOSE_DX', '0.4'))     # the nose's cell length (cm), likewise preview-only
 NOSE = os.environ.get('V2_NOSE', 'map10')   # D8: 'dang' = the measured nose (Dang & Honda 1994 s1 via VTL; runs/d8)
 DANG_A = np.array([1.63, 2.07, 2.72, 3.59, 4.24, 3.26, 3.04, 3.04, 2.72, 2.5, 2.39, 2.39, 1.85, 0.76, 1.41, 1.74, 1.30, 1.74, 0.76])
 DANG_SIN = ((8, 0.185, 0.3, 11.3), (9, 0.185, 0.3, 6.8), (11, 0.145, 0.45, 33.0), (12, 0.11, 1.0, 6.2))
@@ -248,7 +252,7 @@ def build(ncell, A0, L0, vp_frac=None, piri=True, npk=0, split=0, nlk=0, leak_at
         lk = net.cells(np.full(nlk, FLOOR), LEAK_L / nlk, wall=False)
         net.chain(lk, E_TRACT, 1)
         net.edge(E_TRACT, t[leak_at], lk[0], 0.0, 0.0, 1)
-    tr = net.cells(np.full(45, 2.5 * AIR_K ** 2), 18.0 * AIR_K / 45, sg=True)        # trachea (uniform, declared)
+    tr = net.cells(np.full(TRACH_N, 2.5 * AIR_K ** 2), 18.0 * AIR_K / TRACH_N, sg=True)   # trachea (uniform, declared)
     net.chain(tr, E_STATIC, 0)
     net.edge(E_SRC, -1, tr[0])                                  # lungs -> trachea
     g = net.edge(E_GLOT, tr[-1], t[0])
@@ -283,7 +287,7 @@ def build(ncell, A0, L0, vp_frac=None, piri=True, npk=0, split=0, nlk=0, leak_at
             net.edge(E_STATIC, nz[k], cv[0], l_n * AIR_K, a_n * AIR_K ** 2, 0)
     else:
         prof = np.array([2.5, 2.8, 2.4, 1.8, 1.6, 1.8, 2.2, 2.4, 2.0, 1.6, 1.4])
-        na, ndx = resample(prof, 11.0 * AIR_K); na = na * AIR_K ** 2
+        na, ndx = resample(prof, 11.0 * AIR_K, NOSE_DX); na = na * AIR_K ** 2
         xp = np.linspace(0, 1, len(na)); per = (6.0 + 9.0 * np.sin(np.pi * np.clip((xp - 0.1) / 0.75, 0, 1))) * AIR_K * NOSE_PER
         nz = net.cells(na, ndx, per=per)                            # nose (map 10)
         net.chain(nz, E_STATIC, 1)

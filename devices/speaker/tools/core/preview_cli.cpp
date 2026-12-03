@@ -29,7 +29,8 @@ int main(int argc, char** argv) {
     std::printf("benchmark: full %.2f x, light %.2f x real time (light above %.2f)\n", spk::Preview::benchmark(&T, 44100, false),
                 spk::Preview::benchmark(&T, 44100, true), spk::Preview::LIGHT_ABOVE);
     const int SR = 44100, B = 256;
-    spk::Preview P; P.setup(&T, SR);
+    if (std::getenv("PREVIEW_TERMS")) spk::Preview::TERMS_EVERY = std::atoi(std::getenv("PREVIEW_TERMS"));
+    spk::Preview P; P.light = std::getenv("PREVIEW_LIGHT") != nullptr; P.setup(&T, SR);
     std::vector<float> out; std::vector<float> buf(B);
     auto run = [&](double sec) { int n = (int)(sec * SR / B); for (int i = 0; i < n; i++) { P.process(buf.data(), B); out.insert(out.end(), buf.begin(), buf.end()); } };
     auto t0 = std::chrono::steady_clock::now();
@@ -42,6 +43,8 @@ int main(int argc, char** argv) {
         P.target.vibrato = P.cur.vibrato = 0.0;
         for (int w = 0; w < 4; w++) P.wv[w] = w == P.target.vowel ? 1.0 : 0.0;
         for (int m = 33; m <= 72; m++) { P.target.note = m; P.press(true); run(1.2); P.press(false); run(0.4); }
+    } else if (script == "one") {                                    // 1 s of the default ah (profiling)
+        P.press(true); run(1.0);
     } else if (script == "jumps") {                                  // octave jumps from silence: 40 <-> 64, 1 s each
         P.target.vibrato = P.cur.vibrato = 0.0;
         for (int k = 0; k < 6; k++) { P.target.note = k % 2 ? 64 : 40; P.press(true); run(1.0); P.press(false); run(0.6); }

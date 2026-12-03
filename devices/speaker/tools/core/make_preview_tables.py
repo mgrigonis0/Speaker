@@ -25,6 +25,9 @@ LARYNX = [0.0, 0.4, 0.8, 1.2, 1.6]       # body default 0.8 (Mainka 2015's singe
 JAW = [0.0, 0.5, 1.0]                     # body default 0 (SINGJAW off)
 VOWELS = [("ah", "ah[AA1]"), ("eh", "eh[EH1]"), ("ee", "ee[IY1]"), ("oo", "oo[UW1]")]
 REF_MIDI = 50.0
+# 2026-12-03 (user: the preview's CPU "we need those numbers down"): the trachea in 15 cells, not 45: a uniform tube,
+# a third of the network; held ah / oo / ee / ey within 0.4 dB in every band to 8 kHz (renders, 45 vs 15 cells)
+TRACH_N = int(os.environ.get("PREVIEW_TRACH_N", "15"))
 NOTES = [38, 42, 46, 50, 54, 58, 62, 66]
 
 WORKER = r'''
@@ -106,7 +109,7 @@ json.dump(res, sys.stdout)
 
 def point(v, lar, jaw, fixn=None):
     env = dict(os.environ, PROTO=PROTO, VOWELS=json.dumps(VOWELS), NOTES=json.dumps(NOTES), REF_MIDI=str(REF_MIDI),
-               V2_LARYNX=repr(lar), SPEAKER_SINGJAW=repr(jaw))
+               V2_LARYNX=repr(lar), SPEAKER_SINGJAW=repr(jaw), V2_TRACH_N=str(TRACH_N))
     if fixn:
         env["FIXN"] = str(fixn)
     if v != 0.0:

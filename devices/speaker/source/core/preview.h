@@ -123,6 +123,7 @@ struct Knobs { double voice = 0.0, larynx = 0.8, jaw = 0.0, breath = 5.7, folds 
                int vowel = 0; };
 
 struct Preview {
+    static int TERMS_EVERY;          // the cells' area terms every n samples (the areas glide over 64-sample blocks)
     const Tables* T = nullptr;
     Core core;
     Net blend;                                    // the network at the current voice
@@ -151,7 +152,7 @@ struct Preview {
         T = tables; hostSR = sr; step = FS / sr;
         blend = T->nets[0];
         mixNet(cur.voice);
-        core.init(blend);
+        core.init(blend); core.termsEvery = TERMS_EVERY;
         int nc = T->ncell;
         Ablk0.assign(nc, 0.0); Ablk1.assign(nc, 0.0); area.assign(nc, 0.0);
         for (int k = 0; k < 2; k++) {
@@ -259,7 +260,7 @@ struct Preview {
             rd += step;
         }
         // keep the read position near the write position (no drift)
-        if (!want && lungs == 0.0) { running = false; core.init(blend); o_prev = rz = 0; }
+        if (!want && lungs == 0.0) { running = false; core.init(blend); core.termsEvery = TERMS_EVERY; o_prev = rz = 0; }
     }
 
     void runBlock() {
@@ -316,4 +317,5 @@ struct Preview {
     void press(bool on) { if (on && !want) snapNote.store(true); want = on; }
 };
 
+inline int Preview::TERMS_EVERY = 16;   // 2026-12-03: -96 dB re the preview refreshed every sample, 1.4 x cheaper
 }  // namespace spk

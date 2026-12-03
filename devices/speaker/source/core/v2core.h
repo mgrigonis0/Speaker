@@ -194,6 +194,8 @@ struct Core {
         if (net.fp[28] > 0.0) rng.seed(7);
     }
 
+    int termsEvery = 1;              // cells' area terms recomputed every n samples (1: always; the render)
+    long nstep = 0;
     // a cell's own terms of its edges, from its area and length now
     inline void cellTerms(int c) {
         hA[c] = l[c] / (2 * A[c]); inv2[c] = 1 / (A[c] * A[c]); per[c] = 2 * std::sqrt(kPi * A[c]);
@@ -369,7 +371,8 @@ struct Core {
         nl4 = al2 * nl4 + (1.0 - al2) * k.noise;   // V2_JET2's state (off: kept in step with the Python)
         double uasp = 0.0;
         // the tract cells' own terms of their edges (each was computed once per neighbouring edge in the Python)
-        for (int c = 0; c < ndyn; c++) cellTerms(c);
+        // (the live preview may refresh them every few samples: its areas glide slowly; the render: every sample)
+        if (termsEvery <= 1 || (nstep++ % termsEvery) == 0) for (int c = 0; c < ndyn; c++) cellTerms(c);
         // ---- edges, kind by kind (each reads only the old pressures and its own old flow) ----
         for (int kk : {1, 0, 2, 3, 4, 5})
         for (int j : ek[kk]) {
@@ -493,9 +496,12 @@ struct Core {
                 u[j] = (uo + DT / N.eL[j] * (k.pl - p[b])) / (1 + DT * N.eR[j] / N.eL[j]);
             }
         }
-        for (int q = 0; q < 5; q++) {                // band-major: vectorises
-            double* h = hsb[q].data(); const double a_ = ah[q]; const double* uu = u.data();
-            for (int j = 0; j < ne; j++) h[j] += a_ * (uu[j] - h[j]);
+        if (N.bll > 0) {                             // the boundary layer's history (read only by it: skipped when off)
+            const double* __restrict uu = u.data();
+            for (int q = 0; q < 5; q++) {            // band-major: vectorises
+                double* __restrict h = hsb[q].data(); const double a_ = ah[q];
+                for (int j = 0; j < ne; j++) h[j] += a_ * (uu[j] - h[j]);
+            }
         }
         ucon = kmin <= ncell - 2 ? u[kmin] : u[N.klip];
         vj = aj * vj + (1 - aj) * std::fmax(ucon, 0.0) / amin;
