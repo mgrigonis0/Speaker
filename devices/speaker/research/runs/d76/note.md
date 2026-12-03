@@ -53,7 +53,10 @@ onset is counted from). Per man the medians, and the spread of his depth across 
 a moderate depth change; ours was a noisy resonator. The randomness method worked again, with one honest caveat: the
 best valley was found by a refining round, one of whose starts was a probe placed by hand.
 
-**Heard.** Pending: `listen/vib18_new.wav` (the knob's default depth) and `listen/vib60_new.wav` (60 c), today | new.
+**Heard.** User 2026-12-03 21:11 on `listen/vib18_new.wav` / `vib60_new.wav` (today | new): "yes, i like B, make B
+default". Default since then (body.json VIB2_RATE 5.215, VIB2_Q 1.604, VIB2_SINE 0.954, VIB2_EXT_SD 0.269,
+VIB2_DELAY 0.242; the preview's resonator the same: preview.h VIB_RATE / VIB_Q / VIB_SINE; render 2026-12-03b, core
+2026-12-03d).
 
 **Trace.** `d76_men.py` -> `d76_model.py` -> `d76_search.py fit`, `refine`, `check` -> `d76_listen.py`; Whisper:
 `prototype/d46_rend.py d76_new` + `asr_suite.py d76_new --norender` (SUITE_SET 3).

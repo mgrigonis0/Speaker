@@ -725,5 +725,35 @@
   "kind": "calibration",
   "since": "d74",
   "why": "No note-driven opening once the note is >= 1.75 x the vowel's F1 (sing over the resonance, keep the vowel). Measured: fitted to VocalSet men 1-8 (CC BY 4.0) with the one-jaw rule, d74_search.py winner A; held-out men 10-11, other notes, longer notes, Whisper re-checked (runs/d74/note.md). User 2026-12-03 08:51 on the d74 pairs (today | new): \"yeah, B versions sound better\" (the second halves: winner A), 08:52 \"yes, save. go\"."
+ },
+ "SPEAKER_VIB2_RATE": {
+  "value": "5.215",
+  "kind": "calibration",
+  "since": "d76",
+  "why": "The vibrato resonator and sine rate, Hz. Measured: fitted to VocalSet men 1-8 singing \"vibrato\" (CC BY 4.0), d76_search.py round 2 winner (rate 5.26 Hz, period CV 0.088, extent CV 0.156, onset 0.19 s, depth spread 0.24: inside the men's IQR; held-out men 20.8 -> 1.6). Whisper 0.526 -> 0.472 (two lines); chosen by ear. User 2026-12-03 21:11 on the d76 pairs (today | new, vib18_new / vib60_new): \"yes, i like B, make B default\". Previous: 5.45 (d37, the code's default)."
+ },
+ "SPEAKER_VIB2_Q": {
+  "value": "1.604",
+  "kind": "calibration",
+  "since": "d76",
+  "why": "The resonator quality (its noise share is small now). Measured: fitted to VocalSet men 1-8 singing \"vibrato\" (CC BY 4.0), d76_search.py round 2 winner (rate 5.26 Hz, period CV 0.088, extent CV 0.156, onset 0.19 s, depth spread 0.24: inside the men's IQR; held-out men 20.8 -> 1.6). Whisper 0.526 -> 0.472 (two lines); chosen by ear. User 2026-12-03 21:11 on the d76 pairs (today | new, vib18_new / vib60_new): \"yes, i like B, make B default\". Previous: 2.8 (d37, the code's default)."
+ },
+ "SPEAKER_VIB2_SINE": {
+  "value": "0.954",
+  "kind": "calibration",
+  "since": "d76",
+  "why": "The sustained sine share: a trained vibrato is close to a sine. Measured: fitted to VocalSet men 1-8 singing \"vibrato\" (CC BY 4.0), d76_search.py round 2 winner (rate 5.26 Hz, period CV 0.088, extent CV 0.156, onset 0.19 s, depth spread 0.24: inside the men's IQR; held-out men 20.8 -> 1.6). Whisper 0.526 -> 0.472 (two lines); chosen by ear. User 2026-12-03 21:11 on the d76 pairs (today | new, vib18_new / vib60_new): \"yes, i like B, make B default\". Previous: 0.3 (d37, the code's default)."
+ },
+ "SPEAKER_VIB2_EXT_SD": {
+  "value": "0.269",
+  "kind": "calibration",
+  "since": "d76",
+  "why": "The depth's spread across notes, sd in ln. Measured: fitted to VocalSet men 1-8 singing \"vibrato\" (CC BY 4.0), d76_search.py round 2 winner (rate 5.26 Hz, period CV 0.088, extent CV 0.156, onset 0.19 s, depth spread 0.24: inside the men's IQR; held-out men 20.8 -> 1.6). Whisper 0.526 -> 0.472 (two lines); chosen by ear. User 2026-12-03 21:11 on the d76 pairs (today | new, vib18_new / vib60_new): \"yes, i like B, make B default\". Previous: 0.6 (d37, the code's default)."
+ },
+ "SPEAKER_VIB2_DELAY": {
+  "value": "0.242",
+  "kind": "calibration",
+  "since": "d76",
+  "why": "The onset delay, uniform 0 .. this, s. Measured: fitted to VocalSet men 1-8 singing \"vibrato\" (CC BY 4.0), d76_search.py round 2 winner (rate 5.26 Hz, period CV 0.088, extent CV 0.156, onset 0.19 s, depth spread 0.24: inside the men's IQR; held-out men 20.8 -> 1.6). Whisper 0.526 -> 0.472 (two lines); chosen by ear. User 2026-12-03 21:11 on the d76 pairs (today | new, vib18_new / vib60_new): \"yes, i like B, make B default\". Previous: 0.2 (d37, the code's default)."
  }
 }

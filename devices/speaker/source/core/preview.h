@@ -217,16 +217,18 @@ struct Preview {
         double a = add * FL; pg = std::min(std::max(a, 0.0), PG * FL); a0 = a - pg;
     }
 
-    double vibCents() const { return cur.vibrato / std::sqrt(2.0) * (std::sqrt(1 - 0.09) * vx / vrms + 0.3 * std::sqrt(2.0) * std::sin(vph)); }
+    // d76 (the body's defaults since 2026-12-03): rate 5.215 Hz, Q 1.604, sine share 0.954 (VocalSet's trained men)
+    static constexpr double VIB_RATE = 5.215, VIB_Q = 1.604, VIB_SINE = 0.954;
+    double vibCents() const { return cur.vibrato / std::sqrt(2.0) * (std::sqrt(1 - VIB_SINE * VIB_SINE) * vx / vrms + VIB_SINE * std::sqrt(2.0) * std::sin(vph)); }
 
     // the vibrato's resonator, one control step (dt): x'' + (w / Q) x' + w^2 x = noise (as score.vibrato2, VIB2 rate / Q)
     void vibStep(double dt) {
-        const double w = 2 * kPi * 5.45, Qv = 2.8;
+        const double w = 2 * kPi * VIB_RATE, Qv = VIB_Q;
         double nz = gv.gauss() * std::sqrt(0.0099772 / dt);           // the Python's white noise per 1 / CPS step, scaled
         vv += dt * (-(w / Qv) * vv - w * w * vx + nz * w * w * 0.5);
         vx += dt * vv;
         vrms = std::sqrt(std::max(0.999 * vrms * vrms + 0.001 * vx * vx, 1e-12));
-        vph += 2 * kPi * 5.45 * dt; if (vph > 2 * kPi) vph -= 2 * kPi;
+        vph += 2 * kPi * VIB_RATE * dt; if (vph > 2 * kPi) vph -= 2 * kPi;
     }
 
     void smoothKnobs(double dt) {
