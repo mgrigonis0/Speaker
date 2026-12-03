@@ -72,7 +72,14 @@ three random restarts found the much better one, and the winners held on men, no
 2 open toward the men on high notes: about as close as today overall, ee on the top notes closer, ee at C4 over-opens.
 3 no drop in the Whisper suite: none (low suite identical, high 0.514 / 0.505). 4 the user's ear: pending.
 
-**Heard.** Pending: `listen/party_jaw1_A.wav` (the user's line at Jaw 1 cm, today | A) and `listen/high_moon_A.wav`
+**Correction (found when saving the default).** The scripts' "today" had OPEN_JAW_MAX 1.2 cm; the body's default was
+2.0 (body.json, d34). It only matters where the note needs more than 1.2 cm of jaw (ee near the top notes): chain 0's
+start, `d74_check.json`'s "today" row and the listening pairs' first halves at G4 are a capped today. The Jaw-knob
+results (MIDI 48), `d74_words.json` and every Whisper suite (run with the body's real defaults) are unaffected.
+
+**Heard.** User 2026-12-03 08:51: "yeah, B versions sound better" (the second halves = winner A); 08:52 "yes, save.
+go": winner A is the default (body.json SPEAKER_JAWC_T 0.792, JAWC_L 0.553, OPEN_K 1.426, OPEN_JAW_MAX 1.735,
+OPEN_ABOVE 1.753; render 2026-12-03a, preview tables regenerated, core 2026-12-03c). Files: `listen/party_jaw1_A.wav` (the user's line at Jaw 1 cm, today | A) and `listen/high_moon_A.wav`
 (a line climbing to G4 at Jaw 0, today | A). Not in git (wav).
 
 **Trace.** VocalSet takes -> `d74_vocalset.py` (`d74_measure.py`) -> `d74_vmap.py` -> `d74_search.py fit` ->

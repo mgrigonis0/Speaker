@@ -37,10 +37,10 @@
   "why": "d36: one pass with the geometric glottis (its onset alignment; F0 is exact). Was: the singer's ear, two passes (score.ear; control, kind b, clip and smoothing the bench's since R41): men failing vowels 3.0 %, p90 16 with the map and the breath (runs/b2_ear2), against 8.7 % with one pass; the same ear for the bench and typed text"
  },
  "SPEAKER_OPEN_K": {
-  "value": "1.35",
-  "kind": "hand-picked",
-  "since": "d34",
-  "why": "R1 kept >= 1.35 x the note (was 1.15, held). Our folds lock in a band ~0.8-0.95 x F1 (d34: the supraglottal acoustic pressure on the folds), so the tuning must clear it by more than sopranos' measured R1/F0 ~1.0-1.2 (Joliveau et al. 2004). With the jaw opening (SPEAKER_OPEN_MODE jaw, max 2 cm): soprano suite (+15 st) pitch within 50 cents 0.47 -> 0.73, >3 st 0.23 -> 0.05, ASR 0.350 -> 0.452; K 1.2: 0.52 / 0.375; K 1.5 (max 2.5): 0.79 / 0.399 (vowels too open). Alto (+10) 0.628 -> 0.621 (same pitch accuracy); men unchanged (0.705, identical lines). Previous: vowel opening with the note (resonance tuning, kind b): a vowel opens toward its row's open vowel until F1 = k x its note. HELD, NOT FITTED: on the women's fit songs (05 / 11) the declared objective ("
+  "value": "1.426",
+  "kind": "calibration",
+  "since": "d74",
+  "why": "F1 >= 1.43 x the note, now on the compensated posture (one jaw: the larger of the Jaw knob and the note's need). Measured: fitted to VocalSet men 1-8 (CC BY 4.0) with the one-jaw rule, d74_search.py winner A; held-out men 10-11, other notes, longer notes, Whisper re-checked (runs/d74/note.md). User 2026-12-03 08:51 on the d74 pairs (today | new): \"yeah, B versions sound better\" (the second halves: winner A), 08:52 \"yes, save. go\". Previous: 1.35 (R1 kept >= 1.35 x the note (was 1.15, held). Our folds lock in a band ~0.8-0.95 x F1 (d34: the supraglottal acoustic pressure on the folds), so the tuning must )."
  },
  "V2_EXPSEAL": {
   "value": "2",
@@ -301,10 +301,10 @@
   "why": "resonance tuning by opening the jaw (tongue body, blade and tip ride down d cm, lips + d/2): F1 rises, F2 holds (her ii 296/2455 -> 646/1852 at d 2), where the old line toward ae / aa moved F2 by 500-900 Hz (\"me\" -> \"make\"). Sundberg & Skoog 1997; Joliveau et al. 2004; Koeberlein et al. 2021."
  },
  "SPEAKER_OPEN_JAW_MAX": {
-  "value": "2.0",
-  "kind": "hand-picked",
-  "since": "d34",
-  "why": "the tongue's largest drop with the jaw, cm (sopranos' incisor openings reach ~2-3 cm at high notes); 1.2 left her ii at F1 549 (locked at C5); 2.5 with K 1.5 opened the vowels too far (ASR 0.399)."
+  "value": "1.735",
+  "kind": "calibration",
+  "since": "d74",
+  "why": "The jaw's largest opening for the note rule, cm. Measured: fitted to VocalSet men 1-8 (CC BY 4.0) with the one-jaw rule, d74_search.py winner A; held-out men 10-11, other notes, longer notes, Whisper re-checked (runs/d74/note.md). User 2026-12-03 08:51 on the d74 pairs (today | new): \"yeah, B versions sound better\" (the second halves: winner A), 08:52 \"yes, save. go\". Previous: 2.0 (the tongue's largest drop with the jaw, cm (sopranos' incisor openings reach ~2-3 cm at high notes); 1.2 left her ii at F1 549 (locked at C5); 2.5 with K 1.5 op)."
  },
  "SPEAKER_VLEAD": {
   "value": "1",
@@ -707,5 +707,23 @@
   "kind": "modelled",
   "since": "d72",
   "why": "the piriform fossae join the tract at their height (2.0 cm above the glottis) at every sample, between the cells around it, instead of the cell the line's first length rounded to at build (cell 5 vs 6: a held oo 3.9 / 6.8 dB above 1 kHz; a vowel's colour depended on how its line began; found by the live preview; runs/d72). Stanza 1 changes < 1 dB. User 09:05: \"If that fix is what makes sense, do it now\"; 09:20 on stanza 1 off / on: \"sounds okay, nothing out of the ordinary\"."
+ },
+ "SPEAKER_JAWC_T": {
+  "value": "0.792",
+  "kind": "calibration",
+  "since": "d74",
+  "why": "One jaw with the tongue compensating (score.jaw_posture): the tongue rises inside the jaw by 0.79 x its drop (task dynamics; bite-block vowels). At Jaw 1 cm party's ee 564/1543 -> 403/1739 Hz, music's oo 542 -> 401; Whisper at Jaw 1 0.334 -> 0.575, Jaw 0 low lines identical. Measured: fitted to VocalSet men 1-8 (CC BY 4.0) with the one-jaw rule, d74_search.py winner A; held-out men 10-11, other notes, longer notes, Whisper re-checked (runs/d74/note.md). User 2026-12-03 08:51 on the d74 pairs (today | new): \"yeah, B versions sound better\" (the second halves: winner A), 08:52 \"yes, save. go\"."
+ },
+ "SPEAKER_JAWC_L": {
+  "value": "0.553",
+  "kind": "calibration",
+  "since": "d74",
+  "why": "The lips close back by 0.55 x their part of the jaw's opening (with SPEAKER_JAWC_T). Measured: fitted to VocalSet men 1-8 (CC BY 4.0) with the one-jaw rule, d74_search.py winner A; held-out men 10-11, other notes, longer notes, Whisper re-checked (runs/d74/note.md). User 2026-12-03 08:51 on the d74 pairs (today | new): \"yeah, B versions sound better\" (the second halves: winner A), 08:52 \"yes, save. go\"."
+ },
+ "SPEAKER_OPEN_ABOVE": {
+  "value": "1.753",
+  "kind": "calibration",
+  "since": "d74",
+  "why": "No note-driven opening once the note is >= 1.75 x the vowel's F1 (sing over the resonance, keep the vowel). Measured: fitted to VocalSet men 1-8 (CC BY 4.0) with the one-jaw rule, d74_search.py winner A; held-out men 10-11, other notes, longer notes, Whisper re-checked (runs/d74/note.md). User 2026-12-03 08:51 on the d74 pairs (today | new): \"yeah, B versions sound better\" (the second halves: winner A), 08:52 \"yes, save. go\"."
  }
 }
