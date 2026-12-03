@@ -1082,6 +1082,45 @@ def _jaw(x, d):
     return y
 
 
+# d74 (runs/d74; SPEAKER_JAWC_T < 0 = off: the d34 / d61 rules above, unchanged): ONE jaw with the tongue and lips
+# compensating. The vowel's goals are its constrictions (tongue body, blade, tip) and its lip opening; when the jaw drops
+# d cm, the tongue rises inside it by JAWC_T x d and the lips close back by JAWC_L x their part (task dynamics: Saltzman &
+# Munhall 1989; bite-block speakers keep their vowels: Lindblom, Lubker & Gay 1979). The singer's jaw is the larger of
+# the Jaw knob (SINGJAW) and what the note needs (F1 >= OPEN_K x the note, bisected on the compensated posture, up to
+# OPEN_JAW_MAX), so the two no longer stack. JAWC_T, JAWC_L: searched against VocalSet's men (d74_search.py).
+JAWC_T = float(os.environ.get('SPEAKER_JAWC_T', '-1'))
+JAWC_L = float(os.environ.get('SPEAKER_JAWC_L', '0'))
+
+
+def _jawc(x, d):
+    y = np.array(x, float).copy(); y[[1, 4, 6]] -= d * (1.0 - JAWC_T); y[7] += 0.5 * d * (1.0 - JAWC_L)
+    return y
+
+
+def jaw_posture(v, fnote):
+    """d74: vowel v's posture on a note of fnote Hz (0 = no note rule) -> (shape, jaw cm, F1)"""
+    T = targets(); x0 = T[v]
+    key = ('jawc', v, int(round(fnote / 5.0)), SINGJAW, JAWC_T, JAWC_L, OPEN_K, OPEN_JAW_MAX, OPEN_ABOVE,
+           os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''))
+    if key in _OPEN_CACHE: return _OPEN_CACHE[key]
+    j0 = SINGJAW; xb = _jawc(x0, j0); fb = _f1(xb); r = (xb, j0, fb)
+    need = OPEN_K * fnote
+    if OPEN_K > 0 and fnote > 0 and np.isfinite(fb) and fb < need and OPEN_JAW_MAX > j0 \
+            and not (OPEN_ABOVE > 0 and fnote >= OPEN_ABOVE * fb):
+        top = _jawc(x0, OPEN_JAW_MAX)
+        if not _f1(top) >= need:
+            r = (top, OPEN_JAW_MAX, _f1(top))
+        else:
+            lo, hi = j0, OPEN_JAW_MAX
+            for _ in range(8):
+                m = 0.5 * (lo + hi); fm = _f1(_jawc(x0, m))
+                if np.isfinite(fm) and fm >= need: hi = m
+                else: lo = m
+            r = (_jawc(x0, hi), hi, _f1(_jawc(x0, hi)))
+    _OPEN_CACHE[key] = r
+    return r
+
+
 def opened(v, f1_need):
     """vowel v's target moved toward its open neighbour until F1 = f1_need (Hz); -> (shape, share moved, F1 reached)"""
     T = targets(); x0 = T[v]; f0_ = _f1(x0)
@@ -1439,14 +1478,22 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     nchunk = int(Tend * cps); tt = np.arange(nchunk) / cps
     P = np.array([T[v] for _, v in vt]); tv = np.array([t for t, _ in vt])
     opening = []
-    if OPEN_K > 0:
+    if JAWC_T >= 0:                                        # d74: one jaw, the tongue and lips compensating
+        if pitch is None:
+            ed = np.r_[0.0, np.cumsum([d for _, d, _ in notes])]
+            pitch = (np.r_[ed[:-1], ed[1:] - 1e-6], np.r_[[440.0 * 2 ** ((m - 69) / 12.0) for m, _, _ in notes] * 2])
+            o = np.argsort(pitch[0]); pitch = (pitch[0][o], pitch[1][o])
+        for j, (fv, (t, v)) in enumerate(zip(vowel_notes(vt, pitch, Tend - TAIL, cps), vt)):
+            if v not in T or v == 'sil': continue
+            P[j], a, f1 = jaw_posture(v, fv); opening.append((float(t), v, round(fv, 1), round(a, 3), round(f1, 1)))
+    elif OPEN_K > 0:
         if pitch is None:                                  # typed text: the score's notes (midi, dur) back to back
             ed = np.r_[0.0, np.cumsum([d for _, d, _ in notes])]
             pitch = (np.r_[ed[:-1], ed[1:] - 1e-6], np.r_[[440.0 * 2 ** ((m - 69) / 12.0) for m, _, _ in notes] * 2])
             o = np.argsort(pitch[0]); pitch = (pitch[0][o], pitch[1][o])
         for j, (fv, (t, v)) in enumerate(zip(vowel_notes(vt, pitch, Tend - TAIL, cps), vt)):
             P[j], a, f1 = opened(v, OPEN_K * fv); opening.append((float(t), v, round(fv, 1), round(a, 3), round(f1, 1)))
-    if SINGJAW > 0:
+    if SINGJAW > 0 and JAWC_T < 0:
         P = np.array([_jaw(p, SINGJAW) if v in T and v != 'sil' else p for p, (_, v) in zip(P, vt)])
     x = np.empty((nchunk, 9)); x[:] = P[0]
     sj = np.ones((nchunk, len(vt) + 1)); sj[:, len(vt)] = 0.0

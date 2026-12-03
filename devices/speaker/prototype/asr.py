@@ -12,9 +12,9 @@ def pipe():
         _P = pipeline('automatic-speech-recognition', model=os.environ.get('ASR_MODEL', 'openai/whisper-small.en'), device='cpu')
     return _P
 def load(fn):
-    import soundfile as sf
+    from scipy.io import wavfile
     from scipy.signal import resample_poly
-    x, sr = sf.read(fn); x = x if x.ndim == 1 else x.mean(1)
+    sr, x = wavfile.read(fn); x = x.astype(float); x = x if x.ndim == 1 else x.mean(1)
     x = resample_poly(x, 16000, sr) if sr != 16000 else x
     return (x / (np.abs(x).max() + 1e-9) * 0.9).astype(np.float32)
 def transcribe(fn):
