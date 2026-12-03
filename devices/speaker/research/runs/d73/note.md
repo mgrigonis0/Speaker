@@ -13,7 +13,7 @@ that "sounds amateurish"): is it the brain (what the planner commands: postures,
 fitted targets); the loud ending: the brain (the same breath rule for every note); r and y: the brain's timing;
 vibrato: the brain.
 
-## Evidence
+**Evidence.** Six measurements, one per fault:
 
 **1. oo and ee: three readings in one unit** (F1 / F2 / F3 Hz; target = the posture table's shape through the
 physics as a still tube, `v2.impulse`; command = the tube the planner commands over the vowel's middle; sound = Burg
