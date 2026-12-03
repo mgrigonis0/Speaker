@@ -317,6 +317,8 @@ VIB_RATE, VIB_SD = float(os.environ.get('SPEAKER_VIB_RATE', '5.2')), float(os.en
 VIB2_RATE = float(os.environ.get('SPEAKER_VIB2_RATE', '5.45')); VIB2_Q = float(os.environ.get('SPEAKER_VIB2_Q', '2.8'))
 VIB2_SINE = float(os.environ.get('SPEAKER_VIB2_SINE', '0.3')); VIB2_EXT = float(os.environ.get('SPEAKER_VIB2_EXT', '18'))
 VIB2_MIN = float(os.environ.get('SPEAKER_VIB2_MIN', '0.45'))
+VIB2_EXT_SD = float(os.environ.get('SPEAKER_VIB2_EXT_SD', '0.6'))     # d76: the depth's spread across notes (sd in ln)
+VIB2_DELAY = float(os.environ.get('SPEAKER_VIB2_DELAY', '0.2'))       # d76: the onset delay, uniform 0..this, s
 
 
 # d38 (SPEAKER_F0SHAPE=1, runs/d38): the note change as singers sing it. Measured on the NUS-48E sung library (d38_f0trans*,
@@ -466,8 +468,8 @@ def vibrato2(f0, notes, cps):
             out = out / (np.std(out[n // 3:]) + 1e-9)                           # unit rms (sustained part)
             sine = np.sqrt(2) * np.sin(2 * np.pi * VIB2_RATE * u + rng.uniform(0, 2 * np.pi))
             sig = np.sqrt(1 - VIB2_SINE ** 2) * out + VIB2_SINE * sine          # rms 1
-            ext = VIB2_EXT * np.exp(0.6 * rng.standard_normal())               # half peak-to-peak, cents
-            dl = rng.uniform(0.0, 0.2)
+            ext = VIB2_EXT * np.exp(VIB2_EXT_SD * rng.standard_normal())               # half peak-to-peak, cents
+            dl = rng.uniform(0.0, 0.2) * (VIB2_DELAY / 0.2)
             g = np.clip((u - dl) / 0.15, 0, 1); g = 0.5 - 0.5 * np.cos(np.pi * g)
             g *= np.clip((t + d - tt[s_]) / 0.08, 0, 1)                         # settle before the next note
             c[s_] = g * ext / np.sqrt(2) * sig                                   # rms = ext / sqrt 2 (a sine's)
