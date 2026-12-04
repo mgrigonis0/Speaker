@@ -542,6 +542,11 @@ def vibrato(f0, notes, cps, delay=0.15, ramp=0.25, min_note=0.4):
     return f0 * 2 ** (st / 12)
 
 
+R_LIGHT = float(os.environ.get('SPEAKER_R_LIGHT', '0'))     # d77: the r's posture toward ah by this share (0 = off)
+YHOLD_K = float(os.environ.get('SPEAKER_YHOLD_K', '1'))     # d77: the y's hold x this (1 = off)
+Y_CARRY = float(os.environ.get('SPEAKER_Y_CARRY', '0'))     # d77: the vowel after y keeps this share of the y's tongue
+
+
 def targets():
     if not _T:
         G = json.load(open(os.path.join(REN, 'g_vowels.json')))['male']
@@ -589,6 +594,11 @@ def targets():
             # d38 (SPEAKER_WOPEN): the w's lip opening (height) x W_OPEN. Real singers' w in "word(s)" (GTSinger n 52) sits
             # -2.5 dB under its vowel (300-3000 Hz), ours -8.7 dB: our w is narrower than sung ones. Calibrated on that level.
             _T['w'] = _T['w'].copy(); _T['w'][7] = _T['w'][7] * W_OPEN
+        if R_LIGHT > 0:
+            # d77 (runs/d77): singers' r is light. VocalSet's men singing "Row row row" dip F3 to ~0.85 of the vowel's
+            # (r 1900-2100 Hz); ours to ~0.61-0.71 (1550). The r's posture moved toward the neutral ah by R_LIGHT
+            # (a weaker bunching / retroflexion: undershoot of the constriction), fitted with its timing (d77_search.py).
+            _T['r'] = _T['r'] + R_LIGHT * (_T['ah'] - _T['r'])
         _T['R'] = json.load(open(os.path.join(REN, 'g_vowels.json')))['R']
         _T['A'] = GTR.anatomy(GV.REF)
         if os.environ.get('SPEAKER_VFIT40', '0') == '1' and os.path.exists(os.path.join(REN, 'g_vowels_d40.json')):
@@ -641,7 +651,7 @@ def _kind(ph, coda=False):
     if ph == 'R': return 'liquid', HOLD['r']
     if ph == 'L': return 'liquid', HOLD['l']
     if ph == 'W': return 'glide', (W_HOLD if W_HOLD > 0 else HOLD['w']) - 2 * GLIDE_TR
-    if ph == 'Y': return 'glide', HOLD['y'] - 2 * GLIDE_TR
+    if ph == 'Y': return 'glide', HOLD['y'] * YHOLD_K - 2 * GLIDE_TR
     raise KeyError(ph)
 
 
@@ -1375,6 +1385,14 @@ def timeline(sylls, P0=5.7):
                 vs.append('er')
             elif p == 'ER': vs.append('ah'); ev.append(('liquid', 'R', tc + 0.3 * (t_end - coda_d - tc), t_end - coda_d))
             else: vs.append(VOWEL[p])
+        if Y_CARRY > 0 and onset and onset[-1] == 'Y' and vs and vs[0] in targets():
+            # d77 (runs/d77): the vowel after y keeps some of the y's front tongue (carry-over coarticulation): the
+            # tongue's 7 numbers moved toward the j's by Y_CARRY, lips and the rest the vowel's own. VocalSet's men sing
+            # "your" with F2 ~1500 after the y (ours 915); d73: the tenor's oo after y 1365 (ours 1065).
+            T_ = targets(); nm = vs[0] + '@y'
+            if nm not in T_:
+                b_ = np.array(T_[vs[0]], float).copy(); b_[:7] += Y_CARRY * (np.asarray(T_['j'], float)[:7] - b_[:7]); T_[nm] = b_
+            vs[0] = nm
         tc = max(tc, t)
         if onset:
             o0 = [e for e in ev if e[1] == onset[0] and e[3] <= tc + 1e-9][-1]
