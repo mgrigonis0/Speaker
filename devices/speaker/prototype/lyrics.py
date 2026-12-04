@@ -135,6 +135,14 @@ def respell(inner):
     for k, p in enumerate(pieces):
         key = re.sub(r"[^a-z']", '', p.lower())
         ph = [re.sub(r'\d', '', x) for x in d[key][0]] if key in d else _rules(p)
+        if key not in d:
+            # one syllable per piece: vowel letters side by side are one vowel ("zhion" -> zh-uh-n, not zh-ih-ah-n):
+            # unstressed -> the schwa (AH), stressed -> the last of them (2026-12-05: "[yew-row-VEE-zhion]" sang 5)
+            q = []
+            for x in ph:
+                if x in VOWELS and q and q[-1] in VOWELS: q[-1] = x if k == st else 'AH'
+                else: q.append(x)
+            ph = q
         if not any(x in VOWELS for x in ph): ph = ph + ['AH']           # a piece always sings (one syllable each)
         out += [x + ('1' if k == st else '0') if x in VOWELS else x for x in ph]
     return out
