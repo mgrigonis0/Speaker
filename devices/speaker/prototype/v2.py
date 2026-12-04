@@ -1538,7 +1538,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
         # the pressure against the phrase's highest: with a breath that follows the notes the old test left every voiced
         # hold below the top note without its expansion (plan revision 5, decision 4; runs/s2b). Identical at constant
         # pressure (Pl = P0 x lung's shape), so the gate's sound print does not move.
-        env = lung(N, 1.0); emax = float(env.max())
+        env = lung(N, 1.0, onset=float(os.environ.get('SPEAKER_BREATH_RISE', '0.45'))); emax = float(env.max())  # the planner's rise
         for a_, b_ in holds:
             # expansion serves ongoing voicing: no expansion before the breath is up (a sealed cavity enlarged with no
             # inflow sucks: the line-initial g of "Give" made a +37 dB implosive release)

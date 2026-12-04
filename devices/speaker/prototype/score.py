@@ -111,7 +111,8 @@ _ART = {**{p: 'lips' for p in ('p', 'b', 'm', 'f', 'v', 'w')},
 # (opening), peak speed 23 / 19 cm/s. A minimum-jerk path covers 10-90 % in 0.507 of its time, so the whole gesture is
 # 0.096 / 0.507 = 0.189 s closing, 0.120 / 0.507 = 0.237 s opening (was CV_TRANS 0.035 s both ways, hand-picked).
 # Read speech, not singing (declared). SPEAKER_KIN=0 restores CV_TRANS.
-ONSET = 0.45        # s, the breath's rise at a phrase onset (the old engine's singer.ONSET; v2.lung uses the same)
+ONSET = float(os.environ.get('SPEAKER_BREATH_RISE', '0.45'))  # s, the breath's rise at a phrase onset (the old engine's
+# singer.ONSET; v2.lung's default). 2026-12-05 the user: "the breath Is usually before you sing, not as you start singing"
 KIN_MRI = os.environ.get('SPEAKER_KIN', '1') == '1'
 KIN_CLOSE, KIN_OPEN = 0.096 / 0.507, 0.120 / 0.507
 # Step 4 (st4-a, 2026-11-12; runs/st4): people's lips and tongue are near their PEAK speed at the instant of closure and
@@ -917,7 +918,7 @@ def breath(f0_frames, cps, N, t_voice=None, start=None):
     start (s), as the ear placed it (SPEAKER_ONSET=2); None = the rule in force"""
     import v2
     if BREATH_P <= 0:
-        return v2.lung(N, 5.7, start=start or 0.0)
+        return v2.lung(N, 5.7, onset=ONSET, start=start or 0.0)
     P = breath_frames(f0_frames, cps) * dyn_gain(len(f0_frames), cps)
     Ps = np.interp(np.arange(N) / v2.FS, np.arange(len(P)) / cps, P)
     start = 0.0 if start is None else float(start)
@@ -929,8 +930,8 @@ def breath(f0_frames, cps, N, t_voice=None, start=None):
             # 1.4 + 0.6 (f0 / f_nat)^2 + PTHX x rest half-gap, cmH2O; P_ONSET_THR 3.88 was measured on the old folds and
             # put the voice of vowel starts 39-59 ms before the first label)
             thr = geo_onset_thr(float(f0_frames[min(len(f0_frames) - 1, int(t_voice * cps))]))
-        start = max(0.0, t_voice - 0.45 * (2 / np.pi) * np.arcsin(np.sqrt(min(1.0, thr * 980.0 / pt if pt > 1000 else thr / pt))))
-    return v2.lung(N, 1.0, start=start) * Ps
+        start = max(0.0, t_voice - ONSET * (2 / np.pi) * np.arcsin(np.sqrt(min(1.0, thr * 980.0 / pt if pt > 1000 else thr / pt))))
+    return v2.lung(N, 1.0, onset=ONSET, start=start) * Ps
 
 
 # 3b-2 (runs/b2, 2026-11-11): the pitch command through the body's own map F0(Q, pressure, F1) (pitch_map2.py, measured on

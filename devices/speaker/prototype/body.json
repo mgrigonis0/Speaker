@@ -755,5 +755,11 @@
   "kind": "calibration",
   "since": "d76",
   "why": "The onset delay, uniform 0 .. this, s. Measured: fitted to VocalSet men 1-8 singing \"vibrato\" (CC BY 4.0), d76_search.py round 2 winner (rate 5.26 Hz, period CV 0.088, extent CV 0.156, onset 0.19 s, depth spread 0.24: inside the men's IQR; held-out men 20.8 -> 1.6). Whisper 0.526 -> 0.472 (two lines); chosen by ear. User 2026-12-03 21:11 on the d76 pairs (today | new, vib18_new / vib60_new): \"yes, i like B, make B default\". Previous: 0.2 (d37, the code's default)."
+ },
+ "SPEAKER_BREATH_RISE": {
+  "value": "0.08",
+  "kind": "hand-picked",
+  "since": "2026-12-05",
+  "why": "The breath's rise at a line's start, s (raised cosine). User 2026-12-05 01:02: \"the breath Is usually before you sing, not as you start singing ... so just dont simulate the breath at the start\" (every render faded in: the 0.45 s rise put the first vowel ~9 dB under its own steady level for ~0.2 s). 0.08 s: the pressure is up before the first vowel (the lead-in shrinks 0.315 -> 0.086 s on \"row\"); what is left of the swell is the folds' own build-up (V2_GEO_ONSET 0.07 s), ~-4 dB at 50 ms. Previous: 0.45 (the old engine's singer.ONSET)."
  }
 }
