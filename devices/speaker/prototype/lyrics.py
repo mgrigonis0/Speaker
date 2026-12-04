@@ -27,7 +27,8 @@ _dict = None
 
 
 # d53: tokens: word[ARPABET], word{IPA} / {IPA} (punctuation inside the braces is the transcription's own), plain words
-_TOK = re.compile(r"[^\s\[\{]*\{[^\}]*\}|[^\s\[]+\[[^\]]*\]|[^\s]+")
+# 2026-12-04 (the user): [dee-jay] alone = a word written as it sounds (see respell)
+_TOK = re.compile(r"[^\s\[\{]*\{[^\}]*\}|[^\s\[]+\[[^\]]*\]|\[[^\]]*\]|[^\s]+")
 
 
 def _tokens(text):
@@ -78,8 +79,71 @@ def _strip(p):
 STRESS, WORD_START = [], []
 
 
+# ---- respelling: [dee-jay] (the user, 2026-12-04: "I jsut write something In brackets with a hyphen, example 'my friend
+# Is a [dee-jay]'"; "capitalisation Is where the stressed syllable"). One syllable per hyphen piece, as written; each piece
+# is the dictionary's word when it is one ("dee", "jay"), else read by the respelling rules below (dictionary
+# pronunciation keys: ee as in see, ay as in day, oo as in food, ah as in father ...). The piece with a capital letter
+# carries the stress, else the first. Brackets holding only ARPAbet codes keep their old meaning.
+_ARPA_ALL = VOWELS | {'B', 'CH', 'D', 'DH', 'F', 'G', 'HH', 'JH', 'K', 'L', 'M', 'N', 'NG', 'P', 'R', 'S', 'SH', 'T', 'TH',
+                      'V', 'W', 'Y', 'Z', 'ZH'}
+# longest first; values: ARPAbet (vowels without stress digits)
+_RS_V = [('eye', ['AY']), ('igh', ['AY']), ('air', ['EH', 'R']), ('eer', ['IH', 'R']), ('ear', ['IH', 'R']),
+         ('ee', ['IY']), ('ea', ['IY']), ('ay', ['EY']), ('ai', ['EY']), ('ey', ['EY']), ('oo', ['UW']), ('ou', ['AW']),
+         ('ow', ['AW']), ('oy', ['OY']), ('oi', ['OY']), ('aw', ['AO']), ('au', ['AO']), ('oh', ['OW']), ('oa', ['OW']),
+         ('ah', ['AA']), ('uh', ['AH']), ('uu', ['UH']), ('ar', ['AA', 'R']), ('or', ['AO', 'R']), ('er', ['ER']),
+         ('ur', ['ER']), ('ir', ['ER']), ('a', ['AE']), ('e', ['EH']), ('i', ['IH']), ('o', ['AA']), ('u', ['AH'])]
+_RS_C = [('tch', ['CH']), ('ch', ['CH']), ('sh', ['SH']), ('zh', ['ZH']), ('th', ['TH']), ('dh', ['DH']), ('ng', ['NG']),
+         ('ph', ['F']), ('ck', ['K']), ('qu', ['K', 'W']), ('x', ['K', 'S']), ('c', ['K']), ('j', ['JH']), ('g', ['G']),
+         ('h', ['HH']), ('w', ['W']), ('y', ['Y']), ('b', ['B']), ('d', ['D']), ('f', ['F']), ('k', ['K']), ('l', ['L']),
+         ('m', ['M']), ('n', ['N']), ('p', ['P']), ('r', ['R']), ('s', ['S']), ('t', ['T']), ('v', ['V']), ('z', ['Z'])]
+_MAGIC = {'a': 'EY', 'e': 'IY', 'i': 'AY', 'o': 'OW', 'u': 'UW'}
+
+
+def _is_respell(inner):
+    items = inner.split()
+    return not (items and all(re.sub(r'\d$', '', p) in _ARPA_ALL for p in items))
+
+
+def _rules(piece):
+    """one respelled piece -> ARPAbet (no stress digits)"""
+    w = re.sub(r'[^a-z]', '', piece.lower()); out = []; i = 0
+    m = re.match(r'^([^aeiouy]+)le$', w)                     # a syllabic l: "dle" -> d-uh-l
+    if m: return _rules(m.group(1)) + ['AH', 'L']
+    m = re.match(r'^(.*?)([aeiou])([^aeiouwy])e$', w)         # magic e: "nite", "kate"
+    if m and not re.search(r'[aeiou]', m.group(1)[-1:] or 'x'):
+        tail = _rules(m.group(1)) if m.group(1) else []
+        return tail + [_MAGIC[m.group(2)]] + _rules(m.group(3))
+    while i < len(w):
+        if w[i] == 'y' and (i + 1 == len(w) or w[i + 1] not in 'aeiou') and i > 0:   # y as a vowel: "my" -> AY
+            out.append('AY'); i += 1; continue
+        hit = None
+        for k, ph in _RS_V + _RS_C:
+            if w.startswith(k, i):
+                hit = (k, ph); break
+        if hit is None: i += 1; continue
+        k, ph = hit
+        if out and ph == out[-1:] and ph[0] not in VOWELS: i += len(k); continue      # doubled letters: one sound
+        out += ph; i += len(k)
+    return out
+
+
+def respell(inner):
+    """'dee-JAY' -> ARPAbet WITH stress digits"""
+    pieces = [p for p in inner.split('-') if p.strip()]
+    st = next((k for k, p in enumerate(pieces) if re.search(r'[A-Z]', p)), 0)
+    d = _cmu(); out = []
+    for k, p in enumerate(pieces):
+        key = re.sub(r"[^a-z']", '', p.lower())
+        ph = [re.sub(r'\d', '', x) for x in d[key][0]] if key in d else _rules(p)
+        if not any(x in VOWELS for x in ph): ph = ph + ['AH']           # a piece always sings (one syllable each)
+        out += [x + ('1' if k == st else '0') if x in VOWELS else x for x in ph]
+    return out
+
+
 def _raw(word):
     """the word's phones WITH stress digits (dictionary or [override]); [] if unknown"""
+    m = re.match(r"^\[(.+)\]$", word)
+    if m and _is_respell(m.group(1)): return respell(m.group(1))
     m = re.match(r"^(.*?)\{(.+)\}$", word)
     if m:
         import ipa
@@ -102,6 +166,7 @@ def pron(word):
         return [_strip(p) for p in ipa.to_arpa(m.group(2))]
     m = re.match(r"^(.*?)\[(.+)\]$", word)
     if m:
+        if not m.group(1) and _is_respell(m.group(2)): return [_strip(p) for p in respell(m.group(2))]
         return [_strip(p) for p in m.group(2).split()]
     w = re.sub(r"[^a-z']", '', word.lower().replace('-', ''))
     d = _cmu()

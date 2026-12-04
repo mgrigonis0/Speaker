@@ -28,6 +28,10 @@ xattr -dr com.apple.quarantine ~/Documents/Max\ 8/Library/Speaker
 - **Lyrics:** click the dark box and type. Separate the song's lines with `/`, for example
   `give me the moon / and I will sing`. Under the box you see how Speaker splits the words into syllables. Words
   with a `?` are not in its dictionary yet.
+- **Words it doesn't know:** write them in square brackets the way they sound, with a hyphen between syllables:
+  `my friend is a [dee-jay]`. Each piece is one syllable (one note). Spell the sounds as in a dictionary's
+  pronunciation guide: `ee` as in see, `ay` as in day, `oo` as in food, `ah` as in father, `oh` as in go, `j` as in
+  jam. Capitalise the stressed syllable: `[dee-JAY]`; otherwise the first one is stressed.
 - **Tune and rhythm:** in a MIDI clip on Speaker's track, write one note per syllable, in order. Line 1 of the lyrics
   (up to the first `/`) takes the first notes, line 2 the next, and so on. Each line starts where its first note is.
 - **Render:** click the clip so it shows in Live's clip view, then press **Render**. Singing takes longer than the

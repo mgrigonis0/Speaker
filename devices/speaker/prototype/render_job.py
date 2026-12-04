@@ -26,7 +26,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "2026-12-03b"
+VERSION = "2026-12-04a"
 SELFTEST = {"text": "Give me the moon", "notes": [[50, 0.35], [50, 0.35], [50, 0.35], [50, 0.35]]}
 
 
@@ -71,6 +71,10 @@ def syllables(path):
                 ok = True
             except Exception:
                 n, ok = 0, False
+            m_ = re.match(r"^\[(.+)\]$", t)
+            if m_ and LY._is_respell(m_.group(1)):           # [dee-jay]: the user's own syllables are the split
+                words.append({"w": m_.group(1), "n": n, "known": ok, "split": m_.group(1)})
+                continue
             w = re.sub(r"\[.*\]|\{.*\}", "", t)
             groups = [m.start() for m in re.finditer(r"[aeiouy]+", w.lower())]
             if ok and len(groups) == n and n > 1:
