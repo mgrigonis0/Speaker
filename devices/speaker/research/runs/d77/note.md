@@ -49,7 +49,9 @@ entry and exit and a slightly weaker constriction; the y's transitions faster, w
 into the vowel. Our r stays somewhat deeper than the men's medians (0.68-0.79 vs 0.78-0.87) but inside their spread.
 The speech recogniser reads the candidate better. Off until the user hears it.
 
-**Heard.** Pending: `listen/userline_new.wav`, `listen/row_new.wav`, `listen/stream_new.wav` (today | candidate).
+**Heard.** User 2026-12-04 20:50 on `listen/userline_new.wav`, `row_new.wav`, `stream_new.wav` (today | candidate):
+"honestly, our version Is better ... the B version Is too unpronouned". Rejected: stays OFF, today's r and y kept. The
+men's lighter r measures closer but sounds under-articulated in our voice; ears over numbers.
 
 **Trace.** `d77_row.py singers` -> `d77_singers.json`; `d77_row.py model` -> `d77_model_today.json`;
 `d77_search.py fit` (-> `d77_search_r1.json`), `fit2`, `check`; `d77_listen.py`; Whisper: `d46_rend.py d77_new` with the
