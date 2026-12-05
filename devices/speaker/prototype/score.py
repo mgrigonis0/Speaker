@@ -569,16 +569,6 @@ def targets():
         if EYN:
             for v, r in json.load(open(os.path.join(REN, 'g_ey_d32.json'))).items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
-        _fv = os.environ.get('SPEAKER_FEMV84', '')
-        if _fv and not os.path.isabs(_fv): _fv = os.path.join(os.path.dirname(os.path.abspath(__file__)), _fv)
-        if _fv and os.path.exists(_fv):
-            # d84 (runs/d84): her own postures for a e i o u (aa eh ii oo uu), fitted in her anatomy to VocalSet's women
-            # (CC BY 4.0) with the engine's miss corrected; along the voice axis as FEMV (the man unchanged)
-            import v2 as _v2
-            s_ = float(np.clip(_v2.VOICE_T, 0.0, 1.0))
-            if s_ > 0:
-                for k_, r_ in json.load(open(_fv)).items():
-                    if k_ in _T: _T[k_] = _T[k_] + s_ * (np.array(r_['x']) - _T[k_])
         if os.environ.get('SPEAKER_VOPEN', '0') == '1' and os.path.exists(os.path.join(REN, 'g_open_d37.json')):
             # d37 (least effort): the o-family targets refitted to their own formants with the pharynx >= the epilarynx's
             # 0.30 cm^2 (they pinched it to 0.18-0.27 for no articulatory reason; d37_vopen.py). Applied after the d31 / d32
@@ -634,6 +624,13 @@ def targets():
             if s_ > 0:
                 for k_, r_ in json.load(open(os.path.join(REN, 'g_vowels_fem_d37.json'))).items():
                     if k_ in _T: _T[k_] = _T[k_] + s_ * (np.array(r_['x']) - _T[k_])
+        _vx = os.environ.get('SPEAKER_VOWX', '')
+        if _vx and not os.path.isabs(_vx): _vx = os.path.join(os.path.dirname(os.path.abspath(__file__)), _vx)
+        if _vx and os.path.exists(_vx):
+            # d97 (runs/d97): the man's (both voices' base) postures for named vowels, refitted (uu, oo: rounded with the
+            # larynx lowered with the lips' protrusion, SPEAKER_RNDLAR); her own (SPEAKER_FEMV84) still replaces them for her
+            for k_, r_ in json.load(open(_vx)).items():
+                if k_ in _T: _T[k_] = np.array(r_['x'])
         _fv = os.environ.get('SPEAKER_FEMV84', '')
         if _fv and not os.path.isabs(_fv): _fv = os.path.join(os.path.dirname(os.path.abspath(__file__)), _fv)
         if _fv and os.path.exists(_fv):
