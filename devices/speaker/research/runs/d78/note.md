@@ -8,6 +8,11 @@ straight + vibrato, vowels a e i o u. Ours: held vowels (0.9 s, d74's vowel map 
 V2_BODY=female (today: Vorperian/Story-style non-uniform tract scaling FEM y 0.767 x 0.956, folds x 1/1.6, airways
 x 0.87, the d36 geometric fold between Birkholz's male and female settings) and on the man.
 
+**Prediction.** Her close vowels over-open (the men's rule) and her voice source is too clean and too bright for a
+woman: women are breathier with a steeper spectrum (Hanson & Chuang 1999).
+
+**Mechanism under test.** None changed: a measuring run of today's female body and brain.
+
 **Measurement** (`d78_measure.py`, both sides): d74's held-semitone formants (Burg; women 5500 Hz, men 5000) plus the
 voice-quality measures that separate women's voices from men's (Hanson & Chuang 1999; Klatt & Klatt 1990): H1-H2 and
 H1-A3 (harmonics, uncorrected), CPP (Praat CPPS). Bands: women 55-62 / 65-72, men 45-52 / 55-62.
@@ -44,6 +49,8 @@ H1-A3 (harmonics, uncorrected), CPP (Praat CPPS). Bands: women 55-62 / 65-72, me
 
 Also found for the man (later): our male voice lacks the treble near F3 that VocalSet's trained men have (H1-A3 ~16
 vs ~1 dB): a candidate for the "quality" round.
+
+**Heard.** The user's earlier verdict on the female voice (2026-12-05): "like a womanly man's voice". No new pair.
 
 **Next** (each with the user's go): 1. her voice source (fold closure / chink / breath), fitted to the women's tilt,
 CPP and H1-H2, ear-checked; 2. the opening rule on the women; 3. her tract (F3, back vowels).
