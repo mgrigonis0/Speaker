@@ -799,10 +799,10 @@
   "why": "Her breath by her own size: the female end of the voice axis takes the length rule's reference (F_REF / FOLD_L, 312 Hz) instead of her folds' tension note (203 Hz), blended by VOICE_T; the man unchanged. Her pressure on C4-F5 9-12 -> 6-8 cmH2O (people: a woman ~3.5 cmH2O at 350 Hz, a man 6.6, Titze 1992; the November debt, d81). VocalSet women: held-out 1.68 -> 1.33, tilt closer (d82). User 2026-12-05 07:38 on her_breath.wav (today | new): \"B is better\" (after \"If you prefer the second half, I'll make it her default\")."
  },
  "SPEAKER_FEMV84": {
-  "value": "fem_vowels_d95.json",
+  "value": "fem_vowels_d96.json",
   "kind": "rule",
-  "since": "d95",
-  "why": "Her own vowel shapes for aa eh ii oo uu (fem_vowels_d95.json, a copy of runs/d95/d95_vowels.json): the man's vowels at MIDI 55-60 x the women / men F1 / F2 ratios of Hillenbrand et al. 1995, fitted in her anatomy (V2_FEM_Y 0.836) with the engine miss corrected; along the voice axis, the man unchanged. d93 (user 23:35 \"B is better\") refitted for d95's pharynx; user 2026-12-06 00:10: \"yeah, keep B\"."
+  "since": "d96",
+  "why": "Her own vowel shapes for aa eh ii oo uu (fem_vowels_d96.json, a copy of runs/d96/d96_vowels.json): the man's vowels at MIDI 55-60 x Hillenbrand et al. 1995's women / men F1 / F2 ratios, fitted in her anatomy (V2_FEM_Y 0.836, V2_SING_F 0) with the engine miss corrected; the man unchanged. Refit of d93 / d95 for d96's posture; user 2026-12-06 00:26: \"b is better\"."
  },
  "SPEAKER_OPEN_K_F": {
   "value": "1.0",
@@ -815,5 +815,11 @@
   "kind": "rule",
   "since": "d88",
   "why": "Her opening ratio applies to ee (ii) only; u keeps the men's opening for clarity (d86 / d87: a closed u, as VocalSet's classical women sing it, loses \"who knew\" 2-3 dB). User 09:41: \"yes kee the part B I liked\"."
+ },
+ "V2_SING_F": {
+  "value": "0",
+  "kind": "physics",
+  "since": "d96",
+  "why": "Her share of the men's classical singing posture (Mainka et al. 2015, 13 men: larynx 8 mm lower, hypopharynx +21.9 %): none; female singers enlarge the epilaryngeal tube instead (Lyubarskaya et al. 2024, 11 women); how far women lower the larynx is unknown (0-8 mm: a dart later). Along the voice axis, the man unchanged. User 2026-12-06 00:26 on man_woman_today / man_woman_ownposture: \"B sounds more like a woman, but maybe just a tiny bit over the top, but yeah, b is better\"."
  }
 }

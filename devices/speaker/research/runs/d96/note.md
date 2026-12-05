@@ -15,8 +15,8 @@ refitted in that body (`d96_vfit.py`, with d95's pharynx and d93's targets). How
 **Evidence.** Fit (F1 / F2, measured vs targets): a 851/1300 (819/1310), e 717/1745 (731/1765), i 493/2349
 (481/2309), o 623/1306 (636/1146), u 403/1207 (468/1262).
 
-**Reading.** Pending the ear.
+**Reading.** Her own posture kept; "a tiny bit over the top": some larynx lowering may belong (a dart, 0-8 mm).
 
-**Heard.** Pending: `listen/man_woman_today.wav` | `listen/man_woman_ownposture.wav` (man | woman, same notes).
+**Heard.** User 2026-12-06 00:26: "B sounds more like a woman, but maybe just a tiny bit over the top, but yeah, b is better" -> body.json V2_SING_F 0, SPEAKER_FEMV84 fem_vowels_d96.json.
 
 **Trace.** `V2_SING_F=0 d96_vfit.py 3`; `d96_listen.py ...`.
