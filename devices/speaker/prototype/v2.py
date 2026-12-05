@@ -1282,9 +1282,16 @@ def geo_params():
     # women instead — rest gaps 0.3 / 0.5 mm, 0.3 x the chink (HNR 21-28 dB, H1-H2 -2.5..-7.4). Double pulsing off (the
     # sung pitch is misread an octave down), amplitude ~ f0^-0.5 above f_nat (AK, hand-picked: closure and flow stay
     # in range up the scale). Settings fitted / hand-picked as labelled.
+    # d79: the female end of the rest gaps, chink, phase lag and skew is the body's own setting (V2_GEO_*_F, fitted to
+    # VocalSet's women's voice quality and chosen by ear: "B Is better", 2026-12-05); V2_GEO_* without _F still sets both
+    # the new female values enter with the body's place on the voice axis (VOICE_T: 0 man .. 1 woman), so the man (whose
+    # default folds, 1.4 cm, already sit halfway on the length scale) keeps exactly his old settings
+    wb = float(np.clip(VOICE_T, 0.0, 1.0))
+    f = lambda k, v: v + wb * (float(os.environ.get(k + '_F', v)) - v)
     return [L0, e('V2_GEO_FNAT', g(120.0, 200.0) * (g(1.6, 1.2) / L0)), e('V2_GEO_T0', g(0.45, 0.40)),
-            e('V2_GEO_XR1', g(0.03, 0.03)), e('V2_GEO_XR2', g(0.06, 0.05)), np.radians(e('V2_GEO_PHI', g(70.0, 50.0))),
-            e('V2_GEO_SKEW', g(0.0, 0.2)), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, 0.3)), e('V2_GEO_XREL', 1.0),
+            e('V2_GEO_XR1', g(0.03, f('V2_GEO_XR1', 0.03))), e('V2_GEO_XR2', g(0.06, f('V2_GEO_XR2', 0.05))),
+            np.radians(e('V2_GEO_PHI', g(70.0, f('V2_GEO_PHI', 50.0)))),
+            e('V2_GEO_SKEW', g(0.0, f('V2_GEO_SKEW', 0.2))), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, f('V2_GEO_CHINK', 0.3))), e('V2_GEO_XREL', 1.0),
             e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0),
             float(os.environ.get('V2_RELJET', '0')), float(os.environ.get('V2_GEO_ONSET', '0')),
             float(os.environ.get('V2_OPOLE', '0')),      # d42: fp[48], the oral jets' second source pole (k x fc; 0 = off)
