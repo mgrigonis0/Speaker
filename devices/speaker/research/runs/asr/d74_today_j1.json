@@ -1,0 +1,115 @@
+{
+ "mean": -0.5647272727272726,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Ro-ro-ro your bugs and play bound the scrim.",
+   "acc": 0.2
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sells red vampire",
+   "acc": 0.333
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "I am a man of the past.",
+   "acc": 0.125
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Slip, swim, slip, swim.",
+   "acc": 0.167
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Pick my cotton block the long road home.",
+   "acc": 0.556
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We will roar, A-rab-wan-rever!",
+   "acc": 0.429
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "That wet brown fox jumps over the levee bog.",
+   "acc": 0.556
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Twinkle, twinkle, little star, how I wonder what you are.",
+   "acc": 1.0
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "Amazing dress house with the song.",
+   "acc": 0.333
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "I'll make the sun never let me go",
+   "acc": 0.5
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "A shellfish out by the fish are...",
+   "acc": 0.25
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I love you more than words can say.",
+   "acc": 1.0
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Birthday, Puyo!",
+   "acc": 0.5
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "Red Summer fills the yellow drain",
+   "acc": 0.333
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry, happy, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry, merry,",
+   "acc": -19.273
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "Run, run, bread, chef, far and bound my fair way, bae!",
+   "acc": -0.125
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "Al-Makabangal-Abafarn",
+   "acc": 0.0
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "Oh, my barlin' lemon pine!",
+   "acc": 0.25
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "A swing will sweep Sherry up, coming for Pookarime home.",
+   "acc": 0.2
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "From among the rent where the bear hung the antelope",
+   "acc": 0.417
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "Send a bell, send a bell, send a la la rare!",
+   "acc": -0.375
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "A silent night, only night, always come alive, right?",
+   "acc": 0.2
+  }
+ }
+}

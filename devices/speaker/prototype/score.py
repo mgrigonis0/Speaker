@@ -1179,10 +1179,15 @@ def jaw_posture(v, fnote):
     """d74: vowel v's posture on a note of fnote Hz (0 = no note rule) -> (shape, jaw cm, F1)"""
     T = targets(); x0 = T[v]
     key = ('jawc', v, int(round(fnote / 5.0)), SINGJAW, JAWC_T, JAWC_L, JAWC_N, OPEN_K, OPEN_JAW_MAX, OPEN_ABOVE,
-           os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''))
+           os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''),
+           os.environ.get('SPEAKER_OPEN_K_F', ''))
     if key in _OPEN_CACHE: return _OPEN_CACHE[key]
     j0 = SINGJAW; xb = _jawc(x0, j0); fb = _f1(xb); r = (xb, j0, fb)
-    need = OPEN_K * fnote
+    # d86: her own opening ratio (SPEAKER_OPEN_K_F; unset = the men's): women keep F1 near the note, not 1.4x above it
+    # (R1 ~ F0, Joliveau, Smith & Wolfe 2004; VocalSet women's i F1 296 Hz at C4 = 1.13 F0); along the voice axis
+    import v2 as _v2
+    k_ = OPEN_K + float(np.clip(_v2.VOICE_T, 0.0, 1.0)) * (float(os.environ.get('SPEAKER_OPEN_K_F', OPEN_K)) - OPEN_K)
+    need = k_ * fnote
     if OPEN_K > 0 and fnote > 0 and np.isfinite(fb) and fb < need and OPEN_JAW_MAX > j0 \
             and not (OPEN_ABOVE > 0 and fnote >= OPEN_ABOVE * fb):
         top = _jawn(x0, j0, OPEN_JAW_MAX)
@@ -1224,7 +1229,8 @@ def opened(v, f1_need):
         return r
     if v not in OPEN_TO or not np.isfinite(f0_) or f0_ >= f1_need:
         return x0, 0.0, f0_
-    key = (v, int(round(f1_need / 5.0)), os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''))
+    key = (v, int(round(f1_need / 5.0)), os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''),
+           os.environ.get('SPEAKER_OPEN_K_F', ''))
     if key in _OPEN_CACHE: return _OPEN_CACHE[key]
     x1 = T[OPEN_TO[v]]; f1_ = _f1(x1)
     if not np.isfinite(f1_) or f1_ <= f1_need:

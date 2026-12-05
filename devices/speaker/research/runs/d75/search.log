@@ -1,0 +1,21 @@
+chain 1 step 0 loss 1.258 best 0.703 {'LINE_FINAL': 1.01, 'LINE_HILOUD': 0.55}
+chain 0 step 0 loss 1.167 best 1.167 {'LINE_FINAL': 0.0, 'LINE_HILOUD': 0.0}
+chain 1 step 1 loss 7.008 best 0.703 {'LINE_FINAL': 4.22, 'LINE_HILOUD': 0.22}
+chain 0 step 1 loss 0.726 best 0.726 {'LINE_FINAL': 0.77, 'LINE_HILOUD': 0.0}
+chain 1 step 2 loss 3.918 best 0.703 {'LINE_FINAL': 2.65, 'LINE_HILOUD': 0.45}
+chain 0 step 2 loss 1.347 best 0.726 {'LINE_FINAL': 1.92, 'LINE_HILOUD': 0.0}
+chain 1 step 3 loss 0.928 best 0.703 {'LINE_FINAL': 1.01, 'LINE_HILOUD': 0.49}
+chain 0 step 3 loss 0.717 best 0.717 {'LINE_FINAL': 0.86, 'LINE_HILOUD': 0.0}
+chain 1 step 4 loss 0.251 best 0.251 {'LINE_FINAL': 0.47, 'LINE_HILOUD': 0.45}
+chain 0 step 4 loss 0.589 best 0.589 {'LINE_FINAL': 0.86, 'LINE_HILOUD': 0.03}
+chain 1 step 5 loss 0.156 best 0.156 {'LINE_FINAL': 0.2, 'LINE_HILOUD': 0.45}
+chain 0 step 5 loss 0.717 best 0.589 {'LINE_FINAL': 0.86, 'LINE_HILOUD': 0.0}
+chain 2 step 0 loss 0.636 best 0.377 {'LINE_FINAL': 0.0, 'LINE_HILOUD': 0.09}
+chain 2 step 1 loss 0.428 best 0.377 {'LINE_FINAL': 0.72, 'LINE_HILOUD': 0.07}
+chain 2 step 2 loss 1.067 best 0.377 {'LINE_FINAL': 0.11, 'LINE_HILOUD': 0.0}
+chain 2 step 3 loss 0.381 best 0.377 {'LINE_FINAL': 1.19, 'LINE_HILOUD': 0.17}
+chain 2 step 4 loss 0.758 best 0.377 {'LINE_FINAL': 1.58, 'LINE_HILOUD': 0.14}
+chain 2 step 5 loss 0.036 best 0.036 {'LINE_FINAL': 0.49, 'LINE_HILOUD': 0.24}
+0.036 {'LINE_FINAL': 0.4853074454606744, 'LINE_HILOUD': 0.24305126059447857} {'st': 0.771, 'ldur': 1.202, 'last': -2.55}
+0.156 {'LINE_FINAL': 0.19658346276801197, 'LINE_HILOUD': 0.4469949335880481} {'st': 0.867, 'ldur': 1.34, 'last': -2.639}
+0.589 {'LINE_FINAL': 0.8611744549355118, 'LINE_HILOUD': 0.029612382397121263} {'st': 0.672, 'ldur': 1.062, 'last': -2.527}

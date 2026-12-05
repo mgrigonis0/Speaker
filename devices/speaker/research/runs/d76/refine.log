@@ -1,0 +1,23 @@
+chain 10 step 0 loss 2.459 best 1.434
+chain 11 step 0 loss 2.794 best 2.667
+chain 10 step 1 loss 1.552 best 1.434
+chain 11 step 1 loss 2.860 best 2.667
+chain 10 step 2 loss 1.647 best 1.434
+chain 11 step 2 loss 2.868 best 2.667
+chain 10 step 3 loss 1.843 best 1.434
+chain 11 step 3 loss 0.286 best 0.286
+chain 10 step 4 loss 1.623 best 1.434
+chain 11 step 4 loss 0.301 best 0.286
+chain 10 step 5 loss 1.268 best 1.268
+chain 11 step 5 loss 2.446 best 0.286
+chain 10 step 6 loss 1.668 best 1.268
+chain 11 step 6 loss 0.352 best 0.286
+chain 10 step 7 loss 1.240 best 1.240
+chain 11 step 7 loss 0.297 best 0.286
+chain 10 step 8 loss 2.679 best 1.240
+chain 11 step 8 loss 0.066 best 0.066
+chain 10 step 9 loss 1.163 best 1.163
+chain 11 step 9 loss 0.082 best 0.066
+0.066 {'VIB2_RATE': 5.215, 'VIB2_SINE': 0.954, 'VIB2_EXT_SD': 0.269, 'VIB2_DELAY': 0.242, 'VIB2_Q': 1.604} {'rate': 5.263, 'per_cv': 0.088, 'ext_cv': 0.156, 'onset': 0.187, 'ext_lnsd': 0.239, 'ext': 93.883, 'n': 20}
+1.163 {'VIB2_RATE': 6.228, 'VIB2_SINE': 0.873, 'VIB2_EXT_SD': 0.588, 'VIB2_DELAY': 0.15, 'VIB2_Q': 4.77} {'rate': 6.25, 'per_cv': 0.116, 'ext_cv': 0.203, 'onset': 0.172, 'ext_lnsd': 0.482, 'ext': 86.238, 'n': 20}
+1.434 {'VIB2_RATE': 6.048, 'VIB2_SINE': 0.873, 'VIB2_EXT_SD': 0.455, 'VIB2_DELAY': 0.169, 'VIB2_Q': 2.231} {'rate': 6.155, 'per_cv': 0.118, 'ext_cv': 0.231, 'onset': 0.17, 'ext_lnsd': 0.343, 'ext': 88.574, 'n': 20}

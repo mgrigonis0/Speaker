@@ -1,0 +1,115 @@
+{
+ "mean": -0.014181818181818186,
+ "lines": {
+  "row": {
+   "ref": "Row row row your boat gent-ly down the stream",
+   "hyp": "Grow, row, row, your boat, simply bound with scream!",
+   "acc": 0.4
+  },
+  "sells": {
+   "ref": "She sells sweet wine to you",
+   "hyp": "She sells with twenty-ooh",
+   "acc": 0.333
+  },
+  "moon": {
+   "ref": "Give me the moon and the cold night",
+   "hyp": "Give me the moon and the coal knife!",
+   "acc": 0.75
+  },
+  "sw": {
+   "ref": "sweet swans swim in sweet wine",
+   "hyp": "Sweet, strong, swim in sweet rhyme.",
+   "acc": 0.667
+  },
+  "coat": {
+   "ref": "Take my coat and walk the long road home",
+   "hyp": "Take my coat and walk the long road home.",
+   "acc": 1.0
+  },
+  "wr": {
+   "ref": "we will row a red wine river",
+   "hyp": "We will rule the Red wine River.",
+   "acc": 0.714
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "But we'd run Fox Chunks over the lazy bog.",
+   "acc": 0.444
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Twinkle, twinkle, little star, how I wonder what you are!",
+   "acc": 1.0
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "Amazing Greece how sweet the sound",
+   "acc": 0.833
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "I'll make this song never let me go",
+   "acc": 0.5
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "She sells seashells by the sea shore.",
+   "acc": 0.75
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I love you more than words can say.",
+   "acc": 1.0
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "Right somewhere filled for the yellow drain",
+   "acc": 0.0
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Merry Happy Little Lamb, its least was right past noon.",
+   "acc": 0.364
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "Runbunbritches, farinbun, I fear lady.",
+   "acc": 0.125
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "Well, I'm at the Bengal Abbey farm.",
+   "acc": -0.2
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "Oh, my darling lemon pine!",
+   "acc": 0.5
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "His swing will switch area to coming for to carry me home.",
+   "acc": 0.5
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "Fondle, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, nong, n",
+   "acc": -11.417
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "See the milking, the milking, the lolling way!",
+   "acc": 0.125
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "A silent night, only night, always come, always bright.",
+   "acc": 0.3
+  }
+ }
+}

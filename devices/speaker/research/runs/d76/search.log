@@ -1,0 +1,45 @@
+target {'rate': (5.371819187608629, 0.5385706914344528), 'per_cv': (0.0848689040939382, 0.03), 'ext_cv': (0.16664652750032433, 0.03347500494966446), 'onset': (0.17499999999999938, 0.03), 'ext_lnsd': (0.256122746613322, 0.2449290038291408), 'ext': (78.1222591341571, 36.48384438284137), 'men': 8}
+chain 0 step 0 loss 23.622 best 15.316
+chain 1 step 0 loss 8.519 best 2.076
+chain 1 step 1 loss 2.136 best 2.076
+chain 0 step 1 loss 12.960 best 12.960
+chain 1 step 2 loss 3.009 best 2.076
+chain 0 step 2 loss 13.327 best 12.960
+chain 1 step 3 loss 2.564 best 2.076
+chain 0 step 3 loss 13.007 best 12.960
+chain 1 step 4 loss 1.788 best 1.788
+chain 0 step 4 loss 13.035 best 12.960
+chain 1 step 5 loss 1.525 best 1.525
+chain 0 step 5 loss 12.942 best 12.942
+chain 1 step 6 loss 2.720 best 1.525
+chain 0 step 6 loss 13.253 best 12.942
+chain 1 step 7 loss 1.434 best 1.434
+chain 0 step 7 loss 21.658 best 12.942
+chain 1 step 8 loss 2.434 best 1.434
+chain 0 step 8 loss 12.893 best 12.893
+chain 1 step 9 loss 2.310 best 1.434
+chain 0 step 9 loss 12.673 best 12.673
+chain 2 step 0 loss 5.390 best 3.931
+chain 3 step 0 loss 10.274 best 9.375
+chain 2 step 1 loss 4.005 best 3.931
+chain 3 step 1 loss 14.005 best 9.375
+chain 2 step 2 loss 4.112 best 3.931
+chain 3 step 2 loss 6.515 best 6.515
+chain 2 step 3 loss 4.102 best 3.931
+chain 3 step 3 loss 6.976 best 6.515
+chain 2 step 4 loss 3.898 best 3.898
+chain 3 step 4 loss 18.677 best 6.515
+chain 2 step 5 loss 3.924 best 3.898
+chain 3 step 5 loss 7.305 best 6.515
+chain 2 step 6 loss 4.572 best 3.898
+chain 3 step 6 loss 7.782 best 6.515
+chain 2 step 7 loss 4.704 best 3.898
+chain 3 step 7 loss 13.259 best 6.515
+chain 2 step 8 loss 3.995 best 3.898
+chain 3 step 8 loss 7.260 best 6.515
+chain 2 step 9 loss 4.638 best 3.898
+chain 3 step 9 loss 7.212 best 6.515
+1.434 {'VIB2_RATE': 6.048, 'VIB2_SINE': 0.873, 'VIB2_EXT_SD': 0.455, 'VIB2_DELAY': 0.169, 'VIB2_Q': 2.231} {'rate': 6.155, 'per_cv': 0.118, 'ext_cv': 0.231, 'onset': 0.17, 'ext_lnsd': 0.343, 'ext': 88.574, 'n': 20}
+3.898 {'VIB2_RATE': 5.791, 'VIB2_SINE': 0.58, 'VIB2_EXT_SD': 0.045, 'VIB2_DELAY': 0.32, 'VIB2_Q': 40.0} {'rate': 5.882, 'per_cv': 0.159, 'ext_cv': 0.284, 'onset': 0.175, 'ext_lnsd': 0.403, 'ext': 74.219, 'n': 20}
+6.515 {'VIB2_RATE': 4.65, 'VIB2_SINE': 0.319, 'VIB2_EXT_SD': 0.278, 'VIB2_DELAY': 0.376, 'VIB2_Q': 14.182} {'rate': 4.939, 'per_cv': 0.17, 'ext_cv': 0.329, 'onset': 0.175, 'ext_lnsd': 0.385, 'ext': 74.79, 'n': 20}
+12.673 {'VIB2_RATE': 5.009, 'VIB2_SINE': 0.0, 'VIB2_EXT_SD': 0.753, 'VIB2_DELAY': 0.254, 'VIB2_Q': 5.672} {'rate': 5.556, 'per_cv': 0.243, 'ext_cv': 0.362, 'onset': 0.167, 'ext_lnsd': 0.512, 'ext': 86.198, 'n': 20}

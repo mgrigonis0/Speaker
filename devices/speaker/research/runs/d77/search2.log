@@ -1,0 +1,27 @@
+chain 21 step 0 loss 5.557 best 5.547
+chain 20 step 0 loss 0.744 best 0.730
+chain 21 step 1 loss 5.529 best 5.529
+chain 20 step 1 loss 2.823 best 0.730
+chain 21 step 2 loss 5.498 best 5.498
+chain 20 step 2 loss 0.795 best 0.730
+chain 21 step 3 loss 5.601 best 5.498
+chain 20 step 3 loss 0.784 best 0.730
+chain 21 step 4 loss 5.575 best 5.498
+chain 20 step 4 loss 0.817 best 0.730
+chain 21 step 5 loss 5.335 best 5.335
+chain 20 step 5 loss 0.721 best 0.721
+chain 21 step 6 loss 5.494 best 5.335
+chain 20 step 6 loss 0.425 best 0.425
+chain 21 step 7 loss 6.096 best 5.335
+chain 20 step 7 loss 0.429 best 0.425
+chain 22 step 0 loss 6.007 best 6.007
+chain 22 step 1 loss 3.880 best 3.880
+chain 22 step 2 loss 3.931 best 3.880
+chain 22 step 3 loss 6.118 best 3.880
+chain 22 step 4 loss 3.931 best 3.880
+chain 22 step 5 loss 0.623 best 0.623
+chain 22 step 6 loss 0.686 best 0.623
+chain 22 step 7 loss 0.610 best 0.610
+0.425 {'R_LIGHT': 0.166, 'R_IN': 0.4, 'R_OUT': 0.943, 'Y_TR': 0.908, 'YHOLD_K': 0.838, 'Y_CARRY': 0.032}
+0.61 {'R_LIGHT': 0.174, 'R_IN': 0.461, 'R_OUT': 0.593, 'Y_TR': 0.416, 'YHOLD_K': 0.992, 'Y_CARRY': 0.284}
+0.73 {'R_LIGHT': 0.217, 'R_IN': 0.417, 'R_OUT': 0.916, 'Y_TR': 0.857, 'YHOLD_K': 0.574}

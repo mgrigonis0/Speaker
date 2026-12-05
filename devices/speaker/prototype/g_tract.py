@@ -158,7 +158,15 @@ def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, s
     dict(y=..., x=..., about=(x0, y0)) applied to both walls (female / child from published ratios).
     floor: smallest area returned (1e-3 for the network); 0 gives the true open area (0 where tissue touches,
     M14 contact element)."""
-    if sing: low = low + LARYNX_DROP
+    ws = 1.0
+    if sing:
+        # d85: the singer's posture above is Mainka 2015's 13 MEN; female classical singers do not widen the hypopharynx
+        # (they enlarge the endolaryngeal tube instead: Lyubarskaya, ..., Mainka 2024, J Voice, 11 women). V2_SING_F =
+        # the woman's share of the men's posture (1 = as before); blended along the voice axis, the man unchanged.
+        import sys as _s
+        _v = _s.modules.get('v2'); t_ = float(np.clip(getattr(_v, 'VOICE_T', 0.0), 0.0, 1.0)) if _v else 0.0
+        ws = 1.0 + t_ * (float(os.environ.get('V2_SING_F', '1')) - 1.0)
+        low = low + LARYNX_DROP * ws
     O = outer_wall(A, low)
     I = inner_wall(p, R, low)
     if scale is not None:
@@ -187,7 +195,7 @@ def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, s
     a = a[keep]; seg = seg[keep]
     if sing:
         h = np.cumsum(seg) <= HYPO_LEN
-        a = np.where(h, a * (1 + HYPO_WIDEN), a)
+        a = np.where(h, a * (1 + HYPO_WIDEN * ws), a)
     ne = int(round(epi[0] / STEP))
     a = np.r_[np.full(ne, epi[1]), a]
     seg = np.r_[np.full(ne, epi[0] / ne), seg]
