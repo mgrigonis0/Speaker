@@ -31,6 +31,8 @@ steps 2-3. 3. A woman's voice quality as measured. 4. Every female note. 5. The 
 **Reading.** Both make her a woman by the measures: steeper, breathier, a stronger first harmonic; they hold on the
 held-out women. They reach it two ways: wide edges along the whole fold (A) or a gap at the back (B). The ear chooses.
 
-**Heard.** Pending: `listen/her_A_gaps.wav`, `listen/her_B_chink.wav` (today | candidate).
+**Heard.** User 2026-12-05 05:24 on `listen/her_A_gaps.wav` / `her_B_chink.wav`: "well, yeah, B Is better"; 05:27
+"yes and go": B is her default (body.json V2_GEO_*_F; the female end only, the man unchanged). UI decided: two knobs,
+Male-Female (the body) and Voice (deeper-higher within it), "two knobs definitely" (05:26).
 
 **Trace.** `d79_search.py fit` (-> `d79_search_r1.json`), `fit2`, `check`; `d79_listen.py`.
