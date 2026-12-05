@@ -25,7 +25,8 @@ Clarity (d89 bench): today 0.308; RELG 10 0.305, RELG 16 0.266 ("gently down" no
 
 **Heard.** User 21:55 on `listen/releases_her.wav` / `releases_him.wav` (slit 2 + RELTAU 0.3 ms + RELG 10): "B got
 clicky in both." Dropped. Second try (the instant onset is the likely click; the normal 3 ms onset kept): slit 2 + RELG 3:
-her d [-39, -53, -56, -48, -49, -52], centroid 4448 Hz (slit alone: 2964 Hz). Pending: `listen/releases2_her.wav`,
-`listen/releases2_him.wav`.
+her d [-39, -53, -56, -48, -49, -52], centroid 4448 Hz (slit alone: 2964 Hz). User 22:09 on `listen/releases2_her.wav` / `releases2_him.wav`: "still clicky, both of them."
+Dropped (two tries without a gain: stop). V2_RELSLIT / V2_RELG stay off; the release's click is to be understood before a
+third try (the release window's source is switched on and off per sample: the likely click, not the corner).
 
 **Trace.** `../d91/d91_quick.py` with the settings above; `../d89/d89_bench.py rel10 / rel16`; `d92_listen.py`.
