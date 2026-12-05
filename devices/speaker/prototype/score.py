@@ -1138,26 +1138,37 @@ def _jawc(x, d):
     return y
 
 
+JAWC_N = float(os.environ.get('SPEAKER_JAWC_N', '-1'))   # d80: the tongue's compensation for the note's extra jaw (-1 = JAWC_T)
+
+
+def _jawn(x0, j0, j):
+    """d80: the knob's jaw j0 with the tongue compensating by JAWC_T, the note's extra (j - j0) by JAWC_N"""
+    y = _jawc(x0, j0)
+    if JAWC_N < 0 or j <= j0: return _jawc(x0, j) if JAWC_N < 0 else y
+    y = y.copy(); d = j - j0; y[[1, 4, 6]] -= d * (1.0 - JAWC_N); y[7] += 0.5 * d * (1.0 - JAWC_L)
+    return y
+
+
 def jaw_posture(v, fnote):
     """d74: vowel v's posture on a note of fnote Hz (0 = no note rule) -> (shape, jaw cm, F1)"""
     T = targets(); x0 = T[v]
-    key = ('jawc', v, int(round(fnote / 5.0)), SINGJAW, JAWC_T, JAWC_L, OPEN_K, OPEN_JAW_MAX, OPEN_ABOVE,
+    key = ('jawc', v, int(round(fnote / 5.0)), SINGJAW, JAWC_T, JAWC_L, JAWC_N, OPEN_K, OPEN_JAW_MAX, OPEN_ABOVE,
            os.environ.get('V2_BODY', 'male'), os.environ.get('V2_VOICE', ''), os.environ.get('V2_VOICE_T', ''))
     if key in _OPEN_CACHE: return _OPEN_CACHE[key]
     j0 = SINGJAW; xb = _jawc(x0, j0); fb = _f1(xb); r = (xb, j0, fb)
     need = OPEN_K * fnote
     if OPEN_K > 0 and fnote > 0 and np.isfinite(fb) and fb < need and OPEN_JAW_MAX > j0 \
             and not (OPEN_ABOVE > 0 and fnote >= OPEN_ABOVE * fb):
-        top = _jawc(x0, OPEN_JAW_MAX)
+        top = _jawn(x0, j0, OPEN_JAW_MAX)
         if not _f1(top) >= need:
             r = (top, OPEN_JAW_MAX, _f1(top))
         else:
             lo, hi = j0, OPEN_JAW_MAX
             for _ in range(8):
-                m = 0.5 * (lo + hi); fm = _f1(_jawc(x0, m))
+                m = 0.5 * (lo + hi); fm = _f1(_jawn(x0, j0, m))
                 if np.isfinite(fm) and fm >= need: hi = m
                 else: lo = m
-            r = (_jawc(x0, hi), hi, _f1(_jawc(x0, hi)))
+            r = (_jawn(x0, j0, hi), hi, _f1(_jawn(x0, j0, hi)))
     _OPEN_CACHE[key] = r
     return r
 

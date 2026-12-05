@@ -1,0 +1,37 @@
+/home/claude/speaker/devices/speaker/research/runs/d74/d74_measure.py:20: RuntimeWarning: invalid value encountered in subtract
+  dm = np.abs(np.r_[np.nan, mid[2:] - mid[:-2], np.nan])          # change over 10 ms
+/home/claude/speaker/devices/speaker/research/runs/d74/d74_measure.py:20: RuntimeWarning: invalid value encountered in subtract
+  dm = np.abs(np.r_[np.nan, mid[2:] - mid[:-2], np.nan])          # change over 10 ms
+chain 0 step 0 loss 6.985 best 6.890
+chain 1 step 0 loss 5.603 best 5.603
+chain 0 step 1 loss 7.000 best 6.890
+chain 1 step 1 loss 5.608 best 5.603
+chain 0 step 2 loss 6.979 best 6.890
+chain 1 step 2 loss 7.165 best 5.603
+chain 0 step 3 loss 5.790 best 5.790
+chain 1 step 3 loss 5.613 best 5.603
+chain 0 step 4 loss 5.827 best 5.790
+chain 1 step 4 loss 5.636 best 5.603
+chain 0 step 5 loss 5.786 best 5.786
+chain 1 step 5 loss 5.536 best 5.536
+chain 0 step 6 loss 6.941 best 5.786
+chain 1 step 6 loss 5.277 best 5.277
+chain 0 step 7 loss 5.914 best 5.786
+chain 1 step 7 loss 5.542 best 5.277
+chain 0 step 8 loss 5.793 best 5.786
+chain 1 step 8 loss 5.069 best 5.069
+chain 0 step 9 loss 5.879 best 5.786
+chain 1 step 9 loss 5.084 best 5.069
+chain 2 step 0 loss 5.798 best 5.798
+chain 2 step 1 loss 6.840 best 5.798
+chain 2 step 2 loss 6.877 best 5.798
+chain 2 step 3 loss 7.245 best 5.798
+chain 2 step 4 loss 6.603 best 5.798
+chain 2 step 5 loss 6.568 best 5.798
+chain 2 step 6 loss 6.631 best 5.798
+chain 2 step 7 loss 5.648 best 5.648
+chain 2 step 8 loss 5.675 best 5.648
+chain 2 step 9 loss 5.823 best 5.648
+5.069 {'OPEN_K': 1.598, 'OPEN_JAW_MAX': 2.5, 'OPEN_ABOVE': 1.796, 'JAWC_N': 0.3}
+5.648 {'OPEN_K': 1.374, 'OPEN_JAW_MAX': 0.726, 'OPEN_ABOVE': 1.353, 'JAWC_N': 1.0}
+5.786 {'OPEN_K': 1.454, 'OPEN_JAW_MAX': 1.546, 'OPEN_ABOVE': 1.89, 'JAWC_N': 1.0}

@@ -1,0 +1,27 @@
+/home/claude/speaker/devices/speaker/research/runs/d74/d74_measure.py:20: RuntimeWarning: invalid value encountered in subtract
+  dm = np.abs(np.r_[np.nan, mid[2:] - mid[:-2], np.nan])          # change over 10 ms
+/home/claude/speaker/devices/speaker/research/runs/d74/d74_measure.py:20: RuntimeWarning: invalid value encountered in subtract
+  dm = np.abs(np.r_[np.nan, mid[2:] - mid[:-2], np.nan])          # change over 10 ms
+chain 0 step 0 loss 7.037 best 6.890
+chain 1 step 0 loss 6.784 best 6.784
+chain 0 step 1 loss 7.113 best 6.890
+chain 1 step 1 loss 6.732 best 6.732
+chain 0 step 2 loss 7.071 best 6.890
+chain 1 step 2 loss 5.753 best 5.753
+chain 0 step 3 loss 7.029 best 6.890
+chain 1 step 3 loss 5.828 best 5.753
+chain 1 step 4 loss 5.806 best 5.753
+chain 0 step 4 loss 7.030 best 6.890
+chain 1 step 5 loss 5.806 best 5.753
+chain 0 step 5 loss 7.100 best 6.890
+chain 1 step 6 loss 5.806 best 5.753
+chain 0 step 6 loss 6.940 best 6.890
+chain 1 step 7 loss 5.806 best 5.753
+chain 0 step 7 loss 6.940 best 6.890
+chain 1 step 8 loss 5.806 best 5.753
+chain 0 step 8 loss 7.013 best 6.890
+chain 1 step 9 loss 5.812 best 5.753
+chain 0 step 9 loss 6.823 best 6.823
+chain 2 step 0 loss 5.806 best 5.806
+chain 2 step 1 loss 5.806 best 5.806
+chain 2 step 2 loss 5.806 best 5.806
