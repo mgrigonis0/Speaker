@@ -13,8 +13,9 @@ real women vs real men: -4 dB, breathier). Does a wider posterior gap (the chink
 CHINK_F 2.2: a 3.9/22.2/17.8; 3.2: a 5.5/23.0/15.7, e 2.7/22.3/15.9, i 11.3/32.3/15.2, o 8.8/24.0/15.0, u 6.3/50.0/13.2
 (women a 0.8/14.9/17.3, u 16.9/42.0/13.4).
 
-**Reading.** Pending the ear.
+**Reading.** The measure (CPPS) overstates how breathy a woman should sound here; 3.2 was too far.
 
-**Heard.** Pending: `listen/man_woman_today.wav` | `listen/man_woman_breathy.wav` (man | woman, same notes).
+**Heard.** User 23:38 on `man_woman_breathy` (3.2): "too airy, its mostly airy now, so there's no good weight in the
+singing". Dropped. Second try: CHINK_F 2.0 (CPPS ~18, the women's 17.3 on a): pending, `listen/man_woman_lightbreath.wav`.
 
 **Trace.** `d94_listen.py man_woman_today`; `d94_listen.py man_woman_breathy V2_GEO_CHINK_F=3.2`.
