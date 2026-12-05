@@ -19,9 +19,9 @@ notes: H1-A3 like the women, CPPS 18-21 vs 13-17.5 (too clean). V2_GEO_CHINK_F 3
 B (`d93_vowels.json`, measured): a 824/1328, e 729/1767, i 451/2087, o 694/1153, u 470/1323 (targets 819/1310,
 731/1765, 481/2309, 636/1146, 468/1262).
 
-**Reading.** Pending the ear.
+**Reading.** At the same notes her identity needs women's formant proportions; classical-singer targets made her male.
 
-**Heard.** Pending: `listen/man_woman_today.wav` and `listen/man_woman_B.wav` (each: man | woman, same notes).
+**Heard.** User 23:35: "B is better" -> body.json SPEAKER_FEMV84 = fem_vowels_d93.json.
 
 **Trace.** `d93_listen.py man_woman_today`; `d93_vfit.py 3` (him_low.json from `d78_model.py 55,57,60`);
 `d93_listen.py man_woman_B SPEAKER_FEMV84=.../d93_vowels.json`.

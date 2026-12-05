@@ -799,10 +799,10 @@
   "why": "Her breath by her own size: the female end of the voice axis takes the length rule's reference (F_REF / FOLD_L, 312 Hz) instead of her folds' tension note (203 Hz), blended by VOICE_T; the man unchanged. Her pressure on C4-F5 9-12 -> 6-8 cmH2O (people: a woman ~3.5 cmH2O at 350 Hz, a man 6.6, Titze 1992; the November debt, d81). VocalSet women: held-out 1.68 -> 1.33, tilt closer (d82). User 2026-12-05 07:38 on her_breath.wav (today | new): \"B is better\" (after \"If you prefer the second half, I'll make it her default\")."
  },
  "SPEAKER_FEMV84": {
-  "value": "fem_vowels_d84.json",
+  "value": "fem_vowels_d93.json",
   "kind": "rule",
-  "since": "d84",
-  "why": "Her own vowel shapes for aa eh ii oo uu (fem_vowels_d84.json, a copy of runs/d84/d84_vowels.json), fitted in her anatomy to VocalSet women 1-7 (CC BY 4.0), MIDI 59-62, with the engine miss corrected; along the voice axis, the man unchanged. Vowel loss fit women 26.6 -> 0.14, held-out women 8-9 48.7 -> 10.1 (d84). User 2026-12-05 08:00 on her_vowels.wav (today | new): \"B is a bit better, but became a bit more hollow\"; 08:11 \"please take all the useful Insights from this and then move on\" (the fast loop: better -> default). The hollowness: the next step (her F3)."
+  "since": "d93",
+  "why": "Her own vowel shapes for aa eh ii oo uu (fem_vowels_d93.json, a copy of runs/d93/d93_vowels.json): the man's vowels at MIDI 55-60 x the women / men F1 / F2 ratios of Hillenbrand et al. 1995 (48 women, 45 men), fitted in her anatomy with the engine miss corrected; along the voice axis, the man unchanged. Replaces d84 (VocalSet's classical women, whose back vowels are as dark as a man's). User 2026-12-05 22:09: \"woman doesnt sound like a woman ... make them sing same height notes\"; 23:35 on man_woman_today / man_woman_B (same notes): \"B is better\"."
  },
  "SPEAKER_OPEN_K_F": {
   "value": "1.0",
