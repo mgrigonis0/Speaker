@@ -1,0 +1,37 @@
+/home/claude/speaker/devices/speaker/research/runs/d83/../d78/d78_measure.py:35: RuntimeWarning: invalid value encountered in subtract
+  dm = np.abs(np.r_[np.nan, mid[2:] - mid[:-2], np.nan]); rows = {}
+/home/claude/speaker/devices/speaker/research/runs/d83/../d78/d78_measure.py:35: RuntimeWarning: invalid value encountered in subtract
+  dm = np.abs(np.r_[np.nan, mid[2:] - mid[:-2], np.nan]); rows = {}
+chain 0 step 0 loss 6.422 best 6.422
+chain 1 step 0 loss 4.708 best 4.708
+chain 0 step 1 loss 5.321 best 5.321
+chain 1 step 1 loss 6.766 best 4.708
+chain 0 step 2 loss 4.867 best 4.867
+chain 1 step 2 loss 4.916 best 4.708
+chain 0 step 3 loss 4.878 best 4.867
+chain 1 step 3 loss 5.075 best 4.708
+chain 0 step 4 loss 4.891 best 4.867
+chain 1 step 4 loss 4.884 best 4.708
+chain 0 step 5 loss 5.005 best 4.867
+chain 1 step 5 loss 4.922 best 4.708
+chain 0 step 6 loss 5.032 best 4.867
+chain 1 step 6 loss 4.922 best 4.708
+chain 0 step 7 loss 6.501 best 4.867
+chain 1 step 7 loss 5.000 best 4.708
+chain 0 step 8 loss 5.667 best 4.867
+chain 1 step 8 loss 5.378 best 4.708
+chain 0 step 9 loss 5.798 best 4.867
+chain 1 step 9 loss 4.910 best 4.708
+chain 2 step 0 loss 5.274 best 5.274
+chain 2 step 1 loss 5.446 best 5.274
+chain 2 step 2 loss 5.381 best 5.274
+chain 2 step 3 loss 6.608 best 5.274
+chain 2 step 4 loss 5.806 best 5.274
+chain 2 step 5 loss 6.356 best 5.274
+chain 2 step 6 loss 5.302 best 5.274
+chain 2 step 7 loss 5.970 best 5.274
+chain 2 step 8 loss 4.859 best 4.859
+chain 2 step 9 loss 4.854 best 4.854
+4.708 {'FEM_X': 1.0098583582083736, 'FEM_Y': 0.9156706877813584}
+4.854 {'FEM_X': 1.02, 'FEM_Y': 0.7920841530865197}
+4.867 {'FEM_X': 1.0179160053358776, 'FEM_Y': 0.8323242753157105}
