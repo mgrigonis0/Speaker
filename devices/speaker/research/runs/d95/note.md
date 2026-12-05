@@ -16,9 +16,9 @@ sound. 5. "doesnt sound like a woman".
 **Evidence.** Fit (F1 / F2, measured vs targets): a 857/1303 (819/1310), e 740/1772 (731/1765), i 483/2296 (481/2309;
 d93 2087), o 557/1185 (636/1146), u 471/1203 (468/1262).
 
-**Reading.** Pending the ear.
+**Reading.** Her own pharynx proportion is kept.
 
-**Heard.** Pending: `listen/man_woman_today.wav` | `listen/man_woman_throat.wav` (man | woman, same notes).
+**Heard.** User 2026-12-06 00:10: "yeah, keep B" -> body.json V2_FEM_Y 0.836, SPEAKER_FEMV84 fem_vowels_d95.json.
 
 **Trace.** `V2_FEM_Y=0.836 d95_vfit.py 3`; `d95_listen.py man_woman_today`; `d95_listen.py man_woman_throat
 V2_FEM_Y=0.836 SPEAKER_FEMV84=.../d95_vowels.json`.

@@ -337,10 +337,10 @@
   "why": "the woman's tract, horizontal ratio to the man's (was Vorperian 2011's 0.956): fitted with V2_FEM_X / _Y together to the library singers' sung women / men formant ratios (d35_fratio.py, 9 vowels x 40 tokens each, notes < 300 Hz): F1 / F2 / F3 1.111 / 1.139 / 1.149; ours were 1.061 / 1.227 / 1.160 (F1 too low, F2 too high: 'a womanly man'), now 1.104 / 1.126 / 1.156. Suites: soprano 0.431 -> 0.515, alto 0.557 -> 0.635, pitch unchanged."
  },
  "V2_FEM_Y": {
-  "value": "0.86",
-  "kind": "fitted",
-  "since": "d35",
-  "why": "the woman's tract, vertical ratio (was Vorperian 2011's 0.767): fitted with V2_FEM_X / _Y together to the library singers' sung women / men formant ratios (d35_fratio.py, 9 vowels x 40 tokens each, notes < 300 Hz): F1 / F2 / F3 1.111 / 1.139 / 1.149; ours were 1.061 / 1.227 / 1.160 (F1 too low, F2 too high: 'a womanly man'), now 1.104 / 1.126 / 1.156. Suites: soprano 0.431 -> 0.515, alto 0.557 -> 0.635, pitch unchanged."
+  "value": "0.836",
+  "kind": "physics",
+  "since": "d95",
+  "why": "Her pharynx by Story, Vorperian, Bunton & Durtschi 2018 (JASA 143:3079): adult female / male lower pharynx 0.81, upper 0.86, whole 0.836 (was Vorperian 2011's posterior-cavity ratio 5.09 / 6.64 = 0.767 applied to the whole pharynx); research/female_body_review_2026-12-06.md. User 2026-12-06 00:10 on man_woman_today / man_woman_throat (same notes): \"yeah, keep B\"."
  },
  "V2_CTV": {
   "value": "0",
@@ -799,10 +799,10 @@
   "why": "Her breath by her own size: the female end of the voice axis takes the length rule's reference (F_REF / FOLD_L, 312 Hz) instead of her folds' tension note (203 Hz), blended by VOICE_T; the man unchanged. Her pressure on C4-F5 9-12 -> 6-8 cmH2O (people: a woman ~3.5 cmH2O at 350 Hz, a man 6.6, Titze 1992; the November debt, d81). VocalSet women: held-out 1.68 -> 1.33, tilt closer (d82). User 2026-12-05 07:38 on her_breath.wav (today | new): \"B is better\" (after \"If you prefer the second half, I'll make it her default\")."
  },
  "SPEAKER_FEMV84": {
-  "value": "fem_vowels_d93.json",
+  "value": "fem_vowels_d95.json",
   "kind": "rule",
-  "since": "d93",
-  "why": "Her own vowel shapes for aa eh ii oo uu (fem_vowels_d93.json, a copy of runs/d93/d93_vowels.json): the man's vowels at MIDI 55-60 x the women / men F1 / F2 ratios of Hillenbrand et al. 1995 (48 women, 45 men), fitted in her anatomy with the engine miss corrected; along the voice axis, the man unchanged. Replaces d84 (VocalSet's classical women, whose back vowels are as dark as a man's). User 2026-12-05 22:09: \"woman doesnt sound like a woman ... make them sing same height notes\"; 23:35 on man_woman_today / man_woman_B (same notes): \"B is better\"."
+  "since": "d95",
+  "why": "Her own vowel shapes for aa eh ii oo uu (fem_vowels_d95.json, a copy of runs/d95/d95_vowels.json): the man's vowels at MIDI 55-60 x the women / men F1 / F2 ratios of Hillenbrand et al. 1995, fitted in her anatomy (V2_FEM_Y 0.836) with the engine miss corrected; along the voice axis, the man unchanged. d93 (user 23:35 \"B is better\") refitted for d95's pharynx; user 2026-12-06 00:10: \"yeah, keep B\"."
  },
  "SPEAKER_OPEN_K_F": {
   "value": "1.0",
