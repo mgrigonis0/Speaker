@@ -167,9 +167,6 @@ def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, s
         _v = _s.modules.get('v2'); t_ = float(np.clip(getattr(_v, 'VOICE_T', 0.0), 0.0, 1.0)) if _v else 0.0
         ws = 1.0 + t_ * (float(os.environ.get('V2_SING_F', '1')) - 1.0)
         low = low + LARYNX_DROP * ws
-    # d97 (SPEAKER_RNDLAR, cm per cm): rounding lowers the larynx with the lips' protrusion (the Dresden pair's /u/ is
-    # 2.2 / 4.3 cm longer than their /a/, ours 0.3-0.6: research/female_body_review_2026-12-06.md); 0 = as before
-    low = low + float(os.environ.get('SPEAKER_RNDLAR', '0')) * float(lip_prot)
     O = outer_wall(A, low)
     I = inner_wall(p, R, low)
     if scale is not None:
@@ -205,6 +202,14 @@ def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, s
     nl = max(1, int(round((lip_th + lip_prot) / STEP)))
     a = np.r_[a, np.full(nl, LIPS[0] * max(lip_h, 0.0) ** LIPS[1])]
     seg = np.r_[seg, np.full(nl, (lip_th + lip_prot) / nl)]
+    rl = float(os.environ.get('SPEAKER_RNDLAR', '0')) * float(lip_prot)
+    if rl > 0:
+        # d97 / d98 (SPEAKER_RNDLAR, cm per cm): rounding lowers the larynx with the lips' protrusion (the Dresden pair's
+        # /u/ is 2.2 / 4.3 cm longer than their /a/: research/female_body_review_2026-12-06.md). The lower tube (epilarynx
+        # and hypopharynx, the first 3 cm) is stretched by rl, continuously: d97 moved the wall's bottom instead, and the
+        # wall's 0.25 cm resampling made the length jump by a cell as the lips moved (her "sing a": +0.38 cm in one frame)
+        k = np.cumsum(seg) <= 3.0
+        seg = np.where(k, seg * (1.0 + rl / max(float(seg[k].sum()), 1e-6)), seg)
     return np.maximum(a, floor), seg
 
 

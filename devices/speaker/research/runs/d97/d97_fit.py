@@ -44,8 +44,8 @@ def measured(path):
 
 if __name__ == '__main__':
     lo0 = GV.LIP_H[0]; tgt = {v: np.array(HB[v], float) for v in KEY}; tube = {v: tgt[v].copy() for v in KEY}
-    res = dict(BASE)
-    for p in range(3):
+    res = dict(BASE); best = {}
+    for p in range(int(os.environ.get("D97_PASSES", "3"))):
         for v, key in KEY.items():
             x0 = np.array(F37.T_[key], float); GV.LIP_H = (max(lo0, x0[7]), GV.LIP_H[1]); x0[8] = max(x0[8], 0.8)
             x = F37.fit(x0, tube[v]); GV.LIP_H = (lo0, GV.LIP_H[1]); Fq, a, seg = F37.F_of(x)
@@ -55,6 +55,10 @@ if __name__ == '__main__':
         meas = measured(OUT)
         for v, key in KEY.items():
             if meas.get(v):
-                res[key]['measured'] = meas[v]; tube[v] = tube[v] * np.exp(-np.log(np.array(meas[v][:2]) / tgt[v]))
-        json.dump(res, open(OUT, 'w'), indent=1)
+                res[key]['measured'] = meas[v]; tube[v] = tube[v] * np.exp(-float(os.environ.get("D97_STEP", "1")) * np.log(np.array(meas[v][:2]) / tgt[v]))
+        for v, key in KEY.items():      # d98: keep each vowel's best pass (the held-u measure jumps 350-450 Hz pass to pass)
+            if res[key].get('measured'):
+                err = float(np.sum(np.log(np.array(res[key]['measured'][:2]) / tgt[v]) ** 2))
+                if err < best.get(key, (9e9,))[0]: best[key] = (err, dict(res[key]))
+        json.dump(dict(res, **{k_: b_[1] for k_, b_ in best.items()}), open(OUT, 'w'), indent=1)
         print('pass', p, {KEY[v]: [round(f) for f in (res[KEY[v]].get('measured') or [0, 0])[:2]] + ['L %.1f' % res[KEY[v]]['length_cm'], 'prot %.2f' % res[KEY[v]]['x'][8], 'lip %.2f' % res[KEY[v]]['x'][7]] for v in KEY}, 'targets', {KEY[v]: HB[v] for v in KEY}, flush=True)
