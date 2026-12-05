@@ -775,6 +775,7 @@ P_ONSET_THR = 3.88        # cmH2O, onset threshold of our folds (gate S2, measur
 BREATH_P = float(os.environ.get('SPEAKER_BREATH_P', '0'))
 BREATH_S = float(os.environ.get('SPEAKER_BREATH_S', '1.0'))
 F_REF = 195.0
+BREATH_FLEN = os.environ.get('SPEAKER_BREATH_FLEN', '0') == '1'   # d82: her breath reference by her length (0 = off)
 BREATH_REF = os.environ.get('SPEAKER_BREATH_REF', 'folds')
 BREATH_TAU = 0.10
 BREATH_CAP = 15.0
@@ -791,6 +792,11 @@ def breath_frames(f0_frames, cps):
     pad = np.r_[np.full(k, lf[0]), lf, np.full(k, lf[-1])]
     lf = np.convolve(pad, np.ones(2 * k + 1) / (2 * k + 1), 'same')[k:-k]
     ref = F_REF / v2.FOLD_L if BREATH_REF == 'length' else F_REF * v2.F0_Q1 / v2.F0_Q1_MAN
+    if BREATH_FLEN and BREATH_REF != 'length':
+        # d82 (runs/d82): the female end of the voice axis takes the length rule (her reference by her fold length, 312 Hz;
+        # people: a woman ~3.5 cmH2O at 350 Hz, a man 6.6, Titze 1992) instead of her folds' tension note (203 Hz: up to
+        # twice a woman's pressure, the November debt, d81); blended by the body's place on the axis, the man unchanged
+        wb = float(np.clip(v2.VOICE_T, 0.0, 1.0)); ref = ref + wb * (F_REF / v2.FOLD_L - ref)
     return np.minimum(BREATH_CAP, BREATH_P * 2.0 ** (BREATH_S * np.maximum(0.0, lf - np.log2(ref))))
 
 

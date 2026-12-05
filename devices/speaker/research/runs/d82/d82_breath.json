@@ -1,0 +1,174 @@
+{
+ "target": {
+  "a.low.H1H2": [
+   0.5,
+   2.0
+  ],
+  "a.low.H1A3": [
+   14.8875,
+   5.228750000000002
+  ],
+  "a.low.CPP": [
+   17.314999999999998,
+   2.423750000000002
+  ],
+  "a.high.H1H2": [
+   -5.45,
+   3.6500000000000004
+  ],
+  "a.high.H1A3": [
+   14.035,
+   2.0
+  ],
+  "a.high.CPP": [
+   15.585,
+   2.0
+  ],
+  "e.low.H1H2": [
+   -2.0475,
+   4.73875
+  ],
+  "e.low.H1A3": [
+   16.7425,
+   5.633749999999999
+  ],
+  "e.low.CPP": [
+   17.817500000000003,
+   2.0
+  ],
+  "e.high.H1H2": [
+   12.8,
+   10.68
+  ],
+  "e.high.H1A3": [
+   14.24,
+   4.445
+  ],
+  "e.high.CPP": [
+   15.66,
+   2.0
+  ],
+  "o.low.H1H2": [
+   -7.465,
+   2.0
+  ],
+  "o.low.H1A3": [
+   20.244999999999997,
+   6.949999999999996
+  ],
+  "o.low.CPP": [
+   18.0175,
+   2.210000000000001
+  ],
+  "o.high.H1H2": [
+   -1.96,
+   8.035
+  ],
+  "o.high.H1A3": [
+   18.205,
+   8.57
+  ],
+  "o.high.CPP": [
+   15.83,
+   2.0
+  ]
+ },
+ "rows": {
+  "B_oldbreath": {
+   "fit": 1.15,
+   "held": 1.675,
+   "det": {
+    "a.low.H1H2": -0.4,
+    "a.low.H1A3": 15.0,
+    "a.low.CPP": 20.6,
+    "a.high.H1H2": -6.3,
+    "a.high.H1A3": 11.7,
+    "a.high.CPP": 15.5,
+    "e.low.H1H2": -3.2,
+    "e.low.H1A3": 8.7,
+    "e.low.CPP": 20.6,
+    "e.high.H1H2": -3.3,
+    "e.high.H1A3": 7.7,
+    "e.high.CPP": 15.4,
+    "o.low.H1H2": -1.8,
+    "o.low.H1A3": 16.2,
+    "o.low.CPP": 19.4,
+    "o.high.H1H2": -1.4,
+    "o.high.H1A3": 17.3,
+    "o.high.CPP": 15.1
+   }
+  },
+  "B_newbreath": {
+   "fit": 1.178,
+   "held": 1.327,
+   "det": {
+    "a.low.H1H2": 0.8,
+    "a.low.H1A3": 16.5,
+    "a.low.CPP": 20.6,
+    "a.high.H1H2": -4.9,
+    "a.high.H1A3": 12.4,
+    "a.high.CPP": 15.6,
+    "e.low.H1H2": -2.1,
+    "e.low.H1A3": 11.6,
+    "e.low.CPP": 20.7,
+    "e.high.H1H2": -2.6,
+    "e.high.H1A3": 10.0,
+    "e.high.CPP": 15.6,
+    "o.low.H1H2": -0.6,
+    "o.low.H1A3": 16.9,
+    "o.low.CPP": 19.5,
+    "o.high.H1H2": -0.5,
+    "o.high.H1A3": 21.8,
+    "o.high.CPP": 15.4
+   }
+  },
+  "d36_newbreath": {
+   "fit": 2.959,
+   "held": 5.072,
+   "det": {
+    "a.low.H1H2": -3.9,
+    "a.low.H1A3": 9.8,
+    "a.low.CPP": 25.0,
+    "a.high.H1H2": -8.9,
+    "a.high.H1A3": 11.2,
+    "a.high.CPP": 17.2,
+    "e.low.H1H2": -6.5,
+    "e.low.H1A3": 7.2,
+    "e.low.CPP": 24.8,
+    "e.high.H1H2": -4.7,
+    "e.high.H1A3": 7.1,
+    "e.high.CPP": 17.8,
+    "o.low.H1H2": -6.0,
+    "o.low.H1A3": 12.0,
+    "o.low.CPP": 24.5,
+    "o.high.H1H2": -4.7,
+    "o.high.H1A3": 13.6,
+    "o.high.CPP": 17.5
+   }
+  },
+  "d36_oldbreath": {
+   "fit": 3.569,
+   "held": 5.861,
+   "det": {
+    "a.low.H1H2": -4.6,
+    "a.low.H1A3": 7.7,
+    "a.low.CPP": 25.1,
+    "a.high.H1H2": -9.4,
+    "a.high.H1A3": 9.4,
+    "a.high.CPP": 17.2,
+    "e.low.H1H2": -7.2,
+    "e.low.H1A3": 6.0,
+    "e.low.CPP": 25.0,
+    "e.high.H1H2": -4.8,
+    "e.high.H1A3": 4.7,
+    "e.high.CPP": 18.1,
+    "o.low.H1H2": -6.8,
+    "o.low.H1A3": 11.6,
+    "o.low.CPP": 24.5,
+    "o.high.H1H2": -4.8,
+    "o.high.H1A3": 12.2,
+    "o.high.CPP": 17.7
+   }
+  }
+ }
+}
