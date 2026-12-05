@@ -791,5 +791,11 @@
   "kind": "calibration",
   "since": "d79",
   "why": "Her pulse's skew. Measured: fitted to VocalSet women 1-7's voice quality (H1-H2, H1-A3, CPP on a / e / o, CC BY 4.0), d79_search.py round 2 candidate B (\"chink\"); held-out women 8-9: 5.86 -> 1.68. Female end only (the man unchanged). User 2026-12-05 05:24 on d79's pairs (today | candidate): \"well, yeah, B Is better\"; 05:27 \"yes and go\" (B her default). Previous: 0.2 (d36, fitted to the library women)."
+ },
+ "SPEAKER_BREATH_FLEN": {
+  "value": "1",
+  "kind": "rule",
+  "since": "d82",
+  "why": "Her breath by her own size: the female end of the voice axis takes the length rule's reference (F_REF / FOLD_L, 312 Hz) instead of her folds' tension note (203 Hz), blended by VOICE_T; the man unchanged. Her pressure on C4-F5 9-12 -> 6-8 cmH2O (people: a woman ~3.5 cmH2O at 350 Hz, a man 6.6, Titze 1992; the November debt, d81). VocalSet women: held-out 1.68 -> 1.33, tilt closer (d82). User 2026-12-05 07:38 on her_breath.wav (today | new): \"B is better\" (after \"If you prefer the second half, I'll make it her default\")."
  }
 }

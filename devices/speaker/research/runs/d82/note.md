@@ -27,6 +27,7 @@ breath the B folds hold better on the women the fit never saw (1.68 -> 1.33) and
 is the folds' (still ~3 dB cleaner than the women at low notes). Physically the right pressure for her size: proposed
 as her default, after the ear.
 
-**Heard.** Pending: `listen/her_breath.wav` (today | her breath by her size).
+**Heard.** User 2026-12-05 07:38 on `listen/her_breath.wav` (today | her breath by her size): "B is better": her default
+(body.json SPEAKER_BREATH_FLEN 1; the man unchanged).
 
 **Trace.** `d82_breath.py` -> `d82_breath.json`; `d82_listen.py`.
