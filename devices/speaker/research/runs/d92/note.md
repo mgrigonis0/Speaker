@@ -23,6 +23,9 @@ Clarity (d89 bench): today 0.308; RELG 10 0.305, RELG 16 0.266 ("gently down" no
 
 **Reading.** The releases now have the women's spectrum (measured); Whisper does not move (its noise +-0.05). The ear decides.
 
-**Heard.** Pending: `listen/releases_her.wav`, `listen/releases_him.wav` (today | the new releases; both numba core).
+**Heard.** User 21:55 on `listen/releases_her.wav` / `releases_him.wav` (slit 2 + RELTAU 0.3 ms + RELG 10): "B got
+clicky in both." Dropped. Second try (the instant onset is the likely click; the normal 3 ms onset kept): slit 2 + RELG 3:
+her d [-39, -53, -56, -48, -49, -52], centroid 4448 Hz (slit alone: 2964 Hz). Pending: `listen/releases2_her.wav`,
+`listen/releases2_him.wav`.
 
 **Trace.** `../d91/d91_quick.py` with the settings above; `../d89/d89_bench.py rel10 / rel16`; `d92_listen.py`.
