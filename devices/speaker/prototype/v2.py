@@ -744,7 +744,14 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             if src == 0:
                 nz1 = noise[n]; nz2 = noise[n]
             else:
-                fc_ = 0.15 * v_ / np.sqrt(4.0 * amin / np.pi)
+                dj_ = np.sqrt(4.0 * amin / np.pi)
+                if fp[58] > 0.0 and rel_idx[n] >= 0:
+                    # d92 (V2_RELSLIT = cm): at a stop's release the gap is a slit across the tongue tip / back (or the lips),
+                    # fp[58] wide and amin / fp[58] thin; a jet's Strouhal corner is set by its thickness (2h, a slit's
+                    # hydraulic diameter), not by the diameter of a round hole of the same area: our d release, as a round
+                    # hole, put its corner near 1-1.5 kHz, the women's d release is strongest at 3.5-7 kHz (runs/d91)
+                    dj_ = min(dj_, 2.0 * amin / fp[58])
+                fc_ = 0.15 * v_ / dj_
                 a1_ = np.exp(-2 * np.pi * min(max(fc_, 50.0), 10000.0) * DT)
                 nl1 = a1_ * nl1 + (1.0 - a1_) * noise[n]; nl2 = al2 * nl2 + (1.0 - al2) * noise[n]
                 nz1 = nl1; nz2 = nl2
@@ -764,6 +771,11 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             base = g_ * RHO * v_ * v_ * np.sqrt(amin / 0.07)
             sq = (1.0 - w) * jaq * (v_ / C) ** 2 * base * nz1
             sd = w * jad * (v_ / C) * base * nz1
+            if fp[59] != 1.0 and rel_idx[n] >= 0:
+                # d92 (V2_RELG): the release's transient is more than a steady jet's turbulence at the same speed (the
+                # pressure behind the gap is released at once: Stevens 1998 ch. 7); a declared calibration on the women's
+                # d / t releases (VocalSet, 3.5-7 kHz re the vowel), held-out women and the man checked
+                sq *= fp[59]; sd *= fp[59]
             eq = kmin + 1 if kmin + 1 <= ncell - 2 else -2        # -2: the lip radiation edge
             # D24 (V2_WALL): the share of the jet that does not reach the teeth meets the palate's wall downstream of the
             # constriction (Stevens 1998 ch. 8: a velar burst's source is the jet on the hard palate, exciting the front
@@ -1303,7 +1315,9 @@ def geo_params():
             float(os.environ.get('V2_LABPOLE2', '0')),   # d51: fp[54], the lip jet's second pole (Hz; 0 = off)
             float(os.environ.get('V2_GJSUB', '0')),      # d56: fp[55], the glottal jet's sub-critical turbulence share (0 = off)
             float(os.environ.get('V2_RELTAU', '0')),     # d57: fp[56], the jet noise's onset time at a release (s; 0 = GATE_TAU)
-            float(os.environ.get('V2_RELFOLLOW', '0'))]  # d68: fp[57], 1 = a release opens at the measured rate, faster or slower than the plan
+            float(os.environ.get('V2_RELFOLLOW', '0')),  # d68: fp[57], 1 = a release opens at the measured rate, faster or slower than the plan
+            float(os.environ.get('V2_RELSLIT', '0')),    # d92: fp[58], a release's gap is a slit this wide (cm): the source corner from its thickness (0 = off)
+            float(os.environ.get('V2_RELG', '1'))]       # d92: fp[59], the jet source's gain during a release window (a calibration; 1 = as before)
 
 
 def _shut(f):
