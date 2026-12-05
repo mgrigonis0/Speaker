@@ -15,3 +15,5 @@ Not in INSTALL.md, LICENSES.md, the panel or the bundle until the user says so.
 
 ## Already in use
 - VocalSet (CC BY 4.0): Wilkins, Seetharaman, Wahl & Pardo (2018), Zenodo 1442513. Used for d74-d76.
+
+- Annotated-VocalSet (Zenodo record 7061507), CC BY 4.0: note and lyric annotations of VocalSet. Credit: the Annotated VocalSet authors, https://zenodo.org/records/7061507 (exact author line to copy from the record when needed).
