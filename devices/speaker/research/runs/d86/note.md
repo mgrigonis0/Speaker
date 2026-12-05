@@ -19,6 +19,6 @@ a e o unchanged (their F1 is above the note).
 
 **Reading.** The hollowness has a named cause: the men's opening rule on her close vowels. Ratio 1.0 follows the women.
 
-**Heard.** Pending: `listen/her_open.wav` (today | ratio 1.0).
+**Heard.** User 08:27 on her_open.wav: "who knew becomes very unpronouced, so A Is better. but the overall sound B might be better". Not adopted alone; cause of "who knew": her u's lips (d87).
 
 **Trace.** `d78_model.py 60,62,65,69 5500` with SPEAKER_OPEN_K_F=1.0 / 1.15 (printed above); `d86_listen.py`.
