@@ -1,0 +1,11 @@
+('life is but a dream', 'b', 0.068, 0.0)
+('life is but a dream', 'd', 0.074, 1.0)
+('row row row your boat', 'b', 0.078, 1.0)
+('gently down the stream', 'd', 0.061, 0.0)
+('gently down the stream', 'd', 0.078, 1.0)
+('a good bad dog', 'g', 0.078, 1.0)
+('a good bad dog', 'd', 0.02, 1.0)
+('a good bad dog', 'b', 0.078, 1.0)
+('a good bad dog', 'd', 0.156, 0.5483870967741935)
+('a good bad dog', 'g', 0.078, 0.875)
+mean voiced share 0.74

@@ -1539,7 +1539,9 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     tt_ = np.full(nf, 1.9) if teeth is None else np.asarray(teeth, float)
     # R39 active expansion: first-order (EXPT) toward EXPV during voiced obstruent holds, spread over the pharynx 2.4-8 cm
     ve = np.zeros(N); cexp = np.zeros(ncell)
-    if holds and EXPV > 0:
+    # d91: her own give-way volume (V2_EXP_F, ml; unset = the man's), along the voice axis
+    EXPV_ = EXPV + float(np.clip(VOICE_T, 0.0, 1.0)) * (float(os.environ.get('V2_EXP_F', EXPV)) - EXPV)
+    if holds and EXPV_ > 0:
         tgt = np.zeros(N)
         # "is the breath up" is read from the breath's onset / release envelope (lung's shape, every caller's), not from
         # the pressure against the phrase's highest: with a breath that follows the notes the old test left every voiced
@@ -1552,7 +1554,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
             if env[min(int(a_ * FS), N - 1)] >= 0.9 * emax:
                 s_ = (_seal(areas, cps, a_, b_) - (0.5 * EXPT if EXPSEAL >= 2 else 0.0)) if EXPSEAL else a_
                 e_ = b_ - (0.5 * EXPT if EXPSEAL == 3 else 0.0)
-                tgt[int(s_ * FS):max(int(s_ * FS), int(e_ * FS))] = EXPV
+                tgt[int(s_ * FS):max(int(s_ * FS), int(e_ * FS))] = EXPV_
         from scipy.signal import lfilter
         if EXPSEAL:       # plan revision 9, st4-b: two one-pole stages of EXPT / 2 (no step in the expansion's rate)
             al = 1 - np.exp(-1 / (0.5 * EXPT * FS))

@@ -1,0 +1,41 @@
+{
+ "mean": 0.9753333333333334,
+ "lines": {
+  "f1": {
+   "hyp": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+   "acc": 1.0
+  },
+  "f2": {
+   "hyp": "Row, row, row your boat gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+   "acc": 1.0
+  },
+  "f3": {
+   "hyp": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+   "acc": 1.0
+  },
+  "f4": {
+   "hyp": "Row, row, row your boat gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+   "acc": 1.0
+  },
+  "f5": {
+   "hyp": "Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+   "acc": 1.0
+  },
+  "f6": {
+   "hyp": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+   "acc": 1.0
+  },
+  "f7": {
+   "hyp": "Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+   "acc": 1.0
+  },
+  "f8": {
+   "hyp": "Row, row, row your boat, gently down the stream. Marryly, marryly, marryly, marryly, life is but a dream.",
+   "acc": 0.778
+  },
+  "f9": {
+   "hyp": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+   "acc": 1.0
+  }
+ }
+}

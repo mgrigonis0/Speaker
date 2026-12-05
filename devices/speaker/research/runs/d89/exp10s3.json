@@ -1,0 +1,123 @@
+{
+ "row": 0.21611111111111111,
+ "suite": 0.358125,
+ "clarity": 0.2871180555555556,
+ "lines": {
+  "row_f1": {
+   "hyp": "Ro-ro-roly-o-boop! Shinkly upon the screen! Merrily, merrily, merrily, merrily, life is but a-breen!",
+   "acc": 0.5
+  },
+  "row_f2": {
+   "hyp": "Ro-ro-roly are both simply upon the screen. Miranly, miranly, miranly, miranly, life is perp-perp-reen.",
+   "acc": 0.167
+  },
+  "row_f3": {
+   "hyp": "Roar, roar, roar, we are both pushing for your pound must scream merrily, merrily, merrily, merrily, your life is proper breathing.",
+   "acc": 0.111
+  },
+  "row_f4": {
+   "hyp": "Roller, roller, all the above, the shame, play upon the screen. Miranly, meranly, meranly, meranly, meranly, life is but a dream.",
+   "acc": 0.167
+  },
+  "row_f5": {
+   "hyp": "Ro ro ro, we are broke, simply upon the spring. Merrily merrily merrily merrily, life is but a dream.",
+   "acc": 0.5
+  },
+  "row_f6": {
+   "hyp": "Ro-ro-ro-roly our birds simply upon the screen. Miranly, miranly, miranly, miranly, my face, papa, bre-e-en.",
+   "acc": 0.0
+  },
+  "row_f7": {
+   "hyp": "Ro-ro-roly a-bul-chin play upon my screen. Mir-rally, mer-rally, mer-rally, mer-rally, life is perp-a-brin.",
+   "acc": 0.0
+  },
+  "row_f8": {
+   "hyp": "Ro ro ro, we are boughshen, pour your poundless cream. Merrily, merrily, merrily, merrily, merrily, your life is burp a'breen.",
+   "acc": 0.167
+  },
+  "row_f9": {
+   "hyp": "Roar, roar, roar, we are publishing for you, pound must scream. Merrily, merrily, merrily, merrily, your life is but a dream.",
+   "acc": 0.333
+  },
+  "n0": {
+   "ref": "The quick brown fox jumps over the lazy dog",
+   "hyp": "That quick brown fox chance will reveal the bug.",
+   "acc": 0.333
+  },
+  "n1": {
+   "ref": "Twinkle twinkle little star how I wonder what you are",
+   "hyp": "Twinkle twinkle little star how I went through a pew-arrr",
+   "acc": 0.5
+  },
+  "n2": {
+   "ref": "Amazing grace how sweet the sound",
+   "hyp": "And every dress I sweep will sound",
+   "acc": 0.0
+  },
+  "n3": {
+   "ref": "Hold me close and never let me go",
+   "hyp": "Follow me, and send me real happy me go",
+   "acc": 0.25
+  },
+  "n4": {
+   "ref": "She sells sea shells by the sea shore",
+   "hyp": "She's selfish, she'll buy a sweet shower.",
+   "acc": 0.0
+  },
+  "n5": {
+   "ref": "I love you more than words can say",
+   "hyp": "I'll have you more when words can say!",
+   "acc": 0.625
+  },
+  "n6": {
+   "ref": "Happy birthday to you",
+   "hyp": "Happy Birthday to you!",
+   "acc": 1.0
+  },
+  "n7": {
+   "ref": "Bright summer fields of yellow grain",
+   "hyp": "Perhaps I will feel very ill-o-drain.",
+   "acc": 0.0
+  },
+  "m0": {
+   "ref": "Mary had a little lamb its fleece was white as snow",
+   "hyp": "Mary, have a little and its least love life has no...",
+   "acc": 0.364
+  },
+  "m1": {
+   "ref": "London bridge is falling down my fair lady",
+   "hyp": "And and rib-shift falling down life's airway bee",
+   "acc": 0.125
+  },
+  "m2": {
+   "ref": "Old MacDonald had a farm",
+   "hyp": "I'll make a brand new epipharm",
+   "acc": 0.0
+  },
+  "m3": {
+   "ref": "Oh my darling Clementine",
+   "hyp": "Oh, my darling demon pine.",
+   "acc": 0.5
+  },
+  "m4": {
+   "ref": "Swing low sweet chariot coming for to carry me home",
+   "hyp": "Swing a sweet sherry up, coming for who carry me home.",
+   "acc": 0.6
+  },
+  "m5": {
+   "ref": "Home home on the range where the deer and the antelope play",
+   "hyp": "I'm no longer in twerver, beer and wine, pellow, plea!",
+   "acc": 0.083
+  },
+  "m6": {
+   "ref": "Jingle bells jingle bells jingle all the way",
+   "hyp": "Jingle Bell, Jingle Bell, Jingle all the way!",
+   "acc": 0.75
+  },
+  "m7": {
+   "ref": "Silent night holy night all is calm all is bright",
+   "hyp": "Silent night, holy night, Palais, come all life bright",
+   "acc": 0.6
+  }
+ }
+}

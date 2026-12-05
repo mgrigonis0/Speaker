@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 35898.07it/s]
+[transformers] Using custom `forced_decoder_ids` from the (generation) config. This is deprecated in favor of the `task` and `language` flags/config options.
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+row_f1 {'hyp': 'Ro-ro-roly-o-ro-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t-t', 'acc': 0.0}
+row_f2 {'hyp': 'Ro-ro-roly are broken, play upon the screen. Miranly, miranly, miranly, miranly, life is but a dream.', 'acc': np.float64(0.333)}
+row_f3 {'hyp': 'Roar, roar, roar, we are broke. Gin, playa, brown, must scream. Miriamly, miriamly, miriamly, miriamly, your life is grand, papa-brin.', 'acc': 0.0}
+row_f4 {'hyp': 'Roller, roller, all the above and play upon my screen. Miranly, meranly, meranly, meranly, meranly, life is the problem.', 'acc': 0.0}
+row_f5 {'hyp': 'Ro ro ro, we are broke, gently around the screen. Merrily merrily merrily merrily, life is but a dream.', 'acc': np.float64(0.556)}
+row_f6 {'hyp': 'Ro-ro-roly are bludgeon play-a-bron-ma-spring! Miranly, miranly, miranly, miranly, my face, papa-brin!', 'acc': 0.0}
+row_f7 {'hyp': 'Roar, roar, roar, we are broken, play upon the screen. Miranly, miranly, miranly, miranly, life is perp-a-brin.', 'acc': np.float64(0.167)}
+row_f8 {'hyp': 'Ro ro ro, we are broken, for your bound must scream. Merrily, merrily, merrily, merrily, merrily, your life is but a dream.', 'acc': np.float64(0.278)}
+row_f9 {'hyp': 'Roar, roar, roar, we are broken, we are bound with scream. Merrily, merrily, merrily, merrily, your life is but a dream.', 'acc': np.float64(0.333)}
+n0 0.667 That quick brown fox jumps all over the lazy brog.
+n1 1.0 Twinkle twinkle little star how I wonder what you are.
+n2 0.0 And every drift I sweep will sound
+n3 0.125 Follow me, and send me real help, amigo.
+n4 0.0 She's selfish, she'll buy a seizure.
+n5 0.5 I'll have you more when words can't say.
+n6 1.0 Happy Birthday to you!
+n7 0.0 Perhaps I will feel very ill-o-drain
+m0 0.273 Mary, ever, little, and its least love life has no...
+m1 0.0 and and rib-shift falling, Brown life, it'll maybe...
+m2 0.0 I'll make a brand new ad for me
+m3 0.25 Oh my burning demon pine
+m4 0.6 Swing a sweet sherry up, coming for who carry me home.
+m5 0.0 I'm no longer in Twitter, be run by an pal, please!
+m6 0.0 Sing-dle-bil-sing-dle-bil-sing-dle-lal-ra-weeee!
+m7 0.7 Silent night, holy night, Palais, come all is bright!
+exp6 row 0.185 suite 0.320 clarity 0.252

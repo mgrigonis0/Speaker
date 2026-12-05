@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 21226.55it/s]
+[transformers] Using custom `forced_decoder_ids` from the (generation) config. This is deprecated in favor of the `task` and `language` flags/config options.
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+row_f1 {'hyp': 'Ro-ro-roly-o-boop! Shinkly upon the screen! Merrily, merrily, merrily, merrily, life is but a-breen!', 'acc': np.float64(0.5)}
+row_f2 {'hyp': 'Ro-ro-roly are both simply upon the screen. Miranly, miranly, miranly, miranly, life is perp-perp-reen.', 'acc': np.float64(0.167)}
+row_f3 {'hyp': 'Roar, roar, roar, we are both pushing for your pound must scream merrily, merrily, merrily, merrily, your life is proper breathing.', 'acc': np.float64(0.111)}
+row_f4 {'hyp': 'Roller, roller, all the above, the shame, play upon the screen. Miranly, meranly, meranly, meranly, meranly, life is but a dream.', 'acc': np.float64(0.167)}
+row_f5 {'hyp': 'Ro ro ro, we are broke, simply upon the spring. Merrily merrily merrily merrily, life is but a dream.', 'acc': np.float64(0.5)}
+row_f6 {'hyp': 'Ro-ro-ro-roly our birds simply upon the screen. Miranly, miranly, miranly, miranly, my face, papa, bre-e-en.', 'acc': 0.0}
+row_f7 {'hyp': 'Ro-ro-roly a-bul-chin play upon my screen. Mir-rally, mer-rally, mer-rally, mer-rally, life is perp-a-brin.', 'acc': 0.0}
+row_f8 {'hyp': "Ro ro ro, we are boughshen, pour your poundless cream. Merrily, merrily, merrily, merrily, merrily, your life is burp a'breen.", 'acc': np.float64(0.167)}
+row_f9 {'hyp': 'Roar, roar, roar, we are publishing for you, pound must scream. Merrily, merrily, merrily, merrily, your life is but a dream.', 'acc': np.float64(0.333)}
+n0 0.333 That quick brown fox chance will reveal the bug.
+n1 0.5 Twinkle twinkle little star how I went through a pew-arrr
+n2 0.0 And every dress I sweep will sound
+n3 0.25 Follow me, and send me real happy me go
+n4 0.0 She's selfish, she'll buy a sweet shower.
+n5 0.625 I'll have you more when words can say!
+n6 1.0 Happy Birthday to you!
+n7 0.0 Perhaps I will feel very ill-o-drain.
+m0 0.364 Mary, have a little and its least love life has no...
+m1 0.125 And and rib-shift falling down life's airway bee
+m2 0.0 I'll make a brand new epipharm
+m3 0.5 Oh, my darling demon pine.
+m4 0.6 Swing a sweet sherry up, coming for who carry me home.
+m5 0.083 I'm no longer in twerver, beer and wine, pellow, plea!
+m6 0.75 Jingle Bell, Jingle Bell, Jingle all the way!
+m7 0.6 Silent night, holy night, Palais, come all life bright
+exp10s3 row 0.216 suite 0.358 clarity 0.287
