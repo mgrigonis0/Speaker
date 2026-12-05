@@ -18,6 +18,6 @@ protrusion 0.815 cm); women 294 / 810 / 2910.
 
 **Reading.** Her u now rounds the lips instead of closing them.
 
-**Heard.** Pending: `listen/her_u.wav` (today | ratio 1.0 + this u).
+**Heard.** User 08:40 on her_u.wav: "who knew still better In A." Not adopted (two fixes for "who knew" without a gain: stop). Reading: VocalSet's classical women close u for tone at the cost of the word; for clarity u keeps the men's opening (d88).
 
 **Trace.** `d87_ufit.py 0.4 0.8` -> `d87_vowels.json`; `d87_listen.py`.
