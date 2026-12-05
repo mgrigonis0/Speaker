@@ -799,10 +799,10 @@
   "why": "Her breath by her own size: the female end of the voice axis takes the length rule's reference (F_REF / FOLD_L, 312 Hz) instead of her folds' tension note (203 Hz), blended by VOICE_T; the man unchanged. Her pressure on C4-F5 9-12 -> 6-8 cmH2O (people: a woman ~3.5 cmH2O at 350 Hz, a man 6.6, Titze 1992; the November debt, d81). VocalSet women: held-out 1.68 -> 1.33, tilt closer (d82). User 2026-12-05 07:38 on her_breath.wav (today | new): \"B is better\" (after \"If you prefer the second half, I'll make it her default\")."
  },
  "SPEAKER_FEMV84": {
-  "value": "fem_vowels_d96.json",
+  "value": "fem_vowels_d97.json",
   "kind": "rule",
-  "since": "d96",
-  "why": "Her own vowel shapes for aa eh ii oo uu (fem_vowels_d96.json, a copy of runs/d96/d96_vowels.json): the man's vowels at MIDI 55-60 x Hillenbrand et al. 1995's women / men F1 / F2 ratios, fitted in her anatomy (V2_FEM_Y 0.836, V2_SING_F 0) with the engine miss corrected; the man unchanged. Refit of d93 / d95 for d96's posture; user 2026-12-06 00:26: \"b is better\"."
+  "since": "d97",
+  "why": "Her own vowel shapes (d93 targets, d95 pharynx, d96 posture), with uu / oo refitted rounded and lengthened to Hillenbrand et al. 1995's women (u 459/1105, o 555/1035); runs/d97. User 2026-12-06 00:42 on rounded_him / rounded_her (same notes): \"B is better, way more natural.\""
  },
  "SPEAKER_OPEN_K_F": {
   "value": "1.0",
@@ -821,5 +821,17 @@
   "kind": "physics",
   "since": "d96",
   "why": "Her share of the men's classical singing posture (Mainka et al. 2015, 13 men: larynx 8 mm lower, hypopharynx +21.9 %): none; female singers enlarge the epilaryngeal tube instead (Lyubarskaya et al. 2024, 11 women); how far women lower the larynx is unknown (0-8 mm: a dart later). Along the voice axis, the man unchanged. User 2026-12-06 00:26 on man_woman_today / man_woman_ownposture: \"B sounds more like a woman, but maybe just a tiny bit over the top, but yeah, b is better\"."
+ },
+ "SPEAKER_RNDLAR": {
+  "value": "1",
+  "kind": "physics",
+  "since": "d97",
+  "why": "Rounding lowers the larynx with the lips' protrusion, 1 cm per cm (declared; a dart later): the Dresden pair's /u/ is 2.2 / 4.3 cm longer than their /a/ (Birkholz et al. 2020), ours was 0.3-0.6. User 2026-12-06 00:42 on rounded_him / rounded_her (same notes): \"B is better, way more natural.\""
+ },
+ "SPEAKER_VOWX": {
+  "value": "vowx_d97.json",
+  "kind": "rule",
+  "since": "d97",
+  "why": "The man's uu / oo refitted rounded and lengthened (lip height >= before, protrusion ~0.85 cm) to Hillenbrand et al. 1995's men (u 378/997, o 497/910); runs/d97. User 2026-12-06 00:42 on rounded_him / rounded_her (same notes): \"B is better, way more natural.\""
  }
 }

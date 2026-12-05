@@ -19,8 +19,8 @@ people make it. 4. Every rounded vowel and w (protrusion lowers the larynx where
 his a 18.4 cm. Her: uu 453/1083 (17.5 cm, 0.80, 0.27), oo 547/1034 (17.2 cm, 0.89, 1.26); her a ~15 cm. Gate with it on
 (him): finite, repeatable; losses / plan / sound changed in row, sells, moon (the intended change).
 
-**Reading.** Pending the ear.
+**Reading.** Rounding by length, not by closing the lips, is kept for both voices.
 
-**Heard.** Pending: `listen/rounded_him.wav`, `listen/rounded_her.wav` (today | rounded and lengthened; same notes).
+**Heard.** User 2026-12-06 00:42: "B is better, way more natural. there's an intersting artifact right after g in sing, check it." -> body.json SPEAKER_RNDLAR 1, SPEAKER_VOWX vowx_d97.json, SPEAKER_FEMV84 fem_vowels_d97.json; gate re-recorded; render 2026-12-06a.
 
 **Trace.** `SPEAKER_RNDLAR=1 d97_fit.py male / female`; `d97_listen.py`.
