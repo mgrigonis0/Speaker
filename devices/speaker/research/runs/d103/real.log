@@ -1,0 +1,6 @@
+/home/claude/speaker/devices/speaker/research/runs/d103/d103_fine.py:95: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  sr, y = wavfile.read(f); analyse(y, sr, acc)
+woman_4F hold frames 53117 onsets 1751 offsets 1748
+man_1M hold frames 60951 onsets 1293 offsets 1319
+man_2M hold frames 38228 onsets 1928 offsets 1875
+man_album hold frames 47447 onsets 1713 offsets 1711
