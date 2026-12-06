@@ -198,6 +198,11 @@ VP_CENTRE = os.environ.get('SPEAKER_VPC', '0') == '1'
 # SPEAKER_VPM=1 (R35): velum swing from MOCHA msak0 EMA (M27 / R34, kind meas, one man, read speech): 10-90 % 0.07 s
 # (min-jerk 0.07 / 0.507 s); opening's 90 % at the nasal closure, closing's 10 % at its release
 VP_MEAS = os.environ.get('SPEAKER_VPM', '0') == '1'
+# d99 (SPEAKER_VPT_OBS, s; unset = VP_TRANS): the velum's rise from a nasal into an obstruent. At CV_TRANS (35 ms, a
+# tongue time) it sealed the port while the tongue's slow velar / alveolar release had opened only 0.01 cm^2: the closed
+# tract built 3.3 cmH2O in 5 ms and released it as an inserted stop ("song so" -> "song-g so", both voices, older than
+# d97). The velum's measured swing (MOCHA EMA, R35: 10-90 % in 70 ms = a 0.139 s min-jerk) keeps it venting through the release.
+VP_OBS_T = float(os.environ.get('SPEAKER_VPT_OBS', VP_TRANS))
 # d43 (SPEAKER_VPSHIFT, s; 0 = R35's anchor): the velum's lowering before a nasal relative to the oral closure. R35's
 # anchor (90 % open at the closure) is read speech (MOCHA EMA); sung vowels stay oral longer before a nasal coda: the
 # NUS men's front vowels before m / n lose 26 / 57 Hz of F2 by 85 / 95 % of the vowel, ours 101 / 327 ("range" heard
@@ -1857,7 +1862,7 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                     # the velum's raising is centred on the obstruent's onset, i.e. on the oral release out of the
                     # nasal's closure: shut before it, the closed tract builds pressure and the release becomes an
                     # inserted stop (n s -> n t s; first try, runs/d3: the bench's n s / n d / n b got 2-5 dB worse)
-                    pf = 1 - _mj(tt, a_ - 0.5 * VP_TRANS, a_ + 0.5 * VP_TRANS)
+                    pf = 1 - _mj(tt, a_ - 0.5 * VP_OBS_T, a_ + 0.5 * VP_OBS_T)
                     if VPOBS and 'dh' in VPOBS_SET:
                         # d52: a nasal into dh ('in the', also through a short homorganic d: 'and the'): speakers nasalize the
                         # dh (Manuel 1995): the velum stays lowered through it and rises at its end. The singers' voice runs
