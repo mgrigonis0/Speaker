@@ -33,3 +33,5 @@ hers are 4-9 dB strong at 1-2.5 kHz, (4) both are too clean between partials at 
 **Heard.** Not a listening item (a measure). Figure: `fig_timbre.png`.
 
 **Trace.** `d103_fine.py real / ours`; `d103_fig.py`.
+
+**Superseded (user, 2026-12-07):** pooled averages over whole recordings and different material smear what changes. Replaced by the over-time, same-material procedure in the Sshaper RULEBOOK; findings here are not used until that comparison confirms them.
