@@ -833,5 +833,11 @@
   "kind": "rule",
   "since": "d97",
   "why": "The man's uu / oo refitted rounded and lengthened (lip height >= before, protrusion ~0.85 cm) to Hillenbrand et al. 1995's men (u 378/997, o 497/910); runs/d97. User 2026-12-06 00:42 on rounded_him / rounded_her (same notes): \"B is better, way more natural.\""
+ },
+ "SPEAKER_VPT_OBS": {
+  "value": "0.139",
+  "kind": "meas",
+  "since": "d99",
+  "why": "The velum's rise from a nasal into an obstruent at its measured speed (MOCHA EMA, R35: 10-90 % in 70 ms = a 0.139 s min-jerk) instead of CV_TRANS (35 ms, a tongue time): the port had sealed while the tongue's release was 0.01 cm^2 open and the pressure (3.3 cmH2O) burst as an inserted g (\"song so\"), both voices; runs/d99. User 2026-12-06 03:03 on man_woman_A_today / B_velum: \"ok, B is better now\"."
  }
 }

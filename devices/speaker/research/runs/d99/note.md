@@ -24,6 +24,6 @@ a separate real fault (the length jump at "sing a").
 
 **Reading.** The artifact is an inserted stop from a velum faster than a velum; the measured speed removes it.
 
-**Heard.** Pending: `listen/man_woman_A_today.wav` | `listen/man_woman_B_velum.wav` (man | woman, same notes).
+**Heard.** User 2026-12-06 03:03: "ok, B is better now" -> body.json SPEAKER_VPT_OBS 0.139; render 2026-12-06b.
 
 **Trace.** `d99_ng.py` (with the settings above); `d99_listen.py`.
