@@ -1,0 +1,24 @@
+{
+ "points": [
+  {
+   "size": 1.0,
+   "weight": 1.0
+  }
+ ],
+ "obs": [],
+ "rounds": [
+  {
+   "round": 1,
+   "A": {
+    "size": 1.0,
+    "weight": 1.0
+   },
+   "ia": 0,
+   "B": {
+    "size": 0.972,
+    "weight": 0.6
+   },
+   "answer": null
+  }
+ ]
+}

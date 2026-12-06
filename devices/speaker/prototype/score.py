@@ -1511,6 +1511,9 @@ def body_kw():
         # d34: V2_VOICE(_T) = s: every ratio to the power s (1 = the woman as before, 0 = the man, in between / beyond)
         T = targets(); O = GTR.outer_wall(T['A'])
         fx_ = float(os.environ.get('V2_FEM_X', GV.FEM['x'])); fy_ = float(os.environ.get('V2_FEM_Y', GV.FEM['y']))   # d35: the woman's tract ratios (default Vorperian 2011)
+        # d101 (V2_FEM_S): her size, both ratios times s (a smaller / taller woman: Story 2018's adult women 15.6 cm, the
+        # spread of adults ~ +-5 %); 1 = as before
+        fs_ = float(os.environ.get('V2_FEM_S', '1')); fx_ *= fs_; fy_ *= fs_
         _BODYKW.update(scale=dict(x=fx_ ** st, y=fy_ ** st, about=(O[-1, 0], O[-1, 1])),
                        lip_th=1.47 * (GV.FEM['lip_th'] / 1.47) ** st, epi=(GTR.EPI[0] * fy_ ** st, GTR.EPI[1]))
     return _BODYKW
