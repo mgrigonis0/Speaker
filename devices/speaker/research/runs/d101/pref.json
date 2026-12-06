@@ -15,6 +15,10 @@
   {
    "size": 1.026,
    "weight": 0.5
+  },
+  {
+   "size": 1.026,
+   "weight": 0.65
   }
  ],
  "obs": [
@@ -33,6 +37,12 @@
   {
    "a": 1,
    "b": 3,
+   "y": 0,
+   "s": 1.0
+  },
+  {
+   "a": 1,
+   "b": 4,
    "y": 0,
    "s": 1.0
   }
@@ -91,7 +101,8 @@
     "size": 1.026,
     "weight": 0.65
    },
-   "answer": null
+   "answer": "same",
+   "words": "User 07:35: same. okay, this is getting nowhere"
   }
  ]
 }

@@ -14,9 +14,9 @@ smaller steps were inaudible); A = the best so far. One pair per round, man | wo
 **Tunnel check.** 1. Her identity and weight. 2. Two numbers the ear hears. 3. By ear within physical ranges. 4. All her
 sounds. 5. The user's three words.
 
-**Evidence.** Round 1: A {size 1.0, weight 1.0}, B {size 0.972, weight 0.6}: "B better" (07:30). Round 2: A {0.972, 0.6}, B {0.909, 0.55}: "worse" (07:32). Round 3: A {'size': 0.972, 'weight': 0.6}, B {'size': 1.026, 'weight': 0.5}: "same" (07:33). Round 4: A {'size': 0.972, 'weight': 0.6}, B {'size': 1.026, 'weight': 0.65} (`pref.json`).
+**Evidence.** Round 1: A {size 1.0, weight 1.0}, B {size 0.972, weight 0.6}: "B better" (07:30). Round 2: A {0.972, 0.6}, B {0.909, 0.55}: "worse" (07:32). Round 3: A {'size': 0.972, 'weight': 0.6}, B {'size': 1.026, 'weight': 0.5}: "same" (07:33). Round 4: A {'size': 0.972, 'weight': 0.6}, B {'size': 1.026, 'weight': 0.65}: "same" (07:35) (`pref.json`).
 
-**Reading.** Pending the rounds.
+**Reading.** Stopped after 4 rounds (the user 07:35: "same. okay, this is getting nowhere, we need good new audio of singing"). Best so far {size 0.972, weight 0.6} (round 1's B, preferred once; nothing beat it). Not default: no go asked. The ear cannot steer a body this far from real singers; the next lever is data.
 
 **Heard.** The user 07:28: "pick shorter lines with words that can tell a lot about pronunciation, pick like 3 words with a lot of different letters": the line is now "bright jungle voices" (stops b t g, jh, v s z, ng, r l, ay oy, ah ih); round 1 re-rendered. Pending: `listen/p1_A.wav` | `listen/p1_B.wav`.
 
