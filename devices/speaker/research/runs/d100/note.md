@@ -17,8 +17,8 @@ continuous stretch of the lower tube as d98 (her 0 / 0.4 / 0.8: a 14.89 / 15.29 
 **Evidence.** Round 1 (`darts.json`): today {0, 1.0}; dart1 {0.118, 0.917}, dart2 {0.25, 0.795}, dart3 {0.432, 1.723},
 dart4 {0.721, 1.317}.
 
-**Reading.** Pending the rounds.
+**Reading.** Both numbers are inaudible across their whole physical ranges at these notes: they stay at today's (0, 1.0). Darts need numbers the ear can hear, and one A / B pair per round, not five files.
 
-**Heard.** Pending: round 1 (`listen/r1_*.wav`).
+**Heard.** User 05:34 on round 1: "too little difference to say." 05:35: "also, 4 comparisons is too much for me to remember".
 
 **Trace.** `d100_darts.py new` / `pick K`.
