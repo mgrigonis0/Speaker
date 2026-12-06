@@ -14,7 +14,7 @@ smaller steps were inaudible); A = the best so far. One pair per round, man | wo
 **Tunnel check.** 1. Her identity and weight. 2. Two numbers the ear hears. 3. By ear within physical ranges. 4. All her
 sounds. 5. The user's three words.
 
-**Evidence.** Round 1: A {size 1.0, weight 1.0}, B {size 0.972, weight 0.6}: "B better" (07:30). Round 2: A {0.972, 0.6}, B {0.909, 0.55} (`pref.json`).
+**Evidence.** Round 1: A {size 1.0, weight 1.0}, B {size 0.972, weight 0.6}: "B better" (07:30). Round 2: A {0.972, 0.6}, B {0.909, 0.55}: "worse" (07:32). Round 3: A {'size': 0.972, 'weight': 0.6}, B {'size': 1.026, 'weight': 0.5} (`pref.json`).
 
 **Reading.** Pending the rounds.
 
