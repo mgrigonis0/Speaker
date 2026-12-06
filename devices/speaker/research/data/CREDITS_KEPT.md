@@ -17,3 +17,6 @@ Not in INSTALL.md, LICENSES.md, the panel or the bundle until the user says so.
 - VocalSet (CC BY 4.0): Wilkins, Seetharaman, Wahl & Pardo (2018), Zenodo 1442513. Used for d74-d76.
 
 - Annotated-VocalSet (Zenodo record 7061507), CC BY 4.0: note and lyric annotations of VocalSet. Credit: the Annotated VocalSet authors, https://zenodo.org/records/7061507 (exact author line to copy from the record when needed).
+
+- LM-SSD: S. Schwär, M. Krause, M. Fast, S. Rosenzweig, F. Scherbaum, M. Müller, "A Dataset of Larynx Microphone Recordings for Singing Voice Reconstruction", TISMIR 7(1), 2024; Zenodo 20287765; CC BY 4.0.
+- AlbumDB: T. McKenzie, E. Moliner, A. Wright, "A multitrack dataset of a ten-song album with stereo and immersive 7.1.4 masters", AES 160th Convention, 2026; album "Extraordinary" by Tom McKenzie; Zenodo 19683001; CC BY 4.0.
