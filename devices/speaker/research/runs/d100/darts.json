@@ -1,0 +1,36 @@
+{
+ "round": 1,
+ "centre": {
+  "lardrop": 0.0,
+  "rndlar": 1.0
+ },
+ "spread": 1.0,
+ "history": [
+  {
+   "round": 1,
+   "today": {
+    "lardrop": 0.0,
+    "rndlar": 1.0
+   },
+   "tries": [
+    {
+     "lardrop": 0.118,
+     "rndlar": 0.917
+    },
+    {
+     "lardrop": 0.25,
+     "rndlar": 0.795
+    },
+    {
+     "lardrop": 0.432,
+     "rndlar": 1.723
+    },
+    {
+     "lardrop": 0.721,
+     "rndlar": 1.317
+    }
+   ],
+   "pick": null
+  }
+ ]
+}

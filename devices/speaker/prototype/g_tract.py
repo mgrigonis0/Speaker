@@ -203,6 +203,12 @@ def area_function(A, p, R, lip_h, lip_prot=0.0, lip_th=1.47, epi=EPI, low=3.0, s
     a = np.r_[a, np.full(nl, LIPS[0] * max(lip_h, 0.0) ** LIPS[1])]
     seg = np.r_[seg, np.full(nl, (lip_th + lip_prot) / nl)]
     rl = float(os.environ.get('SPEAKER_RNDLAR', '0')) * float(lip_prot)
+    if sing:
+        # d100 (V2_LARDROP_F, cm): her own larynx lowering for singing (unknown: 0 .. the men's 0.8; a dart), along the voice
+        # axis, applied as the same continuous stretch of the lower tube (not the wall's resampled bottom: d98)
+        import sys as _s2
+        _v2m = _s2.modules.get('v2'); t2_ = float(np.clip(getattr(_v2m, 'VOICE_T', 0.0), 0.0, 1.0)) if _v2m else 0.0
+        rl += t2_ * float(os.environ.get('V2_LARDROP_F', '0'))
     if rl > 0:
         # d97 / d98 (SPEAKER_RNDLAR, cm per cm): rounding lowers the larynx with the lips' protrusion (the Dresden pair's
         # /u/ is 2.2 / 4.3 cm longer than their /a/: research/female_body_review_2026-12-06.md). The lower tube (epilarynx
