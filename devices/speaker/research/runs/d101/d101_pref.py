@@ -17,8 +17,10 @@ ST = os.path.join(HERE, 'pref.json')
 RANGE = {'size': (0.90, 1.08, 1.0), 'weight': (0.5, 1.5, 1.0)}
 JND = {'size': 0.025, 'weight': 0.2}           # ~3 % formant shift; ~2 dB H1-H2
 KEYS = list(RANGE)
-TEXT = "who knew she would sing a song so sweet and low"
-NOTES = [[m - 7, d] for m, d in [[60, .4], [62, .4], [64, .4], [65, .5], [64, .4], [62, .4], [60, .5], [62, .4], [64, .5], [62, .4], [60, 1.4]]]
+# the user 07:28: short, three words with many different sounds: bright jungle voices = b r ay t / jh ah ng g ah l /
+# v oy s ih z (stops b t g, affricate jh, fricatives v s z, nasal ng, liquids r l, diphthongs ay oy, vowels ah ih)
+TEXT = "bright jungle voices"
+NOTES = [[57, .6], [55, .45], [53, .45], [57, .6], [55, 1.2]]   # 5 syllables
 LS, SF, NOISE, TIE = 0.35, 1.0, 0.35, 0.25     # GP length scale (unit box), its spread, answer noise, "same" half-width
 ANS = {'much_better': (1, 2.0), 'better': (1, 1.0), 'same': (0, 1.0), 'worse': (-1, 1.0), 'much_worse': (-1, 2.0)}
 
@@ -84,6 +86,9 @@ if __name__ == '__main__':
         render(A, os.path.join(HERE, 'listen', 'p%d_A.wav' % r)); render(B, os.path.join(HERE, 'listen', 'p%d_B.wav' % r))
         s['rounds'].append(dict(round=r, A=A, ia=ia, B=B, answer=None)); json.dump(s, open(ST, 'w'), indent=1)
         print('round', r, 'A', A, 'B', B)
+    elif sys.argv[1] == 'rerender':     # the same pair, the line changed
+        rd = s['rounds'][-1]; r = rd['round']
+        render(rd['A'], os.path.join(HERE, 'listen', 'p%d_A.wav' % r)); render(rd['B'], os.path.join(HERE, 'listen', 'p%d_B.wav' % r)); print('ok', rd)
     elif sys.argv[1] == 'answer':
         rd = s['rounds'][-1]; y, st = ANS[sys.argv[2]]; s['points'].append(rd['B']); ib = len(s['points']) - 1
         s['obs'].append(dict(a=rd['ia'], b=ib, y=y, s=st)); rd['answer'] = sys.argv[2]; rd['words'] = ' '.join(sys.argv[3:])

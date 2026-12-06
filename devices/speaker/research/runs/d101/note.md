@@ -18,6 +18,6 @@ sounds. 5. The user's three words.
 
 **Reading.** Pending the rounds.
 
-**Heard.** Pending: `listen/p1_A.wav` | `listen/p1_B.wav`.
+**Heard.** The user 07:28: "pick shorter lines with words that can tell a lot about pronunciation, pick like 3 words with a lot of different letters": the line is now "bright jungle voices" (stops b t g, jh, v s z, ng, r l, ay oy, ah ih); round 1 re-rendered. Pending: `listen/p1_A.wav` | `listen/p1_B.wav`.
 
 **Trace.** `d101_pref.py new` / `answer WORD`.
