@@ -3,9 +3,20 @@
   {
    "size": 1.0,
    "weight": 1.0
+  },
+  {
+   "size": 0.972,
+   "weight": 0.6
   }
  ],
- "obs": [],
+ "obs": [
+  {
+   "a": 0,
+   "b": 1,
+   "y": 1,
+   "s": 1.0
+  }
+ ],
  "rounds": [
   {
    "round": 1,
@@ -17,6 +28,20 @@
    "B": {
     "size": 0.972,
     "weight": 0.6
+   },
+   "answer": "better",
+   "words": "User 07:30: B better, and man's voice is for some reason more muffled"
+  },
+  {
+   "round": 2,
+   "A": {
+    "size": 0.972,
+    "weight": 0.6
+   },
+   "ia": 1,
+   "B": {
+    "size": 0.909,
+    "weight": 0.55
    },
    "answer": null
   }
