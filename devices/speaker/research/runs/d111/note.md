@@ -38,6 +38,14 @@ isnt perfect".
   - the deep dip around the l (−30 dB) also widens the landmarks;
   - not yet traced to its cause.
 
+- **Holds tried** (Row bench):
+  - `SPEAKER_HOLD_L=0.055 SPEAKER_HOLD_NASAL=0.065` (new test setting; today 0.104 / 0.090, from NUS-48E labels):
+    acoustic l 137 → 97 ms (man) and 150 → 115 ms (woman); m 122 → 92 / 105 → 67 ms (real 85 / 77); bench outside
+    133 (54).
+    But clarity fell: man 0.60 → 0.53, woman 0.35 → 0.00 on non-looped transcripts. Rejected, as d39 found: longer
+    sonorants are understood better.
+  - `SPEAKER_LAREA=0.45` (wider l channel): l 137 → 132 ms only. Not the cause.
+
 **Reading.**
 - Part of the late vowel is the folds' slow regrowth after every voiced-stop dip. A faster regrowth when the folds never
   stopped brings about a third of it back.

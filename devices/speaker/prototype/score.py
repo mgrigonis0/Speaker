@@ -239,6 +239,9 @@ VP_M_T = 0.07 / 0.507
 # holds (s): NUS-48E men medians (stops / fricatives / nasals / h), VocalSet row acoustics (r), NUS labels (w, y, l)
 HOLD = {'stop_vl': 0.117, 'stop_vd': 0.078, 'fric_vl': 0.131, 'S': 0.177, 'fric_vd': 0.062, 'nasal': 0.090,
         'nasal_coda': 0.109, 'h': 0.083, 'r': 0.0, 'l': 0.104, 'w': 0.128, 'y': 0.162}
+# d111 (SPEAKER_HOLD_<KEY>, s): one consonant class's hold set for an experiment (e.g. SPEAKER_HOLD_L 0.055); unset = as above
+for _k in list(HOLD):
+    if os.environ.get('SPEAKER_HOLD_' + _k.upper()): HOLD[_k] = float(os.environ['SPEAKER_HOLD_' + _k.upper()])
 # r: no hold. The singers' 0.118 s is the acoustic half-depth width; a minimum-jerk entry + exit (0.153 + 0.104 s)
 # already gives a half-depth width of ~(0.153 + 0.104) / 2 = 0.13 s; a 0.118 s hold on top made it 0.25 s (judge_geo)
 TRANS = {'r': (0.153, 0.104)}             # (entry, exit) for r; everything else CV_TRANS both ways
