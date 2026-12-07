@@ -32,3 +32,22 @@ User: "go" (step 1: d105 points 1-2, the man's vowel top and the ee valley and r
    Together this matches the user's "muffled" for the man.
 3. **Source.** Our flow-derivative partials fall about 11 dB per octave (partials 1-20). That is a soft closing, which
    would weaken everything high. To check next, against the tract.
+
+## The first change: a sharper fold closing for the man (source)
+The geometric folds' skew (`V2_GEO_SKEW`; Birkholz 2019) warps each cycle: the folds open slowly and close fast. The
+man had 0 (a symmetric pulse); the woman has 0.2 since d79. Our man's held vowels against the 13 real men's median, by
+band (dB; `d107_score.py`):
+
+| skew | 0.7-1k | 1-1.6k | 2.2-3.2k | 3.2-4.5k | 4.5-8k | mean abs error | source slope (dB/oct) |
+|---|---|---|---|---|---|---|---|
+| 0 (today) | +5 | +2 | −8 | −6 | −7 | 6.3 | −10.8 |
+| 0.4 | +7 | +4 | −3 | −2 | −2 | 5.4 | −9.3 |
+| 0.6 | +8 | +6 | +3 | +4 | +2 | 6.1 | −7.7 |
+
+- Smaller rest gaps (`V2_GEO_XR1` 0.015, `XR2` 0.03) act much like skew 0.6.
+- With skew 0.4, ee, eh and ah reach the men's top range.
+- oo still lacks 2.2-4.5 kHz (−23 dB): that is the tract, a later step.
+- oh stays 13 dB too strong at 1-1.6 kHz: also the tract.
+
+Listening pair `listen_d107_skew.wav` (A = today, B = skew 0.4, man, "bright jungle voices"). Not a default until the
+user's go.

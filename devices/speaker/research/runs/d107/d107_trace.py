@@ -52,4 +52,4 @@ for v, w in WORDS.items():
     ho, hs = harm(ys, sr, f0m), harm(us, sr, f0m)
     res[v] = dict(f0=f0m, out=ho - np.nanmax(ho), src=hs - np.nanmax(hs), tract=(ho - hs) - np.nanmax(ho - hs), env=env(ho, f0m), env_src=env(hs, f0m))
     print(v, 'f0 %.0f' % f0m, flush=True)
-pickle.dump(res, open(os.path.join(HERE, 'trace_%s.pkl' % os.environ.get('V2_BODY', 'male')), 'wb'))
+pickle.dump(res, open(os.path.join(HERE, 'trace_%s%s.pkl' % (os.environ.get('V2_BODY', 'male'), os.environ.get('D107_TAG', ''))), 'wb'))
