@@ -839,5 +839,11 @@
   "kind": "meas",
   "since": "d99",
   "why": "The velum's rise from a nasal into an obstruent at its measured speed (MOCHA EMA, R35: 10-90 % in 70 ms = a 0.139 s min-jerk) instead of CV_TRANS (35 ms, a tongue time): the port had sealed while the tongue's release was 0.01 cm^2 open and the pressure (3.3 cmH2O) burst as an inserted g (\"song so\"), both voices; runs/d99. User 2026-12-06 03:03 on man_woman_A_today / B_velum: \"ok, B is better now\"."
+ },
+ "V2_GEO_SKEW_M": {
+  "value": "0.4",
+  "kind": "design",
+  "since": "d107",
+  "why": "the man's fold pulse skewed (opens slowly, closes fast; Birkholz 2019's skew), 0.4 of the range: his held vowels' 2.2-8 kHz moved from -6..-8 dB to -2..-3 dB re the 13 real men's median (d105/d106 envelopes, research/runs/d107); 0.6 overshoots. The woman's skew unchanged. User by ear 2026-12-07 06:00 on listen_d107_skew.wav: 'B is better'."
  }
 }

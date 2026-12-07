@@ -1,5 +1,11 @@
 # d106: the d105 points checked on the Ghosthack dry vocals (2026-12-07)
 
+**Question.** The user 2026-12-07 02:11: "I have found good material ... just analyze for now". Do the d105 points hold on these professional dry vocals?
+
+**Prediction.** The same points within the d105 ranges; pop singers may differ from the classical VocalSet singers.
+
+**Tunnel check.** 1. Both voices. 2. The d105 measures. 3. Four professional dry singers. 4. All their aligned phrases. 5. "just analyze".
+
 User: "I have found good material for you of professional singing, the Dry folder contains them. just analyze for now".
 
 **Material.** Ghosthack sample packs, the Dry files only:
@@ -13,10 +19,10 @@ corpus.
 **Licence.** Royalty-free for making music. AI training is not addressed in the pack's notes. The material is used
 for analysis only until that is settled.
 
-**Method.** The same d105 code (`d106_run.py` reuses d105's align / feat / analyse). The comparison table is in
+**Mechanism.** The same d105 code (`d106_run.py` reuses d105's align / feat / analyse). The comparison table is in
 `compare.txt` (`d106_compare.py`).
 
-**Agrees with d105:**
+**Evidence.** Agrees with d105:
 - The front-vowel ring and valley. ee ring at 2.5 kHz (men) or 3.0 kHz (women), 22-26 dB over the 1-2 kHz valley.
 - Women's rings sit higher than men's.
 - Vowels close from the top 45-65 ms before a consonant.
@@ -38,3 +44,9 @@ both sexes, not a male trait:
 - the men's high cut is lower (2.2 kHz; d105: 3.3 kHz);
 - the women's is higher (3.7 kHz);
 - the women's pitch is halfway through a change already before the consonant (2 singers).
+
+**Reading.** See the points / findings above.
+
+**Heard.** Not a listening item (a measure).
+
+**Trace.** `d106_run.py align|feat|analyse`, `d106_compare.py`.

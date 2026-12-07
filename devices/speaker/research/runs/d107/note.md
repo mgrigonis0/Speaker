@@ -1,5 +1,13 @@
 # d107: step 1 trace, our man's vowels against all real men (2026-12-07)
 
+**Question.** The user 2026-12-07 02:20 / 05:53: "go" (step 1: the man's vowel top and the ee valley and ring). What makes the man muffled, source or tract, judged against all real men?
+
+**Prediction.** The d104 phrase said our ee fills the 1-2 kHz valley; checked against all men it may be inside their range.
+
+**Tunnel check.** 1. The man. 2. Held vowels' resonance envelope, source vs tract. 3. 13-14 real men (d105 + d106). 4. ee, eh, ah, oh, oo at 196 Hz. 5. "muffled".
+
+**Mechanism.** As below.
+
 User: "go" (step 1: d105 points 1-2, the man's vowel top and the ee valley and ring).
 
 **Method:**
@@ -10,7 +18,7 @@ User: "go" (step 1: d105 points 1-2, the man's vowel top and the ee valley and r
 4. The d104 same-phrase pair was also run through the d105 analysis and compared vowel by vowel (`d107_phrase.py`,
    `d107_pairs.py`).
 
-**Findings:**
+**Evidence.** Findings:
 1. **The d104 result was one singer, not our model.** In the d104 phrase, ours was 20-37 dB above the real singer at
    1-2.2 kHz in ee. But that singer (LM-SSD 1M) has the darkest ee of all 14 men:
 
@@ -51,3 +59,9 @@ band (dB; `d107_score.py`):
 
 Listening pair `listen_d107_skew.wav` (A = today, B = skew 0.4, man, "bright jungle voices"). Not a default until the
 user's go.
+
+**Reading.** See the points / findings above.
+
+**Heard.** The user 2026-12-07 06:00 on `listen_d107_skew.wav`: "B is better" (skew 0.4); default V2_GEO_SKEW_M 0.4. "the whole pronunciation could be more human-like overall" (noted for later).
+
+**Trace.** `d107_trace.py`, `d107_fig.py`, `d107_phrase.py`, `d107_pairs.py`, `d107_score.py`, `d107_listen.py`.

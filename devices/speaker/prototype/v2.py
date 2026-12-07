@@ -1303,7 +1303,8 @@ def geo_params():
     return [L0, e('V2_GEO_FNAT', g(120.0, 200.0) * (g(1.6, 1.2) / L0)), e('V2_GEO_T0', g(0.45, 0.40)),
             e('V2_GEO_XR1', g(0.03, f('V2_GEO_XR1', 0.03))), e('V2_GEO_XR2', g(0.06, f('V2_GEO_XR2', 0.05))),
             np.radians(e('V2_GEO_PHI', g(70.0, f('V2_GEO_PHI', 50.0)))),
-            e('V2_GEO_SKEW', g(0.0, f('V2_GEO_SKEW', 0.2))), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, f('V2_GEO_CHINK', 0.3))), e('V2_GEO_XREL', 1.0),
+            # d107: V2_GEO_SKEW_M = the man's own skew at the man's end of the voice axis (default: as before)
+            e('V2_GEO_SKEW', (1 - wb) * float(os.environ.get('V2_GEO_SKEW_M', g(0.0, 0.2))) + wb * g(0.0, f('V2_GEO_SKEW', 0.2))), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, f('V2_GEO_CHINK', 0.3))), e('V2_GEO_XREL', 1.0),
             e('V2_GEO_FL', 12.0), e('V2_GEO_JIT', 0.0015), e('V2_GEO_AK', 0.5), e('V2_GEO_PTH0', 1.0), e('V2_GEO_PTHX', 8.0), e('V2_GEO_HYST', 1.0),
             float(os.environ.get('V2_RELJET', '0')), float(os.environ.get('V2_GEO_ONSET', '0')),
             float(os.environ.get('V2_OPOLE', '0')),      # d42: fp[48], the oral jets' second source pole (k x fc; 0 = off)

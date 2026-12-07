@@ -1,9 +1,15 @@
 # d105: how real singers sing, per sound and situation, over time (2026-12-07)
 
+**Question.** The user 2026-12-07 01:00: "first do a deep analysis on all the singing you have and make some points". How do real singers behave per sound and situation, over time?
+
+**Prediction.** Clear, repeatable behaviours per sound class with sizes and spreads; women and men differ mostly in where the rings sit.
+
+**Tunnel check.** 1. Both voices. 2. Vowels, consonants, joins, pitch, noise. 3. All the clean real singing on hand (80 takes, 24 singers). 4. Every aligned phrase. 5. "make some points".
+
 User: "first do a deep analysis on all the singing you have and make some points, then we'll start to try to use those
 points on our model. I can be the ear".
 
-## Data and method
+**Mechanism.**
 
 **Recordings** (all CC BY 4.0, 80 takes, 24 singers):
 - LM-SSD close mic: woman 4F (12 takes); men 1M (6) and 2M (6);
@@ -33,7 +39,7 @@ consonants comes from one singer.
    - `fig_pitch`.
 7. Tables: `points_tables.txt`.
 
-## Points
+**Evidence.** Points:
 
 **Vowels: where the rings and the weight are** (envelope = partial levels re the strongest partial; `fig_vowels`)
 
@@ -97,3 +103,9 @@ consonants comes from one singer.
 
 **Already seen against ours** (d104, same phrase): our man fills the 1-2 kHz valley of ee and is 10-20 dB too strong at
 0.6-4 kHz. That breaks points 1-2.
+
+**Reading.** See the points / findings above.
+
+**Heard.** Not a listening item (a measure). Figures `fig_*.png` sent 2026-12-07.
+
+**Trace.** `d105_align.py`, `d105_feat.py`, `d105_analyse.py`, `d105_points.py`, `d105_extra.py`, `d105_figs.py`.
