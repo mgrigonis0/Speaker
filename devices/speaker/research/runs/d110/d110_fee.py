@@ -16,11 +16,11 @@ def phys(a, seg, x):
     m = float(np.min(a[NE + 1:-nl]))
     return _pp(a, seg, x) + 100.0 * max(0.0, (floor - m) / floor) ** 2
 GV.phys_penalty = phys
-base = json.load(open('fem_vowels_d97.json')); out = dict(base)
+base = json.load(open(os.environ.get('D110_BASE', 'fem_vowels_d97.json'))); out = dict(base)
 for k in keys:
     x0 = np.array(base[k]['x'] if k in base else F37.T_[k], float)
     F0, a0, s0 = F37.F_of(x0); nl0 = max(1, int(round((GV.FEM['lip_th'] + x0[8]) / GV.GTR.STEP)))
     x = F37.fit(x0.copy(), np.array(F0[:2])); F, a, s = F37.F_of(x); nl = max(1, int(round((GV.FEM['lip_th'] + x[8]) / GV.GTR.STEP)))
     out[k] = dict(base.get(k, {}), x=np.round(x, 4).tolist(), F_d110=np.round(F[:3]).tolist(), narrowest=round(float(np.min(a[NE + 1:-nl])), 3))
     print(k, 'F', np.round(F0[:3]), '->', np.round(F[:3]), 'narrowest %.3f -> %.3f' % (float(np.min(a0[NE + 1:-nl0])), out[k]['narrowest']), flush=True)
-json.dump(out, open('fem_vowels_d110e.json', 'w'), indent=1)
+json.dump(out, open(os.environ.get('D110_OUT', 'fem_vowels_d110e.json'), 'w'), indent=1)
