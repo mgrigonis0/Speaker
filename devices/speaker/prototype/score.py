@@ -654,6 +654,15 @@ def targets():
             skip_ = os.environ.get('SPEAKER_VOPEN_SKIP', '').split()     # d49: keys d40's size fit owns (VOPEN overwrote them)
             for k_, r_ in json.load(open(os.path.join(REN, os.environ.get('SPEAKER_VOPEN_FILE', 'g_open_d37.json')))).items():   # d110: SPEAKER_VOPEN_FILE = another refit (default as before)
                 if k_ in _T and k_ not in skip_: _T[k_] = np.array(r_['x'])
+        _sx = os.environ.get('SPEAKER_SINGX', '')
+        if _sx and not os.path.isabs(_sx): _sx = os.path.join(os.path.dirname(os.path.abspath(__file__)), _sx)
+        if _sx and os.path.exists(_sx):
+            # d112 (SPEAKER_SINGX, off): the man's vowels refitted with a singer's posture (the lower pharynx >= 6 x the
+            # epilarynx); applied last, but her own postures (SPEAKER_FEMV84) stay hers
+            import v2 as _v2
+            _her = set(json.load(open(_fv)).keys()) if (_fv and os.path.exists(_fv) and float(np.clip(_v2.VOICE_T, 0.0, 1.0)) > 0) else set()
+            for k_, r_ in json.load(open(_sx)).items():
+                if k_ in _T and k_ not in _her: _T[k_] = np.array(r_['x'])
     return _T
 
 

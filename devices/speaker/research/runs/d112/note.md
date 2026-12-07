@@ -51,6 +51,25 @@ gather. In the tube as built, no single posture setting gathers them while keepi
 (Sundberg) needs two things at once: a narrow epilarynx exit (under 1/6 of the pharynx just above it) and a wide lower
 pharynx. Our o vowels have the pharynx pinched to 0.3 cm², so that ratio never forms.
 
-**Heard.** Not a listening item yet.
+## The go (19:03): a singer's-posture refit, then the source at low pitch
+
+- **Singer's-posture refit** (`d112_fit.py`: the lower pharynx kept at least 6 x the epilarynx; F1 / F2 held, F3 / F4
+  free; hook `SPEAKER_SINGX`, off). On "row" the lower pharynx went 0.40 → 1.80 cm² and the tube gained a resonance at
+  2589 Hz. Yet the output at 2.5 kHz moved only −22 → −18 dB, F1 / F2 drifted (501 / 942 → 458 / 1071 Hz), and
+  1.3 kHz went to +14. Not offered.
+- **His 2.5 kHz band follows his pitch; the real men's does not.** Per real singer's key on the Row bench: ours is
+  −39 dB at 130 Hz, −35 to −31 at 160-170 Hz and −24 at 261 Hz, while the real men sit anywhere from −12 to −41
+  regardless of pitch. The fold pulse is shaped in fractions of a cycle, so at low pitches its closing slows in time and
+  the upper partials fade. Real folds close relatively faster at low pitch (thicker folds, a longer closed phase).
+- **A pitch-dependent skew** (fp[62] / fp[63], `V2_GEO_SKEW_OCT_M` per octave below `V2_GEO_SKEW_REF` 196 Hz; both
+  kernels, cpp_check −303.5 dB; off by default). With 0.5 per octave:
+  - held vowels at 130 Hz: 2.5 kHz −8 → −2 dB; unchanged at 196 Hz; at 262 Hz, 4 kHz +7 → +2;
+  - the Row bench, man: 2.5 kHz −13 → −9 (in "row" −20 → −14), but 1-2 kHz +2 to +4 and 4 kHz +6 → +8;
+  - outside the middle half 135 → 143; clarity (non-looped) 0.62 → 0.53.
+  - It brightens his low notes as a whole rather than adding a ring: offered to the ear because "muffled" may be just
+    that.
+
+**Heard.** Waiting: `listen_A_today_man_low.wav` against `listen_man_low_B.wav` (d112/listen; the man alone, the song's
+start in C3, the low key where the gap is largest).
 
 **Trace.** Bench `now110`; `d110_ow.py male ...`; `d110_screen.py male ...`; the resonance probe `/tmp/fm.py` (as in d109).

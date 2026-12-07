@@ -626,6 +626,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 while al < 0.0: al += 4 * np.pi
                 while al >= 4 * np.pi: al -= 4 * np.pi
                 sk = fp[36]
+                if fp[62] != 0.0:                   # d112: the skew grows toward low pitches (fp[62] per octave below fp[63] Hz)
+                    sk = min(0.9, max(0.0, sk + fp[62] * np.log2(fp[63] / max(f0g, 1.0))))
                 k1 = (0.5 + 0.5 * sk) * np.pi; k2 = (1.5 - 0.5 * sk) * np.pi; k3 = (2.5 + 0.5 * sk) * np.pi; k4 = (3.5 - 0.5 * sk) * np.pi
                 if al < k1: be = al / k1 * 0.5 * np.pi
                 elif al < k2: be = 0.5 * np.pi + (al - k1) / (k2 - k1) * np.pi
@@ -1330,7 +1332,10 @@ def geo_params():
             # d110: fp[60], per-cycle swing spread of the geometric folds (shimmer, sd; 0 = off); V2_GEO_SHIM sets both voices,
             # V2_GEO_SHIM_M / _F each end of the voice axis. Numba kernel only (the C++ core does not read fp[60] yet).
             float(os.environ.get('V2_GEO_SHIM', (1 - float(np.clip(VOICE_T, 0.0, 1.0))) * float(os.environ.get('V2_GEO_SHIM_M', '0')) + float(np.clip(VOICE_T, 0.0, 1.0)) * float(os.environ.get('V2_GEO_SHIM_F', '0')))),
-            float(os.environ.get('V2_GEO_ONSET_MID', '0'))]   # d110: fp[61], the swing's regrowth time when the folds never stopped (s; 0 = off)
+            float(os.environ.get('V2_GEO_ONSET_MID', '0')),   # d110: fp[61], the swing's regrowth time when the folds never stopped (s; 0 = off)
+            # d112: fp[62] the skew's growth per octave below fp[63] Hz (V2_GEO_SKEW_OCT sets both voices; _M / _F each end; 0 = off)
+            float(os.environ.get('V2_GEO_SKEW_OCT', (1 - float(np.clip(VOICE_T, 0.0, 1.0))) * float(os.environ.get('V2_GEO_SKEW_OCT_M', '0')) + float(np.clip(VOICE_T, 0.0, 1.0)) * float(os.environ.get('V2_GEO_SKEW_OCT_F', '0')))),
+            float(os.environ.get('V2_GEO_SKEW_REF', '196'))]
 
 
 def _shut(f):

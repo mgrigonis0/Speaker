@@ -296,7 +296,9 @@ struct Core {
             double al = gph - (ie == 1 ? fp[35] : 0.0);
             while (al < 0.0) al += 4 * kPi;
             while (al >= 4 * kPi) al -= 4 * kPi;
-            const double sk = fp[36];
+            double sk = fp[36];
+            // d112: the skew grows toward low pitches (fp[62] per octave below fp[63] Hz)
+            if (fp.size() > 63 && fp[62] != 0.0) sk = std::fmin(0.9, std::fmax(0.0, sk + fp[62] * std::log2(fp[63] / std::fmax(f0g, 1.0))));
             const double k1 = (0.5 + 0.5 * sk) * kPi, k2 = (1.5 - 0.5 * sk) * kPi, k3 = (2.5 + 0.5 * sk) * kPi, k4 = (3.5 - 0.5 * sk) * kPi;
             double be;
             if (al < k1) be = al / k1 * 0.5 * kPi;
