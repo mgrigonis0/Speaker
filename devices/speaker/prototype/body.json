@@ -869,5 +869,11 @@
   "kind": "design",
   "since": "d110",
   "why": "d110/d111: folds still swinging (a voiced stop's pressure dip) regrow their swing in 10 ms, not the 70 ms start-from-rest onset: the vowel after b / d arrives earlier (the Row bench: man 72 -> 60 ms, real 40; woman 75 -> 62 ms). User by ear 2026-12-07 17:56 on all five d110 candidates together ('B is better'), and 18:18 on the split (all five vs the three timbre changes alone): 'B still a bit better, the pronunciation I like more'."
+ },
+ "V2_GEO_SKEW_OCT_M": {
+  "value": "0.5",
+  "kind": "design",
+  "since": "d112",
+  "why": "d112: the man's fold skew grows 0.5 per octave below 196 Hz (and eases above it): his folds close relatively faster on low notes, as real folds do. Before, his 2.5 kHz band followed his pitch (-39 dB re the strongest partial at 130 Hz, -24 at 261 Hz) while the 11 real VocalSet men sit anywhere from -12 to -41 regardless of pitch. Row bench: his 2.5 kHz -13 -> -9 dB re the real men ('row' -20 -> -14); it also brightens 1-2 kHz and 4 kHz by 2-4 dB (outside the middle half 135 -> 143). Both kernels (cpp_check -303.5 dB). User by ear 2026-12-07 19:43 on listen_A_today_man_low / listen_man_low_B (the man alone, the song's start in C3): 'B is better'."
  }
 }

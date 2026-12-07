@@ -69,7 +69,7 @@ pharynx. Our o vowels have the pharynx pinched to 0.3 cm², so that ratio never 
   - It brightens his low notes as a whole rather than adding a ring: offered to the ear because "muffled" may be just
     that.
 
-**Heard.** Waiting: `listen_A_today_man_low.wav` against `listen_man_low_B.wav` (d112/listen; the man alone, the song's
+**Heard.** User 2026-12-07 19:43: "B is better" → default V2_GEO_SKEW_OCT_M 0.5. Pair: `listen_A_today_man_low.wav` against `listen_man_low_B.wav` (d112/listen; the man alone, the song's
 start in C3, the low key where the gap is largest).
 
 **Trace.** Bench `now110`; `d110_ow.py male ...`; `d110_screen.py male ...`; the resonance probe `/tmp/fm.py` (as in d109).
