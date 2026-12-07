@@ -120,6 +120,8 @@ A fit needs thousands of evaluations; the full engine takes seconds each. So:
 **Which singing should the voices aim at?** Pop (LM-SSD, AlbumDB: a softer ring), classical (VocalSet: a strong ring),
 or a blend (the median over all). The default if unanswered: the blend, with the pop / classical difference reported.
 
+**Chosen** (user 2026-12-08 01:45): "blend".
+
 ## 7. Deliverables
 
 - Targets: a table and figure.
