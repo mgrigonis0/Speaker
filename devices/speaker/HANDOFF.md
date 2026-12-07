@@ -102,6 +102,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 > item 25's walls are corrected there.
 
 ## Next step
+
+- **Pending (user 2026-12-07 06:00):** "the whole pronunciation could be more human-like overall" — a later step after the d105 points are in (not now unless judged due).
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 3b, 4, 5, 6;
    at its stop points S1-S5 the running model writes the run note, updates this file and tells the user
    "Stop point N reached — switch to Fable for this decision". No body changes until step 4.
