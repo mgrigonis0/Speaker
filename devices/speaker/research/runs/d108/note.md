@@ -56,7 +56,7 @@ hint, never checked on the same material).
 - These match the Whisper slips and the user's "pronunciation could be more human-like overall".
 - Aim 3 is reordered: these come first, the woman's ring and the man's oo / oh after.
 
-**Heard.** Not yet a listening item (a measure). Candidates follow in d109+.
+**Heard.** The user 2026-12-07 08:01 on listen_A_today / listen_flap_B / listen_voicing_B: "honestly, all sound the same." Neither candidate becomes a default; SPEAKER_FLAPX stays off, V2_EXP unchanged.
 
 **Trace.** `d108_bench.py all`; `d108_compare.py`; `d108_clarity.py`; `d108_fig.py`.
 
