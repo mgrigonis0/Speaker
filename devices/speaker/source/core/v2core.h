@@ -136,7 +136,7 @@ struct Core {
     std::vector<double> hsb[5];                // the boundary layer's band memory, band-major (hsb[q][edge])
     std::vector<double> hA, inv2, per;         // per tract cell, per sample: l / (2 A), 1 / A^2, 2 sqrt(pi A)
     std::vector<int> ek[6];                    // the edges of each kind (the order of the flows does not matter)
-    double gph = 0, gpt = 0, gjit = 1, gcyc = 0, gon = 0, gam = 0;
+    double gph = 0, gpt = 0, gjit = 1, gcyc = 0, gon = 0, gam = 0, gshm = 1;
     double ej = 0, ea = 0, ngl = 0, ngw = 0, ng3 = 0, nl1 = 0, nl2 = 0, nl3 = 0, nl4 = 0, am_last = 1.0;
     double vj = 0, ugl = 0;
     double ae, al2, aj, ah[5], fb[5], spm;
@@ -169,7 +169,7 @@ struct Core {
         hA.assign(nc, 0.0); inv2.assign(nc, 0.0); per.assign(nc, 0.0);
         for (int k = 0; k < 6; k++) ek[k].clear();
         for (int j = 0; j < ne; j++) { int kd = net.E[j * 3]; ek[kd >= 0 && kd <= 4 ? kd : 5].push_back(j); }
-        gph = gpt = gcyc = gon = gam = 0.0; gjit = 1.0;
+        gph = gpt = gcyc = gon = gam = 0.0; gjit = 1.0; gshm = 1.0;
         ej = ea = ngl = ngw = ng3 = nl1 = nl2 = nl3 = nl4 = 0.0; am_last = 1.0; vj = ugl = 0.0;
         ae = 1.0 - std::exp(-DT / GATE_TAU);
         al2 = std::exp(-2 * kPi * SRC_LAB * DT);
@@ -261,6 +261,8 @@ struct Core {
         if (gph - gcyc >= 2 * kPi || gph < gcyc) {
             gcyc = gph - std::fmod(gph, 2 * kPi);
             gjit = 1.0 + fp[41] * rng.gauss();
+            // d110: shimmer, the swing's own per-cycle spread (fp[60], sd; 0 = off)
+            if (fp.size() > 60 && fp[60] > 0.0) gshm = std::fmax(0.5, 1.0 + fp[60] * rng.gauss());
         }
         double rat = f0g / fp[31];
         if (rat < 0.36) rat = 0.36;
@@ -279,11 +281,16 @@ struct Core {
         } else gon = 1.0;
         double xm = gon * 0.1 * fp[39] * std::sqrt(std::fmax(gpt - pth, 0.0) / std::fmax(8000.0 - 980.0 * fp[43], 1.0) * fp[30] / Lg_);
         if (fp[47] > 0.0) {
-            if (xm > gam) gam += (xm - gam) / (fp[47] * FS);
+            if (xm > gam) {
+                // d110: folds still swinging (gam > 30 % of the target) regrow in fp[61] s, not the start-from-rest time
+                const double tau_ = (fp.size() > 61 && fp[61] > 0.0 && gam > 0.3 * xm) ? fp[61] : fp[47];
+                gam += (xm - gam) / (tau_ * FS);
+            }
             else gam += (xm - gam) / (0.005 * FS);
             xm = gam;
         }
         if (fp[42] > 0.0 && f0g > fp[31]) xm *= std::pow(fp[31] / f0g, fp[42]);
+        xm *= gshm;
         double Ag = 0.0, Ag2 = 0.0;
         for (int ie = 0; ie < 2; ie++) {
             double al = gph - (ie == 1 ? fp[35] : 0.0);

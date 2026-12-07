@@ -799,10 +799,10 @@
   "why": "Her breath by her own size: the female end of the voice axis takes the length rule's reference (F_REF / FOLD_L, 312 Hz) instead of her folds' tension note (203 Hz), blended by VOICE_T; the man unchanged. Her pressure on C4-F5 9-12 -> 6-8 cmH2O (people: a woman ~3.5 cmH2O at 350 Hz, a man 6.6, Titze 1992; the November debt, d81). VocalSet women: held-out 1.68 -> 1.33, tilt closer (d82). User 2026-12-05 07:38 on her_breath.wav (today | new): \"B is better\" (after \"If you prefer the second half, I'll make it her default\")."
  },
  "SPEAKER_FEMV84": {
-  "value": "fem_vowels_d97.json",
+  "value": "fem_vowels_d110oe.json",
   "kind": "rule",
   "since": "d97",
-  "why": "Her own vowel shapes (d93 targets, d95 pharynx, d96 posture), with uu / oo refitted rounded and lengthened to Hillenbrand et al. 1995's women (u 459/1105, o 555/1035); runs/d97. User 2026-12-06 00:42 on rounded_him / rounded_her (same notes): \"B is better, way more natural.\""
+  "why": "d110: + her own sung o (ow0n / ow1n fitted in her anatomy to the real men's sung o 480 / 850 Hz x the women / men ratios: 560 / 966, 460 / 930; the Row bench: her o at 1.6 kHz +15 -> +3 dB re the real women) and her ee with its palatal channel 0.093 -> 0.319 cm^2 at the same F1 / F2 (F2 width 566 -> 50 Hz; F3 2632 -> 2939 Hz). User by ear 2026-12-07 17:56 on all five d110 candidates together ('B is better'), and 18:18 on the split (all five vs the three timbre changes alone): 'B still a bit better, the pronunciation I like more'. Before: Her own vowel shapes (d93 targets, d95 pharynx, d96 posture), with uu / oo refitted rounded and lengthened to Hillenbrand et al. 1995's women (u 459/1105, o 555/1035); runs/d97. User 2026-12-06 00:42 on rounded_him / rounded_her (same notes): \"B is better, way more natural.\""
  },
  "SPEAKER_OPEN_K_F": {
   "value": "1.0",
@@ -845,5 +845,29 @@
   "kind": "design",
   "since": "d107",
   "why": "the man's fold pulse skewed (opens slowly, closes fast; Birkholz 2019's skew), 0.4 of the range: his held vowels' 2.2-8 kHz moved from -6..-8 dB to -2..-3 dB re the 13 real men's median (d105/d106 envelopes, research/runs/d107); 0.6 overshoots. The woman's skew unchanged. User by ear 2026-12-07 06:00 on listen_d107_skew.wav: 'B is better'."
+ },
+ "V2_BL": {
+  "value": "2.5",
+  "kind": "design",
+  "since": "d110",
+  "why": "d110: the boundary-layer (air-friction) loss factor 1.25 -> 2.5, so the closed-glottis resonance widths match those measured in people (Hanna et al. 2016: about 50-90 Hz men, 70-90 Hz women; ours were 23-40 Hz; with 2.5 men median 63, women about 88). Formant frequencies unchanged. User by ear 2026-12-07 17:56 on all five d110 candidates together ('B is better'), and 18:18 on the split (all five vs the three timbre changes alone): 'B still a bit better, the pronunciation I like more'."
+ },
+ "V2_GEO_SHIM_M": {
+  "value": "0.03",
+  "kind": "design",
+  "since": "d110",
+  "why": "d110: the man's per-cycle swing spread (shimmer, sd): Praat shimmer on the Row bench 1.30 -> 2.46 % (the 11 real VocalSet men: median 2.23 %, range 1.34-3.66; singers by style 2.3-7.7 %, PMC3313593). Numba and C++ (cpp_check: -303 dB). User by ear 2026-12-07 17:56 on all five d110 candidates together ('B is better'), and 18:18 on the split (all five vs the three timbre changes alone): 'B still a bit better, the pronunciation I like more'."
+ },
+ "V2_GEO_SHIM_F": {
+  "value": "0.015",
+  "kind": "design",
+  "since": "d110",
+  "why": "d110: the woman's shimmer: 1.10 -> 1.41 % (the 9 real VocalSet women: median 1.53 %, range 1.25-2.55). User by ear 2026-12-07 17:56 on all five d110 candidates together ('B is better'), and 18:18 on the split (all five vs the three timbre changes alone): 'B still a bit better, the pronunciation I like more'."
+ },
+ "V2_GEO_ONSET_MID": {
+  "value": "0.01",
+  "kind": "design",
+  "since": "d110",
+  "why": "d110/d111: folds still swinging (a voiced stop's pressure dip) regrow their swing in 10 ms, not the 70 ms start-from-rest onset: the vowel after b / d arrives earlier (the Row bench: man 72 -> 60 ms, real 40; woman 75 -> 62 ms). User by ear 2026-12-07 17:56 on all five d110 candidates together ('B is better'), and 18:18 on the split (all five vs the three timbre changes alone): 'B still a bit better, the pronunciation I like more'."
  }
 }
