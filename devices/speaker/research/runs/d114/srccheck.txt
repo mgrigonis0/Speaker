@@ -1,0 +1,15 @@
+bands 300-600 600-1000 1000-1600 1600-2200 2200-2800 2800-3500 3500-4500
+man    IY  real (8 singers)   -6.6  -30.5  -34.8  -17.9  -18.7  -26.1  -49.7
+man    IY  ours                -6.7  -23.3  -27.9  -14.5  -18.2  -25.0  -42.5
+man    IY  real - ours         +0.1   -7.2   -6.9   -3.4   -0.5   -1.1   -7.2
+man    OW  real (10 singers)   -3.2  -10.8  -32.1  -37.6  -27.7  -41.9  -54.5
+man    OW  ours                -0.3  -14.2  -29.6  -35.8  -40.2  -37.8  -52.1
+man    OW  real - ours         -2.9   +3.4   -2.5   -1.8  +12.5   -4.1   -2.4
+man    shared part (mean of vowels)   -1.4   -1.9   -4.7   -2.6   +6.0   -2.6   -4.8 ; vowel-to-vowel difference    3.0   10.6    4.4    1.6   13.0    3.0    4.8
+woman  IY  real (7 singers)   -4.2  -23.8  -31.2  -26.8  -19.6  -27.1  -27.8
+woman  IY  ours                 0.0  -25.1  -31.5  -31.8  -23.8  -27.9  -36.2
+woman  IY  real - ours         -4.2   +1.3   +0.3   +5.0   +4.2   +0.8   +8.4
+woman  OW  real (7 singers)   -1.4   -6.2  -19.9  -37.8  -40.4  -30.2  -30.8
+woman  OW  ours                 0.0   -4.6  -16.7  -36.4  -30.6  -45.2  -44.1
+woman  OW  real - ours         -1.4   -1.6   -3.2   -1.4   -9.8  +15.0  +13.3
+woman  shared part (mean of vowels)   -2.8   -0.2   -1.5   +1.8   -2.8   +7.9  +10.8 ; vowel-to-vowel difference    2.8    2.9    3.5    6.4   14.0   14.3    4.9
