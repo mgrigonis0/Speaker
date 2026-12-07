@@ -7,7 +7,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'd105'))
 from d105_analyse import F12, HOP, CLS, VOW
 R_ = [e for e in pickle.load(open('/home/claude/data/d105/events.pkl', 'rb')) if e['take'].startswith('vs_') and e['take'].endswith('_straight')]
-O_ = pickle.load(open('/home/claude/data/d108/events.pkl', 'rb'))
+O_ = pickle.load(open('/home/claude/data/d108%s/events.pkl' % os.environ.get('D108_TAG', ''), 'rb'))
 SEX = lambda e: 'man' if ('male' in e['singer'] and 'female' not in e['singer']) else 'woman'
 B6 = 150 * 2 ** (np.arange(0, 17) / 3)          # 1/3-octave centres 150 Hz - 6 kHz (ranking grain; figures stay 1/12)
 B6 = B6[B6 <= 8000]
@@ -77,8 +77,8 @@ measure('pitch change halfway, share of the consonant', '', lambda e: e['pitch']
 measure('note settles on pitch', 's', lambda e: e.get('settle_s'), lambda e: V(e) and e.get('settle_s') is not None, 0.02)
 measure('vibrato depth', 'cents', lambda e: e.get('vib_pp'), lambda e: V(e) and e.get('vib_pp') is not None and e['dur'] > 0.5, 10)
 ROWS.sort(key=lambda r: -r['score'])
-json.dump(ROWS, open(os.path.join(HERE, 'ranked.json'), 'w'), indent=0)
-with open(os.path.join(HERE, 'ranked.txt'), 'w') as f:
+TAG = os.environ.get('D108_TAG', ''); json.dump(ROWS, open(os.path.join(HERE, 'ranked%s.json' % TAG), 'w'), indent=0)
+with open(os.path.join(HERE, 'ranked%s.txt' % TAG), 'w') as f:
     f.write('score = distance outside the real middle half / its width (floor per unit); ! = outside every real singer\n')
     for r in ROWS:
         if r['score'] <= 0: continue

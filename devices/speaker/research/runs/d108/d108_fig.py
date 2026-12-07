@@ -5,7 +5,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'd105'))
 from d105_analyse import F12, CLS
 R_ = [e for e in pickle.load(open('/home/claude/data/d105/events.pkl', 'rb')) if e['take'].startswith('vs_') and e['take'].endswith('_straight')]
-O_ = pickle.load(open('/home/claude/data/d108/events.pkl', 'rb'))
+O_ = pickle.load(open('/home/claude/data/d108%s/events.pkl' % os.environ.get('D108_TAG', ''), 'rb'))
 SEX = lambda e: 'man' if ('male' in e['singer'] and 'female' not in e['singer']) else 'woman'
 def med(evs, key):
     per = {}

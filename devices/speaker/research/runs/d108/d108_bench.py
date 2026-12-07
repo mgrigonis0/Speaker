@@ -9,7 +9,7 @@ import numpy as np
 from scipy.io import wavfile
 HERE = os.path.dirname(os.path.abspath(__file__)); PROTO = os.path.join(HERE, '..', '..', '..', 'prototype')
 sys.path.insert(0, os.path.join(HERE, '..', 'd105'))
-OUT = '/home/claude/data/d108/'; os.makedirs(OUT + 'wav', exist_ok=True)
+OUT = '/home/claude/data/d108%s/' % os.environ.get('D108_TAG', ''); os.makedirs(OUT + 'wav', exist_ok=True)   # D108_TAG: a candidate's own bench
 ROW = 'row row row your boat gently down the stream merrily merrily merrily merrily life is but a dream'
 # 6/8: semitones above the tonic, length in eighths; 27 syllables as lyrics.syllabify gives them
 MEL = [(0, 3), (0, 3), (0, 2), (2, 1), (4, 3), (4, 2), (2, 1), (4, 2), (5, 1), (7, 6)] + \

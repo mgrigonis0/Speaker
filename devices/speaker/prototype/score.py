@@ -100,6 +100,7 @@ LEAD = os.environ.get('SPEAKER_LEAD', '1') == '1'
 VLEAD = os.environ.get('SPEAKER_VLEAD', '0') == '1'
 SCLUST = os.environ.get('SPEAKER_SCLUST', '0') == '1'
 FLAP = os.environ.get('SPEAKER_FLAP', '0') == '1'     # d34: American flapping of t / d (0 = off)
+FLAPX = os.environ.get('SPEAKER_FLAPX', '0') == '1'   # d108: the flap across a word boundary (needs FLAP; 0 = off)
 FLAP_HOLD = 0.025          # s, Zue & Laferriere 1979 (flap durations ~25-30 ms)   # d34: s + voiceless stop share one glottal opening (unaspirated stop)   # d34: a phrase-initial vowel starts with the voice (0 = off)
 CLUSTER = os.environ.get('SPEAKER_CLUSTER', '0') == '1'   # R26: same-articulator clusters hand over sequentially
 HOLDWIN = os.environ.get('SPEAKER_HOLDWIN', '0') == '1'   # R21: a later consonant on the same articulator takes over
@@ -1380,6 +1381,17 @@ def timeline(sylls, P0=5.7):
         return [max(h + son_delta(p, False, Vk[k_]), 0.0) for p, h in zip(sylls[k_][2], onset_holds(sylls[k_][2], prev_coda))]
     def co_h(k_, p):
         kk, dd = kind(p, True); return kk, max(dd + son_delta(p, True, Vk[k_]), 0.0)
+    # d108 (SPEAKER_FLAPX): the flap across a word boundary. A word-final t / d after a vowel (or r), before an unstressed
+    # vowel-initial word, is sung as the next syllable's flap ("but a dream", "get it", "what a"): the VocalSet men voice
+    # the t of "but a" (voiced share 0.59, d108), ours closed a full voiceless t (0.00, 70 ms; Whisper "pep-pe-brim").
+    # The consonant moves from the coda to the next onset; the flap branch below then sings it.
+    _FLAPPED = set()
+    if FLAPX and len(LY_.STRESS) == len(sylls):
+        for k_ in range(1, len(sylls)):
+            pm, pd, pon, pnu, pco = sylls[k_ - 1]
+            if pco in (['T'], ['D']) and not sylls[k_][2] and LY_.WORD_START[k_] and LY_.STRESS[k_] == 0:
+                sylls[k_ - 1] = (pm, pd, pon, pnu, [])
+                sylls[k_] = (sylls[k_][0], sylls[k_][1], list(pco), sylls[k_][3], sylls[k_][4]); _FLAPPED.add(k_)
     # room: the consonants sung inside a note (its coda + the next onset) take at most MAX_CONS of it; longer ones are
     # shortened in proportion (singers compress clusters on short notes; "the stream": s t r 0.41 s on a 0.35 s note)
     sc = []
@@ -1391,7 +1403,7 @@ def timeline(sylls, P0=5.7):
         # onset consonants end on the note change (the singers' b releases at +0 ms); the first syllable starts at 0
         f_on = sc[k_ - 1] if k_ else 1.0
         if FLAP and k_ and onset in (['T'], ['D']) and len(LY_.STRESS) == len(sylls) and LY_.STRESS[k_] == 0 \
-                and not LY_.WORD_START[k_] and sylls[k_ - 1][4] in ([], ['R']):
+                and (not LY_.WORD_START[k_] or k_ in _FLAPPED) and sylls[k_ - 1][4] in ([], ['R']):
             # d34 (SPEAKER_FLAP): American English t / d between a vowel and an unstressed vowel in a word is a flap
             # ("little", "better", "water": Zue & Laferriere 1979, ~25-30 ms, voiced). A full aspirated t split
             # "little star" into "it tells car". Voiced, FLAP_HOLD long.
