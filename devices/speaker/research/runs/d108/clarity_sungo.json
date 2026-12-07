@@ -1,0 +1,122 @@
+{
+ "female1": {
+  "real": 1.0,
+  "ours": 0.4444444444444444,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roller, roller, rollier, boat, shankly, upon the screen! Merrily, merrily, merrily, merrily, life is better, Breen!"
+ },
+ "female2": {
+  "real": 1.0,
+  "ours": 0.38888888888888884,
+  "real_text": "Row, row, row your boat gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roar, roar, roar, we are both gently upon the screen. Merrily, merrily, merrily, merrily, life is pep-pep-ream."
+ },
+ "female3": {
+  "real": 1.0,
+  "ours": 0.5,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roller, roller, rollier, boat, gently upon the screen. Merrily, merrily, merrily, merrily, life is better, Breen."
+ },
+ "female4": {
+  "real": 1.0,
+  "ours": 0.38888888888888884,
+  "real_text": "Row, row, row your boat gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roller, roller, rollier, bulge, and play along the screen! Merrily, merrily, merrily, merrily, life is better, Breen!"
+ },
+ "female5": {
+  "real": 1.0,
+  "ours": 0.38888888888888884,
+  "real_text": "Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+  "ours_text": "Roar, roar, roar, we are both gently upon the screen. Merrily, merrily, merrily, merrily, life is better, Breen."
+ },
+ "female6": {
+  "real": 1.0,
+  "ours": 0.38888888888888884,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roller, roller, rollier, poach, and play upon the screen! Merrily, merrily, merrily, merrily, life is better, Breen!"
+ },
+ "female7": {
+  "real": 1.0,
+  "ours": 0.16666666666666663,
+  "real_text": "Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+  "ours_text": "Roller, roller, rollier, potion, play upon the screen! Marily, merily, merily, merily, life is better, Breen!"
+ },
+ "female8": {
+  "real": 0.7777777777777778,
+  "ours": 0.38888888888888884,
+  "real_text": "Row, row, row your boat, gently down the stream. Marryly, marryly, marryly, marryly, life is but a dream.",
+  "ours_text": "Roar, roar, roar, we are both gently upon the scream. Merrily, merrily, merrily, merrily, life is better, Bream."
+ },
+ "female9": {
+  "real": 1.0,
+  "ours": 0.4444444444444444,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roller, roller, rollier, boat shuntly upon the screen! Merrily, merrily, merrily, merrily, life is better, Breen!"
+ },
+ "male10": {
+  "real": 1.0,
+  "ours": 0.4444444444444444,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roll roll roll your bullets, and bleed down the screen Merrily merrily merrily merrily, life is good to greeeeem"
+ },
+ "male11": {
+  "real": 1.0,
+  "ours": -11.38888888888889,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-"
+ },
+ "male1": {
+  "real": 1.0,
+  "ours": 0.8888888888888888,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Row row row, your boat gently bound the scream Merrily merrily merrily merrily, life is but a dream"
+ },
+ "male2": {
+  "real": 1.0,
+  "ours": -11.38888888888889,
+  "real_text": "Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+  "ours_text": "Ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-ro-"
+ },
+ "male3": {
+  "real": 0.8333333333333334,
+  "ours": 0.4444444444444444,
+  "real_text": "Roll, roll, roll your boat gently down the stream Merrily, merrily, merrily, merrily Life is but a dream",
+  "ours_text": "Roll, roll, roll your bullets and bleed down the screen Merrily, merrily, merrily, merrily, life is good to greeeeem"
+ },
+ "male4": {
+  "real": 0.8333333333333334,
+  "ours": 0.5555555555555556,
+  "real_text": "Roar, roar, roar your boat gently down the stream Merrily, merrily, merrily, merrily Life is but a dream",
+  "ours_text": "Roll roll roll your bullets gently down the screen Merrily merrily merrily merrily Life is good to greeeeem"
+ },
+ "male5": {
+  "real": 1.0,
+  "ours": 0.6666666666666667,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roll roll roll your boat, gently bound with scream Merrily merrily merrily merrily, life is but a dream"
+ },
+ "male6": {
+  "real": 1.0,
+  "ours": 0.5555555555555556,
+  "real_text": "Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+  "ours_text": "Ro-ro-ro-roly are both gently bound the scream Merrily, merrily, merrily, merrily Life is but a dream"
+ },
+ "male7": {
+  "real": 1.0,
+  "ours": 0.7222222222222222,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roll, roll, roll your bow gently down the screen Merrily, merrily, merrily, merrily, life is but a dream"
+ },
+ "male8": {
+  "real": 0.8333333333333334,
+  "ours": 0.6111111111111112,
+  "real_text": "Row, straight tone. Row, row, row your boat gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.",
+  "ours_text": "Roll, roll, roll your boobs gently down the screen Merrily, merrily, merrily, merrily Life is good to dream"
+ },
+ "male9": {
+  "real": 1.0,
+  "ours": 0.5555555555555556,
+  "real_text": "Row, row, row your boat, gently down the stream Merrily, merrily, merrily, merrily, life is but a dream",
+  "ours_text": "Roll, roll, roll, your book, gently bound the screen. Merrily, merrily, merrily, merrily, life is good to dream."
+ }
+}

@@ -17,8 +17,9 @@ for k in ('ow0n', 'ow1n'):
     x0 = np.array(F37.T_[k], float)
     Fm, *_ = GV.formants(A, x0, R)                 # his tube formants (his anatomy)
     tgt = np.array(Fm[:2]) * RAT
+    if os.environ.get('D110_SUNG'): tgt = np.array({'ow0n': (560., 966.), 'ow1n': (460., 930.)}[k])   # sung o: the real men's sung o (480 / 850, d110) x the women / men ratios
     Fh0, *_ = F37.F_of(x0)                         # his posture in her anatomy
     x = F37.fit(x0.copy(), tgt); Fh, *_ = F37.F_of(x)
     out[k] = dict(x=np.round(x, 4).tolist(), F=np.round(Fh[:3]).tolist(), target=np.round(tgt).tolist(), F_his_scaled=np.round(Fh0[:3]).tolist())
     print(k, 'his', np.round(Fm[:2]), 'target', np.round(tgt), 'his posture in her', np.round(Fh0[:3]), '-> hers', np.round(Fh[:3]), flush=True)
-os.chdir(cwd); json.dump(out, open(os.path.join(PROTO, 'fem_vowels_d110.json'), 'w'), indent=1)
+os.chdir(cwd); json.dump(out, open(os.path.join(PROTO, 'fem_vowels_d110%s.json' % ('o' if os.environ.get('D110_SUNG') else '')), 'w'), indent=1)

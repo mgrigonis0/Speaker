@@ -7,7 +7,7 @@ import d110_timbre as T
 body, tag = sys.argv[1], sys.argv[2]; env = dict(a.split('=', 1) for a in sys.argv[3:]); sex = 'man' if body == 'male' else 'woman'
 R = pickle.load(open('/home/claude/data/d110/timbre.pkl', 'rb'))
 f0s = [r['f'] for r in R if r['set'] == 'real_straight' and r['sex'] == sex and r['k'] == 1 and r['vowel'] == 'OW']
-midi = 69 + 12 * np.log2(np.median(f0s) / 440)
+midi = float(os.environ.get('D110_MIDI', 69 + 12 * np.log2(np.median(f0s) / 440)))
 CODE = "import sys, numpy as np; sys.path.insert(0, '.'); import cfg, voice; y, sr, a, M = voice.sing('row', [(%.2f, 1.6)]); np.save(sys.argv[1], np.asarray(y, float))" % midi
 fn = '/tmp/d110ow_%s_%s.npy' % (body, tag)
 subprocess.run([sys.executable, '-c', CODE, fn], cwd=PROTO, env=dict(os.environ, V2_BODY=body, **env), check=True, capture_output=True)

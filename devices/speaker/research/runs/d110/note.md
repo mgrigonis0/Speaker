@@ -51,3 +51,24 @@ strong. Flicker and vibrato coupling are secondary.
 **Heard.** Not a listening item (a measure).
 
 **Trace.** `d110_timbre.py`; `d110_rank.py`; `d110_screen.py BODY TAG K=V`; `d110_ow.py BODY TAG K=V`.
+
+## Stage 3: timbre candidates (each benched on the full Row bench; nothing is a default)
+
+Measures outside the real middle half are out of 224. Today: 135 (53 outside every singer).
+
+| Candidate | What it does | Measured | Bench outside |
+|---|---|---|---|
+| **Losses** `V2_BL=2.5` (was 1.25) | Air-friction loss raised so the resonances are as wide as measured in people. | Closed-glottis widths of F1-F3: men median 37 → 63 Hz, women 48 → about 88 Hz. Hanna et al. 2016 measured about 50-90 Hz (men) and 70-90 Hz (women). Formant frequencies unchanged. Man's coupling at 635 Hz 4.75 → 3.02. | 139 (63) |
+| **Shimmer** `V2_GEO_SHIM_M=0.03`, `_F=0.015` (numba) | Each fold cycle's swing varies a little. | Praat shimmer on the song: man 1.30 → 2.46 % (real 2.23, range 1.34-3.66); woman 1.10 → 1.41 % (real 1.53, range 1.25-2.55). Today both are below every real singer. | 139 (61) |
+| **Her sung o** `SPEAKER_FEMV84=fem_vowels_d110o.json` | Her "row" o fitted to sung o (560 / 966, 460 / 930), not the man's posture scaled. | Woman 800 Hz −17.5 → −11.7 (real −11.7); 1.6 kHz −18.3 → −27.3 (real −32.2). OW at 1.6 kHz +15 → +3. | 137 (58) |
+| **Her open ee** `fem_vowels_d110e.json` (ii) | Palatal channel 0.093 → 0.319 cm², same F1 / F2. | F2 width 566 → 50 Hz; F3 2632 → 2939 Hz (toward the real women's ring at about 3.0-3.2 kHz). | not benched alone |
+| Walls `V2_WALL_M=1.5` | Lighter walls. | Widens F1 but moves it +8 % (vowels would need refitting). | Rejected: 136 (66) |
+| Wider o pharynx (`d110_ofit.py`, floors 1.0) | | Could not raise his o's F3 to 2.5 kHz; his missing ring stays. | Not offered |
+| Epilarynx length, shimmer jitter x4, side branches off | | No effect on his o ring. | Not offered |
+
+**Clarity (Whisper).** Too noisy to rank these: the same render can loop ("roll roll roll ..."). The mean of non-looped
+transcripts stays within 0.59-0.66 (man) and 0.34-0.50 (woman) for every candidate.
+
+**Audibility check.** Long-term spectra of the A/B lines differ by at most 1-2 dB for losses and her open ee. Her sung o
+changes the o's themselves by 8-15 dB at 1.6 kHz. A combined B (all of them) is benched for a clearly audible
+comparison.

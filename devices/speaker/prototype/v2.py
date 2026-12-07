@@ -609,7 +609,12 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 # d37 (V2_GEO_ONSET = tau s): an oscillation past its threshold grows over cycles (a Hopf onset), it does not
                 # start at full swing; it dies fast. The swing's envelope rises with tau, falls with 5 ms. Real sung notes'
                 # first 100 ms sit 8 dB under their middle (NUS men -8.4; ours -0.5: d36_dyn.py)
-                if xm > gam: gam += (xm - gam) / (fp[47] * FS)
+                if xm > gam:
+                    # d110 (fp[61] = V2_GEO_ONSET_MID, s; 0 = off): the slow Hopf growth is for a start from rest; folds
+                    # still swinging (gam above 30 % of the target swing, e.g. a voiced stop's pressure dip) regain their swing
+                    # with this shorter time. Numba kernel only for now.
+                    tau_ = fp[61] if (fp[61] > 0.0 and gam > 0.3 * xm) else fp[47]
+                    gam += (xm - gam) / (tau_ * FS)
                 else: gam += (xm - gam) / (0.005 * FS)
                 xm = gam
             if fp[42] > 0.0 and f0g > fp[31]:
@@ -1324,7 +1329,8 @@ def geo_params():
             float(os.environ.get('V2_RELG', '1')),       # d92: fp[59], the jet source's gain during a release window (a calibration; 1 = as before)
             # d110: fp[60], per-cycle swing spread of the geometric folds (shimmer, sd; 0 = off); V2_GEO_SHIM sets both voices,
             # V2_GEO_SHIM_M / _F each end of the voice axis. Numba kernel only (the C++ core does not read fp[60] yet).
-            float(os.environ.get('V2_GEO_SHIM', (1 - float(np.clip(VOICE_T, 0.0, 1.0))) * float(os.environ.get('V2_GEO_SHIM_M', '0')) + float(np.clip(VOICE_T, 0.0, 1.0)) * float(os.environ.get('V2_GEO_SHIM_F', '0'))))]
+            float(os.environ.get('V2_GEO_SHIM', (1 - float(np.clip(VOICE_T, 0.0, 1.0))) * float(os.environ.get('V2_GEO_SHIM_M', '0')) + float(np.clip(VOICE_T, 0.0, 1.0)) * float(os.environ.get('V2_GEO_SHIM_F', '0')))),
+            float(os.environ.get('V2_GEO_ONSET_MID', '0'))]   # d110: fp[61], the swing's regrowth time when the folds never stopped (s; 0 = off)
 
 
 def _shut(f):
