@@ -575,7 +575,7 @@ def targets():
         if EYN:
             for v, r in json.load(open(os.path.join(REN, 'g_ey_d32.json'))).items(): _T[v] = np.array(r['x'])
         _T['r'] = np.array(C['r']['x']); _T['j'] = np.array(C['j']['x'])
-        if os.environ.get('SPEAKER_VOPEN', '0') == '1' and os.path.exists(os.path.join(REN, 'g_open_d37.json')):
+        if os.environ.get('SPEAKER_VOPEN', '0') == '1' and os.path.exists(os.path.join(REN, os.environ.get('SPEAKER_VOPEN_FILE', 'g_open_d37.json'))):
             # d37 (least effort): the o-family targets refitted to their own formants with the pharynx >= the epilarynx's
             # 0.30 cm^2 (they pinched it to 0.18-0.27 for no articulatory reason; d37_vopen.py). Applied after the d31 / d32
             # sets below via _VOPEN (see the end of targets()).
@@ -647,9 +647,9 @@ def targets():
             if s_ > 0:
                 for k_, r_ in json.load(open(_fv)).items():
                     if k_ in _T: _T[k_] = _T[k_] + s_ * (np.array(r_['x']) - _T[k_])
-        if os.environ.get('SPEAKER_VOPEN', '0') == '1' and os.path.exists(os.path.join(REN, 'g_open_d37.json')):
+        if os.environ.get('SPEAKER_VOPEN', '0') == '1' and os.path.exists(os.path.join(REN, os.environ.get('SPEAKER_VOPEN_FILE', 'g_open_d37.json'))):
             skip_ = os.environ.get('SPEAKER_VOPEN_SKIP', '').split()     # d49: keys d40's size fit owns (VOPEN overwrote them)
-            for k_, r_ in json.load(open(os.path.join(REN, 'g_open_d37.json'))).items():
+            for k_, r_ in json.load(open(os.path.join(REN, os.environ.get('SPEAKER_VOPEN_FILE', 'g_open_d37.json')))).items():   # d110: SPEAKER_VOPEN_FILE = another refit (default as before)
                 if k_ in _T and k_ not in skip_: _T[k_] = np.array(r_['x'])
     return _T
 

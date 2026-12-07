@@ -15,6 +15,6 @@ def render(env, body, fn):
 name = sys.argv[1]; ch = dict(a.split('=', 1) for a in sys.argv[2:]); g = np.zeros(44100)
 for tag, env in (('A_today', {}), ('B', ch)):
     if tag == 'A_today' and os.path.exists(os.path.join(HERE, 'listen_A_today.wav')): continue
-    y = np.r_[render(env, 'male', '/tmp/d108l_m.npy'), g, render(env, 'female', '/tmp/d108l_f.npy')]
+    y = np.r_[render(env, 'male', '/tmp/d108l_m_%s_%s.npy' % (name, tag)), g, render(env, 'female', '/tmp/d108l_f_%s_%s.npy' % (name, tag))]
     out = os.path.join(HERE, 'listen_A_today.wav' if tag == 'A_today' else 'listen_%s_B.wav' % name)
     wavfile.write(out, 44100, (y * 32767).astype(np.int16)); print(out)

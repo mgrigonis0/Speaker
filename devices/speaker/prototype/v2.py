@@ -454,7 +454,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
     nc = len(cA); ne = len(E)
     pk0 = np.zeros(ne, np.int64); pfr = np.zeros(ne)         # d72: each continuous joint's cell and share now
     tsm1 = 0.0; tsm2 = 0.0; tsM = 0.0; tsk1 = 0.0; tsk2 = 0.0; tsK = 0.0; tskc = 0.0
-    gph = 0.0; gpt = 0.0; gjit = 1.0; gcyc = 0.0; gon = 0.0; gam = 0.0
+    gph = 0.0; gpt = 0.0; gjit = 1.0; gcyc = 0.0; gon = 0.0; gam = 0.0; gshm = 1.0
     if fp[28] > 0.0: np.random.seed(7)
     d1_ = fp[12]; d2_ = fp[13]; body = fp[14] > 0.5        # D11: the fold's parameters (an argument: numba caches globals)
     ae = 1.0 - np.exp(-DT / GATE_TAU); ej = 0.0; ea = 0.0
@@ -582,6 +582,8 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
             if gph - gcyc >= 2 * np.pi or gph < gcyc:            # a new cycle: draw its period's jitter
                 gcyc = gph - (gph % (2 * np.pi))
                 gjit = 1.0 + fp[41] * np.random.randn()
+                if fp[60] > 0.0:                    # d110: shimmer, the swing's own per-cycle spread (sd, ratio)
+                    gshm = max(0.5, 1.0 + fp[60] * np.random.randn())
             rat = f0g / fp[31]
             if rat < 0.36: rat = 0.36
             if rat > 2.56: rat = 2.56
@@ -612,6 +614,7 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                 xm = gam
             if fp[42] > 0.0 and f0g > fp[31]:
                 xm *= (fp[31] / f0g) ** fp[42]                     # d36: stiffer folds swing less (hand-picked AK)
+            xm *= gshm
             Ag = 0.0; Ag2 = 0.0
             for ie in range(2):
                 al = gph - (fp[35] if ie == 1 else 0.0)
@@ -1318,7 +1321,10 @@ def geo_params():
             float(os.environ.get('V2_RELTAU', '0')),     # d57: fp[56], the jet noise's onset time at a release (s; 0 = GATE_TAU)
             float(os.environ.get('V2_RELFOLLOW', '0')),  # d68: fp[57], 1 = a release opens at the measured rate, faster or slower than the plan
             float(os.environ.get('V2_RELSLIT', '0')),    # d92: fp[58], a release's gap is a slit this wide (cm): the source corner from its thickness (0 = off)
-            float(os.environ.get('V2_RELG', '1'))]       # d92: fp[59], the jet source's gain during a release window (a calibration; 1 = as before)
+            float(os.environ.get('V2_RELG', '1')),       # d92: fp[59], the jet source's gain during a release window (a calibration; 1 = as before)
+            # d110: fp[60], per-cycle swing spread of the geometric folds (shimmer, sd; 0 = off); V2_GEO_SHIM sets both voices,
+            # V2_GEO_SHIM_M / _F each end of the voice axis. Numba kernel only (the C++ core does not read fp[60] yet).
+            float(os.environ.get('V2_GEO_SHIM', (1 - float(np.clip(VOICE_T, 0.0, 1.0))) * float(os.environ.get('V2_GEO_SHIM_M', '0')) + float(np.clip(VOICE_T, 0.0, 1.0)) * float(os.environ.get('V2_GEO_SHIM_F', '0'))))]
 
 
 def _shut(f):
