@@ -59,3 +59,20 @@ hint, never checked on the same material).
 **Heard.** Not yet a listening item (a measure). Candidates follow in d109+.
 
 **Trace.** `d108_bench.py all`; `d108_compare.py`; `d108_clarity.py`; `d108_fig.py`.
+
+## Candidates (overnight Aim 3)
+
+Each candidate is one change, run on the whole Row bench (20 renders) with Whisper. Measures outside the real middle half
+are out of 224 (244 for vvin).
+
+| Candidate | Outside | Whisper men / women | What moved |
+|---|---|---|---|
+| Today | 135 | 0.56 / 0.33 | |
+| `SPEAKER_SONHOLD=0` (son0) | 138 | | Sonorant lengths unchanged (the long l / m / r are not the hold rule) |
+| **`SPEAKER_FLAPX=1`** (the cross-word flap, new, off by default) | 137 | 0.61 / 0.44 | "but a" t voiced 1.00 / 0.40 (real 0.59 / 0.15) |
+| **`V2_EXP=4.5 V2_EXP_F=10`** (vexp: voicing held through b / d / g) | 129 | 0.61 / 0.33 | d voiced 0.53 / 0.33 (real 0.60 / 0.38) |
+| `V2_EXP=6` (exp6) | 125 | 0.44 / 0.33 | The man's d voiced 1.00: over |
+| `SPEAKER_VVIN=0.16` (vvin) | 157 of 244 | 0.50 / 0.00 | Worse: rejected |
+
+Listening files: `listen_A_today.wav`, `listen_flap_B.wav`, `listen_voicing_B.wav`. Each is man then woman, the same
+notes: the end of the Row song.
