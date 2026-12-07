@@ -48,7 +48,7 @@ construction".
 pharynx is pinched to the fitter's floor, and the woman's o carries its second resonance too high (1.3 kHz) and too
 strong. Flicker and vibrato coupling are secondary.
 
-**Heard.** Not a listening item (a measure).
+**Heard.** The user 2026-12-07 17:56 on listen_A_today(_start) vs listen_all_(start|end)_B (all five candidates): "B is better". Split next (go 17:59): listen_three_(start|end) = losses + her sung o + her open ee only, against all of B.
 
 **Trace.** `d110_timbre.py`; `d110_rank.py`; `d110_screen.py BODY TAG K=V`; `d110_ow.py BODY TAG K=V`.
 
