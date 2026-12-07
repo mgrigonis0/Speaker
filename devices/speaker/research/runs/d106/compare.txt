@@ -1,0 +1,38 @@
+  m = {s: np.nanmedian(v, 0) for s, v in per.items() if len(v) >= k}
+1 high cut (Hz, envelope < -40 dB)
+  all held vowels                  | d105 m 3321 [1522..4561] (14) | d105 w 3366 [2281..4833] (10) | ghost m 2198 [1522..2874] (2) | ghost w 3675 [2518..4833] (2)
+2-3 ring: [Hz, dB over the 1-2 kHz valley]
+  IY                               | d105 m [2281.   27.] | d105 w [2452.   20.] | ghost m [2466.   26.] | ghost w [3044.   22.]
+  EY                               | d105 m [2281.   15.] | d105 w [3044.   15.] | ghost m    - | ghost w    -
+  OW                               | d105 m [2488.   21.] | d105 w [3090.   14.] | ghost m [2416.   13.] | ghost w [3.95e+03 3.00e+00]
+  AY                               | d105 m [2420.   11.] | d105 w [2.629e+03 2.000e+00] | ghost m    - | ghost w [2285.    3.]
+  AH                               | d105 m [2712.   14.] | d105 w [3417.    7.] | ghost m [2416.    6.] | ghost w [2717.    6.]
+  EH                               | d105 m [2416.   11.] | d105 w [2.032e+03 2.000e+00] | ghost m    - | ghost w [2032.    9.]
+6 over the note: 0.7-5 kHz end - start (dB); level of the last fifth (dB)
+  0.7-5 kHz change                 | d105 m -0.5 [-6.8..3.8] (14) | d105 w 0.2 [-4.2..4.0] (10) | ghost m -4.6 [-7.6..-1.6] (2) | ghost w -8.8 [-15.4..-2.3] (2)
+  last fifth level                 | d105 m -0.1 [-2.2..1.5] (14) | d105 w 0.0 [-0.9..0.6] (10) | ghost m -0.1 [-0.2..-0.0] (2) | ghost w -1.5 [-3.1..0.2] (2)
+7 noise between partials (dB re partials), octaves 125..8k, note middle
+  noise                            | d105 m [-26. -25. -22. -16.  -8.  -9.   1.] | d105 w [-24. -28. -32. -24. -17. -11.  -2.] | ghost m [-22. -29. -28. -21. -15. -10.  -8.] | ghost w [-21. -35. -29. -25. -16. -10.  -1.]
+8 vowel entry: ms until 0.7-5 kHz is within 3 dB (median over 0.7-5 kHz bands)
+  after stops/fricatives           | d105 m 33 [7..65] (14) | d105 w 22 [10..45] (10) | ghost m 11 [2..20] (2) | ghost w 12 [10..14] (2)
+  after nasals                     | d105 m 39 [10..74] (10) | d105 w 24 [12..72] (6) | ghost m 7 [5..10] (2) | ghost w 2 [2..2] (2)
+  after l r w y                    | d105 m 21 [-5..52] (14) | d105 w 21 [-5..39] (10) | ghost m -7 [-9..-6] (2) | ghost w -0 [-11..11] (2)
+9 hiss top: 5-10 kHz in the middle of s / f, re the vowels (dB)
+  s                                | d105 m 25 [21..29] (3) | d105 w 22 [22..22] (1) | ghost m    - | ghost w    -
+11 vowel exit: ms (re the exit) when 0.7-5 kHz first falls 3 dB, into a consonant
+  into stops/fricatives            | d105 m -45 [-75..-7] (14) | d105 w -56 [-92..-34] (10) | ghost m -50 [-55..-45] (2) | ghost w -65 [-84..-47] (2)
+12 consonant length between vowels (ms)
+  S                                | d105 m 195 [145..232] (3) | d105 w 215 [215..215] (1) | ghost m    - | ghost w    -
+  T                                | d105 m 60 [27..85] (13) | d105 w 95 [30..167] (9) | ghost m 32 [32..32] (1) | ghost w    -
+  D                                | d105 m 42 [25..85] (12) | d105 w 52 [32..77] (10) | ghost m    - | ghost w    -
+  L                                | d105 m 75 [50..90] (11) | d105 w 60 [40..102] (9) | ghost m    - | ghost w    -
+  M                                | d105 m 85 [50..122] (12) | d105 w 95 [70..105] (7) | ghost m    - | ghost w    -
+  N                                | d105 m 55 [40..90] (3) | d105 w 65 [65..65] (1) | ghost m 127 [127..127] (1) | ghost w    -
+  R                                | d105 m 62 [42..125] (11) | d105 w 50 [35..120] (9) | ghost m    - | ghost w    -
+  W                                | d105 m 75 [72..80] (3) | d105 w 55 [55..55] (1) | ghost m 45 [45..45] (1) | ghost w    -
+14-15 pitch
+  change 10-90 % (s)               | d105 m 0.19 [0.05..0.30] (14) | d105 w 0.24 [0.13..0.30] (10) | ghost m 0.19 [0.14..0.24] (2) | ghost w 0.23 [0.22..0.25] (2)
+  change halfway, share of consonant | d105 m 0.60 [-0.38..1.02] (14) | d105 w 0.58 [0.09..0.86] (10) | ghost m 0.66 [0.61..0.70] (2) | ghost w -0.33 [-0.82..0.15] (2)
+  vibrato depth (cents p-p)        | d105 m 99 [33..238] (14) | d105 w 109 [31..243] (10) | ghost m 77 [44..111] (2) | ghost w 123 [27..219] (2)
+  vibrato rate (Hz)                | d105 m 5.3 [4.9..6.3] (14) | d105 w 5.3 [4.7..6.3] (9) | ghost m 5.5 [5.3..5.7] (2) | ghost w 5.8 [5.7..6.0] (2)
+  settles on pitch (s)             | d105 m 0.10 [0.00..0.16] (14) | d105 w 0.07 [0.04..0.15] (10) | ghost m 0.06 [0.02..0.09] (2) | ghost w 0.09 [0.00..0.19] (2)

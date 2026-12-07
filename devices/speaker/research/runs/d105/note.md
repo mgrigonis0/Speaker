@@ -45,7 +45,8 @@ consonants comes from one singer.
    2.5 kHz (men) or 3.0 kHz (women), 14-22 dB over the valley.
 4. **Open vowels (ah, eh, uh).** These have no separate ring, only 2-8 dB over the valley: a smooth slope.
 5. **Women's rings** sit roughly 10-20 % higher than men's on the same vowel.
-6. **A held note darkens in men.** From the note's start to its end, the partials at 0.7-5 kHz fall 2-8 dB, and the
+6. **A held note darkens** (corrected in d106: a pop-singing trait in both sexes, about −2 to −15 dB; the classically
+   trained VocalSet singers hold steady, −2.5 to +4 dB; the per-vowel numbers below came mostly from the pop men). From the note's start to its end, the partials at 0.7-5 kHz fall 2-8 dB, and the
    level drops 2-3 dB in the last fifth. Women stay within about 1-2 dB. Diphthongs move in the second half of the
    note (ay: 0.7-1.4 kHz −16 dB).
 
