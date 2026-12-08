@@ -71,6 +71,32 @@ about 9 dB) is not reached by posture within the vowel, nor by any one published
 separate trace (the sources of a ring in a real man: F3-F5 clustering from the epilarynx-to-pharynx ratio *together*
 with the posture, or a source with a real closed phase).
 
+## Stage D: the per-vowel posture fit (done)
+
+**Mechanism.** `d114_fit.py`: Nelder-Mead on the 9 posture numbers per vowel; the cost is the envelope error in units
+of the real spread (bands, two pitches where the real cell exists), F1 / F2 anchors (a 5 % move costs 1), the d37
+posture prior (x 0.05) and the physical limits. Her 3.5-4.5 kHz band is left out (source, stage B). Pass 1 on the fast
+model; `d114_engine.py` renders each vowel in the full engine (today vs fitted, 0.3-0.7 s of a held note); pass 2 adds
+the engine's per-vowel miss to the fast model (as d97) and refits from pass 1.
+
+**Evidence** (engine, rms error in real spreads; mean of the pitches):
+
+| Voice | Vowel | Today | Pass 1 | Pass 2 | Kept | F1 / F2 today → kept (tube) |
+|---|---|---|---|---|---|---|
+| man | ee | 1.47 | 1.45 | 1.45 | today (ring band worse: −24.9 vs real −15.2 at G3) | |
+| man | ah | 0.96 | 0.83 | 0.83 | pass 1 (2.2-2.8 kHz −34.2 → −28.2, real −20.6) | 533 / 1233 → 517 / 1222 |
+| man | o (row) | 0.83 | 0.74 | 0.65 | pass 2 | 495 / 937 → 511 / 915 |
+| man | ow (down) | 1.24 | 1.02 | 0.99 | pass 2 (1.0-1.6 kHz −16.4 → −22.8, real −23.0) | 684 / 1233 → 673 / 1179 |
+| man | ay (life) | 0.73 | 0.96 | 0.96 | today (the fit's gain in the fast model was a loss in the engine) | |
+| woman | ee | 0.93 | 0.80 | 0.75 | pass 2 | 436 / 2213 → 415 / 2213 |
+| woman | o (row) | 0.84 | 0.77 | 0.77 | pass 2 (2.8-3.5 kHz −38.9 → −33.4 at C4, real −30.2) | 565 / 953 → 565 / 974 |
+
+- All F1 / F2 moves are within 5 % (the vowels stay themselves).
+- The man's 2.2-2.8 kHz stays 7-12 dB under the real men in every vowel (stage C): the fit moved it at most 6 dB (ah).
+
+**Candidate files (not defaults):** `prototype/sing_d114_m.json` (his ah, o, ow; via SPEAKER_SINGX) and
+`prototype/fem_vowels_d114.json` (today's d110oe with her ee and o from pass 2; via SPEAKER_FEMV84).
+
 **Heard.** Nothing yet (overnight).
 
 **Trace.** Per stage, in this note; the data in `/home/claude/data/d114/` (calib_male.pkl, calib_female.pkl, calib.pkl).

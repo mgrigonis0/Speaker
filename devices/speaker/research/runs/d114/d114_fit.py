@@ -47,13 +47,19 @@ def ug_of(src, midi):
     return r[0]['ugk'], r[0]['f0']
 
 
+MISS = json.load(open(os.environ['D114_MISS'])) if os.environ.get('D114_MISS') else {}     # engine - fast, per 'key midi'
+START = json.load(open(os.environ['D114_START'])) if os.environ.get('D114_START') else {}  # an earlier pass's x
+KEY = [None]
+
+
 def bands(x, cells, src):
     n = int(round(S.frame_areas(x, 40)[1] / 0.4)); A, L = S.frame_areas(x, n)
     f, H = FA.transfer(FA.impulse_leak(v2, A, L, A0), v2.FS); out = []
     for midi, _ in cells:
         ug, f0 = ug_of(src, midi); k = np.arange(1, len(ug) + 1); fk = k * f0
         lv = ug + np.interp(fk, f, H) + 20 * np.log10(fk); lv[fk > 0.45 * 44100] = np.nan; lv -= np.nanmax(lv)
-        out.append(np.array([np.nanmedian(lv[(fk >= a) & (fk < b)]) for a, b in FA.BANDS]) + CORR)
+        mi = np.array(MISS['%s %d' % (KEY[0], midi)]['miss']) if KEY[0] and ('%s %d' % (KEY[0], midi)) in MISS else 0.0
+        out.append(np.array([np.nanmedian(lv[(fk >= a) & (fk < b)]) for a, b in FA.BANDS]) + CORR + mi)
     return np.array(out)
 
 
@@ -65,7 +71,8 @@ def formants(x):
 
 def fit(key):
     v, cells, src = CELLS[key]; x0 = np.array(T[key], float)
-    RB = [real(v, c) for _, c in cells]; F0 = formants(x0)
+    RB = [real(v, c) for _, c in cells]; F0 = formants(x0); KEY[0] = key
+    xs = np.array(START[key]['x'], float) if key in START else x0
     def parts(x):
         b = bands(x, cells, src)
         keep = np.array([j not in DROP for j in range(len(FA.BANDS))])
@@ -77,7 +84,7 @@ def fit(key):
     def cost(x):
         x = np.clip(x, LO, HI); e, an, m, ph, _, _ = parts(x); return e + ANCH * an + PRIOR * m + ph
     t0 = time.time(); e0, an0, m0, ph0, b0, _ = parts(x0)
-    r = minimize(cost, x0, method='Nelder-Mead', options=dict(maxiter=int(os.environ.get('D114_IT', '700')), xatol=1e-3, fatol=1e-4, adaptive=True))
+    r = minimize(cost, xs, method='Nelder-Mead', options=dict(maxiter=int(os.environ.get('D114_IT', '700')), xatol=1e-3, fatol=1e-4, adaptive=True))
     x = np.clip(r.x, LO, HI); e, an, m, ph, b, F = parts(x)
     print('%s %s %s: envelope cost %.2f -> %.2f, anchor %.2f, prior %.1f -> %.1f, phys %.2f, F %s -> %s (%.0f s, %d evals)' % (
         BODY, key, v, e0, e, an, m0, m, ph, np.round(F0[:4]), np.round(F[:4]), time.time() - t0, r.nfev), flush=True)
