@@ -11,6 +11,7 @@ os.chdir(PROTO)
 import cfg, voice, score as SC, v2
 from d105_analyse import F12
 WORDS = {'IY': 'see', 'EH': 'said', 'AA': 'saw', 'OW': 'so', 'UW': 'sue'}
+if os.environ.get('D107_WORDS'): WORDS = {k: v for k, v in WORDS.items() if k in os.environ['D107_WORDS'].split(',')}
 midi = float(sys.argv[2]) if len(sys.argv) > 2 else 55.0
 
 

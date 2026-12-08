@@ -5,7 +5,7 @@ import os, sys, subprocess, pickle, json, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); PROTO = os.path.join(HERE, '..', '..', '..', 'prototype'); sys.path.insert(0, HERE)
 import d110_timbre as T
 body, tag = sys.argv[1], sys.argv[2]; env = dict(a.split('=', 1) for a in sys.argv[3:])
-midi = 55 if body == 'male' else 64
+midi = int(float(os.environ.get('D110_MIDI', 55 if body == 'male' else 64)))
 CODE = ("import sys, numpy as np; sys.path.insert(0, '.'); import cfg, voice\n"
         "out = {}\nfor w in ('see', 'saw', 'so'):\n    y, sr, a, M = voice.sing(w, [(%d, 1.6)]); out[w] = np.asarray(y, float)\n"
         "np.savez(sys.argv[1], **out)") % midi

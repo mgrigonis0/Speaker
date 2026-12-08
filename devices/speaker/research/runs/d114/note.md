@@ -97,6 +97,34 @@ the engine's per-vowel miss to the fast model (as d97) and refits from pass 1.
 **Candidate files (not defaults):** `prototype/sing_d114_m.json` (his ah, o, ow; via SPEAKER_SINGX) and
 `prototype/fem_vowels_d114.json` (today's d110oe with her ee and o from pass 2; via SPEAKER_FEMV84).
 
-**Heard.** Nothing yet (overnight).
+## Stage E: checks on what was never fitted (done)
+
+- **Pitch spread** (`engine_*_spread.json`; the changed vowels at notes never fitted: him MIDI 43 / 62, her 53 / 69):
+  mostly neutral. His ah 1.13 → 1.12 / 0.73 → 0.66, o 0.54 → 0.70 / 0.58 → 0.43, ow 1.98 → 1.98 / 2.12 → 1.73; her ee
+  1.03 → 1.19 / 1.29 → 1.35 (slightly worse), o 1.35 → 1.26 / 1.06 → 1.07.
+- **The Row bench** (d108 `cand.sh d114`, against today's defaults = `ranked_skoct`): neutral. Man mean score
+  0.53 → 0.55 (outside the middle half 67 → 68), woman 0.76 → 0.74 (61 → 62).
+  - In the song the vowels moved far less than held: his o envelope within ±2 dB; her ee mixed (1.2 kHz better,
+    2.4 kHz worse); **her o at 1.9-2.4 kHz is still +14-17 dB over the real women in "row", although her held o
+    now sits on the real median there** (−39 / −40 dB). So that excess comes from the context (the r before it, the
+    glide to ow1n), not from the held posture.
+- **Clarity** (Whisper, Row; noisy): man median 0.50 → 0.44, woman 0.39 → 0.44. Within the noise seen before; no
+  clear drop.
+- **Gate:** green on today's defaults. With the candidate, `plan` and `sound` change (expected: the postures change;
+  nothing else fails). No engine code changed, so cpp_check was not rerun.
+
+## Stage F: listening files
+
+`listen/start_A_today.wav` / `start_B.wav` ("row, row, row your boat, gently down the stream") and `end_A_today.wav` /
+`end_B.wav` ("merrily x4, life is but a dream"); each file has the man, then the woman, same notes. A = today's
+defaults, B = `SPEAKER_SINGX=sing_d114_m.json SPEAKER_FEMV84=fem_vowels_d114.json`.
+
+**Reading (whole run).** The whole-envelope fit works as a method (fast model within 2 dB of the engine, fits
+confirmed in the engine), but within the vowels' own F1 / F2 it buys little: about 0.1-0.25 spreads per vowel held,
+and nothing measurable in the song. The two big faults are not posture: the man's ring (a shared 9 dB at 2.2-3.5 kHz
+that no posture or anatomy number tried reaches) and her "row" excess (context). The new lead is the man's glottis,
+which never shuts (stage B).
+
+**Heard.** Not yet: the files wait for the user's ear.
 
 **Trace.** Per stage, in this note; the data in `/home/claude/data/d114/` (calib_male.pkl, calib_female.pkl, calib.pkl).
