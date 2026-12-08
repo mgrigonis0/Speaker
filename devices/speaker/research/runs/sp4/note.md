@@ -63,3 +63,9 @@ nothing. New, off by default: `v2.jlab_xm` (V2_JLAB_XM), the man's labial free-j
 
 **Heard.** User 2026-12-08 17:58 on `listen_f/` x2 / x3 / x4: "All sound mostly the same." Not a default: a 10 dB
 measured change in one short f on a long line is below what the ear picks out; V2_JLAB_XM stays off.
+Then 18:00 "I listened on my phone, I may not have heard the burst replicated"; on headphones 2026-12-09 00:51: "heaerd
+no difference In the man xn audio files, the d sounds the same on headphones". (The d is the same in these files by
+design: the ladder changes only the f.)
+
+**Reading (noise faults).** The measured gaps in consonant noise (his f −11 dB, his d's missing click) are real but not
+heard in a sung line, even on headphones; the timing change (0.58) was. Consonant noise is low priority for the ear.
