@@ -43,9 +43,9 @@ def render(s, only=''):
     if os.path.exists(out) or only not in s['id']: return
     jf = '/tmp/d108_%s.json' % s['id']; json.dump(dict(text=ROW, notes=notes_for(s)), open(jf, 'w'))
     env = dict(os.environ, V2_BODY=s['sex'])
-    r = subprocess.run([sys.executable, '-c', CODE, jf, '/tmp/d108_%s.npy' % s['id']], cwd=PROTO, env=env, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, '-c', CODE, jf, '/tmp/d108%s_%s.npy' % (os.environ.get('D108_TAG', ''), s['id'])], cwd=PROTO, env=env, capture_output=True, text=True)
     if r.returncode: print(s['id'], 'FAILED', r.stderr[-500:]); return
-    y = np.load('/tmp/d108_%s.npy' % s['id']); y = y / (np.abs(y).max() + 1e-9) * 0.8
+    y = np.load('/tmp/d108%s_%s.npy' % (os.environ.get('D108_TAG', ''), s['id'])); y = y / (np.abs(y).max() + 1e-9) * 0.8
     wavfile.write(out, 44100, (y * 32767).astype(np.int16)); print('rendered', s['id'], '%.1f s' % (len(y) / 44100), flush=True)
 
 

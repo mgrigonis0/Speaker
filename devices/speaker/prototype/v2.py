@@ -1120,6 +1120,13 @@ LABFC = int(os.environ.get('V2_LABFC', '0'))        # D27: the lip-edge jet's no
 JTOL = float(os.environ.get('V2_JTOL', '0'))         # d29: jet from the front-most of near-equal constrictions (0 = off)
 JFROM = int(os.environ.get('V2_JFROM', '4'))        # D27: first cell searched for a supraglottal jet (4 = as before: the epilarynx counts)
 GJET = float(os.environ.get('V2_GJET', '0'))       # D25: glottal jet source (x the fricatives' gain); 0 = LeTalker's, as before
+
+
+def gjet_xm():
+    """sp2 (2026-12-08): the man's vowels are 5 dB cleaner than the real men's (WORLD aperiodicity, Row, 11 singers;
+    real men are breathier than real women, ours the other way round). V2_GJET_XM scales his glottal jet (breath) noise
+    only, along the voice axis (1 = as before)"""
+    return 1.0 + (1.0 - float(np.clip(VOICE_T, 0.0, 1.0))) * (float(os.environ.get('V2_GJET_XM', '1')) - 1.0)
 WALLG = float(os.environ.get('V2_WALL', '0'))      # D24: palate-wall source gain re the teeth dipole (0 = off, as before)
 WALLD = float(os.environ.get('V2_WALLD', '1.0'))   # D24: its distance past the constriction's exit, cm
 REL = os.environ.get('V2_REL', '0') == '1'
@@ -1598,7 +1605,7 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
     rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af[:, :ncell], Am[:, :ncell], spf, N, ncell)
     o, ug, ag, _tr = run_any(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET, LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N), npk + nlk, key['leak'], *pc_args(net, len(E)))
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET * gjet_xm(), LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N), npk + nlk, key['leak'], *pc_args(net, len(E)))
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence

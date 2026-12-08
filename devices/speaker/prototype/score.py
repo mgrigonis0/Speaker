@@ -2075,12 +2075,41 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
     return dict(P0=P0, T=T, addu=addu, busy=busy, cps=cps, ev=ev, final=final, n_grid=n_grid, nchunk=nchunk, notes=notes, opening=opening, ov_ext=ov_ext, ov_fac=ov_fac, ov_key=ov_key, overlays=overlays, son=son, stops=stops, sylls=sylls, tt=tt, vp=vp, vt=vt, vw=vw, wout=wout, wpre=wpre, wsh=wsh, wtg=wtg, x=x)
 
 
+DRIFT = float(os.environ.get('SPEAKER_DRIFT', '0'))
+
+
+def drift(x, free, cps):
+    from scipy.signal import butter, sosfiltfilt
+    import g_vowels as GV_
+    R_, mu_, Ci_, P_ = GV_.prior(GV_.REF); sd = np.sqrt(np.diag(np.linalg.inv(Ci_)))
+    sd = np.r_[sd, float(os.environ.get('SPEAKER_DRIFT_LIP', '0.15')) * (GV_.LIP_H[1] - GV_.LIP_H[0]), float(os.environ.get('SPEAKER_DRIFT_LIP', '0.15')) / 1.5][:x.shape[1]]
+    n = len(x); rng = np.random.default_rng(31)
+    sos = butter(2, [2.0, min(10.0, 0.45 * cps)], 'band', fs=cps, output='sos')
+    w = sosfiltfilt(sos, rng.standard_normal((n + 200, x.shape[1])), axis=0)[100:100 + n]; w /= w.std(0) + 1e-12
+    k = max(1, int(0.04 * cps)); g = np.convolve(free.astype(float), np.ones(k) / k, 'same')
+    # never where the tract is already narrow (an r, an l, a close ee / oo): wandering there closes it (her first "row"
+    # went to 0.001 cm2 and the sound diverged). Full drift where the narrowest place is 1 cm2 or more, none under 0.3
+    def oral_min(xi):     # the narrowest place above the larynx (the epilarynx, ~0.3 cm2, is always the narrowest)
+        A_, L_ = frame_areas(xi, 40); return A_[int(np.ceil(4.0 / (L_ / 40))):].min()
+    amin = np.array([oral_min(x[i]) for i in range(len(x))])
+    g = g * np.clip((amin - 0.3) / 0.7, 0.0, 1.0)
+    x = np.array(x, float); x += DRIFT * g[:, None] * w * sd[None, :]
+    return x
+
+
 def body_geometry(M):
     """the body's part of build(): the motor plan -> the tract per frame (areas, true opening, lengths, incisors) and
     the events the engine needs. M is not changed (its arrays are copied)."""
     M = {k_: (v_.copy() if isinstance(v_, np.ndarray) else v_) for k_, v_ in M.items()}
     (P0, T, addu, busy, cps, ev, final, n_grid, nchunk, notes, opening, ov_ext, ov_fac, ov_key, overlays, son, stops, sylls, tt, vp, vt, vw, wout, wpre, wsh, wtg, x) = (M['P0'], M['T'], M['addu'], M['busy'], M['cps'], M['ev'], M['final'], M['n_grid'], M['nchunk'], M['notes'], M['opening'], M['ov_ext'], M['ov_fac'], M['ov_key'], M['overlays'], M['son'], M['stops'], M['sylls'], M['tt'], M['vp'], M['vt'], M['vw'], M['wout'], M['wpre'], M['wsh'], M['wtg'], M['x'])
     free = (busy < 0.02) & (vp < 0.01) & (addu > 0.99)
+    if DRIFT > 0:
+        # sp2 (2026-12-08): a real singer's vowel never holds still: the envelope moves 0.035 (men) / 0.051 (women) per
+        # 5 ms inside the vowel (WORLD, Row, VocalSet), ours 0.024 / 0.041 (sp1 found the same in speech: 0.05-0.07
+        # real, a model's average voice 0.01). Slow wandering of tongue, jaw and lips (band 2-10 Hz, each parameter
+        # SPEAKER_DRIFT x its spread across vowels, the d37 prior), only where no consonant holds the tract (free),
+        # faded in and out over 40 ms. Fixed seed: the same song wanders the same way.
+        x = drift(x, free, cps)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
     while True:
