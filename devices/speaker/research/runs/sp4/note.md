@@ -45,3 +45,21 @@ share of a short note `m58` / `m66` / `m74` (0.58 / 0.66 / 0.74, the last = the 
 start line, man then woman.
 
 **Trace.** `summ.txt`; `/home/claude/data/sp4/*.pkl`; bench `/home/claude/data/d108_today3`.
+
+## The noise faults (user go 16:24)
+
+**Mechanism.** The core's jet (v2core.h) has three terms: the obstacle (dipole) term `jad` (V2_JET) acts only when the
+teeth lie downstream of the narrowing (`rel = dexit - tth > 0`); the free-jet (quadrupole) terms `jaq` (V2_JAQ) and, at
+the lips, `jaq x jlab` (V2_JLAB). A labiodental f narrows at the lips, so V2_JET never reached it: that is why x4 did
+nothing. New, off by default: `v2.jlab_xm` (V2_JLAB_XM), the man's labial free-jet gain only.
+
+**Evidence** (4 singers; his f noise re the vowel / centroid; real men −26 dB / 5.2 kHz):
+- today −36.7 / 2.1 kHz; V2_JLAB_XM x2 −30.1 / 4.1 kHz; x4 (all-voice V2_JLAB 6, his part) −24.0 / 4.1 kHz. Hers is
+  already −27 against the real women's −33, so only his.
+- The d: his release gives no noise to any gain tried (V2_JET x4, V2_JAQ x3, V2_RELG x10 in numba, the give-way volume):
+  −11.7 dB every time (real −2.6). Hers answers V2_JAQ x3 (−5.2 → −0.1, real +1.6) but that also lifts her f and t.
+  His d has no jet at the release: the flow through the opening is too slow to make noise (open: the pressure behind
+  his closure).
+
+**Heard.** Pending: `listen_f/man_A_today.wav`, `man_f_x2.wav`, `man_f_x3.wav`, `man_f_x4.wav` (Row end line, "life is
+but a dream", the man only).
