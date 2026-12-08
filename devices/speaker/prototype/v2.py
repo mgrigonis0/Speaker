@@ -1122,6 +1122,13 @@ JFROM = int(os.environ.get('V2_JFROM', '4'))        # D27: first cell searched f
 GJET = float(os.environ.get('V2_GJET', '0'))       # D25: glottal jet source (x the fricatives' gain); 0 = LeTalker's, as before
 
 
+def xr_m(wb):
+    """sp3 (2026-12-08): the man's folds never meet (least glottal area 0.015 cm2 in a held vowel, closed 0 % of the
+    cycle; d114 stage B: the leak drains his 1-2.8 kHz, where his ring is missing). V2_GEO_XRS_M scales his rest gaps
+    (both edges) only, along the voice axis (1 = as before, 0 = the folds rest touching)"""
+    return 1.0 + (1.0 - wb) * (float(os.environ.get('V2_GEO_XRS_M', '1')) - 1.0)
+
+
 def gjet_xm():
     """sp2 (2026-12-08): the man's vowels are 5 dB cleaner than the real men's (WORLD aperiodicity, Row, 11 singers;
     real men are breathier than real women, ours the other way round). V2_GJET_XM scales his glottal jet (breath) noise
@@ -1318,7 +1325,7 @@ def geo_params():
     wb = float(np.clip(VOICE_T, 0.0, 1.0))
     f = lambda k, v: v + wb * (float(os.environ.get(k + '_F', v)) - v)
     return [L0, e('V2_GEO_FNAT', g(120.0, 200.0) * (g(1.6, 1.2) / L0)), e('V2_GEO_T0', g(0.45, 0.40)),
-            e('V2_GEO_XR1', g(0.03, f('V2_GEO_XR1', 0.03))), e('V2_GEO_XR2', g(0.06, f('V2_GEO_XR2', 0.05))),
+            e('V2_GEO_XR1', g(0.03, f('V2_GEO_XR1', 0.03))) * xr_m(wb), e('V2_GEO_XR2', g(0.06, f('V2_GEO_XR2', 0.05))) * xr_m(wb),
             np.radians(e('V2_GEO_PHI', g(70.0, f('V2_GEO_PHI', 50.0)))),
             # d107: V2_GEO_SKEW_M = the man's own skew at the man's end of the voice axis (default: as before)
             e('V2_GEO_SKEW', (1 - wb) * float(os.environ.get('V2_GEO_SKEW_M', g(0.0, 0.2))) + wb * g(0.0, f('V2_GEO_SKEW', 0.2))), e('V2_GEO_DP', 0.0), e('V2_GEO_CHINK', g(0.5, f('V2_GEO_CHINK', 0.3))), e('V2_GEO_XREL', 1.0),
