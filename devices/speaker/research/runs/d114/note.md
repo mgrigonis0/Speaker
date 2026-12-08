@@ -49,6 +49,28 @@ saw / so / sue at three pitches per voice (man MIDI 48 / 55 / 60, woman 55 / 60 
   candidate for its own trace (how much the 1-2.8 kHz recovers if his folds close for part of the cycle), not changed
   tonight (the plan fits postures; nothing becomes a default).
 
+## Stage C: shared anatomy (done: no)
+
+**Mechanism.** The stage D fit (`d114_fit.py`, below) first, with today's anatomy; then, on the fitted postures, one
+shared number at a time in the fast model (`d114_shared.py`: the glottal leak; `d114_shared2.py`: epilarynx area 0.30 →
+0.20 / 0.15 and length 2.4 → 3.0 / 1.8 cm, lower-pharynx widening 0.22 → 0.4 / 0, its length 1.0 → 1.5, wall loss
+2.5 → 1.25).
+
+**Evidence.**
+- Postures alone (F1 / F2 kept within about 5 %): the man's 2.2-2.8 kHz stays 9-10 dB under the real men in ah, o, ow,
+  ay (ee: 3 dB over), and 2.8-3.5 kHz 6-9 dB under in ee, ah, ow, ay. Her vowels come within the real spread except
+  the source band left out (3.5-4.5 kHz).
+- No shared number lifts the man's 2.2-2.8 kHz in every vowel. Mean change over his five vowels at 2.2-2.8 kHz:
+  epilarynx 0.20 −0.3, 0.15 −1.5; length 3.0 −1.5, 1.8 −1.1; lower pharynx ±0.4; wall loss −0.4 dB. A narrower
+  epilarynx helps ee only (+4.5) and costs the others.
+- The glottal leak: half or double changes under 2 dB; shut makes F1 sharper (the strongest partial moves), so the
+  relative picture changes vowel by vowel (o +10 at 2.2-2.8, ah +3, ow −0.5). Not a shared lift by itself.
+
+**Reading.** "Not possible with this tube and these numbers": the man's missing ring (a shared 2.2-3.5 kHz cluster,
+about 9 dB) is not reached by posture within the vowel, nor by any one published anatomy number tried. Left for a
+separate trace (the sources of a ring in a real man: F3-F5 clustering from the epilarynx-to-pharynx ratio *together*
+with the posture, or a source with a real closed phase).
+
 **Heard.** Nothing yet (overnight).
 
 **Trace.** Per stage, in this note; the data in `/home/claude/data/d114/` (calib_male.pkl, calib_female.pkl, calib.pkl).
