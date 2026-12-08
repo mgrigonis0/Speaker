@@ -45,8 +45,63 @@ consonant and vowel at least once; a yes / no question). 5. "believable".
   question is marked as its own input.
 - Pause detection is conservative (short pauses only); sentence ends are mostly utterance ends.
 
-## Stage D: models (running)
+## Stage D: models (done)
 
-`sp_train.py`: duration (bi-GRU over phones; best validation log-duration error 0.155, so about ±40 % per phone) and
-acoustic (dilated 1-D convolutions over frames), one model for both sexes with a 16-number embedding per speaker; the
-voice at synthesis is the mean embedding of the men or of the women.
+`sp_train.py`, CPU only: duration (bi-GRU over phones; best validation log-duration error 0.155, about ±40 % per
+phone) and acoustic (dilated 1-D convolutions over frames, 4 M weights), one model for both sexes with a 16-number
+embedding per speaker; the voice at synthesis is the mean embedding of the men or of the women.
+
+- The acoustic model overfits fast: validation is best after about 1200 steps (half an epoch's worth of crops); a
+  smaller model with dropout (`_v3`) was no better (validation, normalised: envelope 0.896 vs 0.912, f0 0.581 vs
+  0.587). Kept: run 2's best.
+- **The spectral envelope is the hard part:** the model explains the low cepstral terms (overall shape, tilt) but
+  only about 10 % of the finer detail across speakers. Pitch and duration it learns much better.
+
+## Stage E: synthesis, measured on the same points (done)
+
+Three versions per voice (`listen/`):
+- **raw**: the networks alone;
+- **plain**: + the GV postfilter on the envelope;
+- **tuned**: + each point set to the real speakers' median, one at a time, each with a stated reason (`sp_synth.py`):
+  pitch level and range (1), declination (2), accent size (4: only the slow part of the f0's movement; phrase levels
+  spread instead, which is where the real range comes from), f0 frame noise smoothed (5: the network's f0 wobbled 43
+  cents, real 13), rate and final lengthening (6), vowel tilt (9), and the envelope's movement inside vowels
+  (10: the fast part scaled up, away from the joins).
+
+| Point | Man: real | plain | tuned | Woman: real | plain | tuned |
+|---|---|---|---|---|---|---|
+| pitch level (st re 1 Hz) | 82.45 | 84.72 | 82.45 | 91.57 | 86.79 | 91.57 |
+| pitch range, st | 13.48 | 7.28 | 11.29 | 13.23 | 8.27 | 13.15 |
+| declination, st/s | -1.38 | -0.87 | -1.38 | -1.56 | -1.66 | -1.40 |
+| accent, st | 1.01 | 1.57 | 0.96 | 0.66 | 1.64 | 0.67 |
+| micro-pitch, cents | 13.01 | 7.63 | 10.95 | 15.04 | 7.68 | 9.72 |
+| rate, phones/s | 11.19 | 9.66 | 11.65 | 11.67 | 9.51 | 12.20 |
+| final lengthening | 1.32 | 1.63 | 1.32 | 1.33 | 1.68 | 1.35 |
+| fall at '.', st | -1.98 | -3.76 | -3.27 | -2.14 | -3.28 | -2.18 |
+| vowel noise, dB | -4.78 | -6.83 | -6.45 | -7.10 | -7.09 | -7.09 |
+| vowel tilt, dB | -16.65 | -16.16 | -17.09 | -20.61 | -16.15 | -19.34 |
+| envelope movement in vowels | 0.05 | 0.01 | 0.04 | 0.07 | 0.01 | 0.04 |
+| envelope movement at joins | 0.06 | 0.06 | 0.06 | 0.08 | 0.06 | 0.06 |
+
+- What the raw model gets wrong is exactly the classic "average voice": everything too flat and too still (range 7-8 st
+  vs 13; envelope movement in vowels 0.01 vs 0.05-0.07), too slow (9.5-9.7 phones/s vs 11-12), final syllables
+  stretched (×1.6-1.7 vs ×1.3), and her pitch too low (150 Hz vs 197) because the mean of the women's embeddings is not
+  the mean woman.
+- Still off after tuning: the man's vowels are 1.7 dB less noisy (breathier in real men), phrase-final falls a bit
+  deep for him, the yes / no question does not rise (only a handful in the audiobooks).
+- **Words** (Whisper, `clarity.txt`): raw 0.69 / 0.74, plain 0.77 / 0.77, tuned 0.79 / 0.72 (man / woman). Most
+  sentences come through; the misses are consonant clusters and word edges ("Joy" → "He", "beige rug", "noon").
+
+## Stage F: listening files
+
+`listen/raw_*.wav`, `plain_*.wav`, `tuned_*.wav` (man, woman). The text: "Joy measured the thick beige rug with a
+yellow ruler, then she pushed it toward the window. Could you bring the cheap vase, or should I wait in the garage?
+Pat's fresh hot soup was nearly finished by noon."
+
+**Reading.** From 4.3 h of read speech and two small CPU networks, the voices are intelligible and clearly human in
+rhythm and melody, but buzzy (WORLD) and smoothed. The numbers that separate believable from not, in this data:
+pitch range made by phrase levels (not by big accents), small accents (+0.7-1 st), real declination (−1.4-1.6 st/s),
+micro-pitch of 13-15 cents, 11-12 phones per second with ×1.3 final lengthening, and an envelope that never stands
+still inside a vowel (0.05-0.07 per 5 ms). Each is now a number our singer can be held to.
+
+**Heard.** Not yet.

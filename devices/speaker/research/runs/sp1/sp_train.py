@@ -12,6 +12,7 @@ torch.set_num_threads(int(os.environ.get('SP_THREADS', '2'))); torch.manual_seed
 D = pickle.load(open('/home/claude/data/sp/train.pkl', 'rb'))
 NP = len(D['PH']); NS = len(D['spk']); NF = D['U'][0]['pf'].shape[1]; NY = D['U'][0]['y'].shape[1]
 MU = torch.tensor(D['mu']); SD = torch.tensor(D['sd'])
+DROP = float(os.environ.get('SP_DROP', '0.0')); WD = float(os.environ.get('SP_WD', '1e-4')); CH = int(os.environ.get('SP_CH', '256'))
 VAL = set(u['id'] for i, u in enumerate(D['U']) if i % 25 == 0)
 
 
@@ -32,13 +33,14 @@ class Dur(nn.Module):
 
 class Res(nn.Module):
     def __init__(s, C, d):
-        super().__init__(); s.c1 = nn.Conv1d(C, C, 5, padding=2 * d, dilation=d); s.c2 = nn.Conv1d(C, C, 1)
+        super().__init__(); s.c1 = nn.Conv1d(C, C, 5, padding=2 * d, dilation=d); s.c2 = nn.Conv1d(C, C, 1); s.dr = nn.Dropout(DROP)
     def forward(s, x):
-        return x + s.c2(Fn.gelu(s.c1(Fn.gelu(x))))
+        return x + s.c2(s.dr(Fn.gelu(s.c1(Fn.gelu(x)))))
 
 
 class Ac(nn.Module):
-    def __init__(s, C=256):
+    def __init__(s, C=None):
+        C = C or CH
         super().__init__(); s.inp = PhoneIn(); s.i = nn.Conv1d(s.inp.out + 4, C, 1)
         s.b = nn.Sequential(*[Res(C, d) for d in (1, 2, 4, 8, 16, 1, 2, 4, 8, 16)]); s.o = nn.Conv1d(C, NY, 1)
     def forward(s, ctx, pf, idx, pos, spk_e):
@@ -87,8 +89,10 @@ def ac_loss(out, y, m):
 
 def train(kind, minutes):
     tr = [u for u in D['U'] if u['id'] not in VAL]; va = [u for u in D['U'] if u['id'] in VAL]
-    model = Dur() if kind == 'dur' else Ac(); opt = torch.optim.AdamW(model.parameters(), 1e-3, weight_decay=1e-4)
-    t0 = time.time(); step = 0; best = 1e9; f_out = '/home/claude/data/sp/%s.pt' % kind
+    model = Dur() if kind == 'dur' else Ac()
+    if os.environ.get('SP_RESUME'): model.load_state_dict(torch.load('/home/claude/data/sp/%s.pt' % kind))
+    opt = torch.optim.AdamW(model.parameters(), 1e-3, weight_decay=WD)
+    t0 = time.time(); step = 0; best = 1e9; f_out = '/home/claude/data/sp/%s%s.pt' % (kind, os.environ.get('SP_TAG', ''))
     total = minutes * 60
     while time.time() - t0 < total:
         frac = (time.time() - t0) / total
@@ -108,9 +112,12 @@ def train(kind, minutes):
                     if kind == 'dur':
                         ctx, pf, spk, y, m = batch_dur(us); out = model(ctx, pf, spk_vec(model, spk)); vl.append((((out - y) ** 2) * m).sum().item() / m.sum().item())
                     else:
-                        np.random.seed(k); ctx, pf, idx, pos, spk, y, m = batch_ac(us); out = model(ctx, pf, idx, pos, spk_vec(model, spk)); vl.append(ac_loss(out, y, m)[0].item())
-            v = float(np.mean(vl))
-            print('%s step %d  %.0f min  train %.4f %s  val %.4f' % (kind, step, (time.time() - t0) / 60, loss.item(), ' '.join('%.3f' % p for p in parts), v), flush=True)
+                        np.random.seed(k); ctx, pf, idx, pos, spk, y, m = batch_ac(us); out = model(ctx, pf, idx, pos, spk_vec(model, spk)); vl.append(ac_loss(out, y, m)[1])
+            if kind == 'ac':
+                vp = np.mean(np.array(vl), 0); v = float(vp[0] + 0.5 * vp[3] + 0.5 * vp[2] + 0.5 * vp[1]); parts = tuple(parts) + ('| val parts',) + tuple(vp)
+            else:
+                v = float(np.mean(vl))
+            print('%s step %d  %.0f min  train %.4f %s  val %.4f' % (kind, step, (time.time() - t0) / 60, loss.item(), ' '.join(p if isinstance(p, str) else '%.3f' % p for p in parts), v), flush=True)
             if v < best: best = v; torch.save(model.state_dict(), f_out)
 
 
