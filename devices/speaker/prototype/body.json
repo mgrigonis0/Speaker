@@ -881,5 +881,11 @@
   "kind": "design",
   "since": "d114",
   "why": "d114: the man's ah, o (ow0n) and ow (aw0) refitted to the real men's whole envelope 0.3-4.5 kHz (F1 / F2 within 5 %; engine rms 0.96 -> 0.83, 0.83 -> 0.65, 1.24 -> 0.99 real spreads); his ee and ay kept. User by ear 2026-12-08 04:10 on d114 start / end A vs B: 'keep B, sounds a bit more natural. but the difference on man Is pretty minimal'."
+ },
+ "V2_GJET_XM": {
+  "value": "3",
+  "kind": "design",
+  "since": "sp2",
+  "why": "sp2: the man's vowels were 5 dB cleaner than the real men's (WORLD aperiodicity, Row, 11 VocalSet men) and held still (envelope movement 0.024 vs 0.035); his glottal jet (breath) noise x3: movement 0.032, aperiodicity -21.4 dB (real -17.0). User by ear 2026-12-08 12:39 on the ladder x2 / x3 / x4 / x4 + drift: 'yeah, breath definitely adds organicity. x3 might be the sweet spot'."
  }
 }

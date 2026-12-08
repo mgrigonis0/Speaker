@@ -54,7 +54,7 @@ Steps tried (man; movement / aperiodicity):
 
 **Heard.**
 
-Pending: `listen/man_A_today.wav`, `man_B1_breath_x2.wav`, `man_B2_breath_x3.wav`, `man_B3_breath_x4.wav`,
+User 2026-12-08 12:39: "yeah, breath definitely adds organicity. x3 might be the sweet spot". V2_GJET_XM=3 is now the default. Files: `listen/man_A_today.wav`, `man_B1_breath_x2.wav`, `man_B2_breath_x3.wav`, `man_B3_breath_x4.wav`,
 `man_B4_breath_x4_drift.wav` (the Row start line, the man only).
 
 **Trace.**
