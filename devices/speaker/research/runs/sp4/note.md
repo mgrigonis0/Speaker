@@ -61,5 +61,5 @@ nothing. New, off by default: `v2.jlab_xm` (V2_JLAB_XM), the man's labial free-j
   His d has no jet at the release: the flow through the opening is too slow to make noise (open: the pressure behind
   his closure).
 
-**Heard.** Pending: `listen_f/man_A_today.wav`, `man_f_x2.wav`, `man_f_x3.wav`, `man_f_x4.wav` (Row end line, "life is
-but a dream", the man only).
+**Heard.** User 2026-12-08 17:58 on `listen_f/` x2 / x3 / x4: "All sound mostly the same." Not a default: a 10 dB
+measured change in one short f on a long line is below what the ear picks out; V2_JLAB_XM stays off.
