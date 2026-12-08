@@ -104,4 +104,4 @@ pitch range made by phrase levels (not by big accents), small accents (+0.7-1 st
 micro-pitch of 13-15 cents, 11-12 phones per second with ×1.3 final lengthening, and an envelope that never stands
 still inside a vowel (0.05-0.07 per 5 ms). Each is now a number our singer can be held to.
 
-**Heard.** Not yet.
+**Heard.** User 2026-12-08 11:28: "Its not fully understandable, because It has this this buzz, at the lower end, and Its not fully flushed. BUT plain and tuned both have a feeling of a real human. Tuned even more so. It sounds like a human just through a broken speaker." So the measured points (prosody, timing, envelope movement) carry the humanness; the buzz and the missing fullness are the vocoder and the smoothed fine spectrum.
