@@ -11,7 +11,7 @@ articulator wandering closes the gap.
 wobble around its 50 ms smooth, low-band aperiodicity. 3. VocalSet Row straight takes (11 men, 9 women; d105
 alignment). 4. Ours on the Row bench (d108, today's defaults; the same aligner). 5. "un-organic timbre", "more human".
 
-## Mechanism
+**Mechanism.**
 
 - `score.drift` (SPEAKER_DRIFT, off by default): slow wandering (2-10 Hz) of the tongue, jaw and lip parameters during
   vowels, each by SPEAKER_DRIFT x its spread across vowels (the d37 prior), fixed seed; never where the tract above the
@@ -23,7 +23,7 @@ alignment). 4. Ours on the Row bench (d108, today's defaults; the same aligner).
 - Fix on the way: `d108_bench.py` rendered into `/tmp/d108_<singer>.npy`, shared by benches running at the same time
   (two candidates got the same audio). Now per tag.
 
-## Evidence (`sg_points.py`; real median [q1 q3]; ours on the Row bench, today, and calibration renders of men 1, 10, 11
+**Evidence** (`sg_points.py`; real median [q1 q3]; ours on the Row bench, today, and calibration renders of men 1, 10, 11
 and woman 1)
 
 | | Real men | Ours (man) | Real women | Ours (woman) |
@@ -44,7 +44,7 @@ Steps tried (man; movement / aperiodicity):
 - The woman: drift 0.6 / 1.0 → 0.042; shimmer 0.03 / 0.05 → 0.042 / 0.043. Nothing tried closes her gap; her breath is
   already above the real women's, so more breath is the wrong way.
 
-## Reading
+**Reading.**
 
 - The per-5 ms movement in a real singer's vowel is mostly fast (breath, turbulence), not slow articulator wandering:
   the slow drift moves the number little once it keeps away from narrow places.
@@ -52,11 +52,11 @@ Steps tried (man; movement / aperiodicity):
   (still 4 dB short of the real men). This fits "muffled" and "less organic than her".
 - The woman: no lever found; left as is.
 
-## Heard
+**Heard.**
 
 Pending: `listen/man_A_today.wav`, `man_B1_breath_x2.wav`, `man_B2_breath_x3.wav`, `man_B3_breath_x4.wav`,
 `man_B4_breath_x4_drift.wav` (the Row start line, the man only).
 
-## Trace
+**Trace.**
 
 `sg_points.py`, `calib.sh`, `points_*.json`, `real_points.json`; calibration renders under `/home/claude/data/d108_sp2*`.
