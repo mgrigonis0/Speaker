@@ -35,7 +35,10 @@ area, the share of samples with the glottis shut (< 0.002 cm²), the band levels
 at 2.2-3.5 kHz, the band no posture or anatomy number reached (d114). Her folds also never close (0.025 cm²), but her
 excess there points the other way; not touched.
 
-**Heard.** Pending: `listen/man_A_today.wav`, `man_B1_gap_67pc.wav`, `man_B2_gap_33pc.wav`, `man_B3_gap_0_closed.wav`
-(the Row start line, the man only).
+**Heard.** User 13:06 on x0.67 / x0.33 / x0: "33 gets buzzy. 67 Is a bit too much, but somewhere there". Finer
+ladder x0.91 / 0.83 / 0.75 (least area 0.0134 / 0.0117 / 0.0101 cm², ring band +0.5 / +1.2 / +1.9 dB): 13:14 "go with
+83". V2_GEO_XRS_M=0.83 is now the default. So the ear takes only a small part of the measured gap: the ring gap stays
+(about 8 dB), and a fuller ring needs closure without the buzz (open: what makes x0.33 buzzy; the abrupt closing slope
+or the breath noise through a near-closed glottis).
 
 **Trace.** `/tmp/glot.py` held-vowel probe (copied here as `glot_probe.py`); `v2.xr_m`.
