@@ -246,6 +246,7 @@ for _k in list(HOLD):
 # already gives a half-depth width of ~(0.153 + 0.104) / 2 = 0.13 s; a 0.118 s hold on top made it 0.25 s (judge_geo)
 TRANS = {'r': (0.153, 0.104)}             # (entry, exit) for r; everything else CV_TRANS both ways
 GLIDE_TR = 0.04                           # w / y label durations include their transitions (hand-picked split: flagged)
+CODA_K = float(os.environ.get('SPEAKER_CODA_K', '1'))
 MAX_CONS = float(os.environ.get('SPEAKER_MAXCONS', '0.5'))   # share of a note its consonants may take (hand-picked: flagged)
 # d39 (SPEAKER_MAXCONS 0.74, fitted): NUS sung, consonants between two vowels (d39 cshare.txt, n 1840): on 0.2-0.4 s
 # vowel-to-vowel intervals (where the cap binds; n 1031) they take a median 0.41-0.45 and a 90th percentile 0.74-0.75 of
@@ -1392,7 +1393,10 @@ def timeline(sylls, P0=5.7):
     def on_h(k_, prev_coda):
         return [max(h + son_delta(p, False, Vk[k_]), 0.0) for p, h in zip(sylls[k_][2], onset_holds(sylls[k_][2], prev_coda))]
     def co_h(k_, p):
-        kk, dd = kind(p, True); return kk, max(dd + son_delta(p, True, Vk[k_]), 0.0)
+        # sp4 (SPEAKER_CODA_K, 1 = as before): the real singers' word-final consonants are short (Row, VocalSet, landmark
+        # durations: "down the" n dh 100 ms, "gently" n t l 175-190, "is but" z b 115-150, her "life" f 25-55); ours
+        # 215-220, 280-325, 175-180, 120. Each coda consonant's hold x CODA_K
+        kk, dd = kind(p, True); return kk, max(dd * CODA_K + son_delta(p, True, Vk[k_]), 0.0)
     # d108 (SPEAKER_FLAPX): the flap across a word boundary. A word-final t / d after a vowel (or r), before an unstressed
     # vowel-initial word, is sung as the next syllable's flap ("but a dream", "get it", "what a"): the VocalSet men voice
     # the t of "but a" (voiced share 0.59, d108), ours closed a full voiceless t (0.00, 70 ms; Whisper "pep-pe-brim").

@@ -1129,6 +1129,14 @@ def xr_m(wb):
     return 1.0 + (1.0 - wb) * (float(os.environ.get('V2_GEO_XRS_M', '1')) - 1.0)
 
 
+def jet_xm():
+    """sp4 (2026-12-08): the man's f is 11 dB weak and dull (2-8 kHz re the vowel -37 vs the real men's -26 dB, centroid
+    2.3 vs 5.2 kHz; Row, VocalSet) and his d's release 9 dB duller than theirs. V2_JET_XM scales his supraglottal jets
+    (the fricatives' and releases' noise) only, along the voice axis (1 = as before); the glottal jet, which the kernel
+    also multiplies by this gain, is divided back so his breath (V2_GJET_XM) stays as chosen"""
+    return 1.0 + (1.0 - float(np.clip(VOICE_T, 0.0, 1.0))) * (float(os.environ.get('V2_JET_XM', '1')) - 1.0)
+
+
 def gjet_xm():
     """sp2 (2026-12-08): the man's vowels are 5 dB cleaner than the real men's (WORLD aperiodicity, Row, 11 singers;
     real men are breathier than real women, ours the other way round). V2_GJET_XM scales his glottal jet (breath) noise
@@ -1610,9 +1618,9 @@ def synth(areas, lens, vp, addu, f0_frames, Pl, cps=None, ncell=None, teeth=None
         x_ = (np.arange(ncell) + 0.5) * float(np.mean(lens)) / ncell
         m_ = (x_ > 2.4) & (x_ < 8.0); cexp[m_] = 1.0 / m_.sum()
     rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap = release_arrays(releases if REL else None, Af[:, :ncell], Am[:, :ncell], spf, N, ncell)
-    o, ug, ag, _tr = run_any(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG, JAQ, JLAB, ve, cexp,
+    o, ug, ag, _tr = run_any(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, np.asarray(Pl, float), noise, anoise, tt_, JETG * jet_xm(), JAQ, JLAB, ve, cexp,
                     cA, cl, cwall, cper, Mw, Bw, Kw, E, eL, eR, kf, kb, eaux,
-                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET * gjet_xm(), LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N), npk + nlk, key['leak'], *pc_args(net, len(E)))
+                    key['glot'], key['lip'], key['nos'], DISP, KIN, FLOOR, SLIT, kbl, wm, BLL, WRAD, fold_lg() * FOLD_L, FOLD_L * float(os.environ.get('V2_FSZX', '1')), 1.0, ASPLP, BRANCH, GATE, GATE_LO, SRC, GATE_FALL, TRACE, GATE_LIM, fold_arr(), RADKIN, rel_idx, rel_lo, rel_hi, rel_rate, rel_n0, rel_cap, WALLG, WALLD, GJET * gjet_xm() / jet_xm(), LABFC, JFROM, JTOL, pgs, *ts_args(), _jlabs(N), npk + nlk, key['leak'], *pc_args(net, len(E)))
     global LAST_TRACE
     LAST_TRACE = _tr if TRACE else None
     if not NONFINITE_OK:            # revision 7 (d): a render that is not finite is a loud failure, never silence

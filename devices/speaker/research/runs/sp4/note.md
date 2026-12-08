@@ -1,0 +1,45 @@
+# sp4: consonants against speech and real singers (2026-12-08)
+
+**Question.** User 12:40 "consonant pronunciations, what If you tried mixing It Into the model a little bit?", 13:17
+"full scope". Where do our consonants fall outside the real singers (with 80 speakers alongside), and can they be
+moved in steps?
+
+**Prediction.** Real singers keep consonants close to speech; ours are off mostly in timing (l / m / r long, known).
+
+**Tunnel check.** 1. Man and woman. 2. WORLD at 24 kHz, 5 ms; the aligner's boundaries refined to landmarks (vowel exit
+= steepest fall of 0.5-4 kHz, entry = steepest rise); per consonant run between two vowels: length, stop closure and
+burst brightness (the most the 2-8 kHz band stands over 0.5-4 kHz from the closure to 25 ms into the vowel), fricative
+noise level / centroid / rise / fall, sonorant level. 3. VocalSet Row (11 men, 9 women) and the sp1 readers (80).
+4. Ours on the Row bench with today's defaults (d108_today3). 5. "consonant pronunciation isnt perfect".
+
+**Mechanism.** `cons.py` (measures), `summ.py` (per sex and phone: median of the speakers' medians [q1 q3]),
+`calib.sh` (a candidate on 4 singers). New switches, both off: `SPEAKER_CODA_K` (word-final consonants' holds x k) and
+the existing `SPEAKER_MAXCONS` (the share of a note its consonants may take; d39 fitted 0.74 on NUS, default 0.5).
+
+**Evidence** (summ.txt; real singers / ours; speech in brackets):
+
+- Singers and speech agree on single sonorants (l, m, r 50-70 ms) and fricative noise; singers' stop and cluster spans
+  are longer than speech's (d 95-120 vs 35-40 ms; "s t r" 235-260 vs 160). Singing wins where they differ.
+- Ours outside the real range:
+  - **Word-final consonants too long:** "down the" n dh 215-225 ms vs 100; "gently" n t l 280-325 vs 175-190; "is but"
+    z b 175-180 vs 115-150; her "life" f 120 vs 25-55; his "your boat" r b 130 vs 85.
+  - **"the stream" s t r too short:** 100-105 ms vs 235-260 (squeezed into the short "the" by the 0.5 cap).
+  - **d's release dull:** burst brightness man −12 dB vs −2.6, woman −5.9 vs +1.6 (t fine).
+  - **His f weak and dull:** noise −37 dB re the vowel vs −26, centroid 2.3 vs 5.2 kHz.
+- Steps on 4 singers:
+  - `SPEAKER_MAXCONS` 0.74: s t r 230-255 (= real); but n t l and d r get longer (370-395, 170).
+  - `SPEAKER_CODA_K` 0.6: n dh 175, n t l 300-305, his z b 80, her f 85, t jh 180-220 (= real).
+- Not moved (open): the f's noise and the d's burst did not answer the jet gain at all (`V2_JET` x4, both kernels: the
+  f unchanged, an s +1.9 dB for +12 dB of gain; a man-only `V2_JET_XM` added for the test, off), nor `V2_RELG` (numba
+  only; the C++ core does not read it) or the give-way volume. The noise in those places is not limited by the source
+  gain: to be traced.
+
+**Reading.** The clearest consonant faults are timing: word-final consonants held too long, and onset clusters on short
+notes squeezed too short. Both are timing rules, both now have a switch. The noise faults (d, his f) are real but
+their cause is not the gain we have.
+
+**Heard.** Pending: `listen/A_today.wav`; word-final holds `k8` / `k6` / `k4` (x0.8 / 0.6 / 0.4); the consonants'
+share of a short note `m58` / `m66` / `m74` (0.58 / 0.66 / 0.74, the last = the real "s t r"); and `k6m74` (both). Row
+start line, man then woman.
+
+**Trace.** `summ.txt`; `/home/claude/data/sp4/*.pkl`; bench `/home/claude/data/d108_today3`.
