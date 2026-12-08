@@ -38,7 +38,9 @@ the existing `SPEAKER_MAXCONS` (the share of a note its consonants may take; d39
 notes squeezed too short. Both are timing rules, both now have a switch. The noise faults (d, his f) are real but
 their cause is not the gain we have.
 
-**Heard.** Pending: `listen/A_today.wav`; word-final holds `k8` / `k6` / `k4` (x0.8 / 0.6 / 0.4); the consonants'
+**Heard.** User 2026-12-08 16:13: "m58 is good. and k - none of them". SPEAKER_MAXCONS=0.58 is now the default; the
+word-final holds stay as they were (SPEAKER_CODA_K off): the measured n dh / n t l / z b gap is not what the ear
+wants changed. Files: `listen/A_today.wav`; word-final holds `k8` / `k6` / `k4` (x0.8 / 0.6 / 0.4); the consonants'
 share of a short note `m58` / `m66` / `m74` (0.58 / 0.66 / 0.74, the last = the real "s t r"); and `k6m74` (both). Row
 start line, man then woman.
 

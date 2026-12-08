@@ -893,5 +893,11 @@
   "kind": "design",
   "since": "sp3",
   "why": "sp3: the man's folds never met (least glottal area 0.015 cm2, closed 0 %); the leak drains his 1-2.8 kHz (d114). His rest gaps x0.83: least area 0.0117 cm2, ring band 2.2-3.5 kHz +1.2 dB on a held aw at G3 (x0 would give +8.6, the real men's gap ~9). User by ear 2026-12-08: 13:06 on x0.67 / x0.33 / x0 '33 gets buzzy. 67 Is a bit too much, but somewhere there'; 13:14 on x0.91 / 0.83 / 0.75 'go with 83'."
+ },
+ "SPEAKER_MAXCONS": {
+  "value": "0.58",
+  "kind": "design",
+  "since": "sp4",
+  "why": "sp4: the consonants sung inside a note may take 0.58 of it (was 0.5). On the Row bench 'the stream' s t r was 100-105 ms against the real singers' 235-260 (VocalSet, landmark durations), squeezed into the short 'the'; 0.74 (d39's NUS fit) matches s t r but lengthens 'gently' n t l (370-395 vs 175-190). User by ear 2026-12-08 16:13 on 0.58 / 0.66 / 0.74 and the word-final holds x0.8 / 0.6 / 0.4: 'm58 is good. and k - none of them'."
  }
 }
