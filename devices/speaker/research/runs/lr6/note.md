@@ -46,5 +46,14 @@ they stay 30-40 dB under the vowel, mostly below 400 Hz (a voice bar, perhaps wi
 - Vowels (stops fix at full in all four): "In neither of those, also there're hte stops I talked about In them. the
   vowels pitch bend weirdly a bit". No verdict; LEARNV stays off. The gaps she hears are not (only) the closures.
 
+**After the verdict (2026-12-10 00:30).** What she still heard, measured on her vowel-ladder file (`bends.py`,
+`weak.py`):
+- The scoop into "down": +2.3 st over the vowel's first 120 ms with the full fix (real women +0.2, 0.0-0.4); +0.2 at
+  the chosen 1/3 step and today. The vowel ladder carried the full fix, so all four files had it.
+- A squeak in the j of "gently": 13.5 st over the eh (before the fix), 6.2 at the 1/3 step; real women 2.6 st median
+  (0.3-14.4). Older than lr6.
+- Weak stretches (12 dB under the vowels) are of the singers' length (boat-gen 280 ms vs 230, gen(t)ly 100 vs 110,
+  the stream 160 vs 160); ly-down 110 vs 60 is the one long one.
+
 **Trace.** `sweep.sh TAG SEX K=V ...` (renders with `render_line.py`, then `gaps.py`); tags pgaph, exp6, both, v55,
 v70, v85, mv70, h85, h60, mh60, e5; `ladder.py stops|vowels`.
