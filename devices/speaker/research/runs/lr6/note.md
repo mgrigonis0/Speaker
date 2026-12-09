@@ -40,11 +40,11 @@ artifacts".
 the man's 3 ml), and every t holds its seal about twice as long as the singers do. The real closures are never dead:
 they stay 30-40 dB under the vowel, mostly below 400 Hz (a voice bar, perhaps with some of the room's echo).
 
-**Heard.** Pending:
-- `blind6/stops_A-D.wav` (the man, 1 s, the woman; today / 1/3 / 2/3 / full: V2_EXP_F 3 -> 5 and the t hold 0.117
-  -> 0.06 s together; random order, key `blind6_stops_key.json`). The t hold moves the man too.
-- `blind6/woman_vowels_A-D.wav` (the woman; lr5's ladder again, today / LEARNV_K 0.33 / 0.67 / 1.0 with
-  `her_vowels_l1.pkl`, the stops fix at full in all four; key `blind6_vowels_key.json`).
+**Heard.** User 2026-12-10 00:08, blind:
+- Stops: "stops D Is best I think" (D = 1/3: V2_EXP_F 3.67, SPEAKER_HOLD_STOP_VL 0.098). Made default. Also: "now the
+  clarity on man Is htere, but woman doesnt match clarity."
+- Vowels (stops fix at full in all four): "In neither of those, also there're hte stops I talked about In them. the
+  vowels pitch bend weirdly a bit". No verdict; LEARNV stays off. The gaps she hears are not (only) the closures.
 
 **Trace.** `sweep.sh TAG SEX K=V ...` (renders with `render_line.py`, then `gaps.py`); tags pgaph, exp6, both, v55,
 v70, v85, mv70, h85, h60, mh60, e5; `ladder.py stops|vowels`.
