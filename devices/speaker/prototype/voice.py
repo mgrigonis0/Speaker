@@ -43,6 +43,8 @@ def sing_motor(M, f0=None):
     N = int(nf / cps * v2.FS)
     hv = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('b', 'd', 'g', 'v', 'dh', 'z', 'zh', 'jh')]
     areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N, t_voice=art.get('t_voice'))   # d40: PREPHON
+    if SC.PL_HOOK is not None:                             # lr1 (copy synthesis): the lung pressure, re-shaped by a caller
+        Pl = SC.PL_HOOK(np.asarray(Pl, float))
     v2.LAB_SPANS = [(a, b) for k_, ph, a, b, p in art['events'] if ph in ('f', 'v')]     # d37: V2_LABDENT
     v2.LAT_SPANS = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph.lower() in ('l', 'lx')]     # d66: V2_LATERAL
     v2.LEAK_SPANS = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('s', 'z')]     # d71: V2_LEAK

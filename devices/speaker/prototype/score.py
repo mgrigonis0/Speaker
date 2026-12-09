@@ -2080,6 +2080,8 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
 
 
 DRIFT = float(os.environ.get('SPEAKER_DRIFT', '0'))
+X_HOOK = None     # lr1: see body_geometry
+PL_HOOK = None    # lr1: see voice.sing_motor
 
 
 def drift(x, free, cps):
@@ -2114,6 +2116,10 @@ def body_geometry(M):
         # SPEAKER_DRIFT x its spread across vowels, the d37 prior), only where no consonant holds the tract (free),
         # faded in and out over 40 ms. Fixed seed: the same song wanders the same way.
         x = drift(x, free, cps)
+    if X_HOOK is not None:
+        # lr1 (copy synthesis): a caller may replace the posture where no consonant holds the tract; X_HOOK(x, free, cps)
+        # -> x. None (the default): the rules' posture, as before
+        x = X_HOOK(np.array(x, float), free, cps)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
     while True:
