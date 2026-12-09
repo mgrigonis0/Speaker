@@ -12,7 +12,15 @@ W = ['female%d' % i for i in range(1, 10)] if SEX == 'female' else ['male%d' % i
 
 
 def courses(s):
-    """-> [(label, (K, 9) course, the frames' times, the vowel's [a, b])]"""
+    """-> [(label, (K, 9) course, the frames' times, the vowel's [a, b])] over the singer's lines (Row line 1, and line 2
+    where prepared: '<singer>_l2')"""
+    out = []
+    for nm in (s, s + '_l2'):
+        if os.path.exists('/home/claude/data/lr/inv_%s.pkl' % nm): out += courses1(nm)
+    return out
+
+
+def courses1(s):
     R = pickle.load(open('/home/claude/data/lr/%s.pkl' % s, 'rb')); I = pickle.load(open('/home/claude/data/lr/inv_%s.pkl' % s, 'rb'))
     out = []
     for q in R['ph']:
@@ -40,9 +48,11 @@ def check():
     near = lambda x: int(np.argmin(((X - x) ** 2).sum(1)))
     res = []
     for s in W:
-        M = model([w for w in W if w != s]); R = pickle.load(open('/home/claude/data/lr/%s.pkl' % s, 'rb')); f0 = R['f0']; sp = R['sp']; nb = sp.shape[1]
-        er, el = [], []
-        for lb, c, t, (a, b) in courses(s):
+        M = model([w for w in W if w != s]); er, el = [], []
+        for nm in (s, s + '_l2'):
+          if not os.path.exists('/home/claude/data/lr/inv_%s.pkl' % nm): continue
+          R = pickle.load(open('/home/claude/data/lr/%s.pkl' % nm, 'rb')); f0 = R['f0']; sp = R['sp']; nb = sp.shape[1]
+          for lb, c, t, (a, b) in courses1(nm):
             if lb not in M: continue
             for ti in t:
                 i = int(round(ti / 0.005)); F0 = f0[i]

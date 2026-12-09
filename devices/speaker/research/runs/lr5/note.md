@@ -33,3 +33,8 @@ by comparing the files (identical to K 1.0) and rendered again without it.
 6 of 11). No gain worth a ladder: his limit is the tube (lr1, lr4), not the steering. `his_vowels.pkl` kept.
 
 The learned files are kept here (`her_vowels.pkl`, `his_vowels.pkl`); SPEAKER_LEARNV takes a path.
+
+**More data: the song's second line** (`LR_LINE=2` in lr1 `prep.py`; "merrily x4, life is but a dream", 17 vowels per
+woman, copied the same way): both lines together give 8 vowels (ee 63 instances, ah 63, eh 45, o 36, ...). Held out,
+one woman at a time: rule 8.40 → learned 7.72 dB (median), better for 6 of 9.
+- Files: `her_vowels_l1.pkl` (line 1 only: the one the blind ladder used) and `her_vowels.pkl` (both lines).
