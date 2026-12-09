@@ -23,7 +23,31 @@ long run?"
    phrases of many singers. The engine stays the physical model; only its steering is learned. That is the user's
    "employ this in our model through training".
 
-## Stages (about 12 h)
+## Added (user 11:57): "a deep research and methodical testing of humanising the voices"
+
+**Research track (R), alongside B-C** (it needs little CPU):
+- R1. A literature review of what makes synthetic singing (and speech) sound human, from perceptual studies, singing
+  synthesis and voice science: pitch (vibrato's rate / depth irregularity, onset and offset of notes, preparation and
+  overshoot, drift, micro-pitch), timing (consonant placement against the beat, note onsets), source (jitter,
+  shimmer, breath, closure varying with loudness and pitch, onset types), spectrum over time (formant transitions,
+  movement inside vowels, tilt with loudness), phrase level (loudness arcs, breaths between phrases, phrase-final
+  decay). Each factor: what was shown, its size in real voices, and how strongly listeners react (papers read in full
+  where the work hangs on them; citations checked).
+- R2. Each factor measured on the real singers (VocalSet) and ours with the analysis we already have (sp1-sp4 tools),
+  so we know which factors we lack and by how much.
+- R3. A ranked list: factors we lack, ordered by (listeners' reaction in the literature) x (how far ours is from
+  real).
+
+**Methodical testing (T), after R3** (and on the learned controls of E):
+- Each factor as a ladder (today, 1/3, 2/3, full, as the rulebook says), on one fixed test set: the same two phrases,
+  man and woman, so results compare across factors.
+- **Blind:** the files in each batch carry letters in a random order; the key is kept in the repo and shown after the
+  user's verdict, so the ear judges sound, not labels.
+- Batches of 3-4 factors, so each listening round is short. A fixed short score sheet (which is most human; any
+  artefacts).
+- Kept factors are then combined, and the combination is checked once more against the single best ones.
+
+## Stages (about 12 h, plus R and T: about 18 h in all)
 
 | Stage | What | Time |
 |---|---|---|
@@ -32,6 +56,8 @@ long run?"
 | C | Copy synthesis: render 4-6 phrases per voice with the copied controls; measure against the originals (envelope over time, the sp1 / sp2 points); **listening files: original / copy / today's rules** | 2 h |
 | D | (only if C is close) learn the controls from lyrics and notes: data from all copied phrases; same network type as sp1 | 4 h |
 | E | Learned controls on the Row song, ladder: rules → 1/3 → 2/3 → learned; checks: gate, Row bench, clarity | 1.5 h |
+| R | Research (R1-R3), alongside B-C | 4 h |
+| T | Blind ladders of the top factors, in batches (rounds wait for the user's ear) | 3-4 h |
 | F | Report (repo, project) and listening files | 0.5 h |
 
 ## Decision point
