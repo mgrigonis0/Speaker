@@ -7,7 +7,8 @@ import os, sys, pickle
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); LR1 = os.path.join(HERE, '..', 'lr1'); PROTO = os.path.join(HERE, '..', '..', '..', 'prototype')
 sys.path.insert(0, LR1); sys.path.insert(0, PROTO)
-W = ['female%d' % i for i in range(1, 10)]; K = 8
+SEX = os.environ.get('LR_SEX', 'female')
+W = ['female%d' % i for i in range(1, 10)] if SEX == 'female' else ['male%d' % i for i in range(1, 12)]; K = 8
 
 
 def courses(s):
@@ -30,12 +31,12 @@ def model(singers):
 
 
 def check():
-    os.environ['V2_BODY'] = 'female'; os.chdir(PROTO)
+    os.environ['V2_BODY'] = SEX; os.chdir(PROTO)
     import cfg, score as S, invert as IV
     T = S.targets()
     for k, v in {'ao': 'aa', 'ey0': 'eh', 'oy0': 'ow0n', 'er': 'ah', 'uh': 'uw', 'ih': 'ii', 'ae': 'eh'}.items():
         if k not in T and v in T: T[k] = T[v]
-    CB = np.load('/home/claude/data/lr/cb_female.npz'); X, H = CB['X'], CB['H']
+    CB = np.load('/home/claude/data/lr/cb_%s.npz' % SEX); X, H = CB['X'], CB['H']
     near = lambda x: int(np.argmin(((X - x) ** 2).sum(1)))
     res = []
     for s in W:
@@ -48,7 +49,7 @@ def check():
                 if F0 <= 0: continue
                 fk = F0 * np.arange(1, int(5000 / F0) + 1); fk = fk[fk >= 150]
                 real = 10 * np.log10(sp[i, np.clip(np.round(fk / 12000 * (nb - 1)).astype(int), 0, nb - 1)] + 1e-20)
-                base = IV.source_db(fk, F0, 'female') + 20 * np.log10(fk); idx = np.clip(np.round(fk / 10).astype(int), 0, H.shape[1] - 1)
+                base = IV.source_db(fk, F0, SEX) + 20 * np.log10(fk); idx = np.clip(np.round(fk / 10).astype(int), 0, H.shape[1] - 1)
                 A = np.c_[np.ones(len(fk)), np.log2(fk)]; P = A @ np.linalg.pinv(A)
                 def err(x):
                     d = real - (H[near(x)][idx] + base); r = d - P @ d; return np.sqrt(np.mean(r ** 2))
@@ -56,10 +57,10 @@ def check():
                 xl = np.array([np.interp(u, g, cm[:, j]) for j in range(cm.shape[1])])
                 er.append(err(np.array(T[lb], float))); el.append(err(xl))
         res.append((s, np.median(er), np.median(el)))
-        print('%s held out: shape error rule %.2f dB, learned from the other 8: %.2f dB' % res[-1], flush=True)
-    print('all: rule %.2f, learned %.2f (median over women)' % (np.median([r[1] for r in res]), np.median([r[2] for r in res])))
+        print('%s held out: shape error rule %.2f dB, learned from the others: %.2f dB' % res[-1], flush=True)
+    print('all: rule %.2f, learned %.2f (median over singers)' % (np.median([r[1] for r in res]), np.median([r[2] for r in res])))
 
 
 if __name__ == '__main__':
-    pickle.dump({lb: v for lb, v in model(W).items()}, open('/home/claude/data/lr/her_vowels.pkl', 'wb'))
+    pickle.dump({lb: v for lb, v in model(W).items()}, open('/home/claude/data/lr/%s_vowels.pkl' % ('her' if SEX == 'female' else 'his'), 'wb'))
     check()

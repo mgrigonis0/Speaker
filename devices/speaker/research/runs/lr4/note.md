@@ -26,7 +26,7 @@ male1 / 2 / 3 / 8). 4. Our tube with today's defaults, one anatomy setting chang
 
 - Only the piriform fossae's opening height moves the 2.2-5 kHz pattern: at 3-3.5 cm the hole at 2.8-3.5 kHz closes and
   the 3.5-5 kHz excess goes. Anatomically they open at the aryepiglottic folds, the top of the laryngeal tube (ours
-  2.4 cm long), so 2.0 cm sits low; the 2.0 was carried over from an old rounding (d72).
+  2.4 cm long; this anatomy from memory, not checked against a paper tonight), so 2.0 cm sits low; the 2.0 was carried over from an old rounding (d72).
 - In the song (Row, men 1 / 10 / 11), his resonance contrast 4.15 (today) → 4.23 (3.0) → 4.28 (3.5), real 4.5; his
   long-term 2.2-3.5 kHz level −7.1 → −8.9 → −7.9 dB (real −8.2): the change is in the shape, not the level.
 

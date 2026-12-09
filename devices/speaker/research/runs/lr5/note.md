@@ -28,3 +28,8 @@ needs more sung lines (VocalSet's other excerpts, the pop sets) — the plan's s
 
 Note: the first render of "today" had the learned course on (the setting was exported for the whole ladder); caught
 by comparing the files (identical to K 1.0) and rendered again without it.
+
+**The man, the same way** (`LR_SEX=male learn.py`, 11 men): learned 9.54 vs rule 9.68 dB (median over men; better for
+6 of 11). No gain worth a ladder: his limit is the tube (lr1, lr4), not the steering. `his_vowels.pkl` kept.
+
+The learned files are kept here (`her_vowels.pkl`, `his_vowels.pkl`); SPEAKER_LEARNV takes a path.
