@@ -899,5 +899,17 @@
   "kind": "design",
   "since": "sp4",
   "why": "sp4: the consonants sung inside a note may take 0.58 of it (was 0.5). On the Row bench 'the stream' s t r was 100-105 ms against the real singers' 235-260 (VocalSet, landmark durations), squeezed into the short 'the'; 0.74 (d39's NUS fit) matches s t r but lengthens 'gently' n t l (370-395 vs 175-190). User by ear 2026-12-08 16:13 on 0.58 / 0.66 / 0.74 and the word-final holds x0.8 / 0.6 / 0.4: 'm58 is good. and k - none of them'."
+ },
+ "SPEAKER_OVS_P": {
+  "value": "0.1",
+  "kind": "design",
+  "since": "lr1",
+  "why": "lr1: an overshoot bump after each note change (peak 130 ms in, 0.1 of the step). Real VocalSet Row overshoot 56 / 52 cents (men / women), ours 31 / 27; the literature's largest single naturalness effect (Saitou et al. 2005). Blind ladder 0 / 0.1 / 0.2 / 0.3, user 2026-12-09 13:14: 'overshoot is B at max, C and D start sounding very off key' (B = 0.1)."
+ },
+ "SPEAKER_PREP_DT": {
+  "value": "0.07",
+  "kind": "design",
+  "since": "lr1",
+  "why": "lr1: the dip before a note change moved 70 ms earlier, into the vowel before (real Row preparation 32 / 36 cents in that vowel, ours 15 / 16: ours fell in the consonant). Blind ladder 0 / 0.035 / 0.07 / 0.10, user 2026-12-09 13:14: 'for pitch preparation, I hear very little change, but If I had to say, C at max' (C = 0.07)."
  }
 }

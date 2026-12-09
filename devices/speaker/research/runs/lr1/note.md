@@ -51,3 +51,19 @@ Shape error against the real singer, per vowel frame (`diag.py`, median, dB):
 **Heard.** Pending: `listen/male1_copy_original.wav`, `male1_copy.wav`, `male1_copy_today.wav`; the same for female1.
 
 **Trace.** Data under `/home/claude/data/lr/` (codebooks, prepared lines, inversions).
+
+## T batch 1: blind pitch ladders (heard)
+
+User 2026-12-09 13:14 (key `blind1_key.json`, opened after):
+- Overshoot (A today, B 0.1, D 0.2, C 0.3): "overshoot is B at max, C and D start sounding very off key". **0.1 is now the
+  default** (SPEAKER_OVS_P).
+- Fine fluctuation (B today, A 2.5, D 5, C 7.5 cents): "pitch fine - B at max, C and D Introduce pitch jitter". B was
+  **today**: blind, the ear chose none added. Stays off.
+- Preparation (A today, B 0.035, C 0.07, D 0.10 s): "I hear very little change, but If I had to say, C at max". **0.07
+  is now the default** (SPEAKER_PREP_DT).
+- Reading: the ear takes about a third of the measured overshoot gap and none of the fine-fluctuation gap; the blind
+  setup worked (today was picked once, where nothing was wanted).
+
+Round 1 (copy synthesis), user: "the "copy" has tons of artifacts. the "copy today" sounds pretty clean and I can hear
+the humanification. But look at the frequency reproduction FFTs please. the mids are muddy on ours [...] the real
+singers have way more spectrum clarity."
