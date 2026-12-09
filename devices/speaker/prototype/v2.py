@@ -142,6 +142,10 @@ FOLD_L, AIR_K = (1.0 / 1.6, 0.87) if BODY == 'female' else (1.0, 1.0)
 VOICE = os.environ.get('V2_VOICE', '')
 VOICE_F = float(os.environ.get('V2_VOICE_F', VOICE or ('1' if BODY == 'female' else '0')))
 VOICE_T = float(os.environ.get('V2_VOICE_T', VOICE or ('1' if BODY == 'female' else '0')))
+if os.environ.get('V2_BL_M'):
+    # lr2 (2026-12-09): the man's resonances were too wide (vowel resonance contrast 3.5 vs the real men's 4.5 dB, Row);
+    # his boundary-layer loss on its own, along the voice axis (hers stays V2_BL)
+    BLL = (1.0 - VOICE_T) * float(os.environ['V2_BL_M']) + VOICE_T * BLL
 if VOICE != '' or os.environ.get('V2_VOICE_F') or os.environ.get('V2_VOICE_T'):
     FOLD_L, AIR_K = (1.0 / 1.6) ** VOICE_F, 0.87 ** VOICE_T
 ETA_K, ETA_H = 100.0, 500.0; Z1O, Z2O, Z1C, Z2C = 0.1, 0.6, 1.1, 1.9

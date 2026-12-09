@@ -21,5 +21,5 @@ log-frequency is taken out). 3. VocalSet Row (11 men, 9 women). 4. Ours on the R
 **Reading.** His muddy mids are resonances that are too wide. The width setting was part of the five changes the user
 chose together in d110 ("B is better"); on its own it now costs him clarity.
 
-**Heard.** Pending: `blind2/man_clarity_A-D.wav` (today 2.5 and 1.8 / 1.3 / 1.0 in random order; key
-`blind2_key.json`), the Row start line, the man only.
+**Heard.** User 2026-12-09 13:56 on `blind2/man_clarity_A-D.wav` (A today 2.5, B 1.8, D 1.3, C 1.0; the Row start
+line, the man only): "I'd say C". His width is now its own setting, `V2_BL_M` = 1.0 by default; hers stays 2.5.
