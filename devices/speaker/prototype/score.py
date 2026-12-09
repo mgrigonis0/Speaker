@@ -2121,6 +2121,33 @@ PLVAR = float(os.environ.get('SPEAKER_PLVAR', '0')); PLVAR_M = float(os.environ.
 # -0.3 .. +0.15), only where the plan has the folds adducted, glided over 60 ms. Off (0).
 ADDVAR_M = float(os.environ.get('SPEAKER_ADDVAR_M', '0'))
 PL_HOOK = None    # lr1: see voice.sing_motor
+# lr5 (2026-12-09): her vowels as the real women sing them. SPEAKER_LEARNV: a file of each vowel's posture course (8 points
+# over the vowel, the median of the 9 VocalSet women's copied postures, lr5/learn.py); SPEAKER_LEARNV_K: how far the
+# rules' posture moves toward it (0 = the rules, 1 = the learned course), only where no consonant holds the tract.
+# Voices: the woman's only (VOICE_T 1). Off (no file).
+LEARNV = os.environ.get('SPEAKER_LEARNV', ''); LEARNV_K = float(os.environ.get('SPEAKER_LEARNV_K', '1'))
+_LV_KEY = {'IY': 'ii', 'IH': 'ih', 'EY': 'ey0', 'EH': 'eh', 'AE': 'ae', 'AH': 'ah', 'AA': 'aa', 'AO': 'ao', 'OW': 'ow0n',
+           'UH': 'uh', 'UW': 'uw', 'ER': 'er', 'AW': 'aw0', 'AY': 'ay0', 'OY': 'oy0'}
+
+
+def learned_vowels(x, free, cps, M):
+    import pickle, v2 as _v2
+    k_ = LEARNV_K * float(np.clip(_v2.VOICE_T, 0.0, 1.0))
+    if k_ <= 0: return x
+    C = pickle.load(open(LEARNV, 'rb')); n = len(x); tt = np.arange(n) / cps
+    st = np.r_[0.0, np.cumsum([nt[1] for nt in M['notes']])]
+    g = np.convolve(free.astype(float), np.ones(4) / 4, 'same')
+    for k, sy in enumerate(M['sylls']):
+        if k >= len(st) - 1: break
+        vw = [p for p in sy[3] if p in _LV_KEY]
+        if not vw or _LV_KEY[vw[0]] not in C: continue
+        cm = C[_LV_KEY[vw[0]]][0]
+        seg = np.where((tt >= st[k]) & (tt < st[k + 1]) & free)[0]
+        if len(seg) < 3: continue
+        a, b = seg[0], seg[-1] + 1; u = (np.arange(a, b) - a + 0.5) / (b - a); q = (np.arange(len(cm)) + 0.5) / len(cm)
+        for j in range(min(x.shape[1], cm.shape[1])):
+            xl = np.interp(u, q, cm[:, j]); x[a:b, j] = x[a:b, j] + k_ * g[a:b] * (xl - x[a:b, j])
+    return x
 
 
 def drift(x, free, cps):
@@ -2159,6 +2186,8 @@ def body_geometry(M):
         # lr1 (copy synthesis): a caller may replace the posture where no consonant holds the tract; X_HOOK(x, free, cps)
         # -> x. None (the default): the rules' posture, as before
         x = X_HOOK(np.array(x, float), free, cps)
+    if LEARNV and LEARNV_K > 0:
+        x = learned_vowels(np.array(x, float), free, cps, M)
     L0 = np.mean([frame_areas(x[i], 40)[1] for i in range(0, nchunk, max(1, nchunk // 20))])
     n = n_grid or AR.grid_n(L0)
     while True:
