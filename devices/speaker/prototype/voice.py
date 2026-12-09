@@ -38,6 +38,7 @@ def sing_motor(M, f0=None):
             f0 = SC.note_f0(art['notes'], art['events'], nf, cps, art.get('_sylls'))
         fv = SC.vibrato(f0, art['notes'], cps)             # d34: SPEAKER_VIB (off: f0 unchanged)
         fv = SC.organic_pitch(fv, art['notes'], art['vowel_targets'], cps)   # d40: SPEAKER_ORGANIC (off: unchanged)
+        fv = SC.fine_fluct(fv, cps)                         # lr1: SPEAKER_FINE_C (off: unchanged)
     else:
         f0 = np.asarray(f0, float); t = sum(d for m, d in art['notes']); fv = f0
     N = int(nf / cps * v2.FS)

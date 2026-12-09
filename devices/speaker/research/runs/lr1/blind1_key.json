@@ -1,0 +1,14 @@
+{
+ "pitch_overshoot_A.wav": "today",
+ "pitch_overshoot_B.wav": "step1 (OVS_P 0.1)",
+ "pitch_overshoot_C.wav": "step3 (OVS_P 0.3)",
+ "pitch_overshoot_D.wav": "step2 (OVS_P 0.2)",
+ "pitch_preparation_A.wav": "today",
+ "pitch_preparation_B.wav": "step1 (PREP_DT 0.035)",
+ "pitch_preparation_C.wav": "step2 (PREP_DT 0.07)",
+ "pitch_preparation_D.wav": "step3 (PREP_DT 0.10)",
+ "pitch_fine_A.wav": "step1 (FINE_C 2.5)",
+ "pitch_fine_B.wav": "today",
+ "pitch_fine_C.wav": "step3 (FINE_C 7.5)",
+ "pitch_fine_D.wav": "step2 (FINE_C 5)"
+}

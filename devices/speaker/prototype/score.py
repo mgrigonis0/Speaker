@@ -458,9 +458,39 @@ def note_f0(notes, events, nf, cps, sylls=None):
         t50 = max(t50, st[k - 1] + 0.05)
         fn, c50 = R[d > 0]
         t0 = t50 - c50
-        prep = (0.20 if d > 0 else 0.06) * np.exp(-((tt - (t50 - 0.07)) / 0.035) ** 2)
-        y = y + d * (fn(tt - t0) - prep)
+        prep = PREP_K * (0.20 if d > 0 else 0.06) * np.exp(-((tt - (t50 - 0.07 - PREP_DT)) / 0.035) ** 2)
+        r_ = fn(tt - t0)
+        if OVS_K != 1.0: r_ = r_ + (OVS_K - 1.0) * np.maximum(r_ - 1.0, 0.0)
+        if OVS_P > 0:
+            # lr1: a pass beyond the new note after the vowel's onset, peaking 130 ms in (real Row: 133 / 145 ms), its size
+            # OVS_P of the step (Saitou and Goto 2009: 11-18 % of the interval)
+            u = np.maximum(tt - T, 0.0) / 0.13; r_ = r_ + OVS_P * u * np.exp(1.0 - u)
+        y = y + d * (r_ - prep)
     return 440.0 * 2 ** ((y - 69) / 12)
+
+
+# lr1 (2026-12-09), the literature's F0 fluctuations (Saitou et al. 2005: overshoot the largest effect on naturalness;
+# preparation; fine fluctuation above 10 Hz), measured on VocalSet Row against ours (lr1/factors.txt): overshoot 56 /
+# 52 cents real (men / women) vs ours 31 / 27; preparation 32 / 36 vs 15 / 16; fine fluctuation 5.0 / 6.3 cents vs 3.5 /
+# 3.4. Off by default (1, 1, 0).
+OVS_K = float(os.environ.get('SPEAKER_OVS_K', '1'))       # the part of a note change's response past the new note, x k
+PREP_K = float(os.environ.get('SPEAKER_PREP_K', '1'))     # the dip before a note change, x k
+FINE_C = float(os.environ.get('SPEAKER_FINE_C', '0'))     # added fine fluctuation, 10-20 Hz, sd in cents
+OVS_P = float(os.environ.get('SPEAKER_OVS_P', '0'))       # an added overshoot bump, its peak as a share of the step (the
+                                                          # d38 rise response has none: OVS_K alone scales nothing there)
+PREP_DT = float(os.environ.get('SPEAKER_PREP_DT', '0'))   # the preparation dip moved earlier by this (s): ours falls in the
+                                                          # consonant, the real one in the vowel before
+
+
+def fine_fluct(f0, cps):
+    """irregular pitch fluctuation above 10 Hz (Saitou et al. 2005, after Akagi and Kitakaze), FINE_C cents sd; fixed
+    seed, the same song fluctuates the same way"""
+    if FINE_C <= 0: return f0
+    from scipy.signal import butter, sosfiltfilt
+    n = len(f0); w = np.random.default_rng(77).standard_normal(n + 400)
+    hi = min(20.0, 0.45 * cps); w = sosfiltfilt(butter(2, [10.0, hi], 'band', fs=cps, output='sos'), w)[200:200 + n]
+    w = w / (w.std() + 1e-12) * FINE_C / 1200.0
+    return np.asarray(f0, float) * 2 ** w
 
 
 def vibrato2(f0, notes, cps):
