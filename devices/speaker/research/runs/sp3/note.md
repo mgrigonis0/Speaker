@@ -42,3 +42,26 @@ ladder x0.91 / 0.83 / 0.75 (least area 0.0134 / 0.0117 / 0.0101 cm², ring band 
 or the breath noise through a near-closed glottis).
 
 **Trace.** `/tmp/glot.py` held-vowel probe (copied here as `glot_probe.py`); `v2.xr_m`.
+
+## sp5: what makes closing buzzy (user go 2026-12-09 04:27)
+
+**Mechanism / Evidence** (`buzz_probe.py`, held "saw" G3; `h1h2.py`, Row):
+
+| Rest gaps | Least area | Ring band | H1-H2 | Noise (ap, dB) | Closing speed |
+|---|---|---|---|---|---|
+| x1 | 0.0153 | −20.1 | −1.9 | −21.9 | 4.9 |
+| x0.83 (default) | 0.0117 | −18.9 | −3.7 | −24.3 | 5.3 |
+| x0.5 | 0.0063 | −14.8 | −7.2 | −26.0 | 6.7 |
+| x0.33 ("buzzy") | 0.0037 | −12.7 | −8.4 | −26.0 | 7.9 |
+
+- Closing more makes the voice *cleaner* (less noise) and thins the fundamental: H1 falls 6.5 dB under H2. The breath
+  gain changes nothing here (x0.33 with breath x1: identical); neither the vibration amplitude (V2_GEO_AK 0.5 → 1.0)
+  nor the pulse skew (0.4 → 0) brings H1 back (−8.3 every time).
+- In the song, H1-H2 (uncorrected, vowels' middle half): real men −0.5 [−0.9 2.1], real women 2.4 [2.0 6.8]; ours man
+  today −2.6 (already under the real range), woman 2.5.
+
+**Reading.** The "buzz" is a pressed, thin source: brighter overtones everywhere (not a 2.2-3.5 kHz cluster) and a
+weak fundamental, with no breath. A real singer's ring is a resonance cluster in the tube on top of a source that
+keeps its fundamental; ours can only brighten the source, because no posture or anatomy number made the cluster
+(d114). So more closure alone will always buzz; the ring has to come from the tube (posture and epilarynx fitted
+together, which d114 did not try) — and the man's H1 is already a little weak.
