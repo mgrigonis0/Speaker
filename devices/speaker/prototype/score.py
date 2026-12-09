@@ -1068,6 +1068,7 @@ LABIODENT = float(os.environ.get('SPEAKER_LABIODENT', '0'))   # d34: f / v outer
 AFFR = os.environ.get('SPEAKER_AFFR', '0') == '1'              # d50: affricates split by the singers' closure share
 AFFR_CLOS = {'D': 0.36, 'T': 0.33}
 AFFRJ = os.environ.get('SPEAKER_AFFRJ', '0') == '1'           # d52: the affricate's closure at its fricative's place
+VLS_ADD = float(os.environ.get('SPEAKER_VLS_ADD', str(AR.H_ADD)))   # lr6: sung voiceless stop's adduction at peak (H_ADD = off)
 JH_ADD = float(os.environ.get('SPEAKER_JH_ADD', '1'))         # d50: the affricate j's glottal adduction (1 = off)
 VFRIC_ADD = float(os.environ.get('SPEAKER_VFRIC_ADD', '1'))   # d34: voiced fricatives' adduction at their middle (1 = off)
 VFRIC_SET = tuple(os.environ.get('SPEAKER_VFRIC_SET', 'V,DH,Z,ZH').split(','))   # d39: which voiced fricatives open
@@ -1835,7 +1836,10 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
                 tp = max(t_on + 0.005, t_off - GL_READD - 0.005); t_rd = tp
             grd = GL_READD * _GBR.get(ph, 1.0); t_rd = max(t_on + 0.005, t_rd + _GBS.get(ph, 0.0)); tp = min(tp, t_rd)
             g = np.minimum(_mj(tt, t_on, tp), np.where(tt < t_rd, 1.0, 1 - _mj(tt, t_rd, t_rd + grd)))
-            addu = np.minimum(addu, 1 - (1 - H_ADD) * g)
+            # lr6 (SPEAKER_VLS_ADD, off = H_ADD): the sung voiceless stop's adduction at its opening's peak. The real
+            # singers' t closures stay ~20 ms quiet at -24..-35 dB re the vowel, a voice bar (VocalSet Row, 9 + 9
+            # singers); ours went 60-85 ms dead (-59..-89 dB) with the folds fully apart
+            addu = np.minimum(addu, 1 - (1 - VLS_ADD) * g)
         elif JH_ADD < 1.0 and k == 'fric' and ph == 'ZH' and any(p_ == 'D' and abs(b_ - t_on) < 1e-6 for k_, p_, a_, b_ in ev):
             # d50 (SPEAKER_JH_ADD): the affricate j's own glottis. The sung men's jh is mostly voiceless through its
             # frication (NUS / GTSinger, n 187: voiced 0.17 / 0.37, -15.9 / -14.2 dB re vowel, 94 ms); ours, a d + a voiced zh
