@@ -34,5 +34,5 @@ male1 / 2 / 3 / 8). 4. Our tube with today's defaults, one anatomy setting chang
 puts them (about 3-3.5 cm) removes most of the gap the copy synthesis found. The rest (0.5-1.6 kHz too full by 2-5 dB)
 is still open.
 
-**Heard.** Pending: `blind4/man_throat_A-D.wav` (today 2.0 and 2.5 / 3.0 / 3.5 cm, random order; key
-`blind4_key.json`), the Row start line, the man only.
+**Heard.** User 2026-12-09 21:03, blind (`blind4/man_throat_A-D.wav`, key `blind4_key.json`, Row start line,
+the man only): "for man throat, I pick B". B = PIRI_X_M 2.5 cm. Made default (V2_PIRI_X_M 2.5 in body.json).

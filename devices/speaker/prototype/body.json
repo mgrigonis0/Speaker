@@ -917,5 +917,11 @@
   "kind": "design",
   "since": "lr2",
   "why": "lr2: the man's vowel resonances were too wide (resonance contrast 3.5 dB vs the real men's 4.5, VocalSet Row; user 13:14 'the mids are muddy on ours'); his boundary-layer loss 2.5 -> 1.0 (contrast 4.15). Blind ladder 2.5 / 1.8 / 1.3 / 1.0, user 2026-12-09 13:56: 'I'd say C' (C = 1.0). Hers stays 2.5 (her contrast was in the real range)."
+ },
+ "V2_PIRI_X_M": {
+  "value": "2.5",
+  "kind": "design",
+  "since": "lr4",
+  "why": "lr4: the man's piriform fossae joined the tube at 2.0 cm (carried over from old code), emptying his 2.5-3.5 kHz; raising them closes most of the gap to the real men (VocalSet Row). Blind ladder 2.0 / 2.5 / 3.0 / 3.5 cm, user 2026-12-09 21:03: 'for man throat, I pick B' (B = 2.5). The anatomy behind the change is from memory, not yet checked against a paper."
  }
 }

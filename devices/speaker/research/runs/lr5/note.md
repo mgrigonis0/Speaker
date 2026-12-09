@@ -23,8 +23,9 @@ frames): learned beats the rule for 7 of 9 women; median over women 8.40 → 7.5
 of one song (9 lines, 10 vowels each), so this is her vowels for these words, not yet a general steering: a general one
 needs more sung lines (VocalSet's other excerpts, the pop sets) — the plan's stage D at full size.
 
-**Heard.** Pending: `blind5/woman_vowels_A-D.wav` (today and K 0.33 / 0.67 / 1.0, random order; key
-`blind5_key.json`), the Row start line, the woman only.
+**Heard.** User 2026-12-09 21:03, blind (`blind5/woman_vowels_A-D.wav`, key `blind5_key.json`, Row start line,
+the woman only): "for women wovels, there's little silence artifacts, so can't pick any letter". No verdict; LEARNV
+stays off. The dropouts must be found before this ladder can be judged again.
 
 Note: the first render of "today" had the learned course on (the setting was exported for the whole ladder); caught
 by comparing the files (identical to K 1.0) and rendered again without it.

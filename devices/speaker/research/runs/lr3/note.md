@@ -29,5 +29,6 @@ together.
 **Reading.** Our folds' voice quality responds weakly to both levers; the real men's 5 dB spread is out of reach without
 overshooting loudness. A small adduction variation is the only candidate.
 
-**Heard.** Pending: `blind3/man_variation_A-D.wav` (today and adduction sd 0.05 / 0.10 / 0.15, random order; key
-`blind3_key.json`), the Row start line, the man only.
+**Heard.** User 2026-12-09 21:03, blind (`blind3/man_variation_A-D.wav`, key `blind3_key.json`, Row start line,
+the man only): "for variation, only D doesnt have weird whisper-like singing, so I pick D". D = today. Varying
+adduction makes notes breathy (whisper-like) at every step tried, so ADDVAR_M stays off.
