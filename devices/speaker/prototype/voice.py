@@ -46,10 +46,25 @@ def sing_motor(M, f0=None):
     areas = np.asarray(art['aopen'], float); Pl = SC.breath(f0, cps, N, t_voice=art.get('t_voice'))   # d40: PREPHON
     if SC.PL_HOOK is not None:                             # lr1 (copy synthesis): the lung pressure, re-shaped by a caller
         Pl = SC.PL_HOOK(np.asarray(Pl, float))
+    vt_ = float(np.clip(v2.VOICE_T, 0.0, 1.0)); sdv = SC.PLVAR + (1.0 - vt_) * SC.PLVAR_M
+    if sdv > 0:                                            # lr3: the breath pressure varying from note to note
+        rng = np.random.default_rng([31337] + [int(round(m * 10)) for m, _ in art['notes']])
+        st_ = np.r_[0.0, np.cumsum([d for _, d in art['notes']])]; ts = np.arange(len(Pl)) / v2.FS
+        g = np.zeros(len(Pl))
+        for k in range(len(art['notes'])): g[(ts >= st_[k]) & (ts < st_[k + 1])] = rng.normal(0.0, sdv)
+        w = max(1, int(0.06 * v2.FS)); g = np.convolve(g, np.ones(w) / w, 'same')
+        Pl = np.asarray(Pl, float) * 2 ** (g / 8.5)
     v2.LAB_SPANS = [(a, b) for k_, ph, a, b, p in art['events'] if ph in ('f', 'v')]     # d37: V2_LABDENT
     v2.LAT_SPANS = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph.lower() in ('l', 'lx')]     # d66: V2_LATERAL
     v2.LEAK_SPANS = [(a, b) for k_, ph, a, b, p in art['events'] if b > a and ph in ('s', 'z')]     # d71: V2_LEAK
-    go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), np.asarray(art['addu']), f, Pl,
+    addu = np.asarray(art['addu'], float)
+    if SC.ADDVAR_M > 0 and float(np.clip(v2.VOICE_T, 0.0, 1.0)) < 1.0:   # lr3: voice quality varying from note to note
+        rng = np.random.default_rng([4242] + [int(round(m * 10)) for m, _ in art['notes']])
+        st_ = np.r_[0.0, np.cumsum([d for _, d in art['notes']])]; g = np.zeros(nf)
+        for k in range(len(art['notes'])): g[(tt >= st_[k]) & (tt < st_[k + 1])] = np.clip(rng.normal(0.0, SC.ADDVAR_M), -0.3, 0.15)
+        w = max(1, int(0.06 * cps)); g = np.convolve(g, np.ones(w) / w, 'same') * (1.0 - float(np.clip(v2.VOICE_T, 0.0, 1.0)))
+        addu = np.where(addu >= 0.99, addu + g, addu)
+    go = lambda f: v2.synth(areas, np.asarray(art['lens']), np.asarray(art['vp']), addu, f, Pl,
                             teeth=art['teeth'], holds=hv, releases=art.get('releases'))
     cmd = SC.pitch_command(fv, areas, art['lens'], cps)
     (y, ug, ag), _ = SC.ear(go, cmd, fv, tt < t, cps, 400.0)

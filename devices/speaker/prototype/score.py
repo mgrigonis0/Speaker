@@ -2111,6 +2111,15 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
 
 DRIFT = float(os.environ.get('SPEAKER_DRIFT', '0'))
 X_HOOK = None     # lr1: see body_geometry
+# lr3 (2026-12-09): a singer's breath pressure differs from note to note, and with it loudness and voice quality
+# (real men's H1-H2 varies 5.1 dB sd across a Row line's vowels, ours 3.2; loudness range 8.9 vs 7.6 dB; Klatt and Klatt
+# 1990: no change of quality over an utterance sounds less natural). SPEAKER_PLVAR: each note's pressure x a draw of sd
+# this many dB of level (8.5 dB per doubling of pressure), glided over 60 ms; SPEAKER_PLVAR_M: the man's only. Off (0).
+PLVAR = float(os.environ.get('SPEAKER_PLVAR', '0')); PLVAR_M = float(os.environ.get('SPEAKER_PLVAR_M', '0'))
+# lr3: pressure alone moves loudness but not H1-H2 (calibration: sd 0-6 dB, H1-H2 spread 3.4-3.5). The folds' closeness
+# moves H1-H2 (sp5). SPEAKER_ADDVAR_M: each note's adduction (addu, 1 = full) for the man + a draw of this sd (clipped
+# -0.3 .. +0.15), only where the plan has the folds adducted, glided over 60 ms. Off (0).
+ADDVAR_M = float(os.environ.get('SPEAKER_ADDVAR_M', '0'))
 PL_HOOK = None    # lr1: see voice.sing_motor
 
 
