@@ -1858,7 +1858,14 @@ def build_motor(sylls, cps, n_grid=None, P0=5.7, pitch=None):
             # vibrate); fully adducted, ours were vowel-loud and dark ("love" v -6.9 dB re the vowel, 1250 Hz; men -19,
             # 2840). Same window as the voiceless fricatives', adduction VFRIC_ADD at the middle (hand-picked, flagged).
             mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
-            addu = np.minimum(addu, 1 - (1 - VFRIC_ADD) * SV.minjerk(w))
+            va_ = VFRIC_ADD
+            if ph == 'ZH' and os.environ.get('SPEAKER_ZH_ADD_F'):
+                # lr7 (SPEAKER_ZH_ADD_F, unset = VFRIC_ADD): her zh's adduction, along the voice axis. At 0.83 her folds,
+                # slightly apart under the zh's back pressure, jumped up 6-13 st in "gently"'s j (real women 2.6 st
+                # median; the man 0.4 st at the same 0.83); 0.90 brings hers to 0.2 st
+                import v2 as _v2z
+                s_ = float(np.clip(_v2z.VOICE_T, 0.0, 1.0)); va_ = (1 - s_) * VFRIC_ADD + s_ * float(os.environ['SPEAKER_ZH_ADD_F'])
+            addu = np.minimum(addu, 1 - (1 - va_) * SV.minjerk(w))
         elif ph in AR.VOICELESS or k == 'h':
             mid = 0.5 * (t_on + t_off); w = np.clip(1 - np.abs(tt - mid) / (0.5 * (t_off - t_on) + CV_TRANS), 0, 1)
             if SONVOICE and k == 'fric':
