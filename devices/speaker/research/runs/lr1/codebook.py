@@ -43,7 +43,7 @@ def main(N):
         f, h = FA.transfer(o[:int(0.12 * v2.FS)] if len(o) > int(0.12 * v2.FS) else o, v2.FS)
         X.append(x); H.append(np.interp(GRID, f, h).astype(np.float32)); Ls.append(L); K.append(k)
         if len(X) % 250 == 0: print(BODY, len(X), '%.0f s' % (time.time() - t0), flush=True)
-    np.savez_compressed('/home/claude/data/lr/cb_%s.npz' % BODY, X=np.array(X), H=np.array(H), L=np.array(Ls), K=np.array(K), grid=GRID, a0=A0)
+    np.savez_compressed(os.environ.get('LR_CB_OUT', '/home/claude/data/lr/cb_%s.npz' % BODY), X=np.array(X), H=np.array(H), L=np.array(Ls), K=np.array(K), grid=GRID, a0=A0)
 
 
 if __name__ == '__main__':

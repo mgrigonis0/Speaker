@@ -223,6 +223,12 @@ VPFRAC = float(os.environ.get('V2_VPFRAC', '0.55'))
 # preview, 12-02). No new number: 2.0 cm as before.
 PIRIC = os.environ.get('V2_PIRIC', '0') == '1'
 PIRI_X = float(os.environ.get('V2_PIRI_X', '2.0'))   # cm above the glottis (the old rounding's 2.0; env for checks)
+if os.environ.get('V2_PIRI_X_M'):
+    # lr4 (2026-12-09): where the man's piriform fossae open decides his 2.2-3.5 kHz. With every posture of a 800-posture
+    # codebook against 4 real men (VocalSet Row), the tube's floor and its 2.8-3.5 kHz hole: 2.0 cm 8.5 dB / +6.9 dB
+    # (real over ours), 3.0 8.5 / -1.0, 3.5 8.0 / +2.2, 4.0 7.7 / +3.2. The fossae open at the aryepiglottic folds,
+    # the top of the laryngeal tube (Dang & Honda 1997; our epilarynx 2.4 cm): his own value, along the voice axis
+    PIRI_X = (1.0 - VOICE_T) * float(os.environ['V2_PIRI_X_M']) + VOICE_T * PIRI_X
 
 
 def pc_args(net, ne):
