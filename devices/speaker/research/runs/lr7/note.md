@@ -42,10 +42,12 @@ cycle rate. 3. VocalSet Row, 9 women (CC BY 4.0). 4. Today's defaults (2026-12-1
 **Reading.** Her lack of clarity is the man's lr4 fault: her piriform fossae open too low and empty 2.5-4.5 kHz in the
 back and open vowels. At 2.5 cm (his chosen value too) all but "down" and "ly" come within 2.5 dB of the women.
 
-**Heard.** Pending:
-- `blind7/woman_clarity_A-D.wav` (today 2.0 / 2.17 / 2.33 / 2.5 cm; key `blind7_clarity_key.json`).
-- `blind7/woman_vowels_A-D.wav` (today / LEARNV_K 0.33 / 0.67 / 1.0, `her_vowels_l1.pkl`, pockets at 2.5 in all four;
-  key `blind7_vowels_key.json`).
+**Heard.** User 2026-12-10 08:47, blind:
+- Clarity: "woman clrity C I think" (C = today, 2.0 cm). No change; her fossae stay at 2.0 (the man's moved to 2.5).
+- Vowels (fossae 2.5 in all four): "I can only pick B because Its the only one that doesnt have those little level
+  cuts" (B = today, no learned vowels). LEARNV stays off. Measured afterwards: the one closure that grows with the
+  learned step is the j of "gently", quiet 90 ms today -> 100 / 120 / 120 ms at K 0.33 / 0.67 / 1.0 (real women 75);
+  the learned eh after it opens late. Nothing else differs by more than 3 dB.
 
 **Trace.** d108 bench tags lr7, lr7p15, lr7p25, lr7p30; `/tmp/ag_probe.py` (copied below as `ag_probe.py`);
 `ladder.py clarity|vowels`.
