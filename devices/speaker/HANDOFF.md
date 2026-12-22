@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-12-02 04:40. **Start with `research/SESSION_2026-11-30_12-02.md`** (rules, defaults, switches, findings, open list, tools, ear log, next steps), then `CONVENTIONS.md`. `research/SESSION_2026-11-18_19.md` and the status below are history._
+_Last updated: 2026-12-22. **Start with `research/SESSION_2026-12-03_22.md`** (rules, where things are, the ear's verdicts, findings, open list), then `CONVENTIONS.md`. Next: `research/plans/long_run_plan_2026-12-22.md` (first stage: the swap test, `research/plans/swap_plan_2026-12-16.md`), only after the user's "go". The older sections below and the earlier SESSION files are history._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -102,6 +102,8 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 > item 25's walls are corrected there.
 
 ## Next step
+
+- **Current (2026-12-22):** `research/plans/long_run_plan_2026-12-22.md`; the items below are history.
 
 - **Pending (user 2026-12-07 06:00):** "the whole pronunciation could be more human-like overall" — a later step after the d105 points are in (not now unless judged due).
 1. **The plan (Fable 5.2, saved 2026-11-11 00:43): `research/plan-2026-11-11.md`.** Opus runs steps 1, 2, 3b, 4, 5, 6;
