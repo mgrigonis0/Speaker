@@ -1067,6 +1067,7 @@ EAR_MED = float(os.environ.get('SPEAKER_EAR_MED', '0'))
 LABIODENT = float(os.environ.get('SPEAKER_LABIODENT', '0'))   # d34: f / v outer lip opening, cm^2 (0 = off)
 AFFR = os.environ.get('SPEAKER_AFFR', '0') == '1'              # d50: affricates split by the singers' closure share
 AFFR_CLOS = {'D': 0.36, 'T': 0.33}
+AFFR_CK = float(os.environ.get('SPEAKER_AFFR_CK', '1'))      # wd1: x the closure's share (1 = off; capped at 0.7 of the pair)
 AFFRJ = os.environ.get('SPEAKER_AFFRJ', '0') == '1'           # d52: the affricate's closure at its fricative's place
 VLS_ADD = float(os.environ.get('SPEAKER_VLS_ADD', str(AR.H_ADD)))   # lr6: sung voiceless stop's adduction at peak (H_ADD = off)
 JH_ADD = float(os.environ.get('SPEAKER_JH_ADD', '1'))         # d50: the affricate j's glottal adduction (1 = off)
@@ -1546,7 +1547,7 @@ def timeline(sylls, P0=5.7):
         for j in range(len(ev) - 1):
             k1, p1, a1, b1 = ev[j]; k2, p2, a2, b2 = ev[j + 1]
             if k1 == 'stop' and (p1, p2) in (('D', 'ZH'), ('T', 'SH')) and abs(b1 - a2) < 1e-6:
-                c_ = a1 + (AFFR_CLOS[p1] * (b2 - a1))
+                c_ = a1 + (min(0.7, AFFR_CLOS[p1] * AFFR_CK) * (b2 - a1))
                 ev[j] = (k1, p1, a1, c_); ev[j + 1] = (k2, p2, c_, b2)
     m_, d_, v_ = notes[-1]; notes[-1] = (m_, d_ + TAIL, v_)
     return notes, vt, ev, t + TAIL

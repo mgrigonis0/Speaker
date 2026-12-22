@@ -67,3 +67,11 @@ turned down (they also carried a release change that swallowed sounds). Her n an
 
 **ch and j are a separate fault** (0 of 5 on the new lines with every candidate). Against the singers' "gently": our silence before the hiss
 20-48 ms (theirs 75), the hiss 158-170 ms (115-125), level and colour within reach. The closure is too short. Next.
+
+## ch and j: a longer closure (`SPEAKER_AFFR_CK`, new, off = 1)
+
+`SPEAKER_AFFR_CK` multiplies the closure's share of the pair. At 1.8 with `SPEAKER_AFFRJ` 1 (on top of the tongue-tip candidate) ours meets the
+singers: silence 75 / 70 ms (theirs 75), hiss 110 / 130 ms (115 / 125). Trying lines: ch j heard right 1 -> 5 of 10 (man), 3 -> 6
+(woman). **New lines (n5, n6): 0 -> 0 of 5 (man), 0 -> 1 of 5 (woman).** It does not carry over, so by the plan's rule it does not go to
+the ear. The short closure is at most part of the fault. Next suspect: the man's sh itself, read as s in "shared", "cherries" and
+"kitchen" (`SPEAKER_FRONT_K` 1 did not change it). Gate: all pass, sound unchanged with the switch off.
