@@ -6,7 +6,8 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import resample_poly
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'lr8'))
-import newlines as NL
+import newlines as NL, devlines as DL
+ALL = {**NL.LINES, **DL.LINES}
 from align_local import AL
 import lyrics as LY, torch
 P, M = AL.model(); V = {i: s for s, i in P.tokenizer.get_vocab().items()}
@@ -34,7 +35,7 @@ def match(ph, hs):
 def ph_of(t): return [re.sub(r'\d', '', p) for w in t.split() for p in LY.pron(w)]
 ROW = 'row row row your boat gently down the stream'; J = []
 for f in sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/data/wd1/*.wav')):
-    b = os.path.basename(f)[:-4]; sr, y = wavfile.read(f); hs = read(y, sr); t = NL.LINES.get(b.split('_')[1], ROW)
+    b = os.path.basename(f)[:-4]; sr, y = wavfile.read(f); hs = read(y, sr); t = ALL.get(b.split('_')[1], ROW)
     J.append(dict(who='ours_' + b.split('_')[0], line=b.split('_')[1], heard=' '.join(hs), pairs=match(ph_of(t), hs)))
 if len(sys.argv) < 2:
     for jf in sorted(glob.glob('/home/claude/data/d105/vs_*_straight.json')):

@@ -33,3 +33,37 @@ its vowel numbers say nothing here. Its Row word scores swing between renders of
 **Heard.** Nothing sent.
 
 **Trace.** `/home/claude/data/wd1/`; `phones.json`, `words.json`.
+
+## The tongue tip: cause and a candidate
+
+**Cause.** Two settings of the tip consonants' posture. `SPEAKER_CBODY` -1 holds the tongue's body back under t d n l s z th dh, and
+the tip closes at 0.6 cm (behind the teeth) rather than on the ridge (d65: 1.2-1.5). d67 had measured it: next to back and mid
+vowels the reals' F2 rises toward t d n, ours hardly. A low F2 beside a closure is what a lip sound has: hence d -> b, t -> p, dh -> v.
+
+**Trying lines** (`devlines.py`, six lines, never counted as new; `cand.sh`, `score.py`), man / woman:
+
+| candidate | t d | th dh | words |
+|---|---|---|---|
+| today | 11/32, 9/32 | 0/10, 1/10 | 0.43 / 0.31 |
+| body neutral (CBODY 0) | 16, 14 | 8, 4 | 0.61 / 0.62 |
+| tip on the ridge (ALVPLACE 1.4) | 19, 13 | 4, 0 | 0.59 / 0.35 |
+| **both** | **24, 16** | **8, 3** | **0.81 / 0.63** |
+| both + d68's locus weights | 23, 17 | 7, 1 | 0.77 / 0.57 |
+
+The weights add nothing, so the candidate is the two settings alone.
+
+**New lines** (not used to choose), today -> candidate:
+
+| | t d | th dh | n l | words (mean) |
+|---|---|---|---|---|
+| man | 12 -> 17 of 22 | 5 -> 11 of 12 | 20 -> 20 of 22 | 0.64 -> 0.72 |
+| woman | 5 -> 11 of 22 | 2 -> 5 of 12 | 20 -> 17 of 22 | 0.41 -> 0.45 |
+
+**Against it.** CBODY -1 was chosen by ear (d65, 2026-12-01: "waaaay more understandable"), and d68's combined sets with this place were
+turned down (they also carried a release change that swallowed sounds). Her n and l lose a little. Hence a ladder, not a default.
+
+**Ladder.** `ladder.py`: today / one third (0.87, -0.67) / two thirds (1.13, -0.33) / full (1.4, 0); the man's three lines, then the woman's
+(n4, d2, n7). Clicks: full 9, today 12, the middle steps 17-21. **Heard:** pending, key `blind_key.json`.
+
+**ch and j are a separate fault** (0 of 5 on the new lines with every candidate). Against the singers' "gently": our silence before the hiss
+20-48 ms (theirs 75), the hiss 158-170 ms (115-125), level and colour within reach. The closure is too short. Next.
