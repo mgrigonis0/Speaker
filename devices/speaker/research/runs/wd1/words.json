@@ -1,0 +1,92 @@
+{
+ "female_n1": {
+  "acc": 0.125,
+  "heard": "NIBREVER EAPS A DARMAN PYVERY",
+  "sung": "my brother keeps a garden by the river"
+ },
+ "female_n2": {
+  "acc": 0.714,
+  "heard": "The wind purpering was seven minutes late.",
+  "sung": "the winter train was seven minutes late"
+ },
+ "female_n3": {
+  "acc": 0.0,
+  "heard": "I'll panic the wind, pull the blood, then I'll ring in.",
+  "sung": "open up the window and let the morning in"
+ },
+ "female_n4": {
+  "acc": 0.625,
+  "heard": "No probably that the party was over.",
+  "sung": "nobody told me that the party was over"
+ },
+ "female_n5": {
+  "acc": 0.25,
+  "heard": "Perk they are heavy objective on the Egyptian share.",
+  "sung": "put your heavy jacket on the kitchen chair"
+ },
+ "female_n6": {
+  "acc": 0.667,
+  "heard": "We share a bag of cherry from the beach.",
+  "sung": "we shared a bag of cherries on the beach"
+ },
+ "female_n7": {
+  "acc": 0.0,
+  "heard": "Bigger products, bigger people's pay and they're barring.",
+  "sung": "big dogs dig deep holes behind the barn"
+ },
+ "female_n8": {
+  "acc": 0.875,
+  "heard": "Thank you for the library you sent me!",
+  "sung": "thank you for the letter you sent me"
+ },
+ "female_row": {
+  "acc": 0.111,
+  "heard": "Roller, roller, roller, rollier, motion, play along the screen!",
+  "sung": "row row row your boat gently down the stream"
+ },
+ "male_n1": {
+  "acc": 0.75,
+  "heard": "My brother keeps the Darwin by the river.",
+  "sung": "my brother keeps a garden by the river"
+ },
+ "male_n2": {
+  "acc": 0.714,
+  "heard": "The winter bring rough seven minutes late.",
+  "sung": "the winter train was seven minutes late"
+ },
+ "male_n3": {
+  "acc": 1.0,
+  "heard": "Open up the window and let the morning in.",
+  "sung": "open up the window and let the morning in"
+ },
+ "male_n4": {
+  "acc": 1.0,
+  "heard": "Nobody told me that the party was over.",
+  "sung": "nobody told me that the party was over"
+ },
+ "male_n5": {
+  "acc": 0.25,
+  "heard": "Put your heavy exact tongue, red tips and stare.",
+  "sung": "put your heavy jacket on the kitchen chair"
+ },
+ "male_n6": {
+  "acc": 0.444,
+  "heard": "We share the bag of sherry from the beeps.",
+  "sung": "we shared a bag of cherries on the beach"
+ },
+ "male_n7": {
+  "acc": -17.625,
+  "heard": "Pey-bud-f-pey-buh-pey-huh-pey-huh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-buh-",
+  "sung": "big dogs dig deep holes behind the barn"
+ },
+ "male_n8": {
+  "acc": 1.0,
+  "heard": "Thank you for the letter you sent me.",
+  "sung": "thank you for the letter you sent me"
+ },
+ "male_row": {
+  "acc": -0.222,
+  "heard": "Ro-ro-ro-ro-we are both simply bound with scream.",
+  "sung": "row row row your boat gently down the stream"
+ }
+}
