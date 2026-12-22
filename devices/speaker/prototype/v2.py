@@ -771,6 +771,11 @@ def run(N, spf, ncell, Af, Am, Lf, Lm, vpf, vpm, a0s, qs, pls, noise, anoise, te
                     # hydraulic diameter), not by the diameter of a round hole of the same area: our d release, as a round
                     # hole, put its corner near 1-1.5 kHz, the women's d release is strongest at 3.5-7 kHz (runs/d91)
                     dj_ = min(dj_, 2.0 * amin / fp[58])
+                if fp[64] > 0.0 and tth < 1.0 and rel > 2.0:
+                    # wd1 (V2_PALSLIT = cm): behind the ridge the sibilant channel (sh zh) is a wide shallow slit, not the narrow
+                    # groove of s, whose hole is near round; its corner is set by its thickness (hydraulic diameter 2 A / width),
+                    # faded in over 2.0-2.3 cm from the jet's exit to its obstacle (s 1.5-2.0, sh 2.3-2.7 in our bodies)
+                    dj_ += min(1.0, (rel - 2.0) / 0.3) * (min(dj_, 2.0 * amin / fp[64]) - dj_)
                 fc_ = 0.15 * v_ / dj_
                 a1_ = np.exp(-2 * np.pi * min(max(fc_, 50.0), 10000.0) * DT)
                 nl1 = a1_ * nl1 + (1.0 - a1_) * noise[n]; nl2 = al2 * nl2 + (1.0 - al2) * noise[n]
@@ -1375,7 +1380,8 @@ def geo_params():
             float(os.environ.get('V2_GEO_ONSET_MID', '0')),   # d110: fp[61], the swing's regrowth time when the folds never stopped (s; 0 = off)
             # d112: fp[62] the skew's growth per octave below fp[63] Hz (V2_GEO_SKEW_OCT sets both voices; _M / _F each end; 0 = off)
             float(os.environ.get('V2_GEO_SKEW_OCT', (1 - float(np.clip(VOICE_T, 0.0, 1.0))) * float(os.environ.get('V2_GEO_SKEW_OCT_M', '0')) + float(np.clip(VOICE_T, 0.0, 1.0)) * float(os.environ.get('V2_GEO_SKEW_OCT_F', '0')))),
-            float(os.environ.get('V2_GEO_SKEW_REF', '196'))]
+            float(os.environ.get('V2_GEO_SKEW_REF', '196')),
+            float(os.environ.get('V2_PALSLIT', '0'))]      # wd1: fp[64], the sh / zh channel's width (cm; 0 = a round hole, as before)
 
 
 def _shut(f):

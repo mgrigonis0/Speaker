@@ -75,3 +75,25 @@ singers: silence 75 / 70 ms (theirs 75), hiss 110 / 130 ms (115 / 125). Trying l
 (woman). **New lines (n5, n6): 0 -> 0 of 5 (man), 0 -> 1 of 5 (woman).** It does not carry over, so by the plan's rule it does not go to
 the ear. The short closure is at most part of the fault. Next suspect: the man's sh itself, read as s in "shared", "cherries" and
 "kitchen" (`SPEAKER_FRONT_K` 1 did not change it). Gate: all pass, sound unchanged with the switch off.
+
+## Second round (2026-12-22 evening; user 16:46: "just keep going, if it improves, then continue, if you start hitting constant non improvement or regression, stop only then")
+
+**Lines.** Practice lines d1-d12; **check lines c1-c8**, written before this round, for judging only. `margin.py`: per consonant, the
+recogniser's log odds against its best rival, paired token by token (a finer reading than right / wrong).
+
+**sh / ch / j.** The man's sh stood 10 dB (4-5.5 kHz) to 23 dB (5.5-7.5) under the sung NUS men's (`fric.py`).
+- A shorter front cavity (`SPEAKER_FRONT_KSH` 0.8-0.45, new, off): spectrum hardly moves, no gain. Dropped.
+- The channel as a wide slit (`V2_PALSLIT`, new, off, both engines): brings his spectrum near the men's at 1.2 cm, but sh is not
+  recognised better (-0.3 +- 1.4). Dropped.
+- **The hiss's second roll-off taken out (`V2_OPOLE` 2 -> 0)**: practice, his sh +3.4 +- 1.2, ch j +0.9 +- 0.3. It undoes the user's own choice ("I liked
+  darker top only", d69), so the ear must decide.
+- **A longer closure (`SPEAKER_AFFR_CK` 1.8)** with it: ch j +3.7 +- 0.9 (man), +1.5 +- 0.4 (woman). The earlier "does not carry over" rested on 5 tokens.
+
+**Check lines, today -> tongue tip -> all three (stack 1, `stack1.txt`):**
+
+| | words (mean) | tip sounds right | ch j right |
+|---|---|---|---|
+| man | 0.60 -> 0.64 -> 0.73 | 48 -> 68 -> 77 % | 1 -> 2 -> 5 of 8 |
+| woman | 0.36 -> 0.57 -> 0.71 | 47 -> 60 -> 65 % | 0 -> 2 -> 5 of 8 |
+
+Cost: the woman's l r w y h -2.5 +- 0.9.

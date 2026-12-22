@@ -350,7 +350,11 @@ struct Core {
             const double rel = dexit - tth;
             double w = 0.0;
             if (0.0 < rel && rel < (tth < 1.0 ? 4.5 : 2.0)) w = std::fmin(1.0, rel / 0.4);
-            const double fc_ = 0.15 * v_ / std::sqrt(4.0 * amin / kPi);
+            double dj_ = std::sqrt(4.0 * amin / kPi);
+            // wd1 (V2_PALSLIT): the sh / zh channel is a wide slit fp[64] cm across: its corner from its thickness (v2.py)
+            if (fp.size() > 64 && fp[64] > 0.0 && tth < 1.0 && rel > 2.0)
+                dj_ += std::fmin(1.0, (rel - 2.0) / 0.3) * (std::fmin(dj_, 2.0 * amin / fp[64]) - dj_);
+            const double fc_ = 0.15 * v_ / dj_;
             const double a1_ = std::exp(-2 * kPi * std::fmin(std::fmax(fc_, 50.0), 10000.0) * DT);
             nl1 = a1_ * nl1 + (1.0 - a1_) * k.noise; nl2 = al2 * nl2 + (1.0 - al2) * k.noise;
             double nz1 = nl1;

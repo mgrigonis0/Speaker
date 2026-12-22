@@ -80,6 +80,7 @@ def _w_coart(v_target):
 # phone -> (his sound, cm of his front used: from just behind his constriction's end to the lip opening)
 FRONT_PH = {'s': ('11-bass-s', 2.0), 'z': ('11-bass-s', 2.0), 'sh': ('12-schoen-sh', 4.5), 'zh': ('12-schoen-sh', 4.5)}
 FRONT_SRC = 0.4      # cm behind the lip opening: the obstacle source (runs/c3 step 1: 0.3-0.5 matches his replica)
+FRONT_KSH = float(os.environ.get('SPEAKER_FRONT_KSH', '1'))   # wd1: x the sh / zh front's length (1 = the Dresden man's spoken German 'schoen', lips rounded)
 _FRONT = {}
 
 
@@ -2264,7 +2265,7 @@ def body_geometry(M):
                 d_ = max(0.0, -float(x[i, 8])) if FRONTINC else 0.0
                 bp = back + d_
                 sel = bp < flen
-                kk_ = FRONT_K if snd == '11-bass-s' else 1.0       # d49: the sung s's front length re the Dresden speaker's
+                kk_ = FRONT_K if snd == '11-bass-s' else FRONT_KSH       # d49: the sung s's front length re the Dresden speaker's
                 tgt = np.interp(bp[sel], prof[0] * kk_, prof[1])
                 for arr in (areas, aopen):
                     cur = arr[i, sel]

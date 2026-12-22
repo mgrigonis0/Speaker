@@ -6,7 +6,7 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import resample_poly
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'lr8'))
-import newlines as NL, devlines as DL
+import newlines as NL, devlines as DL; DL.LINES.update(DL.CHECK); DL.LINES.update(DL.CHECK)
 ALL = {**NL.LINES, **DL.LINES}
 from align_local import AL
 import lyrics as LY, torch

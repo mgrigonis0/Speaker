@@ -1,6 +1,6 @@
 """wd1: Whisper small.en on every line, ours (prototype/asr.py's meter). python3 words.py [WAV ...] -> words.json"""
 import os, sys, json, glob
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import newlines as NL, devlines as DL; sys.path.insert(0, NL.PROTO)
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import newlines as NL, devlines as DL; DL.LINES.update(DL.CHECK); sys.path.insert(0, NL.PROTO)
 import asr
 D = '/home/claude/data/wd1/'; R = {}
 T = dict({**NL.LINES, **DL.LINES}, row='row row row your boat gently down the stream')

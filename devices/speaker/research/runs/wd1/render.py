@@ -1,7 +1,7 @@
 """wd1: render lines with today's defaults. python3 render.py SEX KEY OUT.wav  (KEY: n1.. or row)"""
 import os, sys
 sex, key, out = sys.argv[1:4]; os.environ['V2_BODY'] = sex
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import newlines as NL, devlines as DL
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import newlines as NL, devlines as DL; DL.LINES.update(DL.CHECK); DL.LINES.update(DL.CHECK)
 os.chdir(NL.PROTO); sys.path.insert(0, NL.PROTO)
 import numpy as np, cfg, voice
 from scipy.io import wavfile
