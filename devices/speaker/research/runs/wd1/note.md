@@ -97,3 +97,31 @@ recogniser's log odds against its best rival, paired token by token (a finer rea
 | woman | 0.36 -> 0.57 -> 0.71 | 47 -> 60 -> 65 % | 0 -> 2 -> 5 of 8 |
 
 Cost: the woman's l r w y h -2.5 +- 0.9.
+
+## Third round and the stop
+
+**w** (heard as m / r): narrower lips. `SPEAKER_WOPEN` 0.5 (with `SPEAKER_WHOLD` 0.115): practice l r w y h +3.8 +- 0.7 (man), +1.1 +- 0.6 (woman); check lines
++2.1 +- 0.5, +1.5 +- 0.5 (WOPEN alone). Wider lips are worse. **Stack 2 = stack 1 + these two** (`stack2.txt`).
+
+**No gain, dropped (five in a row, so the run stops here by the user's rule):**
+- stronger or sharper releases (`V2_RELSLIT`, `V2_RELG`, `V2_RELTAU`): +-0.1 for the man, at most +0.3 for the woman. (A first reading of +0.9 for all of them was a stale
+  file in the baseline folder: tag `s2` had been used before. Read against `s2n`.)
+- dh with a little breath (`SPEAKER_VFRIC_SET` with DH): man's th dh -4.8. - the j's softer folds (`SPEAKER_JH_ADD` 0.6): -0.6.
+- more of the note for consonants (`SPEAKER_MAXCONS` 0.68): man -0.7 overall. - closure 2.1 instead of 1.8: practice +1, check +0.3 +- 0.3.
+Also tried earlier without gain: her dh by body or locus weight (0 and the present weight are the best of -0.3..0.5 and 0.2..0.95).
+
+**All lines not used for choosing, today -> stack 2 (words, mean):**
+
+| | man | woman |
+|---|---|---|
+| 8 new lines (n) | 0.64 -> 0.78 | 0.41 -> 0.49 |
+| 10 check lines (c) | 0.53 -> 0.84 | 0.31 -> 0.62 |
+| all 18 | 0.58 -> 0.81 | 0.35 -> 0.56 |
+
+The check lines were read at each step, so they confirmed steps but were not blind to them; no setting was picked on them.
+
+**Costs and open.** Her n l: 44 -> 36 of 49. Click-like spikes in the ladder's three lines: her 4 -> 11, his 19 -> 20. `V2_OPOLE` 0 is refused by the C++ core (falls back to
+numba, slower): if chosen, extend the core or use a very high pole. Still weak: ch j (6 of 13 his, 7 of 13 hers), her dh after n t d ("in the").
+
+**Ladder** (`ladder_words.py`, replaces the tongue-tip one): all settings together at 0, 1/3, 2/3, 1; the man's c5 c3 c9, then the woman's. **Heard:** pending,
+key `blind_key_words.json`. No default changed.
