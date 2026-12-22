@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-12-22. **Start with `research/SESSION_2026-12-03_22.md`** (rules, where things are, the ear's verdicts, findings, open list), then `CONVENTIONS.md`. Next: `research/plans/long_run_plan_2026-12-22.md` (first stage: the swap test, `research/plans/swap_plan_2026-12-16.md`), only after the user's "go". The older sections below and the earlier SESSION files are history._
+_Last updated: 2026-12-22. **Start with `research/SESSION_2026-12-03_22.md`** (rules, where things are, the ear's verdicts, findings, open list), then `CONVENTIONS.md`. Next: `research/plans/long_run_plan_2026-12-22.md` (revised 2026-12-22: the aim is a line never tuned on, understood and believed; the user's "yes, update" is the go for the swap test `lr8` and the word test `wd1`). The older sections below and the earlier SESSION files are history._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
