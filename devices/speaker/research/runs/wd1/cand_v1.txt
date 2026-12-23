@@ -1,0 +1,9 @@
+SPEAKER_FEMV84=/home/user/speaker/devices/speaker/research/runs/wd1/vfit/f1_ow1n.json
+SPEAKER_FEMV84=/home/user/speaker/devices/speaker/research/runs/wd1/vfit/f1_r.json
+SPEAKER_FEMV84=/home/user/speaker/devices/speaker/research/runs/wd1/vfit/f1_ow.json
+SPEAKER_FEMV84=/home/user/speaker/devices/speaker/research/runs/wd1/vfit/f1_aw0.json
+SPEAKER_FEMV84=/home/user/speaker/devices/speaker/research/runs/wd1/vfit/f1_ah.json
+SPEAKER_FEMV84=/home/user/speaker/devices/speaker/research/runs/wd1/vfit/f1_ii.json
+SPEAKER_FEMV84=/home/user/speaker/devices/speaker/research/runs/wd1/vfit/f1_aa.json
+SPEAKER_FEMV84=/home/user/speaker/devices/speaker/research/runs/wd1/vfit/f1_all.json
+SPEAKER_FEMV84=/home/user/speaker/devices/speaker/research/runs/wd1/vfit/f1_ow_r.json
