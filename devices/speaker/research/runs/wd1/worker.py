@@ -35,7 +35,7 @@ def reread(names):
 f = '/tmp/wk_%d.wav' % os.getpid()
 LINES = [k for k in os.environ.get('WK_LINES', '').split(',') if k]      # wd2: with lines set, every point is measured on Row + these, by nearness and by words
 if LINES:
-    import near_more as NM, nll, torch, scipy.signal as ss
+    import near_more as NM, tone as TO, nll, torch, scipy.signal as ss
     REF = np.concatenate([REF, NM.more(sex)], 1); PR, WM = nll.model(); CTX = 500; enc = WM.model.encoder        # Whisper on 10 s instead of 30 (three times quicker; WK check in note)
     enc.embed_positions = torch.nn.Embedding.from_pretrained(enc.embed_positions.weight[:CTX].clone()); WM.config.max_source_positions = CTX; enc.config.max_source_positions = CTX; enc.max_source_positions = CTX; torch.set_num_threads(1)
 def words(y, sr, tx):
@@ -56,15 +56,15 @@ for line in sys.stdin:
         for k in list(os.environ):
             if k not in ENV0: del os.environ[k]
         os.environ.update(ENV0); os.environ.update(q.get('env') or {}); NOW = set(q.get('env') or {}); reread(LAST | NOW); LAST = NOW; S._BODYKW.clear(); df = list(GV.GTR.area_function.__defaults__); df[2] = GV.GTR.EPI; GV.GTR.area_function.__defaults__ = tuple(df)      # the larynx tube is a default argument
-        P = [np.array(pen(np.array(v, float))) for v in q.get('x', {}).values()]; D_, WD = [], []
+        P = [np.array(pen(np.array(v, float))) for v in q.get('x', {}).values()]; D_, WD, TN = [], [], []
         for c in ([dict(line=q['line'])] if q.get('line') else ([] if q.get('norow') else [{}]) + [dict(line=k) for k in q.get('lines', LINES)]):
             np.random.seed(1); t1 = time.time(); tx, y, sr = render({**q, **c}); t2 = time.time(); g = (q['out'][:-4] + '_' + (c.get('line') or key) + '.wav') if q.get('out') else f; sf.write(g, y, sr); A = NR.feat(g); t3 = time.time()
-            if LINES: L = loud(y, sr, A.shape[1]); L = np.r_[L, [False] * (A.shape[1] - len(L))].astype(bool); WD.append(round(words(y, sr, tx), 4))
+            if LINES: L = loud(y, sr, A.shape[1]); L = np.r_[L, [False] * (A.shape[1] - len(L))].astype(bool); WD.append(round(words(y, sr, tx), 4)); TN.append(round(TO.over(y, sr, sex), 2))
             else:
                 NR.ROW1 = tx; j = g[:-4] + '.ph.json'
                 if os.path.exists(j): os.remove(j)
                 L = NR.lab(NR.align(g), A.shape[1]) != ''
             t4 = time.time(); D_.append([round(float(v), 5) for v in NR.knn(A[:, L], REF).mean(1) / M]); TM = [round(v, 1) for v in (t2 - t1, t3 - t2, t4 - t3, time.time() - t4)]
-        r = dict(d=D_ if LINES else D_[0], w=WD, pen=[p.round(3).tolist() for p in P], s=round(time.time() - t, 1), tm=TM)
+        r = dict(d=D_ if LINES else D_[0], w=WD, tone=TN, pen=[p.round(3).tolist() for p in P], s=round(time.time() - t, 1), tm=TM)
     except Exception as e: import traceback; traceback.print_exc(); r = dict(err=repr(e)[:200])
     print(json.dumps(r), file=OUT, flush=True)
