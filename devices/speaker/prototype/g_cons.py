@@ -109,6 +109,9 @@ CBODY_SET = ('t', 'd', 'n', 'l', 's', 'z', 'th', 'dh')
 ALVPLACE = float(os.environ.get('SPEAKER_ALVPLACE', '0'))
 ALV_SET = ('t', 'd', 'n', 'l')
 LCODA = os.environ.get('SPEAKER_LCODA', '0') == '1'
+# wd2 (SPEAKER_LABJAW = k, 0..1; 0 = off): the jaw rises to close the lips (Keating, Lindblom, Lubker & Kreiman 1994, from memory), so the
+# tongue it carries leaves the open vowel's place during m b p: k of the way to the neutral vowel. Ours kept the vowel's open jaw and only shut the lips.
+LABJAW = float(os.environ.get('SPEAKER_LABJAW', '0'))
 # d48 (SPEAKER_LDGEOM = cm, 0 off): the labiodental's own geometry. In f / v the lower lip is drawn back under the upper
 # incisors (VTL JD3 "ll-dental-fricative": lip protrusion -0.36 / -0.17, jaw retracted; the lip opening 0.16-0.31 cm in
 # front of the incisors, the 0.15 cm^2 constriction ~0.5 cm long at the opening; Birkholz 2014). Our f narrowed the
@@ -189,6 +192,9 @@ def target(cons, x):
     place, g = PLACE[cons]
     if place == 'lips':
         x[7] = g
+        if LABJAW > 0 and cons in ('m', 'b', 'p'):
+            import score as _SC
+            x[0:7] = x[0:7] + LABJAW * (np.array(_SC.targets()['ax'][0:7], float) - x[0:7])
         if LDGEOM > 0 and cons in ('f', 'v'):
             x[8] = LDGEOM - _lip_th()                       # lip tube = LDGEOM cm (x[8] is added to the lip thickness)
         return x

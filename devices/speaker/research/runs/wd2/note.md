@@ -96,3 +96,16 @@ What fails (free phoneme reading, `confus.py`): m -> n 13 of 23; v lost or l 11 
 
 ### The man, one setting at a time (base `base2.txt`, -0.613; `sweep_m0`)
 `V2_PIRI_X_M` 2.0 instead of 2.5 takes his excess tone from 8.6 to 4.8 with the words unchanged (+0.046 +- 0.049). But the user chose 2.5 blind ("for man throat, I pick B", lr4), so it stays. Longer or wider epilarynx, less skew, mass folds: words unchanged.
+
+**The man, long search** (`f_m.json`, 8 postures + 10 settings, 11 rounds): flat, stopped. On 40 lines its postures +0.050 +- 0.026 with the v / dh change, which alone gives +0.039. Dropped.
+**The man against today, 40 lines:** today -0.98, stack 2 -0.61 (+0.37 +- 0.08, 31 of 40 better), with v / dh slightly open -0.57 (+0.41).
+**Jaw rising for m b p** (`SPEAKER_LABJAW`, new, off; g_cons.py): 0.25 -0.01, 0.5 -0.03, 0.8 -0.11. No help. Stays off.
+**Her final figures on the 18 judging lines** (`sweep_f`): today -1.88; stack 2 +1.03; + new mouth shapes +1.17; + v / dh +1.27 (+- 0.31, 15 of 18 better), tone 3.3 (today 3.6).
+(Two scorers: `nll.py` with the full 30 s window and `nlq.py` with 8 s differ slightly in level. Compare only within one.)
+
+**Reading.** Her words were held back by eight vowel shapes and by v / th closed too tightly by the folds. Both are fixed as far as a machine listener can tell. After that, six different directions gave nothing more: consonant settings, nine other
+vowels, 80 single settings, the nose, the lips and jaw for m, the man's search. What is left (m heard as n, d lost, short words at a line's start) is not a matter of one existing setting.
+
+**Heard:** pending. Her ladder `her_voice_ladder/her_A..D.wav` (key `../wd1/blind_key_her.json`); her pair `her_v_th_pair/v_th_1, 2.wav` (key `../wd1/blind_key_v.json`).
+
+**Trace.** Off-by-default code: `SPEAKER_POSTX_F` / `_M` / `_K` (score.py), `SPEAKER_LABJAW` (g_cons.py). `SPEAKER_VFRIC_SET`, `SPEAKER_VFRIC_ADD` exist since d34 / d39. Sources: VocalSet (CC BY 4.0) only. Settings files: `../wd1/base2.txt`, `f_cp.txt`, `f_v.txt`; postures `f_cp.posture.json`.
