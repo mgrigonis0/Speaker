@@ -1,6 +1,6 @@
 # Speaker — Handoff
 
-_Last updated: 2026-12-22. **Start with `research/SESSION_2026-12-03_22.md`** (rules, where things are, the ear's verdicts, findings, open list), then `CONVENTIONS.md`. Next: `research/plans/long_run_plan_2026-12-22.md` (revised 2026-12-22: the aim is a line never tuned on, understood and believed; the user's "yes, update" is the go for the swap test `lr8` and the word test `wd1`). The older sections below and the earlier SESSION files are history._
+_Last updated: 2026-12-23. **Start with `research/SESSION_2026-12-22_23.md`** (aim, rules, where her voice stands, what waits for the ear, tools, lessons), then `CONVENTIONS.md`, then `research/runs/wd2/note.md`. Plan: `research/plans/long_run_plan_2026-12-22.md`. No default changed in that session: the gains wait for the user's ear. The older sections below and the earlier SESSION files are history._
 
 ## What it does
 A Max for Live device that **generates a sung recording from typed lyrics**, offline (a generator, not a live singer).
@@ -10,10 +10,10 @@ interact; nothing sampled or neural. Notes / rhythm later. Today it is an offlin
 
 ## Start of a new chat
 1. `git fetch --depth=1 origin stage-b && git checkout -b stage-b FETCH_HEAD`.
-2. Read `research/SESSION_2026-11-18_19.md` first, then `CONVENTIONS.md`, this file, `research/PLAN.md` (one page: aim, method, stages), `prototype/README.md`, the note
+2. Read `research/SESSION_2026-12-22_23.md` first, then `CONVENTIONS.md`, this file, `research/PLAN.md` (one page: aim, method, stages), `prototype/README.md`, the note
    of the stage in hand (`research/runs/<tag>/note.md`) and the map node of the part in hand (`research/map/`).
    `research/RUNS.md` (R1-R43) and `research/notes/` are history: read an entry only when something points to it.
-3. The container is wiped between chats: `tools/setup.sh` in the tool's background mode (about 10 minutes for everything;
+3. For the current work: `sh tools/setup_cloud.sh` (models, VocalSet, fast core; about 15 minutes). For the older benches: the container is wiped between chats: `tools/setup.sh` in the tool's background mode (about 10 minutes for everything;
    the bench's eight sung files come first, so a fast bench works after ~2 minutes; `tools/setup.sh quick` stops there).
 4. `cd prototype && python3 gate.py` (all pass expected, ~25 s).
 5. Long jobs: the tool's background mode (not `&`, which dies). Never `pkill -f` a pattern that matches its own command.

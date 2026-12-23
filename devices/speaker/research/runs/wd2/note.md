@@ -83,3 +83,16 @@ Everyday song-like lines no search had seen. Whisper's log p / token of the true
 From here on e1-e40 are practice lines. Tried and flat: search h (nine more postures: ax ih uu ae ey0n ey1n w er aw): words -0.74 -> -0.74, nearness -0.1 %. Dropped.
 Conditions (`cond.py`, d1-d16): 5 / 10 semitones lower +0.08 / +0.06 (+-0.08): pitch is not the cause. 1.3 x slower +0.04, 0.8 x -0.27 +- 0.10: the short sounds and joins are.
 What fails (free phoneme reading, `confus.py`): m -> n 13 of 23; v lost or l 11 of 13; dh -> l / d; d -> g or lost; th -> s; k -> t. Words: runs, love, come, above, of, green, candle, captain, sleepy, please.
+
+### One setting at a time, her voice, 40 lines (`sweep.py`, `sweep_1.txt` .. `sweep_3.txt`; base `f_cp.txt`, -0.704; error of a mean change about +-0.02 to 0.05)
+- **Winner: `SPEAKER_VFRIC_SET=V,DH,Z,ZH`** (v and dh get the slightly open folds z already has): **+0.124 +- 0.033** (25 lines up, 10 down), judging lines +0.097 +- 0.052 (12 / 5), the man +0.039 +- 0.017.
+  The amount in force (`SPEAKER_VFRIC_ADD` 0.83) is the best: 0.75 +0.02, 0.65 -0.12, 1 -0.17. It answers the most frequent miss (v lost or l, dh -> l).
+  **Against an earlier ear verdict:** d39 left v and dh out ("the singers' v is fully voiced"; the user chose set E, which had this among other changes). So it needs a listening pair of its own.
+- Small on the practice lines, gone on the judging lines (dropped): `SPEAKER_NVN` 0 (+0.048), `V2_GJET` 0.4 (+0.040); together with the winner +0.158 there, +0.014 on the judging lines. Ten more within +-0.04.
+- Near their best already: all consonant holds (longer or shorter is no better), velum timing and size, breath, jaw, resonance losses, r and l shapes.
+- Clearly worse: `SPEAKER_VVO` 1 (-0.24), `SPEAKER_LOCUS` 0 (-0.16), `V2_FEM_Y` 0.78 (-0.17; 0.90 +0.04 +- 0.06), d-b-g hold 0.105 (-0.08), `V2_GLOTTIS=mass` (-0.08, and harsh: tone 10.6).
+- m -> n: `murmur.py`, `mn_real.py`. In real singers the hums of m and n are nearly the same too, so the difference is in the move out of the lips. **Our hum is 10-13 dB too full at 600-900 Hz** (hers -19 against -31 dB re 0-600 Hz;
+  his -13 against -25), his also at 2-4 kHz. Nose losses x2 / x4, the other sinuses, port size, slower or faster lip movement: no help for the words (-0.09 to +0.01). Open.
+
+### The man, one setting at a time (base `base2.txt`, -0.613; `sweep_m0`)
+`V2_PIRI_X_M` 2.0 instead of 2.5 takes his excess tone from 8.6 to 4.8 with the words unchanged (+0.046 +- 0.049). But the user chose 2.5 blind ("for man throat, I pick B", lr4), so it stays. Longer or wider epilarynx, less skew, mass folds: words unchanged.

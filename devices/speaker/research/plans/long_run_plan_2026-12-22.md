@@ -30,6 +30,12 @@ group traced to its cause in the body. The recogniser finds candidates; the ear 
 **C. The branch the ear picks in A** gets the rest of the run. If only the all-real file sounds human: stop
 single settings and write up what a different engine would need, for the user to decide.
 
+## Status (2026-12-23)
+- A: 8 files made (`lr8`), **waiting for the user's ranking**. C waits for it.
+- B: done for the woman as far as single settings and posture searches go: 40 fresh lines -1.72 -> -0.58 log p / token (`runs/wd2/note.md`). Blind ladder posted, waiting.
+- Next, in order: (1) the user's verdict on her ladder, then defaults; (2) the hum of m and n, 10-13 dB too full at 600-900 Hz in both voices, cause unknown; (3) m heard as n before open vowels (the move out of the lips);
+  (4) the man's 3.4-4.2 kHz excess.
+
 ## Rules for this run
 - A change goes to the ear only if it shows on the new lines too, not only on Row.
 - Known small gaps (his 0.5-1.6 kHz, her "ly ... down", the r in "stream") are dropped unless A or B points at them.
