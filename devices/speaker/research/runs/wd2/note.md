@@ -1,0 +1,55 @@
+# wd2: how near our singing is to real singers, and a search on it (night of 2026-12-22 / 23)
+
+User 23:24: "woman's voice needs tons more work ... keep improving, and please dont stop so soon". The code sits in `../wd1/` (it shares that run's lines and scorers).
+
+**Question.** Word clarity is one half of the aim. What makes her (and him) not believable as a person, can it be measured without a listener, and can
+the body be moved toward real singers on that measure without losing words?
+
+**Prediction.** A few causes (tilt, breath, too little movement) carry most of the distance.   *(Wrong: see "Taken apart".)*
+
+**Tunnel check.** 1. Both voices are measured, hers first. 2. WavLM features of the first line of Row, sound by sound, plus spectra, resonances and
+fluctuation. 3. Twenty VocalSet singers (CC BY 4.0) on the same line; each against the others gives the human spread. 4. One song only: every winner is
+checked on other lines for words. 5. The ear decides; the measure was tested against about 30 past verdicts first.
+
+**Mechanism.** `near.py`: each 20 ms frame's mean cosine distance to its 4 nearest frames in the real takes of the same sex, over the real singers' own
+mean distance (1 = as near as a real singer is to the others). Layers 14-16.
+
+## Evidence
+
+### Judges tried
+- **A public singing-quality rater** (CALMOS on SingMOS, `mos.py`, own loader): scores our man's Row 4.10 and the real singer 3.64. Useless here. Dropped.
+- **near.py**, each past ear-approved change undone, one at a time (`near_layers.py`, `cand_ear_f.txt`, `cand_ear_m.txt`; plus = undoing it moves us away, as it should).
+  Layers 14-16 were picked on the woman and hold on the man: hers 12 of 16 non-zero right, his 11 of 17. All the big ones agree (her `V2_EXP` 12 +11 %, breath onset
+  group +6 %, `V2_BL` group +5 %, her own singing posture +3 %; his song postures +4 %, rounding +3 %) but one: **the older mass-model folds (`V2_GLOTTIS=mass`) come out nearer
+  than today's (his -5.7 %, hers -2.4 %)**, though the user chose today's on high sopranos. Worth a listening pair for the man.
+  A guide for searching, not a judge.
+- Where we stand (row, layers 14-16): woman 2.33 today, 2.17 with stack 2; man about 2.06.
+
+### Taken apart (her Row, WORLD, one property at a time replaced; layers 6 and 9, in real-singer sd)
+| changed | distance |
+|---|---|
+| nothing | 8.0 / 12.6 |
+| one fixed tone curve; breath amount; a real pitch line; real loudness; room; recording noise | no change (within 0.8) |
+| each sound's average tone = the nine women's average | worse (an average person is blurred) |
+| resonances sharper x1.25-2, or calmer in time | no change or worse |
+| all resonances x0.84-1.12 | no change |
+| her F1-F4 bent to the real medians | no change |
+| **one real woman's tone, frame by frame** | **3.4 / 3.6** |
+| the same, smoothed over 35 ms | 5.8 / 8.0 |
+| the same, only its detail finer than 860 Hz on our broad shape | 5.9 / 6.8 |
+| only in her vowels | 6.4 / 9.0 |
+| only in her consonants, or only at the edges | no gain |
+| in her vowels, only above 1.5 kHz | 7.2 / 9.8 |
+| in her vowels, only below 1.5 kHz, or only above 4 kHz | no gain |
+
+(`why.py` .. `why5.py`, `/tmp` room test described here; the donor is left out of the comparison set.)
+
+**Reading.** No single knob. The gain comes from vowels whose 1.5-4 kHz shape belongs to one person and moves as a whole. So: search many numbers together.
+
+### Facts on the way
+- **Her third resonance in "oh"** falls to 2.4 kHz; the real women hold about 3.0 kHz (`formants.py`). Cause: the end posture `ow1n` (F3 2536 Hz in the tube). Her r has F3 1850-2050 (theirs 2200-2350), F1 +30 %.
+- **His fourth resonance is 13-20 % high** (3.4 against 2.9 kHz), and at 3.4-4.2 kHz he is **+15 to +30 dB** over the real men in every vowel (`vspec.py`). Pulling F4 / F5 down in
+  WORLD: 2.9 -> 2.4 and 6.0 -> 5.4 (`/tmp/w6`). Likely part of the buzz. To be reached by anatomy, not tried yet.
+- Inside held vowels our tone moves a little *more* than real singers' at 1-5.5 kHz (her 1-4 Hz movement 4.0 dB against 2.5), not less (`fluct.py`).
+- Refit of eight of her postures to F1-F4 alone (`vf34.py`, `../wd1/vfit/`): "ee" and the end of "oh" about neutral, the start of "oh" 10 % worse. Matching resonances alone is not enough. Dropped as a set.
+- Folds that shut more (`V2_GEO_XR1_F` 0.012-0.019, `V2_GEO_CHINK_F` 0.65): 1-2 % nearer.
