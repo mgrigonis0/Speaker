@@ -71,3 +71,15 @@ Judged on 18 lines no search sees (c1-c10, n1-n8). Only the running mean of a se
 `V2_PIRI_X` -> 4.8; all postures together 3.0. A closeness measure alone rewards folds that shut harder. Do not let a search move them without the guard.
 
 **How sure.** +0.15 +- 0.09 on 18 lines is a likely gain, not a proven one; the practice lines agree (-1.04 -> -0.74). Nearness outside Row moves little (-1 to -2 %).
+
+### The 40-line test (`devlines.EXTRA` e1-e40, written after search h; `nlq.py`, `sweep.py`)
+Everyday song-like lines no search had seen. Whisper's log p / token of the true words, her voice:
+| | log p / token | against today |
+|---|---|---|
+| today's defaults | -1.72 | |
+| stack 2 (`base2.txt`) | -1.02 | +0.71 +- 0.10, 34 of 40 better |
+| **new mouth shapes (`f_cp.txt`)** | **-0.70** | **+1.02 +- 0.12, 38 of 40 better** |
+
+From here on e1-e40 are practice lines. Tried and flat: search h (nine more postures: ax ih uu ae ey0n ey1n w er aw): words -0.74 -> -0.74, nearness -0.1 %. Dropped.
+Conditions (`cond.py`, d1-d16): 5 / 10 semitones lower +0.08 / +0.06 (+-0.08): pitch is not the cause. 1.3 x slower +0.04, 0.8 x -0.27 +- 0.10: the short sounds and joins are.
+What fails (free phoneme reading, `confus.py`): m -> n 13 of 23; v lost or l 11 of 13; dh -> l / d; d -> g or lost; th -> s; k -> t. Words: runs, love, come, above, of, green, candle, captain, sleepy, please.
