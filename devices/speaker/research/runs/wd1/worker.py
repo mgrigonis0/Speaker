@@ -55,9 +55,9 @@ for line in sys.stdin:
         for k, v in q.get('x', {}).items(): T[k] = np.array(v, float)
         for k in list(os.environ):
             if k not in ENV0: del os.environ[k]
-        os.environ.update(ENV0); os.environ.update(q.get('env') or {}); NOW = set(q.get('env') or {}); reread(LAST | NOW); LAST = NOW
+        os.environ.update(ENV0); os.environ.update(q.get('env') or {}); NOW = set(q.get('env') or {}); reread(LAST | NOW); LAST = NOW; S._BODYKW.clear(); df = list(GV.GTR.area_function.__defaults__); df[2] = GV.GTR.EPI; GV.GTR.area_function.__defaults__ = tuple(df)      # the larynx tube is a default argument
         P = [np.array(pen(np.array(v, float))) for v in q.get('x', {}).values()]; D_, WD = [], []
-        for c in ([dict(line=q['line'])] if q.get('line') else [{}] + [dict(line=k) for k in LINES]):
+        for c in ([dict(line=q['line'])] if q.get('line') else ([] if q.get('norow') else [{}]) + [dict(line=k) for k in q.get('lines', LINES)]):
             np.random.seed(1); t1 = time.time(); tx, y, sr = render({**q, **c}); t2 = time.time(); g = (q['out'][:-4] + '_' + (c.get('line') or key) + '.wav') if q.get('out') else f; sf.write(g, y, sr); A = NR.feat(g); t3 = time.time()
             if LINES: L = loud(y, sr, A.shape[1]); L = np.r_[L, [False] * (A.shape[1] - len(L))].astype(bool); WD.append(round(words(y, sr, tx), 4))
             else:
