@@ -23,7 +23,7 @@ def run(vs):
             except queue.Empty: return
             w.stdin.write(json.dumps(vs[i] if isinstance(vs[i], dict) else dict(dec(vs[i]) if vs[i] is not None else {}, **XQ)) + '\n'); w.stdin.flush(); R[i] = json.loads(w.stdout.readline())
     t = [threading.Thread(target=th, args=(w,)) for w in W]; [x.start() for x in t]; [x.join() for x in t]; return R
-XQ = {}; POOL = SP.get('pool')          # wd2: a pool of practice lines, two drawn anew each round, so that no line can be learned by heart (then only the running mean is a result)
+XQ = dict(norow=1) if SP.get('norow') else {}; POOL = SP.get('pool')          # wd2: a pool of practice lines, two drawn anew each round, so that no line can be learned by heart (then only the running mean is a result)
 P0 = None; WW = SP.get('words', .25); D0 = None                    # with lines (SPEC "lines"): near = mean change over the lines, 1 = today; minus WW x the gain in words (nats a token)
 def cost(v, r):
     if 'd' not in r: return 9.
@@ -32,10 +32,10 @@ def cost(v, r):
 r0 = run([np.zeros(n)])[0]; assert 'd' in r0, r0; P0 = np.array(r0['pen']).reshape(-1, 2); D0 = run([None])[0]; c0 = cost(np.zeros(n), r0); print('start %.4f %s  %d numbers' % (c0, r0['d'], n), flush=True)
 TL = lambda r: ([round(float(np.mean(a[1:]) / np.mean(b[1:])), 3) for a, b in zip(r['d'], D0['d'])], [round(a - b, 2) for a, b in zip(r['w'], D0['w'])]) if r.get('w') else (r['d'], '')
 if POOL:
-    Z0 = run([dict(lines=[])] + [dict(norow=1, lines=[k]) for k in POOL]); L0 = {k: (z['d'][0], z['w'][0]) for k, z in zip(['row'] + POOL, Z0)}; print('pool words today %.3f' % np.mean([v[1] for v in L0.values()]), flush=True)
+    Z0 = run([dict(lines=['d4'])] + [dict(norow=1, lines=[k]) for k in POOL]); L0 = {k: (z['d'][0], z['w'][0]) for k, z in zip(['row'] + POOL, Z0)}; print('pool words today %.3f' % np.mean([v[1] for v in L0.values()]), flush=True)
 def draw():
     global D0
-    k = [str(a) for a in rng.choice(POOL, SP.get('nline', 2), replace=False)]; XQ['lines'] = k; D0 = dict(d=[L0[a][0] for a in ['row'] + k], w=[L0[a][1] for a in ['row'] + k]); return k
+    k = [str(a) for a in rng.choice(POOL, SP.get('nline', 2), replace=False)]; XQ['lines'] = k; j = ([] if SP.get('norow') else ['row']) + k; D0 = dict(d=[L0[a][0] for a in j], w=[L0[a][1] for a in j]); return k
 rng = np.random.default_rng(int(SP.get('seed', 3))); m = np.zeros(n); s = SP.get('sigma', .4); best = (c0, m.copy(), r0['d'])
 if 'start' in SP: m = np.array(SP['start'], float)
 if os.path.exists(LOG):
