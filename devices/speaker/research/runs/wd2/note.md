@@ -53,3 +53,21 @@ mean distance (1 = as near as a real singer is to the others). Layers 14-16.
 - Inside held vowels our tone moves a little *more* than real singers' at 1-5.5 kHz (her 1-4 Hz movement 4.0 dB against 2.5), not less (`fluct.py`).
 - Refit of eight of her postures to F1-F4 alone (`vf34.py`, `../wd1/vfit/`): "ee" and the end of "oh" about neutral, the start of "oh" 10 % worse. Matching resonances alone is not enough. Dropped as a set.
 - Folds that shut more (`V2_GEO_XR1_F` 0.012-0.019, `V2_GEO_CHINK_F` 0.65): 1-2 % nearer.
+
+### Searches (`../wd1/opt.py`, CMA-ES, 16 candidates a round, 4 workers)
+Cost: distance to real same-sex singers on Row and lines drawn anew each round from 16 practice lines (d1-d16), plus how well Whisper follows the words, plus (from search e on) the tone guard.
+Judged on 18 lines no search sees (c1-c10, n1-n8). Only the running mean of a search counts as a result: its best single candidate is luck.
+
+| search | what moves | unseen lines: words (log p / token) | tone outside real women | verdict |
+|---|---|---|---|---|
+| start (stack 2) | - | -0.90 | 3.7 | |
+| a, b | one song only | - | - | -10 % on Row, held at other pitches and speeds, not on other lines. Learned by heart. Dropped |
+| c (`f_c.json`) | 8 postures + 14 settings | -0.76 | **14.4** | clearer, 30 % nearer on Row, but +12-17 dB at 4.4-5 kHz: harsh. Not usable |
+| e | c with the guard | stopped | 8-13 | the guard cannot undo it while the folds move |
+| **c's postures, today's folds (`f_cp.json`)** | 8 postures + 5 settings | **-0.75** (+0.15 +- 0.09) | **3.2** | **kept.** Same gain, no harshness |
+| g (`f_g.json`) | f_cp + 10 consonant settings | -0.75 (+0.15 +- 0.10) | 3.6 | nothing more. The settings stay as they were |
+
+**Where the harshness came from** (one change at a time, line d1, base 3.8): `V2_GEO_XR1_F` 0.0147 -> 10.5, `SPEAKER_BREATH_FLEN` 0.91 -> 7.6, `V2_GEO_CHINK_F` 0.82 -> 6.0,
+`V2_PIRI_X` -> 4.8; all postures together 3.0. A closeness measure alone rewards folds that shut harder. Do not let a search move them without the guard.
+
+**How sure.** +0.15 +- 0.09 on 18 lines is a likely gain, not a proven one; the practice lines agree (-1.04 -> -0.74). Nearness outside Row moves little (-1 to -2 %).

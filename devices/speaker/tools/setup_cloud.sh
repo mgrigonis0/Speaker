@@ -27,4 +27,9 @@ for i in 0 1 2 3 4 5; do get $D/vsq/p$i.parquet $HF/datasets/Bill13579/vocalset-
 python3 -I "$H/tools/setup_rows.py" $D
 # 6. alignments of those takes (about 2 minutes)
 [ "$(ls $D/d105 | wc -l)" -ge 20 ] || (cd "$H/research/runs/lr8" && /opt/mm/env/bin/python align_local.py straight)
-echo ready
+# 7. the comparison set for near.py: 24 more takes per voice turned into WavLM features (about 5 minutes; near.py builds its own caches at first use)
+(cd "$H/research/runs/wd1" && for x in female male; do [ -n "$(ls $D/near24_$x* 2>/dev/null)" ] || OMP_NUM_THREADS=4 /opt/mm/env/bin/python near_more.py $x; done)
+echo "ready. For the word scores: export ASR_MODEL=$D/m/wh"
+echo "searches only: a core about 25 % faster, for this machine only (same sound, -169 dB):"
+echo "  g++ -std=c++17 -O3 -ffast-math -march=native -fno-finite-math-only -shared -fPIC -o $H/prototype/libspkcore.so $H/source/projects/spkcore/spkcore.cpp"
+
