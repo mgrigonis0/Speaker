@@ -1,0 +1,7 @@
+V2_NOSE_PER=2
+V2_NOSE_PER=4
+V2_SINUS=ms
+SPEAKER_CBRAIN=../research/runs/wd2/tin/nas_0.7.json
+SPEAKER_CBRAIN=../research/runs/wd2/tin/nas_1.4.json
+SPEAKER_CBRAIN=../research/runs/wd2/tin/nas_1.8.json
+SPEAKER_PORT_K=0.35
