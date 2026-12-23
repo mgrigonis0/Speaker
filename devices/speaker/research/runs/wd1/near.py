@@ -29,7 +29,7 @@ def real(sex):
         np.savez(c, **O)
     z = np.load(c); return {k[:-2]: (z[k], z[k[:-2] + '_l'], float(z[k[:-2] + '_e'][0])) for k in z.files if k.endswith('_f')}
 def knn(A, B):                                                         # layers x frames
-    return np.stack([1 - np.sort(a @ b.T, 1)[:, -K:].mean(1) for a, b in zip(A, B)])
+    return np.stack([1 - np.partition(a @ b.T, -K, 1)[:, -K:].mean(1) for a, b in zip(A, B)])
 def per(d, L): return {p: d[:, L == p].mean(1) for p in sorted(set(L)) if p}
 def base(sex, R):
     c = D + 'near_loo_%s.npz' % sex

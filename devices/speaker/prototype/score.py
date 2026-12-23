@@ -695,6 +695,17 @@ def targets():
             _her = set(json.load(open(_fv)).keys()) if (_fv and os.path.exists(_fv) and float(np.clip(_v2.VOICE_T, 0.0, 1.0)) > 0) else set()
             for k_, r_ in json.load(open(_sx)).items():
                 if k_ in _T and k_ not in _her: _T[k_] = np.array(r_['x'])
+        for end_ in 'FM':
+            # wd2 (SPEAKER_POSTX_F / _M, off): the last word on named postures, hers / his, from a search toward real singers (runs/wd2); by the voice
+            # axis, and SPEAKER_POSTX_K of the way (0 = today, 1 = all) for listening ladders
+            _px = os.environ.get('SPEAKER_POSTX_' + end_, '')
+            if _px and not os.path.isabs(_px): _px = os.path.join(os.path.dirname(os.path.abspath(__file__)), _px)
+            if _px and os.path.exists(_px):
+                import v2 as _v2
+                s_ = float(np.clip(_v2.VOICE_T, 0.0, 1.0)); s_ = (s_ if end_ == 'F' else 1.0 - s_) * float(os.environ.get('SPEAKER_POSTX_K', '1'))
+                if s_ > 0:
+                    for k_, r_ in json.load(open(_px)).items():
+                        if k_ in _T: _T[k_] = _T[k_] + s_ * (np.array(r_['x']) - _T[k_])
     return _T
 
 

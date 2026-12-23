@@ -6,6 +6,7 @@ import os, sys, json, subprocess, time, threading, queue
 import numpy as np
 name, sex, key, basef, specf, hours = sys.argv[1:7]; HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); SP = json.load(open(specf)); LOG = 'opt_%s.jsonl' % name; NW = int(os.environ.get('OPT_W', '4'))
 env = dict(os.environ, OMP_NUM_THREADS='1', NEAR_THREADS='1'); env.update(p.split('=', 1) for p in open(basef).read().split() if '=' in p)
+env['WK_LINES'] = ','.join(SP.get('lines', []))
 W = [subprocess.Popen([sys.executable, 'worker.py', sex, key], env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=open('/tmp/log/opt_%s_%d.err' % (name, i), 'w'), text=True) for i in range(NW)]
 H = [json.loads(w.stdout.readline()) for w in W]; T = {k: np.array(v) for k, v in H[0]['T'].items()}; sd = np.array(H[0]['sd']); U = np.r_[.25 * sd, .15, .15]; PK = SP['post']; EK = list(SP.get('env', {})); n = 9 * len(PK) + len(EK)
 def dec(v):
@@ -20,14 +21,17 @@ def run(vs):
         while True:
             try: i = q.get_nowait()
             except queue.Empty: return
-            w.stdin.write(json.dumps(dec(vs[i])) + '\n'); w.stdin.flush(); R[i] = json.loads(w.stdout.readline())
+            w.stdin.write(json.dumps(dec(vs[i]) if vs[i] is not None else {}) + '\n'); w.stdin.flush(); R[i] = json.loads(w.stdout.readline())
     t = [threading.Thread(target=th, args=(w,)) for w in W]; [x.start() for x in t]; [x.join() for x in t]; return R
-P0 = None
+P0 = None; WW = SP.get('words', .25); D0 = None                    # with lines (SPEC "lines"): near = mean change over the lines, 1 = today; minus WW x the gain in words (nats a token)
 def cost(v, r):
     if 'd' not in r: return 9.
-    p = np.array(r['pen']).reshape(-1, 2); return float(np.mean(r['d'][1:]) + .02 * max(0, p[:, 0].sum() - P0[:, 0].sum()) + .004 * np.maximum(0, p[:, 1] - P0[:, 1]).sum() + .002 * (v @ v))
-r0 = run([np.zeros(n)])[0]; assert 'd' in r0, r0; P0 = np.array(r0['pen']).reshape(-1, 2); c0 = cost(np.zeros(n), r0); print('start %.4f %s  %d numbers' % (c0, r0['d'], n), flush=True)
+    p = np.array(r['pen']).reshape(-1, 2); near = np.mean(np.array(r['d'])[1:]) if not r.get('w') else np.mean([np.mean(a[1:]) / np.mean(b[1:]) for a, b in zip(r['d'], D0['d'])]) - WW * np.mean(np.array(r['w']) - D0['w'])
+    return float(near + .02 * max(0, p[:, 0].sum() - P0[:, 0].sum()) + .004 * np.maximum(0, p[:, 1] - P0[:, 1]).sum() + .002 * (v @ v))
+r0 = run([np.zeros(n)])[0]; assert 'd' in r0, r0; P0 = np.array(r0['pen']).reshape(-1, 2); D0 = run([None])[0]; c0 = cost(np.zeros(n), r0); print('start %.4f %s  %d numbers' % (c0, r0['d'], n), flush=True)
+TL = lambda r: ([round(float(np.mean(a[1:]) / np.mean(b[1:])), 3) for a, b in zip(r['d'], D0['d'])], [round(a - b, 2) for a, b in zip(r['w'], D0['w'])]) if r.get('w') else (r['d'], '')
 rng = np.random.default_rng(int(SP.get('seed', 3))); m = np.zeros(n); s = SP.get('sigma', .4); best = (c0, m.copy(), r0['d'])
+if 'start' in SP: m = np.array(SP['start'], float)
 if os.path.exists(LOG):
     for l in open(LOG):
         q = json.loads(l)
@@ -39,8 +43,8 @@ while time.time() - t0 < float(hours) * 3600:
     d, B = np.linalg.eigh(C); d = np.sqrt(np.maximum(d, 1e-12)); Z = rng.standard_normal((lam // 2, n)); Z = np.r_[Z, -Z]; Y = (Z * d) @ B.T; V = m + s * Y; R = run(V); c = np.array([cost(v, r) for v, r in zip(V, R)]); o = np.argsort(c); g += 1
     with open(LOG, 'a') as f:
         for v, r, q in zip(V, R, c):
-            if 'd' in r: f.write(json.dumps(dict(c=round(float(q), 5), d=r['d'], v=v.round(3).tolist())) + '\n')
+            if 'd' in r: f.write(json.dumps(dict(c=round(float(q), 5), d=r['d'], w=r.get('w'), v=v.round(3).tolist())) + '\n')
     if c[o[0]] < best[0]: best = (float(c[o[0]]), V[o[0]].copy(), R[o[0]]['d']); json.dump(dict(cost=best[0], start=c0, d=best[2], d_start=r0['d'], v=best[1].round(4).tolist(), **dec(best[1])), open('opt_%s_best.json' % name, 'w'), indent=1)
     y = w @ Y[o[:mu_]]; m = m + s * y; ps = (1 - cs) * ps + np.sqrt(cs * (2 - cs) * me) * (B @ ((B.T @ y) / d)); hs = np.linalg.norm(ps) / np.sqrt(1 - (1 - cs) ** (2 * g)) < (1.4 + 2 / (n + 1)) * chi; pc = (1 - cc) * pc + hs * np.sqrt(cc * (2 - cc) * me) * y
-    C = (1 - c1 - cm) * C + c1 * np.outer(pc, pc) + cm * (Y[o[:mu_]].T * w) @ Y[o[:mu_]]; s *= np.exp((cs / da) * (np.linalg.norm(ps) / chi - 1)); print('%3d  mean %.4f  best %.4f  all-time %.4f %s  step %.2f  %.0f min' % (g, c.mean(), c[o[0]], best[0], best[2], s, (time.time() - t0) / 60), flush=True)
+    C = (1 - c1 - cm) * C + c1 * np.outer(pc, pc) + cm * (Y[o[:mu_]].T * w) @ Y[o[:mu_]]; s *= np.exp((cs / da) * (np.linalg.norm(ps) / chi - 1)); print('%3d  mean %.4f  best %.4f  all-time %.4f  near %s words %s  step %.2f  %.0f min' % (g, c.mean(), c[o[0]], best[0], *TL(R[o[0]]), s, (time.time() - t0) / 60), flush=True)
 [x.stdin.close() for x in W]

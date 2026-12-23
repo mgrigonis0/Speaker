@@ -32,21 +32,39 @@ def reread(names):
             for t in tg:                                               # copies made by 'from x import NAME'
                 for o in FROM.get(t, []):
                     if o is not m_ and vars(o).get(t) is old[t] and old[t] is not None and not isinstance(old[t], (bool, int, str)): setattr(o, t, vars(m_)[t])
-f = '/tmp/wk_%d.wav' % os.getpid(); D0 = None
+f = '/tmp/wk_%d.wav' % os.getpid()
+LINES = [k for k in os.environ.get('WK_LINES', '').split(',') if k]      # wd2: with lines set, every point is measured on Row + these, by nearness and by words
+if LINES:
+    import near_more as NM, nll, torch, scipy.signal as ss
+    REF = np.concatenate([REF, NM.more(sex)], 1); PR, WM = nll.model(); CTX = 500; enc = WM.model.encoder        # Whisper on 10 s instead of 30 (three times quicker; WK check in note)
+    enc.embed_positions = torch.nn.Embedding.from_pretrained(enc.embed_positions.weight[:CTX].clone()); WM.config.max_source_positions = CTX; enc.config.max_source_positions = CTX; enc.max_source_positions = CTX; torch.set_num_threads(1)
+def words(y, sr, tx):
+    x = ss.resample_poly(y, 160, sr // 100).astype(np.float32); x = x / (np.abs(x).max() + 1e-9) * .8; F = PR(x, sampling_rate=16000, return_tensors='pt').input_features[:, :, :2 * CTX]; t = PR.tokenizer.encode(' ' + tx[0].upper() + tx[1:] + '.', add_special_tokens=False); pre = PR.tokenizer.convert_tokens_to_ids(['<|startoftranscript|>', '<|notimestamps|>'])
+    with torch.inference_mode(): L = torch.log_softmax(WM(input_features=F, decoder_input_ids=torch.tensor([pre + t])).logits[0], -1)
+    return float(np.mean([max(-10, float(L[1 + k, w])) for k, w in enumerate(t[:-1])]))
+def render(q):
+    tx, nn = (L_[q['line']], NL.notes(L_[q['line']], sex)) if q.get('line') else (TEXT, N); nn = [(m_ + q.get('tr', 0), d_ * q.get('slow', 1)) for m_, d_ in nn]; y, sr, _, _ = voice.sing(tx, nn); y = np.asarray(y, float); return tx, .8 * y / np.abs(y).max(), sr
+def loud(y, sr, n):
+    h = int(.02 * sr); e = np.array([(y[i * h:i * h + h] ** 2).mean() for i in range(len(y) // h)] + [0] * 3)[:n]; return e > np.percentile(e, 90) * 1e-3
 for line in sys.stdin:
     q = json.loads(line); t = time.time()
     try:
         for k, v in T0.items(): T[k] = v.copy()
-        for m_ in list(sys.modules.values()):                                        # what was worked out for the last postures
-            for c_ in [a for a in vars(m_) if a.endswith('_CACHE')] if getattr(m_, '__file__', None) and os.path.dirname(os.path.abspath(m_.__file__)) == os.path.abspath(PROTO) else (): getattr(m_, c_).clear()
+        for m_ in MODS:                                                # what was worked out for the last postures
+            for c_ in [a for a in vars(m_) if a.endswith('_CACHE')]: getattr(m_, c_).clear()
         for k, v in q.get('x', {}).items(): T[k] = np.array(v, float)
         for k in list(os.environ):
             if k not in ENV0: del os.environ[k]
-        os.environ.update(ENV0); os.environ.update(q.get('env') or {}); NOW = set(q.get('env') or {}); reread(LAST | NOW); LAST = NOW; np.random.seed(1)
-        P = [np.array(pen(np.array(v, float))) for v in q.get('x', {}).values()]
-        tx, nn = (L_[q['line']], NL.notes(L_[q['line']], sex)) if q.get('line') else (TEXT, N); NR.ROW1 = tx; nn = [(m_ + q.get('tr', 0), d_ * q.get('slow', 1)) for m_, d_ in nn]; y, sr, _, _ = voice.sing(tx, nn); y = np.asarray(y, float); g = q.get('out') or f; sf.write(g, .8 * y / np.abs(y).max(), sr); j = g[:-4] + '.ph.json'
-        if os.path.exists(j): os.remove(j)
-        A = NR.feat(g); L = NR.lab(NR.align(g), A.shape[1]); d = NR.knn(A, REF)[:, L != ''].mean(1) / M
-        r = dict(d=[round(float(v), 5) for v in d], pen=[p.round(3).tolist() for p in P], s=round(time.time() - t, 1))
-    except Exception as e: r = dict(err=repr(e)[:200])
+        os.environ.update(ENV0); os.environ.update(q.get('env') or {}); NOW = set(q.get('env') or {}); reread(LAST | NOW); LAST = NOW
+        P = [np.array(pen(np.array(v, float))) for v in q.get('x', {}).values()]; D_, WD = [], []
+        for c in ([dict(line=q['line'])] if q.get('line') else [{}] + [dict(line=k) for k in LINES]):
+            np.random.seed(1); t1 = time.time(); tx, y, sr = render({**q, **c}); t2 = time.time(); g = (q['out'][:-4] + '_' + (c.get('line') or key) + '.wav') if q.get('out') else f; sf.write(g, y, sr); A = NR.feat(g); t3 = time.time()
+            if LINES: L = loud(y, sr, A.shape[1]); L = np.r_[L, [False] * (A.shape[1] - len(L))].astype(bool); WD.append(round(words(y, sr, tx), 4))
+            else:
+                NR.ROW1 = tx; j = g[:-4] + '.ph.json'
+                if os.path.exists(j): os.remove(j)
+                L = NR.lab(NR.align(g), A.shape[1]) != ''
+            t4 = time.time(); D_.append([round(float(v), 5) for v in NR.knn(A[:, L], REF).mean(1) / M]); TM = [round(v, 1) for v in (t2 - t1, t3 - t2, t4 - t3, time.time() - t4)]
+        r = dict(d=D_ if LINES else D_[0], w=WD, pen=[p.round(3).tolist() for p in P], s=round(time.time() - t, 1), tm=TM)
+    except Exception as e: import traceback; traceback.print_exc(); r = dict(err=repr(e)[:200])
     print(json.dumps(r), file=OUT, flush=True)
